@@ -11,6 +11,25 @@ const Catalog = (() => {
   const validName = s => typeof s === 'string' && s.trim() && s.length <= 120;
   const validTags = s => s === undefined || typeof s === 'string' && s.length <= 250;
 
+  const optionalText = (v,max) => v === undefined || typeof v === 'string' && v.length<=max;
+
+  // Count distinct topics, never individual activities. A topic with 3 media is still 1 set.
+  function gradeCounts(sets,tab=0) {
+    const counts=Array(7).fill(0);
+    for (const s of sets) {
+      if (tab && !s.resources.some(r=>kind(r)===tab)) continue;
+      counts[0]++;
+      counts[s.grade]++;
+    }
+    return counts;
+  }
+  function shareURL(base,s,r) {
+    if (r) return new URL(r.url,base).href;
+    const url=new URL('./',base);
+    url.searchParams.set('set',s.id);
+    return url.href;
+  }
+
   function validUrl(url) {
     if (typeof url !== 'string' || !url || /[\x00-\x20\\]/.test(url)) return false;
     if (/^(3d-function\.html(\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/.test(url)) return true;
@@ -28,13 +47,14 @@ const Catalog = (() => {
       if (!s || typeof s.id !== 'string' || !/^[a-z0-9-]{1,70}$/.test(s.id) || ids.has(s.id))
         throw Error('รหัสชุดการเรียนรู้ไม่ถูกต้องหรือซ้ำกัน');
       ids.add(s.id);
-      if (!validName(s.name) || !validTags(s.tags) || ![1,2,3,4,5,6].includes(s.grade) ||
+      if (!optionalText(s.description,160) || !validName(s.name) || !validTags(s.tags) || ![1,2,3,4,5,6].includes(s.grade) ||
           ![1,2].includes(s.term) || ![1,2].includes(s.course) || !Object.hasOwn(covers,s.cover))
         throw Error('ตรวจชื่อชุด ระดับชั้น เทอม วิชา และภาพปก');
       if (!Array.isArray(s.resources) || !s.resources.length) throw Error('เพิ่มอย่างน้อย 1 รายการ');
       const links = new Set();
       for (const r of s.resources) {
-        if (!validName(r.name) || !validTags(r.tags) || !types.includes(r.type) ||
+        if (!optionalText(r.description,160) || !optionalText(r.badge,60) ||
+            !validName(r.name) || !validTags(r.tags) || !types.includes(r.type) ||
             (r.cover !== undefined && !Object.hasOwn(covers,r.cover))) throw Error('ตรวจชื่อและประเภทของสื่อ');
         if (!validUrl(r.url)) throw Error('ตรวจลิงก์ของ “'+r.name+'” ใช้ลิงก์ https หรือไฟล์ในคลัง');
         if (links.has(r.url)) throw Error('มีลิงก์ซ้ำในชุดเดียวกัน');
@@ -52,7 +72,7 @@ const Catalog = (() => {
           || (bookmarks && !bookmarks.has(s.id))) continue;
       for (const r of s.resources) {
         if (tab && kind(r)!==tab) continue;
-        const text = norm([s.name,path(s),s.tags,r.name,r.type,r.tags].join(' '));
+        const text = norm([s.name,path(s),s.tags,s.description,r.name,r.type,r.tags,r.description,r.badge].join(' '));
         if (!words.every(w => text.includes(w))) continue;
         results.push({s, r:tab ? r : null});
         if (!tab) break;
@@ -70,5 +90,5 @@ const Catalog = (() => {
       throw Error('ชุดนี้มีการเปลี่ยนแปลงบนเว็บแล้ว กรุณาเปิดฉบับล่าสุดเพื่อตรวจทานอีกครั้ง');
     return validate([draft.item,...current.filter(s=>s.id!==draft.item.id)]);
   }
-  return {types,covers,kind,subject,path,validate,validUrl,filter,combine};
+  return {types,covers,kind,subject,path,validate,validUrl,filter,combine,gradeCounts,shareURL};
 })();

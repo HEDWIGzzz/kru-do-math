@@ -57,3 +57,42 @@ test('one draft is merged with the latest catalog without replacing unrelated se
   assert.throws(()=>catalog.combine(library,{base:null,item}));
   assert.equal(catalog.combine([functions],{base:null,item}).length,2);
 });
+
+test('grade buttons count sets once per tab and activate on the first matching lesson',()=>{
+  assert.deepEqual([...catalog.gradeCounts([functions],1)],[1,0,0,0,1,0,0]);
+  assert.deepEqual([...catalog.gradeCounts([functions],2)],[1,0,0,0,1,0,0]);
+  assert.equal(catalog.gradeCounts(library)[4],2);
+  const mediaOnly={...demo,grade:5,resources:[demo.resources[0]]};
+  assert.equal(catalog.gradeCounts([functions,mediaOnly],1)[5],1);
+  assert.equal(catalog.gradeCounts([functions,mediaOnly],2)[5],0);
+  assert.equal(catalog.gradeCounts([functions,{...demo,grade:5}],2)[5],1);
+});
+
+test('copy links keep the site directory and only the destination parameters',()=>{
+  const base='https://example.org/kru-do-math/index.html?grade=4&tab=2&term=2#old';
+  const share=r=>catalog.shareURL(base,functions,r);
+  assert.equal(share(),'https://example.org/kru-do-math/?set=m4-functions');
+  assert.equal(share({url:'3d-function.html?activity=surface'}),'https://example.org/kru-do-math/3d-function.html?activity=surface');
+  assert.equal(share({url:'worksheet.html?mode=student'}),'https://example.org/kru-do-math/worksheet.html?mode=student');
+  assert.equal(share(demo.resources[0]),demo.resources[0].url);
+});
+
+test('old drafts remain valid and descriptions and badges are searchable and bounded',()=>{
+  catalog.validate([demo]);
+  const withText=props=>[{...demo,description:'ทดสอบการค้นหาชุด',resources:[{...demo.resources[1],...props}]}];
+  const sets=catalog.validate(withText({description:'ฝึกวาดแผนภาพ',badge:'12 ข้อ'}));
+  for (const query of ['ฝึกวาด','12 ข้อ','ทดสอบการค้นหาชุด']) assert.equal(catalog.filter(sets,{query}).length,1);
+  for (const props of [{description:1},{description:'x'.repeat(161)},{badge:'x'.repeat(61)}])
+    assert.throws(()=>catalog.validate(withText(props)));
+});
+
+test('back links restore only supported filters and always stay on the same site',()=>{
+  const links=[{},{}], callbacks=[];
+  const document={documentElement:{dataset:{}},querySelectorAll:s=>s==='.back-library'?links:[],
+    addEventListener:(event,fn)=>{if(event==='DOMContentLoaded') callbacks.push(fn)}};
+  const hash='#library?tab=2&grade=4&term=1&course=2&order=9&q=test&mode=teacher&redirect=https://other.example/';
+  const location={hash,href:'https://example.org/kru-do-math/worksheet.html?mode=student'+hash};
+  vm.runInNewContext(source('assets/theme.js'),{document,location,URL,URLSearchParams});
+  callbacks.forEach(fn=>fn());
+  for (const link of links) assert.equal(link.href,'https://example.org/kru-do-math/index.html?grade=4&tab=2&term=1&course=2');
+});

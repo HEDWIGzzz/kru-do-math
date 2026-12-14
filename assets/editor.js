@@ -16,17 +16,17 @@
     const sets=LibraryUI.catalog;
     const teacherLink='<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
     if (!sets) {
-      modal('สำหรับครู','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
+      modal('KRU DO MATH','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
       return;
     }
     let local;
     try {local=drafts()} catch {
-      modal('สำหรับครู','อ่านร่างในเครื่องไม่ได้','<p class="notice">ข้อมูลร่างไม่สมบูรณ์ จึงยังไม่เขียนทับข้อมูลเดิม</p>'+teacherLink);
+      modal('พื้นที่ครู','อ่านร่างในเครื่องไม่ได้','<p class="notice">ข้อมูลร่างไม่สมบูรณ์ จึงยังไม่เขียนทับข้อมูลเดิม</p>'+teacherLink);
       return;
     }
     const row=(s,draft)=>'<div class="res"><div><small>'+Catalog.path(s)+'</small><b>'+esc(s.name)+'</b></div>'+
       '<button class="btn" data-'+(draft?'draft':'edit')+'="'+s.id+'">'+icon(draft?'folder-open':'pencil')+(draft?'เปิดร่าง':'แก้ไข')+'</button></div>';
-    modal('สำหรับครู','พื้นที่ครู',
+    modal('KRU DO MATH','พื้นที่ครู',
       '<div class="tools">'+teacherLink+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
       '<p class="notice">ร่างเก็บในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันอาจเห็นได้ อย่าใส่ข้อมูลนักเรียนหรือเฉลยที่ต้องสงวนสิทธิ์ การเผยแพร่ต้องใช้บัญชีที่แก้ไขคลังบน GitHub ได้</p>'+
       (local.length?'<h3>ฉบับร่างในเครื่อง</h3>'+local.map(d=>row(d.item,true)).join(''):'')+
@@ -55,6 +55,8 @@
   function addResource(r={}) {
     const row=document.createElement('fieldset');
     row.innerHTML='<legend>สื่อหรือใบงาน</legend>'+field('ชื่อรายการ','name',r.name)+
+      field('คำอธิบายสั้น (ถ้ามี)','description',r.description,160,true)+
+      field('ป้ายกำกับ เช่น 10 ข้อ • ตรวจอัตโนมัติ','badge',r.badge,60,true)+
       '<div class="fields">'+pick('ประเภท','type',pairs(Catalog.types),r.type)+
       pick('ภาพปก','cover',{'':'ตามชุด',...Catalog.covers},r.cover)+'</div>'+
       field('ลิงก์เปิดสื่อหรือไฟล์','url',r.url,2048)+field('คำค้นเพิ่มเติม','tags',r.tags,250,true)+
@@ -68,6 +70,7 @@
     const s=d.item;
     modal('พื้นที่ครู · ฉบับร่าง',s.name?'แก้ไขชุดการเรียนรู้':'เพิ่มชุดการเรียนรู้',
       '<form id="editor">'+field('ชื่อชุดการเรียนรู้','name',s.name)+
+      field('คำอธิบายชุด (ถ้ามี)','description',s.description,160,true)+
       '<div class="fields">'+pick('ระดับชั้น','grade',{1:'ม.1',2:'ม.2',3:'ม.3',4:'ม.4',5:'ม.5',6:'ม.6'},s.grade)+
       pick('ภาคเรียน','term',{1:'เทอม 1',2:'เทอม 2'},s.term)+
       pick('รายวิชา','course',{1:'คณิตพื้นฐาน',2:'คณิตเพิ่มเติม'},s.course)+
@@ -88,7 +91,7 @@
         if (!r.cover) delete r.cover;
         return r;
       });
-      const item={id:s.id,name:fields.get('name').trim(),grade:+fields.get('grade'),term:+fields.get('term'),
+      const item={id:s.id,description:fields.get('description').trim(),name:fields.get('name').trim(),grade:+fields.get('grade'),term:+fields.get('term'),
         course:+fields.get('course'),cover:fields.get('cover'),tags:fields.get('tags').trim(),resources:items};
       try {
         Catalog.validate([item]);
@@ -156,4 +159,5 @@
     };
   }
   $('teacher').onclick=manager;
+  $('teacher-footer').onclick=manager;
 })();
