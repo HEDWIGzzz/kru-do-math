@@ -12,21 +12,34 @@
     Catalog.validate(items.map(d=>d.item));
     return items;
   }
+  function checkDraft(title,detail,action,proceed) {
+    const dialog=$('draft-check');
+    $('draft-title').textContent=title;
+    $('draft-detail').textContent=detail;
+    $('draft-continue').textContent=action;
+    $('draft-cancel').onclick=()=>dialog.close();
+    $('draft-continue').onclick=()=>{
+      dialog.close();
+      proceed();
+    };
+    dialog.onclose=()=>{ $('draft-continue').onclick=null; };
+    dialog.showModal();
+  }
   function manager() {
     const sets=LibraryUI.catalog;
     const teacherLink='<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
     if (!sets) {
-      modal('สำหรับครู','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
+      modal('KRU DO MATH','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
       return;
     }
     let local;
     try {local=drafts()} catch {
-      modal('สำหรับครู','อ่านร่างในเครื่องไม่ได้','<p class="notice">ข้อมูลร่างไม่สมบูรณ์ จึงยังไม่เขียนทับข้อมูลเดิม</p>'+teacherLink);
+      modal('พื้นที่ครู','อ่านร่างในเครื่องไม่ได้','<p class="notice">ข้อมูลร่างไม่สมบูรณ์ จึงยังไม่เขียนทับข้อมูลเดิม</p>'+teacherLink);
       return;
     }
     const row=(s,draft)=>'<div class="res"><div><small>'+Catalog.path(s)+'</small><b>'+esc(s.name)+'</b></div>'+
       '<button class="btn" data-'+(draft?'draft':'edit')+'="'+s.id+'">'+icon(draft?'folder-open':'pencil')+(draft?'เปิดร่าง':'แก้ไข')+'</button></div>';
-    modal('สำหรับครู','พื้นที่ครู',
+    modal('KRU DO MATH','พื้นที่ครู',
       '<div class="tools">'+teacherLink+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
       '<p class="notice">ร่างเก็บในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันอาจเห็นได้ อย่าใส่ข้อมูลนักเรียนหรือเฉลยที่ต้องสงวนสิทธิ์ การเผยแพร่ต้องใช้บัญชีที่แก้ไขคลังบน GitHub ได้</p>'+
       (local.length?'<h3>ฉบับร่างในเครื่อง</h3>'+local.map(d=>row(d.item,true)).join(''):'')+
@@ -40,8 +53,10 @@
         const existing=local.find(d=>d.item.id===id);
         const s=sets.find(s=>s.id===id);
         if (btn.dataset.draft) return preview(existing);
-        if (existing && !confirm('ชุดนี้มีร่างในเครื่อง เริ่มจากฉบับบนเว็บหรือไม่? ร่างเดิมจะถูกแทนที่เมื่อกดบันทึก')) return;
-        edit({base:s,item:s});
+        const start=()=>edit({base:s,item:s});
+        if (existing) {
+          checkDraft('เริ่มจากฉบับบนเว็บหรือไม่', 'ชุดนี้มีร่างในเครื่อง เมื่อบันทึกฉบับใหม่จะแทนที่ร่างเดิม', 'ใช้ฉบับบนเว็บ', start);
+        } else start();
       };
     }
   }
@@ -107,11 +122,10 @@
       button('drop','ลบร่าง','trash-2')+'</div>'+error+'<button id="back">กลับพื้นที่ครู</button>');
     $('back').onclick=manager;
     $('edit').onclick=()=>edit(d);
-    $('drop').onclick=()=>{
-      if (!confirm('ลบฉบับร่างในเครื่องนี้? เนื้อหาบนเว็บจะยังอยู่')) return;
+    $('drop').onclick=()=>checkDraft('ลบฉบับร่างในเครื่องนี้หรือไม่', 'เนื้อหาที่เผยแพร่บนเว็บจะยังอยู่', 'ลบร่าง', ()=>{
       if (save(key,drafts().filter(other=>other.item.id!==s.id))) manager();
       else $('problem').textContent='ลบร่างไม่ได้';
-    };
+    });
     const trigger=$('stage');
     trigger.onclick=async()=>{
       trigger.disabled=true;
@@ -156,4 +170,5 @@
     };
   }
   $('teacher').onclick=manager;
+  $('teacher-footer').onclick=manager;
 })();

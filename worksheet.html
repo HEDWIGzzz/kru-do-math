@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ใบงานออนไลน์ ม.4 เรื่อง กราฟของฟังก์ชัน (กราฟใดเป็นฟังก์ชัน?)</title>
+  <link rel="preload" as="font" href="assets/NotoSansThai-Variable.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/layout.css">
   <script src="assets/icons.js"></script>
   <style>
     :root {
-      --bg-page: #f4f7fb;
-      --card-bg: #ffffff;
+      --bg-page: var(--bg);
+      --card-bg: var(--paper);
       --border-soft: #e2e8f0;
       --text-main: #0f172a;
       --text-sub: #475569;
     }
     body {
-      font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', 'Tahoma', system-ui, -apple-system, sans-serif;
+      font-family: var(--thai);
       background-color: var(--bg-page);
       color: var(--text-main);
       margin: 0;
@@ -104,9 +105,9 @@
             <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <button aria-label="ตั้งค่าครูและลิงก์นักเรียน" id="btn-open-teacher" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200">
+        <button aria-label="พื้นที่ครู" id="btn-open-teacher" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200">
           <i data-lucide="settings-2" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-600"></i>
-          <span class="hidden md:inline">สำหรับครู</span>
+          <span class="hidden md:inline">พื้นที่ครู</span>
           <span id="saved-count-badge" class="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px]">0</span>
         </button>
         <button id="btn-top-submit" class="hidden sm:flex px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition items-center gap-1.5">
@@ -116,13 +117,21 @@
     </div>
     <div id="preview-banner" class="hidden bg-amber-500 text-white text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-3">
       <span>ตัวอย่าง · ไม่บันทึกคะแนน</span>
-      <button id="btn-exit-preview" class="px-2.5 py-0.5 rounded-lg bg-white text-amber-700 hover:bg-amber-50 transition text-[11px]">กลับสู่โหมดครู</button>
+      <button id="btn-exit-preview" class="px-2.5 py-0.5 rounded-lg bg-white text-amber-700 hover:bg-amber-50 transition text-[11px]">กลับพื้นที่ครู</button>
     </div>
     <div class="nav-strip">
       <nav id="question-nav" aria-label="ไปยังข้อ"></nav>
       <button id="jump-next">เริ่มทำใบงาน</button>
     </div>
   </header>
+  <dialog id="reset-check" aria-labelledby="reset-title" aria-describedby="reset-detail" class="no-print">
+    <h2 id="reset-title">ล้างคำตอบทั้งหมดหรือไม่</h2>
+    <p id="reset-detail">คำตอบที่เลือกไว้จะถูกล้างและต้องเริ่มทำใหม่</p>
+    <div class="share-actions">
+      <button type="button" id="reset-cancel" class="act" autofocus>กลับไปทำต่อ</button>
+      <button type="button" id="reset-accept" class="act solid">ล้างคำตอบ</button>
+    </div>
+  </dialog>
   <dialog id="review" aria-labelledby="confirm-title">
     <h2 id="confirm-title"></h2>
     <b id="confirm-name"></b>
@@ -284,12 +293,12 @@
       แจ้งเตือน
     </div>
 
-    <div id="teacher-modal" role="dialog" aria-modal="true" aria-label="ศูนย์ครู" class="hidden fixed inset-0 z-50 no-print">
+    <div id="teacher-modal" role="dialog" aria-modal="true" aria-label="พื้นที่ครู" class="hidden fixed inset-0 z-50 no-print">
       <div class="center-shell">
         <div class="center-head">
           <div class="center-row">
             <a class="brand" href="index.html"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a>
-            <b class="teacher-label">ศูนย์ครู</b>
+            <b class="teacher-label">พื้นที่ครู</b>
             <button class="theme" type="button" aria-label="สลับโหมดแสง"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
             <button id="btn-close-teacher" class="act"><i data-lucide="arrow-left"></i> กลับใบงาน</button>
           </div>
@@ -501,7 +510,7 @@
         const header = rows.shift() || [];
         const sheet = header[1] === 'ใบงาน/เรื่อง';
         if (sheet) header.splice(1,1);
-        if (fields.some((key,i) => key !== header[i])) throw Error('เลือก CSV จากแท็บ ม.4 ในชีต หรือไฟล์รวมจากศูนย์ครู');
+        if (fields.some((key,i) => key !== header[i])) throw Error('เลือก CSV จากแท็บ ม.4 ในชีต หรือไฟล์รวมจากพื้นที่ครู');
         const records = [];
         for (const data of rows) {
           if (sheet && data.splice(1,1)[0] !== title) continue;
@@ -611,7 +620,7 @@
           defaultX: 1.0,
           drawSvg: () => {
             const pts = [[-4.2, 0.7 * -4.2 + 0.5], [4.2, 0.7 * 4.2 + 0.5]];
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = 0.7 * x + 0.5;
@@ -629,7 +638,7 @@
             const cx = toSvgX(0), cy = toSvgY(0);
             const rx = toSvgX(2.5) - cx;
             const ry = cy - toSvgY(2.5);
-            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#164fe3" stroke-width="3" />`;
+            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#2563EB" stroke-width="3" />`;
           },
           intersections: (x) => {
             const rem = 6.25 - x * x;
@@ -648,7 +657,7 @@
           drawSvg: () => {
             const pts = [];
             for (let x = -3.5; x <= 3.55; x += 0.1) pts.push([x, 0.45 * x * x - 1.8]);
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = 0.45 * x * x - 1.8;
@@ -668,7 +677,7 @@
               const x = 0.5 * y * y - 2;
               if (x <= 4.3) pts.push([x, y]);
             }
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const rhs = (x + 2) / 0.5;
@@ -687,7 +696,7 @@
           defaultX: -1.5,
           drawSvg: () => {
             const pts = [[-4.2, 2.7], [0, -1.5], [4.2, 2.7]];
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = Math.abs(x) - 1.5;
@@ -703,7 +712,7 @@
           defaultX: 2.0,
           drawSvg: () => {
             const sx = toSvgX(2);
-            return `<line x1="${sx}" y1="12" x2="${sx}" y2="${SVG_H - 12}" stroke="#164fe3" stroke-width="3.2" stroke-linecap="round" />`;
+            return `<line x1="${sx}" y1="12" x2="${sx}" y2="${SVG_H - 12}" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             return x === 2 ? [-2.5, -1.2, 0, 1.2, 2.5] : [];
@@ -723,10 +732,10 @@
             const yTop = toSvgY(1.5);
             const yBot = toSvgY(-1.2);
             return `
-              <line x1="${toSvgX(-4)}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
-              <line x1="${x1}" y1="${yBot}" x2="${toSvgX(4)}" y2="${yBot}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
-              <circle cx="${x1}" cy="${yTop}" r="5" fill="#164fe3" />
-              <circle cx="${x1}" cy="${yBot}" r="5" fill="#ffffff" stroke="#164fe3" stroke-width="2.5" />
+              <line x1="${toSvgX(-4)}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+              <line x1="${x1}" y1="${yBot}" x2="${toSvgX(4)}" y2="${yBot}" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+              <circle cx="${x1}" cy="${yTop}" r="5" fill="#2563EB" />
+              <circle cx="${x1}" cy="${yBot}" r="5" fill="#ffffff" stroke="#2563EB" stroke-width="2.5" />
             `;
           },
           intersections: (x) => {
@@ -746,7 +755,7 @@
             const cx = toSvgX(0), cy = toSvgY(0);
             const rx = toSvgX(3.5) - cx;
             const ry = cy - toSvgY(2);
-            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#164fe3" stroke-width="3" />`;
+            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#2563EB" stroke-width="3" />`;
           },
           intersections: (x) => {
             const rem = 1 - (x * x) / (3.5 * 3.5);
@@ -771,8 +780,8 @@
             const x0 = toSvgX(0);
             const y1 = toSvgY(2), y2 = toSvgY(-1.5);
             return `
-              <line x1="${toSvgX(-3.8)}" y1="${y1}" x2="${x0}" y2="${y1}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
-              <line x1="${x0}" y1="${y2}" x2="${toSvgX(3.8)}" y2="${y2}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
+              <line x1="${toSvgX(-3.8)}" y1="${y1}" x2="${x0}" y2="${y1}" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+              <line x1="${x0}" y1="${y2}" x2="${toSvgX(3.8)}" y2="${y2}" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
               <circle cx="${x0}" cy="${y1}" r="5.5" fill="#e11d48" />
               <circle cx="${x0}" cy="${y2}" r="5.5" fill="#e11d48" />
               <text x="${x0 + 9}" y="${y1 + 4}" font-size="11" font-weight="700" fill="#be123c">(0, 2)</text>
@@ -1602,7 +1611,6 @@
       }
 
       function resetWorksheet() {
-        if (!isSubmitted && Object.keys(userAnswers).length && !confirm('ล้างคำตอบที่เลือกไว้ทั้งหมดหรือไม่')) return;
         submittedRecord = null;
         document.querySelectorAll('#stu-no,#stu-name,#stu-class').forEach(el=>el.disabled=false);
         isSubmitted = false;
@@ -1636,7 +1644,15 @@
       }
 
       for (const id of ['btn-submit-main','btn-top-submit','btn-mobile-submit']) $(id).onclick = review;
-      $('btn-reset-all').onclick = $('btn-retry').onclick = resetWorksheet;
+      $('btn-reset-all').onclick = $('btn-retry').onclick = () => {
+        if (!isSubmitted && Object.keys(userAnswers).length) $('reset-check').showModal();
+        else resetWorksheet();
+      };
+      $('reset-cancel').onclick = () => $('reset-check').close();
+      $('reset-accept').onclick = () => {
+        $('reset-check').close();
+        resetWorksheet();
+      };
       $('btn-export-csv').onclick = () => downloadResults([submittedRecord],'ผลใบงาน_กราฟฟังก์ชัน');
       $('btn-export-all-csv').onclick = () => downloadResults(visibleRecords,'รวมผลคะแนน_กราฟฟังก์ชัน');
 
@@ -1715,7 +1731,7 @@
       };
       $('btn-exit-preview').onclick = () => location.assign('?mode=teacher');
 
-      document.getElementById('btn-download-student-html').addEventListener('click', () => {
+      document.getElementById('btn-download-student-html').addEventListener('click', async () => {
         refreshShare();
         if ($('btn-download-student-html').disabled) return;
         const page = document.documentElement.cloneNode(false);
@@ -1724,6 +1740,7 @@
         page.append(head, body);
         page.dataset.theme = 'light';
         body.querySelectorAll('.theme').forEach(btn=>btn.remove());
+        head.querySelectorAll('link[rel="preload"]').forEach(el=>el.remove());
         body.querySelector('.brand').removeAttribute('href');
         body.querySelector('.brand').setAttribute('aria-label', 'KRU DO MATH');
         body.querySelector('#btn-open-teacher').classList.add('hidden');
@@ -1744,6 +1761,24 @@
             return;
           }
           link.replaceWith(style);
+        }
+        // Embed the same Thai typeface and its license in the standalone worksheet.
+        try {
+          const [font, license] = await Promise.all([
+            fetch('assets/NotoSansThai-Variable.woff2'), fetch('assets/OFL.txt')
+          ]);
+          if (!font.ok || !license.ok) throw Error('Font unavailable');
+          const data = await new Promise((resolve,reject) => {
+            const reader = new FileReader();
+            reader.onerror = reject;
+            reader.onload = () => resolve(reader.result);
+            font.blob().then(blob => reader.readAsDataURL(new Blob([blob],{type:'font/woff2'}))).catch(reject);
+          });
+          const style = document.createElement('style');
+          style.textContent = "@font-face{font-family:'Noto Sans Thai';font-weight:100 900;src:url(" + data + ") format('woff2')}";
+          head.append(style,document.createComment((await license.text()).replaceAll('--','- -')));
+        } catch {
+          // Export remains usable with the local Thai font stack if the font is unavailable.
         }
         const docHtml = '<!DOCTYPE html>\n' + page.outerHTML;
         const safeUrl = JSON.stringify(scriptUrl).replace(/</g, '\\u003c');
