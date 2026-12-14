@@ -1,5 +1,12 @@
 // Pure lesson rules shared by the lab, projection mode and regression tests.
 const Lesson = (() => {
+  function initialMode(view, activity) {
+    if (view === 'vertical') return 'graph';
+    if (view === 'mapping') return 'mapping';
+    if (view === '3d') return 'surface';
+    return activity === 'surface' || activity === 'mapping' ? activity : 'graph';
+  }
+
   function mapping(edges, sizeA, sizeB) {
     const outputs = Array(sizeA).fill(0);
     const images = new Set();
@@ -87,5 +94,5 @@ const Lesson = (() => {
     return {key: sample(keys.filter(key => key !== current)), sx: sample([-2,-1,1,2]), sy: sample([-2,-1,0,1,2])};
   }
 
-  return {mapping, explainMap, radius, sideways, isFunction, witness, explainGraph, randomGraph, randomMap, randomSurface};
+  return {initialMode, mapping, explainMap, radius, sideways, isFunction, witness, explainGraph, randomGraph, randomMap, randomSurface};
 })();

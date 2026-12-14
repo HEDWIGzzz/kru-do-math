@@ -79,6 +79,12 @@
       cursor: grab;
       touch-action: none;
     }
+    #webgl-layer canvas {
+      display: block;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
     #webgl-layer:active {
       cursor: grabbing;
     }
@@ -188,7 +194,7 @@
 <body class="kdm studio h-screen w-screen flex flex-col overflow-hidden">
 
   <header class="studio-header">
-    <a class="brand" href="index.html" aria-label="KRU DO MATH กลับหน้าแรก"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a>
+    <div class="library-route"><a class="back-library" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>กลับคลังสื่อ</a><a class="brand" href="index.html" aria-label="KRU DO MATH กลับหน้าแรก"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a></div>
     <nav aria-label="เลือกโหมดการเรียนรู้">
       <button id="tab-graph" data-mode="graph" class="mode-tab"><svg class="i line" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M2 18l6-11 7 8 7-11M2 17v2M8 6v2m7 6v2m7-13v2"/></svg>กราฟ</button>
       <button id="tab-mapping" data-mode="mapping" class="mode-tab"><svg class="i nodes" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M14 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M21 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M6 16l5-9m2 0 5 9M7 18h10"/></svg>แผนภาพ</button>
@@ -199,7 +205,7 @@
       <button id="btn-drawer" aria-label="แผงควบคุม" aria-expanded="true" aria-controls="control-drawer" title="พับหรือเปิดแผงควบคุม">
         <i data-lucide="panel-right-close"></i><span>แผงควบคุม</span>
       </button>
-      <button id="btn-full" class="tool" title="เต็มจอ (F)" aria-label="เต็มจอ" aria-keyshortcuts="F">
+      <button id="btn-full" type="button" aria-pressed="false" class="tool" title="เต็มจอ (F)" aria-label="เต็มจอ" aria-keyshortcuts="F">
         <span class="expand-icon"><i data-lucide="maximize"></i></span>
         <span class="shrink-icon"><i data-lucide="minimize"></i></span>
       </button>
@@ -1746,11 +1752,12 @@
 
       function syncFullscreen() {
         const windowMode = document.body.classList.contains('window-mode');
-        const active = Boolean(document.fullscreenElement) || windowMode;
+        const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement) || windowMode;
         document.body.classList.toggle('is-full', active);
         const name = windowMode ? 'คืนขนาดหน้าต่าง' : active ? 'ออกจากเต็มจอ' : 'เต็มจอ';
         full.title = name + ' (F)';
         full.setAttribute('aria-label', name);
+        full.setAttribute('aria-pressed', String(active));
         handleResize();
       }
       async function toggleFullscreen() {
@@ -1759,13 +1766,16 @@
           syncFullscreen();
           return;
         }
-        if (document.fullscreenElement) {
-          try { await document.exitFullscreen(); }
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          try { await exit.call(document); }
           catch { showToast('กด Esc เพื่อออกจากเต็มจอ'); }
           return;
         }
         try {
-          await document.documentElement.requestFullscreen();
+          const root = document.documentElement;
+          const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+          await enter.call(root);
         } catch {
           document.body.classList.add('window-mode');
           syncFullscreen();
@@ -1774,6 +1784,7 @@
       }
       full.addEventListener('click', toggleFullscreen);
       document.addEventListener('fullscreenchange', syncFullscreen);
+      document.addEventListener('webkitfullscreenchange', syncFullscreen);
       byId('btn-keys').onclick = () => keys.showModal();
 
       function setScanning(enabled) {
@@ -1937,7 +1948,7 @@
           KeyS: () => {if (currentMode === 'graph') setScanning(!gState.autoScan)},
           Digit1: () => byId('tab-graph').click(), Digit2: () => byId('tab-mapping').click(),
           Digit3: () => byId('tab-surface').click(), Slash: () => keys.showModal(),
-          Escape: () => {if (!document.fullscreenElement) setTeaching(false)}
+          Escape: () => {if (!document.fullscreenElement && !document.webkitFullscreenElement) setTeaching(false)}
         };
         if (actions[e.code]) {
           e.preventDefault();
@@ -2073,8 +2084,8 @@
         buildMappingScene();
         buildSurfaceStatic();
         handleResize();
-        const activity = new URLSearchParams(location.search).get('activity');
-        switchMode(['mapping','surface'].includes(activity) ? activity : 'graph');
+        const params = new URLSearchParams(location.search);
+        switchMode(Lesson.initialMode(params.get('view'), params.get('activity')));
         teach.disabled = false;
         setScanning(false);
         requestAnimationFrame(animate);

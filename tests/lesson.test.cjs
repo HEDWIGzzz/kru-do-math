@@ -68,3 +68,14 @@ test('New questions have valid inputs and start with a stationary probe', () => 
     assert.equal(lesson.mapping(edges,4,4).isFunc,valid);
   }
 });
+
+test('studio opens each view and accepts old activity URLs',()=>{
+  for (const [view,mode] of [['vertical','graph'],['mapping','mapping'],['3d','surface']]) {
+    assert.equal(lesson.initialMode(view,null),mode);
+    assert.equal(lesson.initialMode(view,'mapping'),mode);
+  }
+  assert.equal(lesson.initialMode(null,'surface'),'surface');
+  assert.equal(lesson.initialMode(null,'mapping'),'mapping');
+  assert.equal(lesson.initialMode('invalid','unknown'),'graph');
+  assert.equal(lesson.initialMode(null,null),'graph');
+});

@@ -97,8 +97,8 @@ test('the three media cards and their share URLs use the same view and preserve 
     assert.ok(r.description.trim());
     const url=new URL(catalog.shareURL(base,functions,r));
     assert.equal(url.href,new URL(href,base).href);
-    assert.equal(url.searchParams.get('activity') || 'graph',
-      {vertical:'graph',mapping:'mapping','3d':'surface'}[url.searchParams.get('view')]);
+    assert.equal(href,r.url);
+    assert.deepEqual([...url.searchParams.keys()],['view']);
   }
   for(const view of ['invalid','3d&activity=mapping','3d&mode=teacher','constructor','vertical#x']){
     assert.equal(catalog.validUrl('3d-function.html?view='+view),false);
@@ -111,4 +111,14 @@ test('teacher drafts may still contain legacy studio links',()=>{
     assert.ok(catalog.validUrl(path));
     assert.equal(catalog.destination(path),path);
   }
+});
+test('back links restore only supported filters and always stay on the same site',()=>{
+  const links=[{},{}], callbacks=[];
+  const document={documentElement:{dataset:{}},querySelectorAll:s=>s==='.back-library'?links:[],
+    addEventListener:(event,fn)=>{if(event==='DOMContentLoaded') callbacks.push(fn)}};
+  const hash='#library?tab=2&grade=4&term=1&course=2&order=9&q=test&mode=teacher&redirect=https://other.example/';
+  const location={hash,href:'https://example.org/kru-do-math/worksheet.html?mode=student'+hash};
+  vm.runInNewContext(source('assets/theme.js'),{document,location,URL,URLSearchParams});
+  callbacks.forEach(fn=>fn());
+  for (const link of links) assert.equal(link.href,'https://example.org/kru-do-math/index.html?grade=4&tab=2&term=1&course=2');
 });
