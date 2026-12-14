@@ -88,32 +88,27 @@
       .worksheet-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/worksheet.css">
 </head>
-<body class="min-h-screen pb-28 sm:pb-16 overflow-x-hidden">
+<body class="kdm sheet min-h-screen pb-28 sm:pb-16 overflow-x-hidden">
 
   <!-- Sticky Top Progress Header -->
   <header class="sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b border-slate-200/80 no-print">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="file-check-2" class="w-5 h-5"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">ใบงานออนไลน์ ม.4 • กราฟของฟังก์ชัน</h1>
-          <p class="text-[11px] text-slate-500 truncate">รายวิชาคณิตศาสตร์ • เรื่อง การตรวจสอบกราฟว่าเป็นฟังก์ชันหรือไม่</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <a class="brand" href="index.html" aria-label="KRU DO MATH กลับหน้าแรก"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a>
+      <div class="sheet-tools">
+        <button class="theme" type="button" aria-label="สลับโหมดแสง"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
         <div class="flex flex-col items-end">
-          <span id="progress-text" class="text-[11px] sm:text-xs font-bold text-indigo-600">0 / 10 ข้อ</span>
+          <span id="progress-text" aria-live="polite" class="text-[11px] sm:text-xs font-bold text-indigo-600">0 / 10 ข้อ</span>
           <div class="w-16 sm:w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-0.5 sm:mt-1">
             <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <button id="btn-open-teacher" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200">
+        <button aria-label="ตั้งค่าครูและลิงก์นักเรียน" id="btn-open-teacher" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200">
           <i data-lucide="settings-2" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-600"></i>
-          <span class="hidden md:inline">ตั้งค่าครู &amp; ลิงก์นักเรียน</span>
+          <span class="hidden md:inline">สำหรับครู</span>
           <span id="saved-count-badge" class="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px]">0</span>
         </button>
         <button id="btn-top-submit" class="hidden sm:flex px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition items-center gap-1.5">
@@ -134,13 +129,13 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-            ใบงานออนไลน์ คณิตศาสตร์ ม.4
+            คณิตศาสตร์ ม.4  ·  ใบงานออนไลน์
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 tracking-tight">
-            เรื่อง กราฟใดเป็นฟังก์ชัน? (Vertical Line Test)
-          </h2>
+          <h1 class="sheet-title">
+            กราฟใดเป็นฟังก์ชัน?
+          </h1>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            คำชี้แจง: ใช้แถบเลื่อน <span class="font-semibold text-amber-600">เส้นตรงขนานแกน Y</span> บนกราฟแต่ละข้อเพื่อตรวจสอบจำนวนจุดตัด แล้วเลือกคำตอบที่ถูกต้อง (คะแนนเต็ม 10 คะแนน)
+            เลื่อนเส้นแนวดิ่งเพื่อดูจำนวนจุดตัด แล้วเลือกคำตอบให้ครบ 10 ข้อ
           </p>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
@@ -157,6 +152,7 @@
         </div>
       </div>
 
+      <p id="practice-note" hidden>แบบฝึกหัดนี้เก็บคะแนนในเครื่อง หากต้องส่งคะแนนให้ครู ให้เปิดลิงก์ที่ครูแจก</p>
       <!-- Student Details Inputs -->
       <div class="grid grid-cols-12 gap-2.5 sm:gap-3 pt-4">
         <div class="col-span-12 sm:col-span-6">
@@ -184,20 +180,13 @@
     </section>
 
     <!-- Quick Concept Reminder Box -->
-    <section class="rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white p-4 sm:p-5 shadow-md">
-      <div class="flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
-          <i data-lucide="lightbulb" class="w-5 h-5 text-amber-200"></i>
-        </div>
-        <div class="space-y-1 text-xs sm:text-sm leading-relaxed">
-          <div class="font-bold text-sm sm:text-base">ทบทวนหลักการ: การทดสอบด้วยเส้นตรงขนานแกน Y (Vertical Line Test)</div>
-          <p class="opacity-95">
-            ลากเส้นตรงขนานแกน <span class="font-mono font-bold">Y</span> (<span class="font-mono">x = c</span>) ตัดกราฟของความสัมพันธ์:
-            หากตัดกราฟ <strong>ไม่เกิน 1 จุด</strong> ทุกตำแหน่ง แสดงว่า <strong>เป็นฟังก์ชัน</strong>
-            แต่หากมีอย่างน้อย 1 ตำแหน่งที่ตัดกราฟ <strong>ตั้งแต่ 2 จุดขึ้นไป</strong> แสดงว่า <strong>ไม่เป็นฟังก์ชัน</strong>
-            <span class="opacity-85">(หมายเหตุ: จุดโปร่ง ○ ไม่นับเป็นจุดบนกราฟ ส่วนจุดทึบ ● นับเป็นจุดบนกราฟ)</span>
-          </p>
-        </div>
+    <section class="reminder">
+      <i data-lucide="lightbulb" aria-hidden="true"></i>
+      <div>
+        <h2>ทดสอบด้วยเส้นตรงขนานแกน Y</h2>
+        <p>ถ้าทุกเส้นตัดกราฟไม่เกิน 1 จุด ความสัมพันธ์นั้นเป็นฟังก์ชัน
+          ถ้ามีแม้แต่เส้นเดียวที่ตัดตั้งแต่ 2 จุดขึ้นไป ความสัมพันธ์นั้นไม่เป็นฟังก์ชัน</p>
+        <p>นับจุดทึบ ● และไม่นับจุดโปร่ง ○</p>
       </div>
     </section>
 
@@ -233,8 +222,8 @@
     <section class="space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ตอนที่ 1: พิจารณากราฟของความสัมพันธ์ต่อไปนี้ว่าเป็นฟังก์ชันหรือไม่</h3>
-          <p class="text-xs text-slate-500">จำนวน 8 ข้อ (ข้อละ 1 คะแนน) — ลองเลื่อนแถบสีส้มเพื่อดูจุดตัดของเส้นตรงขนานแกน Y ได้ทุกข้อ</p>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ตอนที่ 1 &nbsp; ตรวจสอบกราฟ</h3>
+          <p class="text-xs text-slate-500">8 ข้อ · ข้อละ 1 คะแนน · เลือกว่าแต่ละกราฟเป็นฟังก์ชันหรือไม่</p>
         </div>
       </div>
 
@@ -244,8 +233,8 @@
     <!-- PART 2: 2 Deep-Thinking Concept Questions -->
     <section class="space-y-4 pt-2">
       <div>
-        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ตอนที่ 2: วิเคราะห์เงื่อนไขและตรวจสอบความเข้าใจเชิงมโนทัศน์</h3>
-        <p class="text-xs text-slate-500">จำนวน 2 ข้อ (ข้อละ 1 คะแนน) — เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ตอนที่ 2 &nbsp; วิเคราะห์เงื่อนไข</h3>
+        <p class="text-xs text-slate-500">2 ข้อ · ข้อละ 1 คะแนน · เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p>
       </div>
 
       <div id="part2-list" class="space-y-4"></div>
@@ -277,12 +266,12 @@
     </div>
 
     <!-- Validation Toast -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+    <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
       แจ้งเตือน
     </div>
 
     <!-- Teacher Storage & Google Sheets Modal -->
-    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div id="teacher-modal" role="dialog" aria-modal="true" aria-label="พื้นที่สำหรับครู" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
       <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden pb-safe">
         <!-- Modal Header -->
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
@@ -291,25 +280,25 @@
               <i data-lucide="settings-2" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">พื้นที่ตั้งค่าสำหรับครู &amp; สร้างลิงก์ให้นักเรียน</h3>
-              <p class="text-[11px] text-slate-500">ตั้งค่าที่เก็บข้อมูล Google Sheets และส่งลิงก์หรือไฟล์เฉพาะหน้าทำใบงานให้นักเรียน</p>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">พื้นที่สำหรับครู</h3>
+              <p class="text-[11px] text-slate-500">ตั้งค่าการส่งคะแนนและสร้างลิงก์ให้นักเรียน</p>
             </div>
           </div>
-          <button id="btn-close-teacher" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition">
+          <button aria-label="ปิดหน้าต่าง" id="btn-close-teacher" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
 
         <!-- Modal Tabs -->
-        <div class="px-5 pt-2 flex items-center gap-2 border-b border-slate-100 overflow-x-auto">
+        <div class="teacher-tabs px-5 pt-2 flex items-center gap-2 border-b border-slate-100 overflow-x-auto">
           <button id="mtab-sheets" class="px-3.5 py-2 text-xs font-bold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap">
-            1. ตั้งค่า &amp; สร้างลิงก์นักเรียน
+            ตั้งค่าและลิงก์
           </button>
           <button id="mtab-records" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-            2. ตารางคะแนนที่บันทึกไว้
+            ตารางคะแนน
           </button>
           <button id="mtab-script" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-            3. โค้ด Apps Script
+            Apps Script
           </button>
         </div>
 
@@ -333,7 +322,7 @@
             <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <label for="chk-enable-expire" class="text-xs font-bold text-amber-900 flex items-center gap-1.5 cursor-pointer">
-                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i> ตั้งเวลาหมดอายุของใบงาน (ไม่บังคับ)
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i> กำหนดเวลาปิดรับ
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 cursor-pointer">
                   <input id="chk-enable-expire" type="checkbox" class="rounded accent-amber-600 w-4 h-4" />
@@ -361,7 +350,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-emerald-900">ขั้นที่ 2: ส่งลิงก์หรือไฟล์เฉพาะ "หน้าทำใบงาน" ให้นักเรียน</span>
                 <button id="btn-preview-student" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[11px] font-bold transition">
-                  ทดลองดูหน้าจอของนักเรียน
+                  ดูตัวอย่างนักเรียน
                 </button>
               </div>
               <p class="text-[11px] text-emerald-800 leading-relaxed">
@@ -547,7 +536,7 @@
           defaultX: 1.0,
           drawSvg: () => {
             const pts = [[-4.2, 0.7 * -4.2 + 0.5], [4.2, 0.7 * 4.2 + 0.5]];
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = 0.7 * x + 0.5;
@@ -565,7 +554,7 @@
             const cx = toSvgX(0), cy = toSvgY(0);
             const rx = toSvgX(2.5) - cx;
             const ry = cy - toSvgY(2.5);
-            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#4f46e5" stroke-width="3" />`;
+            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#164fe3" stroke-width="3" />`;
           },
           intersections: (x) => {
             const rem = 6.25 - x * x;
@@ -584,7 +573,7 @@
           drawSvg: () => {
             const pts = [];
             for (let x = -3.4; x <= 3.45; x += 0.1) pts.push([x, 0.45 * x * x - 1.8]);
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = 0.45 * x * x - 1.8;
@@ -604,7 +593,7 @@
               const x = 0.5 * y * y - 2;
               if (x <= 4.3) pts.push([x, y]);
             }
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const rhs = (x + 2) / 0.5;
@@ -623,7 +612,7 @@
           defaultX: -1.5,
           drawSvg: () => {
             const pts = [[-4.2, 2.7], [0, -1.5], [4.2, 2.7]];
-            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />`;
+            return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = Math.abs(x) - 1.5;
@@ -639,7 +628,7 @@
           defaultX: 2.0,
           drawSvg: () => {
             const sx = toSvgX(2);
-            return `<line x1="${sx}" y1="12" x2="${sx}" y2="${SVG_H - 12}" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round" />`;
+            return `<line x1="${sx}" y1="12" x2="${sx}" y2="${SVG_H - 12}" stroke="#164fe3" stroke-width="3.2" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             return Math.abs(x - 2) < 0.12 ? [-2.5, -1.2, 0, 1.2, 2.5] : [];
@@ -659,10 +648,10 @@
             const yTop = toSvgY(1.5);
             const yBot = toSvgY(-1.2);
             return `
-              <line x1="${toSvgX(-4)}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
-              <line x1="${x1}" y1="${yBot}" x2="${toSvgX(4)}" y2="${yBot}" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
-              <circle cx="${x1}" cy="${yTop}" r="5" fill="#4f46e5" />
-              <circle cx="${x1}" cy="${yBot}" r="5" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5" />
+              <line x1="${toSvgX(-4)}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
+              <line x1="${x1}" y1="${yBot}" x2="${toSvgX(4)}" y2="${yBot}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
+              <circle cx="${x1}" cy="${yTop}" r="5" fill="#164fe3" />
+              <circle cx="${x1}" cy="${yBot}" r="5" fill="#ffffff" stroke="#164fe3" stroke-width="2.5" />
             `;
           },
           intersections: (x) => {
@@ -682,7 +671,7 @@
             const cx = toSvgX(0), cy = toSvgY(0);
             const rx = toSvgX(3.5) - cx;
             const ry = cy - toSvgY(2);
-            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#4f46e5" stroke-width="3" />`;
+            return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(79,70,229,0.06)" stroke="#164fe3" stroke-width="3" />`;
           },
           intersections: (x) => {
             const rem = 1 - (x * x) / (3.5 * 3.5);
@@ -707,8 +696,8 @@
             const x0 = toSvgX(0);
             const y1 = toSvgY(2), y2 = toSvgY(-1.5);
             return `
-              <line x1="${toSvgX(-3.8)}" y1="${y1}" x2="${x0}" y2="${y1}" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
-              <line x1="${x0}" y1="${y2}" x2="${toSvgX(3.8)}" y2="${y2}" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
+              <line x1="${toSvgX(-3.8)}" y1="${y1}" x2="${x0}" y2="${y1}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
+              <line x1="${x0}" y1="${y2}" x2="${toSvgX(3.8)}" y2="${y2}" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />
               <circle cx="${x0}" cy="${y1}" r="5.5" fill="#e11d48" />
               <circle cx="${x0}" cy="${y2}" r="5.5" fill="#e11d48" />
               <text x="${x0 + 9}" y="${y1 + 4}" font-size="11" font-weight="700" fill="#be123c">(0, 2)</text>
@@ -792,6 +781,7 @@
 
       function applyStudentMode(isPreview) {
         isStudentMode = true;
+        document.getElementById('practice-note').hidden = Boolean(scriptUrl);
         const tBtn = document.getElementById('btn-open-teacher');
         const pBanner = document.getElementById('preview-banner');
         if (tBtn) tBtn.classList.add('hidden');
@@ -801,6 +791,7 @@
 
       function exitStudentPreview() {
         isStudentMode = false;
+        document.getElementById('practice-note').hidden = true;
         const tBtn = document.getElementById('btn-open-teacher');
         const pBanner = document.getElementById('preview-banner');
         if (tBtn) tBtn.classList.remove('hidden');
@@ -936,16 +927,21 @@
           tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลนักเรียนส่งใบงาน</td></tr>';
           return;
         }
+        const escapeCell = value => {
+          const cell = document.createElement('span');
+          cell.textContent = value;
+          return cell.innerHTML;
+        };
         tbody.innerHTML = list.slice().reverse().map((r) => `
           <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-mono text-[11px] text-slate-500">${r.timestamp}</td>
-            <td class="py-2 px-3 font-semibold text-slate-900">${r.name}</td>
-            <td class="py-2 px-3">${r.className}</td>
-            <td class="py-2 px-3 font-mono">${r.studentNo}</td>
-            <td class="py-2 px-3 font-bold text-indigo-600">${r.score} / 10</td>
+            <td class="py-2 px-3 font-mono text-[11px] text-slate-500">${escapeCell(r.timestamp)}</td>
+            <td class="py-2 px-3 font-semibold text-slate-900">${escapeCell(r.name)}</td>
+            <td class="py-2 px-3">${escapeCell(r.className)}</td>
+            <td class="py-2 px-3 font-mono">${escapeCell(r.studentNo)}</td>
+            <td class="py-2 px-3 font-bold text-indigo-600">${escapeCell(r.score)} / 10</td>
             <td class="py-2 px-3">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.synced ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
-                ${r.synced ? 'ส่ง Sheets แล้ว' : 'เก็บในเครื่อง'}
+                ${r.synced ? 'ส่งคำขอแล้ว' : 'เก็บในเครื่อง'}
               </span>
             </td>
           </tr>
@@ -958,7 +954,7 @@
         if (inp) inp.value = scriptUrl;
         if (txt) {
           txt.textContent = scriptUrl
-            ? 'เชื่อมต่อ Google Sheets พร้อมใช้งานแล้ว ✓ (คะแนนจากนักเรียนจะวิ่งเข้าชีตอัตโนมัติ)'
+            ? 'ตั้งค่า URL แล้ว ระบบจะส่งคะแนนไปยัง Google Sheets เมื่อส่งใบงาน'
             : 'ยังไม่ได้ตั้งค่า URL (ระบบจะบันทึกคะแนนในเครื่องนี้ไว้ก่อน)';
         }
         const chkExp = document.getElementById('chk-enable-expire');
@@ -1083,7 +1079,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <h4 class="text-sm font-bold text-slate-900">${q.title}</h4>
-                <div id="qeq-${q.id}" class="text-xs text-slate-500 mt-0.5 overflow-x-auto"></div>
+                <div id="qeq-${q.id}" class="text-xs text-slate-500 mt-0.5 overflow-x-auto py-1"></div>
               </div>
               <span id="qstatus-${q.id}" class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">1 คะแนน</span>
             </div>
@@ -1103,15 +1099,15 @@
                 <span class="font-semibold text-amber-800">เลื่อนเส้นทดสอบ (<span id="vxval-${q.id}" class="font-mono">x = ${q.defaultX.toFixed(1)}</span>)</span>
                 <span id="vbadge-${q.id}" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">ตัด 1 จุด</span>
               </div>
-              <input id="vslider-${q.id}" type="range" min="-4" max="4" step="0.1" value="${q.defaultX}" class="vtest-slider w-full cursor-pointer my-1" />
+              <input id="vslider-${q.id}" aria-label="เลื่อนเส้นทดสอบข้อ ${q.id}" type="range" min="-4" max="4" step="0.1" value="${q.defaultX}" class="vtest-slider w-full cursor-pointer my-1" />
             </div>
 
             <!-- Choice Buttons (Touch-Friendly >=48px) -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button data-qid="${q.id}" data-val="yes" class="p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-sm font-bold text-slate-700 flex items-center justify-center gap-1.5">
+              <button aria-pressed="false" data-qid="${q.id}" data-val="yes" class="p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-sm font-bold text-slate-700 flex items-center justify-center gap-1.5">
                 <span class="w-4 h-4 rounded-full border-2 border-current flex items-center justify-center text-[10px]">✓</span> เป็นฟังก์ชัน
               </button>
-              <button data-qid="${q.id}" data-val="no" class="p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-sm font-bold text-slate-700 flex items-center justify-center gap-1.5">
+              <button aria-pressed="false" data-qid="${q.id}" data-val="no" class="p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-sm font-bold text-slate-700 flex items-center justify-center gap-1.5">
                 <span class="w-4 h-4 rounded-full border-2 border-current flex items-center justify-center text-[10px]">✗</span> ไม่เป็นฟังก์ชัน
               </button>
             </div>
@@ -1147,6 +1143,7 @@
         const chosen = userAnswers[qid];
         card.querySelectorAll('.p1-choice').forEach((btn) => {
           const isSel = btn.dataset.val === chosen;
+          btn.setAttribute('aria-pressed', String(isSel));
           btn.className = isSel
             ? 'p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-sm font-bold text-white shadow-sm flex items-center justify-center gap-1.5'
             : 'p1-choice choice-btn min-h-[48px] py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-sm font-bold text-slate-700 flex items-center justify-center gap-1.5';
@@ -1175,7 +1172,7 @@
           ` : '';
 
           const optionsHtml = q.options.map((opt) => `
-            <button data-qid="${q.id}" data-val="${opt.key}" class="p2-choice choice-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-xs sm:text-sm font-medium text-slate-700 flex items-start gap-2.5">
+            <button aria-pressed="false" data-qid="${q.id}" data-val="${opt.key}" class="p2-choice choice-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-xs sm:text-sm font-medium text-slate-700 flex items-start gap-2.5">
               <span class="shrink-0 w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center mt-0.5">${opt.key}</span>
               <span class="leading-relaxed">${opt.text}</span>
             </button>
@@ -1211,6 +1208,7 @@
         const chosen = userAnswers[qid];
         card.querySelectorAll('.p2-choice').forEach((btn) => {
           const isSel = btn.dataset.val === chosen;
+          btn.setAttribute('aria-pressed', String(isSel));
           btn.className = isSel
             ? 'p2-choice choice-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-xs sm:text-sm font-bold text-indigo-900 flex items-start gap-2.5'
             : 'p2-choice choice-btn w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-xs sm:text-sm font-medium text-slate-700 flex items-start gap-2.5';
@@ -1221,6 +1219,7 @@
       // 7. GRADING, FEEDBACK & CSV EXPORT
       // =========================================================================
       function submitWorksheet() {
+        if (isSubmitted) return;
         if (isExpired && isStudentMode) {
           showToast('หมดเวลาทำใบงานแล้ว ไม่สามารถส่งคำตอบได้');
           return;
@@ -1239,6 +1238,7 @@
         }
 
         isSubmitted = true;
+        document.getElementById('btn-top-submit').disabled = true;
         let score = 0;
 
         allQ.forEach((q) => {
@@ -1309,7 +1309,7 @@
           }).then(() => {
             record.synced = true;
             persistRecords();
-            syncEl.textContent = '✓ บันทึกผลในเครื่องและส่งเข้า Google Sheets เรียบร้อยแล้ว';
+            syncEl.textContent = 'บันทึกในเครื่องแล้ว ส่งคำขอไปยัง Google Sheets แล้ว โปรดตรวจสอบผลในชีต';
           }).catch(() => {
             syncEl.textContent = '✓ บันทึกผลในเครื่องแล้ว (ไม่สามารถส่งเข้า Google Sheets ได้ กรุณาตรวจสอบ URL)';
           });
@@ -1341,6 +1341,7 @@
         renderPart1();
         renderPart2();
         updateProgress();
+        refreshExpirationState();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         showToast('รีเซ็ตใบงานเรียบร้อยแล้ว');
       }
@@ -1409,18 +1410,37 @@
         showToast(`ส่งออกไฟล์ CSV รวม ${savedRecords.length} คนเรียบร้อย`);
       }
 
+      // Capture clean markup before any saved rows, grades or teacher data are rendered.
+      const originalBody = FORCE_STUDENT_MODE ? null : document.body.cloneNode(true);
       // Teacher Modal Controls
       const modalEl = document.getElementById('teacher-modal');
       document.getElementById('btn-open-teacher').addEventListener('click', () => {
         renderTeacherTable();
         syncUrlStatusUI();
         modalEl.classList.remove('hidden');
+        document.getElementById('btn-close-teacher').focus();
       });
-      document.getElementById('btn-close-teacher').addEventListener('click', () => {
+      function closeTeacher() {
         modalEl.classList.add('hidden');
+        document.getElementById('btn-open-teacher').focus();
+      }
+      document.getElementById('btn-close-teacher').addEventListener('click', closeTeacher);
+      modalEl.addEventListener('click', e => {
+        if (e.target === modalEl) closeTeacher();
       });
-      modalEl.addEventListener('click', (e) => {
-        if (e.target === modalEl) modalEl.classList.add('hidden');
+      modalEl.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeTeacher();
+        if (e.key !== 'Tab') return;
+        const controls = [...modalEl.querySelectorAll('button, input, a[href], select, textarea')]
+          .filter(node => !node.disabled && node.getClientRects().length);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       });
 
       function switchModalTab(tabName) {
@@ -1454,18 +1474,40 @@
       document.getElementById('btn-preview-student').addEventListener('click', () => {
         modalEl.classList.add('hidden');
         applyStudentMode(true);
+        document.getElementById('btn-exit-preview').focus();
       });
 
       document.getElementById('btn-exit-preview').addEventListener('click', () => {
         exitStudentPreview();
+        document.getElementById('btn-open-teacher').focus();
       });
 
       document.getElementById('btn-download-student-html').addEventListener('click', () => {
-        const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const safeUrl = scriptUrl.replace(/'/g, "\\'");
+        const page = document.documentElement.cloneNode(false);
+        const head = document.head.cloneNode(true);
+        const body = originalBody.cloneNode(true);
+        page.append(head, body);
+        page.dataset.theme = 'light';
+        body.querySelector('.theme').remove();
+        body.querySelector('.brand').removeAttribute('href');
+        body.querySelector('.brand').setAttribute('aria-label', 'KRU DO MATH');
+        body.querySelector('#btn-open-teacher').classList.add('hidden');
+        head.querySelector('script[src="assets/theme.js"]').remove();
+        // The downloaded student file must not depend on any relative asset URL.
+        for (const link of head.querySelectorAll('link[href^="assets/"]')) {
+          const style = document.createElement('style');
+          try {
+            const sheet = document.querySelector('link[href="' + link.getAttribute('href') + '"]').sheet;
+            style.textContent = [...sheet.cssRules].filter(rule => rule.type !== CSSRule.FONT_FACE_RULE)
+              .map(rule => rule.cssText).join('\n');
+          } catch { /* Keep the base inline worksheet layout when opened from file://. */ }
+          link.replaceWith(style);
+        }
+        const docHtml = '<!DOCTYPE html>\n' + page.outerHTML;
+        const safeUrl = JSON.stringify(scriptUrl).replace(/</g, '\\u003c');
         const expLiteral = (expireAtMs && expireAtMs > 0) ? String(expireAtMs) : 'null';
         const studentHtml = docHtml
-          .replace(/const DEFAULT_SCRIPT_URL = '[^']*';/, `const DEFAULT_SCRIPT_URL = '${safeUrl}';`)
+          .replace(/const DEFAULT_SCRIPT_URL = '[^']*';/, () => `const DEFAULT_SCRIPT_URL = ${safeUrl};`)
           .replace(/const DEFAULT_EXPIRE_AT = [^;]*;/, `const DEFAULT_EXPIRE_AT = ${expLiteral};`)
           .replace('const FORCE_STUDENT_MODE = false;', 'const FORCE_STUDENT_MODE = true;');
         const blob = new Blob([studentHtml], { type: 'text/html;charset=utf-8;' });
@@ -1579,6 +1621,10 @@
       window.addEventListener('load', () => {
         if (window.lucide) lucide.createIcons();
         loadStorage();
+        if (!isStudentMode && new URLSearchParams(location.search).get('mode') === 'teacher') {
+          document.getElementById('btn-open-teacher').click();
+        }
+        document.getElementById('btn-open-teacher').classList.toggle('hidden', isStudentMode);
         updateSavedBadge();
         renderPart1();
         renderPart2();

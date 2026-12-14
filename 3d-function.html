@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>สื่อการสอน 3 มิติ เรื่องความสัมพันธ์และฟังก์ชัน (3D Function Studio)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -177,65 +177,40 @@
       border: 1px solid var(--border);
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/studio.css">
+  <script src="assets/canvas.js"></script>
 </head>
-<body class="h-screen w-screen flex flex-col overflow-hidden">
+<body class="kdm studio h-screen w-screen flex flex-col overflow-hidden">
 
-  <!-- Top Navigation Bar (Clean, Single-Line, Classroom-Ready) -->
-  <header class="shrink-0 h-14 sm:h-16 px-3 sm:px-5 panel-glass border-x-0 border-t-0 flex items-center justify-between gap-2 z-30">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-md shrink-0">
-        <i data-lucide="axis-3d" class="w-5 h-5"></i>
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">ฟังก์ชัน 3 มิติ (สสวท.)</h1>
-        <p class="text-[11px] text-sec hidden sm:block truncate">สื่อการสอนโต้ตอบ • ความสัมพันธ์และฟังก์ชัน</p>
-      </div>
-    </div>
-
-    <!-- 3 Segmented Learning Modes -->
-    <nav class="flex items-center p-1 rounded-2xl sub-card gap-1" aria-label="เลือกโหมดการเรียนรู้">
-      <button id="tab-graph" data-mode="graph" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
-        <span class="w-5 h-5 rounded-full bg-white/20 text-[11px] flex items-center justify-center font-bold">1</span>
-        <span class="hidden md:inline">กราฟ &amp; เส้นแนวดิ่ง</span>
-        <span class="md:hidden">กราฟ</span>
-      </button>
-      <button id="tab-mapping" data-mode="mapping" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600">
-        <span class="w-5 h-5 rounded-full bg-indigo-500/15 text-[11px] flex items-center justify-center font-bold">2</span>
-        <span class="hidden md:inline">แผนภาพ f : A → B</span>
-        <span class="md:hidden">แผนภาพ</span>
-      </button>
-      <button id="tab-surface" data-mode="surface" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600">
-        <span class="w-5 h-5 rounded-full bg-indigo-500/15 text-[11px] flex items-center justify-center font-bold">3</span>
-        <span class="hidden md:inline">พื้นผิว z = f(x, y)</span>
-        <span class="md:hidden">พื้นผิว 3D</span>
-      </button>
+  <header class="studio-header">
+    <a class="brand" href="index.html" aria-label="KRU DO MATH กลับหน้าแรก"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a>
+    <nav aria-label="เลือกโหมดการเรียนรู้">
+      <button id="tab-graph" data-mode="graph" class="mode-tab"><svg class="i line" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M2 18l6-11 7 8 7-11M2 17v2M8 6v2m7 6v2m7-13v2"/></svg>กราฟ</button>
+      <button id="tab-mapping" data-mode="mapping" class="mode-tab"><svg class="i nodes" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M14 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M21 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M6 16l5-9m2 0 5 9M7 18h10"/></svg>แผนภาพ</button>
+      <button id="tab-surface" data-mode="surface" class="mode-tab"><svg class="i cube" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M12 2l9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg>พื้นผิว 3 มิติ</button>
     </nav>
-
-    <!-- Right Utilities -->
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button id="btn-theme" title="สลับโหมดสว่าง / โหมดมืด" class="btn-press px-2.5 py-2 rounded-xl sub-card text-xs font-semibold flex items-center gap-1.5 hover:border-indigo-400">
-        <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i>
-        <span class="hidden lg:inline">โหมดมืด</span>
-      </button>
-      <button id="btn-drawer" title="พับ/เปิดแผงควบคุม" class="btn-press px-2.5 py-2 rounded-xl sub-card text-xs font-semibold flex items-center gap-1.5 hover:border-indigo-400">
-        <i data-lucide="panel-right-close" class="w-4 h-4"></i>
-        <span class="hidden xl:inline">แผงควบคุม</span>
+    <div class="studio-tools">
+      <button class="theme" type="button" aria-label="สลับโหมดแสง"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+      <button id="btn-drawer" aria-label="แผงควบคุม" aria-expanded="true" aria-controls="control-drawer" title="พับหรือเปิดแผงควบคุม">
+        <i data-lucide="panel-right-close"></i><span>แผงควบคุม</span>
       </button>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <div class="flex-1 flex flex-col lg:flex-row relative overflow-hidden">
+  <div class="workspace">
 
     <!-- 3D Viewport Area -->
-    <main class="flex-1 relative overflow-hidden">
+    <main class="scene">
       <div id="viewport-wrap">
         <div id="webgl-layer"></div>
         <div id="css2d-layer"></div>
       </div>
 
       <!-- Top-Left Real-Time KaTeX HUD (Temporal Contiguity) -->
-      <div class="absolute top-3.5 left-3.5 right-3.5 sm:right-auto max-w-md pointer-events-none z-10">
+      <div class="equations">
         <div class="panel-glass rounded-2xl px-4 py-3 space-y-1.5">
           <div class="flex items-center justify-between gap-3">
             <span id="hud-mode-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600 dark:text-indigo-300">
@@ -251,7 +226,7 @@
       </div>
 
       <!-- Bottom-Left Camera Controls (Orbit / Front / Top / Side / Reset) -->
-      <div class="absolute bottom-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5">
+      <div class="views" aria-label="มุมมองกราฟ" role="group">
         <button data-cam="iso" class="cam-btn btn-press panel-glass px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:border-indigo-400">
           <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-500"></i> 3 มิติ
         </button>
@@ -276,15 +251,16 @@
       </div>
 
       <!-- Toast -->
-      <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+      <div role="status" id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
         แจ้งเตือน
       </div>
     </main>
 
     <!-- Collapsible Right Control Sidebar -->
-    <aside id="control-drawer" class="w-full lg:w-[355px] xl:w-[380px] max-h-[44vh] lg:max-h-none lg:h-full shrink-0 panel-glass border-y-0 border-r-0 flex flex-col z-20 overflow-hidden transition-all duration-200">
+    <aside id="control-drawer" aria-label="แผงควบคุม" class="w-full lg:w-[355px] xl:w-[380px] max-h-[44vh] lg:max-h-none lg:h-full shrink-0 panel-glass border-y-0 border-r-0 flex flex-col z-20 overflow-hidden transition-all duration-200">
       <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
 
+        <h2 class="drawer-title"><i data-lucide="sliders-horizontal"></i>แผงควบคุม</h2>
         <!-- ==================== MODE 1: 3D GRAPH & VERTICAL LINE TEST ==================== -->
         <section id="panel-graph" class="space-y-4">
           <!-- Step 1: Select Relation/Function -->
@@ -292,14 +268,14 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
-                <span class="text-xs font-bold">เลือกความสัมพันธ์หรือฟังก์ชัน</span>
+                <span class="text-xs font-bold">ชนิดของกราฟ</span>
               </div>
               <button id="btn-random-graph" class="btn-press text-[11px] font-bold text-amber-600 hover:text-amber-500 flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25">
-                <i data-lucide="shuffle" class="w-3 h-3"></i> สุ่มโจทย์ทาย
+                <i data-lucide="shuffle" class="w-3 h-3"></i> สุ่มโจทย์
               </button>
             </div>
 
-            <select id="graph-select" class="select-clean w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+            <select id="graph-select" aria-label="ชนิดของกราฟ" class="select-clean w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
               <optgroup label="เป็นฟังก์ชัน (Functions)">
                 <option value="parabola">ฟังก์ชันกำลังสอง: y = a(x - h)² + k</option>
                 <option value="linear">ฟังก์ชันเชิงเส้น: y = ax + k</option>
@@ -333,7 +309,7 @@
                 <span class="text-sec">เลื่อนค่า <span class="font-semibold text-amber-600">x₀</span> (หรือลากจุดส้มในฉาก 3D)</span>
                 <span id="val-x0" class="font-mono font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-lg">x₀ = 1.0</span>
               </div>
-              <input id="slider-x0" type="range" min="-4.5" max="4.5" step="0.1" value="1.0" class="w-full cursor-pointer" />
+              <input id="slider-x0" aria-label="ตำแหน่งเส้นแนวดิ่ง" type="range" min="-4.5" max="4.5" step="0.1" value="1.0" class="w-full cursor-pointer" />
             </div>
 
             <button id="btn-scan" class="btn-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
@@ -365,21 +341,21 @@
                   <span id="lbl-param-a" class="text-sec">สัมประสิทธิ์นำ a</span>
                   <span id="val-a" class="font-mono font-bold text-indigo-600">0.5</span>
                 </div>
-                <input id="slider-a" type="range" min="-2" max="2" step="0.1" value="0.5" class="w-full cursor-pointer" />
+                <input id="slider-a" aria-label="ปรับค่า a หรือรัศมี" type="range" min="-2" max="2" step="0.1" value="0.5" class="w-full cursor-pointer" />
               </div>
               <div>
                 <div class="flex justify-between text-xs mb-0.5">
                   <span class="text-sec">เลื่อนขนานแกน X (h)</span>
                   <span id="val-h" class="font-mono font-bold text-indigo-600">0.0</span>
                 </div>
-                <input id="slider-h" type="range" min="-3" max="3" step="0.5" value="0" class="w-full cursor-pointer" />
+                <input id="slider-h" aria-label="ปรับค่า h" type="range" min="-3" max="3" step="0.5" value="0" class="w-full cursor-pointer" />
               </div>
               <div>
                 <div class="flex justify-between text-xs mb-0.5">
                   <span class="text-sec">เลื่อนขนานแกน Y (k)</span>
                   <span id="val-k" class="font-mono font-bold text-indigo-600">-1.0</span>
                 </div>
-                <input id="slider-k" type="range" min="-3" max="3" step="0.5" value="-1" class="w-full cursor-pointer" />
+                <input id="slider-k" aria-label="ปรับค่า k" type="range" min="-3" max="3" step="0.5" value="-1" class="w-full cursor-pointer" />
               </div>
             </div>
           </div>
@@ -442,14 +418,14 @@
               คลิกทรงกลมในเซต A แล้วคลิกเซต B ในฉาก 3 มิติได้โดยตรง หรือเลือกด้านล่าง
             </p>
             <div class="flex items-center gap-1.5">
-              <select id="sel-a" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              <select id="sel-a" aria-label="สมาชิกเซต A" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
                 <option value="0">A: 1</option>
                 <option value="1">A: 2</option>
                 <option value="2">A: 3</option>
                 <option value="3">A: 4</option>
               </select>
               <span class="text-sec font-bold">→</span>
-              <select id="sel-b" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
+              <select id="sel-b" aria-label="สมาชิกเซต B" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
                 <option value="0">B: a</option>
                 <option value="1">B: b</option>
                 <option value="2">B: c</option>
@@ -500,14 +476,14 @@
                 <span class="text-sec">พิกัด x₀</span>
                 <span id="val-sx" class="font-mono font-bold text-indigo-600">1.5</span>
               </div>
-              <input id="slider-sx" type="range" min="-3.8" max="3.8" step="0.1" value="1.5" class="w-full cursor-pointer" />
+              <input id="slider-sx" aria-label="พิกัด x" type="range" min="-3.8" max="3.8" step="0.1" value="1.5" class="w-full cursor-pointer" />
             </div>
             <div>
               <div class="flex justify-between text-xs mb-0.5">
                 <span class="text-sec">พิกัด y₀</span>
                 <span id="val-sy" class="font-mono font-bold text-indigo-600">1.0</span>
               </div>
-              <input id="slider-sy" type="range" min="-3.8" max="3.8" step="0.1" value="1.0" class="w-full cursor-pointer" />
+              <input id="slider-sy" aria-label="พิกัด y" type="range" min="-3.8" max="3.8" step="0.1" value="1.0" class="w-full cursor-pointer" />
             </div>
             <label class="flex items-center gap-2 text-xs font-medium pt-1 cursor-pointer">
               <input id="chk-wire" type="checkbox" class="rounded accent-indigo-600 w-4 h-4" />
@@ -584,9 +560,17 @@
       // =======================================================================
       const webglEl = document.getElementById('webgl-layer');
       const css2dEl = document.getElementById('css2d-layer');
+      if (!window.THREE) {
+        const message = document.createElement('p');
+        message.className = 'load-error';
+        message.textContent = 'โหลดเครื่องมือ 3 มิติไม่ได้ โปรดตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วเปิดหน้าใหม่';
+        webglEl.append(message);
+        return;
+      }
       const scene = new THREE.Scene();
 
-      let isDark = false;
+      let isDark = document.documentElement.dataset.theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
       function makeSkyTex(dark) {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
@@ -605,10 +589,10 @@
         ctx.fillRect(0, 0, 512, 512);
         return new THREE.CanvasTexture(c);
       }
-      scene.background = makeSkyTex(false);
+      scene.background = makeSkyTex(isDark);
 
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 160);
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      const renderer = createStudioRenderer();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       webglEl.appendChild(renderer.domElement);
 
@@ -661,10 +645,13 @@
       function updateCSS2DPins() {
         const w = webglEl.clientWidth || 1;
         const h = webglEl.clientHeight || 1;
+        const front = Math.abs(cam.theta) < 0.35 && Math.abs(cam.phi - Math.PI/2) < 0.35;
         for (let i = 0; i < cssPins.length; i++) {
           const p = cssPins[i];
           const groupVis = !p.group || isObjectVisible(p.group);
-          if (!p.visible || !groupVis) {
+          const tick = p.el.classList.contains('tick');
+          if (!p.visible || !groupVis || (tick && (!front ||
+              (p.el.classList.contains('odd') && (w < 450 || h < 330 || cam.radius > 18))))) {
             p.el.style.display = 'none';
             continue;
           }
@@ -673,8 +660,24 @@
             p.el.style.display = 'none';
             continue;
           }
-          const sx = (projVec.x * 0.5 + 0.5) * w;
-          const sy = (-projVec.y * 0.5 + 0.5) * h;
+          let sx = (projVec.x * 0.5 + 0.5) * w;
+          let sy = (-projVec.y * 0.5 + 0.5) * h;
+          if (p.el.classList.contains('tick-x')) {
+            sy += 18;
+            if (gState.showVLine && Math.abs(p.pos.x - gState.x0) < .2) {
+              p.el.style.display = 'none';
+              continue;
+            }
+          }
+          if (p.el.classList.contains('tick-y')) sx -= 18;
+          if (p.group === gVLineGroup) {
+            // Keep the point label clear of the orange drag handle on narrow screens.
+            const direction = sx > w - 138 ? -1 : 1;
+            sx = Math.min(w - 58, Math.max(58, sx + direction * 74));
+            const side = p.pos.y >= gState.k ? -1 : 1;
+            sy = Math.max(16, Math.min(h - 16, sy + side * 22));
+            if (front && Math.abs(sy - h/2) < 41) sy = h/2 + side * 41;
+          }
           p.el.style.display = 'block';
           p.el.style.transform = `translate(-50%, -50%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
         }
@@ -701,6 +704,7 @@
       }
 
       function setCameraView(view) {
+        document.querySelectorAll('.cam-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === view)));
         if (view === 'iso') {
           cam.tTheta = 0.52; cam.tPhi = 1.15; cam.tRadius = 14.2;
         } else if (view === 'front') {
@@ -716,10 +720,12 @@
         const w = webglEl.clientWidth || window.innerWidth;
         const h = webglEl.clientHeight || window.innerHeight;
         camera.aspect = w / Math.max(h, 1);
+        // Keep the same horizontal extent on a portrait screen.
+        camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(21)) / Math.min(1, camera.aspect)));
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       }
-      window.addEventListener('resize', handleResize);
+      new ResizeObserver(handleResize).observe(webglEl);
 
       // =======================================================================
       // 3. MODE GROUPS
@@ -790,7 +796,7 @@
 
         // Draggable Amber Handle on X-axis
         draggableXHandle = new THREE.Mesh(
-          new THREE.SphereGeometry(0.28, 24, 24),
+          new THREE.SphereGeometry(0.22, 24, 24),
           new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55, roughness: 0.2 })
         );
         draggableXHandle.position.set(gState.x0, 0, 0.08);
@@ -800,7 +806,12 @@
         // Axis KaTeX Pins
         createMathPin('X', new THREE.Vector3(6.65, 0, 0), 'pin-axis pin-cyan', gAxesGroup);
         createMathPin('Y', new THREE.Vector3(0, 6.65, 0), 'pin-axis pin-emerald', gAxesGroup);
-        createMathPin('O', new THREE.Vector3(-0.42, -0.42, 0), 'pin-axis', gAxesGroup);
+        for (let tick = -5; tick <= 5; tick++) {
+          if (!tick) continue;
+          const offset = tick % 2 === 0 ? 'tick' : 'tick odd';
+          createMathPin(String(tick), new THREE.Vector3(tick, 0, 0), offset + ' tick-x', gAxesGroup);
+          createMathPin(String(tick), new THREE.Vector3(0, tick, 0), offset + ' tick-y', gAxesGroup);
+        }
       }
 
       function getIntersections(xVal) {
@@ -808,29 +819,29 @@
         const hits = [];
         if (preset === 'parabola') {
           const y = a * Math.pow(xVal - h, 2) + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'linear') {
           const y = a * xVal + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'abs') {
           const y = a * Math.abs(xVal - h) + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'cubic') {
           const y = a * 0.25 * Math.pow(xVal - h, 3) + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'exp') {
           const y = a * Math.pow(2, xVal - h) + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'sine') {
           const y = a * 1.8 * Math.sin(xVal - h) + k;
-          if (Math.abs(y) <= 6.2) hits.push(y);
+          hits.push(y);
         } else if (preset === 'circle') {
           const r = Math.max(0.8, Math.abs(a) * 2.2 + 1.2);
           const dx = xVal - h;
           const rem = r * r - dx * dx;
-          if (rem >= 0) {
-            const root = Math.sqrt(rem);
-            if (root < 0.04) hits.push(k);
+          if (rem >= -1e-10) {
+            const root = Math.sqrt(Math.max(0, rem));
+            if (root < 1e-6) hits.push(k);
             else hits.push(k + root, k - root);
           }
         } else if (preset === 'side_parabola') {
@@ -838,11 +849,10 @@
           const rhs = (xVal - h) / coeff;
           if (rhs >= 0) {
             const root = Math.sqrt(rhs);
-            if (root < 0.04) hits.push(k);
+            if (root < 1e-6) hits.push(k);
             else {
               const y1 = k + root, y2 = k - root;
-              if (Math.abs(y1) <= 6.2) hits.push(y1);
-              if (Math.abs(y2) <= 6.2) hits.push(y2);
+              hits.push(y1, y2);
             }
           }
         }
@@ -883,14 +893,14 @@
         if (pts.length >= 2) {
           const curve = new THREE.CatmullRomCurve3(pts);
           const mat = new THREE.MeshStandardMaterial({
-            color: isFunc ? 0x4f46e5 : 0xe11d48,
-            emissive: isFunc ? 0x3730a3 : 0x9f1239,
+            color: isFunc ? 0x164fe3 : 0xe11d48,
+            emissive: isFunc ? 0x103fb3 : 0x9f1239,
             emissiveIntensity: isDark ? 0.55 : 0.2,
             roughness: 0.25,
             metalness: 0.2
           });
           gCurveGroup.add(new THREE.Mesh(
-            new THREE.TubeGeometry(curve, Math.max(48, pts.length * 2), 0.13, 16, preset === 'circle'),
+            new THREE.TubeGeometry(curve, Math.max(48, pts.length * 2), 0.072, 16, preset === 'circle'),
             mat
           ));
         }
@@ -898,7 +908,9 @@
         // Domain & Range KaTeX
         let domTex = 'D_f = \\mathbb{R}';
         let rngTex = 'R_f = \\mathbb{R}';
-        if (preset === 'parabola' || preset === 'abs') {
+        if (preset === 'cubic' && a === 0) {
+          rngTex = `R_f = \\{${k.toFixed(1)}\\}`;
+        } else if (preset === 'parabola' || preset === 'abs') {
           rngTex = a > 0 ? `R_f = [${k.toFixed(1)}, \\infty)` : (a < 0 ? `R_f = (-\\infty, ${k.toFixed(1)}]` : `R_f = \\{${k.toFixed(1)}\\}`);
         } else if (preset === 'linear') {
           rngTex = a === 0 ? `R_f = \\{${k.toFixed(1)}\\}` : 'R_f = \\mathbb{R}';
@@ -936,7 +948,7 @@
         const isFunc = (gState.preset !== 'circle' && gState.preset !== 'side_parabola');
 
         if (gState.showVLine) {
-          const col = isViolation ? 0xe11d48 : 0xf59e0b;
+          const col = 0xf58a0d;
           const vLine = new THREE.Mesh(
             new THREE.CylinderGeometry(0.04, 0.04, 12, 12),
             new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.65 })
@@ -952,12 +964,11 @@
           vPlane.position.set(x0, 0, 0);
           gVLineGroup.add(vPlane);
 
-          // Pin x0 label below handle
-          createMathPin(`x_0 = ${x0.toFixed(1)}`, new THREE.Vector3(x0, -0.68, 0.15), 'pin-amber', gVLineGroup);
-
           hits.forEach((yVal, idx) => {
+            // A clipped point still counts mathematically.
+            if (Math.abs(yVal) > 6.2) return;
             const dot = new THREE.Mesh(
-              new THREE.SphereGeometry(0.22, 20, 20),
+              new THREE.SphereGeometry(0.16, 20, 20),
               new THREE.MeshStandardMaterial({
                 color: isViolation ? 0xe11d48 : 0x059669,
                 emissive: isViolation ? 0xbe123c : 0x047857,
@@ -985,7 +996,7 @@
               : `P_${idx + 1}(${x0.toFixed(1)},\\, ${yVal.toFixed(2)})`;
             createMathPin(
               lblTex,
-              new THREE.Vector3(x0 + (x0 > 2.6 ? -1.4 : 1.4), yVal + (idx === 0 ? 0.5 : -0.55), 0.18),
+              new THREE.Vector3(x0, yVal, 0.05),
               isViolation ? 'pin-rose' : 'pin-emerald',
               gVLineGroup
             );
@@ -1007,7 +1018,7 @@
         } else if (!isFunc) {
           box.className = 'rounded-xl p-2.5 border text-xs bg-amber-500/10 border-amber-500/40';
           title.className = 'text-amber-600';
-          title.textContent = 'เลื่อนเส้น x₀ เข้าสู่ช่วงโดเมน D_r';
+          title.textContent = hits.length ? 'ลองขยับเส้นเพื่อหาจุดตัดอื่น' : 'เลื่อนเส้น x₀ เข้าสู่ช่วงโดเมน D_r';
           count.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600';
         } else {
           box.className = 'rounded-xl p-2.5 border text-xs bg-emerald-500/10 border-emerald-500/35';
@@ -1016,6 +1027,7 @@
           count.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600';
         }
 
+        if (hits.some(y => Math.abs(y) > 6)) count.textContent += ' · นอกกรอบ';
         if (hits.length > 0) {
           const coordTex = hits.map((y) => `(${x0.toFixed(1)},\\, ${y.toFixed(2)})`).join(',\\; ');
           renderMath(ptsEl, `\\text{จุดตัด: } ${coordTex}`);
@@ -1145,7 +1157,7 @@
 
           const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
           const bad = outCnt[a] > 1;
-          const col = bad ? 0xe11d48 : 0x4f46e5;
+          const col = bad ? 0xe11d48 : 0x164fe3;
 
           mEdgesGroup.add(new THREE.Mesh(
             new THREE.TubeGeometry(curve, 28, 0.075, 12, false),
@@ -1288,7 +1300,7 @@
           pos.setY(i, zVal);
 
           const t = (zVal + 2.6) / 6.0;
-          c.setHSL(0.68 - Math.max(0, Math.min(1, t)) * 0.52, 0.82, isDark ? 0.56 : 0.5);
+          c.setHSL(0.65 - Math.max(0, Math.min(1, t)) * 0.16, 0.82, isDark ? 0.56 : 0.5);
           cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
         }
         geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
@@ -1332,7 +1344,7 @@
 
         // Surface Point Sphere
         const topDot = new THREE.Mesh(
-          new THREE.SphereGeometry(0.22, 20, 20),
+          new THREE.SphereGeometry(0.16, 20, 20),
           new THREE.MeshStandardMaterial({ color: 0x059669, emissive: 0x10b981, emissiveIntensity: 0.7 })
         );
         topDot.position.set(x, z, y);
@@ -1352,7 +1364,7 @@
         const evalEl = document.getElementById('hud-eval');
 
         if (currentMode === 'graph') {
-          tag.textContent = 'กราฟความสัมพันธ์ & เส้นตรงขนานแกน Y';
+          tag.textContent = 'การทดสอบด้วยเส้นแนวดิ่ง';
           const { preset, a, h, k, x0 } = gState;
           const isFunc = (preset !== 'circle' && preset !== 'side_parabola');
           pill.textContent = isFunc ? 'เป็นฟังก์ชัน ✓' : 'ไม่เป็นฟังก์ชัน ✗';
@@ -1381,6 +1393,8 @@
           const hits = getIntersections(x0);
           if (hits.length === 1 && isFunc) {
             renderMath(evalEl, `\\text{แทนค่า } x_0 = ${x0.toFixed(1)} \\implies f(${x0.toFixed(1)}) = ${hits[0].toFixed(2)}`);
+          } else if (hits.length === 1) {
+            renderMath(evalEl, `x_0 = ${x0.toFixed(1)} \\implies y = ${hits[0].toFixed(2)}`);
           } else if (hits.length > 1) {
             renderMath(evalEl, `x_0 = ${x0.toFixed(1)} \\implies y \\in \\{${hits.map((v) => v.toFixed(2)).join(',\\, ')}\\}`);
           } else {
@@ -1454,6 +1468,7 @@
           }
         }
         pointerMode = 'orbit';
+        document.querySelectorAll('.cam-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
       });
 
       window.addEventListener('pointermove', (e) => {
@@ -1540,6 +1555,7 @@
       // =======================================================================
       function switchMode(mode) {
         currentMode = mode;
+        document.querySelectorAll('.cam-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
         graphGroup.visible = (mode === 'graph');
         mappingGroup.visible = (mode === 'mapping');
         surfaceGroup.visible = (mode === 'surface');
@@ -1550,14 +1566,12 @@
 
         document.querySelectorAll('.mode-tab').forEach((btn) => {
           const active = btn.dataset.mode === mode;
-          btn.className = active
-            ? 'mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm'
-            : 'mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600';
+          btn.setAttribute('aria-pressed', String(active));
         });
 
         const hintText = document.getElementById('drag-hint-text');
         if (mode === 'graph') {
-          cam.tTheta = 0.24; cam.tPhi = 1.4; cam.tRadius = 14.2;
+          setCameraView('front');
           hintText.textContent = 'ลากจุดสีส้มบนแกน X ได้โดยตรง • ลากพื้นหลังเพื่อหมุน 360°';
           rebuildGraphCurve();
         } else if (mode === 'mapping') {
@@ -1577,30 +1591,29 @@
       document.getElementById('btn-reset-cam').addEventListener('click', () => switchMode(currentMode));
 
       // Light / Dark Mode Toggle
-      document.getElementById('btn-theme').addEventListener('click', (e) => {
-        isDark = !isDark;
+      document.addEventListener('kdm-theme', () => {
+        isDark = document.documentElement.dataset.theme === 'dark';
         document.body.classList.toggle('dark-mode', isDark);
+        scene.background.dispose();
         scene.background = makeSkyTex(isDark);
         buildGraphAxes();
+        draggableXHandle.visible = gState.showVLine;
         buildSurfaceStatic();
         if (currentMode === 'graph') rebuildGraphCurve();
         if (currentMode === 'surface') rebuildSurfaceMesh();
-        e.currentTarget.innerHTML = isDark
-          ? '<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i><span class="hidden lg:inline">โหมดสว่าง</span>'
-          : '<i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i><span class="hidden lg:inline">โหมดมืด</span>';
-        if (window.lucide) lucide.createIcons();
       });
 
       // Collapsible Drawer Toggle
       let drawerOpen = true;
       document.getElementById('btn-drawer').addEventListener('click', (e) => {
         drawerOpen = !drawerOpen;
+        e.currentTarget.setAttribute('aria-expanded', String(drawerOpen));
         document.getElementById('control-drawer').classList.toggle('hidden', !drawerOpen);
         e.currentTarget.innerHTML = drawerOpen
-          ? '<i data-lucide="panel-right-close" class="w-4 h-4"></i><span class="hidden xl:inline">แผงควบคุม</span>'
-          : '<i data-lucide="panel-right-open" class="w-4 h-4 text-indigo-600"></i><span class="hidden xl:inline">เปิดแผง</span>';
+          ? '<i data-lucide="panel-right-close" class="w-4 h-4"></i><span>แผงควบคุม</span>'
+          : '<i data-lucide="panel-right-open" class="w-4 h-4 text-indigo-600"></i><span>เปิดแผง</span>';
         if (window.lucide) lucide.createIcons();
-        setTimeout(handleResize, 60);
+
       });
 
       // Mode 1 Events
