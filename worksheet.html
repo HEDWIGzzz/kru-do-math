@@ -4,10 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ใบงานออนไลน์ ม.4 เรื่อง กราฟของฟังก์ชัน (กราฟใดเป็นฟังก์ชัน?)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/layout.css">
+  <script src="assets/icons.js"></script>
   <style>
     :root {
       --bg-page: #f4f7fb;
@@ -617,7 +615,7 @@
           },
           intersections: (x) => {
             const y = 0.7 * x + 0.5;
-            return Math.abs(y) <= 3.5 ? [y] : [];
+            return [y];
           },
           explain: 'เป็นฟังก์ชัน เพราะไม่ว่าจะลากเส้นตรงขนานแกน Y ที่ตำแหน่ง x ใดๆ เส้นตรงจะตัดกราฟเพียง 1 จุดเสมอ (ค่า x 1 ค่า ให้ค่า y เพียง 1 ค่า)'
         },
@@ -637,7 +635,7 @@
             const rem = 6.25 - x * x;
             if (rem < 0) return [];
             const r = Math.sqrt(rem);
-            return r < 0.05 ? [0] : [r, -r];
+            return r === 0 ? [0] : [r, -r];
           },
           explain: 'ไม่เป็นฟังก์ชัน เพราะเมื่อลากเส้นตรงขนานแกน Y ในช่วง -2.5 < x < 2.5 (เช่น x = 1) เส้นตรงจะตัดกราฟวงกลม 2 จุด ทำให้ค่า x หนึ่งค่าจับคู่กับค่า y ถึง 2 ค่า'
         },
@@ -649,12 +647,12 @@
           defaultX: 1.5,
           drawSvg: () => {
             const pts = [];
-            for (let x = -3.4; x <= 3.45; x += 0.1) pts.push([x, 0.45 * x * x - 1.8]);
+            for (let x = -3.5; x <= 3.55; x += 0.1) pts.push([x, 0.45 * x * x - 1.8]);
             return `<path d="${buildPolylinePath(pts)}" fill="none" stroke="#164fe3" stroke-width="3" stroke-linecap="round" />`;
           },
           intersections: (x) => {
             const y = 0.45 * x * x - 1.8;
-            return Math.abs(y) <= 3.55 ? [y] : [];
+            return [y];
           },
           explain: 'เป็นฟังก์ชัน เพราะเส้นตรงขนานแกน Y ตัดกราฟไม่เกิน 1 จุดทุกตำแหน่ง (แม้ x = -2 และ x = 2 จะให้ค่า y เท่ากัน แต่สมาชิกตัวหน้าไม่ได้ซ้ำ จึงยังเป็นฟังก์ชัน)'
         },
@@ -666,7 +664,7 @@
           defaultX: 0.5,
           drawSvg: () => {
             const pts = [];
-            for (let y = -3.3; y <= 3.35; y += 0.1) {
+            for (let y = -3.5; y <= 3.55; y += 0.1) {
               const x = 0.5 * y * y - 2;
               if (x <= 4.3) pts.push([x, y]);
             }
@@ -676,8 +674,8 @@
             const rhs = (x + 2) / 0.5;
             if (rhs < 0) return [];
             const r = Math.sqrt(rhs);
-            if (r < 0.05) return [0];
-            return [r, -r].filter((y) => Math.abs(y) <= 3.5);
+            if (r === 0) return [0];
+            return [r, -r];
           },
           explain: 'ไม่เป็นฟังก์ชัน เพราะเมื่อลากเส้นตรงขนานแกน Y ที่ตำแหน่ง x > -2 (เช่น x = 0.5) เส้นตรงจะตัดกราฟ 2 จุด'
         },
@@ -693,7 +691,7 @@
           },
           intersections: (x) => {
             const y = Math.abs(x) - 1.5;
-            return Math.abs(y) <= 3.5 ? [y] : [];
+            return [y];
           },
           explain: 'เป็นฟังก์ชัน เพราะทุกค่าของ x บนแกน X เส้นตรงขนานแกน Y จะตัดกราฟรูปตัว V เพียง 1 จุดเท่านั้น'
         },
@@ -708,7 +706,7 @@
             return `<line x1="${sx}" y1="12" x2="${sx}" y2="${SVG_H - 12}" stroke="#164fe3" stroke-width="3.2" stroke-linecap="round" />`;
           },
           intersections: (x) => {
-            return Math.abs(x - 2) < 0.12 ? [-2.5, -1.2, 0, 1.2, 2.5] : [];
+            return x === 2 ? [-2.5, -1.2, 0, 1.2, 2.5] : [];
           },
           explain: 'ไม่เป็นฟังก์ชัน เพราะที่ตำแหน่ง x = 2 เส้นตรงขนานแกน Y จะทับกับกราฟ ทำให้มีจุดตัดมากมายเป็นอนันต์จุด (x = 2 จับคู่กับ y ทุกจำนวนจริง)'
         },
@@ -733,7 +731,7 @@
           },
           intersections: (x) => {
             if (x < -4 || x > 4) return [];
-            if (x <= 1.04) return [1.5]; // at x=1 only solid dot counts!
+            if (x <= 1) return [1.5]; // at x=1 only solid dot counts!
             return [-1.2];
           },
           explain: 'เป็นฟังก์ชัน! ที่ตำแหน่ง x = 1 จุด (1, 1.5) เป็นจุดทึบ (อยู่ในกราฟ) ส่วนจุด (1, -1.2) เป็นจุดโปร่ง (ไม่อยู่ในกราฟ) ดังนั้นเส้นตรง x = 1 ตัดกราฟจริงเพียง 1 จุดเท่านั้น'
@@ -754,7 +752,7 @@
             const rem = 1 - (x * x) / (3.5 * 3.5);
             if (rem < 0) return [];
             const y = 2 * Math.sqrt(rem);
-            return y < 0.05 ? [0] : [y, -y];
+            return y === 0 ? [0] : [y, -y];
           },
           explain: 'ไม่เป็นฟังก์ชัน เพราะเมื่อลากเส้นตรงขนานแกน Y ในช่วง -3.5 < x < 3.5 (เช่น x = 0) เส้นตรงจะตัดกราฟวงรี 2 จุด'
         }
@@ -950,7 +948,11 @@
         refreshExpirationState();
         if (isSubmitted) return false;
         if (invalidLink) {showToast('กรุณาขอลิงก์ใหม่จากครู');return false;}
-        if (isExpired && isStudentMode) {showToast('ปิดรับคำตอบแล้ว');return false;}
+        if (isExpired) {showToast('ปิดรับคำตอบแล้ว');return false;}
+        if (scriptUrl && navigator.onLine === false) {
+          showToast('ยังออฟไลน์อยู่ เชื่อมต่ออินเทอร์เน็ตแล้วกดส่งอีกครั้ง คำตอบยังอยู่ในหน้านี้');
+          return false;
+        }
         const first = questions.find(q => !userAnswers[q.id]);
         if (first) {
           showToast('ยังไม่ได้ตอบข้อ ' + first.id);
@@ -1085,7 +1087,7 @@
               ? `ปิดรับคำตอบเมื่อ ${deadlineStr}`
               : `เลยกำหนดส่ง (${deadlineStr}) แล้ว — นักเรียนจะไม่สามารถส่งคำตอบได้ (ครูสามารถแก้ไขเวลาใหม่ได้)`;
           }
-          setWorksheetLocked(isStudentMode);
+          setWorksheetLocked(true);
         } else {
           isExpired = false;
           if (cdEl) cdEl.textContent = formatRemaining(diff);
@@ -1260,14 +1262,9 @@
 
       function renderMath(el, tex) {
         if (!el) return;
-        if (window.katex) {
-          try {
-            window.katex.render(tex, el, { throwOnError: false });
-            return;
-          } catch (e) {}
-        }
+        // Only the fixed worksheet equations use this small offline formatter.
         el.innerHTML = String(tex)
-          .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+          .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '<span class="fraction"><span>$1</span><span>$2</span></span>')
           .replace(/\\mathbb\{R\}/g, 'ℝ')
           .replace(/\\text\{([^}]*)\}/g, '$1')
           .replace(/\\times/g, '×')
@@ -1328,12 +1325,14 @@
         lineEl.setAttribute('x2', sx);
         lineEl.setAttribute('stroke', lineColor);
 
-        dotsGroup.innerHTML = hits.map((y) => {
+        const visibleHits = hits.filter(y => y >= Y_MIN && y <= Y_MAX);
+        dotsGroup.innerHTML = visibleHits.map((y) => {
           const sy = toSvgY(y).toFixed(1);
           return `<circle cx="${sx}" cy="${sy}" r="5.5" fill="${isMulti ? '#e11d48' : '#10b981'}" stroke="#ffffff" stroke-width="2" />`;
         }).join('');
 
         valEl.textContent = `x = ${xVal.toFixed(1)}`;
+        const slider = $('vslider-' + q.id);
         if (q.id === 6 && hits.length > 1) {
           badgeEl.textContent = 'ตัดเป็นอนันต์จุด';
           badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
@@ -1341,12 +1340,13 @@
           badgeEl.textContent = `ตัด ${hits.length} จุด`;
           badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
         } else if (hits.length === 1) {
-          badgeEl.textContent = 'ตัด 1 จุด';
+          badgeEl.textContent = visibleHits.length ? 'ตัด 1 จุด' : 'ตัด 1 จุด นอกกรอบ';
           badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
         } else {
           badgeEl.textContent = 'ตัด 0 จุด';
           badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
         }
+        slider.setAttribute('aria-valuetext', valEl.textContent + ' · ' + badgeEl.textContent);
       }
 
       function renderPart1() {
@@ -1575,7 +1575,7 @@
           if (scriptUrl) {
             syncEl.textContent = info + ' · กำลังส่งคะแนน';
             fetch(scriptUrl, {
-              method: 'POST', mode: 'no-cors', referrerPolicy: 'no-referrer',
+              method: 'POST', mode: 'no-cors', referrerPolicy: 'no-referrer', keepalive:true,
               headers: {'Content-Type': 'text/plain;charset=utf-8'},
               body: JSON.stringify(record)
             }).then(() => {
@@ -1727,7 +1727,11 @@
         body.querySelector('.brand').removeAttribute('href');
         body.querySelector('.brand').setAttribute('aria-label', 'KRU DO MATH');
         body.querySelector('#btn-open-teacher').classList.add('hidden');
-        head.querySelector('script[src="assets/theme.js"]').remove();
+        head.querySelectorAll('script[src]').forEach(script => script.remove());
+        if (window.KruIcons) {
+          KruIcons.render(body);
+          head.append(document.createComment(KruIcons.license));
+        }
         // The downloaded student file must not depend on any relative asset URL.
         for (const link of head.querySelectorAll('link[href^="assets/"]')) {
           const style = document.createElement('style');
@@ -1735,7 +1739,10 @@
             const sheet = document.querySelector('link[href="' + link.getAttribute('href') + '"]').sheet;
             style.textContent = [...sheet.cssRules].filter(rule => rule.type !== CSSRule.FONT_FACE_RULE)
               .map(rule => rule.cssText).join('\n');
-          } catch { /* Keep the base inline worksheet layout when opened from file://. */ }
+          } catch {
+            showToast('สร้างไฟล์ไม่ได้ กรุณาเปิดหน้าครูจากเว็บแล้วลองใหม่');
+            return;
+          }
           link.replaceWith(style);
         }
         const docHtml = '<!DOCTYPE html>\n' + page.outerHTML;
@@ -1753,7 +1760,7 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('ดาวน์โหลดใบงานสำหรับนักเรียนแล้ว');
       });
 
@@ -1807,8 +1814,8 @@
       }
 
 
-      window.addEventListener('load', () => {
-        if (window.lucide) lucide.createIcons();
+      document.addEventListener('DOMContentLoaded', () => {
+        window.KruIcons?.render();
         loadStorage();
         buildNavigator();
         if (!isStudentMode && new URLSearchParams(location.search).get('mode') === 'teacher') {
