@@ -46,10 +46,86 @@ const LibraryUI = (() => {
   for (const e of document.querySelectorAll('[data-icon]')) {
     e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon));
   }
+  const grades = [];
   for (let g=0; g<=6; g++) {
-    $('grades').insertAdjacentHTML('beforeend','<button class="chip" data-grade="'+g+'">'+(g?'ม.'+g:'ทั้งหมด')+'</button>');
+    const b = document.createElement('button');
+    b.dataset.grade=g;
+    b.className='chip';
+    b.disabled=true;
+    b.textContent=g?'ม.'+g:'ทั้งหมด';
+    $('grades').append(b);
+    grades.push(b);
   }
   KruIcons.render();
+
+  function syncFilters() {
+    const count=['term','course','order'].filter(k=>+$(k).value).length;
+    $('active-count').textContent=count;
+    $('active-count').hidden=!count;
+    if (!catalog) return;
+    const totals=Catalog.gradeCounts(catalog,tab);
+    grades.forEach((btn,g)=>{
+      const title=g?'ม.'+g:'ทั้งหมด';
+      btn.disabled=!!g && !totals[g];
+      btn.innerHTML=btn.disabled ? title+' <small>เร็ว ๆ นี้</small>' : title+' <span>('+totals[g]+')</span>';
+      btn.title=title+' · '+totals[g]+' ชุดการเรียนรู้';
+      press(btn,g===grade);
+    });
+    // Leave the share links clean. Only internal navigation carries the public filter values.
+    const from=new URLSearchParams();
+    const params=new URLSearchParams(location.search);
+    for (const key of ['grade','tab','term','course','order']) {
+      if (params.has(key)) from.set(key,params.get(key));
+    }
+    const fragment=from.toString() ? '#library?'+from.toString() : '';
+    for (const a of document.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"]')) {
+      const path=a.getAttribute('href').split('#')[0];
+      a.setAttribute('href',path+fragment);
+    }
+  }
+
+  function toggleFilters(open) {
+    $('more').setAttribute('aria-expanded',String(open));
+    $('advanced').hidden=!open;
+  }
+  $('more').onclick=()=>toggleFilters($('advanced').hidden);
+  $('clear').onclick=()=>{
+    for (const k of ['term','course','order']) $(k).value='0';
+    render();
+  };
+  $('advanced').onkeydown=e=>{
+    if (e.key==='Escape') {toggleFilters(false);$('more').focus();}
+  };
+
+  let timer;
+  function toast(message) {
+    const el=$('toast');
+    ($('pop').open ? $('pop') : document.body).append(el);
+    el.textContent=message;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{el.textContent=''},2600);
+  }
+  $('done').onclick=()=>$('manual').close();
+  async function copy(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('คัดลอกลิงก์แล้ว');
+    } catch {
+      $('manual-url').value=url;
+      $('manual').showModal();
+      $('manual-url').select();
+      let copied=false;
+      try {copied=document.execCommand('copy')} catch {}
+      if (copied) {
+        $('manual').close();
+        toast('คัดลอกลิงก์แล้ว');
+      }
+    }
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('button[data-copy]');
+    if (btn) copy(btn.dataset.copy);
+  });
 
   function modal(path,title,body) {
     $('path').textContent = path;
@@ -58,6 +134,7 @@ const LibraryUI = (() => {
     if (!$('pop').open) $('pop').showModal();
     $('pop').scrollTop=0;
     $('close').focus();
+    syncFilters();
   }
   $('close').onclick = ()=>$('pop').close();
 
@@ -70,26 +147,49 @@ const LibraryUI = (() => {
       '</g></svg><span class="tag">ม.'+s.grade+'</span></div>';
   }
   const symbol = r => Catalog.kind(r)===1 ? 'monitor-play':'file-text';
+  function copyButton(s,r,compact=false) {
+    const address=Catalog.shareURL(location.href,s,r);
+    const title='คัดลอกลิงก์ '+(r||s).name;
+    return '<button type="button" class="copy-link'+(compact?' compact':'')+'" data-copy="'+esc(address)+
+      '" aria-label="'+esc(title)+'" title="'+esc(title)+'">'+icon('copy')+'<span>คัดลอกลิงก์</span></button>';
+  }
+  function badge(r) {
+    return r?.badge ? '<span class="badge">'+esc(r.badge)+'</span>' : '';
+  }
   function resources(s) {
-    return s.resources.map(r=>'<a class="resource" href="'+esc(r.url)+'" rel="noopener noreferrer">'+
-      '<span class="type'+Catalog.kind(r)+'">'+icon(symbol(r))+'</span><span><small>'+esc(r.type)+'</small>'+
-      esc(r.name)+'</span>'+icon('arrow-right')+'</a>').join('');
+    return s.resources.map(r=>'<div class="resource-row"><a class="resource" href="'+esc(r.url)+'" rel="noopener noreferrer">'+
+      '<span class="type'+Catalog.kind(r)+'">'+icon(symbol(r))+'</span><div class="resource-copy">'+
+      '<b>'+esc(r.name)+'</b>'+badge(r)+(r.description?'<small>'+esc(r.description)+'</small>':'<small>'+esc(r.type)+'</small>')+
+      '</div>'+icon('arrow-right')+'</a>'+copyButton(s,r,true)+'</div>').join('');
   }
   function card({s,r}) {
-    const exercises = s.resources.filter(r=>Catalog.kind(r)===2).length;
-    const title = r ? '<a class="title" href="'+esc(r.url)+'" rel="noopener noreferrer">'+esc(r.name)+'</a>' :
+    const exercises=s.resources.filter(r=>Catalog.kind(r)===2).length;
+    const title=r ? '<a class="title" href="'+esc(r.url)+'" rel="noopener noreferrer">'+esc(r.name)+'</a>' :
       '<button class="title" data-open="'+s.id+'">'+esc(s.name)+'</button>';
-    const details = r ? '<span>'+icon(symbol(r))+esc(s.name)+'</span>' :
+    const details=r ? '<span>'+icon(symbol(r))+esc(s.name)+'</span>' :
       '<span>'+icon('monitor-play')+(s.resources.length-exercises)+' สื่อ</span><span>'+icon('file-text')+exercises+' ใบงาน</span>';
+    const desc=(r||s).description;
     return '<article class="card">'+poster(s,r)+
       '<button class="save" title="บันทึกทั้งชุด" data-save="'+s.id+'" aria-label="บันทึกชุด '+esc(s.name)+'" aria-pressed="'+saved.has(s.id)+'">'+icon('bookmark')+'</button>'+
       '<div class="detail"><div class="meta">เทอม '+s.term+' · '+Catalog.subject(s)+(r?' · '+esc(r.type):'')+'</div>'+
-      '<h3>'+title+'</h3><div class="numbers">'+details+icon('arrow-right')+'</div></div></article>';
+      '<h3>'+title+'</h3>'+badge(r)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
+      '<div class="numbers">'+details+copyButton(s,r)+'</div></div></article>';
   }
+
+  function openSet(s) {
+    modal(Catalog.path(s),s.name,'<div class="stack">'+resources(s)+'</div>'+copyButton(s,null));
+  }
+  $('pop').addEventListener('close',()=>{
+    const url=new URL(location.href);
+    if (url.searchParams.has('set')) {
+      url.searchParams.delete('set');
+      history.replaceState(history.state,'',url);
+    }
+  });
 
   function render() {
     remember();
-    document.querySelectorAll('[data-grade]').forEach(b=>press(b,+b.dataset.grade===grade));
+
     document.querySelectorAll('[data-kind]').forEach(b=>press(b,+b.dataset.kind===tab));
     press($('tiles'),!list); press($('rows'),list); press($('saved'),only);
     if (!catalog) return;
@@ -111,9 +211,11 @@ const LibraryUI = (() => {
     }
     $('grid').innerHTML=html;
     KruIcons.render($('grid'));
+    syncFilters();
   }
 
   function reset() {
+    toggleFilters(false);
     tab=grade=0; only=false; $('q').value='';
     for (const id of ['term','course','order']) $(id).value='0';
     render();
@@ -124,7 +226,7 @@ const LibraryUI = (() => {
     if (b.id==='reset') {reset(); $('q').focus();return;}
     if (b.dataset.open) {
       const s=catalog.find(t=>t.id===b.dataset.open);
-      modal(Catalog.path(s),s.name,'<div class="stack">'+resources(s)+'</div>');
+      openSet(s);
     }
     const id=b.dataset.save;
     if (id) {
@@ -142,7 +244,12 @@ const LibraryUI = (() => {
   for (const id of ['term','course','order']) $(id).onchange=render;
   $('q').oninput=render;
   $('search').onsubmit=e=>{e.preventDefault();render();document.querySelector('.filters').scrollIntoView()};
-  for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{tab=+b.dataset.kind;only=false;render()};
+  for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{
+    tab=+b.dataset.kind;
+    if (grade && catalog && !Catalog.gradeCounts(catalog,tab)[grade]) grade=0;
+    only=false;
+    render();
+  };
   $('grades').onclick=e=>{
     const b=e.target.closest('button');
     if (b) {grade=+b.dataset.grade;render();}
@@ -152,6 +259,12 @@ const LibraryUI = (() => {
       catalog=await load();
       $('message').textContent='';
       render();
+      const shared=incoming.get('set');
+      if (shared) {
+        const found=catalog.find(s=>s.id===shared);
+        if (found) openSet(found);
+        else $('message').textContent='ไม่พบชุดที่แชร์ไว้ เลือกชุดจากคลังด้านล่างได้เลย';
+      }
     } catch {
       catalog=null;
       $('message').innerHTML='โหลดคลังไม่สำเร็จ กรุณาเปิดผ่านเว็บไซต์แล้ว <button id="retry">ลองอีกครั้ง</button>';
