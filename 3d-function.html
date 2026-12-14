@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>สื่อการสอน 3 มิติ เรื่องความสัมพันธ์และฟังก์ชัน (3D Function Studio)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --card: rgba(241, 245, 249, 0.85);
+      --border: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #4338ca;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --label-bg: rgba(255, 255, 255, 0.94);
+      --label-text: #0f172a;
+      --label-border: rgba(67, 56, 202, 0.35);
+    }
+    body.dark-mode {
+      --bg-page: #080d1a;
+      --surface: rgba(15, 23, 42, 0.84);
+      --surface-solid: #0f172a;
+      --card: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #6366f1;
+      --shadow-soft: 0 12px 36px rgba(2, 6, 23, 0.45);
+      --label-bg: rgba(15, 23, 42, 0.9);
+      --label-text: #f8fafc;
+      --label-border: rgba(129, 140, 248, 0.45);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', 'Tahoma', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      overflow: hidden;
+      user-select: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .panel-glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+    .sub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .text-sec {
+      color: var(--text-secondary);
+    }
+    #viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #webgl-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #webgl-layer:active {
+      cursor: grabbing;
+    }
+    #webgl-layer.dragging-handle {
+      cursor: ew-resize;
+    }
+    /* CSS2DRenderer-equivalent Pinned KaTeX Overlay — strictly pointer-events: none */
+    #css2d-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .math-pin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: var(--label-bg);
+      color: var(--label-text);
+      border: 1.5px solid var(--label-border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      will-change: transform;
+      transition: opacity 0.15s ease;
+    }
+    .math-pin.pin-axis {
+      padding: 2px 7px;
+      font-size: 12px;
+      border-radius: 8px;
+      opacity: 0.92;
+    }
+    .math-pin.pin-amber {
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    body.dark-mode .math-pin.pin-amber {
+      color: #fde68a;
+    }
+    .math-pin.pin-emerald {
+      border-color: #10b981;
+      color: #047857;
+    }
+    body.dark-mode .math-pin.pin-emerald {
+      color: #6ee7b7;
+    }
+    .math-pin.pin-rose {
+      border-color: #f43f5e;
+      color: #be123c;
+    }
+    body.dark-mode .math-pin.pin-rose {
+      color: #fda4af;
+    }
+    .math-pin.pin-cyan {
+      border-color: #06b6d4;
+      color: #0e7490;
+    }
+    body.dark-mode .math-pin.pin-cyan {
+      color: #67e8f9;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    #hud-equation .katex {
+      font-size: 1.32em;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 999px;
+    }
+    input[type="range"] {
+      accent-color: #4f46e5;
+      height: 6px;
+      border-radius: 999px;
+    }
+    .btn-press {
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+    .select-clean {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden">
+
+  <!-- Top Navigation Bar (Clean, Single-Line, Classroom-Ready) -->
+  <header class="shrink-0 h-14 sm:h-16 px-3 sm:px-5 panel-glass border-x-0 border-t-0 flex items-center justify-between gap-2 z-30">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-md shrink-0">
+        <i data-lucide="axis-3d" class="w-5 h-5"></i>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">ฟังก์ชัน 3 มิติ (สสวท.)</h1>
+        <p class="text-[11px] text-sec hidden sm:block truncate">สื่อการสอนโต้ตอบ • ความสัมพันธ์และฟังก์ชัน</p>
+      </div>
+    </div>
+
+    <!-- 3 Segmented Learning Modes -->
+    <nav class="flex items-center p-1 rounded-2xl sub-card gap-1" aria-label="เลือกโหมดการเรียนรู้">
+      <button id="tab-graph" data-mode="graph" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+        <span class="w-5 h-5 rounded-full bg-white/20 text-[11px] flex items-center justify-center font-bold">1</span>
+        <span class="hidden md:inline">กราฟ &amp; เส้นแนวดิ่ง</span>
+        <span class="md:hidden">กราฟ</span>
+      </button>
+      <button id="tab-mapping" data-mode="mapping" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600">
+        <span class="w-5 h-5 rounded-full bg-indigo-500/15 text-[11px] flex items-center justify-center font-bold">2</span>
+        <span class="hidden md:inline">แผนภาพ f : A → B</span>
+        <span class="md:hidden">แผนภาพ</span>
+      </button>
+      <button id="tab-surface" data-mode="surface" class="mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600">
+        <span class="w-5 h-5 rounded-full bg-indigo-500/15 text-[11px] flex items-center justify-center font-bold">3</span>
+        <span class="hidden md:inline">พื้นผิว z = f(x, y)</span>
+        <span class="md:hidden">พื้นผิว 3D</span>
+      </button>
+    </nav>
+
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btn-theme" title="สลับโหมดสว่าง / โหมดมืด" class="btn-press px-2.5 py-2 rounded-xl sub-card text-xs font-semibold flex items-center gap-1.5 hover:border-indigo-400">
+        <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i>
+        <span class="hidden lg:inline">โหมดมืด</span>
+      </button>
+      <button id="btn-drawer" title="พับ/เปิดแผงควบคุม" class="btn-press px-2.5 py-2 rounded-xl sub-card text-xs font-semibold flex items-center gap-1.5 hover:border-indigo-400">
+        <i data-lucide="panel-right-close" class="w-4 h-4"></i>
+        <span class="hidden xl:inline">แผงควบคุม</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row relative overflow-hidden">
+
+    <!-- 3D Viewport Area -->
+    <main class="flex-1 relative overflow-hidden">
+      <div id="viewport-wrap">
+        <div id="webgl-layer"></div>
+        <div id="css2d-layer"></div>
+      </div>
+
+      <!-- Top-Left Real-Time KaTeX HUD (Temporal Contiguity) -->
+      <div class="absolute top-3.5 left-3.5 right-3.5 sm:right-auto max-w-md pointer-events-none z-10">
+        <div class="panel-glass rounded-2xl px-4 py-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-3">
+            <span id="hud-mode-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600 dark:text-indigo-300">
+              กราฟความสัมพันธ์ &amp; เส้นตรงขนานแกน Y
+            </span>
+            <span id="hud-verdict-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">
+              เป็นฟังก์ชัน ✓
+            </span>
+          </div>
+          <div id="hud-equation" class="py-0.5 overflow-x-auto"></div>
+          <div id="hud-eval" class="text-xs sm:text-sm font-medium text-sec flex flex-wrap items-center gap-x-3 gap-y-1"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Camera Controls (Orbit / Front / Top / Side / Reset) -->
+      <div class="absolute bottom-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5">
+        <button data-cam="iso" class="cam-btn btn-press panel-glass px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:border-indigo-400">
+          <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-500"></i> 3 มิติ
+        </button>
+        <button data-cam="front" class="cam-btn btn-press panel-glass px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:border-indigo-400">
+          <i data-lucide="square" class="w-3.5 h-3.5 text-cyan-500"></i> หน้าตรง XY
+        </button>
+        <button data-cam="top" class="cam-btn btn-press panel-glass px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:border-indigo-400">
+          <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5 text-emerald-500"></i> ด้านบน
+        </button>
+        <button data-cam="side" class="cam-btn btn-press panel-glass px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:border-indigo-400">
+          <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-amber-500"></i> ด้านข้าง
+        </button>
+        <button id="btn-reset-cam" title="รีเซ็ตมุมกล้อง" class="btn-press panel-glass p-1.5 rounded-xl text-xs hover:border-indigo-400">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Bottom-Right Interactive Hint -->
+      <div id="drag-hint" class="hidden sm:flex absolute bottom-3.5 right-3.5 z-10 panel-glass rounded-xl px-3 py-1.5 text-[11px] font-medium text-sec items-center gap-2 pointer-events-none">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="drag-hint-text">ลากจุดสีส้มบนแกน X ได้โดยตรง • ลากพื้นหลังเพื่อหมุน 360°</span>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+        แจ้งเตือน
+      </div>
+    </main>
+
+    <!-- Collapsible Right Control Sidebar -->
+    <aside id="control-drawer" class="w-full lg:w-[355px] xl:w-[380px] max-h-[44vh] lg:max-h-none lg:h-full shrink-0 panel-glass border-y-0 border-r-0 flex flex-col z-20 overflow-hidden transition-all duration-200">
+      <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+
+        <!-- ==================== MODE 1: 3D GRAPH & VERTICAL LINE TEST ==================== -->
+        <section id="panel-graph" class="space-y-4">
+          <!-- Step 1: Select Relation/Function -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+                <span class="text-xs font-bold">เลือกความสัมพันธ์หรือฟังก์ชัน</span>
+              </div>
+              <button id="btn-random-graph" class="btn-press text-[11px] font-bold text-amber-600 hover:text-amber-500 flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25">
+                <i data-lucide="shuffle" class="w-3 h-3"></i> สุ่มโจทย์ทาย
+              </button>
+            </div>
+
+            <select id="graph-select" class="select-clean w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <optgroup label="เป็นฟังก์ชัน (Functions)">
+                <option value="parabola">ฟังก์ชันกำลังสอง: y = a(x - h)² + k</option>
+                <option value="linear">ฟังก์ชันเชิงเส้น: y = ax + k</option>
+                <option value="abs">ฟังก์ชันค่าสัมบูรณ์: y = a|x - h| + k</option>
+                <option value="cubic">ฟังก์ชันพหุนามดีกรีสาม: y = a(x - h)³ + k</option>
+                <option value="exp">ฟังก์ชันเอกซ์โพเนนเชียล: y = a·2^(x - h) + k</option>
+                <option value="sine">ฟังก์ชันตรีโกณมิติ: y = a·sin(x - h) + k</option>
+              </optgroup>
+              <optgroup label="ไม่เป็นฟังก์ชัน (Non-Functions)">
+                <option value="circle">ความสัมพันธ์วงกลม: (x - h)² + (y - k)² = r²</option>
+                <option value="side_parabola">พาราโบลาตะแคง: x = a(y - k)² + h</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Step 2: Interactive Vertical Line Test & Draggable x0 -->
+          <div class="sub-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+                <span class="text-xs font-bold">ทดสอบเส้นตรงขนานแกน Y</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                <input id="chk-vline" type="checkbox" checked class="rounded accent-indigo-600 w-4 h-4" />
+                <span class="text-sec">แสดงเส้น</span>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-sec">เลื่อนค่า <span class="font-semibold text-amber-600">x₀</span> (หรือลากจุดส้มในฉาก 3D)</span>
+                <span id="val-x0" class="font-mono font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-lg">x₀ = 1.0</span>
+              </div>
+              <input id="slider-x0" type="range" min="-4.5" max="4.5" step="0.1" value="1.0" class="w-full cursor-pointer" />
+            </div>
+
+            <button id="btn-scan" class="btn-press w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> สแกนเส้นแนวดิ่งอัตโนมัติ
+            </button>
+
+            <div id="vline-box" class="rounded-xl p-2.5 border text-xs bg-emerald-500/10 border-emerald-500/35">
+              <div class="flex items-center justify-between font-bold">
+                <span id="vline-title" class="text-emerald-700">เป็นฟังก์ชัน ✓</span>
+                <span id="vline-count" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700">ตัด 1 จุด</span>
+              </div>
+              <div id="vline-points" class="mt-1 text-[11px] text-sec"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Parameters (a, h, k) -->
+          <div class="sub-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-cyan-600 text-white text-[11px] font-bold flex items-center justify-center">3</span>
+                <span class="text-xs font-bold">พารามิเตอร์สมการ (a, h, k)</span>
+              </div>
+              <button id="btn-reset-params" class="text-[11px] font-semibold text-indigo-600 hover:underline">ค่าเริ่มต้น</button>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs mb-0.5">
+                  <span id="lbl-param-a" class="text-sec">สัมประสิทธิ์นำ a</span>
+                  <span id="val-a" class="font-mono font-bold text-indigo-600">0.5</span>
+                </div>
+                <input id="slider-a" type="range" min="-2" max="2" step="0.1" value="0.5" class="w-full cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-0.5">
+                  <span class="text-sec">เลื่อนขนานแกน X (h)</span>
+                  <span id="val-h" class="font-mono font-bold text-indigo-600">0.0</span>
+                </div>
+                <input id="slider-h" type="range" min="-3" max="3" step="0.5" value="0" class="w-full cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-0.5">
+                  <span class="text-sec">เลื่อนขนานแกน Y (k)</span>
+                  <span id="val-k" class="font-mono font-bold text-indigo-600">-1.0</span>
+                </div>
+                <input id="slider-k" type="range" min="-3" max="3" step="0.5" value="-1" class="w-full cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain & Range KaTeX Summary -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="sub-card rounded-2xl p-3">
+              <div class="text-[11px] font-semibold text-sec">โดเมน</div>
+              <div id="katex-domain" class="mt-1"></div>
+            </div>
+            <div class="sub-card rounded-2xl p-3">
+              <div class="text-[11px] font-semibold text-sec">เรนจ์</div>
+              <div id="katex-range" class="mt-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODE 2: 3D MAPPING DIAGRAM ==================== -->
+        <section id="panel-mapping" class="space-y-4 hidden">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+              <span class="text-xs font-bold">เลือกตัวอย่างชนิดของฟังก์ชัน</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-map="bijective" class="map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                1-1 และทั่วถึง<br><span class="text-[10px] opacity-85">Bijective</span>
+              </button>
+              <button data-map="many_to_one" class="map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400">
+                หลายต่อหนึ่ง<br><span class="text-[10px] text-sec">เป็นฟังก์ชัน (ไม่ 1-1)</span>
+              </button>
+              <button data-map="injective" class="map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400">
+                1-1 ไม่ทั่วถึง<br><span class="text-[10px] text-sec">Injective only</span>
+              </button>
+              <button data-map="not_func" class="map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-rose-400">
+                ไม่เป็นฟังก์ชัน<br><span class="text-[10px] text-rose-500">สมาชิกตัวหน้าซ้ำ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Mathematical Classification -->
+          <div class="sub-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> ผลการตรวจสอบสมบัติ
+            </div>
+            <div id="map-badges" class="space-y-1.5 text-xs"></div>
+            <div id="map-sets-katex" class="pt-1.5 border-t border-slate-500/15 space-y-1 text-xs overflow-x-auto"></div>
+          </div>
+
+          <!-- Interactive Builder -->
+          <div class="sub-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-cyan-600 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+                <span class="text-xs font-bold">กำหนดคู่อันดับ (a, b)</span>
+              </div>
+              <button id="btn-clear-edges" class="text-[11px] font-bold text-rose-500 hover:underline">ล้างเส้นทั้งหมด</button>
+            </div>
+            <p class="text-[11px] text-sec leading-relaxed">
+              คลิกทรงกลมในเซต A แล้วคลิกเซต B ในฉาก 3 มิติได้โดยตรง หรือเลือกด้านล่าง
+            </p>
+            <div class="flex items-center gap-1.5">
+              <select id="sel-a" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
+                <option value="0">A: 1</option>
+                <option value="1">A: 2</option>
+                <option value="2">A: 3</option>
+                <option value="3">A: 4</option>
+              </select>
+              <span class="text-sec font-bold">→</span>
+              <select id="sel-b" class="select-clean flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold">
+                <option value="0">B: a</option>
+                <option value="1">B: b</option>
+                <option value="2">B: c</option>
+                <option value="3">B: d</option>
+              </select>
+              <button id="btn-toggle-pair" class="btn-press px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+                เชื่อม/ลบ
+              </button>
+            </div>
+            <div id="pair-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODE 3: 3D SURFACE z = f(x, y) ==================== -->
+        <section id="panel-surface" class="space-y-4 hidden">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+              <span class="text-xs font-bold">เลือกพื้นผิวฟังก์ชันสองตัวแปร</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              <button data-surf="paraboloid" class="surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                พาราโบลอยด์เชิงวงรี<br><span class="font-mono text-[11px] opacity-85">z = 0.16(x² + y²) - 2</span>
+              </button>
+              <button data-surf="wave" class="surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400">
+                พื้นผิวตรีโกณมิติ<br><span class="font-mono text-[11px] text-sec">z = 1.4·sin(0.9x)·cos(0.9y)</span>
+              </button>
+              <button data-surf="saddle" class="surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400">
+                ไฮเพอร์โบลิกพาราโบลอยด์ (Saddle)<br><span class="font-mono text-[11px] text-sec">z = 0.17(x² - y²)</span>
+              </button>
+              <button data-surf="ripple" class="surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400">
+                ฟังก์ชันคลื่นรัศมี<br><span class="font-mono text-[11px] text-sec">z = 2·sin(1.4r) / (1 + 0.22r)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Draggable Point (x0, y0) Probe -->
+          <div class="sub-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+              <span class="text-xs font-bold">จุดสำรวจ (x₀, y₀) บนระนาบฐาน</span>
+            </div>
+            <p class="text-[11px] text-sec">
+              ลากจุดสีส้มบนระนาบฐานในฉาก 3 มิติ หรือเลื่อนสไลเดอร์เพื่อดูความสูง z = f(x₀, y₀)
+            </p>
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-sec">พิกัด x₀</span>
+                <span id="val-sx" class="font-mono font-bold text-indigo-600">1.5</span>
+              </div>
+              <input id="slider-sx" type="range" min="-3.8" max="3.8" step="0.1" value="1.5" class="w-full cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-sec">พิกัด y₀</span>
+                <span id="val-sy" class="font-mono font-bold text-indigo-600">1.0</span>
+              </div>
+              <input id="slider-sy" type="range" min="-3.8" max="3.8" step="0.1" value="1.0" class="w-full cursor-pointer" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-medium pt-1 cursor-pointer">
+              <input id="chk-wire" type="checkbox" class="rounded accent-indigo-600 w-4 h-4" />
+              <span>แสดงเส้นโครงตาข่าย (Wireframe)</span>
+            </label>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. KATEX HELPER
+      // =======================================================================
+      function texToPrettyHtml(tex) {
+        let out = String(tex)
+          .replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1) / ($2)')
+          .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1) / ($2)')
+          .replace(/\\text\{([^}]*)\}/g, '$1')
+          .replace(/\\mathbb\{R\}/g, 'ℝ')
+          .replace(/\\infty/g, '∞')
+          .replace(/\\implies/g, '⇒')
+          .replace(/\\to/g, '→')
+          .replace(/\\in/g, '∈')
+          .replace(/\\notin/g, '∉')
+          .replace(/\\varnothing/g, '∅')
+          .replace(/\\cdot/g, '·')
+          .replace(/\\sin/g, 'sin')
+          .replace(/\\cos/g, 'cos')
+          .replace(/\\left\|/g, '|')
+          .replace(/\\right\|/g, '|')
+          .replace(/\\quad/g, '  ')
+          .replace(/\\dots/g, '…')
+          .replace(/\\,|\\;/g, ' ')
+          .replace(/\\\{/g, '{')
+          .replace(/\\\}/g, '}')
+          .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>')
+          .replace(/\^([0-9a-zA-Z]+)/g, '<sup>$1</sup>')
+          .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
+          .replace(/_([0-9a-zA-Z]+)/g, '<sub>$1</sub>');
+        return out;
+      }
+
+      function renderMath(el, tex, displayMode = false) {
+        if (!el) return;
+        if (window.katex) {
+          try {
+            window.katex.render(tex, el, { throwOnError: false, displayMode });
+            return;
+          } catch (e) {
+            // fallback
+          }
+        }
+        el.innerHTML = texToPrettyHtml(tex);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+      }
+
+      // =======================================================================
+      // 2. THREE.JS STUDIO SCENE + CSS2D PINNED KATEX LAYER
+      // =======================================================================
+      const webglEl = document.getElementById('webgl-layer');
+      const css2dEl = document.getElementById('css2d-layer');
+      const scene = new THREE.Scene();
+
+      let isDark = false;
+      function makeSkyTex(dark) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(256, 180, 40, 256, 256, 360);
+        if (dark) {
+          g.addColorStop(0, '#162040');
+          g.addColorStop(0.6, '#0b1124');
+          g.addColorStop(1, '#060914');
+        } else {
+          g.addColorStop(0, '#ffffff');
+          g.addColorStop(0.65, '#f1f5ff');
+          g.addColorStop(1, '#e2e8f0');
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 512);
+        return new THREE.CanvasTexture(c);
+      }
+      scene.background = makeSkyTex(false);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 160);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      webglEl.appendChild(renderer.domElement);
+
+      // Studio Lighting
+      const ambLight = new THREE.AmbientLight(0xffffff, 0.78);
+      scene.add(ambLight);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.92);
+      keyLight.position.set(10, 16, 12);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+      fillLight.position.set(-10, 6, -8);
+      scene.add(fillLight);
+
+      // CSS2D Pinned Labels Registry
+      const cssPins = [];
+      function createMathPin(tex, position, extraClass = '', parentGroup = null) {
+        const div = document.createElement('div');
+        div.className = `math-pin ${extraClass}`.trim();
+        renderMath(div, tex, false);
+        css2dEl.appendChild(div);
+        const pin = {
+          el: div,
+          pos: position.clone(),
+          group: parentGroup,
+          visible: true
+        };
+        cssPins.push(pin);
+        return pin;
+      }
+
+      function clearPinsForGroup(group) {
+        for (let i = cssPins.length - 1; i >= 0; i--) {
+          if (cssPins[i].group === group) {
+            cssPins[i].el.remove();
+            cssPins.splice(i, 1);
+          }
+        }
+      }
+
+      const projVec = new THREE.Vector3();
+      function isObjectVisible(obj) {
+        let cur = obj;
+        while (cur) {
+          if (!cur.visible) return false;
+          cur = cur.parent;
+        }
+        return true;
+      }
+
+      function updateCSS2DPins() {
+        const w = webglEl.clientWidth || 1;
+        const h = webglEl.clientHeight || 1;
+        for (let i = 0; i < cssPins.length; i++) {
+          const p = cssPins[i];
+          const groupVis = !p.group || isObjectVisible(p.group);
+          if (!p.visible || !groupVis) {
+            p.el.style.display = 'none';
+            continue;
+          }
+          projVec.copy(p.pos).project(camera);
+          if (projVec.z > 1 || projVec.z < -1) {
+            p.el.style.display = 'none';
+            continue;
+          }
+          const sx = (projVec.x * 0.5 + 0.5) * w;
+          const sy = (-projVec.y * 0.5 + 0.5) * h;
+          p.el.style.display = 'block';
+          p.el.style.transform = `translate(-50%, -50%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+        }
+      }
+
+      // Orbit Camera Controller
+      const cam = {
+        theta: 0.28, phi: 1.38, radius: 14.5,
+        tTheta: 0.28, tPhi: 1.38, tRadius: 14.5,
+        look: new THREE.Vector3(0, 0, 0)
+      };
+
+      function updateCamera() {
+        cam.theta += (cam.tTheta - cam.theta) * 0.14;
+        cam.phi += (cam.tPhi - cam.phi) * 0.14;
+        cam.radius += (cam.tRadius - cam.radius) * 0.14;
+        const sp = Math.sin(cam.phi);
+        camera.position.set(
+          cam.look.x + cam.radius * sp * Math.sin(cam.theta),
+          cam.look.y + cam.radius * Math.cos(cam.phi),
+          cam.look.z + cam.radius * sp * Math.cos(cam.theta)
+        );
+        camera.lookAt(cam.look);
+      }
+
+      function setCameraView(view) {
+        if (view === 'iso') {
+          cam.tTheta = 0.52; cam.tPhi = 1.15; cam.tRadius = 14.2;
+        } else if (view === 'front') {
+          cam.tTheta = 0.0; cam.tPhi = Math.PI / 2; cam.tRadius = 13.8;
+        } else if (view === 'top') {
+          cam.tTheta = 0.0; cam.tPhi = 0.14; cam.tRadius = 14.8;
+        } else if (view === 'side') {
+          cam.tTheta = Math.PI / 2; cam.tPhi = Math.PI / 2; cam.tRadius = 14.2;
+        }
+      }
+
+      function handleResize() {
+        const w = webglEl.clientWidth || window.innerWidth;
+        const h = webglEl.clientHeight || window.innerHeight;
+        camera.aspect = w / Math.max(h, 1);
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', handleResize);
+
+      // =======================================================================
+      // 3. MODE GROUPS
+      // =======================================================================
+      const graphGroup = new THREE.Group();
+      const mappingGroup = new THREE.Group();
+      const surfaceGroup = new THREE.Group();
+      scene.add(graphGroup, mappingGroup, surfaceGroup);
+
+      let currentMode = 'graph';
+
+      function clearGroup(g) {
+        while (g.children.length > 0) g.remove(g.children[0]);
+      }
+
+      // =======================================================================
+      // 4. MODE 1: 3D GRAPH + DRAGGABLE x0 HANDLE + VERTICAL LINE TEST
+      // =======================================================================
+      const gState = {
+        preset: 'parabola',
+        a: 0.5, h: 0.0, k: -1.0,
+        x0: 1.0,
+        showVLine: true,
+        autoScan: false,
+        scanDir: 1
+      };
+
+      const gAxesGroup = new THREE.Group();
+      const gCurveGroup = new THREE.Group();
+      const gVLineGroup = new THREE.Group();
+      graphGroup.add(gAxesGroup, gCurveGroup, gVLineGroup);
+
+      let draggableXHandle = null;
+      let graphGridHelper = null;
+
+      function buildGraphAxes() {
+        clearGroup(gAxesGroup);
+        clearPinsForGroup(gAxesGroup);
+
+        graphGridHelper = new THREE.GridHelper(12, 12, isDark ? 0x475569 : 0x94a3b8, isDark ? 0x1e293b : 0xdbeafe);
+        graphGridHelper.rotation.x = Math.PI / 2;
+        gAxesGroup.add(graphGridHelper);
+
+        // Soft coordinate plane
+        const plane = new THREE.Mesh(
+          new THREE.PlaneGeometry(12, 12),
+          new THREE.MeshBasicMaterial({ color: isDark ? 0x1e293b : 0xffffff, transparent: true, opacity: isDark ? 0.25 : 0.45, side: THREE.DoubleSide })
+        );
+        plane.position.z = -0.04;
+        gAxesGroup.add(plane);
+
+        const axisGeo = new THREE.CylinderGeometry(0.04, 0.04, 12.2, 14);
+        const xAxis = new THREE.Mesh(axisGeo, new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        xAxis.rotation.z = Math.PI / 2;
+        gAxesGroup.add(xAxis);
+
+        const xCone = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.38, 14), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        xCone.rotation.z = -Math.PI / 2;
+        xCone.position.set(6.2, 0, 0);
+        gAxesGroup.add(xCone);
+
+        const yAxis = new THREE.Mesh(axisGeo, new THREE.MeshStandardMaterial({ color: 0x059669 }));
+        gAxesGroup.add(yAxis);
+
+        const yCone = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.38, 14), new THREE.MeshStandardMaterial({ color: 0x059669 }));
+        yCone.position.set(0, 6.2, 0);
+        gAxesGroup.add(yCone);
+
+        // Draggable Amber Handle on X-axis
+        draggableXHandle = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 24, 24),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55, roughness: 0.2 })
+        );
+        draggableXHandle.position.set(gState.x0, 0, 0.08);
+        draggableXHandle.userData = { draggable: 'x0' };
+        gAxesGroup.add(draggableXHandle);
+
+        // Axis KaTeX Pins
+        createMathPin('X', new THREE.Vector3(6.65, 0, 0), 'pin-axis pin-cyan', gAxesGroup);
+        createMathPin('Y', new THREE.Vector3(0, 6.65, 0), 'pin-axis pin-emerald', gAxesGroup);
+        createMathPin('O', new THREE.Vector3(-0.42, -0.42, 0), 'pin-axis', gAxesGroup);
+      }
+
+      function getIntersections(xVal) {
+        const { preset, a, h, k } = gState;
+        const hits = [];
+        if (preset === 'parabola') {
+          const y = a * Math.pow(xVal - h, 2) + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'linear') {
+          const y = a * xVal + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'abs') {
+          const y = a * Math.abs(xVal - h) + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'cubic') {
+          const y = a * 0.25 * Math.pow(xVal - h, 3) + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'exp') {
+          const y = a * Math.pow(2, xVal - h) + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'sine') {
+          const y = a * 1.8 * Math.sin(xVal - h) + k;
+          if (Math.abs(y) <= 6.2) hits.push(y);
+        } else if (preset === 'circle') {
+          const r = Math.max(0.8, Math.abs(a) * 2.2 + 1.2);
+          const dx = xVal - h;
+          const rem = r * r - dx * dx;
+          if (rem >= 0) {
+            const root = Math.sqrt(rem);
+            if (root < 0.04) hits.push(k);
+            else hits.push(k + root, k - root);
+          }
+        } else if (preset === 'side_parabola') {
+          const coeff = Math.abs(a) < 0.15 ? 0.5 : a;
+          const rhs = (xVal - h) / coeff;
+          if (rhs >= 0) {
+            const root = Math.sqrt(rhs);
+            if (root < 0.04) hits.push(k);
+            else {
+              const y1 = k + root, y2 = k - root;
+              if (Math.abs(y1) <= 6.2) hits.push(y1);
+              if (Math.abs(y2) <= 6.2) hits.push(y2);
+            }
+          }
+        }
+        return hits;
+      }
+
+      function rebuildGraphCurve() {
+        clearGroup(gCurveGroup);
+        const { preset, a, h, k } = gState;
+        const pts = [];
+        const isFunc = (preset !== 'circle' && preset !== 'side_parabola');
+
+        if (preset === 'circle') {
+          const r = Math.max(0.8, Math.abs(a) * 2.2 + 1.2);
+          for (let i = 0; i <= 96; i++) {
+            const ang = (i / 96) * Math.PI * 2;
+            pts.push(new THREE.Vector3(h + r * Math.cos(ang), k + r * Math.sin(ang), 0));
+          }
+        } else if (preset === 'side_parabola') {
+          const coeff = Math.abs(a) < 0.15 ? 0.5 : a;
+          for (let y = -5.6; y <= 5.6; y += 0.1) {
+            const x = coeff * Math.pow(y - k, 2) + h;
+            if (x >= -6 && x <= 6) pts.push(new THREE.Vector3(x, y, 0));
+          }
+        } else {
+          for (let x = -5.8; x <= 5.8; x += 0.1) {
+            let y = 0;
+            if (preset === 'parabola') y = a * Math.pow(x - h, 2) + k;
+            else if (preset === 'linear') y = a * x + k;
+            else if (preset === 'abs') y = a * Math.abs(x - h) + k;
+            else if (preset === 'cubic') y = a * 0.25 * Math.pow(x - h, 3) + k;
+            else if (preset === 'exp') y = a * Math.pow(2, x - h) + k;
+            else if (preset === 'sine') y = a * 1.8 * Math.sin(x - h) + k;
+            if (y >= -6 && y <= 6) pts.push(new THREE.Vector3(x, y, 0));
+          }
+        }
+
+        if (pts.length >= 2) {
+          const curve = new THREE.CatmullRomCurve3(pts);
+          const mat = new THREE.MeshStandardMaterial({
+            color: isFunc ? 0x4f46e5 : 0xe11d48,
+            emissive: isFunc ? 0x3730a3 : 0x9f1239,
+            emissiveIntensity: isDark ? 0.55 : 0.2,
+            roughness: 0.25,
+            metalness: 0.2
+          });
+          gCurveGroup.add(new THREE.Mesh(
+            new THREE.TubeGeometry(curve, Math.max(48, pts.length * 2), 0.13, 16, preset === 'circle'),
+            mat
+          ));
+        }
+
+        // Domain & Range KaTeX
+        let domTex = 'D_f = \\mathbb{R}';
+        let rngTex = 'R_f = \\mathbb{R}';
+        if (preset === 'parabola' || preset === 'abs') {
+          rngTex = a > 0 ? `R_f = [${k.toFixed(1)}, \\infty)` : (a < 0 ? `R_f = (-\\infty, ${k.toFixed(1)}]` : `R_f = \\{${k.toFixed(1)}\\}`);
+        } else if (preset === 'linear') {
+          rngTex = a === 0 ? `R_f = \\{${k.toFixed(1)}\\}` : 'R_f = \\mathbb{R}';
+        } else if (preset === 'exp') {
+          rngTex = a > 0 ? `R_f = (${k.toFixed(1)}, \\infty)` : (a < 0 ? `R_f = (-\\infty, ${k.toFixed(1)})` : `R_f = \\{${k.toFixed(1)}\\}`);
+        } else if (preset === 'sine') {
+          const amp = Math.abs(a * 1.8);
+          rngTex = `R_f = [${(k - amp).toFixed(1)}, ${(k + amp).toFixed(1)}]`;
+        } else if (preset === 'circle') {
+          const r = Math.max(0.8, Math.abs(a) * 2.2 + 1.2);
+          domTex = `D_r = [${(h - r).toFixed(1)}, ${(h + r).toFixed(1)}]`;
+          rngTex = `R_r = [${(k - r).toFixed(1)}, ${(k + r).toFixed(1)}]`;
+        } else if (preset === 'side_parabola') {
+          const coeff = Math.abs(a) < 0.15 ? 0.5 : a;
+          domTex = coeff > 0 ? `D_r = [${h.toFixed(1)}, \\infty)` : `D_r = (-\\infty, ${h.toFixed(1)}]`;
+          rngTex = 'R_r = \\mathbb{R}';
+        }
+        renderMath(document.getElementById('katex-domain'), domTex);
+        renderMath(document.getElementById('katex-range'), rngTex);
+
+        updateGraphVerticalLine();
+      }
+
+      function updateGraphVerticalLine() {
+        clearGroup(gVLineGroup);
+        clearPinsForGroup(gVLineGroup);
+
+        const x0 = gState.x0;
+        if (draggableXHandle) draggableXHandle.position.set(x0, 0, 0.08);
+        document.getElementById('val-x0').textContent = `x₀ = ${x0.toFixed(1)}`;
+        document.getElementById('slider-x0').value = x0.toFixed(1);
+
+        const hits = getIntersections(x0);
+        const isViolation = hits.length > 1;
+        const isFunc = (gState.preset !== 'circle' && gState.preset !== 'side_parabola');
+
+        if (gState.showVLine) {
+          const col = isViolation ? 0xe11d48 : 0xf59e0b;
+          const vLine = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.04, 0.04, 12, 12),
+            new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.65 })
+          );
+          vLine.position.set(x0, 0, 0);
+          gVLineGroup.add(vLine);
+
+          const vPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.8, 12),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+          );
+          vPlane.rotation.y = Math.PI / 2;
+          vPlane.position.set(x0, 0, 0);
+          gVLineGroup.add(vPlane);
+
+          // Pin x0 label below handle
+          createMathPin(`x_0 = ${x0.toFixed(1)}`, new THREE.Vector3(x0, -0.68, 0.15), 'pin-amber', gVLineGroup);
+
+          hits.forEach((yVal, idx) => {
+            const dot = new THREE.Mesh(
+              new THREE.SphereGeometry(0.22, 20, 20),
+              new THREE.MeshStandardMaterial({
+                color: isViolation ? 0xe11d48 : 0x059669,
+                emissive: isViolation ? 0xbe123c : 0x047857,
+                emissiveIntensity: 0.7
+              })
+            );
+            dot.position.set(x0, yVal, 0.05);
+            gVLineGroup.add(dot);
+
+            // Horizontal projection dashed line to Y-axis
+            const dashGeo = new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(x0, yVal, 0.05),
+              new THREE.Vector3(0, yVal, 0.05)
+            ]);
+            const dashLine = new THREE.Line(
+              dashGeo,
+              new THREE.LineDashedMaterial({ color: isViolation ? 0xf43f5e : 0x10b981, dashSize: 0.2, gapSize: 0.14 })
+            );
+            dashLine.computeLineDistances();
+            gVLineGroup.add(dashLine);
+
+            // Pinned KaTeX coordinate on the 3D point
+            const lblTex = isFunc
+              ? `P(${x0.toFixed(1)},\\, ${yVal.toFixed(2)})`
+              : `P_${idx + 1}(${x0.toFixed(1)},\\, ${yVal.toFixed(2)})`;
+            createMathPin(
+              lblTex,
+              new THREE.Vector3(x0 + (x0 > 2.6 ? -1.4 : 1.4), yVal + (idx === 0 ? 0.5 : -0.55), 0.18),
+              isViolation ? 'pin-rose' : 'pin-emerald',
+              gVLineGroup
+            );
+          });
+        }
+
+        // Update Sidebar Verdict Box
+        const box = document.getElementById('vline-box');
+        const title = document.getElementById('vline-title');
+        const count = document.getElementById('vline-count');
+        const ptsEl = document.getElementById('vline-points');
+
+        count.textContent = `ตัด ${hits.length} จุด`;
+        if (isViolation) {
+          box.className = 'rounded-xl p-2.5 border text-xs bg-rose-500/10 border-rose-500/40';
+          title.className = 'text-rose-600';
+          title.textContent = 'ไม่เป็นฟังก์ชัน ✗ (มีค่า y มากกว่า 1 ค่า)';
+          count.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600';
+        } else if (!isFunc) {
+          box.className = 'rounded-xl p-2.5 border text-xs bg-amber-500/10 border-amber-500/40';
+          title.className = 'text-amber-600';
+          title.textContent = 'เลื่อนเส้น x₀ เข้าสู่ช่วงโดเมน D_r';
+          count.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600';
+        } else {
+          box.className = 'rounded-xl p-2.5 border text-xs bg-emerald-500/10 border-emerald-500/35';
+          title.className = 'text-emerald-600';
+          title.textContent = 'เป็นฟังก์ชัน ✓ (ตัดไม่เกิน 1 จุด)';
+          count.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600';
+        }
+
+        if (hits.length > 0) {
+          const coordTex = hits.map((y) => `(${x0.toFixed(1)},\\, ${y.toFixed(2)})`).join(',\\; ');
+          renderMath(ptsEl, `\\text{จุดตัด: } ${coordTex}`);
+        } else {
+          ptsEl.textContent = 'ไม่มีจุดตัดที่ตำแหน่ง x₀ นี้';
+        }
+
+        updateHUD();
+      }
+
+      // =======================================================================
+      // 5. MODE 2: 3D MAPPING DIAGRAM f : A -> B
+      // =======================================================================
+      const setA = ['1', '2', '3', '4'];
+      const setB = ['a', 'b', 'c', 'd'];
+      const mState = {
+        edges: [[0, 0], [1, 1], [2, 2], [3, 3]],
+        selectedA: null
+      };
+
+      const mStaticGroup = new THREE.Group();
+      const mEdgesGroup = new THREE.Group();
+      mappingGroup.add(mStaticGroup, mEdgesGroup);
+
+      const mNodesA = [];
+      const mNodesB = [];
+      const mPulses = [];
+
+      function buildMappingScene() {
+        clearGroup(mStaticGroup);
+        clearPinsForGroup(mStaticGroup);
+        mNodesA.length = 0;
+        mNodesB.length = 0;
+
+        // Clean Architectural Glass Tablets for Set A and Set B
+        const tabGeo = new THREE.BoxGeometry(2.3, 6.2, 0.28);
+        const tabA = new THREE.Mesh(tabGeo, new THREE.MeshPhysicalMaterial({
+          color: 0x06b6d4, transparent: true, opacity: 0.16, roughness: 0.15
+        }));
+        tabA.position.set(-3.4, 0, -0.15);
+        mStaticGroup.add(tabA);
+
+        const tabB = new THREE.Mesh(tabGeo, new THREE.MeshPhysicalMaterial({
+          color: 0x10b981, transparent: true, opacity: 0.16, roughness: 0.15
+        }));
+        tabB.position.set(3.4, 0, -0.15);
+        mStaticGroup.add(tabB);
+
+        // Tablet Border Wireframes
+        const edgeGeo = new THREE.EdgesGeometry(tabGeo);
+        const wireA = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.65 }));
+        wireA.position.copy(tabA.position);
+        mStaticGroup.add(wireA);
+
+        const wireB = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.65 }));
+        wireB.position.copy(tabB.position);
+        mStaticGroup.add(wireB);
+
+        // Set Headers (KaTeX Pinned)
+        createMathPin('\\text{เซต } A\\; (\\text{โดเมน})', new THREE.Vector3(-3.4, 3.65, 0), 'pin-cyan', mStaticGroup);
+        createMathPin('\\text{เซต } B\\; (\\text{โคโดเมน})', new THREE.Vector3(3.4, 3.65, 0), 'pin-emerald', mStaticGroup);
+
+        const ys = [2.0, 0.67, -0.67, -2.0];
+        const sphereGeo = new THREE.SphereGeometry(0.4, 24, 24);
+
+        ys.forEach((y, i) => {
+          const nA = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({
+            color: 0x0891b2, emissive: 0x06b6d4, emissiveIntensity: 0.35, roughness: 0.25
+          }));
+          nA.position.set(-3.4, y, 0.12);
+          nA.userData = { mapSet: 'A', idx: i };
+          mStaticGroup.add(nA);
+          mNodesA.push(nA);
+          createMathPin(setA[i], new THREE.Vector3(-4.2, y, 0.12), 'pin-cyan', mStaticGroup);
+
+          const nB = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({
+            color: 0x059669, emissive: 0x10b981, emissiveIntensity: 0.35, roughness: 0.25
+          }));
+          nB.position.set(3.4, y, 0.12);
+          nB.userData = { mapSet: 'B', idx: i };
+          mStaticGroup.add(nB);
+          mNodesB.push(nB);
+          createMathPin(setB[i], new THREE.Vector3(4.2, y, 0.12), 'pin-emerald', mStaticGroup);
+        });
+
+        rebuildMappingEdges();
+      }
+
+      function analyzeMapping() {
+        const outMap = new Map();
+        const inMap = new Map();
+        mState.edges.forEach(([a, b]) => {
+          outMap.set(a, (outMap.get(a) || 0) + 1);
+          inMap.set(b, (inMap.get(b) || 0) + 1);
+        });
+        let multiOut = false;
+        outMap.forEach((c) => { if (c > 1) multiOut = true; });
+        const isFunc = !multiOut && mState.edges.length > 0;
+        let is1to1 = isFunc;
+        inMap.forEach((c) => { if (c > 1) is1to1 = false; });
+        const isOnto = isFunc && inMap.size === setB.length;
+        return { isFunc, multiOut, is1to1, isOnto };
+      }
+
+      function rebuildMappingEdges() {
+        clearGroup(mEdgesGroup);
+        mPulses.length = 0;
+
+        mNodesA.forEach((m, i) => {
+          const sel = mState.selectedA === i;
+          m.material.color.setHex(sel ? 0xf59e0b : 0x0891b2);
+          m.material.emissive.setHex(sel ? 0xd97706 : 0x06b6d4);
+          m.scale.setScalar(sel ? 1.25 : 1.0);
+        });
+
+        const outCnt = [0, 0, 0, 0];
+        mState.edges.forEach(([a]) => { outCnt[a]++; });
+
+        mState.edges.forEach(([a, b], idx) => {
+          const start = mNodesA[a].position.clone();
+          const end = mNodesB[b].position.clone();
+          start.x += 0.42;
+          end.x -= 0.48;
+          const mid = start.clone().lerp(end, 0.5);
+          mid.z += ((idx % 2 === 0 ? 1 : -1) * 0.45) + (a - b) * 0.1;
+          mid.y += 0.2;
+
+          const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+          const bad = outCnt[a] > 1;
+          const col = bad ? 0xe11d48 : 0x4f46e5;
+
+          mEdgesGroup.add(new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 28, 0.075, 12, false),
+            new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.4 })
+          ));
+
+          const tan = curve.getTangent(1).normalize();
+          const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.18, 0.44, 14),
+            new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.5 })
+          );
+          cone.position.copy(end);
+          cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan);
+          mEdgesGroup.add(cone);
+
+          const pulse = new THREE.Mesh(
+            new THREE.SphereGeometry(0.12, 12, 12),
+            new THREE.MeshBasicMaterial({ color: bad ? 0xfda4af : 0x38bdf8 })
+          );
+          mEdgesGroup.add(pulse);
+          mPulses.push({ mesh: pulse, curve, offset: (idx * 0.29) % 1 });
+        });
+
+        // Update Sidebar Badges & KaTeX Sets
+        const res = analyzeMapping();
+        const badge = (ok, yTxt, nTxt) => ok
+          ? `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-500/12 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 font-semibold"><span>${yTxt}</span><span>✓</span></div>`
+          : `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 font-semibold"><span>${nTxt}</span><span>✗</span></div>`;
+
+        document.getElementById('map-badges').innerHTML =
+          badge(res.isFunc, 'เป็นฟังก์ชัน (สมาชิกตัวหน้าไม่ซ้ำ)', res.multiOut ? 'ไม่เป็นฟังก์ชัน (สมาชิกตัวหน้าซ้ำ)' : 'ยังไม่มีคู่อันดับ') +
+          badge(res.is1to1, 'ฟังก์ชันหนึ่งต่อหนึ่ง (1-1 / Injective)', 'ไม่เป็นฟังก์ชัน 1-1') +
+          badge(res.isOnto, 'ฟังก์ชันทั่วถึง B (Onto / Surjective)', 'ไม่เป็นฟังก์ชันทั่วถึง B');
+
+        const dom = [...new Set(mState.edges.map(([a]) => setA[a]))].sort();
+        const rng = [...new Set(mState.edges.map(([, b]) => setB[b]))].sort();
+        const setsEl = document.getElementById('map-sets-katex');
+        setsEl.innerHTML = '<div id="ms-d"></div><div id="ms-r"></div>';
+        renderMath(document.getElementById('ms-d'), `D_r = \\{${dom.length ? dom.join(',\\, ') : '\\varnothing'}\\}`);
+        renderMath(document.getElementById('ms-r'), `R_r = \\{${rng.length ? rng.join(',\\, ') : '\\varnothing'}\\}`);
+
+        const chips = document.getElementById('pair-chips');
+        if (mState.edges.length === 0) {
+          chips.innerHTML = '<span class="text-[11px] text-sec">ยังไม่มีคู่อันดับ</span>';
+        } else {
+          chips.innerHTML = mState.edges.map(([a, b]) => `
+            <button data-ra="${a}" data-rb="${b}" class="btn-press px-2 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-rose-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-mono font-bold">
+              (${setA[a]}, ${setB[b]}) ×
+            </button>
+          `).join('');
+          chips.querySelectorAll('button').forEach((btn) => {
+            btn.addEventListener('click', () => toggleEdge(Number(btn.dataset.ra), Number(btn.dataset.rb)));
+          });
+        }
+        updateHUD();
+      }
+
+      function toggleEdge(a, b) {
+        const idx = mState.edges.findIndex(([x, y]) => x === a && y === b);
+        if (idx >= 0) mState.edges.splice(idx, 1);
+        else mState.edges.push([a, b]);
+        rebuildMappingEdges();
+      }
+
+      // =======================================================================
+      // 6. MODE 3: 3D SURFACE z = f(x, y) + DRAGGABLE BASE POINT (x0, y0)
+      // =======================================================================
+      const sState = {
+        key: 'paraboloid',
+        sx: 1.5,
+        sy: 1.0,
+        wireframe: false
+      };
+
+      const sStaticGroup = new THREE.Group();
+      const sMeshGroup = new THREE.Group();
+      const sProbeGroup = new THREE.Group();
+      surfaceGroup.add(sStaticGroup, sMeshGroup, sProbeGroup);
+
+      let draggableSurfaceHandle = null;
+
+      function evalSurface(x, y) {
+        if (sState.key === 'paraboloid') return 0.16 * (x * x + y * y) - 2.0;
+        if (sState.key === 'wave') return 1.4 * Math.sin(0.9 * x) * Math.cos(0.9 * y);
+        if (sState.key === 'saddle') return 0.17 * (x * x - y * y);
+        const r = Math.sqrt(x * x + y * y);
+        return 2.0 * Math.sin(1.4 * r) / (1 + 0.22 * r);
+      }
+
+      function buildSurfaceStatic() {
+        clearGroup(sStaticGroup);
+        clearPinsForGroup(sStaticGroup);
+
+        const baseGrid = new THREE.GridHelper(10, 10, isDark ? 0x475569 : 0x94a3b8, isDark ? 0x1e293b : 0xdbeafe);
+        baseGrid.position.y = -2.8;
+        sStaticGroup.add(baseGrid);
+
+        // Axes (Math X -> Three X, Math Y -> Three Z, Math Z -> Three Y)
+        const axGeo = new THREE.CylinderGeometry(0.035, 0.035, 10.5, 12);
+        const axX = new THREE.Mesh(axGeo, new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        axX.rotation.z = Math.PI / 2; axX.position.y = -2.8;
+        sStaticGroup.add(axX);
+
+        const axY = new THREE.Mesh(axGeo, new THREE.MeshStandardMaterial({ color: 0x059669 }));
+        axY.rotation.x = Math.PI / 2; axY.position.y = -2.8;
+        sStaticGroup.add(axY);
+
+        const axZ = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 7.2, 12), new THREE.MeshStandardMaterial({ color: 0x7c3aed }));
+        axZ.position.y = 0.6;
+        sStaticGroup.add(axZ);
+
+        createMathPin('X', new THREE.Vector3(5.6, -2.8, 0), 'pin-axis pin-cyan', sStaticGroup);
+        createMathPin('Y', new THREE.Vector3(0, -2.8, 5.6), 'pin-axis pin-emerald', sStaticGroup);
+        createMathPin('Z = f(x,y)', new THREE.Vector3(0, 4.5, 0), 'pin-axis', sStaticGroup);
+
+        // Draggable Base Point on XY Plane (y = -2.8)
+        draggableSurfaceHandle = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 22, 22),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.6 })
+        );
+        draggableSurfaceHandle.userData = { draggable: 'surfaceXY' };
+        sStaticGroup.add(draggableSurfaceHandle);
+      }
+
+      function rebuildSurfaceMesh() {
+        clearGroup(sMeshGroup);
+        const seg = 50;
+        const size = 8.4;
+        const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+        geo.rotateX(-Math.PI / 2);
+
+        const pos = geo.attributes.position;
+        const cols = new Float32Array(pos.count * 3);
+        const c = new THREE.Color();
+
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const yMath = pos.getZ(i);
+          const zVal = Math.max(-2.6, Math.min(3.4, evalSurface(x, yMath)));
+          pos.setY(i, zVal);
+
+          const t = (zVal + 2.6) / 6.0;
+          c.setHSL(0.68 - Math.max(0, Math.min(1, t)) * 0.52, 0.82, isDark ? 0.56 : 0.5);
+          cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+        }
+        geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        geo.computeVertexNormals();
+
+        sMeshGroup.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          side: THREE.DoubleSide,
+          roughness: 0.3,
+          metalness: 0.1,
+          transparent: !sState.wireframe,
+          opacity: sState.wireframe ? 1 : 0.88,
+          wireframe: sState.wireframe
+        })));
+
+        updateSurfaceProbe();
+      }
+
+      function updateSurfaceProbe() {
+        clearGroup(sProbeGroup);
+        clearPinsForGroup(sProbeGroup);
+
+        const x = sState.sx;
+        const y = sState.sy;
+        const z = Math.max(-2.6, Math.min(3.4, evalSurface(x, y)));
+
+        if (draggableSurfaceHandle) draggableSurfaceHandle.position.set(x, -2.8, y);
+        document.getElementById('val-sx').textContent = x.toFixed(1);
+        document.getElementById('val-sy').textContent = y.toFixed(1);
+        document.getElementById('slider-sx').value = x.toFixed(1);
+        document.getElementById('slider-sy').value = y.toFixed(1);
+
+        // Vertical Altitude Pillar from (x, -2.8, y) to (x, z, y)
+        const hLen = Math.max(0.05, z - (-2.8));
+        const pillar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.055, 0.055, hLen, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55 })
+        );
+        pillar.position.set(x, -2.8 + hLen / 2, y);
+        sProbeGroup.add(pillar);
+
+        // Surface Point Sphere
+        const topDot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.22, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0x059669, emissive: 0x10b981, emissiveIntensity: 0.7 })
+        );
+        topDot.position.set(x, z, y);
+        sProbeGroup.add(topDot);
+
+        createMathPin(`(${x.toFixed(1)},\\, ${y.toFixed(1)},\\, ${z.toFixed(2)})`, new THREE.Vector3(x, z + 0.65, y), 'pin-emerald', sProbeGroup);
+        updateHUD();
+      }
+
+      // =======================================================================
+      // 7. REAL-TIME KATEX HUD UPDATER
+      // =======================================================================
+      function updateHUD() {
+        const tag = document.getElementById('hud-mode-tag');
+        const pill = document.getElementById('hud-verdict-pill');
+        const eqEl = document.getElementById('hud-equation');
+        const evalEl = document.getElementById('hud-eval');
+
+        if (currentMode === 'graph') {
+          tag.textContent = 'กราฟความสัมพันธ์ & เส้นตรงขนานแกน Y';
+          const { preset, a, h, k, x0 } = gState;
+          const isFunc = (preset !== 'circle' && preset !== 'side_parabola');
+          pill.textContent = isFunc ? 'เป็นฟังก์ชัน ✓' : 'ไม่เป็นฟังก์ชัน ✗';
+          pill.className = isFunc
+            ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30'
+            : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/35';
+
+          const hStr = h === 0 ? 'x' : (h > 0 ? `(x - ${h.toFixed(1)})` : `(x + ${Math.abs(h).toFixed(1)})`);
+          const kStr = k === 0 ? '' : (k > 0 ? ` + ${k.toFixed(1)}` : ` - ${Math.abs(k).toFixed(1)}`);
+          let tex = '';
+          if (preset === 'parabola') tex = `f(x) = ${a.toFixed(1)}${hStr}^2${kStr}`;
+          else if (preset === 'linear') tex = `f(x) = ${a.toFixed(1)}x${kStr}`;
+          else if (preset === 'abs') tex = `f(x) = ${a.toFixed(1)}\\left|x ${h >= 0 ? '-' : '+'} ${Math.abs(h).toFixed(1)}\\right|${kStr}`;
+          else if (preset === 'cubic') tex = `f(x) = ${(a * 0.25).toFixed(2)}${hStr}^3${kStr}`;
+          else if (preset === 'exp') tex = `f(x) = ${a.toFixed(1)}\\cdot 2^{${h === 0 ? 'x' : (h > 0 ? `x-${h.toFixed(1)}` : `x+${Math.abs(h).toFixed(1)}`)}} ${kStr}`;
+          else if (preset === 'sine') tex = `f(x) = ${(a * 1.8).toFixed(1)}\\sin${hStr}${kStr}`;
+          else if (preset === 'circle') {
+            const r = Math.max(0.8, Math.abs(a) * 2.2 + 1.2);
+            tex = `(x - ${h.toFixed(1)})^2 + (y - ${k.toFixed(1)})^2 = ${r.toFixed(1)}^2`;
+          } else {
+            const c = Math.abs(a) < 0.15 ? 0.5 : a;
+            tex = `x = ${c.toFixed(1)}(y - ${k.toFixed(1)})^2 ${h >= 0 ? '+' : '-'} ${Math.abs(h).toFixed(1)}`;
+          }
+          renderMath(eqEl, tex);
+
+          const hits = getIntersections(x0);
+          if (hits.length === 1 && isFunc) {
+            renderMath(evalEl, `\\text{แทนค่า } x_0 = ${x0.toFixed(1)} \\implies f(${x0.toFixed(1)}) = ${hits[0].toFixed(2)}`);
+          } else if (hits.length > 1) {
+            renderMath(evalEl, `x_0 = ${x0.toFixed(1)} \\implies y \\in \\{${hits.map((v) => v.toFixed(2)).join(',\\, ')}\\}`);
+          } else {
+            renderMath(evalEl, `x_0 = ${x0.toFixed(1)} \\notin D_r`);
+          }
+        } else if (currentMode === 'mapping') {
+          const res = analyzeMapping();
+          tag.textContent = 'แผนภาพความสัมพันธ์ 3 มิติ';
+          pill.textContent = res.isFunc ? (res.is1to1 && res.isOnto ? '1-1 และทั่วถึง ✓' : 'เป็นฟังก์ชัน ✓') : 'ไม่เป็นฟังก์ชัน ✗';
+          pill.className = res.isFunc
+            ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30'
+            : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 border border-rose-500/35';
+
+          renderMath(eqEl, `r : A \\to B \\quad (n(r) = ${mState.edges.length})`);
+          const pairTex = mState.edges.slice(0, 5).map(([a, b]) => `(${setA[a]},${setB[b]})`).join(',\\, ');
+          renderMath(evalEl, `r = \\{${pairTex || '\\varnothing'}${mState.edges.length > 5 ? ',\\dots' : ''}\\}`);
+        } else {
+          tag.textContent = 'ฟังก์ชันสองตัวแปรในปริภูมิ 3 มิติ';
+          pill.textContent = 'z = f(x, y)';
+          pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 border border-indigo-500/30';
+          const mapTex = {
+            paraboloid: 'z = 0.16(x^2 + y^2) - 2',
+            wave: 'z = 1.4\\sin(0.9x)\\cos(0.9y)',
+            saddle: 'z = 0.17(x^2 - y^2)',
+            ripple: 'z = \\dfrac{2\\sin(1.4r)}{1 + 0.22r}'
+          };
+          renderMath(eqEl, mapTex[sState.key]);
+          const z = evalSurface(sState.sx, sState.sy);
+          renderMath(evalEl, `f(${sState.sx.toFixed(1)},\\, ${sState.sy.toFixed(1)}) = ${z.toFixed(2)}`);
+        }
+      }
+
+      // =======================================================================
+      // 8. POINTER RAYCASTING (ORBIT + DRAGGABLE 3D POINTS + MAPPING CLICKS)
+      // =======================================================================
+      const raycaster = new THREE.Raycaster();
+      const ndc = new THREE.Vector2();
+      const dragPlaneXY = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+      const dragPlaneBase = new THREE.Plane(new THREE.Vector3(0, 1, 0), 2.8);
+      const intersectPt = new THREE.Vector3();
+
+      let pointerMode = null; // 'orbit' | 'drag-x0' | 'drag-surf'
+      let downX = 0, downY = 0, lastX = 0, lastY = 0;
+      let pinchDist = 0, pinchRad = 14;
+
+      function setNDC(clientX, clientY) {
+        const r = renderer.domElement.getBoundingClientRect();
+        ndc.x = ((clientX - r.left) / r.width) * 2 - 1;
+        ndc.y = -((clientY - r.top) / r.height) * 2 + 1;
+      }
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        downX = lastX = e.clientX;
+        downY = lastY = e.clientY;
+        setNDC(e.clientX, e.clientY);
+        raycaster.setFromCamera(ndc, camera);
+
+        if (currentMode === 'graph' && draggableXHandle && gState.showVLine) {
+          if (raycaster.intersectObject(draggableXHandle).length > 0) {
+            pointerMode = 'drag-x0';
+            gState.autoScan = false;
+            webglEl.classList.add('dragging-handle');
+            return;
+          }
+        }
+        if (currentMode === 'surface' && draggableSurfaceHandle) {
+          if (raycaster.intersectObject(draggableSurfaceHandle).length > 0) {
+            pointerMode = 'drag-surf';
+            webglEl.classList.add('dragging-handle');
+            return;
+          }
+        }
+        pointerMode = 'orbit';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!pointerMode) return;
+        if (pointerMode === 'drag-x0') {
+          setNDC(e.clientX, e.clientY);
+          raycaster.setFromCamera(ndc, camera);
+          if (raycaster.ray.intersectPlane(dragPlaneXY, intersectPt)) {
+            gState.x0 = Math.max(-4.5, Math.min(4.5, Math.round(intersectPt.x * 10) / 10));
+            updateGraphVerticalLine();
+          }
+          return;
+        }
+        if (pointerMode === 'drag-surf') {
+          setNDC(e.clientX, e.clientY);
+          raycaster.setFromCamera(ndc, camera);
+          if (raycaster.ray.intersectPlane(dragPlaneBase, intersectPt)) {
+            sState.sx = Math.max(-3.8, Math.min(3.8, Math.round(intersectPt.x * 10) / 10));
+            sState.sy = Math.max(-3.8, Math.min(3.8, Math.round(intersectPt.z * 10) / 10));
+            updateSurfaceProbe();
+          }
+          return;
+        }
+        if (pointerMode === 'orbit') {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          cam.tTheta -= dx * 0.0075;
+          cam.tPhi = Math.max(0.12, Math.min(Math.PI - 0.12, cam.tPhi - dy * 0.0075));
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        const wasOrbit = pointerMode === 'orbit';
+        pointerMode = null;
+        webglEl.classList.remove('dragging-handle');
+
+        if (wasOrbit && currentMode === 'mapping' && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
+          setNDC(e.clientX, e.clientY);
+          raycaster.setFromCamera(ndc, camera);
+          const hits = raycaster.intersectObjects([...mNodesA, ...mNodesB]);
+          if (hits.length > 0) {
+            const { mapSet, idx } = hits[0].object.userData;
+            if (mapSet === 'A') {
+              mState.selectedA = (mState.selectedA === idx) ? null : idx;
+              rebuildMappingEdges();
+              if (mState.selectedA !== null) showToast(`เลือก ${setA[idx]} จากเซต A — คลิกเซต B เพื่อเชื่อม`);
+            } else if (mapSet === 'B') {
+              if (mState.selectedA !== null) {
+                toggleEdge(mState.selectedA, idx);
+                mState.selectedA = null;
+                rebuildMappingEdges();
+              } else {
+                showToast('คลิกเลือกสมาชิกในเซต A (ฝั่งซ้าย) ก่อนครับ');
+              }
+            }
+          }
+        }
+      });
+
+      renderer.domElement.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.tRadius = Math.max(6.5, Math.min(26, cam.tRadius + e.deltaY * 0.011));
+      }, { passive: false });
+
+      renderer.domElement.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pointerMode = null;
+          pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          pinchRad = cam.tRadius;
+        }
+      }, { passive: true });
+
+      renderer.domElement.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchDist > 0) {
+          const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          cam.tRadius = Math.max(6.5, Math.min(26, pinchRad * (pinchDist / Math.max(d, 10))));
+        }
+      }, { passive: true });
+
+      // =======================================================================
+      // 9. MODE SWITCHING & UI EVENTS
+      // =======================================================================
+      function switchMode(mode) {
+        currentMode = mode;
+        graphGroup.visible = (mode === 'graph');
+        mappingGroup.visible = (mode === 'mapping');
+        surfaceGroup.visible = (mode === 'surface');
+
+        document.getElementById('panel-graph').classList.toggle('hidden', mode !== 'graph');
+        document.getElementById('panel-mapping').classList.toggle('hidden', mode !== 'mapping');
+        document.getElementById('panel-surface').classList.toggle('hidden', mode !== 'surface');
+
+        document.querySelectorAll('.mode-tab').forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm'
+            : 'mode-tab btn-press px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-sec hover:text-indigo-600';
+        });
+
+        const hintText = document.getElementById('drag-hint-text');
+        if (mode === 'graph') {
+          cam.tTheta = 0.24; cam.tPhi = 1.4; cam.tRadius = 14.2;
+          hintText.textContent = 'ลากจุดสีส้มบนแกน X ได้โดยตรง • ลากพื้นหลังเพื่อหมุน 360°';
+          rebuildGraphCurve();
+        } else if (mode === 'mapping') {
+          cam.tTheta = 0.2; cam.tPhi = 1.4; cam.tRadius = 13.6;
+          hintText.textContent = 'คลิกทรงกลมในเซต A แล้วคลิกเซต B เพื่อเชื่อม/ลบคู่อันดับ';
+          rebuildMappingEdges();
+        } else {
+          cam.tTheta = 0.65; cam.tPhi = 1.05; cam.tRadius = 13.8;
+          hintText.textContent = 'ลากจุดสีส้มบนระนาบฐานเพื่อสำรวจความสูง z = f(x, y)';
+          rebuildSurfaceMesh();
+        }
+        updateHUD();
+      }
+
+      document.querySelectorAll('.mode-tab').forEach((b) => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+      document.querySelectorAll('.cam-btn').forEach((b) => b.addEventListener('click', () => setCameraView(b.dataset.cam)));
+      document.getElementById('btn-reset-cam').addEventListener('click', () => switchMode(currentMode));
+
+      // Light / Dark Mode Toggle
+      document.getElementById('btn-theme').addEventListener('click', (e) => {
+        isDark = !isDark;
+        document.body.classList.toggle('dark-mode', isDark);
+        scene.background = makeSkyTex(isDark);
+        buildGraphAxes();
+        buildSurfaceStatic();
+        if (currentMode === 'graph') rebuildGraphCurve();
+        if (currentMode === 'surface') rebuildSurfaceMesh();
+        e.currentTarget.innerHTML = isDark
+          ? '<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i><span class="hidden lg:inline">โหมดสว่าง</span>'
+          : '<i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i><span class="hidden lg:inline">โหมดมืด</span>';
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // Collapsible Drawer Toggle
+      let drawerOpen = true;
+      document.getElementById('btn-drawer').addEventListener('click', (e) => {
+        drawerOpen = !drawerOpen;
+        document.getElementById('control-drawer').classList.toggle('hidden', !drawerOpen);
+        e.currentTarget.innerHTML = drawerOpen
+          ? '<i data-lucide="panel-right-close" class="w-4 h-4"></i><span class="hidden xl:inline">แผงควบคุม</span>'
+          : '<i data-lucide="panel-right-open" class="w-4 h-4 text-indigo-600"></i><span class="hidden xl:inline">เปิดแผง</span>';
+        if (window.lucide) lucide.createIcons();
+        setTimeout(handleResize, 60);
+      });
+
+      // Mode 1 Events
+      document.getElementById('graph-select').addEventListener('change', (e) => {
+        gState.preset = e.target.value;
+        document.getElementById('lbl-param-a').textContent = gState.preset === 'circle' ? 'พารามิเตอร์รัศมี r' : 'สัมประสิทธิ์นำ a';
+        rebuildGraphCurve();
+      });
+
+      document.getElementById('btn-random-graph').addEventListener('click', () => {
+        const list = ['parabola', 'linear', 'abs', 'cubic', 'exp', 'sine', 'circle', 'side_parabola'];
+        gState.preset = list[Math.floor(Math.random() * list.length)];
+        document.getElementById('graph-select').value = gState.preset;
+        gState.a = Number((Math.random() > 0.5 ? 0.6 : -0.6).toFixed(1));
+        gState.h = Number((Math.floor(Math.random() * 3) - 1).toFixed(1));
+        gState.k = Number((Math.floor(Math.random() * 3) - 1).toFixed(1));
+        ['a', 'h', 'k'].forEach((p) => {
+          document.getElementById(`slider-${p}`).value = gState[p];
+          document.getElementById(`val-${p}`).textContent = gState[p].toFixed(1);
+        });
+        rebuildGraphCurve();
+        showToast('สุ่มโจทย์ใหม่แล้ว! ลองลากจุดส้มเพื่อทดสอบเส้นแนวดิ่ง');
+      });
+
+      document.getElementById('chk-vline').addEventListener('change', (e) => {
+        gState.showVLine = e.target.checked;
+        if (draggableXHandle) draggableXHandle.visible = gState.showVLine;
+        updateGraphVerticalLine();
+      });
+
+      document.getElementById('slider-x0').addEventListener('input', (e) => {
+        gState.x0 = Number(e.target.value);
+        updateGraphVerticalLine();
+      });
+
+      document.getElementById('btn-scan').addEventListener('click', (e) => {
+        gState.autoScan = !gState.autoScan;
+        e.currentTarget.innerHTML = gState.autoScan
+          ? '<i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i> หยุดสแกนอัตโนมัติ'
+          : '<i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> สแกนเส้นแนวดิ่งอัตโนมัติ';
+        if (window.lucide) lucide.createIcons();
+      });
+
+      ['a', 'h', 'k'].forEach((p) => {
+        document.getElementById(`slider-${p}`).addEventListener('input', (e) => {
+          gState[p] = Number(e.target.value);
+          document.getElementById(`val-${p}`).textContent = gState[p].toFixed(1);
+          rebuildGraphCurve();
+        });
+      });
+
+      document.getElementById('btn-reset-params').addEventListener('click', () => {
+        gState.a = 0.5; gState.h = 0.0; gState.k = -1.0; gState.x0 = 1.0;
+        ['a', 'h', 'k'].forEach((p) => {
+          document.getElementById(`slider-${p}`).value = gState[p];
+          document.getElementById(`val-${p}`).textContent = gState[p].toFixed(1);
+        });
+        rebuildGraphCurve();
+      });
+
+      // Mode 2 Events
+      const mPresets = {
+        bijective: [[0, 0], [1, 1], [2, 2], [3, 3]],
+        many_to_one: [[0, 0], [1, 0], [2, 2], [3, 2]],
+        injective: [[0, 0], [1, 1], [2, 2]],
+        not_func: [[0, 0], [0, 1], [1, 2], [2, 3], [3, 3]]
+      };
+      document.querySelectorAll('.map-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mState.edges = mPresets[btn.dataset.map].map((p) => [...p]);
+          mState.selectedA = null;
+          document.querySelectorAll('.map-btn').forEach((b) => {
+            const act = b === btn;
+            b.className = act
+              ? 'map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'map-btn btn-press p-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400';
+          });
+          rebuildMappingEdges();
+        });
+      });
+
+      document.getElementById('btn-toggle-pair').addEventListener('click', () => {
+        toggleEdge(Number(document.getElementById('sel-a').value), Number(document.getElementById('sel-b').value));
+      });
+      document.getElementById('btn-clear-edges').addEventListener('click', () => {
+        mState.edges = []; mState.selectedA = null; rebuildMappingEdges();
+      });
+
+      // Mode 3 Events
+      document.querySelectorAll('.surf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sState.key = btn.dataset.surf;
+          document.querySelectorAll('.surf-btn').forEach((b) => {
+            const act = b === btn;
+            b.className = act
+              ? 'surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'surf-btn btn-press px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-left sub-card hover:border-indigo-400';
+          });
+          rebuildSurfaceMesh();
+        });
+      });
+
+      document.getElementById('slider-sx').addEventListener('input', (e) => {
+        sState.sx = Number(e.target.value); updateSurfaceProbe();
+      });
+      document.getElementById('slider-sy').addEventListener('input', (e) => {
+        sState.sy = Number(e.target.value); updateSurfaceProbe();
+      });
+      document.getElementById('chk-wire').addEventListener('change', (e) => {
+        sState.wireframe = e.target.checked; rebuildSurfaceMesh();
+      });
+
+      // =======================================================================
+      // 10. ANIMATION LOOP & INIT
+      // =======================================================================
+      let lastT = performance.now();
+      let totalT = 0;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min((now - lastT) / 1000, 0.05);
+        lastT = now;
+        totalT += dt;
+
+        updateCamera();
+
+        if (currentMode === 'graph' && gState.autoScan) {
+          gState.x0 += gState.scanDir * dt * 2.1;
+          if (gState.x0 > 4.4) { gState.x0 = 4.4; gState.scanDir = -1; }
+          if (gState.x0 < -4.4) { gState.x0 = -4.4; gState.scanDir = 1; }
+          updateGraphVerticalLine();
+        } else if (currentMode === 'mapping') {
+          mPulses.forEach((p) => {
+            const t = (totalT * 0.55 + p.offset) % 1;
+            p.curve.getPoint(t, p.mesh.position);
+          });
+        }
+
+        renderer.render(scene, camera);
+        updateCSS2DPins();
+      }
+
+      window.addEventListener('load', () => {
+        if (window.lucide) lucide.createIcons();
+        buildGraphAxes();
+        buildMappingScene();
+        buildSurfaceStatic();
+        handleResize();
+        switchMode('graph');
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+</body>
+</html>
