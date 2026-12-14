@@ -1,0 +1,208 @@
+/* Teacher controls stay available even if native fullscreen is unavailable. */
+.studio #btn-teach, .lesson-actions #reveal {
+  background: var(--primary);
+  color: #fff;
+  min-height: 44px;
+}
+.studio #btn-teach:hover, .lesson-actions #reveal:hover {background: #103cc3}
+.studio #btn-drawer {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 9px;
+}
+#btn-drawer span {display: none}
+#btn-drawer svg {width: 21px; height: 21px}
+.studio-tools .tool {
+  border: 1px solid var(--line);
+  min-width: 42px;
+  min-height: 42px;
+  background: var(--paper);
+  padding: 8px;
+}
+.studio-tools .tool:hover, .lesson-actions button:hover, .studio #btn-drawer:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+.studio #btn-teach:disabled {opacity: .55}
+.studio .lesson-only, .studio .shrink-icon {display: none}
+.studio.is-full .shrink-icon {display: block}
+.studio.is-full .expand-icon {display: none}
+.studio.teaching :is(#control-drawer, #btn-drawer, #drag-hint, .views, #hud-mode-tag, #hud-verdict-pill, #hud-eval, .wordmark) {
+  display: none !important;
+}
+.studio.teaching .lesson-only {display: flex}
+.studio.teaching {
+  height: 100dvh;
+  overflow: hidden;
+}
+.studio.teaching .studio-header {padding: 9px 1.5%}
+.teaching #btn-teach {background: var(--light); color: var(--blue)}
+.teaching #btn-teach:hover {color: white}
+.teaching .workspace {width: 100%; padding: 12px 1.5%; flex-direction: column}
+.teaching .scene {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  padding: 13px 19px;
+  gap: 10px;
+}
+.teaching .equations {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+.teaching .equations .panel-glass {min-width: 0; padding: 0; backdrop-filter: none}
+.teaching #hud-equation {font-size: clamp(19px, 2.15vw, 35px); margin: 0; padding: 4px}
+.teaching .math-pin {font-size: clamp(15px,1.2vw,23px)}
+.teaching .math-pin.tick {font-size: clamp(14px,1.1vw,21px); color: var(--ink)}
+.lesson-copy {flex-direction: column; align-items: flex-start; gap: 2px}
+#question {font-size: clamp(20px,1.95vw,34px); font-weight: 700; line-height: 1.35}
+#round {color: var(--blue); font-size: 15px; font-weight: 700}
+.lesson-bar {grid-row: 3; flex-direction: column; gap: 10px}
+.lesson-actions, .lesson-tools, .lesson-buttons, .lesson-actions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lesson-actions {justify-content: space-between}
+.lesson-actions button, .lesson-close {
+  background: var(--paper);
+  border-radius: 11px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  min-height: 46px;
+  font-size: clamp(16px,1.28vw,22px);
+  font-weight: bold;
+  justify-content: center;
+  white-space: nowrap;
+}
+.lesson-actions button svg, .lesson-close svg {width: 20px; height: 20px}
+.lesson-actions .round-button {padding: 9px 12px}
+#probe-readout {color: var(--ink); font-size: clamp(17px,1.5vw,25px); font-weight: 700; font-variant-numeric: tabular-nums}
+#probe-readout::before {content:''; display:inline-block; width:11px; height:11px; border-radius:50%; background:var(--orange); margin-right:8px}
+#lesson-answer {
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  color: var(--ink);
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: clamp(18px,1.65vw,32px);
+  border-radius: 10px;
+}
+.lesson-buttons kbd, #keys kbd {
+  font: 700 14px Arial, sans-serif;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--light);
+  color: var(--blue);
+  white-space: nowrap;
+}
+#reveal kbd {color: white; background: #ffffff30}
+#keys {
+  margin: auto;
+  padding: 22px;
+  width: min(440px, 93vw);
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  color: var(--ink);
+}
+#keys::backdrop {background: #06173788; backdrop-filter: blur(4px)}
+#keys header, #keys dl div {display: flex; justify-content: space-between; align-items: center; gap: 16px}
+#keys header {font-size: 22px; font-weight: 700}
+#keys dl div {padding: 10px 0; border-bottom: 1px solid var(--line)}
+#keys p {color: var(--sub); font-size: 14px; margin-top: 14px}
+@media (max-width: 1140px) {
+  .studio:not(.teaching) .studio-header .wordmark {display: none}
+  .studio-header button {padding: 8px 12px}
+  .studio-header .tool {padding: 7px}
+}
+@media (max-width: 900px) {
+  .teaching .equations {flex-wrap: wrap; gap: 0}
+  .teaching .equations .panel-glass {max-width: 100%}
+  .lesson-actions, .lesson-buttons, .lesson-tools {gap: 7px}
+  .lesson-actions button {padding: 7px 11px}
+  .lesson-buttons kbd, .lesson-tools .scan-label {display: none}
+  .teaching .math-pin {font-size: 13px}
+  .teaching .math-pin.tick {font-size: 12px}
+}
+@media (max-width: 880px) {
+  .studio:not(.teaching) .studio-header .wordmark {display: inline}
+  .teaching .scene {height: auto; padding: 10px}
+  .studio.teaching .studio-header {padding: 7px 10px}
+  .studio .studio-header {flex-wrap: wrap}
+  .studio #btn-teach {min-height: 40px; padding: 7px 11px}
+  .studio #btn-drawer, .studio-tools .tool {min-height: 40px; min-width: 39px}
+}
+@media (max-width: 640px) {
+  .studio:not(.teaching) .studio-header .wordmark {display: none}
+  .studio .studio-tools {gap: 5px}
+  .lesson-actions {flex-direction: column}
+  .lesson-tools, .lesson-buttons {width: 100%}
+  .lesson-buttons button {flex: 1; font-size: 15px}
+  .lesson-tools .round-button {padding: 7px 10px}
+  .lesson-tools #probe-readout {flex: 1; text-align: right; font-size: 16px}
+  .teaching .lesson-copy {flex-flow: row wrap; align-items: baseline; gap: 8px}
+  .teaching .equations {display: block}
+  #question {font-size: 18px}
+  #round {font-size: 13px}
+  .teaching #hud-equation {font-size: 17px; padding: 1px 0}
+  #lesson-answer {padding: 8px 10px; font-size: 16px}
+  .teaching .workspace {padding: 7px}
+  .teaching .scene, .lesson-bar {gap: 7px}
+  .teaching .math-pin {font-size: 11px}
+  .teaching .math-pin.tick {font-size: 11px}
+}
+@media (max-width: 380px) {
+  .studio .studio-header {padding: 6px}
+  .studio .studio-tools {gap: 3px}
+  .studio #btn-teach {font-size: 13px; padding: 7px}
+  .studio #btn-teach svg {display: none}
+  .studio .studio-header .brand {gap: 0}
+  .studio .studio-tools .tool, .studio #btn-drawer {padding: 4px; min-width: 33px}
+  .lesson-actions button {padding: 6px; min-height: 39px}
+}
+@media (max-height: 560px) {
+  .studio.teaching .studio-header {flex-wrap: nowrap; padding: 3px 8px}
+  .teaching .studio-header nav {width: auto; order: 0}
+  .teaching .studio-header .mode-tab {padding: 6px; font-size: 13px}
+  .teaching .studio-header .mode-tab svg, .teaching .brand, .teaching #round,
+  .teaching .lesson-tools .scan-label, .lesson-buttons kbd {display: none}
+  .teaching .workspace {padding: 3px 6px}
+  .teaching .scene {padding: 4px 9px; gap: 3px}
+  .teaching .equations {display: flex; flex-wrap: nowrap; gap: 6px}
+  .teaching #question {font-size: 16px}
+  .teaching #hud-equation {font-size: 15px}
+  .teaching .lesson-actions {flex-direction: row}
+  .teaching .lesson-actions button {min-height: 34px; padding: 4px 8px; font-size: 14px}
+  .teaching #probe-readout {font-size: 14px}
+  .teaching #lesson-answer {font-size: 14px; padding: 3px 8px}
+  .teaching .lesson-bar {gap: 3px}
+  .teaching .lesson-buttons {width: auto}
+}
+@media (max-height: 560px) and (max-width: 620px) {
+  .teaching .theme, .teaching .studio-header svg, .teaching .lesson-buttons svg {display: none}
+  .teaching .studio-header .tool svg {display: block}
+  .teaching .studio-header .tool .shrink-icon {display: none}
+  .teaching.is-full .studio-header .tool .expand-icon {display: none}
+  .teaching.is-full .studio-header .tool .shrink-icon {display: block}
+}
+
+/* Keep an exit button accessible when the browser denies fullscreen. */
+.studio.window-mode .studio-header {
+  position: fixed;
+  inset: 9px 10px auto auto;
+  z-index: 30;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+}
+.studio.window-mode .studio-header :is(nav,.brand,.studio-tools > :not(#btn-full)) {display: none}
+.studio.window-mode .workspace {padding: 0; width: 100%}
+.studio.window-mode .scene {border-radius: 0; border: none}
+.studio.window-mode .equations {padding-right: 50px; min-height: 46px}
+.studio.window-mode:not(.teaching) #control-drawer {display: none}
+.teaching #hud-equation {overflow-x: auto; max-width: 100%; scrollbar-width: thin}
+@media (max-width: 520px) {
+  .teaching #hud-equation .katex {font-size: clamp(14px, 4.5vw, 20px)}
+  .teaching.window-mode #hud-equation .katex {font-size: clamp(13px, 3.8vw, 18px)}
+}
