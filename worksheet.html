@@ -117,10 +117,25 @@
       </div>
     </div>
     <div id="preview-banner" class="hidden bg-amber-500 text-white text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-3">
-      <span>กำลังดูตัวอย่างในมุมมองนักเรียน (ซ่อนปุ่มตั้งค่าครูแล้ว)</span>
+      <span>ตัวอย่าง · ไม่บันทึกคะแนน</span>
       <button id="btn-exit-preview" class="px-2.5 py-0.5 rounded-lg bg-white text-amber-700 hover:bg-amber-50 transition text-[11px]">กลับสู่โหมดครู</button>
     </div>
+    <div class="nav-strip">
+      <nav id="question-nav" aria-label="ไปยังข้อ"></nav>
+      <button id="jump-next">เริ่มทำใบงาน</button>
+    </div>
   </header>
+  <dialog id="review" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <b id="confirm-name"></b>
+    <p>เลือกข้อที่ต้องการกลับไปแก้ไข</p>
+    <div id="review-list"></div>
+    <p id="confirm-note"></p>
+    <div class="share-actions">
+      <button id="cancel-review" class="act">กลับไปแก้ไข</button>
+      <button id="confirm-send" class="act solid">ยืนยันส่ง</button>
+    </div>
+  </dialog>
 
   <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
 
@@ -157,11 +172,11 @@
       <div class="grid grid-cols-12 gap-2.5 sm:gap-3 pt-4">
         <div class="col-span-12 sm:col-span-6">
           <label for="stu-name" class="block text-xs font-bold text-slate-600 mb-1">ชื่อ - นามสกุล</label>
-          <input id="stu-name" type="text" placeholder="เช่น นายกิตติพงศ์ ใจดี" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+          <input id="stu-name" maxlength="100" type="text" placeholder="เช่น นายกิตติพงศ์ ใจดี" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
         </div>
         <div class="col-span-5 sm:col-span-3">
           <label for="stu-class" class="block text-xs font-bold text-slate-600 mb-1">ชั้น</label>
-          <input id="stu-class" type="text" value="ม.4" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm font-bold text-slate-700 cursor-default focus:outline-none" />
+          <input id="stu-class" type="text" value="ม.4" maxlength="15" placeholder="ม.4/1" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm font-bold text-slate-700 cursor-default focus:outline-none" />
         </div>
         <div class="col-span-7 sm:col-span-3">
           <label for="stu-no" class="block text-xs font-bold text-slate-600 mb-1">เลขที่</label>
@@ -250,7 +265,7 @@
           ล้างคำตอบ
         </button>
         <button id="btn-submit-main" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4"></i> ตรวจคำตอบและส่งใบงาน
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> ตรวจทานคำตอบ
         </button>
       </div>
     </section>
@@ -260,8 +275,9 @@
       <div class="text-xs font-bold text-slate-700 pl-1">
         <span id="mobile-bar-status">ตอบแล้ว 0/10</span>
       </div>
+      <button class="act solid" id="mobile-review" hidden>ดูคะแนน</button>
       <button id="btn-mobile-submit" class="flex-1 max-w-[220px] py-3 px-4 rounded-xl bg-indigo-600 active:bg-indigo-700 text-white text-sm font-bold shadow-md flex items-center justify-center gap-1.5">
-        <i data-lucide="send" class="w-4 h-4"></i> ตรวจและส่งใบงาน
+        <i data-lucide="send" class="w-4 h-4"></i> ตรวจทานคำตอบ
       </button>
     </div>
 
@@ -270,134 +286,103 @@
       แจ้งเตือน
     </div>
 
-    <!-- Teacher Storage & Google Sheets Modal -->
-    <div id="teacher-modal" role="dialog" aria-modal="true" aria-label="พื้นที่สำหรับครู" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden pb-safe">
-        <!-- Modal Header -->
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-              <i data-lucide="settings-2" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">พื้นที่สำหรับครู</h3>
-              <p class="text-[11px] text-slate-500">ตั้งค่าการส่งคะแนนและสร้างลิงก์ให้นักเรียน</p>
-            </div>
+    <div id="teacher-modal" role="dialog" aria-modal="true" aria-label="ศูนย์ครู" class="hidden fixed inset-0 z-50 no-print">
+      <div class="center-shell">
+        <div class="center-head">
+          <div class="center-row">
+            <a class="brand" href="index.html"><span class="logo">f(x)</span><span class="wordmark">KRU DO <b>MATH</b></span></a>
+            <b class="teacher-label">ศูนย์ครู</b>
+            <button class="theme" type="button" aria-label="สลับโหมดแสง"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+            <button id="btn-close-teacher" class="act"><i data-lucide="arrow-left"></i> กลับใบงาน</button>
           </div>
-          <button aria-label="ปิดหน้าต่าง" id="btn-close-teacher" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
+          <nav class="teacher-tabs" aria-label="เมนูครู">
+            <button id="mtab-sheets" aria-pressed="true"><i data-lucide="send"></i> แจกใบงาน</button>
+            <button id="mtab-records" aria-pressed="false"><i data-lucide="chart-column"></i> ผลการเรียน</button>
+            <button id="mtab-script" aria-pressed="false"><i data-lucide="sheet"></i> เชื่อมชีต</button>
+          </nav>
         </div>
-
-        <!-- Modal Tabs -->
-        <div class="teacher-tabs px-5 pt-2 flex items-center gap-2 border-b border-slate-100 overflow-x-auto">
-          <button id="mtab-sheets" class="px-3.5 py-2 text-xs font-bold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap">
-            ตั้งค่าและลิงก์
-          </button>
-          <button id="mtab-records" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-            ตารางคะแนน
-          </button>
-          <button id="mtab-script" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-            Apps Script
-          </button>
-        </div>
-
-        <!-- Modal Body -->
-        <div class="flex-1 overflow-y-auto p-5 space-y-4">
-          <!-- Tab 1: Teacher Setup & Student Link Generator -->
-          <div id="mpanel-sheets" class="space-y-4">
-            <!-- Step A: Google Sheets URL -->
-            <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-2.5">
-              <label for="input-script-url" class="block text-xs font-bold text-indigo-900">ขั้นที่ 1: วางลิงก์ Google Apps Script (Web App URL) ของครู</label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="input-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
-                <button id="btn-save-url" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shrink-0">
-                  บันทึก URL
-                </button>
+        <div class="center-content">
+          <div id="mpanel-sheets">
+            <div class="center-hero">
+              <div>
+                <b>คณิตศาสตร์ ม.4 &nbsp; / &nbsp; ใบงานออนไลน์</b>
+                <h2>กราฟใดเป็นฟังก์ชัน?</h2>
+                <p>ตรวจสอบกราฟ 8 ข้อ &nbsp;·&nbsp; วิเคราะห์เงื่อนไข 2 ข้อ &nbsp;·&nbsp; 10 คะแนน</p>
               </div>
-              <p id="url-status-text" class="text-[11px] text-indigo-700">ยังไม่ได้ตั้งค่า URL (ระบบจะบันทึกคะแนนในเครื่องนี้ไว้ก่อน)</p>
+              <svg aria-hidden="true" viewBox="0 0 300 140" fill="none">
+                <path d="M15 91H290 M150 5V136" stroke="#83a6e6" stroke-width="1.6"/>
+                <path d="M43 4 Q150 238 257 4" stroke="#2263ed" stroke-width="5" stroke-linecap="round"/>
+                <path d="M215 0V140" stroke="#ff8c23" stroke-width="3" stroke-dasharray="6 5"/>
+                <circle cx="215" cy="78" r="7" fill="#ff8c23" stroke="#fff" stroke-width="3"/>
+              </svg>
             </div>
-
-            <!-- Step A2: Expiration Time Setting -->
-            <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <label for="chk-enable-expire" class="text-xs font-bold text-amber-900 flex items-center gap-1.5 cursor-pointer">
-                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i> กำหนดเวลาปิดรับ
-                </label>
-                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 cursor-pointer">
-                  <input id="chk-enable-expire" type="checkbox" class="rounded accent-amber-600 w-4 h-4" />
-                  <span>เปิดใช้งาน</span>
-                </label>
-              </div>
-              <div id="expire-controls-wrap" class="hidden space-y-2">
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="input-expire-at" type="datetime-local" class="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
-                  <button id="btn-save-expire" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition shrink-0">
-                    ตั้งเวลา
-                  </button>
+            <div class="distribution">
+              <div class="center-card">
+                <h3><i data-lucide="sliders-horizontal"></i> ตั้งค่าใบงาน</h3>
+                <label for="input-script-url">รับคะแนนผ่าน Google Sheets</label>
+                <input id="input-script-url" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+                <p id="url-status-text"></p>
+                <button class="text-link" id="setup-guide">วิธีสร้างลิงก์ Apps Script</button>
+                <hr>
+                <label class="switch-line"><input type="checkbox" id="chk-enable-expire"> กำหนดเวลาปิดรับ</label>
+                <div id="expire-controls-wrap" class="hidden">
+                  <input type="datetime-local" id="input-expire-at" aria-label="วันและเวลาปิดรับ">
+                  <div class="presets">
+                    <button class="exp-preset-btn" data-exp-preset="1h">อีก 1 ชั่วโมง</button>
+                    <button class="exp-preset-btn" data-exp-preset="today">วันนี้ 23:59</button>
+                    <button class="exp-preset-btn" data-exp-preset="tomorrow">พรุ่งนี้ 23:59</button>
+                  </div>
                 </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-exp-preset="1h" class="exp-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-800">+1 ชั่วโมง</button>
-                  <button type="button" data-exp-preset="today" class="exp-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-800">วันนี้ 23:59</button>
-                  <button type="button" data-exp-preset="tomorrow" class="exp-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-[11px] font-semibold text-amber-800">พรุ่งนี้ 23:59</button>
-                </div>
+                <p id="expire-status-text"></p>
+                <button class="act solid" id="btn-save-url"><i data-lucide="check"></i> บันทึกการตั้งค่า</button>
               </div>
-              <p id="expire-status-text" class="text-[11px] text-amber-800">ไม่จำกัดเวลา (นักเรียนส่งได้ตลอดเวลา)</p>
-            </div>
-
-            <!-- Step B: Generated Student Link & Standalone Student HTML -->
-            <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-emerald-900">ขั้นที่ 2: ส่งลิงก์หรือไฟล์เฉพาะ "หน้าทำใบงาน" ให้นักเรียน</span>
-                <button id="btn-preview-student" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[11px] font-bold transition">
-                  ดูตัวอย่างนักเรียน
-                </button>
-              </div>
-              <p class="text-[11px] text-emerald-800 leading-relaxed">
-                หน้าสำหรับนักเรียนจะ <strong>ซ่อนปุ่มตั้งค่าครูทั้งหมด</strong> และส่งคะแนนเข้า Google Sheets ของครูโดยอัตโนมัติ:
-              </p>
-
-              <!-- Shareable Student URL (for hosted web) -->
-              <div class="space-y-1.5">
-                <div class="text-[11px] font-bold text-slate-700">แบบที่ 1: ลิงก์สำหรับส่งให้นักเรียน (ใช้เมื่ออัปโหลดไฟล์นี้ขึ้นเว็บแล้ว)</div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="student-link-output" type="text" readonly class="flex-1 rounded-xl border border-emerald-200 bg-white px-3 py-2 text-[11px] font-mono text-slate-700 focus:outline-none" />
-                  <button id="btn-copy-student-link" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0 flex items-center justify-center gap-1.5">
-                    <i data-lucide="link" class="w-3.5 h-3.5"></i> คัดลอกลิงก์นักเรียน
-                  </button>
+              <div class="center-card share">
+                <h3><i data-lucide="link"></i> ส่งให้นักเรียน</h3>
+                <div id="link-summary" role="status"></div>
+                <label for="student-link-output">ลิงก์ใบงาน</label>
+                <input id="student-link-output" readonly>
+                <button class="act solid" id="btn-copy-student-link"><i data-lucide="copy"></i> คัดลอกลิงก์นักเรียน</button>
+                <div class="share-actions">
+                  <button class="act" id="btn-preview-student"><i data-lucide="eye"></i> ดูตัวอย่าง</button>
+                  <button class="act" id="btn-download-student-html"><i data-lucide="file-down"></i> โหลด HTML</button>
                 </div>
-              </div>
-
-              <!-- Downloadable Student-Only HTML (for LINE / Google Classroom) -->
-              <div class="pt-2 border-t border-emerald-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="text-[11px] text-slate-700">
-                  <strong>แบบที่ 2:</strong> ดาวน์โหลดเป็นไฟล์ <strong>HTML เฉพาะนักเรียน</strong> (ฝัง URL ให้แล้ว ส่งลง LINE / Classroom ได้เลย)
-                </div>
-                <button id="btn-download-student-html" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0 flex items-center justify-center gap-1.5">
-                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i> โหลดไฟล์สำหรับนักเรียน
-                </button>
+                <p>เมื่อเปลี่ยนการตั้งค่า ให้ส่งลิงก์หรือไฟล์ใหม่ทุกครั้ง ลิงก์เดิมยังใช้ค่าเดิม</p>
               </div>
             </div>
           </div>
-
-          <!-- Tab 2: Local Records -->
-          <div id="mpanel-records" class="hidden space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">ชั้น ม.4</span>
-                <span id="records-summary" class="text-xs text-slate-500">ทั้งหมด 0 รายการ</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="btn-export-all-csv" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i> ส่งออก CSV รวมทุกคน
-                </button>
-                <button id="btn-clear-records" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition">
-                  ล้างข้อมูลทั้งหมด
-                </button>
-              </div>
+          <div id="mpanel-records" class="hidden">
+            <div class="records-row">
+              <div><h2>ผลการทำใบงาน</h2><p id="source-note"></p></div>
+              <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+              <button id="open-file" class="act"><i data-lucide="folder-open"></i> เปิด CSV จากชีต</button>
+              <button id="local-view" class="act" hidden>กลับไปดูข้อมูลในเครื่อง</button>
             </div>
-
-            <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <div class="stats">
+              <div>จำนวนครั้งที่ส่ง<strong id="stat-count">0</strong></div>
+              <div>คะแนนเฉลี่ย<strong id="stat-avg">—</strong></div>
+              <div>คะแนนสูงสุด<strong id="stat-max">—</strong></div>
+            </div>
+            <div class="center-card">
+              <h3><i data-lucide="list-filter"></i> ค้นหาผลคะแนน</h3>
+              <div class="filters">
+                <input id="search-records" type="search" placeholder="ค้นหาชื่อ ชั้น หรือเลขที่" aria-label="ค้นหาชื่อ ชั้น หรือเลขที่">
+                <select id="filter-score" aria-label="ช่วงคะแนน">
+                  <option value="all">ทุกคะแนน</option><option value="high">8–10 คะแนน</option>
+                  <option value="mid">5–7 คะแนน</option><option value="low">0–4 คะแนน</option>
+                </select>
+                <select id="order-by" aria-label="เรียงผลคะแนน">
+                  <option value="latest">ล่าสุดก่อน</option><option value="asc">คะแนนน้อยก่อน</option>
+                  <option value="desc">คะแนนมากก่อน</option><option value="no">เรียงตามเลขที่</option>
+                </select>
+                <button class="act solid" id="btn-export-all-csv"><i data-lucide="download"></i> ส่งออก CSV</button>
+              </div>
+              <p id="records-summary" aria-live="polite"></p>
+              <div id="item-summary" hidden>
+                <h4>สัดส่วนที่ตอบถูกแต่ละข้อ</h4>
+                <div id="rates"></div>
+                <p id="weakest"></p>
+              </div>
+                          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
                   <tr>
@@ -406,20 +391,22 @@
                     <th class="py-2.5 px-3">ชั้น</th>
                     <th class="py-2.5 px-3">เลขที่</th>
                     <th class="py-2.5 px-3">คะแนน</th>
-                    <th class="py-2.5 px-3">สถานะ Sheets</th>
+                    <th class="py-2.5 px-3">สถานะ</th>
                   </tr>
                 </thead>
                 <tbody id="records-tbody" class="divide-y divide-slate-100 text-slate-700">
                   <tr><td colspan="6" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลนักเรียนส่งใบงาน</td></tr>
                 </tbody>
               </table>
+</div>
+              <button id="btn-clear-records" class="text-link">ล้างข้อมูลทั้งหมดในเครื่อง</button>
             </div>
           </div>
 
           <!-- Tab 3: Apps Script Code -->
-          <div id="mpanel-script" class="hidden space-y-3">
+          <div id="mpanel-script" class="center-card hidden space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800">ขั้นตอนเชื่อมต่อ Google Sheets (ทำครั้งเดียว 1 นาที)</span>
+              <span class="text-xs font-bold text-slate-800">เชื่อมต่อ Google Sheets</span>
               <button id="btn-copy-gas" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition flex items-center gap-1.5">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกโค้ด Apps Script
               </button>
@@ -427,7 +414,7 @@
             <ol class="text-xs text-slate-600 space-y-1 list-decimal list-inside leading-relaxed">
               <li>เปิด Google Sheets ใหม่ → เมนู <strong>ส่วนขยาย (Extensions)</strong> → <strong>Apps Script</strong></li>
               <li>ลบโค้ดเดิมแล้ววางโค้ดด้านล่าง กด <strong>บันทึก</strong></li>
-              <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> → <strong>การทำให้ใช้งานได้รายการใหม่</strong> → เลือกชนิด <strong>เว็บแอป (Web app)</strong> → ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วนำ URL มาวางในแท็บที่ 1</li>
+              <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> → <strong>การทำให้ใช้งานได้รายการใหม่</strong> → เลือกชนิด <strong>เว็บแอป (Web app)</strong> → ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วนำ URL มาวางในแท็บแจกใบงาน แล้วบันทึก</li>
             </ol>
             <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 rounded-2xl p-3.5 text-[11px] overflow-x-auto leading-relaxed font-mono">function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -476,6 +463,96 @@
       </div>
     </div>
   </main>
+
+  <script id="worksheet-rules">
+    // Kept inline so the downloadable student copy uses the same grading and CSV rules.
+    const Worksheet = (() => {
+      const title = 'ม.4 กราฟใดเป็นฟังก์ชัน';
+      const fields = ['เวลาส่ง','ชื่อ-นามสกุล','ชั้น','เลขที่','คะแนนรวม',
+        ...Array.from({length:10}, (_,i) => 'ข้อ' + (i+1))];
+
+      function csvCell(value) {
+        let text = String(value ?? '');
+        if (/^\s*[=+@-]/.test(text) && text !== '-') text = "'" + text;
+        return '"' + text.replaceAll('"','""') + '"';
+      }
+
+      function csv(records) {
+        const rows = records.map(r => [r.timestamp,r.name,r.className,r.studentNo,r.score+'/10',...r.details]);
+        return '\uFEFF' + [fields,...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+      }
+
+      function parse(text) {
+        const rows = [];
+        let row = [], field = '', quoted = false;
+        text = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n') + '\n';
+        for (let i=0;i<text.length;i++) {
+          const c = text[i];
+          if (quoted && c === '"' && text[i+1] === '"') { field += '"'; i++; }
+          else if (c === '"') quoted = !quoted;
+          else if (!quoted && (c === ',' || c === '\n')) {
+            row.push(field.trim());
+            field = '';
+            if (c === '\n') {
+              if (row.some(Boolean)) rows.push(row);
+              row = [];
+            }
+          } else field += c;
+        }
+        if (quoted) throw Error('รูปแบบ CSV ไม่สมบูรณ์');
+        const header = rows.shift() || [];
+        const sheet = header[1] === 'ใบงาน/เรื่อง';
+        if (sheet) header.splice(1,1);
+        if (fields.some((key,i) => key !== header[i])) throw Error('เลือก CSV จากแท็บ ม.4 ในชีต หรือไฟล์รวมจากศูนย์ครู');
+        const records = [];
+        for (const data of rows) {
+          if (sheet && data.splice(1,1)[0] !== title) continue;
+          const [timestamp,name,className,studentNo,scoreText,...answers] = data;
+          const details = answers.slice(0,10);
+          const score = Number(scoreText?.split('/')[0]);
+          if (!/^(10|[0-9])(?:\/10)?$/.test(scoreText) || details.length !== 10 ||
+              details.some(x => !/^(yes|no|[A-D])\([01]\)$/.test(x)) ||
+              details.filter(x => x.endsWith('(1)')).length !== score) continue;
+          records.push({timestamp,name,className,studentNo,score,details});
+        }
+        if (!records.length) throw Error('ไม่พบผลที่มีคะแนนและคำตอบครบ 10 ข้อสำหรับใบงานนี้');
+        return {records, skipped: rows.length-records.length};
+      }
+
+      function filter(records, search, band, order) {
+        const term = search.trim().toLowerCase();
+        const list = records.filter(r => {
+          const range = r.score >= 8 ? 'high' : r.score >= 5 ? 'mid' : 'low';
+          return (band === 'all' || range === band) && [r.name,r.className,r.studentNo]
+            .some(v => String(v).toLowerCase().includes(term));
+        }).reverse();
+        if (order === 'no') list.sort((a,b) => Number(a.studentNo)-Number(b.studentNo));
+        if (order === 'asc' || order === 'desc') list.sort((a,b) => (a.score-b.score)*(order==='asc'?1:-1));
+        return list;
+      }
+
+      function stats(list) {
+        const counts = Array(10).fill(0);
+        let sum=0, max=0;
+        for (const r of list) {
+          sum += Number(r.score);
+          max = Math.max(max,r.score);
+          counts.forEach((_,i) => { if (r.details[i]?.endsWith('(1)')) counts[i]++; });
+        }
+        return {mean:list.length ? (sum/list.length).toFixed(2) : '—', max:list.length ? max : '—', counts};
+      }
+
+      function endpoint(raw) {
+        if (!raw) return '';
+        try {
+          const u = new URL(raw);
+          if (u.protocol==='https:' && !u.username && !u.password) return u.href;
+        } catch {}
+        throw Error('ตรวจสอบลิงก์ปลายทาง ต้องขึ้นต้นด้วย https://');
+      }
+      return {title,csv,parse,filter,stats,endpoint};
+    })();
+  </script>
 
   <script>
     (function () {
@@ -711,7 +788,7 @@
             { key: 'D', text: 'ไม่สามารถสรุปได้ เนื่องจากกราฟไม่ต่อเนื่องกัน' }
           ],
           answer: 'B',
-          explain: 'ตอบ ข (ไม่เป็นฟังก์ชัน) เพราะทั้ง (0, 2) และ (0, -1.5) ต่างเป็นจุดทึบ ทำให้ x = 0 จับคู่กับค่า y พร้อมกัน 2 ค่า จึงขัดกับนิยามของฟังก์ชัน'
+          explain: 'ตอบ B (ไม่เป็นฟังก์ชัน) เพราะทั้ง (0, 2) และ (0, -1.5) ต่างเป็นจุดทึบ ทำให้ x = 0 จับคู่กับค่า y พร้อมกัน 2 ค่า จึงขัดกับนิยามของฟังก์ชัน'
         },
         {
           id: 10,
@@ -725,7 +802,7 @@
             { key: 'D', text: 'ถ้าลากเส้นตรงขนานแกน X แล้วตัดกราฟเกิน 1 จุด แสดงว่ากราฟนั้นไม่เป็นฟังก์ชัน' }
           ],
           answer: 'C',
-          explain: 'ตอบ ค เพราะนิยามฟังก์ชันกำหนดว่าสมาชิกตัวหน้า (x) 1 ตัว ต้องจับคู่กับสมาชิกตัวหลัง (y) เพียง 1 ตัวเท่านั้น (จึงทดสอบด้วยเส้นตรงขนานแกน Y) ส่วนค่า x ต่างกันสามารถให้ค่า y เท่ากันได้ เช่น พาราโบลาหงายหรือฟังก์ชันคงตัว'
+          explain: 'ตอบ C เพราะนิยามฟังก์ชันกำหนดว่าสมาชิกตัวหน้า (x) 1 ตัว ต้องจับคู่กับสมาชิกตัวหลัง (y) เพียง 1 ตัวเท่านั้น (จึงทดสอบด้วยเส้นตรงขนานแกน Y) ส่วนค่า x ต่างกันสามารถให้ค่า y เท่ากันได้ เช่น พาราโบลาหงายหรือฟังก์ชันคงตัว'
         }
       ];
 
@@ -749,55 +826,174 @@
       let expireTimer = null;
       let clearConfirmArmed = false;
 
+      const $ = id => document.getElementById(id);
+      const questions = [...part1Questions,...part2Questions];
+      const params = new URLSearchParams(location.search);
+      const preview = !FORCE_STUDENT_MODE && params.get('mode') === 'preview';
+      let submittedRecord = null;
+      let invalidLink = false;
+
+      function loadRecords() {
+        try {
+          const records = JSON.parse(localStorage.getItem(STORAGE_KEY_RECORDS) || '[]');
+          if (Array.isArray(records)) savedRecords = records.filter(r =>
+            Array.isArray(r?.details) && r.details.every(d => typeof d === 'string') && Number.isFinite(r.score));
+        } catch { /* Keep in-memory results when storage is unavailable. */ }
+      }
+
       function loadStorage() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
-          if (raw) savedRecords = JSON.parse(raw);
-          const url = localStorage.getItem(STORAGE_KEY_URL);
-          if (url) scriptUrl = url;
-          const expSaved = localStorage.getItem(STORAGE_KEY_EXPIRE);
-          if (expSaved && !DEFAULT_EXPIRE_AT) {
-            const parsed = Number(expSaved);
-            if (!Number.isNaN(parsed) && parsed > 0) expireAtMs = parsed;
+        isStudentMode = FORCE_STUDENT_MODE || preview || params.get('mode') === 'student' ||
+          (params.has('endpoint') && params.get('mode') !== 'teacher');
+        loadRecords();
+        // Shared links and downloaded worksheets never inherit a previous teacher's settings.
+        if (!isStudentMode) {
+          try {
+            scriptUrl = localStorage.getItem(STORAGE_KEY_URL) ?? DEFAULT_SCRIPT_URL;
+            expireAtMs = Number(localStorage.getItem(STORAGE_KEY_EXPIRE) ?? DEFAULT_EXPIRE_AT) || null;
+          } catch {}
+        } else if (!FORCE_STUDENT_MODE) {
+          scriptUrl = preview ? '' : params.get('endpoint') || DEFAULT_SCRIPT_URL;
+          if (params.has('exp')) {
+            const deadline = Number(params.get('exp'));
+            if (deadline > 0 && Number.isFinite(new Date(deadline).getTime())) expireAtMs = deadline;
+            else invalidLink = true;
           }
-        } catch (e) {
-          // fallback to in-memory
         }
-        // Detect ?mode=student, ?endpoint=..., and ?exp=...
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const ep = params.get('endpoint');
-          if (ep && ep.startsWith('https://')) scriptUrl = ep;
-          const expParam = Number(params.get('exp'));
-          if (!Number.isNaN(expParam) && expParam > 0) expireAtMs = expParam;
-          const m = params.get('mode');
-          if (FORCE_STUDENT_MODE || m === 'student' || (ep && m !== 'teacher')) {
-            applyStudentMode(false);
-          }
-        } catch (e) {
-          if (FORCE_STUDENT_MODE) applyStudentMode(false);
+        try { scriptUrl = Worksheet.endpoint(scriptUrl); }
+        catch { scriptUrl = ''; invalidLink = isStudentMode; }
+        $('preview-banner').classList.toggle('hidden',!preview);
+        $('practice-note').hidden = preview;
+        updateDestination();
+      }
+
+      function updateDestination() {
+        $('practice-note').textContent = invalidLink ? 'ลิงก์ไม่สมบูรณ์ กรุณาขอลิงก์ใหม่จากครูก่อนส่ง' :
+          scriptUrl ? 'ส่งคะแนนไปยัง ' + new URL(scriptUrl).host + ' · กรุณาระบุชื่อ ชั้น และเลขที่ก่อนส่ง' :
+          'ฝึกด้วยตัวเอง · เก็บคะแนนในเครื่องนี้เท่านั้น หากต้องส่งงานให้ครู ให้เปิดลิงก์ที่ครูแจก';
+      }
+
+      function jump(id) {
+        const card = $('qcard-'+id);
+        card.tabIndex = -1;
+        card.focus({preventScroll:true});
+        card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+
+      function buildNavigator() {
+        for (const q of questions) {
+          const btn = document.createElement('button');
+          btn.id = 'jump-'+q.id;
+          btn.textContent = q.id;
+          btn.onclick = () => jump(q.id);
+          $('question-nav').append(btn);
         }
       }
 
-      function applyStudentMode(isPreview) {
-        isStudentMode = true;
-        document.getElementById('practice-note').hidden = Boolean(scriptUrl);
-        const tBtn = document.getElementById('btn-open-teacher');
-        const pBanner = document.getElementById('preview-banner');
-        if (tBtn) tBtn.classList.add('hidden');
-        if (pBanner) pBanner.classList.toggle('hidden', !isPreview);
-        refreshExpirationState();
+      function updateNavigator() {
+        const pending = [];
+        for (const q of questions) {
+          const btn = $('jump-'+q.id);
+          const answered = userAnswers[q.id];
+          const state = isSubmitted ? (answered === q.answer ? 'correct' : 'wrong') : answered ? 'done' : 'blank';
+          const label = {correct:'ถูกต้อง',wrong:'ทบทวน',done:'ตอบแล้ว',blank:'ยังไม่ตอบ'}[state];
+          btn.dataset.state = state;
+          btn.title = 'ข้อ ' + q.id + ' · ' + label;
+          btn.setAttribute('aria-label',btn.title);
+          if (state === 'blank' || state === 'wrong') pending.push(q.id);
+          if (!isSubmitted) $('qstatus-'+q.id).textContent = answered ? 'ตอบแล้ว ✓' : '1 คะแนน';
+        }
+        const next = $('jump-next');
+        $('btn-mobile-submit').hidden = isSubmitted;
+        $('mobile-review').hidden = !isSubmitted;
+        $('mobile-review').textContent = pending.length ? 'ทบทวน ' + pending.length + ' ข้อ' : 'ดูคะแนน';
+        $('mobile-review').onclick = () => next.click();
+        next.textContent = isSubmitted ? (pending.length ? 'ทบทวน ' + pending.length + ' ข้อ' : 'ดูคะแนน') :
+          pending.length === 10 ? 'เริ่มทำใบงาน' : pending.length ? 'ข้อที่เว้นไว้ (' + pending.length + ')' : 'ตรวจทาน';
+        let reviewIndex = 0;
+        next.onclick = () => {
+          if (!pending.length) {
+            if (isSubmitted) $('result-banner').scrollIntoView({block:'start'});
+            else review();
+            return;
+          }
+          if (!isSubmitted) { jump(pending[0]); return; }
+          jump(pending[reviewIndex++ % pending.length]);
+        };
       }
 
-      function exitStudentPreview() {
-        isStudentMode = false;
-        document.getElementById('practice-note').hidden = true;
-        const tBtn = document.getElementById('btn-open-teacher');
-        const pBanner = document.getElementById('preview-banner');
-        if (tBtn) tBtn.classList.remove('hidden');
-        if (pBanner) pBanner.classList.add('hidden');
-        refreshExpirationState();
+      // Store answers only in this tab. Never restore student identity on a shared device.
+      function draftKey() {
+        return 'kdm:graph:v1:' + location.pathname + ':' + scriptUrl + ':' + expireAtMs;
       }
+      function saveDraft() {
+        if (!isStudentMode || preview || invalidLink) return;
+        try {
+          if (isSubmitted || !Object.keys(userAnswers).length) sessionStorage.removeItem(draftKey());
+          else sessionStorage.setItem(draftKey(), JSON.stringify(userAnswers));
+        } catch {}
+      }
+      function restoreDraft() {
+        if (!isStudentMode || preview || invalidLink) return;
+        try {
+          const draft = JSON.parse(sessionStorage.getItem(draftKey()) || '{}');
+          for (const q of questions) {
+            const options = q.options ? q.options.map(opt=>opt.key) : ['yes','no'];
+            if (!options.includes(draft[q.id])) continue;
+            userAnswers[q.id] = draft[q.id];
+            (q.options ? stylePart2Selection : stylePart1Selection)(q.id);
+          }
+          if (Object.keys(userAnswers).length) showToast('คืนคำตอบที่ค้างไว้ในแท็บนี้แล้ว');
+        } catch {}
+      }
+
+      function validateSubmission() {
+        refreshExpirationState();
+        if (isSubmitted) return false;
+        if (invalidLink) {showToast('กรุณาขอลิงก์ใหม่จากครู');return false;}
+        if (isExpired && isStudentMode) {showToast('ปิดรับคำตอบแล้ว');return false;}
+        const first = questions.find(q => !userAnswers[q.id]);
+        if (first) {
+          showToast('ยังไม่ได้ตอบข้อ ' + first.id);
+          jump(first.id);
+          return false;
+        }
+        for (const id of ['stu-name','stu-class','stu-no']) {
+          const input = $(id);
+          if ((scriptUrl && !input.value.trim()) || !input.checkValidity() ||
+            (id === 'stu-class' && !input.value.trim()) || /^[=+@-]/.test(input.value.trim())) {
+            input.focus({preventScroll:true});
+            input.scrollIntoView({block:'center'});
+            showToast('ตรวจสอบข้อมูล ' + input.labels[0].textContent);
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function review() {
+        if (!validateSubmission()) return;
+        $('confirm-title').textContent = preview ? 'ตรวจแบบทดลอง' : scriptUrl ? 'ยืนยันการส่งใบงาน' : 'ตรวจคำตอบทั้ง 10 ข้อ';
+        $('confirm-name').textContent = [$('stu-name').value.trim() || 'ไม่ได้ระบุชื่อ', $('stu-class').value.trim(),
+          'เลขที่ ' + ($('stu-no').value || '—')].join(' · ');
+        $('confirm-note').textContent = preview ? 'ตัวอย่างสำหรับครู ไม่มีการบันทึกหรือส่งคะแนน' :
+          scriptUrl ? 'จะส่งชื่อ ชั้น เลขที่ คำตอบ และคะแนนไปยัง ' + new URL(scriptUrl).host +
+            ' โปรดตรวจว่าลิงก์นี้มาจากครูของคุณ' : 'ผลจะเก็บในเบราว์เซอร์นี้เท่านั้น';
+        $('confirm-send').textContent = scriptUrl ? 'ยืนยันส่ง' : 'ตรวจคำตอบ';
+        $('review-list').replaceChildren();
+        for (const q of questions) {
+          const btn = document.createElement('button');
+          const value = userAnswers[q.id];
+          btn.textContent = q.id + ' · ' + ({yes:'เป็นฟังก์ชัน',no:'ไม่เป็นฟังก์ชัน'}[value] || value);
+          btn.onclick = () => { $('review').close(); jump(q.id); };
+          $('review-list').append(btn);
+        }
+        $('review').showModal();
+      }
+      $('cancel-review').onclick = () => $('review').close();
+      $('confirm-send').onclick = () => {
+        $('review').close();
+        if (validateSubmission()) submitWorksheet();
+      };
 
       function buildStudentLink() {
         const base = window.location.href.split('?')[0].split('#')[0];
@@ -858,6 +1054,7 @@
       }
 
       function refreshExpirationState() {
+        if (!modalEl.classList.contains('hidden') && expireAtMs && expireAtMs <= Date.now() && !isExpired) refreshShare();
         const badge = document.getElementById('expire-badge');
         const cdEl = document.getElementById('expire-countdown');
         const expBanner = document.getElementById('expired-banner');
@@ -907,10 +1104,11 @@
       }
 
       function persistRecords() {
+        updateSavedBadge();
         try {
           localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(savedRecords));
-        } catch (e) {}
-        updateSavedBadge();
+          return true;
+        } catch { return false; }
       }
 
       function updateSavedBadge() {
@@ -918,64 +1116,147 @@
         if (b) b.textContent = String(savedRecords.length);
       }
 
-      function renderTeacherTable() {
-        const tbody = document.getElementById('records-tbody');
-        const list = savedRecords;
-        document.getElementById('records-summary').textContent = `ทั้งหมด ${savedRecords.length} รายการ`;
+      let imported = null;
+      let visibleRecords = [];
+      const search = $('search-records'), band = $('filter-score'), order = $('order-by');
 
-        if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลนักเรียนส่งใบงาน</td></tr>';
-          return;
-        }
-        const escapeCell = value => {
-          const cell = document.createElement('span');
-          cell.textContent = value;
-          return cell.innerHTML;
-        };
-        tbody.innerHTML = list.slice().reverse().map((r) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-mono text-[11px] text-slate-500">${escapeCell(r.timestamp)}</td>
-            <td class="py-2 px-3 font-semibold text-slate-900">${escapeCell(r.name)}</td>
-            <td class="py-2 px-3">${escapeCell(r.className)}</td>
-            <td class="py-2 px-3 font-mono">${escapeCell(r.studentNo)}</td>
-            <td class="py-2 px-3 font-bold text-indigo-600">${escapeCell(r.score)} / 10</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.synced ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
-                ${r.synced ? 'ส่งคำขอแล้ว' : 'เก็บในเครื่อง'}
-              </span>
-            </td>
-          </tr>
-        `).join('');
+      function changeSource(source) {
+        imported = source;
+        search.value = '';
+        band.value = 'all';
+        order.value = 'latest';
+        renderTeacherTable();
       }
+
+      function renderTeacherTable() {
+        const records = imported ? imported.records : savedRecords;
+        visibleRecords = Worksheet.filter(records, search.value, band.value, order.value);
+        const n = visibleRecords.length;
+        const {mean,max,counts} = Worksheet.stats(visibleRecords);
+        $('stat-count').textContent = n;
+        $('stat-avg').textContent = mean;
+        $('stat-max').textContent = max;
+        $('records-summary').textContent = 'แสดง ' + n + ' จาก ' + records.length + ' รายการ · สถิติและ CSV อิงรายการที่แสดง';
+        $('source-note').textContent = imported
+          ? 'อ่านจาก ' + imported.name + ' ในหน้านี้เท่านั้น · ข้าม ' + imported.skipped + ' แถวที่เป็นงานอื่นหรือข้อมูลไม่ครบ'
+          : 'เฉพาะเบราว์เซอร์นี้ หากต้องการดูผลทั้งห้อง ให้เปิด CSV จากแท็บ ม.4 ใน Google Sheets';
+        $('local-view').hidden = !imported;
+        $('btn-clear-records').hidden = !!imported || !records.length;
+        $('btn-export-all-csv').disabled = n === 0;
+        $('item-summary').hidden = n === 0;
+        $('rates').replaceChildren();
+        if (n) {
+          const min = Math.min(...counts);
+          const weak = [];
+          counts.forEach((count,i) => {
+            if (count === min) weak.push(i+1);
+            const pct = Math.round(count*100/n);
+            const bar = document.createElement('div');
+            bar.innerHTML = '<small>ข้อ ' + (i+1) + '</small><b>' + pct + '%</b><progress max="' + n + '" value="' + count + '"></progress>';
+            bar.title = 'ตอบถูก ' + count + ' จาก ' + n + ' ครั้ง';
+            $('rates').append(bar);
+          });
+          $('weakest').textContent = min === n ? 'ตอบถูกครบทุกข้อ' :
+            'ข้อที่ควรทบทวนเพิ่ม · ข้อ ' + weak.join(', ') + ' (ตอบถูก ' + min + ' จาก ' + n + ' ครั้ง)';
+        }
+        const tbody = $('records-tbody');
+        tbody.replaceChildren();
+        if (!n) {
+          const cell = tbody.insertRow().insertCell();
+          cell.colSpan = 6;
+          cell.textContent = records.length ? 'ไม่พบผลที่ตรงกับตัวกรอง' : 'ยังไม่มีผลคะแนนในเครื่องนี้';
+        }
+        for (const r of visibleRecords) {
+          const row = tbody.insertRow();
+          const status = imported ? 'จาก CSV' : r.synced ? 'ส่งคำขอแล้ว' : 'ในเครื่อง';
+          for (const v of [r.timestamp,r.name,r.className,r.studentNo,r.score+' / 10',status]) row.insertCell().textContent = v;
+        }
+      }
+      search.oninput = band.onchange = order.onchange = renderTeacherTable;
+      $('open-file').onclick = () => $('import-file').click();
+      $('local-view').onclick = () => changeSource(null);
+      $('import-file').onchange = async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        e.target.value = '';
+        try {
+          if (file.size > 5*1024*1024) throw Error('กรุณาเลือก CSV ขนาดไม่เกิน 5 MB');
+          changeSource({...Worksheet.parse(await file.text()), name:file.name});
+        } catch (err) { showToast(err.message); }
+      };
+      window.addEventListener('storage', e => {
+        if (e.key !== STORAGE_KEY_RECORDS) return;
+        loadRecords();
+        updateSavedBadge();
+        if (!modalEl.classList.contains('hidden')) renderTeacherTable();
+      });
 
       function syncUrlStatusUI() {
-        const inp = document.getElementById('input-script-url');
-        const txt = document.getElementById('url-status-text');
-        if (inp) inp.value = scriptUrl;
-        if (txt) {
-          txt.textContent = scriptUrl
-            ? 'ตั้งค่า URL แล้ว ระบบจะส่งคะแนนไปยัง Google Sheets เมื่อส่งใบงาน'
-            : 'ยังไม่ได้ตั้งค่า URL (ระบบจะบันทึกคะแนนในเครื่องนี้ไว้ก่อน)';
-        }
-        const chkExp = document.getElementById('chk-enable-expire');
-        const wrapExp = document.getElementById('expire-controls-wrap');
-        const inpExp = document.getElementById('input-expire-at');
-        const txtExp = document.getElementById('expire-status-text');
-        if (chkExp && wrapExp && inpExp && txtExp) {
-          const hasExp = Boolean(expireAtMs && expireAtMs > 0);
-          chkExp.checked = hasExp;
-          wrapExp.classList.toggle('hidden', !hasExp);
-          if (hasExp) {
-            inpExp.value = toDatetimeLocalValue(expireAtMs);
-            const dStr = new Date(expireAtMs).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
-            txtExp.textContent = `กำหนดหมดอายุ: ${dStr} ${expireAtMs <= Date.now() ? '(เลยเวลาแล้ว)' : ''}`;
-          } else {
-            txtExp.textContent = 'ไม่จำกัดเวลา (นักเรียนส่งได้ตลอดเวลา)';
-          }
-        }
-        const linkOut = document.getElementById('student-link-output');
-        if (linkOut) linkOut.value = buildStudentLink();
+        $('input-script-url').value = scriptUrl;
+        $('chk-enable-expire').checked = !!expireAtMs;
+        $('expire-controls-wrap').classList.toggle('hidden',!expireAtMs);
+        $('input-expire-at').value = expireAtMs ? toDatetimeLocalValue(expireAtMs) : '';
+        refreshShare();
       }
+
+      function refreshShare() {
+        const url = $('input-script-url').value.trim();
+        const enabled = $('chk-enable-expire').checked;
+        const date = $('input-expire-at').value;
+        const dirty = url !== scriptUrl || enabled !== !!expireAtMs || (enabled && (!date || date !== toDatetimeLocalValue(expireAtMs)));
+        const localFile = location.protocol === 'file:';
+        const closed = expireAtMs && expireAtMs <= Date.now();
+        $('url-status-text').textContent = url ? 'ใช้ URL ของเว็บแอปที่ครูสร้างไว้เพื่อรับผลของนักเรียน' : 'เว้นว่างเพื่อให้ฝึกและเก็บคะแนนในเครื่องนักเรียน';
+        $('expire-status-text').textContent = enabled ? 'เวลาตามเครื่องครู · ' + Intl.DateTimeFormat().resolvedOptions().timeZone : 'ส่งได้ตลอดเวลา';
+        $('link-summary').textContent = dirty ? 'บันทึกการตั้งค่าก่อนแจกใบงาน' :
+          (closed ? 'ปิดรับแล้ว · เปลี่ยนกำหนดส่งก่อนแจก' :
+          (scriptUrl ? 'ส่งคำขอไปยัง ' + new URL(scriptUrl).host : 'แบบฝึกหัด · เก็บคะแนนในเครื่อง') +
+          (expireAtMs ? ' · ปิดรับ ' + new Date(expireAtMs).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}) : ' · ไม่จำกัดเวลา'));
+        $('student-link-output').value = dirty || closed ? '' : localFile ? 'เปิดจากเครื่อง ให้แจกไฟล์ HTML' : buildStudentLink();
+        $('btn-copy-student-link').disabled = dirty || closed || localFile;
+        $('btn-download-student-html').disabled = dirty || closed;
+        $('btn-preview-student').disabled = dirty;
+        $('link-summary').classList.toggle('attention',Boolean(dirty || closed));
+      }
+      $('input-script-url').oninput = $('input-expire-at').oninput = refreshShare;
+      $('chk-enable-expire').onchange = e => {
+        $('expire-controls-wrap').classList.toggle('hidden',!e.target.checked);
+        if (e.target.checked && !$('input-expire-at').value) document.querySelector('[data-exp-preset="tomorrow"]').click();
+        refreshShare();
+      };
+      document.querySelectorAll('.exp-preset-btn').forEach(btn => {
+        btn.onclick = () => {
+          const d = new Date();
+          const preset = btn.dataset.expPreset;
+          if (preset==='1h') d.setHours(d.getHours()+1);
+          else {
+            if (preset==='tomorrow') d.setDate(d.getDate()+1);
+            d.setHours(23,59);
+          }
+          $('input-expire-at').value = toDatetimeLocalValue(d.getTime());
+          refreshShare();
+        };
+      });
+      $('btn-save-url').onclick = () => {
+        let url;
+        try { url = Worksheet.endpoint($('input-script-url').value.trim()); }
+        catch (err) { showToast(err.message); $('input-script-url').focus(); return; }
+        const enabled = $('chk-enable-expire').checked;
+        const deadline = enabled ? new Date($('input-expire-at').value).getTime() : null;
+        if (enabled && !(deadline > Date.now())) {
+          showToast('เลือกเวลาปิดรับหลังเวลาปัจจุบัน'); $('input-expire-at').focus(); return;
+        }
+        scriptUrl = url;
+        expireAtMs = deadline;
+        syncUrlStatusUI();
+        startExpirationTimer();
+        try {
+          localStorage.setItem(STORAGE_KEY_URL,scriptUrl);
+          localStorage.setItem(STORAGE_KEY_EXPIRE,String(deadline || 0));
+          showToast('บันทึกแล้ว พร้อมแจกใบงาน');
+        } catch { showToast('ใช้ค่าใหม่ได้ในหน้านี้ แต่เครื่องไม่อนุญาตให้บันทึก'); }
+      };
+
 
       function renderMath(el, tex) {
         if (!el) return;
@@ -1009,6 +1290,8 @@
       }
 
       function updateProgress() {
+        updateNavigator();
+        saveDraft();
         const answered = Object.keys(userAnswers).length;
         document.getElementById('progress-text').textContent = `${answered} / 10 ข้อ`;
         document.getElementById('progress-bar').style.width = `${(answered / 10) * 100}%`;
@@ -1020,7 +1303,7 @@
         if (isSubmitted) {
           statusEl.textContent = 'ตรวจคำตอบเรียบร้อยแล้ว — สามารถดูเฉลยละเอียดในแต่ละข้อด้านบน';
         } else if (answered === 10) {
-          statusEl.textContent = 'ตอบครบทั้ง 10 ข้อแล้ว! พร้อมกดปุ่ม "ตรวจคำตอบและส่งใบงาน"';
+          statusEl.textContent = 'ตอบครบทั้ง 10 ข้อแล้ว! พร้อมกดปุ่ม "ตรวจทานคำตอบ"';
         } else {
           statusEl.textContent = `ตอบแล้ว ${answered} / 10 ข้อ (เหลืออีก ${10 - answered} ข้อ)`;
         }
@@ -1219,24 +1502,7 @@
       // 7. GRADING, FEEDBACK & CSV EXPORT
       // =========================================================================
       function submitWorksheet() {
-        if (isSubmitted) return;
-        if (isExpired && isStudentMode) {
-          showToast('หมดเวลาทำใบงานแล้ว ไม่สามารถส่งคำตอบได้');
-          return;
-        }
-        const allQ = [...part1Questions, ...part2Questions];
-        const missing = allQ.filter((q) => !userAnswers[q.id]);
-        if (missing.length > 0) {
-          showToast(`กรุณาตอบให้ครบทุกข้อก่อนส่ง (ยังไม่ได้ตอบข้อที่ ${missing.map((q) => q.id).join(', ')})`);
-          const firstMissing = document.getElementById(`qcard-${missing[0].id}`);
-          if (firstMissing) {
-            firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            firstMissing.classList.add('ring-2', 'ring-amber-400');
-            setTimeout(() => firstMissing.classList.remove('ring-2', 'ring-amber-400'), 2000);
-          }
-          return;
-        }
-
+        const allQ = questions;
         isSubmitted = true;
         document.getElementById('btn-top-submit').disabled = true;
         let score = 0;
@@ -1260,13 +1526,13 @@
             cardEl.classList.add('border-rose-300');
             expEl.className = 'rounded-xl p-3 text-xs leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
           }
-          expEl.innerHTML = `<strong>เฉลยอธิบาย:</strong> ${q.explain}`;
+          expEl.innerHTML = `<strong>คำอธิบาย</strong> ${q.explain}`;
           expEl.classList.remove('hidden');
         });
 
         // Show Result Banner
         const name = document.getElementById('stu-name').value.trim() || 'ไม่ได้ระบุชื่อ';
-        const cls = document.getElementById('stu-class').value;
+        const cls = document.getElementById('stu-class').value.trim();
         const no = document.getElementById('stu-no').value.trim() || '-';
 
         let level = 'ควรทบทวนหลักการเส้นตรงขนานแกน Y เพิ่มเติม';
@@ -1286,7 +1552,7 @@
         const details = allQ.map((q) => `${userAnswers[q.id]}(${userAnswers[q.id] === q.answer ? 1 : 0})`);
         const record = {
           timestamp: nowStr,
-          worksheetTitle: 'ม.4 กราฟใดเป็นฟังก์ชัน',
+          worksheetTitle: Worksheet.title,
           name,
           className: cls,
           studentNo: no,
@@ -1295,26 +1561,34 @@
           details,
           synced: false
         };
-        savedRecords.push(record);
-        persistRecords();
-
-        const syncEl = document.getElementById('sync-status-line');
-        if (scriptUrl && scriptUrl.startsWith('https://')) {
-          syncEl.textContent = 'กำลังส่งผลคะแนนเข้า Google Sheets...';
-          fetch(scriptUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(record)
-          }).then(() => {
-            record.synced = true;
-            persistRecords();
-            syncEl.textContent = 'บันทึกในเครื่องแล้ว ส่งคำขอไปยัง Google Sheets แล้ว โปรดตรวจสอบผลในชีต';
-          }).catch(() => {
-            syncEl.textContent = '✓ บันทึกผลในเครื่องแล้ว (ไม่สามารถส่งเข้า Google Sheets ได้ กรุณาตรวจสอบ URL)';
-          });
+        submittedRecord = record;
+        document.querySelectorAll('.choice-btn,#stu-no,#stu-name,#stu-class').forEach(el=>el.disabled=true);
+        const syncEl = $('sync-status-line');
+        if (preview) {
+          syncEl.textContent = 'ตัวอย่างเท่านั้น · ไม่มีการบันทึกหรือส่งผล';
         } else {
-          syncEl.textContent = '✓ บันทึกผลคะแนนเรียบร้อยแล้ว';
+          loadRecords();
+          savedRecords.push(record);
+          const stored = persistRecords();
+          const info = stored ? 'บันทึกในเครื่องแล้ว' : 'บันทึกในเครื่องไม่ได้ กรุณาดาวน์โหลด CSV';
+          syncEl.textContent = info;
+          if (scriptUrl) {
+            syncEl.textContent = info + ' · กำลังส่งคะแนน';
+            fetch(scriptUrl, {
+              method: 'POST', mode: 'no-cors', referrerPolicy: 'no-referrer',
+              headers: {'Content-Type': 'text/plain;charset=utf-8'},
+              body: JSON.stringify(record)
+            }).then(() => {
+              if (stored) {
+                loadRecords();
+                const match = savedRecords.find(r => JSON.stringify(r) === JSON.stringify(record));
+                if (match) { match.synced = true; persistRecords(); }
+              }
+              if (submittedRecord === record) syncEl.textContent = info + ' · ส่งคำขอแล้ว ให้ครูตรวจสอบในชีต';
+            }).catch(() => {
+              if (submittedRecord === record) syncEl.textContent = info + ' · ส่งคำขอไม่สำเร็จ กรุณาแจ้งครู';
+            });
+          }
         }
 
         document.getElementById('btn-submit-main').disabled = true;
@@ -1328,6 +1602,9 @@
       }
 
       function resetWorksheet() {
+        if (!isSubmitted && Object.keys(userAnswers).length && !confirm('ล้างคำตอบที่เลือกไว้ทั้งหมดหรือไม่')) return;
+        submittedRecord = null;
+        document.querySelectorAll('#stu-no,#stu-name,#stu-class').forEach(el=>el.disabled=false);
         isSubmitted = false;
         Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
         document.getElementById('result-banner').classList.add('hidden');
@@ -1346,82 +1623,40 @@
         showToast('รีเซ็ตใบงานเรียบร้อยแล้ว');
       }
 
-      function exportCsv() {
-        const name = (document.getElementById('stu-name').value.trim() || 'ไม่ระบุชื่อ').replace(/,/g, ' ');
-        const cls = document.getElementById('stu-class').value;
-        const no = document.getElementById('stu-no').value.trim() || '-';
-        const allQ = [...part1Questions, ...part2Questions];
-        let score = 0;
-        const cols = allQ.map((q) => {
-          const ok = userAnswers[q.id] === q.answer;
-          if (ok) score++;
-          return `${userAnswers[q.id] || '-'}(${ok ? 1 : 0})`;
-        });
-        const header = 'ชื่อ-นามสกุล,ชั้น,เลขที่,คะแนนรวม,' + allQ.map((q) => `ข้อ${q.id}`).join(',');
-        const row = `${name},${cls},${no},${score}/10,` + cols.join(',');
-        const csvContent = '\uFEFF' + header + '\n' + row + '\n';
-
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
+      function downloadResults(list,filename) {
+        if (!list.length) return;
+        const blob = new Blob([Worksheet.csv(list)], {type:'text/csv;charset=utf-8'});
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `ผลใบงาน_กราฟฟังก์ชัน_${cls}_เลขที่${no}.csv`;
+        a.href = URL.createObjectURL(blob);
+        a.download = filename + '.csv';
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('ดาวน์โหลดไฟล์ผลคะแนน (CSV) เรียบร้อย');
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href),1000);
       }
 
-      // =========================================================================
-      // 8. INIT & EVENT BINDING
-      // =========================================================================
-      document.getElementById('btn-submit-main').addEventListener('click', submitWorksheet);
-      document.getElementById('btn-top-submit').addEventListener('click', submitWorksheet);
-      document.getElementById('btn-mobile-submit').addEventListener('click', submitWorksheet);
-      document.getElementById('btn-reset-all').addEventListener('click', resetWorksheet);
-      document.getElementById('btn-retry').addEventListener('click', resetWorksheet);
-      document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
-
-      function exportAllCsv() {
-        if (savedRecords.length === 0) {
-          showToast('ยังไม่มีข้อมูลคะแนนสำหรับส่งออก');
-          return;
-        }
-        const header = 'เวลาส่ง,ชื่อ-นามสกุล,ชั้น,เลขที่,คะแนนรวม,' + Array.from({ length: 10 }, (_, i) => `ข้อ${i + 1}`).join(',');
-        const rows = savedRecords.map((r) => [
-          `"${r.timestamp}"`,
-          `"${String(r.name).replace(/"/g, '""')}"`,
-          r.className,
-          r.studentNo,
-          `${r.score}/10`,
-          ...(r.details || [])
-        ].join(','));
-        const csv = '\uFEFF' + header + '\n' + rows.join('\n') + '\n';
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'รวมผลคะแนน_ใบงานกราฟฟังก์ชัน_ม4.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(`ส่งออกไฟล์ CSV รวม ${savedRecords.length} คนเรียบร้อย`);
-      }
+      for (const id of ['btn-submit-main','btn-top-submit','btn-mobile-submit']) $(id).onclick = review;
+      $('btn-reset-all').onclick = $('btn-retry').onclick = resetWorksheet;
+      $('btn-export-csv').onclick = () => downloadResults([submittedRecord],'ผลใบงาน_กราฟฟังก์ชัน');
+      $('btn-export-all-csv').onclick = () => downloadResults(visibleRecords,'รวมผลคะแนน_กราฟฟังก์ชัน');
 
       // Capture clean markup before any saved rows, grades or teacher data are rendered.
       const originalBody = FORCE_STUDENT_MODE ? null : document.body.cloneNode(true);
       // Teacher Modal Controls
       const modalEl = document.getElementById('teacher-modal');
       document.getElementById('btn-open-teacher').addEventListener('click', () => {
-        renderTeacherTable();
+        if (isStudentMode) return;
         syncUrlStatusUI();
+        switchModalTab('sheets');
         modalEl.classList.remove('hidden');
+        document.querySelector('header').inert = true;
+        modalEl.scrollTop = 0;
         document.getElementById('btn-close-teacher').focus();
       });
       function closeTeacher() {
         modalEl.classList.add('hidden');
+        document.querySelector('header').inert = false;
+        updateDestination();
         document.getElementById('btn-open-teacher').focus();
       }
       document.getElementById('btn-close-teacher').addEventListener('click', closeTeacher);
@@ -1449,13 +1684,11 @@
           const btn = document.getElementById(`mtab-${t}`);
           const panel = document.getElementById(`mpanel-${t}`);
           const act = t === tabName;
-          btn.className = act
-            ? 'px-3.5 py-2 text-xs font-bold border-b-2 border-indigo-600 text-indigo-700 whitespace-nowrap'
-            : 'px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap';
+          btn.setAttribute('aria-pressed', String(act));
           panel.classList.toggle('hidden', !act);
         });
         if (tabName === 'records') renderTeacherTable();
-        if (tabName === 'sheets') syncUrlStatusUI();
+        modalEl.scrollTop = 0;
       }
 
       document.getElementById('mtab-sheets').addEventListener('click', () => switchModalTab('sheets'));
@@ -1463,6 +1696,8 @@
       document.getElementById('mtab-script').addEventListener('click', () => switchModalTab('script'));
 
       document.getElementById('btn-copy-student-link').addEventListener('click', () => {
+        refreshShare();
+        if ($('btn-copy-student-link').disabled) return;
         const url = document.getElementById('student-link-output').value;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => showToast('คัดลอกลิงก์สำหรับนักเรียนแล้ว')).catch(() => fallbackCopy(url));
@@ -1471,24 +1706,24 @@
         }
       });
 
-      document.getElementById('btn-preview-student').addEventListener('click', () => {
-        modalEl.classList.add('hidden');
-        applyStudentMode(true);
-        document.getElementById('btn-exit-preview').focus();
-      });
-
-      document.getElementById('btn-exit-preview').addEventListener('click', () => {
-        exitStudentPreview();
-        document.getElementById('btn-open-teacher').focus();
-      });
+      $('setup-guide').onclick = () => { switchModalTab('script'); $('mtab-script').focus(); };
+      $('btn-preview-student').onclick = () => {
+        const link = new URL(buildStudentLink());
+        link.searchParams.set('mode','preview');
+        link.searchParams.delete('endpoint');
+        location.assign(link.href);
+      };
+      $('btn-exit-preview').onclick = () => location.assign('?mode=teacher');
 
       document.getElementById('btn-download-student-html').addEventListener('click', () => {
+        refreshShare();
+        if ($('btn-download-student-html').disabled) return;
         const page = document.documentElement.cloneNode(false);
         const head = document.head.cloneNode(true);
         const body = originalBody.cloneNode(true);
         page.append(head, body);
         page.dataset.theme = 'light';
-        body.querySelector('.theme').remove();
+        body.querySelectorAll('.theme').forEach(btn=>btn.remove());
         body.querySelector('.brand').removeAttribute('href');
         body.querySelector('.brand').setAttribute('aria-label', 'KRU DO MATH');
         body.querySelector('#btn-open-teacher').classList.add('hidden');
@@ -1519,10 +1754,10 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('ดาวน์โหลดไฟล์เฉพาะนักเรียนเรียบร้อย (ฝังลิงก์ชีตให้แล้ว)');
+        showToast('ดาวน์โหลดใบงานสำหรับนักเรียนแล้ว');
       });
 
-      document.getElementById('btn-export-all-csv').addEventListener('click', exportAllCsv);
+
 
       document.getElementById('btn-clear-records').addEventListener('click', (e) => {
         if (!clearConfirmArmed) {
@@ -1531,29 +1766,24 @@
           setTimeout(() => {
             clearConfirmArmed = false;
             const btn = document.getElementById('btn-clear-records');
-            if (btn) btn.textContent = 'ล้างข้อมูลทั้งหมด';
+            if (btn) btn.textContent = 'ล้างข้อมูลทั้งหมดในเครื่อง';
           }, 3000);
           return;
         }
         clearConfirmArmed = false;
-        e.currentTarget.textContent = 'ล้างข้อมูลทั้งหมด';
+        e.currentTarget.textContent = 'ล้างข้อมูลทั้งหมดในเครื่อง';
+        const previous = savedRecords;
         savedRecords = [];
-        persistRecords();
+        if (!persistRecords()) {
+          savedRecords = previous;
+          updateSavedBadge();
+          showToast('ล้างข้อมูลในเครื่องไม่ได้');
+          return;
+        }
         renderTeacherTable();
         showToast('ล้างข้อมูลคะแนนในเครื่องเรียบร้อยแล้ว');
       });
 
-      document.getElementById('btn-save-url').addEventListener('click', () => {
-        const val = document.getElementById('input-script-url').value.trim();
-        if (val && !val.startsWith('https://')) {
-          showToast('กรุณากรอก URL ที่ขึ้นต้นด้วย https://');
-          return;
-        }
-        scriptUrl = val;
-        try { localStorage.setItem(STORAGE_KEY_URL, scriptUrl); } catch (e) {}
-        syncUrlStatusUI();
-        showToast(scriptUrl ? 'บันทึก URL เชื่อมต่อ Google Sheets แล้ว' : 'ยกเลิกการเชื่อมต่อ Google Sheets แล้ว');
-      });
 
       document.getElementById('btn-copy-gas').addEventListener('click', () => {
         const code = document.getElementById('gas-code-block').textContent;
@@ -1569,58 +1799,18 @@
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('คัดลอกโค้ด Apps Script แล้ว'); } catch (e) {}
+        try {
+          if (!document.execCommand('copy')) throw Error();
+          showToast('คัดลอกแล้ว');
+        } catch { showToast('คัดลอกไม่ได้ กรุณาเลือกและคัดลอกด้วยตัวเอง'); }
         document.body.removeChild(ta);
       }
 
-      document.getElementById('chk-enable-expire').addEventListener('change', (e) => {
-        const on = e.target.checked;
-        document.getElementById('expire-controls-wrap').classList.toggle('hidden', !on);
-        if (on) {
-          if (!expireAtMs) {
-            const def = new Date();
-            def.setDate(def.getDate() + 1);
-            def.setHours(23, 59, 0, 0);
-            document.getElementById('input-expire-at').value = toDatetimeLocalValue(def.getTime());
-          }
-        } else {
-          expireAtMs = null;
-          try { localStorage.removeItem(STORAGE_KEY_EXPIRE); } catch (err) {}
-          syncUrlStatusUI();
-          startExpirationTimer();
-          showToast('ยกเลิกการตั้งเวลาหมดอายุแล้ว');
-        }
-      });
-
-      document.querySelectorAll('.exp-preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = btn.dataset.expPreset;
-          const d = new Date();
-          if (p === '1h') d.setHours(d.getHours() + 1);
-          else if (p === 'today') d.setHours(23, 59, 0, 0);
-          else if (p === 'tomorrow') { d.setDate(d.getDate() + 1); d.setHours(23, 59, 0, 0); }
-          document.getElementById('input-expire-at').value = toDatetimeLocalValue(d.getTime());
-        });
-      });
-
-      document.getElementById('btn-save-expire').addEventListener('click', () => {
-        const val = document.getElementById('input-expire-at').value;
-        if (!val) {
-          showToast('กรุณาเลือกวันและเวลาที่ต้องการ');
-          return;
-        }
-        const ms = new Date(val).getTime();
-        if (Number.isNaN(ms)) return;
-        expireAtMs = ms;
-        try { localStorage.setItem(STORAGE_KEY_EXPIRE, String(expireAtMs)); } catch (err) {}
-        syncUrlStatusUI();
-        startExpirationTimer();
-        showToast('บันทึกเวลาหมดอายุเรียบร้อย (อัปเดตลิงก์นักเรียนแล้ว)');
-      });
 
       window.addEventListener('load', () => {
         if (window.lucide) lucide.createIcons();
         loadStorage();
+        buildNavigator();
         if (!isStudentMode && new URLSearchParams(location.search).get('mode') === 'teacher') {
           document.getElementById('btn-open-teacher').click();
         }
@@ -1628,6 +1818,7 @@
         updateSavedBadge();
         renderPart1();
         renderPart2();
+        restoreDraft();
         updateProgress();
         startExpirationTimer();
       });
