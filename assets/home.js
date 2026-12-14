@@ -189,9 +189,9 @@ const LibraryUI = (() => {
     }
   });
 
-  function render() {
+  function render(final=true) {
     const totals=catalog && Catalog.gradeCounts(catalog,tab);
-    if (grade && totals && !totals[grade]) grade=0;
+    if (final && grade && totals && !totals[grade]) grade=0;
     remember();
 
     document.querySelectorAll('[data-kind]').forEach(b=>press(b,+b.dataset.kind===tab));
@@ -258,25 +258,28 @@ const LibraryUI = (() => {
     const b=e.target.closest('button');
     if (b && !b.disabled) {grade=+b.dataset.grade;render();}
   };
-  async function refresh() {
-    try {
-      catalog=await load();
-      $('message').textContent='';
-      render();
-      const shared=incoming.get('set');
-      if (shared) {
-        const found=catalog.find(s=>s.id===shared);
-        if (found) openSet(found);
-        else $('message').textContent='ไม่พบชุดที่แชร์ไว้ เลือกชุดจากคลังด้านล่างได้เลย';
-      }
-    } catch {
-      catalog=null;
-      $('message').innerHTML='โหลดคลังไม่สำเร็จ กรุณาเปิดผ่านเว็บไซต์แล้ว <button id="retry">ลองอีกครั้ง</button>';
-      $('grid').innerHTML=fallback;
-      $('retry').onclick=refresh;
-    }
+  let shared=incoming.get('set');
+  function display(sets,final) {
+    catalog=sets;
+    render(final);
+    if (!shared || !final) return;
+    const found=catalog.find(s=>s.id===shared);
+    shared=null;
+    if ($('pop').open) return;
+    if (found) openSet(found);
+    else $('message').textContent='ไม่พบชุดที่แชร์ไว้ เลือกชุดจากคลังด้านล่างได้เลย';
   }
+  function status(text,retry=false) {
+    $('connection').textContent=text;
+    if (!retry) return;
+    if (!catalog) $('grid').innerHTML=fallback;
+    const button=document.createElement('button');
+    button.textContent='ลองอีกครั้ง';
+    button.onclick=()=>{button.disabled=true;source.refresh()};
+    $('connection').append(' ',button);
+  }
+  const source=Cloud.source({read,save,load,display,status});
   render();
-  refresh();
-  return {$,esc,icon,read,save,load,modal,resources,get catalog(){return catalog}};
+  source.refresh();
+  return {$,esc,icon,read,save,load,modal,resources,toast,publish:source.publish,get catalog(){return catalog}};
 })();

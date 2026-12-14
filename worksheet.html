@@ -6,6 +6,7 @@
   <title>ใบงานออนไลน์ ม.4 เรื่อง กราฟของฟังก์ชัน (กราฟใดเป็นฟังก์ชัน?)</title>
   <link rel="preload" as="font" href="assets/NotoSansThai-Variable.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/layout.css">
+  <script src="assets/config.js"></script>
   <script src="assets/icons.js"></script>
   <style>
     :root {
@@ -425,51 +426,11 @@
             </div>
             <ol class="text-xs text-slate-600 space-y-1 list-decimal list-inside leading-relaxed">
               <li>เปิด Google Sheets ใหม่ → เมนู <strong>ส่วนขยาย (Extensions)</strong> → <strong>Apps Script</strong></li>
-              <li>ลบโค้ดเดิมแล้ววางโค้ดด้านล่าง กด <strong>บันทึก</strong></li>
-              <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> → <strong>การทำให้ใช้งานได้รายการใหม่</strong> → เลือกชนิด <strong>เว็บแอป (Web app)</strong> → ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วนำ URL มาวางในแท็บแจกใบงาน แล้วบันทึก</li>
+              <li>วาง Code.gs ในโปรเจกต์ใหม่ ตั้งค่า TEACHER_PIN เป็นตัวเลข 6–12 หลักใน Script Properties แล้วรัน <strong>setup</strong> ครั้งแรก</li>
+              <li>เลือก Deploy → New deployment → Web app ให้ทำงานในนามเจ้าของและเข้าใช้ได้แบบ Anyone เก็บไฟล์ชีตเป็นส่วนตัว</li>
+              <li>ใส่ URL ที่ลงท้ายด้วย /exec ใน assets/config.js เพื่อเปิดใช้พื้นที่ครูบนหน้าคลัง หรือวางในแท็บแจกใบงานเพื่อรับคะแนนอย่างเดียว ห้ามใส่ PIN ไว้ในเว็บ</li>
             </ol>
-            <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 rounded-2xl p-3.5 text-[11px] overflow-x-auto leading-relaxed font-mono">function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var d = JSON.parse(e.postData.contents);
-
-    // แยกแท็บชีตอัตโนมัติตามระดับชั้น ม.1 - ม.6 (รองรับทั้ง "ม.4" และ "ม.4/1")
-    var rawClass = String(d.className || '').trim();
-    var match = rawClass.match(/ม\.[1-6]/);
-    var tabName = match ? match[0] : 'อื่นๆ';
-
-    var sheet = ss.getSheetByName(tabName);
-    var details = Array.isArray(d.details) ? d.details : [];
-    var totalQ = d.totalQuestions || details.length || 10;
-
-    if (!sheet) {
-      sheet = ss.insertSheet(tabName);
-      var headers = ['เวลาส่ง', 'ใบงาน/เรื่อง', 'ชื่อ-นามสกุล', 'ชั้น', 'เลขที่', 'คะแนนรวม'];
-      for (var i = 1; i <= totalQ; i++) headers.push('ข้อ' + i);
-      sheet.appendRow(headers);
-      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#e0e7ff');
-      sheet.setFrozenRows(1);
-    }
-
-    var row = [
-      d.timestamp || new Date().toLocaleString('th-TH'),
-      d.worksheetTitle || 'ใบงานออนไลน์',
-      d.name || 'ไม่ระบุชื่อ',
-      rawClass || tabName,
-      d.studentNo || '-',
-      d.score + '/' + totalQ
-    ].concat(details);
-
-    sheet.appendRow(row);
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'ok', sheet: tabName }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
-  }
-}</pre>
+            <pre id="gas-code-block" class="bg-slate-900 text-emerald-300 rounded-2xl p-3.5 text-[11px] overflow-auto leading-relaxed font-mono" style="max-height:20rem"></pre>
           </div>
         </div>
       </div>
@@ -494,7 +455,7 @@
         return '\uFEFF' + [fields,...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
       }
 
-      function parse(text) {
+      function parse(text, key) {
         const rows = [];
         let row = [], field = '', quoted = false;
         text = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n') + '\n';
@@ -513,6 +474,23 @@
         }
         if (quoted) throw Error('รูปแบบ CSV ไม่สมบูรณ์');
         const header = rows.shift() || [];
+        const schema=['timestamp','studentName','classRoom','studentNo','worksheetId','score','total','answersJson'];
+        if (schema.every((key,i)=>header[i]===key)) {
+          const records=[];
+          if (!key) throw Error('ต้องระบุเฉลยสำหรับไฟล์จากชีต');
+          for (const [timestamp,name,className,studentNo,id,score,total,json] of rows) {
+            if (id!=='m4-functions-graph' || total!=='10') continue;
+            let answers;
+            try { answers=JSON.parse(json); } catch { continue; }
+            if (!Array.isArray(answers) || answers.length!==key.length ||
+                !answers.every((x,i)=>typeof x==='string' && (i<8?/^(yes|no)$/:/^[A-D]$/).test(x))) continue;
+            const details=answers.map((x,i)=>x+'('+Number(x===key[i])+')');
+            if (String(details.filter(x=>x.endsWith('(1)')).length)!==score) continue;
+            records.push({timestamp,name,className,studentNo,score:Number(score),details});
+          }
+          if (!records.length) throw Error('ไม่พบคะแนนที่ตรงกับคำตอบของใบงานนี้');
+          return {records,skipped:rows.length-records.length};
+        }
         const sheet = header[1] === 'ใบงาน/เรื่อง';
         if (sheet) header.splice(1,1);
         if (fields.some((key,i) => key !== header[i])) throw Error('เลือก CSV จากแท็บ ม.4 ในชีต หรือไฟล์รวมจากพื้นที่ครู');
@@ -844,7 +822,7 @@
       // 4. STATE & RENDER HELPERS
       // =========================================================================
       const STORAGE_KEY_RECORDS = 'm4_func_graph_records_v1';
-      const STORAGE_KEY_URL = 'm4_func_graph_gas_url_v1';
+      const STORAGE_KEY_URL = window.KruSheetsUrl ? 'kdm:teacher-url:'+window.KruSheetsUrl : 'm4_func_graph_gas_url_v1';
       const STORAGE_KEY_EXPIRE = 'm4_func_graph_expire_v1';
       const DEFAULT_SCRIPT_URL = ''; // ครูสามารถวาง Web App URL ที่นี่เพื่อฝังถาวรในไฟล์ได้
       const DEFAULT_EXPIRE_AT = null; // เวลาหมดอายุ (epoch ms) เมื่อส่งออกเป็นไฟล์เฉพาะนักเรียน
@@ -883,8 +861,9 @@
         loadRecords();
         // Shared links and downloaded worksheets never inherit a previous teacher's settings.
         if (!isStudentMode) {
+          scriptUrl = globalThis.KruSheetsUrl || DEFAULT_SCRIPT_URL;
           try {
-            scriptUrl = localStorage.getItem(STORAGE_KEY_URL) ?? DEFAULT_SCRIPT_URL;
+            scriptUrl = localStorage.getItem(STORAGE_KEY_URL) ?? scriptUrl;
             expireAtMs = Number(localStorage.getItem(STORAGE_KEY_EXPIRE) ?? DEFAULT_EXPIRE_AT) || null;
           } catch {}
         } else if (!FORCE_STUDENT_MODE) {
@@ -1195,7 +1174,7 @@
         $('records-summary').textContent = 'แสดง ' + n + ' จาก ' + records.length + ' รายการ · สถิติและ CSV อิงรายการที่แสดง';
         $('source-note').textContent = imported
           ? 'อ่านจาก ' + imported.name + ' ในหน้านี้เท่านั้น · ข้าม ' + imported.skipped + ' แถวที่เป็นงานอื่นหรือข้อมูลไม่ครบ'
-          : 'เฉพาะเบราว์เซอร์นี้ หากต้องการดูผลทั้งห้อง ให้เปิด CSV จากแท็บ ม.4 ใน Google Sheets';
+          : 'เฉพาะเบราว์เซอร์นี้ หากต้องการดูผลทั้งห้อง ให้เปิด CSV จากพื้นที่ครูในหน้าคลัง';
         $('local-view').hidden = !imported;
         $('btn-clear-records').hidden = !!imported || !records.length;
         $('btn-export-all-csv').disabled = n === 0;
@@ -1237,7 +1216,7 @@
         e.target.value = '';
         try {
           if (file.size > 5*1024*1024) throw Error('กรุณาเลือก CSV ขนาดไม่เกิน 5 MB');
-          changeSource({...Worksheet.parse(await file.text()), name:file.name});
+          changeSource({...Worksheet.parse(await file.text(),questions.map(q=>q.answer)), name:file.name});
         } catch (err) { showToast(err.message); }
       };
       window.addEventListener('storage', e => {
@@ -1676,31 +1655,49 @@
         if (practiceOnly || preview) {
           syncEl.textContent = (preview ? 'ตัวอย่างเท่านั้น' : 'ฝึกซ้ำ') + ' · ไม่มีการบันทึกหรือส่งผล';
         } else {
-          loadRecords();
-          savedRecords.push(record);
-          const stored = persistRecords();
-          const info = stored ? 'บันทึกในเครื่องแล้ว' : 'บันทึกในเครื่องไม่ได้ กรุณาดาวน์โหลด CSV';
-          syncEl.textContent = info;
+          // Keep class submissions out of the public browser's local score history.
+          const sheets = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?|$)/.test(scriptUrl);
+          let stored = false;
+          if (!sheets) {
+            loadRecords();
+            savedRecords.push(record);
+            stored = persistRecords();
+          }
+          const info = sheets ? '' : stored ? 'บันทึกในเครื่องแล้ว · ' : 'บันทึกในเครื่องไม่ได้ กรุณาดาวน์โหลด CSV · ';
+          syncEl.textContent = info.replace(/ · $/,'');
           if (scriptUrl) {
-            syncEl.textContent = info + ' · กำลังส่งคะแนน';
+            syncEl.textContent = info + 'กำลังส่งคะแนน';
             if (isStudentMode) {
               practiceOnly = true;
               try { sessionStorage.setItem(submissionKey(),'1'); } catch {}
             }
+            // Retain legacy fields for existing classroom receivers.
+            const payload = sheets ? {...record,action:'submit',studentName:name,classRoom:cls,
+              worksheetId:'m4-functions-graph',answers:allQ.map(q=>userAnswers[q.id])} : record;
+            const controller=sheets ? new AbortController() : null;
+            const timeout=controller && setTimeout(()=>controller.abort(),30000);
             fetch(scriptUrl, {
-              method: 'POST', mode: 'no-cors', referrerPolicy: 'no-referrer', keepalive:true,
-              headers: {'Content-Type': 'text/plain;charset=utf-8'},
-              body: JSON.stringify(record)
-            }).then(() => {
-              if (stored) {
+              signal:controller?.signal,
+              method:'POST', mode:sheets?'cors':'no-cors', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true,
+              headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)
+            }).then(async response=>{
+              let result='ส่งคำขอแล้ว ให้ครูตรวจสอบในชีต';
+              if (sheets) {
+                if (!response.ok) throw Error();
+                const ack=await response.json();
+                if (ack.error==='ALREADY') result='มีผลของห้องและเลขที่นี้แล้ว ระบบไม่ได้เขียนทับ กรุณาแจ้งครู';
+                else if (ack.ok && ack.score===score && ack.total===allQ.length) result='บันทึกคะแนนใน Google Sheets แล้ว';
+                else if (ack.status==='ok') result='ระบบเดิมรับคะแนนแล้ว';
+                else throw Error();
+              } else if (stored) {
                 loadRecords();
-                const match = savedRecords.find(r => JSON.stringify(r) === JSON.stringify(record));
-                if (match) { match.synced = true; persistRecords(); }
+                const match=savedRecords.find(r=>JSON.stringify(r)===JSON.stringify(record));
+                if (match) { match.synced=true; persistRecords(); }
               }
-              if (submittedRecord === record) syncEl.textContent = info + ' · ส่งคำขอแล้ว ให้ครูตรวจสอบในชีต';
-            }).catch(() => {
-              if (submittedRecord === record) syncEl.textContent = info + ' · ส่งคำขอไม่สำเร็จ ดาวน์โหลดผล CSV แล้วแจ้งครู';
-            });
+              if (submittedRecord===record) syncEl.textContent=info+result;
+            }).catch(()=>{
+              if (submittedRecord===record) syncEl.textContent=info+'ยังยืนยันการรับคะแนนไม่ได้ ดาวน์โหลดผล CSV แล้วแจ้งครู';
+            }).finally(()=>{ if (timeout) clearTimeout(timeout); });
           }
         }
 
@@ -1798,6 +1795,7 @@
           panel.classList.toggle('hidden', !act);
         });
         if (tabName === 'records') renderTeacherTable();
+        if (tabName === 'script') loadScriptSource();
         modalEl.scrollTop = 0;
       }
 
@@ -1922,6 +1920,21 @@
       });
 
 
+      async function loadScriptSource() {
+        const code=$('gas-code-block');
+        if (code.dataset.loaded) return;
+        const button=$('btn-copy-gas');
+        button.disabled=true;
+        code.textContent='กำลังโหลด Code.gs…';
+        try {
+          const response=await fetch('Code.gs',{cache:'no-store'});
+          const source=await response.text();
+          if (!response.ok || !source.includes('function doPost(')) throw Error();
+          code.textContent=source;
+          code.dataset.loaded='1';
+          button.disabled=false;
+        } catch { code.textContent='โหลดโค้ดไม่ได้ กรุณาเปิดไฟล์ Code.gs จากโครงการบน GitHub'; }
+      }
       document.getElementById('btn-copy-gas').addEventListener('click', () => {
         const code = document.getElementById('gas-code-block').textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1951,6 +1964,7 @@
         buildNavigator();
         if (!isStudentMode && new URLSearchParams(location.search).get('mode') === 'teacher') {
           document.getElementById('btn-open-teacher').click();
+          if (params.get('panel')==='records') switchModalTab('records');
         }
         document.getElementById('btn-open-teacher').classList.toggle('hidden', isStudentMode);
         updateSavedBadge();

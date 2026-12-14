@@ -1,0 +1,117 @@
+// Public resource adapter. Do not persist private API responses.
+const Cloud = (() => {
+  const endpoint = window.KruSheetsUrl;
+  const subjects = ['คณิตพื้นฐาน','คณิตเพิ่มเติม'];
+  const covers = new Map([
+    ['3d-function.html?view=mapping','mapping'],['3d-function.html?view=3d','surface'],
+    ['worksheet.html?mode=student','slope']
+  ]);
+  const messages = {
+    PIN:'PIN ไม่ถูกต้อง กรุณาลองอีกครั้ง', WAIT:'กรอก PIN ผิดหลายครั้ง กรุณารอ 1 นาที',
+    SETUP:'ตรวจการตั้งค่า PIN และรัน setup ใน Apps Script', HEADER:'ชื่อคอลัมน์ในชีตไม่ตรงกับ Code.gs',
+    INPUT:'ตรวจข้อมูลให้ครบตามรูปแบบในคู่มือ', URL:'ใช้ลิงก์ HTTPS หรือเส้นทางไฟล์ในคลัง',
+    DUPLICATE:'มีลิงก์นี้ในชุดแล้ว', CONFLICT:'รายการเปลี่ยนแล้ว กรุณากลับไปโหลดข้อมูลล่าสุด',
+    BUSY:'ชีตมีการใช้งานอยู่ กรุณาลองใหม่'
+  };
+
+  // Group by curriculum dimensions. The set ID survives row sorting, pinning and link edits.
+  function topicId(key) {
+    let hash=2166136261;
+    for (let i=0;i<key.length;i++) hash=Math.imul(hash^key.charCodeAt(i),16777619);
+    return 'unit-'+(hash>>>0).toString(36);
+  }
+  function catalog(rows) {
+    if (!Array.isArray(rows)) throw Error(messages.INPUT);
+    const groups=new Map(), ids=new Set();
+    for (const row of [...rows].sort((a,b)=>Number(b.pinned)-Number(a.pinned))) {
+      const {id,title,grade,term,subject,unit,type,url,description,tags,pinned,updatedAt}=row;
+      if (typeof id!=='string' || !id.trim() || ids.has(id) || typeof pinned!=='boolean' ||
+          !Number.isFinite(Date.parse(updatedAt))) throw Error(messages.INPUT);
+      ids.add(id);
+      const course=subjects.indexOf(subject)+1;
+      const key=JSON.stringify([grade,term,course,unit]);
+      const original=grade===4 && term===2 && course===1 && unit==='ความสัมพันธ์และฟังก์ชัน';
+      if (!groups.has(key)) groups.set(key,{
+        id:original?'m4-functions':topicId(key),name:unit,grade,term,course,cover:'graph',
+        tags:original?'ฟังก์ชั่น ฟังก์ชัน 3D ความสัมพันธ์และฟังก์ชัน':'',
+        description:original?'ใช้กราฟและแผนภาพตรวจว่าความสัมพันธ์ใดเป็นฟังก์ชัน':description,
+        resources:[]
+      });
+      groups.get(key).resources.push({name:title,type,url,description,tags,cover:covers.get(url)||'graph',
+        badge:url==='worksheet.html?mode=student'?'10 ข้อ • ตรวจอัตโนมัติ':''});
+    }
+    return Catalog.validate([...groups.values()]);
+  }
+
+  async function request(action,body) {
+    if (!endpoint) throw Error(messages.SETUP);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),30000);
+    let data;
+    try {
+      const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal};
+      if (body) Object.assign(options,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({...body,action})});
+      const response=await fetch(endpoint+(body?'':'?action=resources'),options);
+      if (!response.ok) throw Error();
+      data=await response.json();
+    } catch {
+      throw Error('ติดต่อชีตไม่ได้ ตรวจการเชื่อมต่อและโหลดข้อมูลล่าสุดก่อนลองใหม่');
+    } finally { clearTimeout(timer); }
+    if (data?.ok!==true) throw Error(messages[data?.error] || 'ตรวจ URL และการตั้งค่า Apps Script');
+    if (action==='scores') {
+      if (!Array.isArray(data.submissions)) throw Error(messages.INPUT);
+      return data.submissions;
+    }
+    catalog(data.resources);
+    return data.resources;
+  }
+
+  // The cache key is scoped to the deployment. An empty result is authoritative.
+  function source({read,save,load,display,status}) {
+    const key='resources-v1:'+endpoint;
+    let revision=0;
+    function publish(rows) {
+      const sets=catalog(rows);
+      revision++;
+      display(sets,true);
+      status(save(key,rows)?'':'แสดงข้อมูลล่าสุดแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้เก็บแคช');
+    }
+    async function refresh() {
+      const current=++revision;
+      if (!endpoint) {
+        try { display(await load(),true); status(''); }
+        catch { status('โหลดคลังไม่ได้',true); }
+        return;
+      }
+      let provisional=null;
+      try { provisional=catalog(read(key,null)); } catch {}
+      if (provisional) display(provisional,false);
+      const local=provisional ? Promise.resolve(provisional) : load().then(sets=>{
+        if (current===revision) display(sets,false);
+        return sets;
+      }).catch(()=>null);
+      try {
+        const rows=await request('resources');
+        if (current===revision) publish(rows);
+      } catch {
+        const fallback=await local;
+        if (current!==revision) return;
+        if (fallback) display(fallback,true);
+        status(fallback?'เชื่อมชีตไม่ได้ กำลังแสดง'+(provisional?'ข้อมูลที่บันทึกไว้':'คลังเริ่มต้น'):'โหลดคลังไม่ได้',true);
+      }
+    }
+    return {refresh,publish};
+  }
+
+  function csv(rows) {
+    const fields=['timestamp','studentName','classRoom','studentNo','worksheetId','score','total','answersJson'];
+    function cell(value) {
+      const text=String(value??'');
+      return '"' + (/^\s*[=+@-]/.test(text)?"'":'') + text.replaceAll('"','""') + '"';
+    }
+    return '\uFEFF'+[fields,...rows.map(row=>fields.map(field=>row[field]))]
+      .map(line=>line.map(cell).join(',')).join('\r\n')+'\r\n';
+  }
+  return {endpoint,subjects,catalog,request,source,csv};
+})();
