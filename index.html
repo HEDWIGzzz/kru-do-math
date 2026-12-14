@@ -34,26 +34,42 @@
 <button class="btn" data-icon="graduation-cap" id="teacher">พื้นที่ครู</button></div>
 </div></header>
 <section class="hero"><div class="wrap"><div class="over">คณิตศาสตร์ ม.1 – ม.6</div><h1>คลังสื่อและใบงาน</h1>
+<p class="intro">สื่อจำลองคณิตศาสตร์ 3 มิติ และใบงานโต้ตอบตรวจคำตอบอัตโนมัติ</p>
 <form role="search" id="search"><i data-icon="search"></i><input type="search" id="q" placeholder="ค้นหาบทเรียน สื่อ หรือใบงาน" aria-label="ค้นหาบทเรียน สื่อ หรือใบงาน" autocomplete="off">
 <button class="btn primary">ค้นหา</button></form>
+<div class="shortcuts">
+  <a href="3d-function.html?view=3d&amp;activity=surface" data-icon="monitor-play">เปิดสื่อกราฟ 3 มิติ</a>
+  <a href="worksheet.html?mode=student" data-icon="file-text">ทำใบงานออนไลน์</a>
+</div>
 <canvas id="mesh" width="1120" height="540" tabindex="0" role="img" aria-label="วงแหวนสามมิติ ลากหรือกดลูกศรเพื่อหมุน"></canvas></div></section>
 <main class="wrap">
-<div class="filters"><div class="group" id="grades" role="group" aria-label="ระดับชั้น"><span class="grade">ระดับชั้น</span></div>
-<div class="group">
-<label class="pick"><select aria-label="ภาคเรียน" id="term"><option value="0">ทุกเทอม</option><option value="1">เทอม 1</option><option value="2">เทอม 2</option></select><i data-icon="chevron-down"></i></label>
-<label class="pick"><select id="course" aria-label="รายวิชา"><option value="0">ทุกวิชา</option><option value="1">คณิตพื้นฐาน</option><option value="2">คณิตเพิ่มเติม</option></select><i data-icon="chevron-down"></i></label>
-</div></div>
+<div class="filters">
+  <div id="grades" role="group" aria-label="ระดับชั้น"></div>
+  <button class="btn" id="more" aria-label="ตัวกรองเพิ่มเติม" data-icon="sliders-horizontal" aria-controls="advanced" aria-expanded="false"><span>ตัวกรอง<span class="extra-label">เพิ่มเติม</span></span><span id="active-count" hidden></span></button>
+  <div id="advanced" hidden>
+    <label class="pick"><select aria-label="ภาคเรียน" id="term"><option value="0">ทุกเทอม</option><option value="1">เทอม 1</option><option value="2">เทอม 2</option></select><i data-icon="chevron-down"></i></label>
+    <label class="pick"><select id="course" aria-label="รายวิชา"><option value="0">ทุกวิชา</option><option value="1">คณิตพื้นฐาน</option><option value="2">คณิตเพิ่มเติม</option></select><i data-icon="chevron-down"></i></label>
+    <label class="pick"><select id="order" aria-label="เรียงลำดับ"><option value="0">ล่าสุดก่อน</option><option value="1">ระดับชั้น</option><option value="2">ชื่อ ก–ฮ</option></select><i data-icon="chevron-down"></i></label>
+    <button id="clear" data-icon="rotate-ccw">ล้างตัวกรอง</button>
+  </div>
+</div>
 <div class="bar"><div class="group"><h2 id="heading">ชุดการเรียนรู้</h2><span id="count" role="status"></span></div><div class="sort">
-<label class="pick"><select id="order" aria-label="เรียงลำดับ"><option value="0">ล่าสุดก่อน</option><option value="1">ระดับชั้น</option><option value="2">ชื่อ ก–ฮ</option></select><i data-icon="chevron-down" class="wide"></i><i data-icon="sliders-horizontal" class="small"></i></label><div class="switch">
+<div class="switch">
 <button id="tiles" data-icon="layout-grid" aria-label="แบบการ์ด"></button>
 <button id="rows" data-icon="list" aria-label="แบบรายการ"></button></div></div></div>
 <p id="message" role="status"></p>
 <section id="grid" aria-labelledby="heading">
 <div class="empty"><h3>ความสัมพันธ์และฟังก์ชัน ม.4</h3>
 <p>เปิดกิจกรรมโดยตรงได้ขณะโหลดคลัง</p>
-<a class="btn" href="3d-function.html">เปิดห้องทดลอง</a> <a class="btn" href="worksheet.html?mode=student">ทำใบงาน</a></div>
+<a class="btn" href="3d-function.html?view=vertical">เปิดห้องทดลอง</a> <a class="btn" href="worksheet.html?mode=student">ทำใบงาน</a></div>
 </section>
 <footer><button type="button" id="teacher-footer" data-icon="graduation-cap">พื้นที่ครู</button></footer>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="manual" aria-labelledby="manual-title">
+  <div class="row"><h2 id="manual-title">คัดลอกลิงก์</h2><button class="plain" aria-label="ปิดหน้าคัดลอก" id="done" data-icon="x"></button></div>
+  <p class="notice">เบราว์เซอร์ไม่อนุญาตให้คัดลอกอัตโนมัติ แตะลิงก์ค้างไว้แล้วเลือกคัดลอก หรือกด Ctrl+C บนคอมพิวเตอร์</p>
+  <input readonly id="manual-url" type="url" dir="ltr" aria-label="ลิงก์สำหรับนักเรียน">
+</dialog>
 </main>
 <dialog id="pop" aria-labelledby="caption"><div class="row dialogtop"><span id="path"></span>
 <button id="close" class="plain" aria-label="ปิด" data-icon="x"></button></div><div id="inside"></div></dialog>

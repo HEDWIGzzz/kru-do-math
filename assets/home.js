@@ -46,10 +46,78 @@ const LibraryUI = (() => {
   for (const e of document.querySelectorAll('[data-icon]')) {
     e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon));
   }
+  const grades = [];
   for (let g=0; g<=6; g++) {
-    $('grades').insertAdjacentHTML('beforeend','<button class="chip" data-grade="'+g+'">'+(g?'ม.'+g:'ทั้งหมด')+'</button>');
+    const b = document.createElement('button');
+    b.dataset.grade=g;
+    b.className='chip';
+    b.disabled=true;
+    b.textContent=g?'ม.'+g:'ทั้งหมด';
+    $('grades').append(b);
+    grades.push(b);
   }
   KruIcons.render();
+
+  function syncFilters(totals) {
+    const count=['term','course','order'].filter(k=>+$(k).value).length;
+    $('active-count').textContent=count;
+    $('active-count').hidden=!count;
+    $('more').setAttribute('aria-label','ตัวกรองเพิ่มเติม'+(count?' ใช้อยู่ '+count+' รายการ':''));
+    if (!catalog) return;
+    grades.forEach((btn,g)=>{
+      const title=g?'ม.'+g:'ทั้งหมด';
+      btn.disabled=!!g && !totals[g];
+      btn.innerHTML=btn.disabled ? title+' <small>เร็วๆ นี้</small>' : title+' <span>('+totals[g]+')</span>';
+      btn.title=title+' · '+totals[g]+' ชุดการเรียนรู้';
+      press(btn,g===grade);
+    });
+  }
+
+  function toggleFilters(open) {
+    $('more').setAttribute('aria-expanded',String(open));
+    $('advanced').hidden=!open;
+  }
+  $('more').onclick=()=>toggleFilters($('advanced').hidden);
+  $('clear').onclick=()=>{
+    for (const k of ['term','course','order']) $(k).value='0';
+    render();
+  };
+  $('advanced').onkeydown=e=>{
+    if (e.key==='Escape') {toggleFilters(false);$('more').focus();}
+  };
+
+  // Keep status messages inside the current top-level dialog for assistive technology.
+  let timer;
+  function toast(message) {
+    const el=$('toast');
+    const parent=$('pop').open ? $('pop') : document.body;
+    if (el.parentNode!==parent) parent.append(el);
+    el.textContent=message;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{el.textContent=''},2600);
+  }
+  $('done').onclick=()=>$('manual').close();
+  async function copy(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('คัดลอกลิงก์แล้ว');
+    } catch {
+      $('manual-url').value=url;
+      $('manual').showModal();
+      $('manual-url').focus();
+      $('manual-url').select();
+      let copied=false;
+      try {copied=document.execCommand('copy')} catch {}
+      if (copied) {
+        $('manual').close();
+        toast('คัดลอกลิงก์แล้ว');
+      }
+    }
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('button[data-copy]');
+    if (btn) copy(btn.dataset.copy);
+  });
 
   function modal(path,title,body) {
     $('path').textContent = path;
@@ -70,28 +138,54 @@ const LibraryUI = (() => {
       '</g></svg><span class="tag">ม.'+s.grade+'</span></div>';
   }
   const symbol = r => Catalog.kind(r)===1 ? 'monitor-play':'file-text';
+  function copyButton(s,r,compact=false) {
+    const address=Catalog.shareURL(location.href,s,r);
+    const title='คัดลอกลิงก์ '+(r||s).name;
+    return '<button type="button" class="copy-link'+(compact?' compact':'')+'" data-copy="'+esc(address)+
+      '" aria-label="'+esc(title)+'" title="'+esc(title)+'">'+icon('copy')+'<span>คัดลอกลิงก์</span></button>';
+  }
+  function badge(r) {
+    return r?.badge ? '<span class="badge">'+esc(r.badge)+'</span>' : '';
+  }
   function resources(s) {
-    return s.resources.map(r=>'<a class="resource" href="'+esc(r.url)+'" rel="noopener noreferrer">'+
-      '<span class="type'+Catalog.kind(r)+'">'+icon(symbol(r))+'</span><span><small>'+esc(r.type)+'</small>'+
-      esc(r.name)+'</span>'+icon('arrow-right')+'</a>').join('');
+    return s.resources.map(r=>'<div class="resource-row"><a class="resource" href="'+esc(Catalog.destination(r.url))+'" rel="noopener noreferrer">'+
+      '<span class="type'+Catalog.kind(r)+'">'+icon(symbol(r))+'</span><div class="resource-copy">'+
+      '<b>'+esc(r.name)+'</b>'+badge(r)+(r.description?'<small>'+esc(r.description)+'</small>':'<small>'+esc(r.type)+'</small>')+
+      '</div>'+icon('arrow-right')+'</a>'+copyButton(s,r,true)+'</div>').join('');
   }
   function card({s,r}) {
-    const exercises = s.resources.filter(r=>Catalog.kind(r)===2).length;
-    const title = r ? '<a class="title" href="'+esc(r.url)+'" rel="noopener noreferrer">'+esc(r.name)+'</a>' :
+    const exercises=s.resources.filter(r=>Catalog.kind(r)===2).length;
+    const title=r ? '<a class="title" href="'+esc(Catalog.destination(r.url))+'" rel="noopener noreferrer">'+esc(r.name)+'</a>' :
       '<button class="title" data-open="'+s.id+'">'+esc(s.name)+'</button>';
-    const details = r ? '<span>'+icon(symbol(r))+esc(s.name)+'</span>' :
+    const details=r ? '<span>'+icon(symbol(r))+esc(s.name)+'</span>' :
       '<span>'+icon('monitor-play')+(s.resources.length-exercises)+' สื่อ</span><span>'+icon('file-text')+exercises+' ใบงาน</span>';
+    const desc=(r||s).description;
     return '<article class="card">'+poster(s,r)+
       '<button class="save" title="บันทึกทั้งชุด" data-save="'+s.id+'" aria-label="บันทึกชุด '+esc(s.name)+'" aria-pressed="'+saved.has(s.id)+'">'+icon('bookmark')+'</button>'+
       '<div class="detail"><div class="meta">เทอม '+s.term+' · '+Catalog.subject(s)+(r?' · '+esc(r.type):'')+'</div>'+
-      '<h3>'+title+'</h3><div class="numbers">'+details+icon('arrow-right')+'</div></div></article>';
+      '<h3>'+title+'</h3>'+badge(r)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
+      '<div class="numbers">'+details+copyButton(s,r)+'</div></div></article>';
   }
 
+  function openSet(s) {
+    modal(Catalog.path(s),s.name,'<div class="stack">'+resources(s)+'</div>'+copyButton(s,null));
+  }
+  $('pop').addEventListener('close',()=>{
+    const url=new URL(location.href);
+    if (url.searchParams.has('set')) {
+      url.searchParams.delete('set');
+      try {history.replaceState(history.state,'',url);} catch { /* Closing the dialog still works. */ }
+    }
+  });
+
   function render() {
+    const totals=catalog && Catalog.gradeCounts(catalog,tab);
+    if (grade && totals && !totals[grade]) grade=0;
     remember();
-    document.querySelectorAll('[data-grade]').forEach(b=>press(b,+b.dataset.grade===grade));
+
     document.querySelectorAll('[data-kind]').forEach(b=>press(b,+b.dataset.kind===tab));
     press($('tiles'),!list); press($('rows'),list); press($('saved'),only);
+    syncFilters(totals);
     if (!catalog) return;
     const matches = Catalog.filter(catalog,{grade,tab,term:+$('term').value,course:+$('course').value,
       query:$('q').value,order:+$('order').value,bookmarks:only?saved:null});
@@ -104,8 +198,7 @@ const LibraryUI = (() => {
     }
     if (!matches.length) {
       const blank = only && !saved.size;
-      const gradeEmpty = grade && !catalog.some(s=>s.grade===grade);
-      const title = blank ? 'ยังไม่มีชุดที่บันทึก' : gradeEmpty ? 'ยังไม่มีชุดการเรียนรู้ ม.'+grade : 'ไม่พบรายการที่ตรงกัน';
+      const title = blank ? 'ยังไม่มีชุดที่บันทึก' : 'ไม่พบรายการที่ตรงกัน';
       const hint = blank ? 'กดรูปที่คั่นบนการ์ดเพื่อเก็บชุดที่ใช้บ่อยในเบราว์เซอร์นี้' : 'เลือกชั้นเรียนอื่น หรือล้างตัวกรองเพื่อดูเนื้อหาทั้งหมด';
       html='<div class="empty"><h3>'+title+'</h3><p>'+hint+'</p><button class="btn" id="reset">'+icon('rotate-ccw')+'ดูทั้งหมด</button></div>';
     }
@@ -114,6 +207,7 @@ const LibraryUI = (() => {
   }
 
   function reset() {
+    toggleFilters(false);
     tab=grade=0; only=false; $('q').value='';
     for (const id of ['term','course','order']) $(id).value='0';
     render();
@@ -124,7 +218,7 @@ const LibraryUI = (() => {
     if (b.id==='reset') {reset(); $('q').focus();return;}
     if (b.dataset.open) {
       const s=catalog.find(t=>t.id===b.dataset.open);
-      modal(Catalog.path(s),s.name,'<div class="stack">'+resources(s)+'</div>');
+      openSet(s);
     }
     const id=b.dataset.save;
     if (id) {
@@ -142,16 +236,26 @@ const LibraryUI = (() => {
   for (const id of ['term','course','order']) $(id).onchange=render;
   $('q').oninput=render;
   $('search').onsubmit=e=>{e.preventDefault();render();document.querySelector('.filters').scrollIntoView()};
-  for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{tab=+b.dataset.kind;only=false;render()};
+  for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{
+    tab=+b.dataset.kind;
+    only=false;
+    render();
+  };
   $('grades').onclick=e=>{
     const b=e.target.closest('button');
-    if (b) {grade=+b.dataset.grade;render();}
+    if (b && !b.disabled) {grade=+b.dataset.grade;render();}
   };
   async function refresh() {
     try {
       catalog=await load();
       $('message').textContent='';
       render();
+      const shared=incoming.get('set');
+      if (shared) {
+        const found=catalog.find(s=>s.id===shared);
+        if (found) openSet(found);
+        else $('message').textContent='ไม่พบชุดที่แชร์ไว้ เลือกชุดจากคลังด้านล่างได้เลย';
+      }
     } catch {
       catalog=null;
       $('message').innerHTML='โหลดคลังไม่สำเร็จ กรุณาเปิดผ่านเว็บไซต์แล้ว <button id="retry">ลองอีกครั้ง</button>';
