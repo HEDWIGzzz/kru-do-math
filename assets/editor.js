@@ -28,7 +28,8 @@
   let draftCatalog;
   function manager() {
     const sets=draftCatalog || LibraryUI.catalog;
-    const teacherLink='<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
+    const teacherLink='<a class="btn" href="media-graph-practice.html">ตั้งค่าใบงานชุดที่ 2</a>'+
+      '<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
     if (!sets) {
       modal('KRU DO MATH','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
       return;
@@ -89,9 +90,9 @@
     modal('พื้นที่ครู · ฉบับร่าง',s.name?'แก้ไขชุดการเรียนรู้':'เพิ่มชุดการเรียนรู้',
       '<form id="editor">'+field('ชื่อชุดการเรียนรู้','name',s.name)+
       field('คำอธิบายชุด (ถ้ามี)','description',s.description,160,true)+
-      '<div class="fields">'+pick('ระดับชั้น','grade',{1:'ม.1',2:'ม.2',3:'ม.3',4:'ม.4',5:'ม.5',6:'ม.6'},s.grade)+
-      pick('ภาคเรียน','term',{1:'เทอม 1',2:'เทอม 2'},s.term)+
-      pick('รายวิชา','course',{1:'คณิตพื้นฐาน',2:'คณิตเพิ่มเติม'},s.course)+
+      '<div class="fields">'+pick('ระดับชั้น','grade',{0:'รวมระดับ',1:'ม.1',2:'ม.2',3:'ม.3',4:'ม.4',5:'ม.5',6:'ม.6'},s.grade)+
+      pick('ภาคเรียน','term',{0:'ทุกเทอม',1:'เทอม 1',2:'เทอม 2'},s.term)+
+      pick('รายวิชา','course',{1:'คณิตพื้นฐาน',2:'คณิตเพิ่มเติม',3:'คณิตรวม'},s.course)+
       pick('ภาพปกชุด','cover',Catalog.covers,s.cover)+'</div>'+
       field('คำค้นของชุด (ถ้ามี)','tags',s.tags,250,true)+
       '<p class="notice">วางลิงก์ https ที่นักเรียนเปิดได้ เช่น ไฟล์ PDF สไลด์ หรือวิดีโอ ตรวจสิทธิ์เข้าถึงไฟล์ก่อนเผยแพร่</p>'+

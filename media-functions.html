@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th" data-media="functions" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>ห้องเรียน 3 มิติ ม.4 : ความสัมพันธ์และฟังก์ชัน (ฉบับครูสอนหน้าชั้น)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f6f8fc;
+      --border: #d5dfed;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.14);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.14);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.15);
+      --violet: #7c3aed;
+      --hud: rgba(255, 255, 255, 0.94);
+      --canvas-bg: #f4f7fc;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #070c18;
+      --surface: #0f172a;
+      --surface-soft: #16223b;
+      --border: #253453;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --violet: #a78bfa;
+      --hud: rgba(15, 23, 42, 0.9);
+      --canvas-bg: #091020;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--thai, sans-serif);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 1. Top Navigation Bar */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .unit-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .unit-strip::-webkit-scrollbar { display: none; }
+
+    .unit-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .unit-pill:hover { border-color: var(--primary); color: var(--text); }
+    .unit-pill.active {
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+    .unit-pill .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      background: rgba(127, 127, 127, 0.16);
+    }
+    .unit-pill.active .num { background: rgba(255, 255, 255, 0.25); }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tool-btn.active { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .tool-btn.primary-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* 2. Full-Stage 3D & Whiteboard Viewport */
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: var(--canvas-bg);
+      overflow: hidden;
+    }
+
+    #three-canvas, #draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #three-canvas { touch-action: none; cursor: grab; z-index: 1; }
+    #three-canvas.hover-probe { cursor: ew-resize; }
+    #three-canvas:active { cursor: grabbing; }
+    #draw-canvas { z-index: 8; pointer-events: none; }
+    #draw-canvas.drawing { pointer-events: auto; cursor: crosshair; touch-action: none; }
+
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--hud);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+    .pin.tick {
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      border-width: 1px;
+      color: var(--muted);
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    .pin.primary { border-color: var(--primary); color: var(--primary); }
+    .pin.emerald { border-color: var(--emerald); color: var(--emerald); }
+    .pin.rose { border-color: var(--rose); color: var(--rose); }
+    .pin.amber { border-color: var(--amber); color: var(--amber); }
+    .pin.violet { border-color: var(--violet); color: var(--violet); }
+
+    /* Top-Left Projector HUD */
+    .teach-hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      max-width: min(510px, calc(100% - 28px));
+      background: var(--hud);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+      z-index: 12;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hud-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .reveal-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .reveal-btn.hidden-ans {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .reveal-btn.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .reveal-btn.warn { background: var(--rose-soft); color: var(--rose); }
+    .reveal-btn.info { background: var(--primary-soft); color: var(--primary); }
+
+    .hud-eq {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    .hud-note {
+      margin-top: 5px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Top-Right Floating Teacher Guide */
+    .guide-card {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 320px;
+      max-width: calc(100% - 28px);
+      background: var(--hud);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      z-index: 12;
+    }
+    .guide-card.hidden { display: none; }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.8px;
+      line-height: 1.45;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .guide-q {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .guide-q strong { color: var(--amber); }
+
+    /* Camera Floating Pills */
+    .cam-cluster {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      z-index: 12;
+    }
+
+    .cam-pill {
+      border: 1px solid var(--border);
+      background: var(--hud);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .cam-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .drag-tip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--hud);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      pointer-events: none;
+    }
+
+    /* Whiteboard Pen Palette */
+    .pen-bar {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--hud);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+      z-index: 15;
+    }
+    .pen-bar.show { display: flex; }
+    .ink-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 0 0 1.5px var(--border);
+    }
+    .ink-dot.active { box-shadow: 0 0 0 2.5px var(--primary); transform: scale(1.1); }
+
+    /* 3. Clean Bottom Teaching Dock */
+    .bottom-dock {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .dock-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .ex-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ex-btn:hover { border-color: var(--primary); }
+    .ex-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .slider-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .slider-pill input[type="range"] {
+      width: 115px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .slider-val {
+      min-width: 34px;
+      text-align: right;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chk-pill input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+
+    .play-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    @media (max-width: 820px) {
+      .hud-eq { font-size: 16px; }
+      .drag-tip { display: none; }
+      .guide-card {
+        top: auto;
+        bottom: 58px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+      }
+      .bottom-dock {
+        padding: 8px 10px;
+        gap: 8px;
+        max-height: 32vh;
+        overflow-y: auto;
+      }
+      .slider-pill input[type="range"] { width: 85px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Navigation Bar -->
+    <header class="header">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <nav class="unit-strip" id="unit-strip" aria-label="บทเรียนคณิตศาสตร์ ม.4">
+        <button class="unit-pill active" data-unit="1" type="button"><span class="num">1</span> ความสัมพันธ์</button>
+        <button class="unit-pill" data-unit="2" type="button"><span class="num">2</span> ฟังก์ชัน &amp; แผนภาพ</button>
+        <button class="unit-pill" data-unit="3" type="button"><span class="num">3</span> เชิงเส้น &amp; กำลังสอง</button>
+        <button class="unit-pill" data-unit="4" type="button"><span class="num">4</span> |x| / Exp / Log</button>
+        <button class="unit-pill" data-unit="5" type="button"><span class="num">5</span> ผกผัน (f⁻¹)</button>
+        <button class="unit-pill" data-unit="6" type="button"><span class="num">6</span> ประกอบ (g∘f)</button>
+      </nav>
+      <div class="top-tools">
+        <button id="btn-quiz-mode" class="tool-btn" type="button" title="ซ่อนเฉลยเพื่อถามนักเรียนก่อน">❓ ซ่อนเฉลย</button>
+        <button id="btn-pen" class="tool-btn" type="button" title="วาดเส้นอธิบายบนหน้าจอ">✏️ ปากกา</button>
+        <button id="btn-guide" class="tool-btn primary-active" type="button">📖 สคริปต์สอน</button>
+        <button id="btn-theme" class="tool-btn" type="button">🌙 มืด</button>
+      </div>
+    </header>
+
+    <!-- Full-Stage 3D & Whiteboard Viewport -->
+    <main class="stage" id="stage">
+      <canvas id="three-canvas"></canvas>
+      <canvas id="draw-canvas"></canvas>
+      <div id="labels-layer"></div>
+
+      <!-- Big Projector HUD -->
+      <section class="teach-hud">
+        <div class="hud-row">
+          <span class="hud-title" id="hud-unit">บทที่ 1 : ความสัมพันธ์</span>
+          <button id="btn-reveal" class="reveal-btn info" type="button">พร้อมสอน</button>
+        </div>
+        <div class="hud-eq" id="hud-eq"></div>
+        <div class="hud-note" id="hud-note"></div>
+      </section>
+
+      <!-- Collapsible Teacher Guide Card -->
+      <aside class="guide-card" id="guide-card">
+        <div class="guide-head">
+          <span>💡 ลำดับการสอนหน้าชั้น (3 ขั้น)</span>
+          <button id="btn-close-guide" class="tool-btn" style="padding:2px 8px;font-size:11.5px" type="button">ซ่อน</button>
+        </div>
+        <div class="guide-steps" id="guide-list"></div>
+        <div class="guide-q" id="guide-q"></div>
+      </aside>
+
+      <!-- Camera Controls -->
+      <div class="cam-cluster">
+        <button class="cam-pill active" data-cam="iso" type="button">3 มิติ</button>
+        <button class="cam-pill" data-cam="front" type="button">หน้าตรง (XY)</button>
+        <button class="cam-pill" data-cam="top" type="button">มุมสูง</button>
+        <span class="drag-tip">ลากหมุนฉาก • ลากจุดสีส้มบนกราฟได้โดยตรง</span>
+      </div>
+
+      <!-- Whiteboard Pen Palette -->
+      <div class="pen-bar" id="pen-bar">
+        <button class="ink-dot active" data-ink="#e11d48" style="background:#e11d48" type="button" aria-label="หมึกแดง"></button>
+        <button class="ink-dot" data-ink="#2563eb" style="background:#2563eb" type="button" aria-label="หมึกน้ำเงิน"></button>
+        <button class="ink-dot" data-ink="#d97706" style="background:#d97706" type="button" aria-label="หมึกส้ม"></button>
+        <button class="ink-dot" data-ink="#059669" style="background:#059669" type="button" aria-label="หมึกเขียว"></button>
+        <button id="btn-clear-ink" class="cam-pill" type="button">🧹 ล้างเส้น</button>
+      </div>
+    </main>
+
+    <!-- Clean Bottom Teaching Dock -->
+    <footer class="bottom-dock" id="bottom-dock"></footer>
+  </div>
+
+  <script src="assets/media-functions.js"></script>
+</body>
+</html>

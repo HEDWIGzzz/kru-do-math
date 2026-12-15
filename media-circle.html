@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th" data-media="circle">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>สื่อการสอน 3 มิติ: บทที่ 2 วงกลม ม.3 (โหมดสอนหน้าชั้นเรียน)</title>
+  <link rel="stylesheet" href="assets/media-utilities.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="if(typeof renderScene==='function') renderScene();"></script>
+  <style>
+    body {
+      font-family: var(--thai, sans-serif);
+      margin: 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    #canvas-container {
+      position: relative;
+      touch-action: none;
+    }
+    .stage-light {
+      background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
+    }
+    .stage-dark {
+      background: radial-gradient(circle at 50% 48%, #162238 0%, #0b1120 75%, #050811 100%);
+    }
+    /* High-legibility 3D Math Labels for Classroom TV / Projector */
+    .css2d-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    .theme-light .css2d-label {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    .theme-dark .css2d-label {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.50);
+    }
+    .dot-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .katex {
+      font-size: 1.06em;
+    }
+    #hud-formula .katex {
+      font-size: 1.32em;
+    }
+    #draw-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #draw-canvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    .theme-dark input[type="range"] {
+      background: #334155;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body id="app-body" class="theme-light h-screen w-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- 1. Orderly Classroom Header -->
+  <header id="top-header" class="z-20 border-b border-slate-200 bg-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3 flex-wrap">
+      <div class="flex items-center gap-2 pr-2.5 border-r border-slate-200">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-base">◯</div>
+        <div class="leading-tight">
+          <h1 class="text-sm font-bold">วงกลม ม.3</h1>
+          <p class="text-[11px] opacity-60">สสวท. เล่ม 2</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 overflow-x-auto">
+        <button data-lesson="intro" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">บทนำ: ส่วนประกอบ</button>
+        <button data-lesson="2.1" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">2.1 มุมในวงกลม</button>
+        <button data-lesson="2.2" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">2.2 คอร์ด</button>
+        <button data-lesson="2.3" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">2.3 เส้นสัมผัส</button>
+      </nav>
+    </div>
+
+    <!-- Classroom Tools -->
+    <div class="flex items-center gap-1.5">
+      <button id="btn-pen" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="ขีดเขียนอธิบายบนหน้าจอ 3 มิติ">
+        ✏️ ปากกา
+      </button>
+      <button id="btn-play" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1">
+        <span id="play-icon">▶</span>
+        <span id="play-label">สาธิต</span>
+      </button>
+      <button id="btn-theme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+        🌙
+      </button>
+      <button id="btn-sidebar" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+        ซ่อนแผง
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Structured 2-Column Teaching Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- Left/Center: Unobstructed 3D Stage + Whiteboard Pen Layer -->
+    <main class="relative flex-1 min-h-[340px] h-[54vh] lg:h-auto overflow-hidden">
+      <div id="canvas-container" class="w-full h-full stage-light transition-colors duration-300"></div>
+      <canvas id="draw-canvas"></canvas>
+
+      <!-- Floating Whiteboard Pen Palette (Visible only when Pen Mode is ON) -->
+      <div id="pen-toolbar" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-md">
+        <span class="text-xs font-bold text-slate-700">โหมดขีดเขียน:</span>
+        <button data-ink="#e11d48" class="ink-btn w-6 h-6 rounded-full bg-rose-600 ring-2 ring-offset-1 ring-slate-900" title="หมึกแดง"></button>
+        <button data-ink="#2563eb" class="ink-btn w-6 h-6 rounded-full bg-blue-600" title="หมึกน้ำเงิน"></button>
+        <button data-ink="#eab308" class="ink-btn w-6 h-6 rounded-full bg-yellow-400" title="ไฮไลต์เหลือง"></button>
+        <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
+        <button id="btn-clear-ink" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ล้างเส้น</button>
+        <button id="btn-exit-pen" class="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">เสร็จสิ้น</button>
+      </div>
+
+      <!-- Bottom-Left Camera & Label Bar -->
+      <div id="cam-bar" class="absolute bottom-3 left-3 z-20 flex items-center gap-1 p-1 rounded-xl bg-white/90 backdrop-blur border border-slate-200 shadow-sm">
+        <button id="cam-3d" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">3D</button>
+        <button id="cam-top" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">2D (Top)</button>
+        <button id="cam-side" class="cam-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">Side</button>
+        <button id="cam-reset" class="px-2 py-1 rounded-lg text-xs font-bold opacity-70 hover:opacity-100 transition" title="รีเซ็ตมุมกล้อง">↺</button>
+        <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
+        <button id="btn-labels" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">ป้าย: เปิด</button>
+      </div>
+
+      <!-- Bottom-Right Quick Hint -->
+      <div id="drag-tip" class="absolute bottom-3 right-3 z-10 hidden sm:block px-2.5 py-1 rounded-lg bg-white/85 border border-slate-200 text-[11px] text-slate-600">
+        ลากจุดที่มีวงแหวน = ขยับจุด • ลากพื้นหลัง = หมุน 3 มิติ
+      </div>
+    </main>
+
+    <!-- Right: Structured Teaching Flow Sidebar -->
+    <aside id="side-panel" class="w-full lg:w-[360px] xl:w-[385px] border-t lg:border-t-0 lg:border-l border-slate-200 bg-white flex flex-col overflow-y-auto">
+      <div class="p-4 space-y-3.5 flex-1 flex flex-col">
+
+        <!-- 3-Step Teaching Flow Bar (IPST Inquiry Sequence) -->
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-60 mb-1.5">ลำดับการสอนหน้าชั้นเรียน</div>
+          <div id="step-bar" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100">
+            <button data-step="explore" class="step-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">1. สำรวจ</button>
+            <button data-step="quiz" class="step-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">2. ทายมุม</button>
+            <button data-step="summary" class="step-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">3. สรุป/พิสูจน์</button>
+          </div>
+        </div>
+
+        <!-- Section 1: Sub-topic Selector -->
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-60 mb-1.5">เลือกหัวข้อย่อย</div>
+          <div id="subtopic-box" class="grid grid-cols-1 gap-1.5"></div>
+        </div>
+
+        <!-- Section 2: Classroom Teaching Board (Adapts to Step 1 / 2 / 3) -->
+        <div id="theorem-card" class="rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="board-badge" class="text-[11px] font-bold uppercase tracking-wider text-blue-600">ขั้นที่ 1: สำรวจและสังเกต</span>
+            <div id="quiz-actions" class="hidden flex items-center gap-1.5">
+              <button id="btn-rand-quiz" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-blue-100 hover:bg-blue-200 text-blue-800 transition">🎲 สุ่มโจทย์</button>
+              <button id="btn-reveal" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">🔓 เฉลย</button>
+            </div>
+          </div>
+          <div id="hud-formula" class="py-1 font-bold text-slate-900 overflow-x-auto"></div>
+          <p id="hud-desc" class="text-xs leading-relaxed opacity-85"></p>
+        </div>
+
+        <!-- Section 3: Controls -->
+        <div id="controls-section" class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">ปรับค่าและเส้นช่วยสอน</div>
+          <div id="context-controls" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Section 4: Classroom Question -->
+        <div id="prompt-card" class="mt-auto rounded-xl border border-amber-200 bg-amber-50/90 p-3">
+          <div class="text-xs font-bold text-amber-800 mb-1">💡 คำถามกระตุ้นคิดหน้าห้อง</div>
+          <p id="prompt-text" class="text-xs text-amber-950/90 leading-relaxed"></p>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/media-circle.js"></script>
+</body>
+</html>

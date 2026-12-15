@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th" data-media="complex-lab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>จำนวนเชิงซ้อน 3D เข้าใจง่าย · คณิตศาสตร์ ม.5 (สสวท.)</title>
+  <link rel="stylesheet" href="assets/media-utilities.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(241, 245, 249, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-re: #1e3a8a;
+      --accent-im: #ea580c;
+      --accent-polar: #0d9488;
+      --label-bg: rgba(255, 255, 255, 0.95);
+      --label-border: rgba(30, 58, 138, 0.25);
+      --label-text: #0f172a;
+    }
+
+    body.dark {
+      --bg-page: #0b1120;
+      --bg-surface: rgba(15, 23, 42, 0.92);
+      --bg-card: rgba(30, 41, 59, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-re: #60a5fa;
+      --accent-im: #fb923c;
+      --accent-polar: #2dd4bf;
+      --label-bg: rgba(15, 23, 42, 0.92);
+      --label-border: rgba(96, 165, 250, 0.35);
+      --label-text: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--thai, sans-serif);
+      background: var(--bg-page);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #viewport:active { cursor: grabbing; }
+
+    #label-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .glass-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+    }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .label-3d {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      user-select: none;
+      background: var(--label-bg);
+      border: 1.5px solid var(--label-border);
+      color: var(--label-text);
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+
+    .label-3d.label-re { border-color: var(--accent-re); color: var(--accent-re); }
+    .label-3d.label-im { border-color: var(--accent-im); color: var(--accent-im); }
+    .label-3d.label-polar { border-color: var(--accent-polar); color: var(--accent-polar); }
+    .label-3d.label-axis {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+
+    .overline-z {
+      text-decoration: overline;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      accent-color: #0d9488;
+      cursor: pointer;
+    }
+
+    .tab-btn, .step-pill, .cam-btn {
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    body.dark .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .step-pill.active {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+
+    .cam-btn.active {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+
+    @media (max-width: 768px) {
+      #control-drawer {
+        top: auto !important;
+        right: 10px !important;
+        left: 10px !important;
+        bottom: 62px !important;
+        width: auto !important;
+        max-height: 42vh !important;
+      }
+      #hud-card {
+        max-width: calc(100vw - 20px) !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="label-layer"></div>
+
+  <!-- Top Bar -->
+  <header class="fixed top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <div class="glass-panel pointer-events-auto rounded-2xl px-3 py-2 shadow-sm flex items-center gap-2.5">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="w-8 h-8 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold text-sm shrink-0">ℂ</div>
+      <div class="leading-tight">
+        <div class="font-bold text-sm sm:text-base">จำนวนเชิงซ้อน 3D · เข้าใจง่าย</div>
+        <div class="text-[11px] opacity-75">คณิตศาสตร์ ม.5 (สสวท.)</div>
+      </div>
+    </div>
+
+    <!-- 4 Clear Pedagogical Chapters (Ordered Easy -> Advanced) -->
+    <nav class="glass-panel pointer-events-auto rounded-2xl p-1 shadow-sm flex items-center gap-1 overflow-x-auto max-w-full" aria-label="บทเรียน">
+      <button id="tab-plane" type="button" data-mode="plane" class="tab-btn active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        1. ปักหมุด z = a + bi
+      </button>
+      <button id="tab-ipowers" type="button" data-mode="ipowers" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        2. คูณ i = หมุน 90°
+      </button>
+      <button id="tab-demoivre" type="button" data-mode="demoivre" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        3. ยกกำลัง zⁿ
+      </button>
+      <button id="tab-roots" type="button" data-mode="roots" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        4. แบ่งเค้กรากที่ n
+      </button>
+    </nav>
+
+    <div class="glass-panel pointer-events-auto rounded-2xl p-1 shadow-sm flex items-center gap-1">
+      <button id="btn-theme" type="button" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-500/10 transition">
+        🌙 โหมดมืด
+      </button>
+      <button id="btn-labels" type="button" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600/15 text-teal-700 dark:text-teal-300 transition">
+        🏷️ ป้าย: เปิด
+      </button>
+      <button id="btn-toggle-panel" type="button" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-500/10 transition">
+        🎛️ ซ่อนแผง
+      </button>
+    </div>
+  </header>
+
+  <!-- Plain-Language Teaching Card + Live KaTeX (Top-Left) -->
+  <section id="hud-card" class="glass-panel fixed top-[70px] sm:top-[68px] left-2.5 z-20 rounded-2xl p-3.5 shadow-md w-[355px] max-w-[calc(100vw-20px)] transition-all">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span id="hud-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-600/15 text-teal-800 dark:text-teal-300">
+        ขั้นที่ 1 · เดินพิกัดบนแผนที่
+      </span>
+      <button id="btn-toggle-hud" type="button" class="text-xs opacity-70 hover:opacity-100 font-semibold px-1.5 py-0.5 rounded-lg">
+        ย่อ
+      </button>
+    </div>
+
+    <div id="hud-body" class="space-y-2.5">
+      <!-- Plain Thai Takeaway First -->
+      <div id="hud-plain" class="text-sm font-semibold leading-snug"></div>
+      <!-- Live Math Formula -->
+      <div id="hud-eq-1" class="sub-card rounded-xl px-3 py-2 overflow-x-auto text-sm font-semibold"></div>
+      <div id="hud-eq-2" class="sub-card rounded-xl px-3 py-2 overflow-x-auto text-sm font-semibold"></div>
+      <!-- Tip / Observation -->
+      <div id="hud-tip" class="text-xs leading-relaxed opacity-85 bg-amber-500/10 text-amber-900 dark:text-amber-200 rounded-xl px-2.5 py-2"></div>
+    </div>
+  </section>
+
+  <!-- Simplified Right Control Drawer -->
+  <aside id="control-drawer" class="glass-panel fixed top-[68px] right-2.5 z-20 rounded-2xl p-3.5 shadow-md w-[305px] max-h-[calc(100vh-140px)] overflow-y-auto custom-scroll transition-all">
+
+    <!-- MODE 1: Step-by-Step Complex Plane -->
+    <div id="panel-plane" class="space-y-3">
+      <div>
+        <div class="text-xs font-bold opacity-75 mb-1.5">สอนทีละขั้น (กดเปิดทีละชั้น ไม่รกตา)</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-step="1" class="step-pill active sub-card rounded-xl py-2 px-1.5 text-xs font-bold text-center">
+            1. ปักหมุด
+          </button>
+          <button type="button" data-step="2" class="step-pill sub-card rounded-xl py-2 px-1.5 text-xs font-bold text-center">
+            2. ระยะ &amp; มุม
+          </button>
+          <button type="button" data-step="3" class="step-pill sub-card rounded-xl py-2 px-1.5 text-xs font-bold text-center">
+            3. กระจกสังยุค
+          </button>
+        </div>
+      </div>
+
+      <div class="sub-card rounded-xl p-3 space-y-3">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1">
+            <span class="text-blue-800 dark:text-blue-300">ซ้าย–ขวา (ส่วนจริง a)</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-a-minus" type="button" class="w-6 h-6 rounded-lg bg-blue-900/10 hover:bg-blue-900/20 font-bold">−</button>
+              <span id="val-a" class="font-mono w-7 text-center text-sm">3</span>
+              <button id="btn-a-plus" type="button" class="w-6 h-6 rounded-lg bg-blue-900/10 hover:bg-blue-900/20 font-bold">+</button>
+            </div>
+          </div>
+          <input id="slider-a" type="range" min="-5" max="5" step="0.5" value="3" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1">
+            <span class="text-orange-600 dark:text-orange-300">ขึ้น–ลง (ส่วนจินตภาพ b)</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-b-minus" type="button" class="w-6 h-6 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 font-bold">−</button>
+              <span id="val-b" class="font-mono w-7 text-center text-sm">4</span>
+              <button id="btn-b-plus" type="button" class="w-6 h-6 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 font-bold">+</button>
+            </div>
+          </div>
+          <input id="slider-b" type="range" min="-5" max="5" step="0.5" value="4" class="w-full" />
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold opacity-75 mb-1.5">ตัวอย่างเลขลงตัว</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" class="preset-plane sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-a="3" data-b="4">3 + 4i (ยาว 5)</button>
+          <button type="button" class="preset-plane sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-a="-3" data-b="3">−3 + 3i (135°)</button>
+          <button type="button" class="preset-plane sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-a="-4" data-b="-3">−4 − 3i (ยาว 5)</button>
+          <button type="button" class="preset-plane sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-a="0" data-b="4">4i (ตรงแกน Y)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 2: Multiply by i = Rotate 90 degrees -->
+    <div id="panel-ipowers" class="space-y-3 hidden">
+      <div class="sub-card rounded-xl p-3 space-y-2.5 text-center">
+        <div class="text-xs font-bold opacity-75">กดคูณด้วย i ทีละครั้ง เพื่อดูการหมุน 90°</div>
+        <div class="flex items-center justify-center gap-2">
+          <button id="btn-ip-prev" type="button" class="px-3 py-2 rounded-xl sub-card hover:border-teal-500 text-sm font-bold">← ลด 1</button>
+          <div id="val-ip-badge" class="px-4 py-2 rounded-xl bg-blue-900 text-white font-mono font-bold text-base min-w-[74px]">i¹</div>
+          <button id="btn-ip-next" type="button" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">คูณ i (+90°) →</button>
+        </div>
+        <input id="slider-ip-n" type="range" min="0" max="12" step="1" value="1" class="w-full" />
+        <button id="btn-ip-play" type="button" class="w-full py-2 rounded-xl sub-card hover:border-teal-500 text-xs font-bold transition">
+          ▶ เล่นหมุนต่อเนื่อง 0 → 8
+        </button>
+      </div>
+
+      <div class="sub-card rounded-xl p-2.5 text-xs space-y-1.5">
+        <div class="font-bold">จำง่ายๆ หารด้วย 4 ดูเศษ:</div>
+        <div class="grid grid-cols-2 gap-1.5 font-bold">
+          <div class="px-2 py-1.5 rounded-lg bg-orange-500/15 text-orange-700 dark:text-orange-300">เศษ 1 → i (บน)</div>
+          <div class="px-2 py-1.5 rounded-lg bg-blue-800/15 text-blue-800 dark:text-blue-300">เศษ 2 → −1 (ซ้าย)</div>
+          <div class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-300">เศษ 3 → −i (ล่าง)</div>
+          <div class="px-2 py-1.5 rounded-lg bg-teal-600/15 text-teal-700 dark:text-teal-300">เศษ 0 → 1 (ขวา)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 3: De Moivre Powers (Stretch + Rotate) -->
+    <div id="panel-demoivre" class="space-y-3 hidden">
+      <div class="sub-card rounded-xl p-3 space-y-2.5">
+        <div class="text-xs font-bold opacity-75">กดเพิ่มเลขชี้กำลัง n ทีละชั้น</div>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-dm-minus" type="button" class="px-3 py-1.5 rounded-xl sub-card hover:border-teal-500 text-sm font-bold">− ลดขั้น</button>
+          <span id="val-dm-n" class="font-mono font-bold text-base text-blue-800 dark:text-blue-300">n = 4</span>
+          <button id="btn-dm-plus" type="button" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">+ คูณ z</button>
+        </div>
+        <input id="slider-dm-n" type="range" min="1" max="8" step="1" value="4" class="w-full" />
+      </div>
+
+      <div class="sub-card rounded-xl p-3 space-y-2.5">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-teal-700 dark:text-teal-300">ขนาดตั้งต้น r (ยืด/หด)</span>
+            <span id="val-dm-r" class="font-mono">1.20</span>
+          </div>
+          <input id="slider-dm-r" type="range" min="0.8" max="1.35" step="0.05" value="1.2" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-orange-600 dark:text-orange-300">มุมตั้งต้น θ (หมุนทีละ)</span>
+            <span id="val-dm-theta" class="font-mono">45°</span>
+          </div>
+          <input id="slider-dm-theta" type="range" min="30" max="120" step="15" value="45" class="w-full" />
+        </div>
+      </div>
+
+      <button id="btn-dm-play" type="button" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+        ▶ เล่นเกลียวทีละชั้น (z¹ → zⁿ)
+      </button>
+    </div>
+
+    <!-- MODE 4: n-th Roots (Cake / Pizza Slicing) -->
+    <div id="panel-roots" class="space-y-3 hidden">
+      <div class="sub-card rounded-xl p-3 space-y-2.5">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-blue-800 dark:text-blue-300">แบ่งวงกลมเป็นกี่ส่วน (รากที่ n)</span>
+            <span id="val-rt-n" class="font-mono text-sm">3 ส่วน</span>
+          </div>
+          <input id="slider-rt-n" type="range" min="2" max="8" step="1" value="3" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-teal-700 dark:text-teal-300">ขนาดของ z (r)</span>
+            <span id="val-rt-r" class="font-mono">8</span>
+          </div>
+          <input id="slider-rt-r" type="range" min="1" max="16" step="1" value="8" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-orange-600 dark:text-orange-300">มุมตั้งต้นของ z (θ)</span>
+            <span id="val-rt-theta" class="font-mono">0°</span>
+          </div>
+          <input id="slider-rt-theta" type="range" min="0" max="330" step="30" value="0" class="w-full" />
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold opacity-75 mb-1.5">โจทย์ตัวอย่างออกสอบบ่อย</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" class="preset-root sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-r="8" data-theta="0" data-n="3">รากที่ 3 ของ 8</button>
+          <button type="button" class="preset-root sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-r="16" data-theta="90" data-n="4">รากที่ 4 ของ 16i</button>
+          <button type="button" class="preset-root sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-r="1" data-theta="180" data-n="3">รากที่ 3 ของ −1</button>
+          <button type="button" class="preset-root sub-card hover:border-teal-500 rounded-xl py-2 px-2 text-xs font-bold transition" data-r="16" data-theta="0" data-n="6">รากที่ 6 ของ 16</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Camera Bar -->
+  <footer class="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-2xl p-1.5 shadow-md flex items-center gap-1.5 max-w-[calc(100vw-20px)] overflow-x-auto">
+    <button id="cam-3d" type="button" class="cam-btn active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+      🧊 มุมมอง 3D
+    </button>
+    <button id="cam-top" type="button" class="cam-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+      ⬆️ มุมบน (2D หนังสือเรียน)
+    </button>
+    <button id="cam-side" type="button" class="cam-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+      ↔️ มุมด้านข้าง
+    </button>
+    <button id="cam-lock" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-slate-500/10 transition">
+      🔓 อิสระ
+    </button>
+    <button id="cam-reset" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-slate-500/10 transition">
+      ↺ รีเซ็ต
+    </button>
+  </footer>
+
+  <script src="assets/media-complex-lab.js"></script>
+</body>
+</html>

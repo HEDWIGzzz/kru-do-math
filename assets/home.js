@@ -62,7 +62,7 @@ const LibraryUI = (() => {
   function syncLibraryLinks(root) {
     const values={grade,tab,term:+$('term').value,course:+$('course').value,order:+$('order').value};
     const filters=new URLSearchParams(Object.entries(values).filter(([,v])=>v)).toString();
-    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"]')) {
+    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"]')) {
       const path=link.getAttribute('href').split('#')[0];
       link.setAttribute('href',path+(filters?'#library?'+filters:''));
     }
@@ -74,10 +74,12 @@ const LibraryUI = (() => {
     $('active-count').hidden=!count;
     $('more').setAttribute('aria-label','ตัวกรองเพิ่มเติม'+(count?' ใช้อยู่ '+count+' รายการ':''));
     if (!catalog) return;
+    const all=Catalog.gradeCounts(catalog);
     grades.forEach((btn,g)=>{
       const title=g?'ม.'+g:'ทั้งหมด';
       btn.disabled=!!g && !totals[g];
-      btn.innerHTML=btn.disabled ? title+' <small>เร็วๆ นี้</small>' : title+' <span>('+totals[g]+')</span>';
+      const empty=all[g] ? (tab===2?'ยังไม่มีใบงาน':'ยังไม่มีสื่อ') : 'เร็วๆ นี้';
+      btn.innerHTML=btn.disabled ? title+' <small>'+empty+'</small>' : title+' <span>('+totals[g]+')</span>';
       btn.title=title+' · '+totals[g]+' ชุดการเรียนรู้';
       press(btn,g===grade);
     });
@@ -146,7 +148,7 @@ const LibraryUI = (() => {
     return '<div class="poster" style="background:'+bg+'"><svg viewBox="0 0 370 156" aria-hidden="true" style="color:'+ink+'">'+
       '<defs><pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="currentColor" opacity=".13" fill="none"/></pattern></defs>'+
       '<rect x="-200" width="800" height="170" fill="url(#'+id+')"/><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none">'+shape+
-      '</g></svg><span class="tag">ม.'+s.grade+'</span></div>';
+      '</g></svg><span class="tag">'+(s.grade?'ม.'+s.grade:'รวมระดับ')+'</span></div>';
   }
   const symbol = r => Catalog.kind(r)===1 ? 'monitor-play':'file-text';
   function copyButton(s,r,compact=false) {
@@ -189,8 +191,8 @@ const LibraryUI = (() => {
   document.addEventListener('auxclick',trackLink);
   function shareCatalog() {
     const items=(catalog||[]).flatMap(s=>s.resources.map(r=>({
-      title:r.name,group:'ม.'+s.grade+' · '+s.name,
-      note:r.url==='worksheet.html?mode=student'?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
+      title:r.name,group:(s.grade?'ม.'+s.grade:'รวมระดับ')+' · '+s.name,
+      note:r.url.endsWith('?mode=student')?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
       url:Catalog.shareURL(location.href,s,r)
     })));
     if (!items.length) return toast('ยังไม่มีรายการให้สร้าง QR Code');
@@ -208,11 +210,12 @@ const LibraryUI = (() => {
     const title=r ? '<a class="title" href="'+esc(Catalog.destination(r.url))+'" rel="noopener noreferrer">'+esc(r.name)+'</a>' :
       '<button class="title" data-open="'+s.id+'">'+esc(s.name)+'</button>';
     const details=r ? '<span>'+icon(symbol(r))+esc(s.name)+'</span>' :
-      '<span>'+icon('monitor-play')+(s.resources.length-exercises)+' สื่อ</span><span>'+icon('file-text')+exercises+' ใบงาน</span>';
+      (s.resources.length>exercises?'<span>'+icon('monitor-play')+(s.resources.length-exercises)+' สื่อ</span>':'')+
+      (exercises?'<span>'+icon('file-text')+exercises+(s.resources.every(a=>a.type==='แบบทดสอบ')?' แบบทดสอบ':' ใบงาน')+'</span>':'');
     const desc=(r||s).description;
     return '<article class="card">'+poster(s,r)+
       '<button class="save" title="บันทึกทั้งชุด" data-save="'+s.id+'" aria-label="บันทึกชุด '+esc(s.name)+'" aria-pressed="'+saved.has(s.id)+'">'+icon('bookmark')+'</button>'+
-      '<div class="detail"><div class="meta">เทอม '+s.term+' · '+Catalog.subject(s)+(r?' · '+esc(r.type):'')+'</div>'+
+      '<div class="detail"><div class="meta">'+(s.grade?'เทอม '+s.term+' · '+Catalog.subject(s):'รวมระดับ')+(r?' · '+esc(r.type):'')+'</div>'+
       '<h3>'+title+'</h3>'+badge(r)+progress(r?[r]:s.resources)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
       '<div class="numbers">'+details+copyButton(s,r)+'</div></div></article>';
   }

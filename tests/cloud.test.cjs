@@ -53,7 +53,7 @@ const response=data=>({ok:true,json:async()=>data});
 test('setup preserves existing sheets, rejects header drift, keeps only the catalog public',()=>{
   const s=server();
   s.setup();
-  assert.equal(s.get().resources.length,4);
+  assert.equal(s.get().resources.length,11);
   assert.equal(s.get('scores').ok,false);
   assert.equal(s.post(attempt).ok,true);
   assert.doesNotMatch(JSON.stringify(s.get()),/นักเรียน|submissions|012345/);
@@ -67,7 +67,7 @@ test('every private operation needs PIN and excess failures are throttled',()=>{
   const s=server();
   for(const action of ['login','scores','create','update','delete']) assert.equal(s.post({action,pin:'wrong'}).error,'PIN');
   assert.equal(s.post({action:'login',pin}).error,'WAIT');
-  assert.equal(s.get().resources.length,4);
+  assert.equal(s.get().resources.length,11);
   assert.equal(s.post(attempt).score,10);
 });
 test('browser API to Apps Script CRUD preserves deep links, rejects duplicates and stale edits',async()=>{
@@ -96,8 +96,8 @@ test('browser API to Apps Script CRUD preserves deep links, rejects duplicates a
   await assert.rejects(api.request('create',{pin,resource}),/ซ้ำ|มีลิงก์/);
   await assert.rejects(api.request('create',{pin,resource:{...resource,url:'javascript:void(0)'}}));
   await assert.rejects(api.request('delete',update),/เปลี่ยน/);
-  assert.equal((await api.request('delete',{...update,updatedAt:edited.updatedAt})).length,4);
-  assert.equal(s.get().resources.length,4);
+  assert.equal((await api.request('delete',{...update,updatedAt:edited.updatedAt})).length,11);
+  assert.equal(s.get().resources.length,11);
 });
 test('grade from actual answers, reject duplicates, export Thai CSV and re-import into item analysis',async()=>{
   const s=server();
@@ -126,16 +126,16 @@ test('cache paints synchronously, empty response wins and delayed reads cannot u
     save:(key,rows)=>saved.push(rows),load:()=>{throw Error('unneeded')},
     display:sets=>draws.push(sets.length),status(){}});
   const refresh=source.refresh();
-  assert.deepEqual(draws,[1]);
+  assert.deepEqual(draws,[5]);
   resolve(response({ok:true,resources:[]}));
   await refresh;
-  assert.deepEqual(draws,[1,0]);
+  assert.deepEqual(draws,[5,0]);
   assert.deepEqual(saved,[[]]);
   const stale=source.refresh();
   source.publish([]);
   resolve(response(s.get()));
   await stale;
-  assert.deepEqual(draws,[1,0,1,0]);
+  assert.deepEqual(draws,[5,0,5,0]);
 });
 test('unconfigured, offline and invalid remote catalog fall back without losing existing data',async()=>{
   const rows=server().get().resources;
@@ -148,5 +148,27 @@ test('unconfigured, offline and invalid remote catalog fall back without losing 
     assert.equal(requests,url?1:0);
     assert.equal(loaded,url?expected:1);
     assert.equal(last[0].id,'m4-functions');
+  }
+});
+
+test('upgrade a four-row sheet twice, preserve teacher changes and retain set IDs for saved topics',()=>{
+  const s=server();
+  const rows=s.tables.resources.rows;
+  rows.splice(5);
+  rows[1][1]='บทของครู';
+  s.addLibraryMedia();
+  s.addLibraryMedia();
+  assert.equal(rows.length,12);
+  assert.equal(rows[1][1],'บทของครู');
+  const live=JSON.parse(read('assets/catalog.json'));
+  const remote=client().catalog(s.get().resources);
+  assert.equal(remote.length,live.length);
+  for(const set of live) {
+    const match=remote.find(x=>x.id===set.id);
+    assert.equal(match.cover,set.cover);
+    assert.equal(match.resources.length,set.resources.length);
+    set.resources.forEach((item,i)=>{
+      for(const key of ['url','type','cover','badge']) assert.equal(match.resources[i][key]||'',item[key]||'');
+    });
   }
 });

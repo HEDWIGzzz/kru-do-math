@@ -1,10 +1,17 @@
 // Public resource adapter. Do not persist private API responses.
 const Cloud = (() => {
   const endpoint = window.KruSheetsUrl;
-  const subjects = ['คณิตพื้นฐาน','คณิตเพิ่มเติม'];
+  const subjects = ['คณิตพื้นฐาน','คณิตเพิ่มเติม','คณิตรวม'];
   const covers = new Map([
     ['3d-function.html?view=mapping','mapping'],['3d-function.html?view=3d','surface'],
     ['worksheet.html?mode=student','slope']
+  ]);
+  const media={"media-functions.html": ["inverse", "6 บทเรียน"], "media-graph-practice.html?mode=student": ["piecewise", "10 ข้อ • ตรวจอัตโนมัติ"], "media-congruence.html": ["congruent", "10 สไลด์"], "media-circle.html": ["circle", "3 หัวข้อ"], "media-complex.html": ["complex", "7 หัวข้อ"], "media-complex-lab.html": ["roots", "4 โหมด"], "media-quiz.html": ["quiz", "20 ข้อตั้งต้น • เลือกเวลาได้"]};
+  const topics=new Map([
+    ["[2,2,1,\"ความเท่ากันทุกประการ\"]", ["m2-congruence", "congruent"]],
+    ["[3,2,1,\"วงกลม\"]", ["m3-circle", "circle"]],
+    ["[5,2,2,\"จำนวนเชิงซ้อน\"]", ["m5-complex", "complex"]],
+    ["[0,0,3,\"ทบทวนคณิตศาสตร์มัธยม\"]", ["math-practice", "quiz"]]
   ]);
   const messages = {
     PIN:'PIN ไม่ถูกต้อง กรุณาลองอีกครั้ง', WAIT:'กรอก PIN ผิดหลายครั้ง กรุณารอ 1 นาที',
@@ -31,14 +38,15 @@ const Cloud = (() => {
       const course=subjects.indexOf(subject)+1;
       const key=JSON.stringify([grade,term,course,unit]);
       const original=grade===4 && term===2 && course===1 && unit==='ความสัมพันธ์และฟังก์ชัน';
+      const [setId,art]=topics.get(key)||[topicId(key),'graph'];
+      const [cover,badge]=media[url]||[covers.get(url)||'graph',url==='worksheet.html?mode=student'?'10 ข้อ • ตรวจอัตโนมัติ':''];
       if (!groups.has(key)) groups.set(key,{
-        id:original?'m4-functions':topicId(key),name:unit,grade,term,course,cover:'graph',
+        id:original?'m4-functions':setId,name:unit,grade,term,course,cover:art,
         tags:original?'ฟังก์ชั่น ฟังก์ชัน 3D ความสัมพันธ์และฟังก์ชัน':'',
         description:original?'ใช้กราฟและแผนภาพตรวจว่าความสัมพันธ์ใดเป็นฟังก์ชัน':description,
         resources:[]
       });
-      groups.get(key).resources.push({name:title,type,url,description,tags,cover:covers.get(url)||'graph',
-        badge:url==='worksheet.html?mode=student'?'10 ข้อ • ตรวจอัตโนมัติ':''});
+      groups.get(key).resources.push({name:title,type,url,description,tags,cover,badge});
     }
     return Catalog.validate([...groups.values()]);
   }
