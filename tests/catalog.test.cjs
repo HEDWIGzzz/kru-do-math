@@ -25,8 +25,8 @@ test('published topics have valid resources, illustrations and local destination
 });
 test('lesson search groups items and separates the worksheet from interactive activities',()=>{
   assert.equal(results({query:'ม4 ฟังก์ชัน'}).length,1);
-  assert.equal(results({tab:1,query:'จับคู่'})[0].r.url,'3d-function.html?activity=mapping');
-  assert.equal(results({tab:1,query:'พื้นผิว'})[0].r.url,'3d-function.html?activity=surface');
+  assert.equal(results({tab:1,query:'จับคู่'})[0].r.url,'3d-function.html?view=mapping');
+  assert.equal(results({tab:1,query:'พื้นผิว'})[0].r.url,'3d-function.html?view=3d');
   assert.equal(results({tab:2,query:'กราฟใด'})[0].r.url,'worksheet.html?mode=student');
   assert.equal(results({tab:1,query:'ใบงาน PDF'}).length,0);
 });
@@ -56,4 +56,59 @@ test('one draft is merged with the latest catalog without replacing unrelated se
   assert.throws(()=>catalog.combine(updated,{base:demo,item}));
   assert.throws(()=>catalog.combine(library,{base:null,item}));
   assert.equal(catalog.combine([functions],{base:null,item}).length,2);
+});
+
+test('grade buttons count sets once per tab and activate on the first matching lesson',()=>{
+  assert.deepEqual([...catalog.gradeCounts([functions],1)],[1,0,0,0,1,0,0]);
+  assert.deepEqual([...catalog.gradeCounts([functions],2)],[1,0,0,0,1,0,0]);
+  assert.equal(catalog.gradeCounts(library)[4],2);
+  const mediaOnly={...demo,grade:5,resources:[demo.resources[0]]};
+  assert.equal(catalog.gradeCounts([functions,mediaOnly],1)[5],1);
+  assert.equal(catalog.gradeCounts([functions,mediaOnly],2)[5],0);
+  assert.equal(catalog.gradeCounts([functions,{...demo,grade:5}],2)[5],1);
+});
+
+test('copy links keep the site directory and only the destination parameters',()=>{
+  const base='https://example.org/kru-do-math/index.html?grade=4&tab=2&term=2#old';
+  const share=r=>catalog.shareURL(base,functions,r);
+  assert.equal(share(),'https://example.org/kru-do-math/?set=m4-functions');
+  assert.equal(share({url:'3d-function.html?activity=surface'}),'https://example.org/kru-do-math/3d-function.html?activity=surface');
+  assert.equal(share({url:'worksheet.html?mode=student'}),'https://example.org/kru-do-math/worksheet.html?mode=student');
+  assert.equal(share(demo.resources[0]),demo.resources[0].url);
+});
+
+test('old drafts remain valid and descriptions and badges are searchable and bounded',()=>{
+  catalog.validate([demo]);
+  const withText=props=>[{...demo,description:'ทดสอบการค้นหาชุด',resources:[{...demo.resources[1],...props}]}];
+  const sets=catalog.validate(withText({description:'ฝึกวาดแผนภาพ',badge:'12 ข้อ'}));
+  for (const query of ['ฝึกวาด','12 ข้อ','ทดสอบการค้นหาชุด']) assert.equal(catalog.filter(sets,{query}).length,1);
+  for (const props of [{description:1},{description:'x'.repeat(161)},{badge:'x'.repeat(61)}])
+    assert.throws(()=>catalog.validate(withText(props)));
+});
+
+test('the three media cards and their share URLs use the same view and preserve studio compatibility',()=>{
+  const base='https://example.org/kru-do-math/index.html?tab=1&grade=4&term=2&set=old#old';
+  const media=functions.resources.filter(r=>catalog.kind(r)===1);
+  assert.deepEqual(media.map(r=>r.url),['vertical','mapping','3d'].map(v=>'3d-function.html?view='+v));
+  for(const r of media) {
+    const href=catalog.destination(r.url);
+    assert.ok(catalog.validUrl(href));
+    assert.equal(catalog.destination(href),href);
+    assert.ok(r.description.trim());
+    const url=new URL(catalog.shareURL(base,functions,r));
+    assert.equal(url.href,new URL(href,base).href);
+    assert.equal(url.searchParams.get('activity') || 'graph',
+      {vertical:'graph',mapping:'mapping','3d':'surface'}[url.searchParams.get('view')]);
+  }
+  for(const view of ['invalid','3d&activity=mapping','3d&mode=teacher','constructor','vertical#x']){
+    assert.equal(catalog.validUrl('3d-function.html?view='+view),false);
+  }
+  assert.equal(functions.resources.find(r=>catalog.kind(r)===2).badge,'10 ข้อ • ตรวจอัตโนมัติ');
+});
+
+test('teacher drafts may still contain legacy studio links',()=>{
+  for(const path of ['3d-function.html','3d-function.html?activity=mapping','3d-function.html?activity=surface']){
+    assert.ok(catalog.validUrl(path));
+    assert.equal(catalog.destination(path),path);
+  }
 });
