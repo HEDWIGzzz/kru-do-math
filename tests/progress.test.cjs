@@ -116,3 +116,20 @@ test('worksheet QR uses the displayed student link and blocks unsaved or expired
   open();
   assert.equal(links.length,2);
 });
+
+test('the second worksheet and quiz never overwrite the original score or retain return filters',()=>{
+  const storage=memory(), home=progress('',storage);
+  const second='media-graph-practice.html?mode=student';
+  const quiz='media-quiz.html';
+  const pages=['worksheet.html?mode=student',second,quiz,'media-circle.html'];
+  const ids=pages.map(url=>home.identify(url));
+  assert.equal(home.opened(second),false);
+  assert.equal(home.opened(quiz),false);
+  assert.equal(home.opened('media-circle.html#library?grade=3'),true);
+  home.complete(9,10);
+  home.complete(7,10,ids[1]);
+  home.complete(14,20,ids[2]);
+  home.opened(second+'#library?tab=2');
+  assert.deepEqual(ids.map(id=>home.summary([id])),['ทำแล้ว • 9/10','ทำแล้ว • 7/10','ทำแล้ว • 14/20','ดูแล้ว']);
+  assert.equal(home.summary(ids),'ทำกิจกรรมแล้ว 4/4');
+});

@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="th" data-media="graph-practice" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>ใบงานออนไลน์ ม.4 : กราฟใดเป็นฟังก์ชัน? (10 ข้อ)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #edf2f9;
+      --bg-accent: radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
+                   radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.08), transparent 40%);
+      --surface: #ffffff;
+      --surface-soft: #f6f9fd;
+      --border: #dce5f2;
+      --border-strong: #c5d3e8;
+      --text: #0f172a;
+      --muted: #52627a;
+      --primary: #2563eb;
+      --primary-deep: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --sky: #0284c7;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --glass: rgba(255, 255, 255, 0.88);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #080e1c;
+      --bg-accent: radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.14), transparent 44%),
+                   radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.1), transparent 40%);
+      --surface: #10192e;
+      --surface-soft: #16223c;
+      --border: #243352;
+      --border-strong: #32466e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-deep: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.15);
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --glass: rgba(16, 25, 46, 0.86);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--thai, sans-serif);
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.55;
+    }
+
+    /* Glass Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--sky));
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+    .progress-track {
+      max-width: 820px;
+      margin: 9px auto 0;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--sky), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Flow Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    /* Editorial Hero Banner */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 52%, #0284c7 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -32px;
+      top: -32px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+    }
+
+    /* Countdown / Expiry Banner */
+    .timer-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .timer-banner.show { display: flex; }
+    .timer-banner.expired {
+      background: var(--rose-soft);
+      border-color: rgba(225, 29, 72, 0.35);
+      color: var(--rose);
+    }
+
+    /* Elevated Card Base */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 0.9fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .info-grid .span-2 { grid-column: span 2; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .field input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .field input[readonly] {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Organizer Bar: Filter Pills + 1-10 Quick Dots */
+    .organizer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unit-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .unit-pills::-webkit-scrollbar { display: none; }
+
+    .u-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .u-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .u-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .q-nav-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .q-dot:hover { border-color: var(--primary); color: var(--primary); }
+    .q-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .q-dot.ok { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .q-dot.bad { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .q-card.correct { border-color: var(--emerald); }
+    .q-card.wrong { border-color: var(--rose); }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-unit {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-prompt {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* Interactive SVG Visual Box */
+    .svg-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .svg-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .svg-ctrl input[type="range"] {
+      flex: 1;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .hit-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* Choices */
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .choices.mcq-4 { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .choice-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .choice-btn.ans-ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .choice-btn.ans-bad {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .choice-btn:disabled { cursor: default; transform: none; }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .choice-btn.selected .choice-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .choice-btn.ans-ok .choice-letter {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .choice-btn.ans-bad .choice-letter {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 13px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--emerald-soft); color: var(--text); border: 1px solid rgba(5, 150, 105, 0.3); }
+    .feedback-box.bad { background: var(--rose-soft); color: var(--text); border: 1px solid rgba(225, 29, 72, 0.3); }
+
+    /* Score Summary Card with Ring */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .result-card.show { display: block; }
+    .ring-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 8px auto 10px;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); width: 124px; height: 124px; }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-big {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.05;
+    }
+    .score-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .result-meta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .sync-status {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+
+    /* Sticky Bottom Submit Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 11px 16px;
+      z-index: 40;
+    }
+
+    .bottom-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      color: #fff;
+      border-radius: 13px;
+      padding: 12px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Teacher Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-section {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .modal-section h3 {
+      margin: 0 0 8px 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .modal input[type="text"], .modal input[type="datetime-local"], .modal textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .modal textarea { font-family: monospace; font-size: 11.5px; min-height: 110px; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+
+    @media (max-width: 520px) {
+      .hero-title { font-size: 18.5px; }
+      .q-card { padding: 15px; }
+      .btn-primary { padding: 11px 16px; font-size: 13.5px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+  <link rel="stylesheet" href="assets/qr.css">
+  <script defer src="assets/vendor/qrcode.js"></script>
+  <script defer src="assets/qr.js"></script>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <!-- Sticky Glass Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="brand-icon">ม.4</div>
+        <div style="min-width:0">
+          <div class="brand-title">ใบงานกราฟ · ชุดที่ 2</div>
+          <div class="brand-sub" id="progress-text">ทำแล้ว 0 / 10 ข้อ • ตรวจคะแนนอัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-theme" class="chip-btn" type="button" aria-label="สลับโหมดสี">🌙</button>
+        <button id="btn-teacher" class="chip-btn" type="button">พื้นที่ครู</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="hero-banner">
+      <div class="hero-tag">📐 คณิตศาสตร์ ม.4 • ความสัมพันธ์และฟังก์ชัน</div>
+      <h1 class="hero-title">ใบงานทดสอบ : กราฟใดเป็นฟังก์ชัน?</h1>
+      <p class="hero-desc">เลื่อนเส้นตรงแนวตั้งสีส้ม (ขนานแกน Y) สแกนผ่านกราฟแต่ละข้อเพื่อสังเกตจำนวนจุดตัด แล้วเลือกคำตอบที่ถูกต้องให้ครบทั้ง 10 ข้อ</p>
+    </section>
+
+    <!-- Expiry Timer Banner -->
+    <div class="timer-banner" id="timer-banner">
+      <span id="timer-label">⏳ เวลาที่เหลือในการส่งใบงาน</span>
+      <span id="timer-countdown">--:--</span>
+    </div>
+
+    <!-- Score Summary (Shown after submit) -->
+    <section class="result-card" id="result-card">
+      <div style="font-size:13.5px;font-weight:800;color:var(--muted)">สรุปผลคะแนนใบงานออนไลน์</div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="10" />
+          <circle id="score-ring" cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset 0.7s ease" />
+        </svg>
+        <div class="ring-center">
+          <div class="score-big" id="score-big">0/10</div>
+          <div class="score-pct" id="score-pct">0%</div>
+        </div>
+      </div>
+      <div class="result-meta" id="result-meta"></div>
+      <div class="sync-status" id="sync-status">บันทึกคะแนนเรียบร้อย</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <button id="btn-retry" class="btn-outline" type="button">🔄 ทำใหม่อีกครั้ง</button>
+      </div>
+    </section>
+
+    <!-- Student Profile Card -->
+    <section class="card" id="student-card">
+      <h2 class="card-title">
+        <span>👤 ข้อมูลนักเรียน</span>
+        <span style="font-size:12px;font-weight:700;color:var(--primary)">กรอกให้ครบก่อนส่ง</span>
+      </h2>
+      <div class="info-grid">
+        <div class="field span-2">
+          <label for="stu-name">ชื่อ - นามสกุล</label>
+          <input id="stu-name" type="text" placeholder="เช่น นายรักเรียน ขยันยิ่ง" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="stu-no">เลขที่</label>
+          <input id="stu-no" type="text" inputmode="numeric" placeholder="เช่น 12" />
+        </div>
+        <div class="field">
+          <label for="stu-class">ระดับชั้น</label>
+          <input id="stu-class" type="text" value="ม.4" readonly />
+        </div>
+      </div>
+    </section>
+
+    <!-- Neat Organizer: Part Filter + 1-10 Quick Jump -->
+    <section class="organizer-card">
+      <nav class="unit-pills" id="unit-pills" aria-label="เลือกตอนของใบงาน">
+        <button class="u-pill active" data-jump="all" type="button">ทั้งหมด (10 ข้อ)</button>
+        <button class="u-pill" data-jump="1" type="button">ตอนที่ 1 ทดสอบกราฟ (ข้อ 1–8)</button>
+        <button class="u-pill" data-jump="2" type="button">ตอนที่ 2 วิเคราะห์แนวคิด (ข้อ 9–10)</button>
+      </nav>
+      <div class="q-nav-dots" id="q-nav-dots" aria-label="สถานะข้อสอบรายข้อ"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="questions-wrap"></div>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div style="font-size:13.5px;font-weight:700;color:var(--muted)" id="bottom-status">เลือกคำตอบให้ครบ 10 ข้อ</div>
+      <button id="btn-submit" class="btn-primary" type="button">ส่งคำตอบและตรวจคะแนน</button>
+    </div>
+  </footer>
+
+  <!-- Teacher Settings Modal -->
+  <div class="modal-backdrop" id="teacher-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px;font-weight:800">พื้นที่ครู · ใบงานชุดที่ 2</h2>
+        <button id="btn-close-modal" class="chip-btn" type="button">ปิด</button>
+      </div>
+
+      <div class="modal-section">
+        <h3>1. ลิงก์ Google Apps Script (เก็บคะแนนลง Google Sheets แยกแท็บ ม.1–ม.6)</h3>
+        <input id="cfg-endpoint" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="btn-row">
+          <button id="btn-copy-gas" class="chip-btn" type="button">📋 คัดลอกโค้ด Apps Script (ม.1–ม.6)</button>
+        </div>
+        <textarea id="gas-code" readonly style="margin-top:8px;display:none"></textarea>
+      </div>
+
+      <div class="modal-section">
+        <h3>2. ตั้งเวลาหมดอายุใบงาน (ไม่บังคับ)</h3>
+        <input id="cfg-expire" type="datetime-local" />
+        <div class="btn-row">
+          <button class="chip-btn" data-exp="1h" type="button">+1 ชั่วโมง</button>
+          <button class="chip-btn" data-exp="today" type="button">วันนี้ 23:59</button>
+          <button class="chip-btn" data-exp="tomorrow" type="button">พรุ่งนี้ 23:59</button>
+          <button class="chip-btn" data-exp="clear" type="button">ไม่จำกัดเวลา</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>3. แชร์ให้นักเรียนทำ (ต้องนำไฟล์ขึ้นเว็บ เช่น GitHub Pages ก่อนจึงจะแชร์ลิงก์ได้)</h3>
+        <input id="cfg-base-url" type="text" placeholder="วางลิงก์เว็บจริง เช่น https://hedwigzzz.github.io/kru-do-math/media-graph-practice.html" />
+        <div style="font-size:11.5px;color:var(--muted);margin-top:5px">💡 หากเปิดอยู่ในหน้าตัวอย่างนี้ จะแชร์ลิงก์ตรงไม่ได้ ให้กด <strong>โหลดไฟล์ (.html)</strong> ไปอัปขึ้น GitHub Pages ก่อน แล้วนำลิงก์มาวางช่องนี้</div>
+        <div class="btn-row">
+          <button id="btn-save-cfg" class="btn-primary" style="padding:8px 14px;font-size:13px" type="button">💾 บันทึกการตั้งค่า</button>
+          <button id="btn-copy-link" class="chip-btn" type="button">🔗 คัดลอกลิงก์นักเรียน</button>
+          <button id="btn-qr-link" class="chip-btn" type="button">แสดง QR ให้นักเรียน</button>
+          <button id="btn-dl-student" class="chip-btn" type="button">⬇️ โหลดไฟล์โหมดนักเรียน (.html)</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>4. ประวัติการส่งในเครื่องนี้ (<span id="log-count">0</span> รายการ)</h3>
+        <div class="btn-row">
+          <button id="btn-export-csv" class="chip-btn" type="button">📊 ส่งออก CSV</button>
+          <button id="btn-clear-logs" class="chip-btn" type="button">🗑️ ล้างประวัติ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FORCE_STUDENT_MODE = false;
+    const DEFAULT_ENDPOINT = '';
+    const DEFAULT_EXPIRE_MS = 0;
+    const WORKSHEET_TITLE = 'ใบงานออนไลน์ ม.4 : กราฟใดเป็นฟังก์ชัน? (10 ข้อ)';
+    const STORAGE_KEY_CFG = 'kdm_graph_practice_cfg_v1';
+    const STORAGE_KEY_LOGS = 'kdm_graph_practice_logs_v1';
+
+    // =========================================================
+    // 1. Math Renderer (KaTeX + clean HTML fallback)
+    // =========================================================
+    function texToHtml(tex) {
+      return String(tex)
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
+        .replace(/\\sin/g, 'sin')
+        .replace(/\\ge/g, '≥').replace(/\\le/g, '≤')
+        .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>')
+        .replace(/\^([0-9a-zA-Z\-]+)/g, '<sup>$1</sup>')
+        .replace(/[{}]/g, '');
+    }
+
+    function m(tex) {
+      if (window.katex && typeof window.katex.renderToString === 'function') {
+        try { return window.katex.renderToString(tex, { throwOnError: false }); } catch (_) {}
+      }
+      return texToHtml(tex);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // =========================================================
+    // 2. 10 Questions (8 Interactive Graph VLT + 2 Conceptual)
+    // =========================================================
+    const QUESTIONS = [
+      {
+        id: 1, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟเส้นตรง ${m('y = x + 1')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'line', initX: 1,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 0,
+        explain: 'ไม่ว่าจะเลื่อนเส้นขนานแกน Y ไปตำแหน่งใด เส้นตรงจะตัดกราฟเพียง 1 จุดเสมอ ดังนั้นจึงเป็นฟังก์ชัน'
+      },
+      {
+        id: 2, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟวงกลม ${m('x^2 + y^2 = 9')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'circle', initX: 1.5,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 1,
+        explain: 'เมื่อเลื่อนเส้นขนานแกน Y ในช่วง -3 < x < 3 เส้นแนวตั้งจะตัดกราฟวงกลมถึง 2 จุด จึงไม่เป็นฟังก์ชัน'
+      },
+      {
+        id: 3, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟพาราโบลาหงาย ${m('y = 0.5x^2 - 2')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'parabola_up', initX: 1.5,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 0,
+        explain: 'พาราโบลาหงายมีค่า x 1 ค่าจับคู่กับค่า y เพียง 1 ค่าเสมอ เส้นแนวตั้งตัดไม่เกิน 1 จุด จึงเป็นฟังก์ชัน'
+      },
+      {
+        id: 4, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟพาราโบลาตะแคงขวา ${m('x = 0.5y^2 - 2')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'parabola_side', initX: 1,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 1,
+        explain: 'สำหรับทุกค่า x > -2 เส้นขนานแกน Y จะตัดกราฟถึง 2 จุด (ค่า y ทั้งบวกและลบ) จึงไม่เป็นฟังก์ชัน'
+      },
+      {
+        id: 5, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟค่าสัมบูรณ์รูปตัว V ${m('y = |x| - 1')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'abs', initX: -1.5,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 0,
+        explain: 'ทุกตำแหน่งของเส้นขนานแกน Y ตัดกราฟรูปตัว V เพียง 1 จุดเสมอ ดังนั้นจึงเป็นฟังก์ชัน'
+      },
+      {
+        id: 6, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟเส้นตรงแนวดิ่ง ${m('x = 1.5')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'vertical', initX: 1.5,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 1,
+        explain: 'ที่ x = 1.5 เส้นขนานแกน Y ทับกับกราฟตลอดทั้งเส้น (มีค่า y นับไม่ถ้วนสำหรับ x ค่าเดียว) จึงไม่เป็นฟังก์ชัน'
+      },
+      {
+        id: 7, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟคลื่น ${m('y = 2\\sin(x)')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'sine', initX: 1,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 0,
+        explain: 'แม้กราฟจะขึ้นลงเป็นคลื่น แต่เส้นตรงขนานแกน Y ทุกเส้นตัดกราฟเพียง 1 จุดเสมอ จึงเป็นฟังก์ชัน'
+      },
+      {
+        id: 8, unit: 1, unitName: 'ตอนที่ 1 : ทดสอบกราฟ',
+        prompt: `กราฟรูปตัว S นอน ${m('x = 0.4y^3 - y')} ด้านล่าง เป็นฟังก์ชันหรือไม่`,
+        graphType: 'scurve', initX: 0,
+        choices: ['เป็นฟังก์ชัน', 'ไม่เป็นฟังก์ชัน'],
+        ans: 1,
+        explain: 'เมื่อเลื่อนเส้นขนานแกน Y มาที่ x = 0 เส้นแนวตั้งตัดกราฟมากถึง 3 จุด จึงไม่เป็นฟังก์ชัน'
+      },
+      {
+        id: 9, unit: 2, unitName: 'ตอนที่ 2 : วิเคราะห์แนวคิด',
+        prompt: `การตรวจสอบว่ากราฟความสัมพันธ์เป็นฟังก์ชันหรือไม่ โดยลากเส้นตรงขนานแกน Y มีหลักเกณฑ์อย่างไร`,
+        isMcq4: true,
+        choices: [
+          'ต้องตัดกราฟอย่างน้อย 2 จุดเสมอ',
+          'เส้นขนานแกน Y ทุกเส้นต้องตัดกราฟไม่เกิน 1 จุด',
+          'ต้องตัดกราฟที่จุดกำเนิด (0, 0) เท่านั้น',
+          'เส้นขนานแกน X ต้องตัดกราฟไม่เกิน 1 จุด'
+        ],
+        ans: 1,
+        explain: 'หลักการทดสอบด้วยเส้นแนวตั้ง (Vertical Line Test) คือ หากไม่มีเส้นขนานแกน Y เส้นใดตัดกราฟเกิน 1 จุด กราฟนั้นจะเป็นฟังก์ชัน'
+      },
+      {
+        id: 10, unit: 2, unitName: 'ตอนที่ 2 : วิเคราะห์แนวคิด',
+        prompt: `กราฟแบบแบ่งช่วงมี <strong>จุดทึบ</strong> ที่ (1, 2) และ <strong>จุดโปร่ง</strong> ที่ (1, -1) ดังรูป กราฟนี้เป็นฟังก์ชันหรือไม่`,
+        graphType: 'piecewise', initX: 1,
+        isMcq4: true,
+        choices: [
+          'เป็นฟังก์ชัน เพราะจุดโปร่งไม่นับเป็นจุดบนกราฟ ที่ x = 1 จึงมีค่า y เพียงค่าเดียวคือ 2',
+          'ไม่เป็นฟังก์ชัน เพราะมีจุดอยู่แนวตั้งเดียวกัน 2 จุดที่ x = 1',
+          'ไม่เป็นฟังก์ชัน เพราะกราฟขาดช่วงไม่ต่อเนื่อง',
+          'สรุปไม่ได้เพราะไม่ทราบสมการ'
+        ],
+        ans: 0,
+        explain: 'จุดโปร่งหมายถึงไม่รวมจุดนั้นอยู่ในกราฟ ดังนั้นที่ x = 1 มีจุดบนกราฟจริงเพียงจุดเดียวคือจุดทึบ (1, 2) กราฟนี้จึงเป็นฟังก์ชัน'
+      }
+    ];
+
+    // =========================================================
+    // 3. Interactive VLT SVG Renderer with Crisp Axis Ticks
+    // =========================================================
+    const sliderXState = {};
+    QUESTIONS.forEach(q => { if (q.graphType) sliderXState[q.id] = q.initX; });
+
+    function getIntersections(type, x) {
+      if (type === 'line') return [x + 1];
+      if (type === 'circle') {
+        const d = 9 - x * x;
+        if (d < -0.02) return [];
+        if (Math.abs(d) <= 0.02) return [0];
+        const y = Math.sqrt(d);
+        return [y, -y];
+      }
+      if (type === 'parabola_up') return [0.5 * x * x - 2];
+      if (type === 'parabola_side') {
+        const d = 2 * (x + 2);
+        if (d < -0.02) return [];
+        if (Math.abs(d) <= 0.02) return [0];
+        const y = Math.sqrt(d);
+        return [y, -y];
+      }
+      if (type === 'abs') return [Math.abs(x) - 1];
+      if (type === 'vertical') {
+        return Math.abs(x - 1.5) < 0.13 ? [-3, -1.5, 0, 1.5, 3] : [];
+      }
+      if (type === 'sine') return [2 * Math.sin(x)];
+      if (type === 'scurve') {
+        const roots = [];
+        const f = y => 0.4 * y * y * y - y - x;
+        let prevY = -3.2, prevV = f(prevY);
+        for (let y = -3.15; y <= 3.21; y += 0.05) {
+          const v = f(y);
+          if (prevV === 0 || (prevV * v <= 0)) {
+            const r = prevY - prevV * (y - prevY) / (v - prevV || 1);
+            if (!roots.length || Math.abs(r - roots[roots.length - 1]) > 0.12) roots.push(r);
+          }
+          prevY = y; prevV = v;
+        }
+        return roots;
+      }
+      if (type === 'piecewise') return x <= 1 ? [2] : [-1];
+      return [];
+    }
+
+    function buildCurveSvg(type) {
+      const toX = x => (144 + x * 28).toFixed(1);
+      const toY = y => (108 - y * 24).toFixed(1);
+
+      if (type === 'line') {
+        return `<line x1="${toX(-4.3)}" y1="${toY(-3.3)}" x2="${toX(3.3)}" y2="${toY(4.3)}" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />`;
+      }
+      if (type === 'circle') {
+        return `<ellipse cx="144" cy="108" rx="84" ry="72" fill="rgba(37,99,235,0.07)" stroke="#2563eb" stroke-width="3.4" />`;
+      }
+      if (type === 'parabola_up') {
+        let d = '';
+        for (let x = -3.5; x <= 3.51; x += 0.15) {
+          const y = 0.5 * x * x - 2;
+          if (y <= 4.1) d += (d ? ' L ' : 'M ') + toX(x) + ' ' + toY(y);
+        }
+        return `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />`;
+      }
+      if (type === 'parabola_side') {
+        let d = '';
+        for (let y = -3.4; y <= 3.41; y += 0.15) {
+          const x = 0.5 * y * y - 2;
+          if (x <= 4.4) d += (d ? ' L ' : 'M ') + toX(x) + ' ' + toY(y);
+        }
+        return `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />`;
+      }
+      if (type === 'abs') {
+        return `<polyline points="${toX(-4.3)},${toY(3.3)} ${toX(0)},${toY(-1)} ${toX(4.3)},${toY(3.3)}" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" />`;
+      }
+      if (type === 'vertical') {
+        return `<line x1="${toX(1.5)}" y1="16" x2="${toX(1.5)}" y2="200" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" />`;
+      }
+      if (type === 'sine') {
+        let d = '';
+        for (let x = -4.3; x <= 4.31; x += 0.12) {
+          d += (d ? ' L ' : 'M ') + toX(x) + ' ' + toY(2 * Math.sin(x));
+        }
+        return `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />`;
+      }
+      if (type === 'scurve') {
+        let d = '';
+        for (let y = -2.32; y <= 2.33; y += 0.08) {
+          const x = 0.4 * y * y * y - y;
+          d += (d ? ' L ' : 'M ') + toX(x) + ' ' + toY(y);
+        }
+        return `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />`;
+      }
+      if (type === 'piecewise') {
+        return `
+          <line x1="${toX(-4.2)}" y1="${toY(2)}" x2="${toX(1)}" y2="${toY(2)}" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />
+          <line x1="${toX(1)}" y1="${toY(-1)}" x2="${toX(4.2)}" y2="${toY(-1)}" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />
+          <circle cx="${toX(1)}" cy="${toY(2)}" r="5.5" fill="#2563eb" />
+          <circle cx="${toX(1)}" cy="${toY(-1)}" r="5.5" fill="var(--surface)" stroke="#2563eb" stroke-width="2.6" />
+          <text x="${toX(1.28)}" y="${toY(2.25)}" font-size="11" font-weight="800" fill="var(--primary)">(1, 2)</text>
+          <text x="${toX(1.28)}" y="${toY(-1.55)}" font-size="11" font-weight="800" fill="var(--muted)">(1, -1)</text>
+        `;
+      }
+      return '';
+    }
+
+    function buildInteractiveGraphBox(q) {
+      const x = sliderXState[q.id];
+      const px = (144 + x * 28).toFixed(1);
+      const hits = getIntersections(q.graphType, x);
+      const isMany = hits.length > 1;
+      const dotColor = isMany ? '#e11d48' : '#059669';
+      const dotsHtml = hits.map(y => {
+        const py = (108 - y * 24).toFixed(1);
+        return `<circle cx="${px}" cy="${py}" r="6" fill="${dotColor}" stroke="#fff" stroke-width="2" />`;
+      }).join('');
+      const hitLabel = q.graphType === 'vertical' && hits.length > 1
+        ? 'ตัดนับไม่ถ้วน!'
+        : `ตัด ${hits.length} จุด`;
+
+      const xTicks = [-3, -2, -1, 1, 2, 3].map(n => `<text x="${144 + n * 28}" y="121" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--muted)" opacity="0.75">${n}</text>`).join('');
+      const yTicks = [-3, -2, 2, 3].map(n => `<text x="135" y="${108 - n * 24 + 3}" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--muted)" opacity="0.75">${n}</text>`).join('');
+
+      return `<div class="svg-box">
+        <svg viewBox="0 0 288 216" style="touch-action:none;cursor:ew-resize" id="svg-q-${q.id}">
+          <defs><pattern id="g${q.id}" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.24)" stroke-width="1"/></pattern></defs>
+          <rect width="288" height="216" rx="12" fill="var(--surface)" />
+          <rect width="288" height="216" fill="url(#g${q.id})" />
+          <line x1="12" y1="108" x2="274" y2="108" stroke="var(--muted)" stroke-width="1.5" />
+          <polygon points="278,108 271,104.5 271,111.5" fill="var(--muted)" />
+          <line x1="144" y1="204" x2="144" y2="14" stroke="var(--muted)" stroke-width="1.5" />
+          <polygon points="144,10 140.5,17 147.5,17" fill="var(--muted)" />
+          <text x="270" y="99" font-size="11" font-weight="800" fill="var(--muted)">X</text>
+          <text x="152" y="21" font-size="11" font-weight="800" fill="var(--muted)">Y</text>
+          ${xTicks}${yTicks}
+          ${buildCurveSvg(q.graphType)}
+          <line class="vlt-line" x1="${px}" y1="12" x2="${px}" y2="204" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 4" />
+          <g class="vlt-dots">${dotsHtml}</g>
+        </svg>
+        <div class="svg-ctrl">
+          <span>เส้น x = <strong class="vlt-x-lbl" style="color:var(--amber)">${x}</strong></span>
+          <input class="vlt-slider" data-qid="${q.id}" type="range" min="-3.5" max="3.5" step="0.25" value="${x}" />
+          <span class="hit-pill" style="color:${isMany ? 'var(--rose)' : 'var(--emerald)'}">${hitLabel}</span>
+        </div>
+      </div>`;
+    }
+
+    // =========================================================
+    // 4. State, Config & Rendering
+    // =========================================================
+    const answers = {};
+    let submitted = false;
+    let lockedExpired = false;
+    let activeFilter = 'all';
+
+    let cfg = { endpoint: DEFAULT_ENDPOINT, expireAtMs: DEFAULT_EXPIRE_MS, baseUrl: '' };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || 'null');
+      if (saved && !FORCE_STUDENT_MODE) cfg = { ...cfg, ...saved };
+    } catch (_) {}
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isStudentMode = FORCE_STUDENT_MODE || urlParams.get('mode') === 'student';
+    const isDeployment = url => /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]{15,}\/exec$/.test(url);
+    const requested = urlParams.get('endpoint');
+    if (isStudentMode) cfg.expireAtMs=DEFAULT_EXPIRE_MS;
+    if (isStudentMode) cfg.endpoint = FORCE_STUDENT_MODE ? DEFAULT_ENDPOINT : (requested || '');
+    if (!isDeployment(cfg.endpoint)) cfg.endpoint = '';
+    const studentCard=document.getElementById('student-card');
+    if (!cfg.endpoint) studentCard.hidden=true;
+    else studentCard.insertAdjacentHTML('afterbegin','<p>เมื่อส่งใบงาน ชื่อ ชั้น เลขที่ และผลจะถูกส่งไปยัง Google Sheets ตามลิงก์นี้ กรุณาใช้เฉพาะลิงก์จากครูของคุณ</p>');
+    const expiry=Number(urlParams.get('exp'));
+    if (Number.isSafeInteger(expiry) && expiry>0 && expiry<8640000000000000) cfg.expireAtMs=expiry;
+
+    if (isStudentMode) {
+      document.getElementById('btn-teacher').style.display = 'none';
+    }
+
+    function renderNavDots() {
+      const wrap = document.getElementById('q-nav-dots');
+      wrap.innerHTML = '';
+      QUESTIONS.forEach(q => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        let cls = 'q-dot';
+        if (submitted) cls += (answers[q.id] === q.ans ? ' ok' : ' bad');
+        else if (answers[q.id] !== undefined) cls += ' done';
+        b.className = cls;
+        b.textContent = q.id;
+        b.title = `ไปที่ข้อ ${q.id}`;
+        b.addEventListener('click', () => {
+          if (activeFilter !== 'all' && String(q.unit) !== activeFilter) {
+            activeFilter = 'all';
+            document.querySelectorAll('.u-pill').forEach(p => p.classList.toggle('active', p.dataset.jump === 'all'));
+            renderQuestions();
+          }
+          const el = document.getElementById('q-' + q.id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderQuestions() {
+      const wrap = document.getElementById('questions-wrap');
+      wrap.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+
+      QUESTIONS.forEach(q => {
+        if (activeFilter !== 'all' && String(q.unit) !== activeFilter) return;
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = 'q-' + q.id;
+        if (submitted) {
+          card.classList.add(answers[q.id] === q.ans ? 'correct' : 'wrong');
+        }
+
+        const svgHtml = q.graphType ? buildInteractiveGraphBox(q) : '';
+        const choicesHtml = q.choices.map((c, idx) => {
+          let cls = 'choice-btn';
+          if (answers[q.id] === idx) cls += ' selected';
+          if (submitted) {
+            if (idx === q.ans) cls += ' ans-ok';
+            else if (answers[q.id] === idx) cls += ' ans-bad';
+          }
+          const badge = q.isMcq4 ? letters[idx] : (idx === 0 ? '✓' : '✕');
+          return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${submitted || lockedExpired ? 'disabled' : ''}>
+            <span class="choice-letter">${badge}</span>
+            <span>${c}</span>
+          </button>`;
+        }).join('');
+
+        const fbCls = submitted ? ('feedback-box show ' + (answers[q.id] === q.ans ? 'ok' : 'bad')) : 'feedback-box';
+        const fbPrefix = answers[q.id] === q.ans ? '✅ ถูกต้อง: ' : '❌ เฉลย: ';
+
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-num">ข้อที่ ${q.id}</span>
+            <span class="q-unit">${q.unitName}</span>
+          </div>
+          <div class="q-prompt">${q.prompt}</div>
+          ${svgHtml}
+          <div class="choices ${q.isMcq4 ? 'mcq-4' : ''}">${choicesHtml}</div>
+          <div class="${fbCls}"><strong>${fbPrefix}</strong>${q.explain}</div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      wrap.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (submitted || lockedExpired) return;
+          const qid = parseInt(btn.dataset.qid, 10);
+          const idx = parseInt(btn.dataset.idx, 10);
+          answers[qid] = idx;
+          renderQuestions();
+          updateProgress();
+        });
+      });
+
+      wrap.querySelectorAll('.vlt-slider').forEach(sl => {
+        sl.setAttribute('aria-label','ตำแหน่งเส้นทดสอบ ข้อ '+sl.dataset.qid);
+        const svg = document.getElementById('svg-q-'+sl.dataset.qid);
+        function drag(event) {
+          const matrix=svg.getScreenCTM();
+          if (!matrix || submitted || lockedExpired) return;
+          const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+          sl.value=String((point.x-144)/28);
+          sl.dispatchEvent(new Event('input'));
+        }
+        svg.onpointerdown=e=>{if(e.isPrimary && e.button===0){svg.setPointerCapture(e.pointerId);drag(e);}};
+        svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId)) drag(e);};
+        sl.addEventListener('input', () => {
+          const qid = parseInt(sl.dataset.qid, 10);
+          const q = QUESTIONS.find(it => it.id === qid);
+          const x = parseFloat(sl.value);
+          sliderXState[qid] = x;
+
+          const box = sl.closest('.svg-box');
+          const px = (144 + x * 28).toFixed(1);
+          const line = box.querySelector('.vlt-line');
+          line.setAttribute('x1', px);
+          line.setAttribute('x2', px);
+
+          const hits = getIntersections(q.graphType, x);
+          const isMany = hits.length > 1;
+          const dotColor = isMany ? '#e11d48' : '#059669';
+          box.querySelector('.vlt-dots').innerHTML = hits.map(y => {
+            const py = (108 - y * 24).toFixed(1);
+            return `<circle cx="${px}" cy="${py}" r="6" fill="${dotColor}" stroke="#fff" stroke-width="2" />`;
+          }).join('');
+          box.querySelector('.vlt-x-lbl').textContent = x;
+          const pill = box.querySelector('.hit-pill');
+          pill.textContent = (q.graphType === 'vertical' && isMany) ? 'ตัดนับไม่ถ้วน!' : `ตัด ${hits.length} จุด`;
+          pill.style.color = isMany ? 'var(--rose)' : 'var(--emerald)';
+        });
+      });
+    }
+
+    function updateProgress() {
+      const done = Object.keys(answers).length;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${done} / ${QUESTIONS.length} ข้อ • ตรวจคะแนนอัตโนมัติ`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('bottom-status').textContent = submitted
+        ? 'ตรวจคะแนนแล้ว เลื่อนดูเฉลยละเอียดด้านบน'
+        : (done === QUESTIONS.length ? '✨ ทำครบทุกข้อแล้ว พร้อมส่ง!' : `เหลืออีก ${QUESTIONS.length - done} ข้อ`);
+      renderNavDots();
+    }
+
+    // =========================================================
+    // 5. Submit, Grade, Save & Google Apps Script Sync
+    // =========================================================
+    async function handleSubmit() {
+      if (submitted) return;
+      updateTimer();
+      if (lockedExpired) { showToast('หมดเวลาส่งใบงานแล้ว'); return; }
+      const name = document.getElementById('stu-name').value.trim() || (cfg.endpoint ? '' : 'ฝึกด้วยตนเอง');
+      const studentNo = document.getElementById('stu-no').value.trim() || (cfg.endpoint ? '' : '–');
+      const className = document.getElementById('stu-class').value.trim() || 'ม.4';
+
+      if (!name || !studentNo) {
+        showToast('กรุณากรอกชื่อ-นามสกุล และเลขที่ก่อนส่ง');
+        document.getElementById('student-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const unanswered = QUESTIONS.filter(q => answers[q.id] === undefined);
+      if (unanswered.length > 0) {
+        showToast(`ยังไม่ได้ทำข้อที่ ${unanswered[0].id} (เหลืออีก ${unanswered.length} ข้อ)`);
+        activeFilter = 'all';
+        document.querySelectorAll('.u-pill').forEach(p => p.classList.toggle('active', p.dataset.jump === 'all'));
+        renderQuestions();
+        const el = document.getElementById('q-' + unanswered[0].id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      let score = 0;
+      const details = QUESTIONS.map(q => {
+        const ok = answers[q.id] === q.ans;
+        if (ok) score++;
+        return ok ? '1' : '0';
+      });
+
+      submitted = true;
+      window.KruProgress?.complete(score,QUESTIONS.length,'media-graph-practice');
+      activeFilter='all';
+      document.querySelectorAll('.u-pill').forEach(p => p.classList.toggle('active', p.dataset.jump === 'all'));
+      document.getElementById('btn-submit').disabled = true;
+      renderQuestions();
+      updateProgress();
+
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const circ = 314.16;
+      const ring = document.getElementById('score-ring');
+      ring.style.stroke = pct >= 80 ? 'var(--emerald)' : (pct >= 50 ? 'var(--primary)' : 'var(--rose)');
+      ring.style.strokeDashoffset = String(circ * (1 - pct / 100));
+
+      document.getElementById('score-big').textContent = `${score}/${QUESTIONS.length}`;
+      document.getElementById('score-pct').textContent = `${pct}%`;
+      document.getElementById('result-meta').textContent = !cfg.endpoint ? "ฝึกด้วยตนเอง" : `${name} (${className} เลขที่ ${studentNo})`;
+      document.getElementById('result-card').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const record = {
+        timestamp: new Date().toLocaleString('th-TH'),
+        worksheetTitle: WORKSHEET_TITLE,
+        name, className, studentNo, score, totalQ: QUESTIONS.length, details
+      };
+
+      try {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        logs.unshift({...record,name:'ผู้เรียน',className:'ม.4',studentNo:'–'});
+        logs.splice(100);
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+        updateLogCount();
+      } catch (_) {}
+
+      const syncEl = document.getElementById('sync-status');
+      if (cfg.endpoint && cfg.endpoint.startsWith('https://')) {
+        syncEl.textContent = 'กำลังส่งคะแนนเข้า Google Sheets...';
+        try {
+          await fetch(cfg.endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(record)
+          });
+          syncEl.textContent = 'ส่งคำขอแล้ว โปรดให้ครูตรวจสอบการรับคะแนนในชีต';
+        } catch (_) {
+          syncEl.textContent = '⚠️ บันทึกในเครื่องแล้ว (ไม่สามารถเชื่อมต่อ Google Sheets ได้)';
+        }
+      } else {
+        syncEl.textContent = 'ตรวจคำตอบแล้ว • ฝึกในเครื่อง';
+      }
+    }
+
+    document.getElementById('btn-submit').addEventListener('click', handleSubmit);
+    document.getElementById('btn-retry').addEventListener('click', () => {
+      if (lockedExpired) return;
+      submitted = false;
+      Object.keys(answers).forEach(k => delete answers[k]);
+      document.getElementById('btn-submit').disabled = false;
+      document.getElementById('result-card').classList.remove('show');
+      renderQuestions();
+      updateProgress();
+    });
+
+    document.querySelectorAll('.u-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.jump;
+        document.querySelectorAll('.u-pill').forEach(p => p.classList.toggle('active', p === pill));
+        renderQuestions();
+      });
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', e => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      e.currentTarget.textContent = next === 'light' ? '🌙' : '☀️';
+    });
+
+    // =========================================================
+    // 6. Expiry Countdown Timer
+    // =========================================================
+    function updateTimer() {
+      const banner = document.getElementById('timer-banner');
+      if (lockedExpired && (!cfg.expireAtMs || cfg.expireAtMs>Date.now())) {
+        lockedExpired=false;
+        document.getElementById('btn-submit').disabled=submitted;
+        renderQuestions();
+      }
+      if (!cfg.expireAtMs || cfg.expireAtMs <= 0) {
+        banner.classList.remove('show', 'expired');
+        lockedExpired = false;
+        return;
+      }
+      banner.classList.add('show');
+      const diff = cfg.expireAtMs - Date.now();
+      if (diff <= 0) {
+        banner.classList.add('expired');
+        document.getElementById('timer-label').textContent = '🔒 หมดเวลาส่งใบงานแล้ว';
+        document.getElementById('timer-countdown').textContent = '00:00:00';
+        if (!lockedExpired) {
+          lockedExpired = true;
+          document.getElementById('btn-submit').disabled = true;
+          renderQuestions();
+        }
+        return;
+      }
+      banner.classList.remove('expired');
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('timer-label').textContent = '⏳ เวลาที่เหลือในการส่งใบงาน';
+      document.getElementById('timer-countdown').textContent =
+        `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // =========================================================
+    // 7. Teacher Modal (Apps Script M.1-M.6, Expiry, Student Export)
+    // =========================================================
+    const GAS_TEMPLATE = `function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var d = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var m = String(d.className || '').match(/ม\\.[1-6]/);
+    var tabName = m ? m[0] : 'อื่นๆ';
+    var sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['เวลาส่ง', 'ชื่อใบงาน', 'ชื่อ-นามสกุล', 'ชั้น', 'เลขที่', 'คะแนน', 'รายข้อ']);
+      sheet.setFrozenRows(1);
+    }
+    sheet.appendRow([
+      d.timestamp || new Date(),
+      d.worksheetTitle || '',
+      d.name || '',
+      d.className || '',
+      d.studentNo || '',
+      (d.score || 0) + '/' + (d.totalQ || 10),
+      (d.details || []).join(',')
+    ].map(function(v){return typeof v==='string' && /^[=+@'-]/.test(v.trim()) ? "'"+v : v;}));
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+    function updateLogCount() {
+      try {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        document.getElementById('log-count').textContent = logs.length;
+      } catch (_) {}
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('คัดลอกแล้ว')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('คัดลอกแล้ว'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    const modal = document.getElementById('teacher-modal');
+    function getAutoPublicUrl() {
+      try {
+        const href = window.location.origin + window.location.pathname;
+        if (href.startsWith('https://') && !href.includes('usercontent') && !href.includes('srcdoc')) {
+          return href;
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    document.getElementById('btn-teacher').addEventListener('click', () => {
+      document.getElementById('cfg-endpoint').value = cfg.endpoint || '';
+      document.getElementById('cfg-base-url').value = cfg.baseUrl || getAutoPublicUrl();
+      if (cfg.expireAtMs > 0) {
+        const dt = new Date(cfg.expireAtMs - new Date().getTimezoneOffset() * 60000);
+        document.getElementById('cfg-expire').value = dt.toISOString().slice(0, 16);
+      } else {
+        document.getElementById('cfg-expire').value = '';
+      }
+      updateLogCount();
+      modal.classList.add('open');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('[data-exp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const now = new Date();
+        let target = null;
+        if (btn.dataset.exp === '1h') target = new Date(now.getTime() + 3600000);
+        else if (btn.dataset.exp === 'today') { target = new Date(now); target.setHours(23, 59, 0, 0); }
+        else if (btn.dataset.exp === 'tomorrow') { target = new Date(now); target.setDate(target.getDate() + 1); target.setHours(23, 59, 0, 0); }
+        if (target) {
+          const local = new Date(target.getTime() - target.getTimezoneOffset() * 60000);
+          document.getElementById('cfg-expire').value = local.toISOString().slice(0, 16);
+        } else {
+          document.getElementById('cfg-expire').value = '';
+        }
+      });
+    });
+
+    document.getElementById('btn-save-cfg').addEventListener('click', () => {
+      const nextUrl=document.getElementById('cfg-endpoint').value.trim();
+      if (nextUrl && !isDeployment(nextUrl)) return showToast('ตรวจ URL ของ Apps Script อีกครั้ง');
+      cfg.endpoint = nextUrl;
+      studentCard.hidden=!cfg.endpoint;
+      cfg.baseUrl = document.getElementById('cfg-base-url').value.trim();
+      const expStr = document.getElementById('cfg-expire').value;
+      cfg.expireAtMs = expStr ? new Date(expStr).getTime() : 0;
+      try { localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(cfg)); } catch (_) {}
+      updateTimer();
+      showToast('บันทึกการตั้งค่าแล้ว');
+    });
+
+    document.getElementById('btn-copy-gas').addEventListener('click', () => {
+      const ta = document.getElementById('gas-code');
+      ta.value = GAS_TEMPLATE;
+      ta.style.display = 'block';
+      copyText(GAS_TEMPLATE);
+    });
+
+    function sharePractice(asQR) {
+      const rawBase = (document.getElementById('cfg-base-url').value || cfg.baseUrl || getAutoPublicUrl()).trim();
+      if (!rawBase || !rawBase.startsWith('https://')) {
+        showToast('กรุณาวางลิงก์เว็บจริง (https://...) เช่น GitHub Pages ก่อนคัดลอก');
+        document.getElementById('cfg-base-url').focus();
+        return;
+      }
+      const cleanBase = rawBase.split(/[?#]/)[0];
+      const p = new URLSearchParams({ mode: 'student' });
+      const ep = (document.getElementById('cfg-endpoint').value).trim();
+      const expStr = document.getElementById('cfg-expire').value;
+      const expMs = expStr ? new Date(expStr).getTime() : 0;
+      if (ep && !isDeployment(ep)) return showToast('ตรวจ URL ของ Apps Script อีกครั้ง');
+      if (ep) p.set('endpoint', ep);
+      if (expMs > 0) p.set('exp', String(expMs));
+      if (expMs && expMs<=Date.now()) return showToast('กำหนดเวลาส่งใหม่ก่อนแจกใบงาน');
+      const url=`${cleanBase}?${p.toString()}`;
+      if (!asQR) return copyText(url);
+      KruQR.present([{title:'กราฟใดเป็นฟังก์ชัน · ชุดที่ 2',url,
+        note:ep?'10 ข้อ • ส่งผลไปยังชีตที่ครูตั้งค่า':'10 ข้อ • ฝึกในเครื่อง'}],
+        {deadline:expMs,onExpire:()=>showToast('หมดเวลาส่งใบงานแล้ว')});
+    }
+    document.getElementById('btn-copy-link').onclick=()=>sharePractice(false);
+    document.getElementById('btn-qr-link').onclick=()=>sharePractice(true);
+
+    document.getElementById('btn-dl-student').addEventListener('click', async () => {
+      const ep = (document.getElementById('cfg-endpoint').value).trim();
+      const expStr = document.getElementById('cfg-expire').value;
+      const expMs = expStr ? new Date(expStr).getTime() : 0;
+      if (ep && !isDeployment(ep)) return showToast('ตรวจ URL ของ Apps Script อีกครั้ง');
+      let html;
+      try {
+        const response=await fetch(location.pathname);
+        if (!response.ok) throw Error();
+        html=(await response.text()).replace('<head>', '<head><base href="'+new URL('.',location.href).href+'">');
+      } catch { return showToast('โหลดต้นฉบับไม่ได้ โปรดลองอีกครั้ง'); }
+      html = html.replace('const FORCE_STUDENT_MODE = false;', 'const FORCE_STUDENT_MODE = true;');
+      html = html.replace(/const DEFAULT_ENDPOINT = '[^']*';/, 'const DEFAULT_ENDPOINT = ' + JSON.stringify(ep) + ';');
+      html = html.replace(/const DEFAULT_EXPIRE_MS = \d+;/, 'const DEFAULT_EXPIRE_MS = ' + String(expMs) + ';');
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'm4_graph_function_student.html';
+      a.click();
+      showToast('ดาวน์โหลดไฟล์สำหรับนักเรียนแล้ว');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      try {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || '[]');
+        if (!logs.length) { showToast('ยังไม่มีประวัติการส่ง'); return; }
+        const header = 'เวลาส่ง,ชื่อ-นามสกุล,ชั้น,เลขที่,คะแนน,เต็ม';
+        const rows = logs.map(r => `"${r.timestamp}","${r.name}","${r.className}","${r.studentNo}",${r.score},${r.totalQ}`);
+        const csv = '\uFEFF' + [header, ...rows].join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'm4_graph_function_scores.csv';
+        a.click();
+      } catch (_) {}
+    });
+
+    document.getElementById('btn-clear-logs').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY_LOGS); } catch (_) {}
+      updateLogCount();
+      showToast('ล้างประวัติแล้ว');
+    });
+
+    // Boot
+    renderQuestions();
+    updateProgress();
+    updateLogCount();
+  </script>
+</body>
+</html>

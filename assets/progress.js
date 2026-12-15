@@ -4,9 +4,12 @@ window.KruProgress = (() => {
   const prefix='kru-do-math:progress:v1:'+root.pathname+':';
   const views={graph:'vertical',mapping:'mapping',surface:'3d'};
   const worksheet='m4-functions-graph';
+  const scored=new Set([worksheet,'media-graph-practice','media-quiz']);
   function identify(raw) {
     const url=new URL(raw,root);
     if (url.origin===root.origin) {
+      const page=url.pathname.slice(root.pathname.length);
+      if (url.pathname.startsWith(root.pathname) && /^media-[a-z-]+\.html$/.test(page)) return page.slice(0,-5);
       if (url.pathname===root.pathname+'worksheet.html') return worksheet;
       if (url.pathname===root.pathname+'3d-function.html') {
         const view=url.searchParams.get('view');
@@ -32,19 +35,19 @@ window.KruProgress = (() => {
   }
   function opened(url) {
     const id=identify(url);
-    return id.startsWith('link-') && save(id,{});
+    return (id.startsWith('link-') || (id.startsWith('media-') && !scored.has(id))) && save(id,{});
   }
   function valid(score,total) {
     return Number.isInteger(total) && total>0 && Number.isInteger(score) && score>=0 && score<=total;
   }
-  function complete(score,total) {
-    return valid(score,total) && save(worksheet,{score,total});
+  function complete(score,total,id=worksheet) {
+    return scored.has(id) && valid(score,total) && save(id,{score,total});
   }
   function label(id) {
     try {
       const value=JSON.parse(localStorage.getItem(prefix+id));
       if (!value || !Number.isFinite(value.at)) return '';
-      if (id!==worksheet) return 'ดูแล้ว';
+      if (!scored.has(id)) return 'ดูแล้ว';
       return valid(value.score,value.total)?'ทำแล้ว • '+value.score+'/'+value.total:'';
     } catch { return ''; }
   }
@@ -53,7 +56,8 @@ window.KruProgress = (() => {
     const count=results.filter(Boolean).length;
     if (!count) return '';
     if (ids.length===1) return results[0];
-    const score=results.find(t=>t.startsWith('ทำแล้ว'));
+    const scores=results.filter(t=>t.startsWith('ทำแล้ว'));
+    const score=scores.length===1 && scores[0];
     return 'ทำกิจกรรมแล้ว '+count+'/'+ids.length+(score?' · ใบงาน '+score.split(' • ')[1]:'');
   }
   function keys() {

@@ -88,7 +88,7 @@ test('old drafts remain valid and descriptions and badges are searchable and bou
 
 test('the three media cards and their share URLs use the same view and preserve studio compatibility',()=>{
   const base='https://example.org/kru-do-math/index.html?tab=1&grade=4&term=2&set=old#old';
-  const media=functions.resources.filter(r=>catalog.kind(r)===1);
+  const media=functions.resources.filter(r=>catalog.kind(r)===1 && r.url.startsWith('3d-function.html'));
   assert.deepEqual(media.map(r=>r.url),['vertical','mapping','3d'].map(v=>'3d-function.html?view='+v));
   for(const r of media) {
     const href=catalog.destination(r.url);
@@ -121,4 +121,36 @@ test('back links restore only supported filters and always stay on the same site
   vm.runInNewContext(source('assets/theme.js'),{document,location,URL,URLSearchParams});
   callbacks.forEach(fn=>fn());
   for (const link of links) assert.equal(link.href,'https://example.org/kru-do-math/index.html?grade=4&tab=2&term=1&course=2');
+});
+
+test('the published library counts the cross-grade quiz once and keeps student links public',()=>{
+  assert.deepEqual([...catalog.gradeCounts(live)],[5,0,1,1,1,1,0]);
+  assert.deepEqual([...catalog.gradeCounts(live,1)],[4,0,1,1,1,1,0]);
+  assert.deepEqual([...catalog.gradeCounts(live,2)],[2,0,0,0,1,0,0]);
+  assert.equal(catalog.filter(live,{tab:1}).length,8);
+  assert.equal(catalog.filter(live,{tab:2}).length,3);
+  assert.equal(catalog.filter(live,{tab:2,grade:4}).length,2);
+  const links=live.flatMap(s=>s.resources.map(r=>r.url));
+  assert.equal(new Set(links).size,11);
+  for (const link of links.filter(u=>u.startsWith('media-'))) {
+    const html=source(link.split('?')[0]);
+    assert.match(html,/class="back-library" href="index.html"/);
+    for (const [,asset] of html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)) assert.ok(source(asset));
+    assert.match(html,/src="assets\/media.js"/);
+    assert.match(html,/src="assets\/progress.js"/);
+    assert.doesNotMatch(html,/cdn\.tailwindcss\.com/);
+  }
+  for(const path of ['media-graph-practice.html?mode=teacher','media-quiz.html?pin=1','media-unknown.html','../media-circle.html'])
+    assert.equal(catalog.validUrl(path),false);
+});
+test('practice quiz has 20 complete tasks without a published teacher PIN',()=>{
+  const {bank,config}=vm.runInNewContext(source('assets/quiz-data.js')+'\n({bank:DEFAULT_QUESTIONS,config:DEFAULT_CONFIG})');
+  assert.equal(config.pinHash,'');
+  assert.equal(config.googleScriptUrl,'');
+  assert.equal(bank.length,20);
+  assert.equal(new Set(bank.map(q=>q.id)).size,20);
+  for(const q of bank) {
+    assert.equal(new Set(q.options).size,4);
+    assert.ok(q.explanation && q.options[q.answerIndex]);
+  }
 });

@@ -39,6 +39,23 @@ function surfaceGrid() {
   return lines;
 }
 const drawings={
+congruent:['#ffe7dc','#b5401f',
+  '<path d="M72 124L111 35L170 124Z" fill="#ffad7380"/><path d="M298 124L259 35L200 124Z" fill="#fff6eb"/>'+
+  '<path d="M185 16V140" stroke-dasharray="4 5" opacity=".45"/><path d="M85 76l12 5m176 0l12-5M116 118v12m7-12v12m124-12v12m7-12v12M85 96Q105 104 103 124M267 124Q265 104 285 96"/>'],
+inverse:['#e0f2fe','#075985',
+  '<path d="M95 137H293M109 145V13M109 137L234 12" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+  '<path d="M109 137Q235 137 235 11" stroke-width="4" stroke="#2563eb"/><path d="M109 137Q109 11 235 11" stroke-width="4" stroke="#0e9488"/><text x="251" y="94">f(x)</text>'],
+piecewise:['#ffebee','#be3456',
+  '<path d="M61 77H309M175 16V143" stroke-width="1.4"/><path d="M86 40H219M219 113H290" stroke-width="5"/><path d="M219 18V139" stroke-dasharray="4 5" stroke-width="1.6"/>'+
+  '<circle cx="219" cy="40" r="6" fill="currentColor"/><circle cx="219" cy="113" r="6" fill="white"/><text x="233" y="63">x = 1</text>'],
+roots:['#efe8ff','#7032b8',
+  '<circle cx="185" cy="78" r="60" fill="#ffffff70"/><path d="M85 78H285M185 7V149" stroke-width="1.3"/>'+
+  '<path d="M245 78L215 26H155L125 78L155 130H215Z" fill="#a587fc40"/>'+
+  [[245,78],[215,26],[155,26],[125,78],[155,130],[215,130]].map(([x,y])=>'<path d="M185 78L'+x+' '+y+'" stroke-dasharray="3 4" stroke-width="1.4"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#995deb" stroke="white"/>').join('')],
+quiz:['#dce7ff','#344ab0',
+  '<rect x="116" y="24" width="104" height="112" rx="10" fill="white"/><rect x="145" y="17" width="46" height="16" rx="5" fill="#a2b7ff"/>'+
+  '<path d="M132 55l5 5 9-11m-14 32 5 5 9-11m-14 32 5 5 9-11" stroke="#059669" stroke-width="4"/><path d="M156 55h43m-43 26h35m-35 26h27"/>'+
+  '<circle cx="232" cy="98" r="38" fill="#ffd898"/><path d="M232 73v25l15 8" stroke-width="4"/><path d="M225 51h14m-7 0v9m28 12 7-7"/>'],
 mapping:['#d9f5ed','#087d77',
   '<ellipse cx="113" cy="81" rx="34" ry="65" fill="#ffffff80"/><ellipse cx="257" cy="81" rx="34" ry="65" fill="#ffffff80"/>'+
   '<path d="M122 43L245 81M122 81L245 43M122 119L245 119"/>'+

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th" data-media="quiz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>ระบบข้อสอบออนไลน์คณิตศาสตร์ (Anti-Cheat + KaTeX + Google Sheets/CSV)</title>
+  <link rel="stylesheet" href="assets/media-utilities.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body {
+      font-family: var(--thai, sans-serif);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .exam-locked {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .katex {
+      font-size: 1.08em;
+    }
+    .katex-display {
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .timer-urgent {
+      animation: pulse-border 1.4s infinite;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Top Header -->
+  <header id="appHeader" class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="text-sm sm:text-base font-bold truncate">ข้อสอบออนไลน์วิชาคณิตศาสตร์</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">เทมเพลตมาตรฐาน 20 ข้อ • 40 นาที</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnTeacherMode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">พื้นที่ครู</span>
+        </button>
+        <button id="btnThemeToggle" type="button" aria-label="สลับโหมดสี" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Status Bar (Visible only during active exam) -->
+    <div id="examStatusBar" class="hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="studentBadge" class="font-medium text-slate-700 dark:text-slate-200"></span>
+          <span id="progressBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold">ตอบแล้ว 0/20</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="proctorBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-medium">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span id="proctorBadgeText">ออกนอกจอ 0/3 (0 วิ)</span>
+          </div>
+          <div id="timerBox" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold tabular-nums">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="timerDisplay">40:00</span>
+          </div>
+          <button id="btnFullscreen" type="button" title="เข้าโหมดเต็มจอ" class="p-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <i data-lucide="maximize" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- VIEW 1: LOBBY / START SCREEN -->
+    <section id="viewLobby" class="max-w-2xl mx-auto space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+        <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span id="lobbySubjectTag">คณิตศาสตร์ • แบบทดสอบกลางภาค/ปลายภาค</span>
+        </div>
+        <h2 id="lobbyExamTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">แบบทดสอบคณิตศาสตร์จับเวลา</h2>
+        <p id="lobbyExamDesc" class="text-sm text-slate-600 dark:text-slate-400 mb-6">แบบทดสอบปรนัย 4 ตัวเลือก สุ่มลำดับข้อและตัวเลือกอัตโนมัติ รองรับสมการคณิตศาสตร์มาตรฐาน สสวท. พร้อมระบบบันทึกพฤติกรรมการสอบ</p>
+
+        <!-- Key Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <div id="lobbyCount" class="text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400">20 ข้อ</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">จำนวนข้อสอบ</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <div id="lobbyDuration" class="text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400">40 นาที</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">เวลาในการทำ</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <div id="lobbyMaxWarn" class="text-lg sm:text-xl font-bold text-rose-600 dark:text-rose-400">3 ครั้ง</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">เตือนออกนอกจอ</div>
+          </div>
+        </div>
+
+        <!-- Quick Selectors: Question Count & Exam Duration -->
+        <div id="lobbySelectors" class="rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 p-4 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="selectLobbyCount" class="block text-xs font-semibold text-indigo-900 dark:text-indigo-200 mb-1.5">เลือกจำนวนข้อสอบ</label>
+            <select id="selectLobbyCount" class="w-full px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="5">5 ข้อ (ทดสอบย่อยเร็ว)</option>
+              <option value="10">10 ข้อ (สอบย่อยในคาบ)</option>
+              <option value="15">15 ข้อ (สอบท้ายหน่วย)</option>
+              <option value="20" selected>20 ข้อ (สอบกลางภาค/ปลายภาค)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectLobbyDuration" class="block text-xs font-semibold text-indigo-900 dark:text-indigo-200 mb-1.5">เลือกเวลาในการทำข้อสอบ</label>
+            <select id="selectLobbyDuration" class="w-full px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="10">10 นาที</option>
+              <option value="20">20 นาที</option>
+              <option value="30">30 นาที</option>
+              <option value="40" selected>40 นาที</option>
+              <option value="60">60 นาที</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Anti-cheat Rules -->
+        <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-4 mb-6">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 space-y-1">
+              <p class="font-semibold">กติการะบบคุมสอบออนไลน์ (Anti-Cheat)</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-amber-800 dark:text-amber-300/90">
+                <li>ห้ามสลับแท็บ ย่อหน้าต่าง แบ่งครึ่งหน้าจอ หรือสลับไปแอปอื่นขณะทำข้อสอบ</li>
+                <li id="lobbyRuleText">หากออกนอกหน้าจอครบ 3 ครั้ง หรือรวมเวลาที่หายไปเกิน 15 วินาที ระบบจะส่งข้อสอบอัตโนมัติ</li>
+                <li>ผลสรุปจะแสดงคะแนน จำนวนครั้ง และเวลาที่ออกนอกหน้าจอ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Form -->
+        <form id="startExamForm" class="space-y-4">
+          <p class="text-sm" id="practiceNote"></p>
+          <fieldset id="studentFields" class="space-y-3" hidden disabled>
+          <div>
+            <label for="inputStudentName" class="block text-sm font-medium mb-1">ชื่อ-นามสกุล <span class="text-rose-500">*</span></label>
+            <input id="inputStudentName" type="text" required placeholder="เช่น เด็กชายสมชาย ใจดี" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputStudentClass" class="block text-sm font-medium mb-1">ชั้น / ห้อง <span class="text-rose-500">*</span></label>
+              <input id="inputStudentClass" type="text" required placeholder="เช่น ม.3/1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+            </div>
+            <div>
+              <label for="inputStudentNo" class="block text-sm font-medium mb-1">เลขที่ <span class="text-rose-500">*</span></label>
+              <input id="inputStudentNo" type="number" min="1" max="99" required placeholder="เช่น 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+            </div>
+          </div>
+          </fieldset>
+          <label class="flex items-start gap-2.5 cursor-pointer pt-1">
+            <input id="chkAcceptRules" type="checkbox" required class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">ข้าพเจ้ารับทราบกติกาการสอบ และพร้อมเข้าสู่โหมดเต็มจอเพื่อเริ่มทำข้อสอบ</span>
+          </label>
+          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>เริ่มทำข้อสอบ</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE EXAM -->
+    <section id="viewExam" class="hidden exam-locked">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Area -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold text-sm">ข้อที่ 1</span>
+                <span id="qTopicBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium"></span>
+              </div>
+              <button id="btnFlagQuestion" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-600 dark:text-slate-300 transition">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                <span id="flagBtnText">ทำเครื่องหมายไว้ทวน</span>
+              </button>
+            </div>
+
+            <!-- Question Stem -->
+            <div id="qStem" class="text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-relaxed mb-6"></div>
+
+            <!-- Options -->
+            <div id="qOptions" class="space-y-3"></div>
+          </div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="btnPrev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>ข้อก่อนหน้า</span>
+            </button>
+            <button id="btnOpenSubmit" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>ส่งข้อสอบ</span>
+            </button>
+            <button id="btnNext" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>ข้อถัดไป</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">ผังข้อสอบ (เลือกข้ามข้อได้)</h3>
+            <span id="navAnsweredSummary" class="text-xs text-slate-500 dark:text-slate-400">0/20</span>
+          </div>
+          <div id="qNavGrid" class="grid grid-cols-5 gap-2 mb-4"></div>
+          <div class="flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>ตอบแล้ว</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>ไว้ทวน</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span>ยังไม่ตอบ</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT SCREEN -->
+    <section id="viewResult" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span id="resStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-2"></span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">บันทึกผลการสอบเรียบร้อยแล้ว</h2>
+            <p id="resStudentInfo" class="text-sm text-slate-600 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="text-left sm:text-right">
+            <div id="resScoreBig" class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">0 / 20</div>
+            <div id="resPercent" class="text-sm font-medium text-slate-500 dark:text-slate-400">0%</div>
+          </div>
+        </div>
+
+        <!-- Sync & Integrity Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">เวลาที่ใช้</div>
+            <div id="resTimeUsed" class="text-base font-bold mt-0.5">-</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">ออกนอกหน้าจอ</div>
+            <div id="resLeaveCount" class="text-base font-bold mt-0.5">0 ครั้ง</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">เวลาที่หายไปรวม</div>
+            <div id="resAwaySec" class="text-base font-bold mt-0.5">0 วินาที</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Google Sheets</div>
+            <div id="resSyncStatus" class="text-xs font-semibold mt-1 text-slate-600 dark:text-slate-300">ยังไม่เชื่อมต่อ</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="btnExportSingleCSV" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>ดาวน์โหลดผลสอบ (CSV)</span>
+          </button>
+          <button id="btnToggleReview" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-sm font-semibold transition">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>ดูเฉลยละเอียด</span>
+          </button>
+          <button id="btnBackToLobby" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>กลับหน้าแรก (สอบคนถัดไป)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review Container -->
+      <div id="reviewContainer" class="hidden space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: PROCTOR WARNING -->
+  <div id="modalProctorWarn" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500">
+      <div class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-bold text-center text-rose-600 dark:text-rose-400 mb-2">แจ้งเตือน: ตรวจพบการออกจากหน้าจอข้อสอบ!</h3>
+      <p id="proctorWarnMsg" class="text-sm text-center text-slate-600 dark:text-slate-300 mb-4"></p>
+      <div class="rounded-xl bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-800 dark:text-rose-200 space-y-1 mb-5">
+        <div class="flex justify-between"><span>จำนวนครั้งที่ออกนอกจอ:</span><strong id="warnCountText">1 / 3 ครั้ง</strong></div>
+        <div class="flex justify-between"><span>เวลาที่หายไปสะสม:</span><strong id="warnAwayText">0 / 15 วินาที</strong></div>
+      </div>
+      <button id="btnAcknowledgeWarn" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
+        รับทราบและกลับเข้าสู่ข้อสอบ (เต็มจอ)
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBMIT CONFIRMATION -->
+  <div id="modalConfirmSubmit" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800">
+      <h3 class="text-lg font-bold mb-2">ยืนยันการส่งข้อสอบ?</h3>
+      <p id="confirmSubmitMsg" class="text-sm text-slate-600 dark:text-slate-300 mb-5"></p>
+      <div class="flex gap-3">
+        <button id="btnCancelSubmit" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-medium transition">กลับไปตรวจทาน</button>
+        <button id="btnConfirmSubmit" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEACHER PIN LOGIN -->
+  <div id="modalTeacherPin" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold">เข้าสู่พื้นที่ครู</h3>
+        <button id="btnClosePinModal" type="button" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="pinNote" class="text-sm mb-3"></p>
+      <form id="teacherPinForm" class="space-y-3">
+        <input id="inputTeacherPin" type="password" inputmode="numeric" placeholder="PIN 6–12 หลัก" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="pinErrorMsg" class="hidden text-xs text-rose-500 font-medium">รหัส PIN ไม่ถูกต้อง</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">เข้าสู่ระบบครู</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TEACHER DASHBOARD -->
+  <div id="modalTeacherPanel" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <!-- Panel Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <h3 class="text-base sm:text-lg font-bold">แผงควบคุมครูผู้สอน (Teacher Dashboard)</h3>
+        </div>
+        <button id="btnCloseTeacherPanel" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex gap-2 overflow-x-auto text-xs sm:text-sm">
+        <button data-tab="records" type="button" class="teacher-tab px-3.5 py-2 font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 whitespace-nowrap">ผลสอบ &amp; Export CSV</button>
+        <button data-tab="settings" type="button" class="teacher-tab px-3.5 py-2 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap">ตั้งค่า &amp; Google Sheets</button>
+        <button data-tab="questions" type="button" class="teacher-tab px-3.5 py-2 font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap">คลังข้อสอบ (<span id="tabQCount">20</span> ข้อ)</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- TAB 1: RECORDS -->
+        <div id="tabRecords" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">บันทึกประวัติการสอบทั้งหมดในเบราว์เซอร์เครื่องนี้ (รองรับ Export CSV เปิดใน Excel ภาษาไทยไม่เพี้ยน)</p>
+            <div class="flex gap-2">
+              <button id="btnExportAllCSV" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Export CSV ทั้งหมด</span>
+              </button>
+              <button id="btnClearRecords" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-medium transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>ล้างประวัติ</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-3 py-2.5">เวลาส่ง</th>
+                  <th class="px-3 py-2.5">ชื่อ-สกุล</th>
+                  <th class="px-3 py-2.5">ชั้น/เลขที่</th>
+                  <th class="px-3 py-2.5">คะแนน</th>
+                  <th class="px-3 py-2.5">เวลาใช้</th>
+                  <th class="px-3 py-2.5">ออกนอกจอ</th>
+                  <th class="px-3 py-2.5">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: SETTINGS & GOOGLE SHEETS -->
+        <div id="tabSettings" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">ชื่อชุดข้อสอบ</label>
+              <input id="cfgTitle" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">รายวิชา / ระดับชั้น</label>
+              <input id="cfgSubject" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">จำนวนข้อที่สุ่มออกสอบ (ข้อ)</label>
+              <input id="cfgQuestionCount" type="number" min="1" max="200" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">เวลาสอบ (นาที)</label>
+              <input id="cfgDuration" type="number" min="1" max="180" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">จำนวนครั้งที่เตือนก่อนส่งอัตโนมัติ</label>
+              <input id="cfgMaxWarn" type="number" min="1" max="10" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">เวลาสะสมที่ออกนอกจอสูงสุด (วินาที)</label>
+              <input id="cfgMaxAway" type="number" min="5" max="120" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">รหัส PIN ครูผู้สอน</label>
+              <input id="cfgPin" type="password" placeholder="เว้นว่างเพื่อใช้ PIN เดิม" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-5 pt-1">
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="cfgShuffleQ" type="checkbox" class="rounded text-indigo-600" />
+              <span>สุ่มลำดับข้อสอบ</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="cfgShuffleOpt" type="checkbox" class="rounded text-indigo-600" />
+              <span>สุ่มลำดับตัวเลือก</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="cfgShowSol" type="checkbox" class="rounded text-indigo-600" />
+              <span>อนุญาตให้นักเรียนดูเฉลยหลังส่ง</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="cfgLockSelectors" type="checkbox" class="rounded text-indigo-600" />
+              <span>ล็อกตัวเลือกจำนวนข้อและเวลาหน้าแรก</span>
+            </label>
+          </div>
+
+          <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-indigo-900 dark:text-indigo-200">เชื่อมต่อ Google Sheets (Google Apps Script Web App URL)</h4>
+              <button id="btnCopyGasCode" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>คัดลอกโค้ด Apps Script</span>
+              </button>
+            </div>
+            <input id="cfgGasUrl" type="url" placeholder="https://script.google.com/macros/s/xxxxx/exec" class="w-full px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-xs sm:text-sm" />
+            <p class="text-xs text-slate-600 dark:text-slate-400">วิธีตั้งค่า: เปิด Google Sheets -> ส่วนขยาย (Extensions) -> Apps Script -> วางโค้ดด้านล่าง -> กด Deploy -> Web app (เลือก Who has access: Anyone) แล้วนำ URL มาวางในช่องนี้</p>
+            <pre id="gasCodeBlock" class="p-3 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btnSaveSettings" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">บันทึกการตั้งค่า</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: QUESTION BANK EDITOR -->
+        <div id="tabQuestions" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">รองรับ LaTeX ด้วย <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">$...$</code> สามารถ Export/Import เป็นไฟล์ JSON เพื่อเปลี่ยนชุดข้อสอบได้ทันที</p>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnExportJson" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition">Export JSON</button>
+              <label class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold cursor-pointer transition">
+                Import JSON
+                <input id="inputImportJson" type="file" accept=".json" class="hidden" />
+              </label>
+              <button id="btnResetDefaultQ" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-semibold transition">คืนค่า 20 ข้อตัวอย่าง</button>
+            </div>
+          </div>
+          <div id="questionEditorList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script src="assets/quiz-data.js"></script>
+  <script src="assets/media-quiz.js"></script>
+</body>
+</html>

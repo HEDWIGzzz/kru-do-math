@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th" data-media="congruence">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>สื่อการสอน 3D ความเท่ากันทุกประการ ม.2 — KRU DO MATH</title>
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="assets/media-utilities.css">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Three.js r128 + OrbitControls + CSS2DRenderer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+
+  <!-- IBM Plex Sans Thai (KRU DO MATH Classroom Font) -->
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --border-soft: rgba(15, 23, 42, 0.10);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #2563eb;
+      --label-bg: rgba(255, 255, 255, 0.96);
+      --label-border: rgba(15, 23, 42, 0.22);
+      --label-text: #0f172a;
+    }
+
+    body.dark-mode {
+      --bg-canvas: #0b1120;
+      --surface: rgba(15, 23, 42, 0.92);
+      --surface-solid: #0f172a;
+      --border-soft: rgba(148, 163, 184, 0.24);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --accent: #3b82f6;
+      --label-bg: rgba(15, 23, 42, 0.94);
+      --label-border: rgba(148, 163, 184, 0.42);
+      --label-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--thai, sans-serif);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+    }
+
+    .card-glass {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.10);
+    }
+
+    .btn-teach {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .btn-teach:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-teach.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
+    }
+    .btn-teach.pen-active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    /* Large Classroom-Readable 3D Labels (readable from back of room!) */
+    .label-3d {
+      pointer-events: none;
+      user-select: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      background: var(--label-bg);
+      border: 2px solid var(--label-border);
+      color: var(--label-text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
+
+    .label-vertex {
+      font-size: 18px;
+      padding: 3px 11px;
+    }
+
+    .label-measure {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .label-moving {
+      border-color: #0284c7;
+      background: rgba(224, 242, 254, 0.96);
+      color: #0369a1;
+    }
+    body.dark-mode .label-moving {
+      border-color: #38bdf8;
+      background: rgba(12, 74, 110, 0.94);
+      color: #e0f2fe;
+    }
+
+    .label-accent {
+      border-color: #0d9488;
+      background: rgba(13, 148, 136, 0.95);
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    /* Classroom Scrubber */
+    input[type="range"].teach-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      outline: none;
+    }
+    input[type="range"].teach-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].teach-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+
+    .formula-blur {
+      filter: blur(9px);
+      user-select: none;
+      opacity: 0.45;
+      transition: all 0.22s ease;
+    }
+
+    .katex {
+      font-size: 1.15em;
+    }
+    #top-formula .katex {
+      font-size: 1.32em;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden">
+
+  <!-- FULL-BLEED 3D STAGE (85%+ OF SCREEN FOR CLASSROOM VISIBILITY) -->
+  <div id="stage-viewport" class="fixed inset-0 w-full h-full z-0 touch-none" aria-label="เวทีสื่อการสอน 3 มิติ"></div>
+
+  <!-- CLASSROOM DRAWING OVERLAY (APPLE PENCIL / MOUSE / TOUCH ANNOTATION) -->
+  <canvas id="draw-canvas" class="fixed inset-0 w-full h-full z-15 pointer-events-none"></canvas>
+
+  <!-- TOP ASSERTION-EVIDENCE BANNER (READABLE FROM BACK OF CLASSROOM) -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-col sm:flex-row items-stretch sm:items-start justify-between gap-2.5 pointer-events-none">
+
+    <!-- Left: Assertion Headline + Chapter Tag -->
+    <div class="card-glass rounded-2xl px-4 py-3 pointer-events-auto max-w-2xl">
+      <div class="flex items-center gap-2 mb-1 flex-wrap">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span id="slide-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-blue-600 text-white">
+          2.1 บทนิยาม
+        </span>
+        <span id="slide-question-chip" class="text-xs sm:text-sm font-semibold text-amber-600 dark:text-amber-400">
+          ชวนสังเกต: ลองเลื่อนแผ่นใสไปทับกันดูสิ
+        </span>
+      </div>
+      <h1 id="slide-assertion" class="text-lg sm:text-2xl font-bold leading-snug tracking-tight">
+        ทับกันสนิท = เท่ากันทุกประการ (≅)
+      </h1>
+    </div>
+
+    <!-- Right: Big Revealable Formula Pill + Live Match Result -->
+    <div class="flex flex-col items-end gap-2 pointer-events-auto">
+      <div class="card-glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
+        <div id="top-formula-wrap" class="cursor-pointer" title="คลิกเพื่อซ่อน/เปิดเฉลยสูตร (ปุ่ม R)">
+          <div id="top-formula" class="font-bold text-blue-700 dark:text-blue-300"></div>
+        </div>
+        <button id="btn-reveal" type="button" class="btn-teach rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold shrink-0" title="ซ่อนหรือแสดงเฉลยสำหรับถามนักเรียน (คีย์ลัด R)">
+          👁️ ซ่อนเฉลย
+        </button>
+      </div>
+
+      <!-- Sub-mode pills (for Slide 1, Slide 9, Slide 10) + Live Status -->
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <div id="submode-pills" class="hidden card-glass rounded-xl p-1 flex items-center gap-1"></div>
+
+        <div id="live-status-pill" class="card-glass rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span id="status-dot" class="w-3 h-3 rounded-full bg-slate-400"></span>
+          <span id="status-text">เริ่มต้น 0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING PEN TOOLBAR (ONLY VISIBLE WHEN DRAWING MODE IS ACTIVE) -->
+  <div id="pen-toolbar" class="hidden fixed left-3 top-1/2 -translate-y-1/2 z-30 card-glass rounded-2xl p-2 flex flex-col items-center gap-2">
+    <div class="text-[11px] font-bold opacity-70">ปากกา</div>
+    <button type="button" class="pen-color w-8 h-8 rounded-full border-2 border-white shadow ring-2 ring-blue-600" style="background:#ef4444" data-color="#ef4444" title="สีแดง"></button>
+    <button type="button" class="pen-color w-8 h-8 rounded-full border-2 border-white shadow" style="background:#2563eb" data-color="#2563eb" title="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color w-8 h-8 rounded-full border-2 border-white shadow" style="background:#d97706" data-color="#d97706" title="สีส้ม"></button>
+    <button type="button" class="pen-color w-8 h-8 rounded-full border-2 border-white shadow" style="background:#10b981" data-color="#10b981" title="สีเขียว"></button>
+    <div class="w-6 h-px bg-slate-400/30 my-0.5"></div>
+    <button id="btn-pen-clear" type="button" class="btn-teach rounded-xl px-2 py-1.5 text-xs font-bold" title="ล้างหมึกทั้งหมด">ล้าง</button>
+    <button id="btn-pen-done" type="button" class="rounded-xl bg-slate-800 text-white px-2 py-1.5 text-xs font-bold" title="ปิดปากกาเพื่อหมุน 3D">เสร็จ</button>
+  </div>
+
+  <!-- POP-UP BIG 4-STEP PROOF BOARD (FOR PROJECTOR STEP-BY-STEP QUESTIONING) -->
+  <aside id="proof-modal" class="hidden fixed right-4 bottom-24 z-30 w-[420px] max-w-[calc(100vw-32px)] card-glass rounded-2xl p-4 sm:p-5 max-h-[62vh] overflow-y-auto">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">กระดานพิสูจน์ 4 ขั้น (มาตรฐาน สสวท.)</div>
+        <h2 id="proof-title" class="text-base sm:text-lg font-bold"></h2>
+      </div>
+      <button id="btn-close-proof" type="button" class="btn-teach rounded-xl px-2.5 py-1 text-sm font-bold">✕</button>
+    </div>
+
+    <ol id="proof-steps-list" class="space-y-2.5 mb-3"></ol>
+
+    <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+      <button id="btn-proof-reset" type="button" class="btn-teach rounded-xl px-3 py-2 text-xs sm:text-sm font-bold">ซ่อนเริ่มใหม่</button>
+      <button id="btn-proof-step" type="button" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs sm:text-sm font-bold shadow-sm">
+        เปิดขั้นถัดไป ▶
+      </button>
+    </div>
+  </aside>
+
+  <!-- POP-UP SLIDE OVERVIEW DRAWER (10 TEACHING SLIDES) -->
+  <aside id="slide-drawer" class="hidden fixed left-4 bottom-24 z-30 w-[340px] max-w-[calc(100vw-32px)] card-glass rounded-2xl p-3.5 max-h-[65vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-2.5 px-1">
+      <div class="text-sm font-bold">สารบัญสไลด์การสอน (10 สไลด์)</div>
+      <button id="btn-close-drawer" type="button" class="btn-teach rounded-lg px-2 py-1 text-xs font-bold">✕</button>
+    </div>
+    <div id="slide-list" class="space-y-1.5"></div>
+  </aside>
+
+  <!-- BOTTOM PRESENTER CONTROL BAR (BIG, TOUCH-FRIENDLY, KEYBOARD READY) -->
+  <footer class="fixed bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+    <div class="card-glass rounded-2xl px-3 py-2.5 w-full max-w-5xl pointer-events-auto flex flex-wrap items-center justify-between gap-2.5">
+
+      <!-- Left: Slide Prev / Counter / Next -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-prev" type="button" class="btn-teach rounded-xl px-3 py-2 text-sm font-bold" title="สไลด์ก่อนหน้า (ลูกศรซ้าย)">
+          ◀
+        </button>
+        <button id="btn-slide-menu" type="button" class="btn-teach rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5" title="เปิดสารบัญสไลด์ทั้งหมด">
+          <span>📑</span>
+          <span id="slide-counter">1 / 10</span>
+        </button>
+        <button id="btn-next" type="button" class="btn-teach rounded-xl px-3 py-2 text-sm font-bold" title="สไลด์ถัดไป (ลูกศรขวา)">
+          ▶
+        </button>
+      </div>
+
+      <!-- Center: Big Play + Scrubber + 0/100% -->
+      <div class="flex-1 min-w-[220px] flex items-center gap-2.5">
+        <button id="btn-play" type="button" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 shrink-0 shadow-sm flex items-center gap-1.5" title="เล่นหรือหยุดจำลอง (Space)">
+          <span id="play-icon">▶</span>
+          <span id="play-label">เล่น 3D</span>
+        </button>
+
+        <input id="scrubber" type="range" min="0" max="100" step="0.5" value="0" class="teach-slider flex-1 min-w-0" aria-label="แถบเลื่อนการเคลื่อนที่ทับกัน" />
+
+        <button id="btn-snap" type="button" class="btn-teach rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold shrink-0" title="สลับดูตำแหน่งเริ่มต้น 0% และทับกัน 100%">
+          0/100%
+        </button>
+      </div>
+
+      <!-- Right: Classroom Tools (Proof, Pen, Camera, Labels, Theme) -->
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <button id="btn-proof" type="button" class="btn-teach rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" title="เปิดกระดานพิสูจน์ 4 ขั้นทีละบรรทัด">
+          📝 พิสูจน์
+        </button>
+        <button id="btn-pen" type="button" class="btn-teach rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" title="ปากกาวาดวงกลม/ชี้จุดบนหน้าจอ">
+          ✏️ ปากกา
+        </button>
+        <button id="btn-cam-toggle" type="button" class="btn-teach rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" title="สลับมุมกล้อง 3D / ด้านบน / ด้านข้าง">
+          🎥 3D
+        </button>
+        <button id="btn-labels" type="button" class="btn-teach active rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold" title="เปิด/ปิดป้ายชื่อและขีดสัญลักษณ์">
+          ป้าย
+        </button>
+        <button id="btn-theme" type="button" class="btn-teach rounded-xl px-2.5 py-2 text-xs sm:text-sm font-bold" title="สลับโหมดสว่าง (โปรเจกเตอร์) / โหมดมืด (จอทีวี)">
+          🌙
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="assets/media-congruence.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ const COLUMNS = {
   resources: ['id','title','grade','term','subject','unit','type','url','description','tags','pinned','updatedAt'],
   submissions: ['timestamp','studentName','classRoom','studentNo','worksheetId','score','total','answersJson']
 };
-const SUBJECTS = ['คณิตพื้นฐาน','คณิตเพิ่มเติม'];
+const SUBJECTS = ['คณิตพื้นฐาน','คณิตเพิ่มเติม','คณิตรวม'];
 const TYPES = ['สื่อโต้ตอบ','สไลด์','วิดีโอ','เอกสาร','ใบงานออนไลน์','ใบงาน PDF','แบบทดสอบ'];
 const KEYS = {'m4-functions-graph':['yes','no','yes','no','yes','no','yes','no','B','C']};
 const STARTER = [
@@ -13,6 +13,25 @@ const STARTER = [
   ['3d','พื้นผิว 3 มิติ','หมุนกราฟและเลื่อนจุดเพื่อดูว่าค่า x และ y ส่งผลต่อความสูง z อย่างไร','กราฟสามมิติ พิกัด'],
   ['worksheet','กราฟใดเป็นฟังก์ชัน','ทดลองเลื่อนเส้นทดสอบ ตอบคำถาม แล้วอ่านคำอธิบายรายข้อ','พาราโบลา วงกลม จุดตัด ฝึก ตรวจคำตอบ']
 ];
+
+const MEDIA_ROWS = [
+  ["media-functions", "ห้องเรียนฟังก์ชัน 3 มิติ", 4, 2, "คณิตพื้นฐาน", "ความสัมพันธ์และฟังก์ชัน", "สื่อโต้ตอบ", "media-functions.html", "ลากจุดบนกราฟ สำรวจฟังก์ชันผกผันผ่านเส้น y = x และทดลองฟังก์ชันประกอบ", "เชิงเส้น กำลังสอง ค่าสัมบูรณ์ เอกซ์โพเนนเชียล ลอการิทึม 3D", false],
+  ["media-graph-practice", "กราฟใดเป็นฟังก์ชัน · ชุดที่ 2", 4, 2, "คณิตพื้นฐาน", "ความสัมพันธ์และฟังก์ชัน", "ใบงานออนไลน์", "media-graph-practice.html?mode=student", "เลื่อนเส้นทดสอบ สำรวจกราฟรูปตัว S และแยกจุดโปร่งกับจุดทึบบนกราฟแบ่งช่วง", "กราฟ จุดตัด ตรวจคำตอบ ใบงาน 2", false],
+  ["media-congruence", "พิสูจน์ความเท่ากันทุกประการ", 2, 2, "คณิตพื้นฐาน", "ความเท่ากันทุกประการ", "สื่อโต้ตอบ", "media-congruence.html", "ทดลองทับรูป เปรียบเทียบด้านและมุม แล้วสรุปบนกระดานพิสูจน์ทีละขั้น", "เรขาคณิต สามเหลี่ยม ด้าน มุม 3D", false],
+  ["media-circle", "สำรวจทฤษฎีบทวงกลม", 3, 2, "คณิตพื้นฐาน", "วงกลม", "สื่อโต้ตอบ", "media-circle.html", "ขยับจุดบนวงกลม ทายขนาดของมุม แล้วเปิดดูเหตุผลทีละขั้น", "เส้นสัมผัส มุม คอร์ด ทฤษฎีบท 3D", false],
+  ["media-complex", "จำนวนเชิงซ้อน 3 มิติ", 5, 2, "คณิตเพิ่มเติม", "จำนวนเชิงซ้อน", "สื่อโต้ตอบ", "media-complex.html", "เรียนตั้งแต่กำลังของ i จนถึงรากที่ n และสมการพหุนาม พร้อมวิธีคิดทีละขั้น", "พีชคณิต สังยุค ราก รูปเชิงขั้ว เดอมัวฟ์ 3D", false],
+  ["media-complex-lab", "ห้องทดลองจำนวนเชิงซ้อน", 5, 2, "คณิตเพิ่มเติม", "จำนวนเชิงซ้อน", "สื่อโต้ตอบ", "media-complex-lab.html", "ลากจุด z บนระนาบ แล้วดูการหมุนเมื่อยกกำลังและตำแหน่งของรากที่ n", "กำลังของ i เดอมัวฟ์ Lab 3D", false],
+  ["media-quiz", "แบบทดสอบคณิตศาสตร์จับเวลา", 0, 0, "คณิตรวม", "ทบทวนคณิตศาสตร์มัธยม", "แบบทดสอบ", "media-quiz.html", "ฝึกทำโจทย์แบบสุ่ม ปักหมุดข้อที่อยากทบทวน แล้วเปิดดูเฉลยพร้อมเหตุผล", "ทบทวน รวมระดับ ข้อสอบ พีชคณิต เรขาคณิต สถิติ", false]
+];
+// Run once on an existing sheet. Never overwrite teacher edits or duplicate a URL.
+function addLibraryMedia() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('resources');
+  checkHeader_(sheet,'resources');
+  const rows = sheet.getRange(1,1,sheet.getLastRow(),COLUMNS.resources.length).getValues();
+  const missing = MEDIA_ROWS.filter(item=>!rows.some(r=>r[0]===item[0] || r[7]===item[7]));
+  if (missing.length) sheet.getRange(rows.length+1,1,missing.length,COLUMNS.resources.length)
+    .setNumberFormat('@').setValues(missing.map(row=>row.concat(new Date().toISOString())));
+}
 
 function require_(ok, code) {
   if (!ok) {
@@ -40,6 +59,7 @@ function setup() {
           task?'ใบงานออนไลน์':'สื่อโต้ตอบ',task?'worksheet.html?mode=student':'3d-function.html?view='+view,
           description,tags,false,new Date().toISOString()]);
       }
+      for (const media of MEDIA_ROWS) rows.push(media.concat(new Date().toISOString()));
     }
     sheet.getRange(1,1,rows.length,rows[0].length).setNumberFormat('@').setValues(rows);
     sheet.setFrozenRows(1);
@@ -110,13 +130,13 @@ function destination_(url) {
 
 function resource_(raw) {
   const url = destination_(text_(raw.url,2048));
-  const internal = /^(3d-function\.html(\?view=(vertical|mapping|3d)|\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/;
+  const internal = /^(media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html|3d-function\.html(\?view=(vertical|mapping|3d)|\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/;
   const file = /^materials\/[\p{L}\p{M}0-9_/-]+\.pdf$/iu;
   const web = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,4})?(?:[/?#][^\s\\]*)?$/i;
   require_(internal.test(url) || file.test(url) || web.test(url),'URL');
   const grade = Number(raw.grade), term = Number(raw.term);
-  require_(Number.isInteger(grade) && grade>=1 && grade<=6 && [1,2].includes(term) &&
-    SUBJECTS.includes(raw.subject) && TYPES.includes(raw.type) && typeof raw.pinned==='boolean','INPUT');
+  require_(((Number.isInteger(grade) && grade>=1 && grade<=6 && [1,2].includes(term) && SUBJECTS.slice(0,2).includes(raw.subject)) ||
+    (raw.grade!=='' && raw.term!=='' && grade===0 && term===0 && raw.subject===SUBJECTS[2])) && TYPES.includes(raw.type) && typeof raw.pinned==='boolean','INPUT');
   return {title:text_(raw.title,120),grade,term,subject:raw.subject,unit:text_(raw.unit,120),type:raw.type,
     url,description:text_(raw.description,160,true),tags:text_(raw.tags,250,true),pinned:raw.pinned};
 }

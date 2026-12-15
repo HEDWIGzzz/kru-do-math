@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th" data-media="complex" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>สื่อการสอน 3D: จำนวนเชิงซ้อน ม.5 (สำหรับสอนหน้าชั้นเรียน สสวท.)</title>
+  <link rel="stylesheet" href="assets/media-utilities.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-header: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-stage: #eef2f6;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-2: #7c3aed;
+      --accent-3: #059669;
+      --accent-warn: #d97706;
+      --warn-soft: #fef3c7;
+      --hud-bg: rgba(255, 255, 255, 0.95);
+      --label-bg: rgba(255, 255, 255, 0.94);
+    }
+    html[data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-header: #0f172a;
+      --bg-sidebar: #0f172a;
+      --bg-card: #1e293b;
+      --bg-stage: #0b1120;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-2: #a855f7;
+      --accent-3: #34d399;
+      --accent-warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --hud-bg: rgba(15, 23, 42, 0.92);
+      --label-bg: rgba(15, 23, 42, 0.92);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--thai, sans-serif);
+      background: var(--bg-app);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .top-bar {
+      height: 56px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .workspace { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+    .stage-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-stage);
+      overflow: hidden;
+    }
+    #scene-container { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    #label-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+    .sidebar {
+      width: 364px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .sidebar.collapsed { width: 0; border-left: none; opacity: 0; pointer-events: none; }
+
+    @media (max-width: 860px) {
+      .workspace { flex-direction: column; }
+      .sidebar { width: 100%; height: 45vh; border-left: none; border-top: 1px solid var(--border); }
+      .sidebar.collapsed { width: 100%; height: 0; border-top: none; }
+    }
+
+    .pin-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background: var(--label-bg);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    html.large-font .pin-label { font-size: 18px; padding: 3px 11px; }
+    html.large-font #hud-formula-main { font-size: 1.6rem !important; line-height: 1.35; }
+    html.large-font #hud-formula-sub { font-size: 1.05rem !important; }
+    html.large-font #steps-list { font-size: 1rem !important; }
+
+    .pin-label.purple { border-color: var(--accent-2); }
+    .pin-label.green { border-color: var(--accent-3); }
+    .pin-label.amber { border-color: var(--accent-warn); }
+    .pin-label.axis {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hud-bar {
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .surface-card { background: var(--bg-card); border: 1px solid var(--border); }
+    .btn-subtle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .btn-subtle:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-subtle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-quiz {
+      background: var(--warn-soft);
+      border: 1px solid var(--accent-warn);
+      color: var(--accent-warn);
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn-quiz.revealed {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .step-card {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .step-card:hover { border-color: var(--accent); }
+    .step-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .preset-chip {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .preset-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    input[type="range"] { accent-color: var(--accent); width: 100%; cursor: pointer; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="stylesheet" href="assets/media.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single-Row Classroom Header -->
+    <header class="top-bar">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white shrink-0 text-sm" style="background: var(--accent);">ℂ</div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">จำนวนเชิงซ้อน ม.5 (3D)</h1>
+          <p class="text-[11px] leading-tight truncate hidden md:block" style="color: var(--text-muted);">สื่อสอนหน้าชั้นเรียน สสวท. • กด Space เพื่อซ่อน/เฉลย</p>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Lesson Navigator -->
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="btn-subtle rounded-lg px-2 py-1.5 text-xs font-medium" title="หัวข้อก่อนหน้า (←)">◀</button>
+        <select id="topic-select" aria-label="เลือกหัวข้อบทเรียน" class="btn-subtle rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold max-w-[165px] sm:max-w-[240px]">
+          <option value="1.1">1.1 จำนวนเชิงซ้อนและกำลังของ i</option>
+          <option value="1.2">1.2 พีชคณิตและสังยุค</option>
+          <option value="1.3">1.3 รากที่สองของจำนวนเชิงซ้อน</option>
+          <option value="1.4">1.4 กราฟและค่าสัมบูรณ์</option>
+          <option value="1.5">1.5 รูปเชิงขั้วและเดอมัวฟ์</option>
+          <option value="1.6">1.6 รากที่ n ของจำนวนเชิงซ้อน</option>
+          <option value="1.7">1.7 สมการพหุนามตัวแปรเดียว (3D)</option>
+        </select>
+        <button id="btn-next" type="button" class="btn-subtle rounded-lg px-2 py-1.5 text-xs font-medium" title="หัวข้อถัดไป (→)">▶</button>
+      </div>
+
+      <!-- Live Classroom Teaching Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-quiz-mode" type="button" class="btn-quiz revealed rounded-lg px-2.5 py-1.5 text-xs" title="ซ่อนคำตอบเพื่อถามนักเรียนก่อนเฉลย (Space)">ซ่อนคำตอบ</button>
+        <button id="btn-font-size" type="button" class="btn-subtle rounded-lg px-2 py-1.5 text-xs font-bold" title="ขยายฟอนต์สำหรับจอทีวี/หลังห้อง">A+</button>
+        <button id="btn-theme" type="button" class="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-medium hidden sm:inline-block" title="สลับโหมดมืด/สว่าง">โหมดมืด</button>
+        <button id="btn-toggle-drawer" type="button" class="btn-subtle rounded-lg px-2.5 py-1.5 text-xs font-medium" title="ซ่อนหรือแสดงแถบควบคุม">ซ่อนแถบ</button>
+      </div>
+    </header>
+
+    <!-- Main Docked Split Workspace -->
+    <div class="workspace">
+      <!-- Unobstructed 3D Stage -->
+      <main class="stage-wrap">
+        <div id="scene-container"></div>
+        <div id="label-layer"></div>
+
+        <!-- Top Formula HUD + Collapsible Worked Steps -->
+        <div class="absolute top-3 left-3 right-3 z-10 flex flex-col items-center gap-2 pointer-events-none">
+          <div class="hud-bar rounded-2xl px-4 py-2.5 max-w-2xl w-full pointer-events-auto">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="hud-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0" style="background: var(--accent-soft); color: var(--accent);">1.1</span>
+                <span id="hud-hint" class="text-[11px] truncate" style="color: var(--text-muted);">ลากจุดสีฟ้าบนระนาบเพื่อปรับค่าได้ทันที</span>
+              </div>
+              <button id="btn-toggle-steps" type="button" class="btn-subtle rounded-lg px-2.5 py-0.5 text-[11px] font-semibold shrink-0">แสดงวิธีคิด</button>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div id="hud-formula-main" class="text-base sm:text-xl font-medium py-0.5 overflow-x-auto no-scrollbar"></div>
+              <div id="hud-formula-sub" class="text-xs sm:text-sm sm:text-right sm:border-l sm:pl-3 pt-1 sm:pt-0 border-t sm:border-t-0 overflow-x-auto no-scrollbar shrink-0" style="border-color: var(--border); color: var(--text-muted);"></div>
+            </div>
+
+            <!-- Collapsible Live Step-by-Step Derivation for Students to Follow -->
+            <div id="worked-steps-panel" class="hidden mt-2.5 pt-2.5 border-t" style="border-color: var(--border);">
+              <div class="text-[11px] font-bold mb-1.5" style="color: var(--accent);">วิธีคิดทีละขั้นตอน (อัปเดตตามค่าปัจจุบัน)</div>
+              <ol id="steps-list" class="space-y-1.5 text-xs sm:text-sm list-decimal list-inside"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Bottom-Left Camera Bar -->
+        <div class="absolute bottom-3 left-3 z-10 hud-bar rounded-xl p-1 flex items-center gap-1">
+          <button id="cam-3d" type="button" class="btn-subtle active rounded-lg px-2.5 py-1 text-xs">มุม 3D</button>
+          <button id="cam-top" type="button" class="btn-subtle rounded-lg px-2.5 py-1 text-xs">2D (Top)</button>
+          <button id="cam-side" type="button" class="btn-subtle rounded-lg px-2.5 py-1 text-xs">ด้านข้าง</button>
+          <button id="cam-reset" type="button" class="btn-subtle rounded-lg px-2.5 py-1 text-xs">รีเซ็ต</button>
+        </div>
+      </main>
+
+      <!-- Organized Right Teaching Panel -->
+      <aside id="control-drawer" class="sidebar">
+        <!-- Section 1: Quick Topic Progress Strip -->
+        <div class="p-3 border-b" style="border-color: var(--border);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold">สารบัญบทเรียน (7 หัวข้อ)</span>
+            <span id="step-counter" class="text-[11px] font-medium" style="color: var(--text-muted);">1 / 7</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1" id="topic-pills">
+            <button type="button" class="btn-subtle active rounded-md py-1 text-xs" data-topic="1.1">1.1</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.2">1.2</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.3">1.3</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.4">1.4</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.5">1.5</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.6">1.6</button>
+            <button type="button" class="btn-subtle rounded-md py-1 text-xs" data-topic="1.7">1.7</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Teaching Flow -->
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-3.5">
+          <!-- Section 2: 3-Step Guided Teaching Flow -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold">ลำดับการสอนทีละขั้น (กดเพื่อสาธิต)</span>
+            </div>
+            <div id="lesson-steps" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Section 3: Interactive Sliders & Mode Options -->
+          <div class="surface-card rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">ปรับตัวแปรเอง</span>
+              <span class="text-[11px]" style="color: var(--text-muted);">หรือลากจุดบนจอ</span>
+            </div>
+            <div id="topic-controls" class="space-y-3 text-xs sm:text-sm"></div>
+          </div>
+
+          <!-- Section 4: Extra Quick Presets + Teacher Guide -->
+          <div id="presets-section">
+            <div class="text-xs font-bold mb-1.5">โจทย์ตัวอย่างเพิ่มเติม</div>
+            <div id="preset-buttons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="surface-card rounded-xl p-3">
+            <div class="flex items-center gap-1.5 mb-2">
+              <button id="tab-guide-note" type="button" class="btn-subtle active rounded-md px-2.5 py-1 text-xs flex-1">สรุปหลัก สสวท.</button>
+              <button id="tab-guide-think" type="button" class="btn-subtle rounded-md px-2.5 py-1 text-xs flex-1">คำถามชวนคิด</button>
+            </div>
+            <p id="guide-content" class="text-xs leading-relaxed" style="color: var(--text-muted);"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/media-complex.js"></script>
+</body>
+</html>

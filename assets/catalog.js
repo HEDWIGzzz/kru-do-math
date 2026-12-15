@@ -1,12 +1,13 @@
 // Pure catalog rules shared by the public index, teacher drafts and regression tests.
 const Catalog = (() => {
+  const localMedia=/^(media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html)$/;
   const types = ['สื่อโต้ตอบ','สไลด์','วิดีโอ','เอกสาร','ใบงานออนไลน์','ใบงาน PDF','แบบทดสอบ'];
-  const covers = { mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
+  const covers = { congruent:'สามเหลี่ยมเท่ากัน',inverse:'กราฟผกผัน',piecewise:'กราฟแบ่งช่วง',roots:'รากที่หก',quiz:'แบบทดสอบ', mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
     prism:'รูปทรง 3 มิติ', line:'เส้นจำนวน', slope:'เส้นสัมผัส', complex:'ระนาบ',
     balance:'สมการ', tri:'สามเหลี่ยม', bell:'โค้งปกติ' };
   const kind = r => r.type.startsWith('ใบงาน') || r.type === 'แบบทดสอบ' ? 2 : 1;
-  const subject = s => s.course === 1 ? 'คณิตพื้นฐาน' : 'คณิตเพิ่มเติม';
-  const path = s => 'ม.'+s.grade+' · เทอม '+s.term+' · '+subject(s);
+  const subject = s => s.course===3 ? 'คณิตรวม' : s.course === 1 ? 'คณิตพื้นฐาน' : 'คณิตเพิ่มเติม';
+  const path = s => !s.grade ? 'รวมระดับ · คณิตศาสตร์มัธยม' : 'ม.'+s.grade+' · เทอม '+s.term+' · '+subject(s);
   const norm = s => s.normalize('NFC').toLowerCase().replace(/[.\s–-]/g,'');
   const validName = s => typeof s === 'string' && s.trim() && s.length <= 120;
   const validTags = s => s === undefined || typeof s === 'string' && s.length <= 250;
@@ -19,7 +20,7 @@ const Catalog = (() => {
     for (const s of sets) {
       if (tab && !s.resources.some(r=>kind(r)===tab)) continue;
       counts[0]++;
-      counts[s.grade]++;
+      if (s.grade) counts[s.grade]++;
     }
     return counts;
   }
@@ -39,6 +40,7 @@ const Catalog = (() => {
 
   function validUrl(url) {
     if (typeof url !== 'string' || !url || /[\x00-\x20\\]/.test(url)) return false;
+    if (localMedia.test(url)) return true;
     if (/^3d-function\.html\?view=(vertical|mapping|3d)$/.test(destination(url))) return true;
     if (/^(3d-function\.html(\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/.test(url)) return true;
     if (/^materials\/[\p{L}\p{M}0-9_/-]+\.pdf$/iu.test(url)) return true;
@@ -55,8 +57,8 @@ const Catalog = (() => {
       if (!s || typeof s.id !== 'string' || !/^[a-z0-9-]{1,70}$/.test(s.id) || ids.has(s.id))
         throw Error('รหัสชุดการเรียนรู้ไม่ถูกต้องหรือซ้ำกัน');
       ids.add(s.id);
-      if (!optionalText(s.description,160) || !validName(s.name) || !validTags(s.tags) || ![1,2,3,4,5,6].includes(s.grade) ||
-          ![1,2].includes(s.term) || ![1,2].includes(s.course) || !Object.hasOwn(covers,s.cover))
+      if (!optionalText(s.description,160) || !validName(s.name) || !validTags(s.tags) || (!(s.grade===0 && s.term===0 && s.course===3) && (![1,2,3,4,5,6].includes(s.grade) ||
+          ![1,2].includes(s.term) || ![1,2].includes(s.course))) || !Object.hasOwn(covers,s.cover))
         throw Error('ตรวจชื่อชุด ระดับชั้น เทอม วิชา และภาพปก');
       if (!Array.isArray(s.resources) || !s.resources.length) throw Error('เพิ่มอย่างน้อย 1 รายการ');
       const links = new Set();
@@ -86,7 +88,7 @@ const Catalog = (() => {
         if (!tab) break;
       }
     }
-    if (order===1) results.sort((a,b)=>a.s.grade-b.s.grade || a.s.term-b.s.term || a.s.course-b.s.course);
+    if (order===1) results.sort((a,b)=>(a.s.grade||7)-(b.s.grade||7) || a.s.term-b.s.term || a.s.course-b.s.course);
     if (order===2) results.sort((a,b)=>(a.r||a.s).name.localeCompare((b.r||b.s).name,'th'));
     return results;
   }
