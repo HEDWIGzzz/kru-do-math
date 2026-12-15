@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th" data-media="geometric-reasoning" data-chapter="4" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>บทที่ 4 การให้เหตุผลทางเรขาคณิต | ม.2 เล่ม 2 — KRU DO MATH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/geometric-reasoning.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="brand-title">
+          <span class="brand-badge">KRU DO MATH</span>
+          <span class="chapter-name">บทที่ 4 การให้เหตุผลทางเรขาคณิต</span>
+          <span class="chapter-sub">คณิตศาสตร์ ม.2 เล่ม 2 (สสวท. 2560)</span>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btn-font-scale" class="tool-btn" type="button" title="ขยายขนาดตัวอักษรหน้าชั้นเรียน">
+          <span>A+ ขยายฟอนต์</span>
+        </button>
+        <button id="btn-pen-toggle" class="tool-btn" type="button" title="เปิด/ปิดโหมดปากกาขีดเขียนทับหน้าจอ">
+          <span>✏️ ปากกา</span>
+        </button>
+        <button id="btn-theme-toggle" class="tool-btn" type="button" title="สลับโหมดสว่าง/มืด">
+          <span id="theme-label">🌙 โหมดมืด</span>
+        </button>
+        <button id="btn-fullscreen" class="tool-btn" type="button" title="แสดงผลเต็มจอ">
+          <span id="fs-label">⛶ เต็มจอ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-container">
+    <!-- Tabs + 3-Phase Teaching Pace -->
+    <div class="control-strip">
+      <nav class="main-tabs" aria-label="หัวข้อย่อยบทที่ 4">
+        <button class="tab-btn active" type="button" data-tab="t41">4.1 ความรู้พื้นฐาน</button>
+        <button class="tab-btn" type="button" data-tab="t42">4.2 การสร้างทางเรขาคณิต</button>
+        <button class="tab-btn" type="button" data-tab="t43">4.3 พิสูจน์สามเหลี่ยมและสี่เหลี่ยม</button>
+      </nav>
+
+      <div class="pace-bar" aria-label="จังหวะสอน 3 ขั้น">
+        <span class="pace-label">จังหวะสอน:</span>
+        <button class="pace-btn active" type="button" data-phase="explore">1. สำรวจ/สร้าง</button>
+        <button class="pace-btn" type="button" data-phase="predict">2. ทายเหตุผล</button>
+        <button class="pace-btn" type="button" data-phase="summary">3. สรุปทฤษฎีบท</button>
+      </div>
+    </div>
+
+    <!-- Active Phase Guidance Banner -->
+    <div id="phase-banner" class="phase-banner">
+      <div id="phase-banner-text">
+        <strong>ขั้นที่ 1 สำรวจ/สร้าง:</strong> ให้นักเรียนสังเกตตัวอย่าง ทดลองสลับบทกลับ ขยับจุด หรือดูการวาดส่วนโค้งทีละขั้น
+      </div>
+      <div id="phase-banner-actions">
+        <button id="btn-quick-reveal" class="btn btn-amber btn-sm" type="button" style="display:none;">
+          เปิดเฉลยทีละขั้น (<span class="kbd">Space</span> / <span class="kbd">R</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4.1 ==================== -->
+    <section id="panel-t41" class="tab-panel active">
+      <div class="grid-2">
+        <!-- Left: 4 Pillars of Geometric System -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">โครงสร้างของระบบคณิตศาสตร์</h2>
+            <span class="pill pill-blue">4 องค์ประกอบหลัก</span>
+          </div>
+
+          <div class="foundation-grid" id="foundation-grid">
+            <button type="button" class="f-card active" data-fidx="0">
+              <div class="f-card-num">1. Undefined Terms</div>
+              <div class="f-card-title">คำอนิยาม</div>
+              <div class="f-card-sub">คำพื้นฐานที่ยอมรับโดยไม่ต้องนิยาม</div>
+            </button>
+            <button type="button" class="f-card" data-fidx="1">
+              <div class="f-card-num">2. Definitions</div>
+              <div class="f-card-title">บทนิยาม</div>
+              <div class="f-card-sub">การให้ความหมายคำใหม่จากคำอนิยาม</div>
+            </button>
+            <button type="button" class="f-card" data-fidx="2">
+              <div class="f-card-num">3. Axioms / Postulates</div>
+              <div class="f-card-title">สัจพจน์</div>
+              <div class="f-card-sub">ข้อความที่ยอมรับว่าเป็นจริงโดยไม่ต้องพิสูจน์</div>
+            </button>
+            <button type="button" class="f-card" data-fidx="3">
+              <div class="f-card-num">4. Theorems</div>
+              <div class="f-card-title">ทฤษฎีบท</div>
+              <div class="f-card-sub">ข้อความที่พิสูจน์ได้ว่าเป็นจริงอย่างมีเหตุผล</div>
+            </button>
+          </div>
+
+          <div class="detail-box" id="foundation-detail"></div>
+
+          <!-- Interactive Mini Sorting Challenge -->
+          <div class="quiz-card">
+            <div class="card-header" style="margin-bottom:0.45rem;">
+              <strong style="font-size:0.95em;">กิจกรรมหน้าชั้น: ข้อความนี้จัดอยู่ในประเภทใด?</strong>
+              <span class="pill pill-amber" id="sort-quiz-counter">ข้อ 1 / 6</span>
+            </div>
+            <div id="sort-quiz-prompt" style="font-weight:600; font-size:1em; margin-bottom:0.5rem;"></div>
+            <div class="quiz-options" id="sort-quiz-options">
+              <button type="button" class="btn btn-sm sort-opt-btn" data-ans="0">คำอนิยาม</button>
+              <button type="button" class="btn btn-sm sort-opt-btn" data-ans="1">บทนิยาม</button>
+              <button type="button" class="btn btn-sm sort-opt-btn" data-ans="2">สัจพจน์</button>
+              <button type="button" class="btn btn-sm sort-opt-btn" data-ans="3">ทฤษฎีบท</button>
+            </div>
+            <div id="sort-quiz-feedback" style="margin-top:0.65rem; font-size:0.88em;"></div>
+            <div style="margin-top:0.65rem; display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <button id="btn-sort-reveal" type="button" class="btn btn-sm">เฉลยข้อนี้</button>
+              <button id="btn-sort-next" type="button" class="btn btn-primary btn-sm">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Conditional p -> q, Converse q -> p, Counterexample -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ประโยคเงื่อนไข &amp; บทกลับ &amp; ตัวอย่างโต้แย้ง</h2>
+            <span class="pill pill-violet" id="cond-mode-badge">p &rarr; q</span>
+          </div>
+
+          <div class="selector-row" id="cond-selector"></div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+            <span style="font-size:0.88em; color:var(--text-muted); font-weight:600;">สลับทิศทางประโยค:</span>
+            <div style="display:flex; gap:0.4rem;">
+              <button id="btn-cond-forward" type="button" class="seg-btn active">ประโยคเงื่อนไข (<span class="math-inline" data-tex="p \to q"></span>)</button>
+              <button id="btn-cond-converse" type="button" class="seg-btn">บทกลับ (<span class="math-inline" data-tex="q \to p"></span>)</button>
+            </div>
+          </div>
+
+          <div class="pq-box">
+            <div class="pq-side pq-p">
+              <div class="pill pill-violet" id="pq-left-label" style="margin-bottom:0.4rem;">เหตุ (p)</div>
+              <div id="pq-left-text" style="font-weight:600;"></div>
+            </div>
+            <div class="pq-arrow">&rarr;</div>
+            <div class="pq-side pq-q">
+              <div class="pill pill-cyan" id="pq-right-label" style="margin-bottom:0.4rem;">ผล (q)</div>
+              <div id="pq-right-text" style="font-weight:600;"></div>
+            </div>
+          </div>
+
+          <!-- Guess True or False -->
+          <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap; margin-top:0.65rem;">
+            <span style="font-weight:700; font-size:0.92em;">ข้อความนี้เป็น:</span>
+            <button id="btn-guess-true" type="button" class="btn btn-emerald btn-sm">✓ จริง (True)</button>
+            <button id="btn-guess-false" type="button" class="btn btn-rose btn-sm">✗ เท็จ (False)</button>
+            <button id="btn-cond-reveal" type="button" class="btn btn-sm">ดูเฉลย / ตัวอย่างโต้แย้ง</button>
+          </div>
+
+          <div id="cond-verdict-area" class="verdict-box"></div>
+
+          <!-- Visual SVG Counterexample / Verification Diagram -->
+          <div class="svg-stage-wrap" style="margin-top:0.75rem;">
+            <svg id="svg-cond" class="svg-stage" viewBox="0 0 520 220" aria-label="แผนภาพประกอบประโยคเงื่อนไข"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4.2 ==================== -->
+    <section id="panel-t42" class="tab-panel">
+      <div class="selector-row" id="const-selector">
+        <button type="button" class="seg-btn active" data-cid="bisect_angle">(ก) การแบ่งครึ่งมุม</button>
+        <button type="button" class="seg-btn" data-cid="perp_bisector">(ข) การแบ่งครึ่งและตั้งฉากส่วนของเส้นตรง</button>
+        <button type="button" class="seg-btn" data-cid="parallel_line">(ค) การสร้างเส้นขนาน (มุมแย้งเท่ากัน)</button>
+      </div>
+
+      <div class="grid-stage">
+        <!-- Left: Virtual Compass & Straightedge SVG Stage -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="const-title">การแบ่งครึ่งมุมด้วยวงเวียนและสันตรง</h2>
+            <span class="pill pill-blue" id="const-step-badge">ขั้นที่ 1 / 5</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="svg-const" class="svg-stage" viewBox="0 0 640 420" aria-label="กระดานจำลองวงเวียนและสันตรง"></svg>
+            <div class="svg-hint" id="const-tool-hint">เครื่องมือ: วงเวียน (Compass)</div>
+          </div>
+
+          <div class="player-controls">
+            <button id="btn-const-prev" type="button" class="btn btn-sm">&larr; ย้อนกลับ</button>
+            <button id="btn-const-play" type="button" class="btn btn-primary btn-sm">▶ เล่นอัตโนมัติ</button>
+            <button id="btn-const-next" type="button" class="btn btn-sm">ขั้นถัดไป &rarr;</button>
+            <button id="btn-const-reset" type="button" class="btn btn-sm">↺ เริ่มใหม่</button>
+            <button id="btn-const-proof-toggle" type="button" class="btn btn-emerald btn-sm" style="margin-left:auto;">
+              🔍 แสดงเหตุผลความเท่ากันทุกประการ
+            </button>
+          </div>
+
+          <div class="slider-wrap">
+            <span style="font-size:0.84em; font-weight:700; white-space:nowrap;">ความคืบหน้า:</span>
+            <input id="const-slider" class="progress-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="สไลเดอร์ความคืบหน้าการสร้าง" />
+            <span id="const-pct" style="font-size:0.84em; font-weight:700; min-width:42px; text-align:right;">0%</span>
+          </div>
+        </div>
+
+        <!-- Right: Step-by-Step Instructions + Congruence Proof -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ขั้นตอนการสร้าง &amp; เหตุผลทางเรขาคณิต</h2>
+            <span class="pill pill-emerald" id="const-congruence-badge">ด.ด.ด.</span>
+          </div>
+
+          <div class="step-list" id="const-step-list"></div>
+
+          <div id="const-proof-box" class="detail-box" style="margin-top:0.85rem; margin-bottom:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+              <strong style="color:var(--emerald);">ทำไมการสร้างนี้จึงถูกต้อง?</strong>
+              <button id="btn-const-reveal-reason" type="button" class="btn btn-sm">เฉลยเหตุผล</button>
+            </div>
+            <div id="const-proof-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4.3 ==================== -->
+    <section id="panel-t43" class="tab-panel">
+      <div class="selector-row" id="proof-selector">
+        <button type="button" class="seg-btn active" data-pid="isosceles">1. สมบัติรูปสามเหลี่ยมหน้าจั่ว</button>
+        <button type="button" class="seg-btn" data-pid="parallelogram">2. เส้นทแยงมุมสี่เหลี่ยมด้านขนาน</button>
+        <button type="button" class="seg-btn" data-pid="exterior_angle">3. มุมภายนอกรูปสามเหลี่ยม</button>
+      </div>
+
+      <div class="grid-stage">
+        <!-- Left: Interactive Highlightable & Draggable Geometry SVG -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="proof-title">สมบัติของรูปสามเหลี่ยมหน้าจั่ว</h2>
+            <span class="pill pill-violet" id="proof-highlight-tag">คลิกบรรทัดพิสูจน์เพื่อไฮไลต์รูป</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="svg-proof" class="svg-stage" viewBox="0 0 560 390" aria-label="แผนภาพเรขาคณิตประกอบการพิสูจน์"></svg>
+            <div class="svg-hint">ลากจุดสีน้ำเงินเพื่อสำรวจสมบัติ</div>
+          </div>
+
+          <div class="live-metrics" id="proof-live-metrics"></div>
+        </div>
+
+        <!-- Right: 4-Step Proof Board -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">กระดานเขียนพิสูจน์ 4 ขั้น</h2>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button id="btn-proof-hide-all" type="button" class="btn btn-sm">ซ่อนทั้งหมด</button>
+              <button id="btn-proof-reveal-next" type="button" class="btn btn-primary btn-sm">เฉลยทีละขั้น (Space/R)</button>
+              <button id="btn-proof-reveal-all" type="button" class="btn btn-sm">เฉลยทั้งหมด</button>
+            </div>
+          </div>
+
+          <div class="given-prove-box">
+            <div class="gp-card">
+              <div class="pill pill-violet" style="margin-bottom:0.3rem;">กำหนดให้ (Given)</div>
+              <div id="proof-given"></div>
+            </div>
+            <div class="gp-card">
+              <div class="pill pill-emerald" style="margin-bottom:0.3rem;">ต้องการพิสูจน์ (Prove)</div>
+              <div id="proof-goal"></div>
+            </div>
+          </div>
+
+          <table class="proof-table" aria-label="ตารางพิสูจน์ 4 ขั้น">
+            <thead>
+              <tr>
+                <th>ขั้น</th>
+                <th>ข้อความ (Statement)</th>
+                <th>เหตุผล (Reason)</th>
+              </tr>
+            </thead>
+            <tbody id="proof-tbody"></tbody>
+          </table>
+
+          <div id="proof-active-note" class="detail-box" style="margin-top:0.65rem; margin-bottom:0; font-size:0.88em;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 3 SUMMARY PANEL ==================== -->
+    <section id="summary-panel" class="summary-panel" aria-label="สรุปทฤษฎีบทสำคัญ">
+      <div class="card-header" style="margin-bottom:0.35rem;">
+        <h2 class="card-title" style="color:var(--emerald);">📌 ขั้นที่ 3: สรุปทฤษฎีบทและสาระสำคัญ (สสวท. พ.ศ. 2560)</h2>
+        <span class="pill pill-emerald" id="summary-topic-badge">หัวข้อ 4.1</span>
+      </div>
+      <div id="summary-grid" class="summary-grid"></div>
+    </section>
+  </main>
+
+  <!-- Screen Annotation Pen Overlay -->
+  <canvas id="pen-canvas"></canvas>
+  <div id="pen-toolbar" class="pen-toolbar" aria-label="แถบเครื่องมือปากกา">
+    <span style="font-size:0.82em; font-weight:700; padding-right:0.2rem;">ปากกา:</span>
+    <button type="button" class="swatch active" data-pen-color="#EF4444" data-pen-width="4" style="background:#EF4444;" title="สีแดง"></button>
+    <button type="button" class="swatch" data-pen-color="#2563EB" data-pen-width="4" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="swatch" data-pen-color="#10B981" data-pen-width="4" style="background:#10B981;" title="สีเขียว"></button>
+    <button type="button" class="swatch" data-pen-color="rgba(250, 204, 21, 0.45)" data-pen-width="18" style="background:#FACC15;" title="ไฮไลต์สีเหลือง"></button>
+    <button id="btn-pen-eraser" type="button" class="btn btn-sm">ยางลบ</button>
+    <button id="btn-pen-undo" type="button" class="btn btn-sm">ย้อนกลับ</button>
+    <button id="btn-pen-clear" type="button" class="btn btn-sm">ล้างกระดาน</button>
+    <button id="btn-pen-close" type="button" class="btn btn-primary btn-sm">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/geometric-reasoning-data.js"></script>
+  <script src="assets/chapters/geometric-reasoning.js"></script>
+</body>
+</html>

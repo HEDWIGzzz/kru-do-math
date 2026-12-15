@@ -39,6 +39,23 @@ function surfaceGrid() {
   return lines;
 }
 const drawings={
+dotPlot:['#dcf7ee','#06786c',
+  '<path d="M70 122H300l-7 -5m7 5-7 5"/>'+
+  [1,3,4,6,3,2,1].map((height,i)=>{
+    const x=95+30*i;
+    return '<path d="M'+x+' 122v6"/>'+Array.from({length:height},(_,j)=>
+      '<circle cx="'+x+'" cy="'+(108-15*j)+'" r="5.6" fill="'+(i===3?'#ffbf54':'#45c9ac')+'" stroke-width="1.7"/>').join('');
+  }).join('')],
+parallel:['#eee8ff','#6840bb',
+  '<path d="M165 48h26a26 26 0 0 0-40-22Z" fill="#ffbd63"/><path d="M205 108h26a26 26 0 0 0-40-22Z" fill="#ffbd63"/>'+
+  '<path d="M73 48h224M73 108h224M143 15l84 126" stroke-width="3"/><path d="m250 41 9 7-9 7m0 46 9 7-9 7"/><circle cx="165" cy="48" r="4" fill="white"/><circle cx="205" cy="108" r="4" fill="white"/>'],
+compass:['#dff0ff','#15549d',
+  '<path d="M95 129h183M134 129l51-90 51 90Z" stroke-dasharray="4 5" opacity=".52"/><path d="M178 37a102 102 0 0 1 58 92" stroke="#009b9d" stroke-width="3"/>'+
+  '<path d="M130 121l48-87 10 6-51 83-3 6Z" fill="#91c5ff"/><path d="m180 40 11-7 49 84-4 12-9-7Z" fill="#3b85d5"/><path d="M181 30V17h8v13M157 82h56M185 76v12"/>'+
+  '<circle cx="185" cy="37" r="12" fill="#fff"/><circle cx="185" cy="37" r="4" fill="currentColor"/><circle cx="134" cy="129" r="3" fill="currentColor"/>'],
+tiles:['#fff0d8','#994711',
+  '<rect x="129" y="22" width="80" height="80" rx="4" fill="#ffd084"/><rect x="213" y="22" width="28" height="80" rx="4" fill="#ff9f73"/><rect x="129" y="106" width="80" height="28" rx="4" fill="#ff9f73"/><rect x="213" y="106" width="28" height="28" rx="4" fill="#fff9e9"/>'+
+  '<g text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" stroke="none" fill="currentColor"><text x="169" y="71" font-size="30">x²</text><text x="227" y="68">x</text><text x="169" y="126">x</text><text x="227" y="127">1</text></g>'],
 congruent:['#ffe7dc','#b5401f',
   '<path d="M72 124L111 35L170 124Z" fill="#ffad7380"/><path d="M298 124L259 35L200 124Z" fill="#fff6eb"/>'+
   '<path d="M185 16V140" stroke-dasharray="4 5" opacity=".45"/><path d="M85 76l12 5m176 0l12-5M116 118v12m7-12v12m124-12v12m7-12v12M85 96Q105 104 103 124M267 124Q265 104 285 96"/>'],

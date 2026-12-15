@@ -17,7 +17,11 @@ const STARTER = [
 const MEDIA_ROWS = [
   ["media-functions", "ห้องเรียนฟังก์ชัน 3 มิติ", 4, 2, "คณิตพื้นฐาน", "ความสัมพันธ์และฟังก์ชัน", "สื่อโต้ตอบ", "media-functions.html", "ลากจุดบนกราฟ สำรวจฟังก์ชันผกผันผ่านเส้น y = x และทดลองฟังก์ชันประกอบ", "เชิงเส้น กำลังสอง ค่าสัมบูรณ์ เอกซ์โพเนนเชียล ลอการิทึม 3D", false],
   ["media-graph-practice", "กราฟใดเป็นฟังก์ชัน · ชุดที่ 2", 4, 2, "คณิตพื้นฐาน", "ความสัมพันธ์และฟังก์ชัน", "ใบงานออนไลน์", "media-graph-practice.html?mode=student", "เลื่อนเส้นทดสอบ สำรวจกราฟรูปตัว S และแยกจุดโปร่งกับจุดทึบบนกราฟแบ่งช่วง", "กราฟ จุดตัด ตรวจคำตอบ ใบงาน 2", false],
+  ["media-statistics", "สำรวจข้อมูลและค่ากลาง", 2, 2, "คณิตพื้นฐาน", "สถิติ (2)", "สื่อโต้ตอบ", "media-statistics.html", "สร้างแผนภาพจุดและต้น–ใบ ปรับช่วงชั้นของฮิสโทแกรม แล้วดูว่าค่าผิดปกติเปลี่ยนค่าเฉลี่ยอย่างไร", "แผนภาพต้นใบ ค่าเฉลี่ย มัธยฐาน ฐานนิยม ความถี่ สถิติ2 ฮิสโตแกรม", false],
   ["media-congruence", "พิสูจน์ความเท่ากันทุกประการ", 2, 2, "คณิตพื้นฐาน", "ความเท่ากันทุกประการ", "สื่อโต้ตอบ", "media-congruence.html", "ทดลองทับรูป เปรียบเทียบด้านและมุม แล้วสรุปบนกระดานพิสูจน์ทีละขั้น", "เรขาคณิต สามเหลี่ยม ด้าน มุม 3D", false],
+  ["media-parallel-lines", "เส้นขนานและมุม 3 มิติ", 2, 2, "คณิตพื้นฐาน", "เส้นขนาน", "สื่อโต้ตอบ", "media-parallel-lines.html", "ลากเส้นตัดเพื่อเปรียบเทียบมุมแย้งและมุมภายใน แล้วทดลองรวมมุมของสามเหลี่ยมให้ได้ 180°", "เรขาคณิต เส้นตรง มุมภายนอก มุมแย้ง Z F 3D", false],
+  ["media-geometric-reasoning", "ฝึกสร้างรูปและพิสูจน์", 2, 2, "คณิตพื้นฐาน", "การให้เหตุผลทางเรขาคณิต", "สื่อโต้ตอบ", "media-geometric-reasoning.html", "ตรวจบทกลับด้วยตัวอย่างโต้แย้ง ใช้วงเวียนและสันตรงเสมือน แล้วฝึกพิสูจน์ทีละขั้น", "ประโยคเงื่อนไข ทฤษฎีบท สามเหลี่ยม สี่เหลี่ยม การสร้างทางเรขาคณิต", false],
+  ["media-factoring-quadratic", "แยกตัวประกอบด้วยแบบจำลองพื้นที่", 2, 2, "คณิตพื้นฐาน", "การแยกตัวประกอบของพหุนามดีกรีสอง", "สื่อโต้ตอบ", "media-factoring-quadratic.html", "จัดแผ่นพีชคณิตเป็นรูปสี่เหลี่ยม แล้วใช้ความยาวด้านอธิบายกำลังสองสมบูรณ์และผลต่างของกำลังสอง", "ดึงตัวร่วม การแจกแจง สมบัติการแจกแจง พหุนามตัวแปรเดียว Algebra Tiles", false],
   ["media-circle", "สำรวจทฤษฎีบทวงกลม", 3, 2, "คณิตพื้นฐาน", "วงกลม", "สื่อโต้ตอบ", "media-circle.html", "ขยับจุดบนวงกลม ทายขนาดของมุม แล้วเปิดดูเหตุผลทีละขั้น", "เส้นสัมผัส มุม คอร์ด ทฤษฎีบท 3D", false],
   ["media-complex", "จำนวนเชิงซ้อน 3 มิติ", 5, 2, "คณิตเพิ่มเติม", "จำนวนเชิงซ้อน", "สื่อโต้ตอบ", "media-complex.html", "เรียนตั้งแต่กำลังของ i จนถึงรากที่ n และสมการพหุนาม พร้อมวิธีคิดทีละขั้น", "พีชคณิต สังยุค ราก รูปเชิงขั้ว เดอมัวฟ์ 3D", false],
   ["media-complex-lab", "ห้องทดลองจำนวนเชิงซ้อน", 5, 2, "คณิตเพิ่มเติม", "จำนวนเชิงซ้อน", "สื่อโต้ตอบ", "media-complex-lab.html", "ลากจุด z บนระนาบ แล้วดูการหมุนเมื่อยกกำลังและตำแหน่งของรากที่ n", "กำลังของ i เดอมัวฟ์ Lab 3D", false],
@@ -130,7 +134,7 @@ function destination_(url) {
 
 function resource_(raw) {
   const url = destination_(text_(raw.url,2048));
-  const internal = /^(media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html|3d-function\.html(\?view=(vertical|mapping|3d)|\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/;
+  const internal = /^(media-statistics\.html|media-parallel-lines\.html|media-geometric-reasoning\.html|media-factoring-quadratic\.html|media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html|3d-function\.html(\?view=(vertical|mapping|3d)|\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/;
   const file = /^materials\/[\p{L}\p{M}0-9_/-]+\.pdf$/iu;
   const web = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,4})?(?:[/?#][^\s\\]*)?$/i;
   require_(internal.test(url) || file.test(url) || web.test(url),'URL');
