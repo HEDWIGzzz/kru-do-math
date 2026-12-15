@@ -1,0 +1,72 @@
+// Store one last result per activity. Never persist names, answers or raw URLs here.
+window.KruProgress = (() => {
+  const root=new URL('.',location.href);
+  const prefix='kru-do-math:progress:v1:'+root.pathname+':';
+  const views={graph:'vertical',mapping:'mapping',surface:'3d'};
+  const worksheet='m4-functions-graph';
+  function identify(raw) {
+    const url=new URL(raw,root);
+    if (url.origin===root.origin) {
+      if (url.pathname===root.pathname+'worksheet.html') return worksheet;
+      if (url.pathname===root.pathname+'3d-function.html') {
+        const view=url.searchParams.get('view');
+        if (Object.values(views).includes(view)) return view;
+        const legacy=url.searchParams.get('activity');
+        return Object.hasOwn(views,legacy)?views[legacy]:views.graph;
+      }
+    }
+    // A stable local identifier for links to PDFs and external resources.
+    let hash=2166136261;
+    for (const char of url.href) hash=Math.imul(hash^char.charCodeAt(0),16777619);
+    return 'link-'+(hash>>>0).toString(36);
+  }
+  function save(id,value) {
+    try {
+      localStorage.setItem(prefix+id,JSON.stringify({...value,at:Date.now()}));
+      return true;
+    } catch { return false; }
+  }
+  function visit(mode) {
+    if (Object.hasOwn(views,mode)) return save(views[mode],{});
+    return false;
+  }
+  function opened(url) {
+    const id=identify(url);
+    return id.startsWith('link-') && save(id,{});
+  }
+  function valid(score,total) {
+    return Number.isInteger(total) && total>0 && Number.isInteger(score) && score>=0 && score<=total;
+  }
+  function complete(score,total) {
+    return valid(score,total) && save(worksheet,{score,total});
+  }
+  function label(id) {
+    try {
+      const value=JSON.parse(localStorage.getItem(prefix+id));
+      if (!value || !Number.isFinite(value.at)) return '';
+      if (id!==worksheet) return 'ดูแล้ว';
+      return valid(value.score,value.total)?'ทำแล้ว • '+value.score+'/'+value.total:'';
+    } catch { return ''; }
+  }
+  function summary(ids) {
+    const results=ids.map(label);
+    const count=results.filter(Boolean).length;
+    if (!count) return '';
+    if (ids.length===1) return results[0];
+    const score=results.find(t=>t.startsWith('ทำแล้ว'));
+    return 'ทำกิจกรรมแล้ว '+count+'/'+ids.length+(score?' · ใบงาน '+score.split(' • ')[1]:'');
+  }
+  function keys() {
+    try {
+      return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith(prefix));
+    } catch { return []; }
+  }
+  function clear() {
+    try {
+      for (const key of keys()) localStorage.removeItem(key);
+      return true;
+    } catch { return false; }
+  }
+  return {identify,visit,opened,complete,summary,clear,has:()=>keys().length>0,
+    changed:key=>key===null || key.startsWith(prefix)};
+})();

@@ -158,10 +158,49 @@ const LibraryUI = (() => {
   function badge(r) {
     return r?.badge ? '<span class="badge">'+esc(r.badge)+'</span>' : '';
   }
+  function progress(items) {
+    const ids=items.map(r=>KruProgress.identify(Catalog.destination(r.url)));
+    const label=KruProgress.summary(ids);
+    return '<span class="activity-progress" data-progress="'+esc(ids.join(' '))+'"'+
+      (label?'':' hidden')+'>'+esc(label)+'</span>';
+  }
+  function syncProgress() {
+    for (const node of document.querySelectorAll('[data-progress]')) {
+      const label=KruProgress.summary(node.dataset.progress.split(' '));
+      node.hidden=!label;
+      node.textContent=label;
+    }
+    $('clear-progress').hidden=!KruProgress.has();
+  }
+  $('clear-progress').onclick=()=>$('clear-dialog').showModal();
+  $('erase-progress').onclick=()=>{
+    const ok=KruProgress.clear();
+    syncProgress();
+    toast(ok?'ล้างป้ายความคืบหน้าแล้ว':'ล้างไม่ได้ กรุณาตรวจสิทธิ์จัดเก็บข้อมูล');
+  };
+  window.addEventListener('pageshow',syncProgress);
+  window.addEventListener('storage',event=>{if (KruProgress.changed(event.key)) syncProgress()});
+  function trackLink(event) {
+    if (event.defaultPrevented || event.button>1) return;
+    const link=event.target.closest('a.resource,a.title');
+    if (link && KruProgress.opened(link.href)) syncProgress();
+  }
+  document.addEventListener('click',trackLink);
+  document.addEventListener('auxclick',trackLink);
+  function shareCatalog() {
+    const items=(catalog||[]).flatMap(s=>s.resources.map(r=>({
+      title:r.name,group:'ม.'+s.grade+' · '+s.name,
+      note:r.url==='worksheet.html?mode=student'?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
+      url:Catalog.shareURL(location.href,s,r)
+    })));
+    if (!items.length) return toast('ยังไม่มีรายการให้สร้าง QR Code');
+    if (!window.KruQR) return toast('โหลดเครื่องมือ QR ไม่สำเร็จ');
+    window.KruQR.present(items);
+  }
   function resources(s) {
     return s.resources.map(r=>'<div class="resource-row"><a class="resource" href="'+esc(Catalog.destination(r.url))+'" rel="noopener noreferrer">'+
       '<span class="type'+Catalog.kind(r)+'">'+icon(symbol(r))+'</span><div class="resource-copy">'+
-      '<b>'+esc(r.name)+'</b>'+badge(r)+(r.description?'<small>'+esc(r.description)+'</small>':'<small>'+esc(r.type)+'</small>')+
+      '<b>'+esc(r.name)+'</b>'+badge(r)+progress([r])+(r.description?'<small>'+esc(r.description)+'</small>':'<small>'+esc(r.type)+'</small>')+
       '</div>'+icon('arrow-right')+'</a>'+copyButton(s,r,true)+'</div>').join('');
   }
   function card({s,r}) {
@@ -174,7 +213,7 @@ const LibraryUI = (() => {
     return '<article class="card">'+poster(s,r)+
       '<button class="save" title="บันทึกทั้งชุด" data-save="'+s.id+'" aria-label="บันทึกชุด '+esc(s.name)+'" aria-pressed="'+saved.has(s.id)+'">'+icon('bookmark')+'</button>'+
       '<div class="detail"><div class="meta">เทอม '+s.term+' · '+Catalog.subject(s)+(r?' · '+esc(r.type):'')+'</div>'+
-      '<h3>'+title+'</h3>'+badge(r)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
+      '<h3>'+title+'</h3>'+badge(r)+progress(r?[r]:s.resources)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
       '<div class="numbers">'+details+copyButton(s,r)+'</div></div></article>';
   }
 
@@ -281,5 +320,5 @@ const LibraryUI = (() => {
   const source=Cloud.source({read,save,load,display,status});
   render();
   source.refresh();
-  return {$,esc,icon,read,save,load,modal,resources,toast,publish:source.publish,get catalog(){return catalog}};
+  return {$,esc,icon,read,save,load,modal,resources,toast,shareCatalog,publish:source.publish,get catalog(){return catalog}};
 })();

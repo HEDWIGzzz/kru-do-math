@@ -66,7 +66,7 @@ const SheetsUI = (() => {
       page('จัดการสื่อและใบงาน',
         '<div class="tools">'+button('new','เพิ่มรายการ','plus','primary')+
         '<a class="btn" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงาน</a>'+
-        button('reload','โหลดล่าสุด','rotate-ccw')+'</div>'+
+        button('catalog-qr','QR สื่อและใบงาน','qr-code')+button('reload','โหลดล่าสุด','rotate-ccw')+'</div>'+
         '<p class="notice">บันทึกลงชีตแล้วนักเรียนจะเห็นเมื่อเปิดคลังใหม่ ระบบรวมรายการที่ชั้น เทอม วิชา และชื่อชุดตรงกัน</p>'+
         '<h3>ทั้งหมด '+rows.length+' รายการ</h3>'+
         rows.map((r,i)=>'<div class="res cloud-row"><div><small>'+(r.pinned?'ปักหมุด · ':'')+'ม.'+r.grade+
@@ -75,6 +75,7 @@ const SheetsUI = (() => {
           '<button data-delete="'+i+'" class="btn remove">ลบ</button></div></div>').join('')+
         '<div class="tools">'+button('drafts','เปิดร่างและคลังไฟล์เดิม','folder-open')+'</div>');
       $('new').onclick=()=>edit();
+      $('catalog-qr').onclick=LibraryUI.shareCatalog;
       $('reload').onclick=()=>run(()=>Cloud.request('login',{pin}),update);
       $('drafts').onclick=()=>run(load,sets=>{clear();manager(sets)});
       for (const btn of $('inside').querySelectorAll('[data-change]')) btn.onclick=()=>edit(rows[btn.dataset.change]);

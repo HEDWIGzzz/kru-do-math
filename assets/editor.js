@@ -41,11 +41,12 @@
     const row=(s,draft)=>'<div class="res"><div><small>'+Catalog.path(s)+'</small><b>'+esc(s.name)+'</b></div>'+
       '<button class="btn" data-'+(draft?'draft':'edit')+'="'+s.id+'">'+icon(draft?'folder-open':'pencil')+(draft?'เปิดร่าง':'แก้ไข')+'</button></div>';
     modal('KRU DO MATH','พื้นที่ครู',
-      '<div class="tools">'+teacherLink+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
+      '<div class="tools">'+teacherLink+button('catalog-qr','QR สื่อและใบงาน','qr-code')+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
       (!Cloud.endpoint?'<p class="notice">หากต้องการจัดการคลังและดูคะแนนผ่าน Google Sheets ให้ตั้งค่า Code.gs และ assets/config.js ตาม <a href="https://github.com/HEDWIGzzz/kru-do-math#google-sheets" target="_blank" rel="noreferrer">คู่มือเชื่อมชีต</a></p>':'')+
       '<p class="notice">ร่างเก็บในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันอาจเห็นได้ อย่าใส่ข้อมูลนักเรียนหรือเฉลยที่ต้องสงวนสิทธิ์ การเผยแพร่ต้องใช้บัญชีที่แก้ไขคลังบน GitHub ได้</p>'+
       (local.length?'<h3>ฉบับร่างในเครื่อง</h3>'+local.map(d=>row(d.item,true)).join(''):'')+
       '<h3 class="subhead">ชุดที่เผยแพร่แล้ว</h3>'+sets.map(s=>row(s,false)).join(''));
+    $('catalog-qr').onclick=LibraryUI.shareCatalog;
     $('new-set').onclick=()=>edit({base:null,item:{
       id:'set-'+crypto.randomUUID(),name:'',grade:4,term:2,course:1,cover:'graph',tags:'',resources:[]
     }});
