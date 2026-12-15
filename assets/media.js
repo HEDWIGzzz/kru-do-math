@@ -2,6 +2,12 @@
 (() => {
   const root = document.documentElement;
   const page = root.dataset.media;
+  if (root.dataset.chapter) {
+    // These chapters manage their own scene, toolbar and shared theme preference.
+    if (window.KruChapterReady) window.KruProgress.opened(location.href);
+    else showError();
+    return;
+  }
   const toggle = document.querySelector('#btn-theme, #btnThemeToggle');
   let dark = root.dataset.theme === 'dark';
   if (page === 'graph-practice') toggle.textContent = dark ? '☀️' : '🌙';
@@ -29,16 +35,22 @@
     document.querySelector('#btn-toggle-panel').click();
   }
   if (page!=='quiz' && page!=='graph-practice' && !window.KruSceneReady) {
+    showError();
+    return;
+  }
+  window.KruProgress.opened(location.href);
+
+  function showError() {
     const notice=document.createElement('div');
     notice.className='scene-error';
     notice.setAttribute('role','status');
-    notice.textContent='เปิดภาพ 3 มิติไม่ได้ กรุณาตรวจอินเทอร์เน็ตและใช้เบราว์เซอร์ที่รองรับ WebGL';
+    notice.textContent=root.dataset.chapter && page!=='parallel-lines'
+      ? 'โหลดบทเรียนไม่ได้ กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ต'
+      : 'เปิดภาพ 3 มิติไม่ได้ กรุณาตรวจอินเทอร์เน็ตและใช้เบราว์เซอร์ที่รองรับ WebGL';
     const retry=document.createElement('button');
     retry.textContent='ลองอีกครั้ง';
     retry.onclick=()=>location.reload();
     notice.append(retry);
     document.body.append(notice);
-    return;
   }
-  window.KruProgress.opened(location.href);
 })();

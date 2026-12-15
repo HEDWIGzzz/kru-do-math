@@ -6,8 +6,57 @@ const Cloud = (() => {
     ['3d-function.html?view=mapping','mapping'],['3d-function.html?view=3d','surface'],
     ['worksheet.html?mode=student','slope']
   ]);
-  const media={"media-functions.html": ["inverse", "6 บทเรียน"], "media-graph-practice.html?mode=student": ["piecewise", "10 ข้อ • ตรวจอัตโนมัติ"], "media-congruence.html": ["congruent", "10 สไลด์"], "media-circle.html": ["circle", "3 หัวข้อ"], "media-complex.html": ["complex", "7 หัวข้อ"], "media-complex-lab.html": ["roots", "4 โหมด"], "media-quiz.html": ["quiz", "20 ข้อตั้งต้น • เลือกเวลาได้"]};
+  const media={
+    "media-functions.html": [
+      "inverse",
+      "6 บทเรียน"
+    ],
+    "media-graph-practice.html?mode=student": [
+      "piecewise",
+      "10 ข้อ • ตรวจอัตโนมัติ"
+    ],
+    "media-congruence.html": [
+      "congruent",
+      "10 สไลด์"
+    ],
+    "media-circle.html": [
+      "circle",
+      "3 หัวข้อ"
+    ],
+    "media-complex.html": [
+      "complex",
+      "7 หัวข้อ"
+    ],
+    "media-complex-lab.html": [
+      "roots",
+      "4 โหมด"
+    ],
+    "media-quiz.html": [
+      "quiz",
+      "20 ข้อตั้งต้น • เลือกเวลาได้"
+    ],
+    "media-statistics.html": [
+      "dotPlot",
+      "4 หัวข้อ"
+    ],
+    "media-parallel-lines.html": [
+      "parallel",
+      "4 หัวข้อ"
+    ],
+    "media-geometric-reasoning.html": [
+      "compass",
+      "3 หัวข้อ"
+    ],
+    "media-factoring-quadratic.html": [
+      "tiles",
+      "4 หัวข้อ"
+    ]
+  };
   const topics=new Map([
+    ["[2,2,1,\"สถิติ (2)\"]", ["m2-statistics", "dotPlot"]],
+    ["[2,2,1,\"เส้นขนาน\"]", ["m2-parallel-lines", "parallel"]],
+    ["[2,2,1,\"การให้เหตุผลทางเรขาคณิต\"]", ["m2-geometric-reasoning", "compass"]],
+    ["[2,2,1,\"การแยกตัวประกอบของพหุนามดีกรีสอง\"]", ["m2-factoring-quadratic", "tiles"]],
     ["[2,2,1,\"ความเท่ากันทุกประการ\"]", ["m2-congruence", "congruent"]],
     ["[3,2,1,\"วงกลม\"]", ["m3-circle", "circle"]],
     ["[5,2,2,\"จำนวนเชิงซ้อน\"]", ["m5-complex", "complex"]],
@@ -41,14 +90,14 @@ const Cloud = (() => {
       const [setId,art]=topics.get(key)||[topicId(key),'graph'];
       const [cover,badge]=media[url]||[covers.get(url)||'graph',url==='worksheet.html?mode=student'?'10 ข้อ • ตรวจอัตโนมัติ':''];
       if (!groups.has(key)) groups.set(key,{
-        id:original?'m4-functions':setId,name:unit,grade,term,course,cover:art,
+        id:original?'m4-functions':setId,name:unit,grade,term,course,cover:art,pinned,
         tags:original?'ฟังก์ชั่น ฟังก์ชัน 3D ความสัมพันธ์และฟังก์ชัน':'',
         description:original?'ใช้กราฟและแผนภาพตรวจว่าความสัมพันธ์ใดเป็นฟังก์ชัน':description,
         resources:[]
       });
       groups.get(key).resources.push({name:title,type,url,description,tags,cover,badge});
     }
-    return Catalog.validate([...groups.values()]);
+    return Catalog.sequence(Catalog.validate([...groups.values()]));
   }
 
   async function request(action,body) {

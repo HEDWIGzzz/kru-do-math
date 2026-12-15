@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th" data-media="parallel-lines" data-chapter="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>เส้นขนาน 3D — คณิตศาสตร์ ม.2 เล่ม 2 บทที่ 3 | KRU DO MATH</title>
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/parallel-lines.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <div class="brand">
+        <span class="brand-title">บทที่ 3 เส้นขนาน</span>
+        <span class="brand-sub">คณิตศาสตร์ ม.2 เล่ม 2 • สสวท. 2560</span>
+      </div>
+    </div>
+
+    <nav class="topic-tabs" aria-label="หัวข้อย่อยบทที่ 3">
+      <button id="tab31" class="topic-tab active" data-tab="3.1" type="button">3.1 มุมภายใน</button>
+      <button id="tab32" class="topic-tab" data-tab="3.2" type="button">3.2 มุมแย้ง (Z)</button>
+      <button id="tab33" class="topic-tab" data-tab="3.3" type="button">3.3 มุมภายนอก-ภายใน (F)</button>
+      <button id="tab34" class="topic-tab" data-tab="3.4" type="button">3.4 รูปสามเหลี่ยม</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="btnPen" class="tool-btn" type="button" title="เปิด/ปิด โหมดปากกาขีดเขียนทับฉาก 3D">ปากกา</button>
+      <button id="btnFontScale" class="tool-btn" type="button" title="ขยายขนาดตัวอักษรสำหรับจอทีวีห้องเรียน">A+</button>
+      <button id="btnTheme" class="tool-btn" type="button" title="สลับโหมดสว่าง / โหมดมืด">โหมดมืด</button>
+      <button id="btnFullscreen" class="tool-btn" type="button" title="แสดงเต็มจอ">เต็มจอ</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3D VIEWPORT -->
+  <main class="stage-wrap">
+    <div class="scene-frame">
+    <canvas id="webglCanvas"></canvas>
+    <div id="labelsLayer" aria-hidden="true"></div>
+    <canvas id="drawCanvas"></canvas>
+    </div>
+
+    <!-- LIVE KATEX HUD -->
+    <section class="hud-card" aria-live="polite">
+      <div class="hud-header">
+        <span id="hudTitle" class="hud-title">3.1 เส้นขนานและมุมภายใน</span>
+        <span id="hudBadge" class="hud-badge badge-ok">ขนานกัน</span>
+      </div>
+      <div id="hudMath" class="hud-math"></div>
+      <div id="hudHint" class="hud-hint">ลากจุดสีฟ้าบนเส้นตัดขวาง หรือจุดบนเส้นตรงเพื่อสำรวจมุมแบบเรียลไทม์</div>
+    </section>
+
+    <!-- PEN ANNOTATION PALETTE -->
+    <div id="penBar" class="pen-bar" role="toolbar" aria-label="เครื่องมือปากกา">
+      <span style="font-size:0.78em;font-weight:700;color:var(--orange);">ปากกา:</span>
+      <button id="penBlue" class="pen-swatch active" data-color="#2563EB" style="background:#2563EB;" type="button" title="สีน้ำเงิน"></button>
+      <button id="penRed" class="pen-swatch" data-color="#DC2626" style="background:#DC2626;" type="button" title="สีแดง"></button>
+      <button id="penAmber" class="pen-swatch" data-color="#D97706" style="background:#D97706;" type="button" title="สีส้มทอง"></button>
+      <button id="penEmerald" class="pen-swatch" data-color="#059669" style="background:#059669;" type="button" title="สีเขียว"></button>
+      <button id="btnClearPen" class="cam-btn" type="button" style="color:var(--red);">ล้างเส้น</button>
+    </div>
+
+    <!-- CAMERA CONTROLS -->
+    <div class="camera-bar" role="toolbar" aria-label="ควบคุมมุมกล้อง">
+      <button id="cam3D" class="cam-btn active" type="button">3D</button>
+      <button id="camTop" class="cam-btn" type="button">Top (2D)</button>
+      <button id="camLock" class="cam-btn" type="button">ล็อกมุม</button>
+      <button id="camReset" class="cam-btn" type="button">รีเซ็ต</button>
+    </div>
+
+    <!-- EXPAND PANEL BUTTON (WHEN COLLAPSED) -->
+    <button id="btnShowPanel" class="panel-toggle-fab" type="button">เปิดแผงควบคุม</button>
+
+    <!-- RIGHT CLASSROOM CONTROL PANEL -->
+    <aside id="controlPanel" class="panel">
+      <div class="panel-header">
+        <div class="step-nav" role="tablist" aria-label="ขั้นตอนการสอน">
+          <button id="stepExplore" class="step-btn active" data-step="explore" type="button">1. สำรวจ</button>
+          <button id="stepQuiz" class="step-btn" data-step="quiz" type="button">2. ทายมุม</button>
+          <button id="stepProof" class="step-btn" data-step="proof" type="button">3. สรุป/พิสูจน์</button>
+        </div>
+        <button id="btnHidePanel" class="btn-collapse" type="button" title="พับแผงควบคุมเพื่อดูฉาก 3D เต็มตา">&times;</button>
+      </div>
+
+      <div id="panelBody" class="panel-body"></div>
+    </aside>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/parallel-lines.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@ const LibraryUI = (() => {
   async function load() {
     const response = await fetch('assets/catalog.json',{cache:'no-store'});
     if (!response.ok) throw Error('โหลดคลังไม่สำเร็จ');
-    return Catalog.validate(await response.json());
+    return Catalog.sequence(Catalog.validate(await response.json()));
   }
   let catalog = null, list = read('view','tiles')==='list', only = false, serial = 0;
   // Restore the current visit on Back. Share filters, never search text or saved items.
@@ -191,7 +191,7 @@ const LibraryUI = (() => {
   document.addEventListener('auxclick',trackLink);
   function shareCatalog() {
     const items=(catalog||[]).flatMap(s=>s.resources.map(r=>({
-      title:r.name,group:(s.grade?'ม.'+s.grade:'รวมระดับ')+' · '+s.name,
+      title:r.name,group:(s.grade?'ม.'+s.grade:'รวมระดับ')+' · '+(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+s.name,
       note:r.url.endsWith('?mode=student')?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
       url:Catalog.shareURL(location.href,s,r)
     })));
@@ -215,7 +215,7 @@ const LibraryUI = (() => {
     const desc=(r||s).description;
     return '<article class="card">'+poster(s,r)+
       '<button class="save" title="บันทึกทั้งชุด" data-save="'+s.id+'" aria-label="บันทึกชุด '+esc(s.name)+'" aria-pressed="'+saved.has(s.id)+'">'+icon('bookmark')+'</button>'+
-      '<div class="detail"><div class="meta">'+(s.grade?'เทอม '+s.term+' · '+Catalog.subject(s):'รวมระดับ')+(r?' · '+esc(r.type):'')+'</div>'+
+      '<div class="detail"><div class="meta">'+(s.grade?(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+'เทอม '+s.term+' · '+Catalog.subject(s):'รวมระดับ')+(r?' · '+esc(r.type):'')+'</div>'+
       '<h3>'+title+'</h3>'+badge(r)+progress(r?[r]:s.resources)+(desc?'<p class="description">'+esc(desc)+'</p>':'')+
       '<div class="numbers">'+details+copyButton(s,r)+'</div></div></article>';
   }

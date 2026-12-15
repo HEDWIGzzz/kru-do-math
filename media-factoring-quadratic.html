@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th" data-media="factoring-quadratic" data-chapter="5" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>บทที่ 5 การแยกตัวประกอบของพหุนามดีกรีสอง | KRU DO MATH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/factoring-quadratic.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+  <script defer src="assets/media.js"></script>
+</head>
+<body>
+  <canvas id="pen-canvas" aria-label="กระดานปากกาขีดเขียนทับหน้าจอ"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="title-block">
+          <div class="brand-eyebrow">
+            <span class="brand-pill">KRU DO MATH</span>
+            <span>คณิตศาสตร์ ม.2 เล่ม 2 · บทที่ 5 (สสวท. 2560)</span>
+          </div>
+          <h1 class="app-title">การแยกตัวประกอบของพหุนามดีกรีสอง</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btn-pen" type="button" class="tool-btn" title="เปิด/ปิด โหมดปากกาขีดเขียน (P)">
+          ✏️ ปากกา
+        </button>
+        <button id="btn-font" type="button" class="tool-btn" title="ขยายขนาดฟอนต์สำหรับจอทีวีห้องเรียน">
+          A+ 100%
+        </button>
+        <button id="btn-theme" type="button" class="tool-btn" title="สลับโหมดสว่าง/มืด">
+          🌙 โหมดมืด
+        </button>
+        <button id="btn-fullscreen" type="button" class="tool-btn" title="แสดงเต็มหน้าจอ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> เต็มจอ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 Subtopic Tabs -->
+    <nav class="tabs-bar" aria-label="หัวข้อย่อยบทที่ 5">
+      <button type="button" class="tab-btn active" data-tab="t1" id="tab-t1">
+        <span class="tab-code">หัวข้อ 5.1</span>
+        <span class="tab-name">สมบัติการแจกแจง (ดึงตัวร่วม)</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="t2" id="tab-t2">
+        <span class="tab-code">หัวข้อ 5.2</span>
+        <span class="tab-name">พหุนามดีกรีสองตัวแปรเดียว</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="t3" id="tab-t3">
+        <span class="tab-code">หัวข้อ 5.3</span>
+        <span class="tab-name">กำลังสองสมบูรณ์</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="t4" id="tab-t4">
+        <span class="tab-code">หัวข้อ 5.4</span>
+        <span class="tab-name">ผลต่างของกำลังสอง</span>
+      </button>
+    </nav>
+
+    <!-- 3-Step Teaching Flow -->
+    <section class="flow-bar" aria-label="จังหวะสอน 3 ขั้น">
+      <div class="flow-steps">
+        <button type="button" class="step-pill active" data-step="1" id="step-btn-1">
+          <span class="step-num">1</span>
+          <span>สำรวจพื้นที่</span>
+        </button>
+        <button type="button" class="step-pill" data-step="2" id="step-btn-2">
+          <span class="step-num">2</span>
+          <span>ทายตัวประกอบ</span>
+        </button>
+        <button type="button" class="step-pill" data-step="3" id="step-btn-3">
+          <span class="step-num">3</span>
+          <span>สรุปวิธีคิดทีละขั้น</span>
+        </button>
+      </div>
+      <div class="flow-quick-actions">
+        <button type="button" id="btn-random" class="btn-secondary" title="สุ่มโจทย์เลขลงตัวใหม่ (N)">
+          🎲 สุ่มโจทย์เลขลงตัว
+        </button>
+        <button type="button" id="btn-reveal-top" class="btn-primary" title="ซ่อนหรือเฉลยคำตอบ (Space หรือ R)">
+          👁️ เฉลย / ซ่อนคำตอบ
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+      <!-- Left: Visual Area Model & Equation -->
+      <section class="card" aria-label="กระดานภาพและสมการ">
+        <div class="card-header">
+          <div class="card-title" id="visual-card-title">แผนภาพพื้นที่สี่เหลี่ยมผืนผ้า: สมบัติการแจกแจง</div>
+          <div class="kbd-hint">คีย์ลัด: <kbd>Space</kbd>/<kbd>R</kbd> เฉลย · <kbd>N</kbd> สุ่มโจทย์ · <kbd>P</kbd> ปากกา</div>
+        </div>
+        <div class="card-body">
+          <div class="eq-banner">
+            <div class="eq-main" id="main-equation"></div>
+            <div class="eq-sub" id="main-equation-sub"></div>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="visual-svg" class="svg-stage" viewBox="0 0 720 400" role="img" aria-label="แผนภาพพื้นที่เรขาคณิตประกอบการแยกตัวประกอบ"></svg>
+            <div class="legend-row" id="visual-legend"></div>
+          </div>
+
+          <!-- Animation Control Bar (used by 5.1 Split/Merge and 5.4 Cut/Rotate/Slide) -->
+          <div class="anim-bar section-hidden" id="anim-bar">
+            <button type="button" id="btn-anim-play" class="btn-primary">▶ เล่นแอนิเมชัน</button>
+            <button type="button" id="btn-anim-reset" class="btn-secondary">↺ เริ่มใหม่</button>
+            <div class="anim-slider-wrap">
+              <div class="control-label-row">
+                <span id="anim-label">ความคืบหน้าการย้ายพื้นที่</span>
+                <span class="val-badge" id="anim-pct">0%</span>
+              </div>
+              <input type="range" id="anim-slider" min="0" max="100" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Controls / Quiz / Steps Panel -->
+      <aside class="card" aria-label="แผงควบคุมและจังหวะการสอน">
+        <div class="card-header">
+          <div class="card-title" id="side-card-title">ขั้นที่ 1: สำรวจพื้นที่และปรับค่าพารามิเตอร์</div>
+        </div>
+        <div class="card-body">
+          <!-- Step 1: Explore Controls (Tab-specific) -->
+          <div id="panel-step-1">
+            <!-- 5.1 Controls -->
+            <div id="ctrl-t1" class="control-group">
+              <div class="control-label-row">
+                <span>โจทย์ตัวอย่าง (สสวท.)</span>
+              </div>
+              <div class="preset-chips" id="presets-t1"></div>
+              <div class="divider"></div>
+              <div class="sliders-grid">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>ตัวร่วมตัวเลข (ห.ร.ม.)</span>
+                    <span class="val-badge" id="val-t1-k">3</span>
+                  </div>
+                  <input type="range" id="sl-t1-k" min="1" max="6" value="3" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>พจน์หน้าในวงเล็บ (a)</span>
+                    <span class="val-badge" id="val-t1-a">2</span>
+                  </div>
+                  <input type="range" id="sl-t1-a" min="1" max="6" value="2" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>พจน์หลังในวงเล็บ (b)</span>
+                    <span class="val-badge" id="val-t1-b">3</span>
+                  </div>
+                  <input type="range" id="sl-t1-b" min="-6" max="6" value="3" />
+                </div>
+              </div>
+              <div class="toggle-row">
+                <span>ดึงตัวแปรร่วม x ด้วย (เช่น 3x)</span>
+                <button type="button" id="btn-t1-var" class="switch-btn on">มีตัวแปรร่วม x</button>
+              </div>
+              <div class="callout" id="t1-gcd-info"></div>
+            </div>
+
+            <!-- 5.2 Controls -->
+            <div id="ctrl-t2" class="control-group section-hidden">
+              <div class="control-label-row">
+                <span>เลือกกรณี</span>
+                <div class="segmented" role="group" aria-label="กรณีสัมประสิทธิ์หน้า x กำลังสอง">
+                  <button type="button" class="seg-btn active" id="t2-case-a1">a = 1</button>
+                  <button type="button" class="seg-btn" id="t2-case-anot1">a ≠ 1</button>
+                </div>
+              </div>
+              <div class="control-label-row">
+                <span>รูปแบบภาพจำลอง</span>
+                <div class="segmented" role="group" aria-label="รูปแบบภาพจำลอง 5.2">
+                  <button type="button" class="seg-btn active" id="t2-view-tiles">Algebra Tiles</button>
+                  <button type="button" class="seg-btn" id="t2-view-box">ตารางพื้นที่ 4 ช่อง</button>
+                </div>
+              </div>
+              <div class="toggle-row" id="t2-assemble-row">
+                <span>จัดเรียงแผ่นกระเบื้องเป็นสี่เหลี่ยมผืนผ้า</span>
+                <button type="button" id="btn-t2-assemble" class="switch-btn on">จัดเรียงแล้ว</button>
+              </div>
+              <div class="control-label-row">
+                <span>โจทย์ตัวอย่างเลขลงตัว</span>
+              </div>
+              <div class="preset-chips" id="presets-t2"></div>
+              <div class="divider"></div>
+              <div class="sliders-grid">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>สัมประสิทธิ์ a</span>
+                    <span class="val-badge" id="val-t2-a">1</span>
+                  </div>
+                  <input type="range" id="sl-t2-a" min="1" max="4" value="1" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>สัมประสิทธิ์ b</span>
+                    <span class="val-badge" id="val-t2-b">5</span>
+                  </div>
+                  <input type="range" id="sl-t2-b" min="-12" max="12" value="5" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>ค่าคงตัว c</span>
+                    <span class="val-badge" id="val-t2-c">6</span>
+                  </div>
+                  <input type="range" id="sl-t2-c" min="-12" max="12" value="6" />
+                </div>
+              </div>
+              <div class="callout" id="t2-status-box"></div>
+            </div>
+
+            <!-- 5.3 Controls -->
+            <div id="ctrl-t3" class="control-group section-hidden">
+              <div class="control-label-row">
+                <span>รูปแบบสูตรกำลังสองสมบูรณ์</span>
+                <div class="segmented" role="group" aria-label="เครื่องหมายกำลังสองสมบูรณ์">
+                  <button type="button" class="seg-btn active" id="t3-sign-plus">(a + b)²</button>
+                  <button type="button" class="seg-btn" id="t3-sign-minus">(a − b)²</button>
+                </div>
+              </div>
+              <div class="control-label-row">
+                <span>โจทย์ตัวอย่าง (สสวท.)</span>
+              </div>
+              <div class="preset-chips" id="presets-t3"></div>
+              <div class="divider"></div>
+              <div class="sliders-grid">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>สัมประสิทธิ์หน้า x (พจน์หน้า)</span>
+                    <span class="val-badge" id="val-t3-k">1</span>
+                  </div>
+                  <input type="range" id="sl-t3-k" min="1" max="4" value="1" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>ความยาวจำลอง a</span>
+                    <span class="val-badge" id="val-t3-a">5</span>
+                  </div>
+                  <input type="range" id="sl-t3-a" min="3" max="8" value="5" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>พจน์หลัง (b)</span>
+                    <span class="val-badge" id="val-t3-b">3</span>
+                  </div>
+                  <input type="range" id="sl-t3-b" min="1" max="6" value="3" />
+                </div>
+              </div>
+              <div class="toggle-row">
+                <span>เน้นจุดที่เด็กชอบลืม (พจน์กลาง 2ab)</span>
+                <button type="button" id="btn-t3-trap" class="switch-btn on">กำลังเน้น 2ab</button>
+              </div>
+              <div class="callout warn" id="t3-trap-box"></div>
+            </div>
+
+            <!-- 5.4 Controls -->
+            <div id="ctrl-t4" class="control-group section-hidden">
+              <div class="control-label-row">
+                <span>โจทย์ตัวอย่าง (สสวท.)</span>
+              </div>
+              <div class="preset-chips" id="presets-t4"></div>
+              <div class="divider"></div>
+              <div class="sliders-grid">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>สัมประสิทธิ์หน้า x (พจน์หน้า)</span>
+                    <span class="val-badge" id="val-t4-k">1</span>
+                  </div>
+                  <input type="range" id="sl-t4-k" min="1" max="5" value="1" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>ความยาวด้าน a (จำลอง)</span>
+                    <span class="val-badge" id="val-t4-a">7</span>
+                  </div>
+                  <input type="range" id="sl-t4-a" min="4" max="10" value="7" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>พจน์หลัง (b)</span>
+                    <span class="val-badge" id="val-t4-b">3</span>
+                  </div>
+                  <input type="range" id="sl-t4-b" min="1" max="6" value="3" />
+                </div>
+              </div>
+              <div class="callout success" id="t4-proof-note"></div>
+            </div>
+          </div>
+
+          <!-- Step 2: Predict / Quiz Panel -->
+          <div id="panel-step-2" class="quiz-box section-hidden">
+            <div class="quiz-prompt" id="quiz-prompt-text"></div>
+            <div class="quiz-answer-reveal" id="quiz-answer-box"></div>
+            <div class="flow-quick-actions">
+              <button type="button" id="btn-quiz-toggle" class="btn-primary" style="flex:1;">
+                👁️ เฉลยคำตอบ (Space / R)
+              </button>
+              <button type="button" id="btn-quiz-next" class="btn-secondary">
+                🎲 สุ่มโจทย์ใหม่
+              </button>
+            </div>
+            <div class="callout" id="quiz-hint-box"></div>
+          </div>
+
+          <!-- Step 3: Step-by-Step Summary Panel -->
+          <div id="panel-step-3" class="section-hidden">
+            <div class="steps-list" id="steps-container"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Floating Pen Toolbar -->
+  <div class="pen-dock" id="pen-dock" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <button type="button" class="pen-swatch active" data-color="#EF4444" data-width="4" data-alpha="1" style="background:#EF4444;" aria-label="ปากกาสีแดง"></button>
+    <button type="button" class="pen-swatch" data-color="#2563EB" data-width="4" data-alpha="1" style="background:#2563EB;" aria-label="ปากกาสีน้ำเงิน"></button>
+    <button type="button" class="pen-swatch" data-color="#10B981" data-width="4" data-alpha="1" style="background:#10B981;" aria-label="ปากกาสีเขียว"></button>
+    <button type="button" class="pen-swatch" data-color="#FACC15" data-width="18" data-alpha="0.42" style="background:#FACC15;" aria-label="ปากกาไฮไลต์สีเหลือง"></button>
+    <button type="button" id="btn-pen-undo" class="tool-btn">↩ ย้อนกลับ</button>
+    <button type="button" id="btn-pen-clear" class="tool-btn">🗑️ ล้างหมึก</button>
+    <button type="button" id="btn-pen-close" class="tool-btn">✕ ปิดปากกา</button>
+  </div>
+
+  <!-- In-page Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/factoring-quadratic-data.js"></script>
+  <script src="assets/chapters/factoring-quadratic.js"></script>
+</body>
+</html>
