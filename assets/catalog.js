@@ -23,14 +23,12 @@ const Catalog = (() => {
     }
     return counts;
   }
-  // The current studio reads activity. Keep published view links and older drafts usable together.
-  const studioLinks = new Map([
-    ['3d-function.html?view=vertical', '3d-function.html?view=vertical'],
-    ['3d-function.html?view=mapping', '3d-function.html?view=mapping&activity=mapping'],
-    ['3d-function.html?view=3d', '3d-function.html?view=3d&activity=surface']
+  // Normalize links copied during the transition to the view parameter.
+  const previousLinks = new Map([
+    ['3d-function.html?view=mapping&activity=mapping', '3d-function.html?view=mapping'],
+    ['3d-function.html?view=3d&activity=surface', '3d-function.html?view=3d']
   ]);
-  const studioURLs=new Set([...studioLinks.keys(), ...studioLinks.values()]);
-  const destination=url=>studioLinks.get(url) || url;
+  const destination=url=>previousLinks.get(url) || url;
 
   function shareURL(base,s,r) {
     if (r) return new URL(destination(r.url),base).href;
@@ -41,7 +39,7 @@ const Catalog = (() => {
 
   function validUrl(url) {
     if (typeof url !== 'string' || !url || /[\x00-\x20\\]/.test(url)) return false;
-    if (studioURLs.has(url)) return true;
+    if (/^3d-function\.html\?view=(vertical|mapping|3d)$/.test(destination(url))) return true;
     if (/^(3d-function\.html(\?activity=(graph|mapping|surface))?|worksheet\.html\?mode=student)$/.test(url)) return true;
     if (/^materials\/[\p{L}\p{M}0-9_/-]+\.pdf$/iu.test(url)) return true;
     try {

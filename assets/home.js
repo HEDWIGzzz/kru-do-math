@@ -58,6 +58,16 @@ const LibraryUI = (() => {
   }
   KruIcons.render();
 
+  // Carry only public filters on internal visits. Clipboard links stay independent.
+  function syncLibraryLinks(root) {
+    const values={grade,tab,term:+$('term').value,course:+$('course').value,order:+$('order').value};
+    const filters=new URLSearchParams(Object.entries(values).filter(([,v])=>v)).toString();
+    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"]')) {
+      const path=link.getAttribute('href').split('#')[0];
+      link.setAttribute('href',path+(filters?'#library?'+filters:''));
+    }
+  }
+
   function syncFilters(totals) {
     const count=['term','course','order'].filter(k=>+$(k).value).length;
     $('active-count').textContent=count;
@@ -123,6 +133,7 @@ const LibraryUI = (() => {
     $('path').textContent = path;
     $('inside').innerHTML = '<h2 id="caption">'+esc(title)+'</h2>'+body;
     KruIcons.render($('inside'));
+    syncLibraryLinks($('inside'));
     if (!$('pop').open) $('pop').showModal();
     $('pop').scrollTop=0;
     $('close').focus();
@@ -204,6 +215,8 @@ const LibraryUI = (() => {
     }
     $('grid').innerHTML=html;
     KruIcons.render($('grid'));
+    syncLibraryLinks($('grid'));
+    syncLibraryLinks(document.querySelector('.shortcuts'));
   }
 
   function reset() {

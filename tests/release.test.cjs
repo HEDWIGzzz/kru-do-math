@@ -64,7 +64,7 @@ test('submission checks expiry, invalid links and connectivity without blocking 
   const validate = section('function validateSubmission()', 'function review(');
   function allowed(overrides) {
     return vm.runInNewContext(validate + 'validateSubmission()', {
-      refreshExpirationState() {}, showToast() {}, isSubmitted:false, invalidLink:false,
+      refreshExpirationState() {}, showToast() {}, isSubmitted:false, practiceOnly:false, invalidLink:false,
       isExpired:false, navigator:{onLine:false}, scriptUrl:'', questions,
       userAnswers:Object.fromEntries(questions.map(q => [q.id,q.answer])),
       $:() => ({value:'1', checkValidity:() => true}), ...overrides
@@ -86,4 +86,62 @@ test('home and worksheet load local scripts and styles only', () => {
       assert.ok(read(path).length > 0);
     }
   }
+});
+
+const rules=vm.runInNewContext(section('const Worksheet =', '</script>')+'\nWorksheet',{URL});
+test('summary includes the chosen and correct answer plus a short reason for each item',()=>{
+  const answers=Object.fromEntries(questions.map(q=>[q.id,q.answer]));
+  assert.equal(rules.grade(questions,answers).score,10);
+  answers[1]='no';
+  answers[9]='D';
+  const {score,rows}=rules.grade(questions,answers);
+  assert.equal(score,8);
+  assert.equal(rows.length,10);
+  assert.equal(rows[0].chosen,'ไม่เป็นฟังก์ชัน');
+  assert.equal(rows[0].solution,'เป็นฟังก์ชัน');
+  assert.equal(rows[8].solution,'B');
+  assert.ok(rows.every(row=>row.id && row.reason.trim() && row.solution));
+});
+
+test('pointer positions snap to the same range and step as the accessible slider',()=>{
+  const x=n=>rules.probeValue(n,320,-4.5,4.5);
+  assert.equal(x(-20),-4);
+  assert.equal(x(160),0);
+  assert.equal(x(231),2);
+  assert.equal(x(340),4);
+  for(let n=-40;n<=40;n++) assert.equal(x(320*(n/10+4.5)/9),n/10);
+});
+
+test('duplicate submit, reload and repeat practice never post or save the linked attempt twice',()=>{
+  let writes=0,posts=0;
+  const session=new Map(),elements=new Map();
+  const get=id=>{
+    if (!elements.has(id)) elements.set(id,{value:'test',classList:{add(){},remove(){}},focus(){},scrollIntoView(){}});
+    return elements.get(id);
+  };
+  const context={
+    Worksheet:rules,questions,userAnswers:Object.fromEntries(questions.map(q=>[q.id,q.answer])),
+    isSubmitted:false,practiceOnly:false,isStudentMode:true,preview:false,invalidLink:false,
+    scriptUrl:'https://example.org/submit',expireAtMs:1500,location:{pathname:'/worksheet.html'},
+    sessionStorage:{setItem:(k,v)=>session.set(k,v),getItem:k=>session.get(k)},
+    document:{getElementById:get,querySelectorAll:()=>[]},$:get,matchMedia:()=>({matches:true}),
+    validateSubmission:()=>true,updateDestination(){},renderAnswerKey(){},updateProgress(){},
+    loadRecords(){},persistRecords(){writes++;return true;},savedRecords:[],submittedRecord:null,
+    fetch(){posts++;return new Promise(()=>{});}
+  };
+  const run=vm.createContext(context);
+  vm.runInContext(section('function draftKey()', 'function saveDraft()')+
+    section('function submitWorksheet()', 'function resetWorksheet()')+
+    'submitWorksheet(); submitWorksheet();',run);
+  for(const id of ['btn-submit-main','btn-top-submit','btn-mobile-submit','confirm-send']) {
+    assert.equal(get(id).disabled,true);
+  }
+  assert.equal(posts,1);
+  assert.equal(writes,1);
+  vm.runInContext('isSubmitted=false; practiceOnly=false; restoreSubmissionLock(); submitWorksheet();',run);
+  assert.equal(context.practiceOnly,true);
+  assert.equal(posts,1);
+  assert.equal(writes,1);
+  vm.runInContext('expireAtMs=2000; practiceOnly=false; restoreSubmissionLock();',run);
+  assert.equal(context.practiceOnly,false);
 });
