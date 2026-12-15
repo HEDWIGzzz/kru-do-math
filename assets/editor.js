@@ -25,8 +25,9 @@
     dialog.onclose=()=>{ $('draft-continue').onclick=null; };
     dialog.showModal();
   }
+  let draftCatalog;
   function manager() {
-    const sets=LibraryUI.catalog;
+    const sets=draftCatalog || LibraryUI.catalog;
     const teacherLink='<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
     if (!sets) {
       modal('KRU DO MATH','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
@@ -41,6 +42,7 @@
       '<button class="btn" data-'+(draft?'draft':'edit')+'="'+s.id+'">'+icon(draft?'folder-open':'pencil')+(draft?'เปิดร่าง':'แก้ไข')+'</button></div>';
     modal('KRU DO MATH','พื้นที่ครู',
       '<div class="tools">'+teacherLink+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
+      (!Cloud.endpoint?'<p class="notice">หากต้องการจัดการคลังและดูคะแนนผ่าน Google Sheets ให้ตั้งค่า Code.gs และ assets/config.js ตาม <a href="https://github.com/HEDWIGzzz/kru-do-math#google-sheets" target="_blank" rel="noreferrer">คู่มือเชื่อมชีต</a></p>':'')+
       '<p class="notice">ร่างเก็บในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันอาจเห็นได้ อย่าใส่ข้อมูลนักเรียนหรือเฉลยที่ต้องสงวนสิทธิ์ การเผยแพร่ต้องใช้บัญชีที่แก้ไขคลังบน GitHub ได้</p>'+
       (local.length?'<h3>ฉบับร่างในเครื่อง</h3>'+local.map(d=>row(d.item,true)).join(''):'')+
       '<h3 class="subhead">ชุดที่เผยแพร่แล้ว</h3>'+sets.map(s=>row(s,false)).join(''));
@@ -172,6 +174,10 @@
       setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     };
   }
-  $('teacher').onclick=manager;
-  $('teacher-footer').onclick=manager;
+  function openTeacher() {
+    if (Cloud.endpoint) SheetsUI.open({manager:sets=>{draftCatalog=sets;manager()},field,pick,pairs,button,checkDraft});
+    else manager();
+  }
+  $('teacher').onclick=openTeacher;
+  $('teacher-footer').onclick=openTeacher;
 })();
