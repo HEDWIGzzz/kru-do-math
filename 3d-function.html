@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>สื่อการสอน 3 มิติ เรื่องความสัมพันธ์และฟังก์ชัน (3D Function Studio)</title>
+  <link rel="preload" as="font" href="assets/NotoSansThai-Variable.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/layout.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -11,14 +12,14 @@
   <script src="assets/icons.js"></script>
   <style>
     :root {
-      --bg-page: #f4f7fb;
+      --bg-page: var(--bg);
       --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
       --card: rgba(241, 245, 249, 0.85);
       --border: rgba(15, 23, 42, 0.1);
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --accent: #4338ca;
+      --accent: var(--primary);
       --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
       --label-bg: rgba(255, 255, 255, 0.94);
       --label-text: #0f172a;
@@ -43,7 +44,7 @@
     }
     body {
       margin: 0;
-      font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', 'Tahoma', system-ui, -apple-system, sans-serif;
+      font-family: var(--thai);
       background: var(--bg-page);
       color: var(--text-primary);
       overflow: hidden;
@@ -601,6 +602,14 @@
           if (el.dataset.formula === tex) return;
           el.dataset.formula = tex;
         }
+        // Thai labels must not depend on KaTeX having Thai glyphs.
+        const label = /^\\text\{([ก-๛\s]+)\}\s*/u.exec(tex);
+        if (label) {
+          const value = document.createElement('span');
+          el.replaceChildren(document.createTextNode(label[1]), value);
+          el = value;
+          tex = tex.slice(label[0].length);
+        }
         if (window.katex) {
           try {
             window.katex.render(tex, el, { throwOnError: false, displayMode });
@@ -983,7 +992,7 @@
         if (pts.length >= 2) {
           const curve = new THREE.CatmullRomCurve3(pts);
           const mat = new THREE.MeshStandardMaterial({
-            color: (asking() || isFunc) ? (isDark ? 0x76b5ff : 0x164fe3) : (isDark ? 0xff718d : 0xe11d48),
+            color: (asking() || isFunc) ? (isDark ? 0x76b5ff : 0x2563eb) : (isDark ? 0xff718d : 0xe11d48),
             emissive: (asking() || isFunc) ? 0x103fb3 : 0x9f1239,
             emissiveIntensity: isDark ? 0.55 : 0.2,
             roughness: 0.25,
@@ -1240,7 +1249,7 @@
 
           const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
           const bad = !asking() && outCnt[a] > 1;
-          const col = bad ? (isDark ? 0xff718d : 0xe11d48) : (isDark ? 0x76b5ff : 0x164fe3);
+          const col = bad ? (isDark ? 0xff718d : 0xe11d48) : (isDark ? 0x76b5ff : 0x2563eb);
 
           mEdgesGroup.add(new THREE.Mesh(
             new THREE.TubeGeometry(curve, 28, 0.075, 12, false),
