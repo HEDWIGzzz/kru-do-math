@@ -1,20 +1,32 @@
 // Pure catalog rules shared by the public index, teacher drafts and regression tests.
 const Catalog = (() => {
-  const localMedia=/^(media-statistics\.html|media-parallel-lines\.html|media-geometric-reasoning\.html|media-factoring-quadratic\.html|media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html)$/;
+  const localMedia=/^(media-linear-systems\.html|media-pyramid-cone-sphere\.html|media-probability\.html|media-trigonometry\.html|media-statistics\.html|media-parallel-lines\.html|media-geometric-reasoning\.html|media-factoring-quadratic\.html|media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html)$/;
   const types = ['สื่อโต้ตอบ','สไลด์','วิดีโอ','เอกสาร','ใบงานออนไลน์','ใบงาน PDF','แบบทดสอบ'];
-  const covers = { dotPlot:'แผนภาพจุด',parallel:'เส้นขนาน',compass:'วงเวียน',tiles:'แผ่นพีชคณิต', congruent:'สามเหลี่ยมเท่ากัน',inverse:'กราฟผกผัน',piecewise:'กราฟแบ่งช่วง',roots:'รากที่หก',quiz:'แบบทดสอบ', mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
+  const covers = { intersect:'กราฟเส้นตรงตัดกัน',solids:'กรวยและทรงกลม',dice:'ลูกเต๋า',rightAngle:'สามเหลี่ยมมุมฉาก', dotPlot:'แผนภาพจุด',parallel:'เส้นขนาน',compass:'วงเวียน',tiles:'แผ่นพีชคณิต', congruent:'สามเหลี่ยมเท่ากัน',inverse:'กราฟผกผัน',piecewise:'กราฟแบ่งช่วง',roots:'รากที่หก',quiz:'แบบทดสอบ', mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
     prism:'รูปทรง 3 มิติ', line:'เส้นจำนวน', slope:'เส้นสัมผัส', complex:'ระนาบ',
     balance:'สมการ', tri:'สามเหลี่ยม', bell:'โค้งปกติ' };
   const kind = r => r.type.startsWith('ใบงาน') || r.type === 'แบบทดสอบ' ? 2 : 1;
   const subject = s => s.course===3 ? 'คณิตรวม' : s.course === 1 ? 'คณิตพื้นฐาน' : 'คณิตเพิ่มเติม';
   // One curriculum order shared by local resources, teacher drafts and Sheets.
-  const termTwo = ["m2-statistics", "m2-congruence", "m2-parallel-lines", "m2-geometric-reasoning", "m2-factoring-quadratic"];
-  const chapter = s => s.grade===2 && s.term===2 && s.course===1 ? termTwo.indexOf(s.id)+1 : 0;
+  const termTwo = {
+    2: ["m2-statistics", "m2-congruence", "m2-parallel-lines", "m2-geometric-reasoning", "m2-factoring-quadratic"],
+    3: ["m3-linear-systems", "m3-circle", "m3-pyramid-cone-sphere", "m3-probability", "m3-trigonometry"]
+  };
+  const chapter = s => s.term===2 && s.course===1 && Object.hasOwn(termTwo,s.grade)
+    ? termTwo[s.grade].indexOf(s.id)+1 : 0;
   const chapterLabel = s => chapter(s) ? 'บทที่ '+chapter(s) : '';
   function sequence(sets) {
-    const ordered=sets.filter(s=>chapter(s) && !s.pinned).sort((a,b)=>chapter(a)-chapter(b));
-    let next=0;
-    return sets.map(s=>chapter(s) && !s.pinned ? ordered[next++] : s);
+    // Keep pinned and unrelated sets in place. Each grade has its own chapter order.
+    const result=sets.slice();
+    for (const grade of Object.keys(termTwo)) {
+      const positions=[];
+      sets.forEach((s,i)=>{
+        if (s.grade===Number(grade) && !s.pinned && chapter(s)) positions.push(i);
+      });
+      const ordered=positions.map(i=>sets[i]).sort((a,b)=>chapter(a)-chapter(b));
+      positions.forEach((position,i)=>{result[position]=ordered[i]});
+    }
+    return result;
   }
   const path = s => !s.grade ? 'รวมระดับ · คณิตศาสตร์มัธยม' : 'ม.'+s.grade+' · เทอม '+s.term+' · '+subject(s)+(chapter(s)?' · '+chapterLabel(s):'');
   const norm = s => s.normalize('NFC').toLowerCase().replace(/[.\s–-]/g,'');

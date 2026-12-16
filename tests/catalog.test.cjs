@@ -124,14 +124,14 @@ test('back links restore only supported filters and always stay on the same site
 });
 
 test('the published library counts the cross-grade quiz once and keeps student links public',()=>{
-  assert.deepEqual([...catalog.gradeCounts(live)],[9,0,5,1,1,1,0]);
-  assert.deepEqual([...catalog.gradeCounts(live,1)],[8,0,5,1,1,1,0]);
+  assert.deepEqual([...catalog.gradeCounts(live)],[13,0,5,5,1,1,0]);
+  assert.deepEqual([...catalog.gradeCounts(live,1)],[12,0,5,5,1,1,0]);
   assert.deepEqual([...catalog.gradeCounts(live,2)],[2,0,0,0,1,0,0]);
-  assert.equal(catalog.filter(live,{tab:1}).length,12);
+  assert.equal(catalog.filter(live,{tab:1}).length,16);
   assert.equal(catalog.filter(live,{tab:2}).length,3);
   assert.equal(catalog.filter(live,{tab:2,grade:4}).length,2);
   const links=live.flatMap(s=>s.resources.map(r=>r.url));
-  assert.equal(new Set(links).size,15);
+  assert.equal(new Set(links).size,19);
   for (const link of links.filter(u=>u.startsWith('media-'))) {
     const html=source(link.split('?')[0]);
     assert.match(html,/class="back-library" href="index.html"/);
@@ -167,4 +167,21 @@ test('grade 8 term 2 keeps chapter order, original bookmarks and distinct classr
   const pinned={...reversed[0],pinned:true};
   assert.deepEqual(catalog.sequence([pinned,functions,...reversed.slice(1)]),[pinned,functions,...chapters.slice(0,4)]);
   assert.equal(catalog.chapterLabel({...chapters[0],term:1}),'');
+});
+
+test('grade 9 has five term 2 chapters, independent of grade 8 ordering, bookmarks and pins',()=>{
+  const m3=live.filter(s=>s.grade===3 && s.term===2 && s.course===1);
+  const m2=live.filter(s=>s.grade===2);
+  const ids=['m3-linear-systems','m3-circle','m3-pyramid-cone-sphere','m3-probability','m3-trigonometry'];
+  assert.deepEqual(m3.map(s=>s.id),ids);
+  assert.deepEqual(m3.map(catalog.chapterLabel),ids.map((_,i)=>'บทที่ '+(i+1)));
+  assert.deepEqual(m3.map(s=>s.resources[0].url),ids.map(id=>id.replace('m3-','media-')+'.html'));
+  assert.equal(new Set(m3.map(s=>s.cover)).size,5);
+  const pin={...m3[4],pinned:true};
+  const mixed=[pin,m2[3],m3[2],functions,m3[0],m2[1]];
+  assert.deepEqual(catalog.sequence(mixed),[pin,m2[1],m3[0],functions,m3[2],m2[3]]);
+  const saved=catalog.filter(live,{grade:3,term:2,bookmarks:new Set(['m3-circle'])});
+  assert.equal(saved.length,1);
+  assert.equal(saved[0].s,m3[1]);
+  assert.equal(catalog.chapterLabel({...m3[0],grade:2}),'');
 });

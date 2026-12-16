@@ -4,8 +4,12 @@
   const page = root.dataset.media;
   if (root.dataset.chapter) {
     // These chapters manage their own scene, toolbar and shared theme preference.
-    if (window.KruChapterReady) window.KruProgress.opened(location.href);
-    else showError();
+    const ready = () => {
+      if (window.KruChapterReady) window.KruProgress.opened(location.href);
+      else showError();
+    };
+    if (window.KruChapterReady || document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready, {once:true});
     return;
   }
   const toggle = document.querySelector('#btn-theme, #btnThemeToggle');
@@ -44,7 +48,7 @@
     const notice=document.createElement('div');
     notice.className='scene-error';
     notice.setAttribute('role','status');
-    notice.textContent=root.dataset.chapter && page!=='parallel-lines'
+    notice.textContent=root.dataset.chapter && !['parallel-lines','pyramid-cone-sphere'].includes(page)
       ? 'โหลดบทเรียนไม่ได้ กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ต'
       : 'เปิดภาพ 3 มิติไม่ได้ กรุณาตรวจอินเทอร์เน็ตและใช้เบราว์เซอร์ที่รองรับ WebGL';
     const retry=document.createElement('button');

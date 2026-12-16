@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th" data-media="pyramid-cone-sphere" data-chapter="3" data-grade="3">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>ม.3 บทที่ 3 : พีระมิด กรวย และทรงกลม — KRU DO MATH 3D</title>
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/pyramid-cone-sphere.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="brand-pill">KRU DO MATH</span>
+        <span class="app-title">พีระมิด กรวย และทรงกลม</span>
+      </div>
+
+      <nav class="topic-tabs" aria-label="หัวข้อย่อย สสวท.">
+        <button id="tabPyramid" class="topic-tab active" type="button" data-topic="pyramid">3.1 พีระมิด</button>
+        <button id="tabCone" class="topic-tab" type="button" data-topic="cone">3.2 กรวย</button>
+        <button id="tabSphere" class="topic-tab" type="button" data-topic="sphere">3.3 ทรงกลม</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button id="btnPen" class="tool-btn" type="button" title="โหมดปากกาขีดเขียนทับฉาก 3D">✏️ ปากกา</button>
+        <button id="btnFontScale" class="tool-btn" type="button" title="ขยายขนาดฟอนต์สำหรับจอห้องเรียน">A+</button>
+        <button id="btnFullscreen" class="tool-btn" type="button" title="แสดงผลเต็มจอ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> เต็มจอ</button>
+        <button id="btnTheme" class="tool-btn" type="button" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- 3D Stage -->
+      <section class="stage-wrap" aria-label="ฉากจำลองสามมิติ">
+        <div class="scene-frame">
+          <canvas id="threeCanvas"></canvas>
+          <div id="labelsLayer" aria-hidden="true"></div>
+          <canvas id="drawCanvas"></canvas>
+        </div>
+
+        <!-- Floating Live HUD -->
+        <div class="stage-hud" id="stageHud">
+          <div class="hud-tag" id="hudTag">3.1 พีระมิดฐานสี่เหลี่ยมจัตุรัส</div>
+          <div class="hud-formula" id="hudFormula"></div>
+          <div class="hud-sub" id="hudSub">ลากเพื่อหมุน • เลื่อนล้อ/จีบนิ้วเพื่อซูม</div>
+        </div>
+
+        <!-- Pen Mode Floating Bar -->
+        <div class="pen-bar" id="penBar">
+          <button class="pen-swatch active" type="button" data-color="#E11D48" style="background:#E11D48" aria-label="สีแดง"></button>
+          <button class="pen-swatch" type="button" data-color="#2563EB" style="background:#2563EB" aria-label="สีน้ำเงิน"></button>
+          <button class="pen-swatch" type="button" data-color="#D97706" style="background:#D97706" aria-label="สีเหลืองส้ม"></button>
+          <button class="pen-swatch" type="button" data-color="#10B981" style="background:#10B981" aria-label="สีเขียว"></button>
+          <button id="btnPenClear" class="tool-btn" type="button">ล้างเส้น</button>
+          <button id="btnPenClose" class="tool-btn" type="button">ปิดปากกา</button>
+        </div>
+
+        <!-- Panel Collapse Toggle -->
+        <button id="btnTogglePanel" class="panel-toggle-btn" type="button">ซ่อนแผง</button>
+
+        <!-- Camera Bar -->
+        <div class="camera-bar" role="toolbar" aria-label="มุมกล้องสามมิติ">
+          <button id="cam3D" class="cam-btn active" type="button" data-cam="iso">3D</button>
+          <button id="camTop" class="cam-btn" type="button" data-cam="top">Top (2D)</button>
+          <button id="camSide" class="cam-btn" type="button" data-cam="side">Side</button>
+          <button id="camLock" class="cam-btn" type="button">🔓 ล็อกมุม</button>
+          <button id="camReset" class="cam-btn" type="button">↺ รีเซ็ต</button>
+          <button id="camLabels" class="cam-btn active" type="button">ป้าย 3D</button>
+        </div>
+      </section>
+
+      <!-- Right Teaching Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <!-- 3-Step Teaching Pace -->
+        <div class="step-bar" role="tablist" aria-label="จังหวะสอน 3 ขั้น">
+          <button id="stepExplore" class="step-btn active" type="button" data-step="explore">1. สำรวจ 3D</button>
+          <button id="stepPredict" class="step-btn" type="button" data-step="predict">2. ทายคำตอบ</button>
+          <button id="stepSummary" class="step-btn" type="button" data-step="summary">3. สรุปสูตร</button>
+        </div>
+
+        <div class="sidebar-body">
+          <!-- STEP 1: EXPLORE 3D -->
+          <div id="paneExplore">
+            <!-- Pyramid Controls -->
+            <div id="ctrlPyramid">
+              <div class="card">
+                <div class="card-title">
+                  <span>ปรับขนาดพีระมิดฐานสี่เหลี่ยมจัตุรัส</span>
+                  <span class="badge" id="pyrSlantBadge"></span>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>ความยาวด้านฐาน (<span id="lblPyrA"></span>)</span>
+                    <span class="slider-val" id="valPyrA">6 หน่วย</span>
+                  </div>
+                  <input id="rngPyrA" type="range" min="2" max="12" step="1" value="6" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>ความสูงตรง (<span id="lblPyrH"></span>)</span>
+                    <span class="slider-val" id="valPyrH">4 หน่วย</span>
+                  </div>
+                  <input id="rngPyrH" type="range" min="2" max="12" step="1" value="4" />
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title">
+                  <span>คลี่รูป 3D → รูปคลี่ 2D (พื้นที่ผิวข้าง)</span>
+                  <span class="slider-val" id="valPyrUnfold">0%</span>
+                </div>
+                <div class="slider-row">
+                  <input id="rngPyrUnfold" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="btn-row" style="margin-top:8px">
+                  <button id="btnPyrFold" class="btn-outline" type="button">พับเป็น 3D (0%)</button>
+                  <button id="btnPyrUnfoldFull" class="btn-outline" type="button">คลี่เต็ม 2D (100%)</button>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title"><span>เครื่องมือช่วยสังเกตมโนทัศน์</span></div>
+                <div class="toggle-list">
+                  <button id="togPyrTri" class="toggle-btn active" type="button">
+                    <span>โครงสามเหลี่ยมมุมฉากภายใน (<span id="lblPyrTriFormula"></span>)</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                  <button id="togPyrPrism" class="toggle-btn" type="button">
+                    <span>เทียบปริมาตร 1/3 ของปริซึม (เติมน้ำจำลอง)</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                </div>
+
+                <div id="pyrWaterBox" class="card-soft" style="margin-top:10px; display:none">
+                  <div class="slider-header">
+                    <span>จำนวนครั้งที่ตวงน้ำจากพีระมิด</span>
+                    <span class="slider-val" id="valPyrCups">1 / 3 ถ้วย</span>
+                  </div>
+                  <input id="rngPyrCups" type="range" min="0" max="3" step="0.05" value="1" />
+                  <div class="btn-row" style="margin-top:8px">
+                    <button id="btnPyrPour" class="btn-primary" type="button">💧 เทน้ำ +1 พีระมิด</button>
+                    <button id="btnPyrEmpty" class="btn-outline" type="button">เทออก (0)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cone Controls -->
+            <div id="ctrlCone" style="display:none">
+              <div class="card">
+                <div class="card-title">
+                  <span>ปรับขนาดกรวยตรง</span>
+                  <span class="badge" id="coneSlantBadge"></span>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>รัศมีฐาน (<span id="lblConeR"></span>)</span>
+                    <span class="slider-val" id="valConeR">3 หน่วย</span>
+                  </div>
+                  <input id="rngConeR" type="range" min="1" max="8" step="0.5" value="3" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>ความสูงตรง (<span id="lblConeH"></span>)</span>
+                    <span class="slider-val" id="valConeH">4 หน่วย</span>
+                  </div>
+                  <input id="rngConeH" type="range" min="2" max="12" step="0.5" value="4" />
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title">
+                  <span>คลี่ผิวข้างกรวย → เซกเตอร์วงกลม</span>
+                  <span class="slider-val" id="valConeUnfold">0%</span>
+                </div>
+                <div class="slider-row">
+                  <input id="rngConeUnfold" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="btn-row" style="margin-top:8px">
+                  <button id="btnConeFold" class="btn-outline" type="button">ม้วนเป็นกรวย (0%)</button>
+                  <button id="btnConeUnfoldFull" class="btn-outline" type="button">คลี่เป็นเซกเตอร์ (100%)</button>
+                </div>
+                <div class="callout" style="margin-top:8px" id="coneSectorNote"></div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title"><span>เครื่องมือช่วยสังเกตมโนทัศน์</span></div>
+                <div class="toggle-list">
+                  <button id="togConeTri" class="toggle-btn active" type="button">
+                    <span>โครงสามเหลี่ยมมุมฉากภายใน (<span id="lblConeTriFormula"></span>)</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                  <button id="togConeCyl" class="toggle-btn" type="button">
+                    <span>เทียบปริมาตร 1/3 กับทรงกระบอกครอบ</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                </div>
+
+                <div id="coneWaterBox" class="card-soft" style="margin-top:10px; display:none">
+                  <div class="slider-header">
+                    <span>จำนวนครั้งที่ตวงน้ำจากกรวย</span>
+                    <span class="slider-val" id="valConeCups">1 / 3 ถ้วย</span>
+                  </div>
+                  <input id="rngConeCups" type="range" min="0" max="3" step="0.05" value="1" />
+                  <div class="btn-row" style="margin-top:8px">
+                    <button id="btnConePour" class="btn-primary" type="button">💧 เทน้ำ +1 กรวย</button>
+                    <button id="btnConeEmpty" class="btn-outline" type="button">เทออก (0)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sphere Controls -->
+            <div id="ctrlSphere" style="display:none">
+              <div class="card">
+                <div class="card-title">
+                  <span>ปรับขนาดทรงกลม</span>
+                  <span class="badge" id="sphDiamBadge">d = 6 หน่วย</span>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>รัศมีทรงกลม (<span id="lblSphR"></span>)</span>
+                    <span class="slider-val" id="valSphR">3 หน่วย</span>
+                  </div>
+                  <input id="rngSphR" type="range" min="1" max="7" step="0.5" value="3" />
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title">
+                  <span>ผ่าครึ่งทรงกลม &amp; ระนาบวงกลมใหญ่</span>
+                  <span class="slider-val" id="valSphCut">0%</span>
+                </div>
+                <div class="slider-row">
+                  <input id="rngSphCut" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="btn-row" style="margin-top:8px">
+                  <button id="btnSphWhole" class="btn-outline" type="button">ทรงกลมเต็ม</button>
+                  <button id="btnSphHalf" class="btn-outline" type="button">ผ่าครึ่ง (100%)</button>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:12px">
+                <div class="card-title"><span>เชื่อมโยงพื้นที่ผิวและปริมาตร</span></div>
+                <div class="toggle-list">
+                  <button id="togSphGreat" class="toggle-btn active" type="button">
+                    <span>แสดงระนาบวงกลมใหญ่ (<span id="lblSphGreat"></span>)</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                  <button id="togSphFourCircles" class="toggle-btn" type="button">
+                    <span>เทียบพื้นที่ผิว = 4 วงกลมใหญ่ (<span id="lblSph4Pi"></span>)</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                  <button id="togSphCyl" class="toggle-btn" type="button">
+                    <span>เทียบปริมาตร 2/3 ของทรงกระบอกสูง 2r</span>
+                    <span class="toggle-dot"></span>
+                  </button>
+                </div>
+
+                <div id="sphWaterBox" class="card-soft" style="margin-top:10px; display:none">
+                  <div class="slider-header">
+                    <span>เทียบระดับน้ำในทรงกระบอกสูง 2r</span>
+                    <span class="slider-val" id="valSphWater">2/3 ของทรงกระบอก</span>
+                  </div>
+                  <div class="callout callout-amber" id="sphCylNote" style="margin-top:6px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: PREDICT & REVEAL -->
+          <div id="panePredict" style="display:none">
+            <div class="card">
+              <div class="card-title">
+                <span>เลือกชุดโจทย์เลขลงตัว (ฝึกคิดในใจ)</span>
+                <span class="badge badge-amber">หน้าชั้นเรียน</span>
+              </div>
+              <div class="preset-grid" id="presetGrid"></div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <div class="card-title"><span>คำถามชวนคิดก่อนเฉลย</span></div>
+              <p id="predictQuestion" style="margin:0 0 12px 0; font-size:0.9em; color:var(--text-muted);"></p>
+              <button id="btnToggleReveal" class="reveal-hero-btn" type="button">
+                <span id="revealBtnText">👁️ เฉลยตัวเลขคำตอบ</span>
+                <span class="kbd-hint">Space / R</span>
+              </button>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <div class="card-title">
+                <span>กระดานตรวจคำตอบ</span>
+                <span class="badge" id="revealStatusBadge">ซ่อนคำตอบ</span>
+              </div>
+              <div class="metric-grid" id="predictMetrics"></div>
+            </div>
+          </div>
+
+          <!-- STEP 3: FORMULA SUMMARY -->
+          <div id="paneSummary" style="display:none">
+            <div class="card">
+              <div class="card-title">
+                <span>ค่าประมาณ <span id="lblPiTitle"></span> (มาตรฐาน สสวท.)</span>
+              </div>
+              <div class="btn-row">
+                <button id="btnPi314" class="btn-outline active" type="button">π ≈ 3.14</button>
+                <button id="btnPi227" class="btn-outline" type="button">π ≈ 22/7</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <div class="card-title">
+                <span id="summaryMainTitle">สรุปสูตรมาตรฐาน สสวท.</span>
+                <span class="badge badge-emerald">อัปเดตสด</span>
+              </div>
+              <div id="summaryFormulas"></div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <div class="card-title"><span>ตัวอย่างวิธีคิดทีละขั้น (จากค่าปัจจุบัน)</span></div>
+              <div id="summarySteps"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- In-page Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/pyramid-cone-sphere-data.js"></script>
+  <script src="assets/chapters/pyramid-cone-sphere.js"></script>
+  <script src="assets/media.js"></script>
+</body>
+</html>

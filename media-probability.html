@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th" data-media="probability" data-chapter="4" data-grade="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>บทที่ 4 ความน่าจะเป็น | คณิตศาสตร์ ม.3 เล่ม 2 — KRU DO MATH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/probability.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+</head>
+<body>
+  <!-- Top Classroom Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="brand-title">
+          <span class="brand-kicker">KRU DO MATH · ม.3 เล่ม 2</span>
+          <span class="brand-name">บทที่ 4 ความน่าจะเป็น</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btnFontScale" class="tool-btn" type="button" title="ขยายขนาดตัวอักษรสำหรับสอนหน้าชั้นเรียน">
+          A+ <span id="fontScaleLabel">100%</span>
+        </button>
+        <button id="btnPenMode" class="tool-btn" type="button" title="เปิดโหมดปากกาขีดเขียนทับหน้าจอ">
+          ✏️ ปากกา
+        </button>
+        <button id="btnTheme" class="tool-btn" type="button" title="สลับโหมดสว่าง / โหมดมืด">
+          🌙 โหมดมืด
+        </button>
+        <button id="btnFullscreen" class="tool-btn" type="button" title="แสดงผลเต็มจอ">
+          ⛶ เต็มจอ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Topic Tabs -->
+    <nav class="topic-tabs" aria-label="หัวข้อย่อยบทที่ 4 ความน่าจะเป็น">
+      <button id="tabBtn-41" class="topic-tab active" type="button" data-topic="41">
+        <span class="tab-num">4.1</span>
+        <span class="tab-meta">
+          <span class="tab-title">โอกาสของเหตุการณ์</span>
+          <span class="tab-sub">สเกล 0 ถึง 1 และการคาดคะเน</span>
+        </span>
+      </button>
+      <button id="tabBtn-42" class="topic-tab" type="button" data-topic="42">
+        <span class="tab-num">4.2</span>
+        <span class="tab-meta">
+          <span class="tab-title">การทดลองสุ่มและปริภูมิตัวอย่าง</span>
+          <span class="tab-sub">เหรียญ · ลูกเต๋า 6×6 · ลูกบอล</span>
+        </span>
+      </button>
+      <button id="tabBtn-43" class="topic-tab" type="button" data-topic="43">
+        <span class="tab-num">4.3</span>
+        <span class="tab-meta">
+          <span class="tab-title">ความน่าจะเป็นและการจำลอง</span>
+          <span class="tab-sub">สูตร P(E) และกฎของจำนวนมาก</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- 3-Step Teaching Rhythm -->
+    <div class="step-bar" role="tablist" aria-label="จังหวะสอน 3 ขั้น">
+      <div class="step-pills">
+        <button id="stepBtn-1" class="step-pill active" type="button" data-step="1">
+          <span class="step-badge">1</span> สำรวจเหตุการณ์
+        </button>
+        <button id="stepBtn-2" class="step-pill" type="button" data-step="2">
+          <span class="step-badge">2</span> ทายความน่าจะเป็น
+        </button>
+        <button id="stepBtn-3" class="step-pill" type="button" data-step="3">
+          <span class="step-badge">3</span> สรุปวิธีคิดทีละขั้น
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         TOPIC 4.1: โอกาสของเหตุการณ์
+         =================================================== -->
+    <section id="topic-41">
+      <!-- Step 1: Explore Scale -->
+      <div id="t41-step-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">สเกลโอกาสของเหตุการณ์ (<span class="katex-inline" data-tex="0 \to 1"></span>)</h2>
+              <p class="card-desc">เลือกการ์ดเหตุการณ์ด้านล่าง แล้วแตะหรือลากบนเส้นสเกลเพื่อทายระดับโอกาสของเหตุการณ์นั้น</p>
+            </div>
+            <div class="chip-group">
+              <button id="btnScaleCheck" class="btn btn-success btn-sm" type="button">เฉลยตำแหน่งการ์ดนี้</button>
+              <button id="btnScaleRevealAll" class="btn btn-soft btn-sm" type="button">เฉลยครบทุกการ์ด</button>
+              <button id="btnScaleReset" class="btn btn-sm" type="button">รีเซ็ตสเกล</button>
+            </div>
+          </div>
+
+          <div class="scale-wrapper">
+            <div id="scaleTrackArea" class="scale-track-area" role="slider" aria-label="เส้นสเกลความน่าจะเป็น 0 ถึง 1" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.5" tabindex="0">
+              <!-- Guess Pin -->
+              <div id="pinGuess" class="scale-pin pin-guess hidden" style="left: 50%;">
+                <div id="pinGuessLabel" class="pin-badge">ทาย: 0.50</div>
+                <div class="pin-stem"></div>
+                <div class="pin-dot"></div>
+              </div>
+              <!-- Actual Pin -->
+              <div id="pinActual" class="scale-pin pin-actual hidden" style="left: 50%;">
+                <div id="pinActualLabel" class="pin-badge">จริง: 0.50</div>
+                <div class="pin-stem"></div>
+                <div class="pin-dot"></div>
+              </div>
+
+              <div class="scale-bar"></div>
+
+              <div class="scale-ticks">
+                <div class="scale-tick" style="left: 0%;">
+                  <span class="tick-val">0</span>
+                  <span class="tick-label">เป็นไปไม่ได้</span>
+                </div>
+                <div class="scale-tick" style="left: 25%;">
+                  <span class="tick-val">0.25</span>
+                  <span class="tick-label">มีโอกาสน้อย</span>
+                </div>
+                <div class="scale-tick" style="left: 50%;">
+                  <span class="tick-val">0.5</span>
+                  <span class="tick-label">ครึ่งๆ</span>
+                </div>
+                <div class="scale-tick" style="left: 75%;">
+                  <span class="tick-val">0.75</span>
+                  <span class="tick-label">มีโอกาสมาก</span>
+                </div>
+                <div class="scale-tick" style="left: 100%;">
+                  <span class="tick-val">1</span>
+                  <span class="tick-label">เกิดขึ้นแน่นอน</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="scaleFeedback" class="scale-feedback">
+              <div>
+                <strong id="scaleSelectedTitle">เลือกการ์ดเหตุการณ์ด้านล่างเพื่อเริ่มวางบนสเกล</strong>
+                <div id="scaleSelectedDetail" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+                  คลิกหรือแตะบนเส้นสเกลสีรุ้งเพื่อปักหมุดคำทายของนักเรียน
+                </div>
+              </div>
+              <div id="scaleMathBadge" style="font-size: 1rem;"></div>
+            </div>
+          </div>
+
+          <div id="eventCardsGrid" class="event-cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- Step 2: Quiz 4.1 -->
+      <div id="t41-step-2" class="hidden"></div>
+
+      <!-- Step 3: Summary 4.1 -->
+      <div id="t41-step-3" class="hidden">
+        <div class="summary-grid">
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 1 · ขอบเขตของโอกาส</div>
+            <h3>ค่าโอกาสอยู่ระหว่าง 0 ถึง 1 เสมอ</h3>
+            <p>ไม่ว่าเหตุการณ์ใดๆ จะเกิดขึ้นได้ยากหรือง่ายเพียงใด ค่าความน่าจะเป็นจะไม่มีวันติดลบ และไม่มีวันเกิน 1</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="0 \le P(E) \le 1"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 2 · จุดอ้างอิง 5 ระดับ</div>
+            <h3>เทียบระดับภาษาไทยกับตัวเลข</h3>
+            <p><strong>0</strong> = เป็นไปไม่ได้, <strong>ใกล้ 0</strong> = มีโอกาสน้อย, <strong>0.5</strong> = โอกาสเกิดและไม่เกิดเท่ากัน (ครึ่งๆ), <strong>ใกล้ 1</strong> = มีโอกาสมาก, <strong>1</strong> = เกิดขึ้นแน่นอน</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="P(\varnothing) = 0 \quad \text{และ} \quad P(S) = 1"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 3 · การเปรียบเทียบโอกาส</div>
+            <h3>เทียบสัดส่วนผลลัพธ์ที่สนใจกับทั้งหมด</h3>
+            <p>เมื่อเปรียบเทียบสองเหตุการณ์ ให้ดูสัดส่วนของจำนวนกรณีที่สนใจต่อจำนวนกรณีทั้งหมด ไม่ใช่ดูแค่จำนวนกรณีที่สนใจเพียงอย่างเดียว</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="\frac{2}{4} = \frac{1}{2} > \frac{3}{10}"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TOPIC 4.2: การทดลองสุ่มและปริภูมิตัวอย่าง (S)
+         =================================================== -->
+    <section id="topic-42" class="hidden">
+      <!-- Step 1: Explore Sample Space -->
+      <div id="t42-step-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">การทดลองสุ่มและปริภูมิตัวอย่าง (<span class="katex-inline" data-tex="S"></span>)</h2>
+              <p class="card-desc">เลือกการทดลองสุ่มด้านล่าง แล้วกดเงื่อนไขเหตุการณ์ <span class="katex-inline" data-tex="E"></span> (หรือคลิกเลือกช่องเอง) เพื่อนับ <span class="katex-inline" data-tex="n(E)"></span> และ <span class="katex-inline" data-tex="n(S)"></span> ทันที</p>
+            </div>
+            <div class="chip-group">
+              <button id="expBtn-coins" class="chip active" type="button" data-exp="coins">🪙 โยนเหรียญ (แผนภาพต้นไม้)</button>
+              <button id="expBtn-dice" class="chip" type="button" data-exp="dice">🎲 ทอดลูกเต๋า 2 ลูก (ตาราง 6×6)</button>
+              <button id="expBtn-balls" class="chip" type="button" data-exp="balls">🔴🔵 หยิบลูกบอลสีจากกล่อง</button>
+            </div>
+          </div>
+
+          <!-- Sub-options for active experiment -->
+          <div id="expSubOptions" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border);">
+            <div id="expVariantControls" class="chip-group"></div>
+            <button id="btnClearEvent" class="btn btn-sm" type="button">ล้างการเลือก E</button>
+          </div>
+
+          <!-- Event Condition Chips -->
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.45rem;">
+              เลือกเงื่อนไขเหตุการณ์ <span class="katex-inline" data-tex="E"></span> ที่ต้องการไฮไลต์:
+            </div>
+            <div id="expEventChips" class="chip-group"></div>
+          </div>
+
+          <!-- Main Split View: Visual + Live Formula/Counter -->
+          <div class="exp-layout">
+            <div id="expVisualArea" class="viz-box"></div>
+
+            <div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">จำนวนผลลัพธ์ในเหตุการณ์ <span class="katex-inline" data-tex="n(E)"></span></div>
+                  <div id="statNE" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">จำนวนผลลัพธ์ทั้งหมด <span class="katex-inline" data-tex="n(S)"></span></div>
+                  <div id="statNS" class="stat-value">4</div>
+                </div>
+              </div>
+
+              <div class="formula-box">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-text); margin-bottom: 0.35rem;">
+                  ความน่าจะเป็นของเหตุการณ์ (ทอนเป็นเศษส่วนอย่างต่ำ)
+                </div>
+                <div id="expFormulaDisplay" style="font-size: 1.15rem; overflow-x: auto;"></div>
+                <div id="expDecimalDisplay" style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.35rem;"></div>
+              </div>
+
+              <div style="margin-bottom: 0.65rem;">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem;">
+                  สมาชิกของเหตุการณ์ <span class="katex-inline" data-tex="E"></span> ที่ตรงเงื่อนไข:
+                </div>
+                <div id="expEventList" class="set-preview"></div>
+              </div>
+
+              <div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem;">
+                  หมายเหตุการสอน (คลิกที่ผลลัพธ์เพื่อปรับแต่งเองได้):
+                </div>
+                <div id="expTeachingNote" class="set-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Quiz 4.2 -->
+      <div id="t42-step-2" class="hidden"></div>
+
+      <!-- Step 3: Summary 4.2 -->
+      <div id="t42-step-3" class="hidden">
+        <div class="summary-grid">
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 1 · รู้จักการทดลองสุ่ม</div>
+            <h3>รู้ผลลัพธ์ทั้งหมด แต่บอกล่วงหน้าไม่ได้</h3>
+            <p><strong>ปริภูมิตัวอย่าง (<span class="katex-inline" data-tex="S"></span>)</strong> คือเซตของผลลัพธ์ทั้งหมดที่อาจจะเกิดขึ้นได้จากการทดลองสุ่ม และ <strong>เหตุการณ์ (<span class="katex-inline" data-tex="E"></span>)</strong> คือสับเซตของ <span class="katex-inline" data-tex="S"></span></p>
+            <div class="summary-math"><span class="katex-inline" data-tex="E \subseteq S \quad \text{และ} \quad 0 \le n(E) \le n(S)"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 2 · เครื่องมือแจกแจงให้ครบ</div>
+            <h3>ใช้แผนภาพต้นไม้ หรือ ตาราง 2 มิติ</h3>
+            <p>โยนเหรียญ 2–3 เหรียญเหมาะกับ<strong>แผนภาพต้นไม้</strong> (<span class="katex-inline" data-tex="2^2=4, \; 2^3=8"></span>) ส่วนทอดลูกเต๋า 2 ลูกเหมาะกับ<strong>ตาราง 6×6</strong> (<span class="katex-inline" data-tex="6 \times 6 = 36"></span> คู่ลำดับ)</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="(1,2) \ne (2,1) \text{ เมื่อแยกลูกที่ 1 และลูกที่ 2}"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 3 · ระวังเงื่อนไขใส่คืน vs ไม่ใส่คืน</div>
+            <h3>ตรวจสอบว่าหยิบซ้ำลูกเดิมได้หรือไม่</h3>
+            <p>ถ้ามีลูกบอล 4 ลูก หยิบทีละลูก 2 ครั้ง <strong>แบบใส่คืน</strong> จะได้ <span class="katex-inline" data-tex="4 \times 4 = 16"></span> แบบ แต่ถ้า <strong>ไม่ใส่คืน</strong> จะตัดคู่ซ้ำออก เหลือ <span class="katex-inline" data-tex="4 \times 3 = 12"></span> แบบ</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="n(S)_{\text{ใส่คืน}} = n^2 \quad \text{vs} \quad n(S)_{\text{ไม่ใส่คืน}} = n(n-1)"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TOPIC 4.3: ความน่าจะเป็นและการทดลองจำลอง
+         =================================================== -->
+    <section id="topic-43" class="hidden">
+      <!-- Step 1: Simulation & Law of Large Numbers -->
+      <div id="t43-step-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ความน่าจะเป็นของเหตุการณ์และการทดลองจำลอง</h2>
+              <p class="card-desc">เปรียบเทียบ<strong>ความถี่สัมพัทธ์จากการทดลองจริง</strong> กับ <strong>ความน่าจะเป็นทางทฤษฎี <span class="katex-inline" data-tex="P(E) = \frac{n(E)}{n(S)}"></span></strong> (Law of Large Numbers)</p>
+            </div>
+            <div class="chip-group">
+              <button id="btnSim1" class="btn btn-primary btn-sm" type="button">+1 ครั้ง</button>
+              <button id="btnSim10" class="btn btn-primary btn-sm" type="button">+10 ครั้ง</button>
+              <button id="btnSim100" class="btn btn-success btn-sm" type="button">+100 ครั้ง</button>
+              <button id="btnSimReset" class="btn btn-sm" type="button">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="sim-controls-row">
+            <div id="simScenarioChips" class="chip-group"></div>
+          </div>
+
+          <!-- Theoretical Formula Banner -->
+          <div class="formula-box" style="display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 0.75rem; text-align: left;">
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-text);">สูตรความน่าจะเป็นทางทฤษฎี (สสวท.)</div>
+              <div id="simTheoryFormula" style="font-size: 1.2rem; margin-top: 0.25rem;"></div>
+            </div>
+            <div style="border-left: 2px solid var(--primary); padding-left: 1rem;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-text);">ความถี่สัมพัทธ์จากการทดลองจริง</div>
+              <div id="simEmpiricalFormula" style="font-size: 1.15rem; margin-top: 0.25rem;"></div>
+            </div>
+          </div>
+
+          <!-- 4 Live Metrics -->
+          <div class="sim-metrics">
+            <div class="stat-card">
+              <div class="stat-label">จำนวนครั้งที่ทดลอง (N)</div>
+              <div id="simTotalN" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">จำนวนครั้งที่เกิดเหตุการณ์ E</div>
+              <div id="simHitCount" class="stat-value" style="color: var(--success);">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">ความถี่สัมพัทธ์ (ทดลองจริง)</div>
+              <div id="simEmpVal" class="stat-value">0.000</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">ความคลาดเคลื่อน |ทดลอง - ทฤษฎี|</div>
+              <div id="simDiffVal" class="stat-value" style="color: var(--warning);">-</div>
+            </div>
+          </div>
+
+          <!-- Law of Large Numbers Line Chart -->
+          <div class="chart-box">
+            <canvas id="llnCanvas"></canvas>
+          </div>
+
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem;">
+            ผลลัพธ์การสุ่มล่าสุด (สีเขียว = ตรงเงื่อนไขเหตุการณ์ <span class="katex-inline" data-tex="E"></span>):
+          </div>
+          <div id="simRecentTrials" class="recent-trials">
+            <span style="color: var(--text-light); font-size: 0.86rem;">กดปุ่ม +1 ครั้ง, +10 ครั้ง หรือ +100 ครั้ง เพื่อเริ่มจำลองการทดลองสุ่ม</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Quiz 4.3 -->
+      <div id="t43-step-2" class="hidden"></div>
+
+      <!-- Step 3: Summary 4.3 -->
+      <div id="t43-step-3" class="hidden">
+        <div class="summary-grid">
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 1 · สูตรคำนวณความน่าจะเป็น</div>
+            <h3>เมื่อทุกผลลัพธ์มีโอกาสเกิดขึ้นเท่าๆ กัน</h3>
+            <p>หาจำนวนผลลัพธ์ในเหตุการณ์ที่สนใจ <span class="katex-inline" data-tex="n(E)"></span> หารด้วยจำนวนผลลัพธ์ทั้งหมด <span class="katex-inline" data-tex="n(S)"></span> แล้วทอนเป็น<strong>เศษส่วนอย่างต่ำ</strong>เสมอ</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="P(E) = \frac{n(E)}{n(S)}"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 2 · เหตุการณ์ตรงข้าม (ไม่เกิด E)</div>
+            <h3>ใช้ 1 ลบด้วยความน่าจะเป็นที่จะเกิด E</h3>
+            <p>บางโจทย์เช่น "ออกหัวอย่างน้อย 1 เหรียญ" คิดจากกรณีตรงข้ามคือ "ไม่ออกหัวเลย" จะเร็วและลดโอกาสผิดพลาดได้มาก</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="P(\text{ไม่เกิด } E) = 1 - P(E)"></span></div>
+          </div>
+          <div class="summary-step">
+            <div class="summary-step-num">ขั้นที่ 3 · กฎของจำนวนมาก (LLN)</div>
+            <h3>ทดลองมากครั้ง ค่าจริงจะลู่เข้าใกล้ค่าทฤษฎี</h3>
+            <p>ในการทดลองไม่กี่ครั้ง ความถี่สัมพัทธ์อาจแกว่งมาก แต่เมื่อเพิ่มจำนวนครั้งเป็นร้อยหรือพันครั้ง กราฟจะลู่เข้าใกล้เส้น <span class="katex-inline" data-tex="P(E)"></span> ทางทฤษฎี</p>
+            <div class="summary-math"><span class="katex-inline" data-tex="\frac{\text{จำนวนครั้งที่เกิด } E}{N} \xrightarrow{N \to \infty} P(E)"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pen Annotation Overlay Canvas -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penDock" class="pen-dock hidden" role="toolbar" aria-label="เครื่องมือปากกาขีดเขียน">
+    <button class="color-dot active" type="button" data-color="#EF4444" style="background: #EF4444;" aria-label="สีแดง"></button>
+    <button class="color-dot" type="button" data-color="#2563EB" style="background: #2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button class="color-dot" type="button" data-color="#10B981" style="background: #10B981;" aria-label="สีเขียว"></button>
+    <button class="color-dot" type="button" data-color="#F59E0B" style="background: #F59E0B;" aria-label="สีเหลือง"></button>
+    <button id="btnPenSize" class="btn btn-sm" type="button">เส้น: กลาง</button>
+    <button id="btnPenUndo" class="btn btn-sm" type="button">ย้อนกลับ</button>
+    <button id="btnPenClear" class="btn btn-sm" type="button">ล้างกระดาน</button>
+    <button id="btnPenClose" class="btn btn-primary btn-sm" type="button">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/probability-data.js"></script>
+  <script src="assets/chapters/probability.js"></script>
+  <script src="assets/media.js"></script>
+</body>
+</html>
