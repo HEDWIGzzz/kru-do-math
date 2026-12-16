@@ -39,6 +39,24 @@ function surfaceGrid() {
   return lines;
 }
 const drawings={
+intersect:['#e0edff','#2455b9',
+  '<path d="M78 116h217l-7-5m7 5-7 5M142 141V16l-5 7m5-7 5 7" stroke-width="1.8"/>'+
+  '<path d="M142 71h60v45" stroke-dasharray="4 5" opacity=".6"/><path d="M96 124l200-100" stroke-width="3.6"/>'+
+  '<path d="M104 22l190 95" stroke="#dd643e" stroke-width="3.6"/><circle cx="202" cy="71" r="7" fill="#ffce54" stroke="#fff" stroke-width="3"/>'],
+solids:['#ede8ff','#6544bb',
+  '<path d="M74 115l52-94 52 94a52 15 0 0 1-104 0Z" fill="#c1adff"/><path d="M126 21l-18 92a52 15 0 0 0 70 2Z" fill="#966eff" stroke="none" opacity=".35"/>'+
+  '<path d="M74 115a52 15 0 0 1 104 0M126 21v94h52" stroke-dasharray="4 5" stroke-width="1.8"/>'+
+  '<circle cx="247" cy="81" r="49" fill="#b2c5ff"/><circle cx="232" cy="58" r="16" fill="#fff" opacity=".32" stroke="none"/>'+
+  '<path d="M198 81a49 15 0 0 0 98 0"/><path d="M198 81a49 15 0 0 1 98 0" stroke-dasharray="4 5"/><path d="M247 81l29-39"/><circle cx="247" cy="81" r="3" fill="currentColor"/>'],
+dice:['#ffe7df','#ae412b',
+  '<g transform="translate(132 78) rotate(-14)"><rect x="-42" y="-42" width="84" height="84" rx="15" fill="#fff8f3"/>'+
+  '<g fill="currentColor"><circle cx="-22" cy="-22" r="6"/><circle r="6"/><circle cx="22" cy="22" r="6"/></g></g>'+
+  '<g transform="translate(238 78) rotate(14)"><rect x="-42" y="-42" width="84" height="84" rx="15" fill="#ec7959"/>'+
+  '<g fill="#fff" stroke="none"><circle cx="-22" cy="-22" r="7"/><circle cx="22" cy="-22" r="7"/><circle r="7"/><circle cx="22" cy="22" r="7"/><circle cx="-22" cy="22" r="7"/></g></g>'],
+rightAngle:['#fff2cf','#98600f',
+  '<path d="M89 126h186V26Z" fill="#ffdf91"/><path d="M275 109h-17v17" fill="#fff"/>'+
+  '<path d="M89 126l53-28.5a60 60 0 0 1 7 28.5Z" fill="#64cabb"/><path d="M89 126L275 26" stroke="#057e77" stroke-width="3.6"/>'+
+  '<text x="157" y="116" style="fill:#075e59;font:italic 22px Georgia" stroke="none">θ</text>'],
 dotPlot:['#dcf7ee','#06786c',
   '<path d="M70 122H300l-7 -5m7 5-7 5"/>'+
   [1,3,4,6,3,2,1].map((height,i)=>{

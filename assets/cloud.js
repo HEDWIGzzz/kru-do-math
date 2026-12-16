@@ -7,6 +7,10 @@ const Cloud = (() => {
     ['worksheet.html?mode=student','slope']
   ]);
   const media={
+    "media-linear-systems.html": ["intersect", "3 หัวข้อ"],
+    "media-pyramid-cone-sphere.html": ["solids", "3 หัวข้อ"],
+    "media-probability.html": ["dice", "3 หัวข้อ"],
+    "media-trigonometry.html": ["rightAngle", "3 หัวข้อ"],
     "media-functions.html": [
       "inverse",
       "6 บทเรียน"
@@ -53,6 +57,10 @@ const Cloud = (() => {
     ]
   };
   const topics=new Map([
+    ["[3,2,1,\"ระบบสมการเชิงเส้นสองตัวแปร\"]", ["m3-linear-systems", "intersect"]],
+    ["[3,2,1,\"พีระมิด กรวย และทรงกลม\"]", ["m3-pyramid-cone-sphere", "solids"]],
+    ["[3,2,1,\"ความน่าจะเป็น\"]", ["m3-probability", "dice"]],
+    ["[3,2,1,\"อัตราส่วนตรีโกณมิติ\"]", ["m3-trigonometry", "rightAngle"]],
     ["[2,2,1,\"สถิติ (2)\"]", ["m2-statistics", "dotPlot"]],
     ["[2,2,1,\"เส้นขนาน\"]", ["m2-parallel-lines", "parallel"]],
     ["[2,2,1,\"การให้เหตุผลทางเรขาคณิต\"]", ["m2-geometric-reasoning", "compass"]],

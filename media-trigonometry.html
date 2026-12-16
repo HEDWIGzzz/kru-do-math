@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th" data-media="trigonometry" data-chapter="5" data-grade="3" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <title>อัตราส่วนตรีโกณมิติ — คณิตศาสตร์ ม.3 เล่ม 2 บทที่ 5 | KRU DO MATH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/trigonometry.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/classroom.css">
+</head>
+<body>
+  <!-- Pen Overlay Canvas -->
+  <canvas id="pen-canvas" aria-label="กระดานปากกาขีดเขียนทับหน้าจอ"></canvas>
+
+  <!-- Floating Pen Dock -->
+  <div id="pen-dock" class="pen-dock" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <button type="button" class="ink-swatch active" data-ink="#E11D48" style="background:#E11D48" title="สีแดง" aria-label="ปากกาสีแดง"></button>
+    <button type="button" class="ink-swatch" data-ink="#2563EB" style="background:#2563EB" title="สีน้ำเงิน" aria-label="ปากกาสีน้ำเงิน"></button>
+    <button type="button" class="ink-swatch" data-ink="#059669" style="background:#059669" title="สีเขียว" aria-label="ปากกาสีเขียว"></button>
+    <button type="button" class="ink-swatch" data-ink="#D97706" style="background:#D97706" title="สีส้ม" aria-label="ปากกาสีส้ม"></button>
+    <span class="pen-divider"></span>
+    <button type="button" id="btn-pen-size" class="tool-btn" title="สลับขนาดเส้น">เส้น: กลาง</button>
+    <button type="button" id="btn-pen-undo" class="tool-btn" title="ย้อนกลับ 1 เส้น">ย้อนกลับ</button>
+    <button type="button" id="btn-pen-clear" class="tool-btn" title="ล้างกระดาน">ล้าง</button>
+    <button type="button" id="btn-pen-close" class="btn-primary" style="padding:0.42rem 0.85rem;font-size:0.84rem;">เสร็จสิ้น</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Classroom Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="title-block">
+          <span class="title-eyebrow">KRU DO MATH • คณิตศาสตร์ ม.3 เล่ม 2 บทที่ 5 (สสวท. 2560)</span>
+          <h1 class="title-main">อัตราส่วนตรีโกณมิติ</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btn-pen" class="tool-btn" title="เปิด/ปิดโหมดปากกาขีดเขียนทับหน้าจอ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>ปากกา</span>
+        </button>
+        <button type="button" id="btn-font" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับหน้าชั้นเรียน">A+ ขยายฟอนต์</button>
+        <button type="button" id="btn-theme" class="tool-btn" title="สลับโหมดสว่าง/มืด">
+          <span id="theme-label">โหมดมืด</span>
+        </button>
+        <button type="button" id="btn-fullscreen" class="tool-btn" title="แสดงผลเต็มจอ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <span id="fs-label">เต็มจอ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Subtopic Tabs -->
+    <nav class="main-tabs" aria-label="หัวข้อย่อยบทที่ 5">
+      <button type="button" class="main-tab-btn active" data-tab="51">
+        <span class="tab-badge">5.1</span>
+        <span class="tab-meta">
+          <span class="tab-title">ความหมายของอัตราส่วนตรีโกณมิติ</span>
+          <span class="tab-sub">sin, cos, tan • ย่อ–ขยายคงที่ • สลับมุม A ↔ B</span>
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn" data-tab="52">
+        <span class="tab-badge">5.2</span>
+        <span class="tab-meta">
+          <span class="tab-title">อัตราส่วนตรีโกณมิติของมุมแหลม</span>
+          <span class="tab-sub">ที่มาทางเรขาคณิต 30°, 45°, 60° • ตารางฝึกจำ</span>
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn" data-tab="53">
+        <span class="tab-badge">5.3</span>
+        <span class="tab-meta">
+          <span class="tab-title">การนำอัตราส่วนตรีโกณมิติไปใช้แก้ปัญหา</span>
+          <span class="tab-sub">มุมเงย (ตึก/เสาธง/ต้นไม้) • มุมก้ม (ประภาคาร–เรือ)</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- 3-Step Teaching Rhythm Bar -->
+    <div class="phase-bar" role="tablist" aria-label="จังหวะการสอน 3 ขั้น">
+      <div class="phase-pills">
+        <button type="button" class="phase-pill active" data-phase="explore">
+          <span class="phase-num">1</span> สำรวจ
+        </button>
+        <button type="button" class="phase-pill" data-phase="quiz">
+          <span class="phase-num">2</span> ทายคำตอบ
+        </button>
+        <button type="button" class="phase-pill" data-phase="summary">
+          <span class="phase-num">3</span> สรุปวิธีคิดทีละขั้น
+        </button>
+      </div>
+      <div class="shortcut-hint">
+        <span>ในขั้นทายคำตอบ: กด</span>
+        <kbd>Space</kbd> <span>หรือ</span> <kbd>R</kbd> <span>เพื่อซ่อน/เฉลย</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5.1: ความหมายของอัตราส่วนตรีโกณมิติ -->
+    <!-- ========================================================= -->
+    <section id="tab-51" class="tab-panel active">
+      <!-- Phase 1: Explore -->
+      <div id="panel-51-explore" class="phase-panel active">
+        <div class="grid-2">
+          <!-- Interactive SVG Triangle -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">รูปสามเหลี่ยมมุมฉาก ABC โต้ตอบ (<span class="k-inline" data-tex="\angle C = 90^\circ"></span>)</h2>
+              <button type="button" id="btn-51-swap" class="btn-primary" style="padding:0.48rem 0.9rem;font-size:0.86rem;">
+                สลับมุมอ้างอิง A ↔ B
+              </button>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-51" viewBox="0 0 600 400" role="img" aria-label="รูปสามเหลี่ยมมุมฉาก ABC แสดงด้านข้าม ชิด ฉาก"></svg>
+            </div>
+            <div class="side-legend">
+              <span class="legend-pill legend-opp"><span class="dot"></span> ด้านตรงข้ามมุม (ข้าม)</span>
+              <span class="legend-pill legend-adj"><span class="dot"></span> ด้านประชิดมุม (ชิด)</span>
+              <span class="legend-pill legend-hyp"><span class="dot"></span> ด้านตรงข้ามมุมฉาก (ฉาก)</span>
+              <span class="legend-pill legend-ang"><span class="dot"></span> มุมอ้างอิง <span id="lbl-51-ref">A</span></span>
+            </div>
+          </div>
+
+          <!-- Controls & Live Ratios -->
+          <div class="control-stack">
+            <div class="card">
+              <div class="control-stack">
+                <div class="control-box">
+                  <div class="control-top">
+                    <label for="slider-51-angle" class="control-label">ปรับมุมแหลม <span id="lbl-51-theta-name"></span></label>
+                    <span id="val-51-angle" class="value-pill">37°</span>
+                  </div>
+                  <input type="range" id="slider-51-angle" min="15" max="75" step="1" value="37" />
+                  <div class="chip-row" id="chips-51-angle">
+                    <button type="button" class="chip" data-angle51="30">30°</button>
+                    <button type="button" class="chip active" data-angle51="37">37° (3-4-5)</button>
+                    <button type="button" class="chip" data-angle51="45">45°</button>
+                    <button type="button" class="chip" data-angle51="53">53°</button>
+                    <button type="button" class="chip" data-angle51="60">60°</button>
+                  </div>
+                </div>
+
+                <div class="control-box">
+                  <div class="control-top">
+                    <label for="slider-51-scale" class="control-label">ย่อ–ขยายขนาดสามเหลี่ยม (Scale)</label>
+                    <span id="val-51-scale" class="value-pill">1.0×</span>
+                  </div>
+                  <input type="range" id="slider-51-scale" min="0.5" max="2.0" step="0.1" value="1.0" />
+                  <div class="chip-row" id="chips-51-scale">
+                    <button type="button" class="chip" data-scale51="0.5">0.5×</button>
+                    <button type="button" class="chip active" data-scale51="1.0">1.0×</button>
+                    <button type="button" class="chip" data-scale51="1.5">1.5×</button>
+                    <button type="button" class="chip" data-scale51="2.0">2.0×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.65rem;">
+                <h3 class="card-title">อัตราส่วนตรีโกณมิติของมุม <span id="lbl-51-ratio-head">A</span></h3>
+                <span id="badge-51-const" class="value-pill" style="background:var(--adj-soft);color:var(--adj);border-color:var(--adj-border);">อัตราส่วนคงที่เสมอ!</span>
+              </div>
+              <div class="ratio-grid">
+                <div class="ratio-card" id="rcard-sin">
+                  <div class="ratio-name">ไซน์ (Sine)</div>
+                  <div class="ratio-formula" id="math-51-sin"></div>
+                  <div class="ratio-frac" id="frac-51-sin"></div>
+                  <div class="ratio-dec" id="dec-51-sin"></div>
+                </div>
+                <div class="ratio-card" id="rcard-cos">
+                  <div class="ratio-name">โคไซน์ (Cosine)</div>
+                  <div class="ratio-formula" id="math-51-cos"></div>
+                  <div class="ratio-frac" id="frac-51-cos"></div>
+                  <div class="ratio-dec" id="dec-51-cos"></div>
+                </div>
+                <div class="ratio-card" id="rcard-tan">
+                  <div class="ratio-name">แทนเจนต์ (Tangent)</div>
+                  <div class="ratio-formula" id="math-51-tan"></div>
+                  <div class="ratio-frac" id="frac-51-tan"></div>
+                  <div class="ratio-dec" id="dec-51-tan"></div>
+                </div>
+              </div>
+              <div class="callout" style="margin-top:0.75rem;">
+                <span class="callout-icon">💡</span>
+                <div>
+                  <strong>หัวใจสำคัญ (สมบัติสามเหลี่ยมคล้าย):</strong> ลองเลื่อนแถบ <strong>Scale (0.5× – 2.0×)</strong> จะเห็นว่าความยาวด้านทั้ง 3 เปลี่ยนแปลง แต่ค่า <span class="k-inline" data-tex="\sin, \cos, \tan"></span> <strong>เท่าเดิมเป๊ะ!</strong> เพราะขึ้นอยู่กับขนาดของมุมแหลมเท่านั้น
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Quiz 5.1 -->
+      <div id="panel-51-quiz" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ทายคำตอบหน้าชั้นเรียน — 5.1 หาค่า sin, cos, tan จากรูปสามเหลี่ยมมุมฉาก</h2>
+            <span id="q51-counter" class="value-pill">ข้อที่ 1 / 6</span>
+          </div>
+          <div class="quiz-box">
+            <div class="svg-stage">
+              <svg id="svg-51-quiz" viewBox="0 0 500 340" role="img" aria-label="รูปโจทย์สามเหลี่ยมมุมฉาก"></svg>
+            </div>
+            <div>
+              <div id="q51-prompt" class="quiz-prompt"></div>
+              <div id="q51-curtain" class="answer-curtain">
+                <div style="font-size:2rem;margin-bottom:0.35rem;">🔒</div>
+                <div style="font-weight:700;color:var(--text-muted);">ซ่อนคำตอบอยู่ — ให้นักเรียนช่วยกันตอบก่อน</div>
+                <div style="font-size:0.84rem;color:var(--text-soft);margin-top:0.2rem;">กดปุ่มด้านล่าง หรือกด <kbd>Space</kbd> / <kbd>R</kbd> เพื่อเฉลย</div>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" id="btn-q51-toggle" class="btn-primary">เฉลยคำตอบ (Space / R)</button>
+                <button type="button" id="btn-q51-next" class="btn-secondary">ข้อถัดไป →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Summary 5.1 -->
+      <div id="panel-51-summary" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">สรุปวิธีคิดทีละขั้น — 5.1 ความหมายของอัตราส่วนตรีโกณมิติ</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" id="btn-s51-step" class="btn-primary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">เปิดทีละขั้น</button>
+              <button type="button" id="btn-s51-all" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">แสดงทั้งหมด</button>
+              <button type="button" id="btn-s51-reset" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">ซ่อนใหม่</button>
+            </div>
+          </div>
+          <div class="eq-steps" id="steps-51">
+            <div class="eq-step" data-step="1">
+              <span class="eq-step-num">1</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">หาด้านตรงข้ามมุมฉาก (ฉาก) เป็นอันดับแรก</div>
+                <div>ด้านที่อยู่ตรงข้ามมุม <span class="k-inline" data-tex="90^\circ"></span> และเป็นด้านที่ยาวที่สุดในรูปสามเหลี่ยมมุมฉากเสมอ ไม่ว่าจะมองจากมุมแหลมใด</div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="2">
+              <span class="eq-step-num">2</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">ยึดมุมแหลมอ้างอิงที่โจทย์ถาม เพื่อแยก "ข้าม" กับ "ชิด"</div>
+                <div>ด้านที่อยู่ตรงข้ามมุมอ้างอิงคือ <strong style="color:var(--opp);">ด้านตรงข้ามมุม (ข้าม)</strong> และด้านประกอบมุมฉากอีกด้านที่ติดกับมุมอ้างอิงคือ <strong style="color:var(--adj);">ด้านประชิดมุม (ชิด)</strong> (เมื่อสลับมุม <span class="k-inline" data-tex="A \leftrightarrow B"></span> ป้ายข้ามกับชิดจะสลับกันทันที)</div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="3">
+              <span class="eq-step-num">3</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">ใช้สูตรอัตราส่วนตรีโกณมิติมาตรฐาน สสวท.</div>
+                <div class="eq-step-math k-inline" data-tex="\sin A = \frac{\text{ข้าม}}{\text{ฉาก}}, \qquad \cos A = \frac{\text{ชิด}}{\text{ฉาก}}, \qquad \tan A = \frac{\text{ข้าม}}{\text{ชิด}}"></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="4">
+              <span class="eq-step-num">4</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">สมบัติสามเหลี่ยมคล้ายและมุมประกอบมุมฉาก</div>
+                <div>หากย่อหรือขยายรูปสามเหลี่ยมโดยมุมแหลมคงเดิม อัตราส่วน <span class="k-inline" data-tex="\sin, \cos, \tan"></span> จะคงที่เสมอ และเมื่อ <span class="k-inline" data-tex="A + B = 90^\circ"></span> จะได้ <span class="k-inline" data-tex="\sin A = \cos B"></span> และ <span class="k-inline" data-tex="\cos A = \sin B"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5.2: อัตราส่วนตรีโกณมิติของมุมแหลม (30°, 45°, 60°) -->
+    <!-- ========================================================= -->
+    <section id="tab-52" class="tab-panel">
+      <!-- Phase 1: Explore -->
+      <div id="panel-52-explore" class="phase-panel active">
+        <div class="grid-2">
+          <!-- Geometric Derivation -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ที่มาทางเรขาคณิตของมุมพิเศษ</h2>
+              <div class="seg-group" id="seg-52-shape">
+                <button type="button" class="seg-btn active" data-shape52="eq">สามเหลี่ยมด้านเท่า (30°, 60°)</button>
+                <button type="button" class="seg-btn" data-shape52="sq">สี่เหลี่ยมจัตุรัส (45°)</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="svg-52" viewBox="0 0 600 370" role="img" aria-label="แผนภาพที่มาทางเรขาคณิตของมุม 30 45 60 องศา"></svg>
+            </div>
+
+            <div class="control-box" style="margin-top:0.8rem;">
+              <div class="control-top">
+                <span class="control-label" id="lbl-52-cut-title">ตัดครึ่งสามเหลี่ยมด้านเท่ายาวด้านละ 2 หน่วย</span>
+                <span id="val-52-cut" class="value-pill">ตัดครึ่งแล้ว (100%)</span>
+              </div>
+              <input type="range" id="slider-52-cut" min="0" max="100" step="5" value="100" />
+              <div class="chip-row" style="justify-content:space-between;">
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <button type="button" id="btn-52-toggle-cut" class="btn-primary" style="padding:0.4rem 0.85rem;font-size:0.84rem;">ประกอบกลับ / ตัดครึ่ง</button>
+                  <button type="button" id="btn-52-focus30" class="chip active" data-focus52="30">โฟกัสมุม 30°</button>
+                  <button type="button" id="btn-52-focus60" class="chip" data-focus52="60">โฟกัสมุม 60°</button>
+                </div>
+                <div id="math-52-pythag" style="font-size:0.92rem;font-weight:600;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Memory Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">ตารางค่า <span class="k-inline" data-tex="\sin, \cos, \tan"></span> (คลิกแต่ละช่องเพื่อซ่อน/เปิด)</h3>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <button type="button" id="btn-52-hide-all" class="chip">ซ่อนทั้งหมด</button>
+                <button type="button" id="btn-52-show-all" class="chip">เปิดทั้งหมด</button>
+                <button type="button" id="btn-52-hide-rand" class="chip">ซ่อนสุ่ม 4 ช่อง</button>
+              </div>
+            </div>
+
+            <div class="trig-table-wrap">
+              <table class="trig-table" aria-label="ตารางอัตราส่วนตรีโกณมิติของมุม 30 45 60 องศา">
+                <thead>
+                  <tr>
+                    <th style="width:22%;">อัตราส่วน</th>
+                    <th><span class="k-inline" data-tex="30^\circ"></span></th>
+                    <th><span class="k-inline" data-tex="45^\circ"></span></th>
+                    <th><span class="k-inline" data-tex="60^\circ"></span></th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-52-table"></tbody>
+              </table>
+            </div>
+
+            <div id="box-52-explain" class="callout callout-primary" style="margin-top:0.85rem;">
+              <span class="callout-icon">📐</span>
+              <div id="text-52-explain">คลิกที่ช่องใดก็ได้ในตารางเพื่อซ่อน/เปิดฝึกจำหน้าชั้นเรียน และดูการเทียบด้านจากรูปเรขาคณิต</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Quiz 5.2 -->
+      <div id="panel-52-quiz" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ทายคำตอบหน้าชั้นเรียน — 5.2 คำนวณค่าจากมุมพิเศษ 30°, 45°, 60°</h2>
+            <span id="q52-counter" class="value-pill">ข้อที่ 1 / 6</span>
+          </div>
+          <div class="quiz-box">
+            <div class="card" style="background:var(--surface-alt);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:14rem;text-align:center;">
+              <div style="font-size:0.85rem;font-weight:700;color:var(--primary);margin-bottom:0.6rem;" id="q52-tag">โจทย์คำนวณเลขลงตัว</div>
+              <div id="q52-expr" style="font-size:1.45rem;padding:0.5rem;"></div>
+              <div id="q52-subnote" style="font-size:0.88rem;color:var(--text-muted);margin-top:0.45rem;"></div>
+            </div>
+            <div>
+              <div id="q52-prompt" class="quiz-prompt"></div>
+              <div id="q52-curtain" class="answer-curtain">
+                <div style="font-size:2rem;margin-bottom:0.35rem;">🔒</div>
+                <div style="font-weight:700;color:var(--text-muted);">ซ่อนคำตอบอยู่ — ให้นักเรียนช่วยกันแทนค่าก่อน</div>
+                <div style="font-size:0.84rem;color:var(--text-soft);margin-top:0.2rem;">กดปุ่มด้านล่าง หรือกด <kbd>Space</kbd> / <kbd>R</kbd> เพื่อเฉลย</div>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" id="btn-q52-toggle" class="btn-primary">เฉลยคำตอบ (Space / R)</button>
+                <button type="button" id="btn-q52-next" class="btn-secondary">ข้อถัดไป →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Summary 5.2 -->
+      <div id="panel-52-summary" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">สรุปวิธีคิดทีละขั้น — 5.2 เทคนิคจำและที่มาของมุม 30°, 45°, 60°</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" id="btn-s52-step" class="btn-primary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">เปิดทีละขั้น</button>
+              <button type="button" id="btn-s52-all" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">แสดงทั้งหมด</button>
+              <button type="button" id="btn-s52-reset" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">ซ่อนใหม่</button>
+            </div>
+          </div>
+          <div class="eq-steps" id="steps-52">
+            <div class="eq-step" data-step="1">
+              <span class="eq-step-num">1</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">จำรูปสามเหลี่ยมต้นแบบเพียง 2 รูป</div>
+                <div>รูปที่ 1: มุม <span class="k-inline" data-tex="30^\circ\text{–}60^\circ\text{–}90^\circ"></span> มีอัตราส่วนด้าน <span class="k-inline" data-tex="1 : \sqrt{3} : 2"></span> &nbsp;|&nbsp; รูปที่ 2: มุม <span class="k-inline" data-tex="45^\circ\text{–}45^\circ\text{–}90^\circ"></span> มีอัตราส่วนด้าน <span class="k-inline" data-tex="1 : 1 : \sqrt{2}"></span></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="2">
+              <span class="eq-step-num">2</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">แบบรูปช่วยจำค่า sin และ cos ในรูปส่วน 2</div>
+                <div class="eq-step-math k-inline" data-tex="\sin(30^\circ, 45^\circ, 60^\circ) = \frac{\sqrt{1}}{2},\; \frac{\sqrt{2}}{2},\; \frac{\sqrt{3}}{2} \quad \text{และ} \quad \cos \text{ เรียงย้อนกลับ } \frac{\sqrt{3}}{2},\; \frac{\sqrt{2}}{2},\; \frac{\sqrt{1}}{2}"></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="3">
+              <span class="eq-step-num">3</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">หาค่า tan จากการหาร sin ด้วย cos</div>
+                <div class="eq-step-math k-inline" data-tex="\tan \theta = \frac{\sin \theta}{\cos \theta} \;\Longrightarrow\; \tan 30^\circ = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3},\quad \tan 45^\circ = 1,\quad \tan 60^\circ = \sqrt{3}"></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="4">
+              <span class="eq-step-num">4</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">ลำดับการคำนวณนิพจน์ตรีโกณมิติ</div>
+                <div>แทนค่าอัตราส่วนแต่ละตัวให้แม่นยำ (ระวัง <span class="k-inline" data-tex="\sin^2 \theta = (\sin \theta)^2"></span>) แล้วค่อยคูณ–หารก่อนบวก–ลบ และทำตัวส่วนไม่ให้ติดกรณฑ์</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5.3: การนำอัตราส่วนตรีโกณมิติไปใช้แก้ปัญหา -->
+    <!-- ========================================================= -->
+    <section id="tab-53" class="tab-panel">
+      <!-- Phase 1: Explore -->
+      <div id="panel-53-explore" class="phase-panel active">
+        <div class="grid-2">
+          <!-- Interactive Real-World SVG Scene -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ฉากจำลองสถานการณ์จริง</h2>
+              <div class="seg-group" id="seg-53-mode">
+                <button type="button" class="seg-btn active" data-mode53="elevation">(ก) มุมเงย — วัดความสูง</button>
+                <button type="button" class="seg-btn" data-mode53="depression">(ข) มุมก้ม — ประภาคารมองเรือ</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="svg-53" viewBox="0 0 640 400" role="img" aria-label="ฉากจำลองสถานการณ์มุมเงยและมุมก้ม"></svg>
+            </div>
+
+            <!-- Controls under SVG -->
+            <div class="control-box" style="margin-top:0.8rem;">
+              <div class="grid-equal" style="gap:0.75rem;">
+                <div>
+                  <div class="control-top">
+                    <label for="slider-53-angle" class="control-label" id="lbl-53-angle-title">มุมเงย (θ)</label>
+                    <span id="val-53-angle" class="value-pill">30°</span>
+                  </div>
+                  <input type="range" id="slider-53-angle" min="15" max="75" step="1" value="30" />
+                  <div class="chip-row" id="chips-53-angle">
+                    <button type="button" class="chip active" data-angle53="30">30°</button>
+                    <button type="button" class="chip" data-angle53="45">45°</button>
+                    <button type="button" class="chip" data-angle53="60">60°</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="control-top">
+                    <label for="slider-53-dist" class="control-label" id="lbl-53-dist-title">ระยะห่างแนวนอน (d)</label>
+                    <span id="val-53-dist" class="value-pill">30 ม.</span>
+                  </div>
+                  <input type="range" id="slider-53-dist" min="10" max="100" step="5" value="30" />
+                  <div class="chip-row" id="row-53-elev-opts">
+                    <button type="button" class="chip active" data-obj53="building">ตึก</button>
+                    <button type="button" class="chip" data-obj53="flagpole">เสาธง</button>
+                    <button type="button" class="chip" data-obj53="tree">ต้นไม้</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="row-53-eye" style="margin-top:0.75rem;padding-top:0.7rem;border-top:1px solid var(--border);">
+                <div class="control-top" style="margin-bottom:0.35rem;">
+                  <label for="slider-53-eye" class="control-label">ความสูงระดับสายตาผู้สังเกต (h<sub>ตา</sub>)</label>
+                  <span id="val-53-eye" class="value-pill">1.5 ม.</span>
+                </div>
+                <input type="range" id="slider-53-eye" min="0" max="2.0" step="0.1" value="1.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Step-by-Step Equation Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" id="lbl-53-solve-title">วิธีตั้งสมการแก้ปัญหาทีละบรรทัด</h3>
+              <span id="badge-53-tag" class="value-pill">มุมเงย</span>
+            </div>
+            <div class="eq-steps" id="steps-53-live"></div>
+            <div class="callout" style="margin-top:0.85rem;" id="note-53-live"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Quiz 5.3 -->
+      <div id="panel-53-quiz" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ทายคำตอบหน้าชั้นเรียน — 5.3 โจทย์ปัญหามุมเงยและมุมก้ม</h2>
+            <span id="q53-counter" class="value-pill">ข้อที่ 1 / 5</span>
+          </div>
+          <div class="quiz-box">
+            <div class="svg-stage">
+              <svg id="svg-53-quiz" viewBox="0 0 500 340" role="img" aria-label="แผนภาพโจทย์ปัญหามุมเงยและมุมก้ม"></svg>
+            </div>
+            <div>
+              <div id="q53-prompt" class="quiz-prompt"></div>
+              <div id="q53-curtain" class="answer-curtain">
+                <div style="font-size:2rem;margin-bottom:0.35rem;">🔒</div>
+                <div style="font-weight:700;color:var(--text-muted);">ซ่อนคำตอบอยู่ — ให้นักเรียนช่วยกันตั้งสมการก่อน</div>
+                <div style="font-size:0.84rem;color:var(--text-soft);margin-top:0.2rem;">กดปุ่มด้านล่าง หรือกด <kbd>Space</kbd> / <kbd>R</kbd> เพื่อเฉลย</div>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" id="btn-q53-toggle" class="btn-primary">เฉลยคำตอบ (Space / R)</button>
+                <button type="button" id="btn-q53-next" class="btn-secondary">ข้อถัดไป →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Summary 5.3 -->
+      <div id="panel-53-summary" class="phase-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">สรุปวิธีคิดทีละขั้น — 5.3 แนวทางแก้โจทย์ปัญหาตรีโกณมิติ</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" id="btn-s53-step" class="btn-primary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">เปิดทีละขั้น</button>
+              <button type="button" id="btn-s53-all" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">แสดงทั้งหมด</button>
+              <button type="button" id="btn-s53-reset" class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.86rem;">ซ่อนใหม่</button>
+            </div>
+          </div>
+          <div class="eq-steps" id="steps-53">
+            <div class="eq-step" data-step="1">
+              <span class="eq-step-num">1</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">วาดรูปจำลองและลาก "เส้นระดับสายตาแนวนอน" ทุกครั้ง</div>
+                <div>มุมเงยและมุมก้มวัดเทียบกับ <strong>เส้นแนวนอน</strong> เสมอ ห้ามวัดเทียบกับผนังตึกหรือเส้นแนวดิ่ง</div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="2">
+              <span class="eq-step-num">2</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">ถ้าเป็นมุมก้ม ให้ใช้สมบัติ "เส้นขนาน → มุมแย้งเท่ากัน"</div>
+                <div>เส้นระดับสายตาด้านบนขนานกับพื้นน้ำ/พื้นดินด้านล่าง ทำให้ <strong>มุมก้มจากยอดประภาคาร = มุมเงยจากเรือมองขึ้นไป</strong></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="3">
+              <span class="eq-step-num">3</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">เลือกอัตราส่วนตรีโกณมิติที่เชื่อม "ด้านที่รู้" กับ "ด้านที่ต้องหา"</div>
+                <div class="eq-step-math k-inline" data-tex="\tan \theta = \frac{\text{ความสูง (ข้าม)}}{\text{ระยะห่าง (ชิด)}}, \qquad \sin \theta = \frac{\text{ข้าม}}{\text{ฉาก}}, \qquad \cos \theta = \frac{\text{ชิด}}{\text{ฉาก}}"></div>
+              </div>
+            </div>
+            <div class="eq-step step-locked" data-step="4">
+              <span class="eq-step-num">4</span>
+              <div class="eq-step-body">
+                <div class="eq-step-title">ตรวจคำตอบขั้นสุดท้ายก่อนสรุป</div>
+                <div>หากโจทย์กำหนดความสูงระดับสายตา <span class="k-inline" data-tex="h_{\text{ตา}}"></span> ในโจทย์มุมเงย อย่าลืมนำมาบวกเพิ่ม: <span class="k-inline" data-tex="H_{\text{ทั้งหมด}} = y + h_{\text{ตา}}"></span> และใช้ค่าประมาณ <span class="k-inline" data-tex="\sqrt{2} \approx 1.414,\; \sqrt{3} \approx 1.732"></span> เมื่อต้องการคำตอบทศนิยม</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/trigonometry-data.js"></script>
+  <script src="assets/chapters/trigonometry.js"></script>
+  <script src="assets/media.js"></script>
+</body>
+</html>
