@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="th" data-media="expo-log" data-lesson="2" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 CDN + auto-render -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/expo-log.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Annotation Canvas Overlay -->
+  <canvas id="pen-canvas" aria-label="กระดานปากกาวาดบนหน้าจอ"></canvas>
+
+  <!-- Floating Pen Palette -->
+  <div class="pen-toolbar" id="pen-toolbar" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="pen-color active" data-color="#DC2626" style="background:#DC2626" title="สีแดง" aria-label="ปากกาสีแดง"></button>
+    <button type="button" class="pen-color" data-color="#2563EB" style="background:#2563EB" title="สีน้ำเงิน" aria-label="ปากกาสีน้ำเงิน"></button>
+    <button type="button" class="pen-color" data-color="#059669" style="background:#059669" title="สีเขียว" aria-label="ปากกาสีเขียว"></button>
+    <button type="button" class="pen-color" data-color="#F59E0B" style="background:#F59E0B" title="สีเหลืองส้ม" aria-label="ปากกาสีเหลืองส้ม"></button>
+    <button type="button" class="pen-color" data-color="#0F172A" style="background:#0F172A" title="สีดำ" aria-label="ปากกาสีดำ"></button>
+    <div class="pen-divider"></div>
+    <button type="button" class="mini-btn" id="pen-size-btn" title="ขนาดเส้น">เส้น: กลาง</button>
+    <button type="button" class="mini-btn" id="pen-undo-btn" title="ย้อนกลับ 1 เส้น">ย้อนกลับ</button>
+    <button type="button" class="mini-btn" id="pen-clear-btn" title="ล้างทั้งหมด">ล้างจอ</button>
+    <button type="button" class="mini-btn" id="pen-close-btn" title="ปิดโหมดปากกา">ปิดปากกา</button>
+  </div>
+
+  <!-- Top Classroom Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-badge">
+          <span class="brand-dot"></span>
+          <span>ม.4 เพิ่มเติม ล.2 บทที่ 2 • ฟังก์ชันเอกซ์โพเนนเชียล &amp; ลอการิทึม</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="ขั้นตอนการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary" role="tab" aria-selected="false">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" id="btn-font-scale" title="ขยายขนาดตัวอักษรสำหรับหลังห้อง">A+</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+        <button type="button" class="tool-btn" id="btn-pen" title="ปากกาวาดบนหน้าจอ">✎ ปากกา</button>
+        <button type="button" class="tool-btn" id="btn-theme" title="สลับโหมดมืด/สว่าง">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="sublab-bar">
+        <div class="sublab-pills" role="tablist" aria-label="ห้องทดลองย่อย">
+          <button type="button" class="sublab-btn active" data-sublab="mirror">📐 กราฟผกผัน &amp; สะท้อน $y=x$</button>
+          <button type="button" class="sublab-btn" data-sublab="transform">↔️ การเลื่อนขนาน $(h, k)$</button>
+          <button type="button" class="sublab-btn" data-sublab="realworld">📈 ประยุกต์ชีวิตจริง (Growth &amp; Decay)</button>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 1A: MIRROR REFLECTION LAB -->
+      <div id="sublab-mirror" class="sublab-view active">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">กราฟพิกัดฉากโต้ตอบ: $y = a^x$ และ $y = \log_a x$</div>
+              <span style="font-size:0.82rem;color:var(--text-subtle);">คลิกหรือลากบนกราฟเพื่อสำรวจจุดสะท้อน</span>
+            </div>
+            <div class="canvas-stage">
+              <div class="canvas-controls">
+                <button type="button" class="mini-btn" id="mirror-zoom-in" title="ซูมเข้า">+</button>
+                <button type="button" class="mini-btn" id="mirror-zoom-out" title="ซูมออก">−</button>
+                <button type="button" class="mini-btn" id="mirror-reset-view" title="รีเซ็ตมุมมอง">รีเซ็ต</button>
+              </div>
+              <canvas id="mirror-canvas"></canvas>
+            </div>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="swatch" style="background:#2563EB"></span> $y = a^x$</span>
+              <span class="legend-item"><span class="swatch" style="background:#EA580C"></span> $y = \log_a x$</span>
+              <span class="legend-item"><span class="swatch dashed"></span> เส้นสะท้อน $y = x$</span>
+              <span class="legend-item"><span class="swatch" style="background:#7C3AED"></span> เส้นกำกับ ($y=0$ / $x=0$)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="mirror-status-banner" class="status-banner increasing">
+              <span id="mirror-status-text">ฟังก์ชันเพิ่ม ($a > 1$)</span>
+              <span id="mirror-status-arrow">↗ เพิ่มขึ้นตลอด</span>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <span>ปรับค่าฐาน $a$ ($0.2 \le a \le 5,\; a \ne 1$)</span>
+                <span class="val-pill" id="mirror-a-val">a = 2.00</span>
+              </div>
+              <input type="range" id="mirror-a-slider" min="0.2" max="5" step="0.05" value="2" />
+              <div class="preset-row" id="mirror-a-presets">
+                <button type="button" class="preset-chip" data-a="0.25">1/4</button>
+                <button type="button" class="preset-chip" data-a="0.33">1/3</button>
+                <button type="button" class="preset-chip" data-a="0.5">1/2</button>
+                <button type="button" class="preset-chip active" data-a="2">2</button>
+                <button type="button" class="preset-chip" data-a="2.72">e ≈ 2.72</button>
+                <button type="button" class="preset-chip" data-a="3">3</button>
+                <button type="button" class="preset-chip" data-a="4">4</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <span>จุดสำรวจการสะท้อน $x_0$ บน $y = a^x$</span>
+                <span class="val-pill" id="mirror-x0-val">x₀ = 1.00</span>
+              </div>
+              <input type="range" id="mirror-x0-slider" min="-3" max="3" step="0.1" value="1" />
+              <div style="margin-top:0.55rem;font-size:0.88rem;background:var(--surface-alt);padding:0.6rem 0.75rem;border-radius:8px;border:1px solid var(--border);">
+                <div>จุดบน $y=a^x$: <strong id="probe-expo-coord" style="color:var(--primary);">(1.00, 2.00)</strong></div>
+                <div>ภาพสะท้อนบน $y=\log_a x$: <strong id="probe-log-coord" style="color:var(--accent-orange);">(2.00, 1.00)</strong></div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row"><span>องค์ประกอบที่แสดงบนกราฟ</span></div>
+              <div class="check-row">
+                <label><input type="checkbox" id="chk-show-expo" checked /> $y = a^x$</label>
+                <label><input type="checkbox" id="chk-show-log" checked /> $y = \log_a x$</label>
+                <label><input type="checkbox" id="chk-show-yx" checked /> เส้น $y = x$</label>
+                <label><input type="checkbox" id="chk-show-keypts" checked /> จุดสำคัญ</label>
+                <label><input type="checkbox" id="chk-show-asym" checked /> เส้นกำกับ</label>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="label">จุดตัดแกนของ $y = a^x$</div>
+                <div class="value" id="mirror-expo-key">$(0, 1)$ และ $(1, 2.00)$</div>
+              </div>
+              <div class="info-box">
+                <div class="label">จุดตัดแกนของ $y = \log_a x$</div>
+                <div class="value" id="mirror-log-key">$(1, 0)$ และ $(2.00, 1)$</div>
+              </div>
+              <div class="info-box">
+                <div class="label">เส้นกำกับแนวนอน ($y = a^x$)</div>
+                <div class="value">$y = 0$ (แกน $X$)</div>
+              </div>
+              <div class="info-box">
+                <div class="label">เส้นกำกับแนวตั้ง ($y = \log_a x$)</div>
+                <div class="value">$x = 0$ (แกน $Y$)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 1B: TRANSFORMATIONS LAB -->
+      <div id="sublab-transform" class="sublab-view">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">การเลื่อนขนานกราฟ (Horizontal &amp; Vertical Shifts)</div>
+              <div class="preset-row" style="margin-top:0;">
+                <button type="button" class="preset-chip active" id="tf-type-expo">เอกซ์โพเนนเชียล $a^{x-h}+k$</button>
+                <button type="button" class="preset-chip" id="tf-type-log">ลอการิทึม $\log_a(x-h)+k$</button>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="transform-canvas"></canvas>
+            </div>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="swatch" style="background:#94A3B8"></span> กราฟตั้งต้น ($h=0, k=0$)</span>
+              <span class="legend-item"><span class="swatch" id="tf-active-swatch" style="background:#2563EB"></span> กราฟหลังเลื่อนขนาน</span>
+              <span class="legend-item"><span class="swatch" style="background:#DC2626"></span> เส้นกำกับใหม่</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="formula-hero" id="tf-formula-display"></div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <span>ฐาน $a$ ($a > 0,\; a \ne 1$)</span>
+                <span class="val-pill" id="tf-a-val">a = 2.00</span>
+              </div>
+              <input type="range" id="tf-a-slider" min="0.25" max="4" step="0.05" value="2" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <span>เลื่อนแนวนอน $h$ (ซ้าย/ขวา)</span>
+                <span class="val-pill" id="tf-h-val">h = 0.0</span>
+              </div>
+              <input type="range" id="tf-h-slider" min="-5" max="5" step="0.5" value="0" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <span>เลื่อนแนวตั้ง $k$ (ขึ้น/ลง)</span>
+                <span class="val-pill" id="tf-k-val">k = 0.0</span>
+              </div>
+              <input type="range" id="tf-k-slider" min="-5" max="5" step="0.5" value="0" />
+              <div style="margin-top:0.65rem;">
+                <button type="button" class="mini-btn" id="tf-reset-btn">รีเซ็ต $h=0, k=0$</button>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="label">โดเมน ($D_f$)</div>
+                <div class="value" id="tf-domain"></div>
+              </div>
+              <div class="info-box">
+                <div class="label">เรนจ์ ($R_f$)</div>
+                <div class="value" id="tf-range"></div>
+              </div>
+              <div class="info-box">
+                <div class="label">เส้นกำกับ (Asymptote)</div>
+                <div class="value" id="tf-asymptote" style="color:var(--accent-red);"></div>
+              </div>
+              <div class="info-box">
+                <div class="label">จุดอ้างอิงที่เลื่อนตาม</div>
+                <div class="value" id="tf-anchor"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 1C: REAL-WORLD GROWTH & DECAY SIMULATOR -->
+      <div id="sublab-realworld" class="sublab-view">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" id="rw-chart-title">จำลองดอกเบี้ยทบต้น $A(t) = P(1+r)^t$</div>
+              <div class="preset-row" style="margin-top:0;">
+                <button type="button" class="preset-chip active" id="rw-mode-interest">💰 ดอกเบี้ยทบต้น (Growth)</button>
+                <button type="button" class="preset-chip" id="rw-mode-halflife">☢️ ครึ่งชีวิตกัมมันตรังสี (Decay)</button>
+              </div>
+            </div>
+            <div class="canvas-stage" style="height:410px;">
+              <canvas id="rw-canvas"></canvas>
+            </div>
+            <div class="data-table-wrap">
+              <table class="clean-table">
+                <thead id="rw-table-head"></thead>
+                <tbody id="rw-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="formula-hero" id="rw-formula-display"></div>
+
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-label" id="rw-kpi1-label">เงินรวมเมื่อครบกำหนด</div>
+                <div class="kpi-val" id="rw-kpi1-val">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" id="rw-kpi2-label">ดอกเบี้ยสะสม</div>
+                <div class="kpi-val" id="rw-kpi2-val" style="color:var(--secondary);">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" id="rw-kpi3-label">เวลาเงินโตเป็น 2 เท่า</div>
+                <div class="kpi-val" id="rw-kpi3-val" style="color:var(--accent-orange);">-</div>
+              </div>
+            </div>
+
+            <!-- Interest Controls -->
+            <div id="rw-controls-interest">
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>เงินต้น $P$ (บาท)</span>
+                  <span class="val-pill" id="rw-p-val">10,000 บาท</span>
+                </div>
+                <input type="range" id="rw-p-slider" min="1000" max="100000" step="1000" value="10000" />
+              </div>
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>อัตราดอกเบี้ยต่อปี $r$ (%)</span>
+                  <span class="val-pill" id="rw-r-val">8%</span>
+                </div>
+                <input type="range" id="rw-r-slider" min="1" max="20" step="0.5" value="8" />
+              </div>
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>ระยะเวลา $t$ (ปี)</span>
+                  <span class="val-pill" id="rw-t-val">15 ปี</span>
+                </div>
+                <input type="range" id="rw-t-slider" min="1" max="30" step="1" value="15" />
+              </div>
+            </div>
+
+            <!-- Half-Life Controls -->
+            <div id="rw-controls-halflife" style="display:none;">
+              <div class="control-group">
+                <div class="slider-label-row"><span>ตัวอย่างธาตุกัมมันตรังสี</span></div>
+                <div class="preset-row" id="rw-isotope-presets">
+                  <button type="button" class="preset-chip active" data-half="8" data-unit="วัน">ไอโอดีน-131 (8 วัน)</button>
+                  <button type="button" class="preset-chip" data-half="5.3" data-unit="ปี">โคบอลต์-60 (5.3 ปี)</button>
+                  <button type="button" class="preset-chip" data-half="12.3" data-unit="ปี">ทริเทียม (12.3 ปี)</button>
+                  <button type="button" class="preset-chip" data-half="4" data-unit="ชม.">กำหนดเอง (4 ชม.)</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>ปริมาณเริ่มต้น $N_0$ (กรัม)</span>
+                  <span class="val-pill" id="rw-n0-val">100 กรัม</span>
+                </div>
+                <input type="range" id="rw-n0-slider" min="20" max="1000" step="20" value="100" />
+              </div>
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>ครึ่งชีวิต $T$ (<span id="rw-hl-unit1">วัน</span>)</span>
+                  <span class="val-pill" id="rw-hl-val">8 วัน</span>
+                </div>
+                <input type="range" id="rw-hl-slider" min="1" max="20" step="0.1" value="8" />
+              </div>
+              <div class="control-group">
+                <div class="slider-label-row">
+                  <span>เวลาที่ผ่านไป $t$ (<span id="rw-hl-unit2">วัน</span>)</span>
+                  <span class="val-pill" id="rw-ht-val">24 วัน</span>
+                </div>
+                <input type="range" id="rw-ht-slider" min="1" max="60" step="1" value="24" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="quiz-toolbar">
+          <div class="quiz-filter-group" id="quiz-cat-buttons">
+            <button type="button" class="sublab-btn active" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="sublab-btn" data-cat="convert">(ก) เปลี่ยนรูป Expo ↔ Log</button>
+            <button type="button" class="sublab-btn" data-cat="props">(ข) สมบัติลอการิทึม</button>
+            <button type="button" class="sublab-btn" data-cat="eq">(ค) สมการ &amp; อสมการ (จุดหลอก)</button>
+          </div>
+          <div>
+            <select id="quiz-question-select" class="quiz-select" aria-label="เลือกข้อคำถาม"></select>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+              <span class="tag-badge" id="quiz-cat-badge">หมวดหมู่</span>
+              <span class="tag-badge trap" id="quiz-trap-badge" style="display:none;">⚠️ ระวังจุดหลอก!</span>
+            </div>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--text-subtle);" id="quiz-counter">ข้อ 1 / 18</span>
+          </div>
+
+          <div class="quiz-question-box" id="quiz-question-text"></div>
+
+          <div class="quiz-actions">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="quiz-toggle-ans">
+                <span id="quiz-toggle-label">แสดงเฉลยละเอียด</span>
+                <span class="kbd">Space</span>
+              </button>
+              <button type="button" class="btn-secondary" id="quiz-hint-btn">💡 คำใบ้</button>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="quiz-prev-btn">← ก่อนหน้า</button>
+              <button type="button" class="btn-secondary" id="quiz-next-btn">ถัดไป →</button>
+              <button type="button" class="btn-secondary" id="quiz-random-btn">🎲 สุ่มข้อใหม่ <span class="kbd">R</span></button>
+            </div>
+          </div>
+
+          <div class="hint-box" id="quiz-hint-box"></div>
+
+          <div class="solution-box hidden-state" id="quiz-solution-box" tabindex="0" role="button" aria-label="คลิกเพื่อแสดงหรือซ่อนเฉลย">
+            <div id="quiz-hidden-placeholder">
+              <div style="font-size:1.05rem;font-weight:700;margin-bottom:0.25rem;">🔒 ซ่อนเฉลยอยู่ — ให้นักเรียนลองคิดก่อน</div>
+              <div style="font-size:0.86rem;">คลิกกล่องนี้ หรือกดปุ่ม <strong>Space</strong> เพื่อเปิดเฉลยทีละขั้น</div>
+            </div>
+            <div id="quiz-revealed-content" style="display:none;text-align:left;">
+              <div class="solution-answer-headline" id="quiz-answer-headline"></div>
+              <div class="solution-steps" id="quiz-solution-steps"></div>
+              <div class="trap-callout" id="quiz-trap-note" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <!-- Card 1: Laws of Exponents -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. สมบัติของเลขยกกำลัง ($a, b > 0$ และ $m, n \in \mathbb{R}$)</div>
+          </div>
+          <div class="law-list">
+            <div class="law-item"><span class="law-num">1</span><div class="law-content">$a^m \cdot a^n = a^{m+n}$<span class="law-note">ฐานเหมือนกันคูณกัน นำเลขชี้กำลังมาบวก</span></div></div>
+            <div class="law-item"><span class="law-num">2</span><div class="law-content">$\dfrac{a^m}{a^n} = a^{m-n}$<span class="law-note">ฐานเหมือนกันหารกัน นำเลขชี้กำลังมาลบ</span></div></div>
+            <div class="law-item"><span class="law-num">3</span><div class="law-content">$(a^m)^n = a^{mn}$<span class="law-note">เลขยกกำลังซ้อนกัน นำเลขชี้กำลังมาคูณ</span></div></div>
+            <div class="law-item"><span class="law-num">4</span><div class="law-content">$(ab)^n = a^n b^n$ และ $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$</div></div>
+            <div class="law-item"><span class="law-num">5</span><div class="law-content">$a^0 = 1$<span class="law-note">เมื่อ $a \ne 0$</span></div></div>
+            <div class="law-item"><span class="law-num">6</span><div class="law-content">$a^{-n} = \dfrac{1}{a^n}$ และ $\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n$</div></div>
+            <div class="law-item"><span class="law-num">7</span><div class="law-content">$a^{\frac{m}{n}} = \sqrt[n]{a^m} = (\sqrt[n]{a})^m$</div></div>
+            <div class="law-item"><span class="law-num">8</span><div class="law-content">นิยามเชื่อมลอการิทึม: $y = a^x \iff x = \log_a y$<span class="law-note">เมื่อ $a > 0, a \ne 1$ และ $y > 0$</span></div></div>
+          </div>
+        </div>
+
+        <!-- Card 2: 10 Laws of Logarithms -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. สมบัติของลอการิทึม 10 ข้อ ($a, c > 0, a, c \ne 1, M, N > 0$)</div>
+          </div>
+          <div class="law-list">
+            <div class="law-item"><span class="law-num">1</span><div class="law-content">$\log_a 1 = 0$ <span class="law-note">เพราะ $a^0 = 1$</span></div></div>
+            <div class="law-item"><span class="law-num">2</span><div class="law-content">$\log_a a = 1$ <span class="law-note">เพราะ $a^1 = a$</span></div></div>
+            <div class="law-item"><span class="law-num">3</span><div class="law-content">$\log_a (MN) = \log_a M + \log_a N$</div></div>
+            <div class="law-item"><span class="law-num">4</span><div class="law-content">$\log_a \left(\dfrac{M}{N}\right) = \log_a M - \log_a N$</div></div>
+            <div class="law-item"><span class="law-num">5</span><div class="law-content">$\log_a M^k = k \log_a M$</div></div>
+            <div class="law-item"><span class="law-num">6</span><div class="law-content">$\log_{a^n} M^m = \dfrac{m}{n}\log_a M$ <span class="law-note">($n \ne 0$)</span></div></div>
+            <div class="law-item"><span class="law-num">7</span><div class="law-content">$a^{\log_a M} = M$ <span class="law-note">ฐานเท่ากับฐานของ log ตัดกันได้</span></div></div>
+            <div class="law-item"><span class="law-num">8</span><div class="law-content">$\log_a b = \dfrac{\log_c b}{\log_c a}$ <span class="law-note">สูตรเปลี่ยนฐาน (Change of Base)</span></div></div>
+            <div class="law-item"><span class="law-num">9</span><div class="law-content">$\log_a b = \dfrac{1}{\log_b a}$ <span class="law-note">เมื่อ $b > 0, b \ne 1$</span></div></div>
+            <div class="law-item"><span class="law-num">10</span><div class="law-content">$\log x = \log_{10} x$ และ $\ln x = \log_e x$ <span class="law-note">ลอการิทึมสามัญ &amp; ธรรมชาติ ($e \approx 2.718$)</span></div></div>
+          </div>
+
+          <div class="proof-box">
+            <strong>พิสูจน์ย่อ สูตรเปลี่ยนฐาน $\log_a b = \dfrac{\log_c b}{\log_c a}$:</strong><br />
+            ให้ $x = \log_a b \iff a^x = b$ จากนั้นใส่ $\log_c$ ทั้งสองข้างจะได้ $\log_c (a^x) = \log_c b \implies x \log_c a = \log_c b$ ดังนั้น $x = \dfrac{\log_c b}{\log_c a}$ (เมื่อ $\log_c a \ne 0$)
+          </div>
+        </div>
+
+        <!-- Card 3: Comparison Table -->
+        <div class="card summary-full">
+          <div class="card-header">
+            <div class="card-title">3. ตารางเปรียบเทียบฟังก์ชันเอกซ์โพเนนเชียล $y = a^x$ กับฟังก์ชันลอการิทึม $y = \log_a x$</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>สมบัติที่เปรียบเทียบ</th>
+                  <th>ฟังก์ชันเอกซ์โพเนนเชียล $y = a^x$</th>
+                  <th>ฟังก์ชันลอการิทึม $y = \log_a x$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>โดเมน ($D_f$)</strong></td>
+                  <td>$\mathbb{R} = (-\infty, \infty)$</td>
+                  <td>$\mathbb{R}^+ = (0, \infty)$ &nbsp;(หลัง $\log$ ต้องมากกว่า $0$)</td>
+                </tr>
+                <tr>
+                  <td><strong>เรนจ์ ($R_f$)</strong></td>
+                  <td>$\mathbb{R}^+ = (0, \infty)$ &nbsp;($a^x > 0$ เสมอ)</td>
+                  <td>$\mathbb{R} = (-\infty, \infty)$</td>
+                </tr>
+                <tr>
+                  <td><strong>จุดตัดแกนพิกัด</strong></td>
+                  <td>ตัดแกน $Y$ ที่ $(0, 1)$ &nbsp;(ไม่ตัดแกน $X$)</td>
+                  <td>ตัดแกน $X$ ที่ $(1, 0)$ &nbsp;(ไม่ตัดแกน $Y$)</td>
+                </tr>
+                <tr>
+                  <td><strong>จุดสำคัญอีก 1 จุด</strong></td>
+                  <td>$(1, a)$</td>
+                  <td>$(a, 1)$</td>
+                </tr>
+                <tr>
+                  <td><strong>เส้นกำกับ (Asymptote)</strong></td>
+                  <td>เส้นกำกับแนวนอน $y = 0$ (แกน $X$)</td>
+                  <td>เส้นกำกับแนวตั้ง $x = 0$ (แกน $Y$)</td>
+                </tr>
+                <tr>
+                  <td><strong>กรณี $a > 1$ (ฟังก์ชันเพิ่ม)</strong></td>
+                  <td>$a^{x_1} < a^{x_2} \iff x_1 < x_2$ (เครื่องหมายเหมือนเดิม)</td>
+                  <td>$\log_a x_1 < \log_a x_2 \iff x_1 < x_2$ (เครื่องหมายเหมือนเดิม)</td>
+                </tr>
+                <tr>
+                  <td><strong>กรณี $0 < a < 1$ (ฟังก์ชันลด)</strong></td>
+                  <td>$a^{x_1} < a^{x_2} \iff x_1 > x_2$ (<strong style="color:var(--accent-red);">กลับเครื่องหมาย!</strong>)</td>
+                  <td>$\log_a x_1 < \log_a x_2 \iff x_1 > x_2$ (<strong style="color:var(--accent-red);">กลับเครื่องหมาย!</strong>)</td>
+                </tr>
+                <tr>
+                  <td><strong>ความสัมพันธ์ของกราฟ</strong></td>
+                  <td colspan="2">เป็นฟังก์ชันผกผันซึ่งกันและกัน กราฟสมมาตรกันโดยมีเส้นตรง $y = x$ เป็นแกนสะท้อน</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 4: Inequality & Equation Rules -->
+        <div class="card summary-full">
+          <div class="card-header">
+            <div class="card-title">4. หลักการแก้สมการและอสมการ Expo &amp; Log (Checklist 4 ขั้นกันพลาด)</div>
+          </div>
+          <div class="checklist-grid">
+            <div class="step-card">
+              <h4>ขั้นที่ 1: เช็คโดเมนก่อนเสมอ (เฉพาะ Log)</h4>
+              <p>ทุกพจน์ที่อยู่หลัง $\log$ ต้องเป็นบวกเสมอ ($g(x) > 0$) และฐานของ $\log$ ต้องมากกว่า $0$ และไม่เท่ากับ $1$ นำเงื่อนไขนี้มาอินเตอร์เซกชันกับคำตอบสุดท้ายทุกครั้ง</p>
+            </div>
+            <div class="step-card">
+              <h4>ขั้นที่ 2: จัดรูปให้ฐานเท่ากัน หรือยุบ $\log$</h4>
+              <p>ใช้สมบัติเลขยกกำลัง/ลอการิทึมเพื่อจัดรูปเป็น $a^{f(x)} \lesseqgtr a^{g(x)}$ หรือ $\log_a f(x) \lesseqgtr \log_a g(x)$ (หรือสมมติตัวแปร $u = a^x$ เมื่อเป็นสมการกำลังสอง)</p>
+            </div>
+            <div class="step-card">
+              <h4>ขั้นที่ 3: ปลดฐาน / ปลด $\log$ — เช็คค่าฐาน $a$!</h4>
+              <p>ถ้า $a > 1$ <strong>คงเครื่องหมายอสมการเดิม</strong> แต่ถ้า $0 < a < 1$ <strong>ต้องกลับเครื่องหมายอสมการทันที!</strong> (จุดที่นักเรียนพลาดบ่อยที่สุด)</p>
+            </div>
+            <div class="step-card">
+              <h4>ขั้นที่ 4: ตรวจคำตอบและตัด Extraneous Root</h4>
+              <p>ระวังสมการเอกซ์โพเนนเชียลที่แทน $u = a^x$ แล้วได้ $u \le 0$ (ใช้ไม่ได้เพราะ $a^x > 0$ เสมอ) และสมการลอการิทึมที่ได้ค่า $x$ ที่ทำให้หลัง $\log \le 0$ ต้องตัดทิ้ง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/expo-log-data.js"></script>
+  <script src="assets/chapters/expo-log.js"></script>
+</body>
+</html>

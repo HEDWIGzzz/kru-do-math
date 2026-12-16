@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th" data-media="quadratic-equations" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>สมการกำลังสองตัวแปรเดียว — คณิตศาสตร์ ม.3 เล่ม 1 บทที่ 3 | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/quadratic-equations.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.3 เล่ม 1 • บทที่ 3: สมการกำลังสองตัวแปรเดียว</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnFont" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับจอห้องเรียน">A+</button>
+        <button type="button" id="btnTheme" class="tool-btn" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button type="button" id="btnFullscreen" class="tool-btn" title="เต็มหน้าจอ">⛶</button>
+        <button type="button" id="btnPen" class="tool-btn" title="ปากกาวาดบนหน้าจอ">✏️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="lab-grid">
+        <!-- Graph Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>กราฟพาราโบลา $y = ax^2 + bx + c$ เชื่อมค่าดิสคริมิแนนต์</span>
+            <span id="vertexReadout" style="font-size:0.85em; color:var(--text-muted); font-weight:600;"></span>
+          </div>
+          <div class="graph-wrap">
+            <canvas id="parabolaCanvas"></canvas>
+          </div>
+          <div class="graph-legend">
+            <span class="legend-item"><span class="dot" style="background:#2563EB;"></span> เส้นโค้งพาราโบลา</span>
+            <span class="legend-item"><span class="dot" style="background:#059669;"></span> จุดตัดแกน $X$ (คำตอบของสมการ)</span>
+            <span class="legend-item"><span class="dot" style="background:#D97706;"></span> จุดยอด $(h, k)$</span>
+          </div>
+        </div>
+
+        <!-- Controls & Discriminant Panel -->
+        <div class="card">
+          <div class="card-title">ปรับสัมประสิทธิ์ $a, b, c$</div>
+          <div id="liveEquationBanner" class="eq-banner"></div>
+
+          <div class="preset-row">
+            <button type="button" class="chip-btn" data-abc="1,-5,6">2 คำตอบ ($x^2 - 5x + 6 = 0$)</button>
+            <button type="button" class="chip-btn" data-abc="1,4,4">1 คำตอบ ($x^2 + 4x + 4 = 0$)</button>
+            <button type="button" class="chip-btn" data-abc="1,2,5">ไม่มีคำตอบจริง ($x^2 + 2x + 5 = 0$)</button>
+            <button type="button" class="chip-btn" data-abc="-1,2,3">พาราโบลาคว่ำ ($-x^2 + 2x + 3 = 0$)</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="sliderA" class="slider-label">ค่า $a$:</label>
+              <input id="sliderA" type="range" min="-5" max="5" step="1" value="1" />
+              <span id="valA" class="slider-val">1</span>
+            </div>
+            <div class="slider-row">
+              <label for="sliderB" class="slider-label">ค่า $b$:</label>
+              <input id="sliderB" type="range" min="-12" max="12" step="1" value="-5" />
+              <span id="valB" class="slider-val">-5</span>
+            </div>
+            <div class="slider-row">
+              <label for="sliderC" class="slider-label">ค่า $c$:</label>
+              <input id="sliderC" type="range" min="-12" max="12" step="1" value="6" />
+              <span id="valC" class="slider-val">6</span>
+            </div>
+          </div>
+
+          <div id="discStatusBox" class="disc-box two-roots">
+            <span id="discBadge" class="disc-badge">2 คำตอบจริง</span>
+            <div id="discDetail" style="font-size:0.95em;"></div>
+          </div>
+
+          <div class="roots-summary">
+            <div class="mini-stat">
+              <div class="mini-stat-label">ค่าดิสคริมิแนนต์ ($b^2 - 4ac$)</div>
+              <div id="discValue" class="mini-stat-val"></div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">คำตอบของสมการ ($y = 0$)</div>
+              <div id="rootsValue" class="mini-stat-val"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Method Solver Lab -->
+      <div class="card solver-section">
+        <div class="card-title">
+          <span>ห้องทดลองวิธีแก้สมการกำลังสอง 3 วิธี (โจทย์เดียวกัน)</span>
+          <div class="preset-row" style="margin-bottom:0;">
+            <button type="button" id="btnSyncLab" class="chip-btn active">ใช้สมการจากกราฟด้านบน</button>
+            <button type="button" class="chip-btn solver-preset" data-sabc="1,6,5">$x^2 + 6x + 5 = 0$</button>
+            <button type="button" class="chip-btn solver-preset" data-sabc="2,-5,-3">$2x^2 - 5x - 3 = 0$</button>
+            <button type="button" class="chip-btn solver-preset" data-sabc="1,-6,9">$x^2 - 6x + 9 = 0$</button>
+            <button type="button" class="chip-btn solver-preset" data-sabc="1,4,-1">$x^2 + 4x - 1 = 0$</button>
+          </div>
+        </div>
+
+        <div id="solverEqBanner" class="eq-banner" style="margin-bottom:14px;"></div>
+
+        <div class="method-tabs">
+          <button type="button" class="method-tab active" data-method="factor">วิธีที่ 1: แยกตัวประกอบ</button>
+          <button type="button" class="method-tab" data-method="cts">วิธีที่ 2: ทำเป็นกำลังสองสมบูรณ์ (พร้อมภาพพื้นที่)</button>
+          <button type="button" class="method-tab" data-method="formula">วิธีที่ 3: ใช้สูตรกำลังสอง</button>
+        </div>
+
+        <div id="solverBody" class="solver-body">
+          <div id="solverSteps" class="steps-list"></div>
+          <div id="ctsDiagramContainer" class="cts-diagram-box" style="display:none;">
+            <svg id="ctsSvg" viewBox="0 0 360 320" width="100%" style="max-width:360px; height:auto;"></svg>
+            <div id="ctsCaption" class="cts-caption"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="card quiz-card">
+        <div class="quiz-controls">
+          <div class="preset-row" style="margin-bottom:0;">
+            <button type="button" class="chip-btn quiz-filter active" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="chip-btn quiz-filter" data-cat="solve">หาคำตอบสมการ</button>
+            <button type="button" class="chip-btn quiz-filter" data-cat="disc">ค่า $b^2-4ac$</button>
+            <button type="button" class="chip-btn quiz-filter" data-cat="word">โจทย์ปัญหา สสวท.</button>
+          </div>
+          <div style="font-size:0.85em; color:var(--text-muted);">
+            คีย์ลัด: <span class="kbd-hint">Space</span> ซ่อน/เฉลย • <span class="kbd-hint">R</span> สุ่มข้อใหม่
+          </div>
+        </div>
+
+        <div class="quiz-meta">
+          <span id="quizCatBadge" class="chapter-badge"></span>
+          <span id="quizIndexLabel" style="font-weight:700; color:var(--text-muted);"></span>
+        </div>
+
+        <div id="quizQuestionBox" class="quiz-question"></div>
+
+        <div class="quiz-actions">
+          <button type="button" id="btnToggleAnswer" class="btn-primary">เฉลยคำตอบ (Space)</button>
+          <button type="button" id="btnToggleHint" class="btn-secondary">ดูคำใบ้</button>
+          <button type="button" id="btnRandomQuiz" class="btn-secondary">สุ่มข้อใหม่ (R)</button>
+          <button type="button" id="btnPrevQuiz" class="btn-secondary">◀ ข้อก่อนหน้า</button>
+          <button type="button" id="btnNextQuiz" class="btn-secondary">ข้อถัดไป ▶</button>
+        </div>
+
+        <div id="quizHintBox" class="hint-box"></div>
+        <div id="quizAnswerBox" class="answer-box"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <!-- Card 1: Proof of Quadratic Formula -->
+        <div class="card">
+          <h2 class="card-title">1. พิสูจน์ที่มาของสูตรกำลังสอง</h2>
+          <p style="margin-top:0; color:var(--text-muted);">
+            กำหนดสมการกำลังสองรูปมาตรฐาน $ax^2 + bx + c = 0$ เมื่อ $a \neq 0$
+          </p>
+          <div class="proof-step"><strong>ขั้นที่ 1:</strong> หารตลอดด้วย $a$ จะได้ $x^2 + \dfrac{b}{a}x + \dfrac{c}{a} = 0$</div>
+          <div class="proof-step"><strong>ขั้นที่ 2:</strong> ย้ายค่าคงตัวไปด้านขวา $x^2 + \dfrac{b}{a}x = -\dfrac{c}{a}$</div>
+          <div class="proof-step"><strong>ขั้นที่ 3:</strong> บวก $\left(\dfrac{b}{2a}\right)^2$ ทั้งสองข้างเพื่อทำเป็นกำลังสองสมบูรณ์<br/>
+            $$x^2 + \frac{b}{a}x + \left(\frac{b}{2a}\right)^2 = \left(\frac{b}{2a}\right)^2 - \frac{c}{a}$$
+          </div>
+          <div class="proof-step"><strong>ขั้นที่ 4:</strong> จัดรูปด้านซ้ายและรวมส่วนด้านขวา<br/>
+            $$\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}$$
+          </div>
+          <div class="proof-step"><strong>ขั้นที่ 5:</strong> ถอดรากที่สองทั้งสองข้าง (เมื่อ $b^2 - 4ac \ge 0$)<br/>
+            $$x + \frac{b}{2a} = \pm \frac{\sqrt{b^2 - 4ac}}{2a}$$
+          </div>
+          <div class="proof-step" style="border-left:4px solid var(--success);"><strong>สรุปสูตร:</strong><br/>
+            $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+          </div>
+        </div>
+
+        <!-- Card 2: Discriminant Conditions -->
+        <div class="card">
+          <h2 class="card-title">2. เงื่อนไขค่าดิสคริมิแนนต์ ($\Delta = b^2 - 4ac$)</h2>
+          <p style="margin-top:0; color:var(--text-muted);">
+            ค่าใต้เครื่องหมายกรณฑ์ $b^2 - 4ac$ เป็นตัวชี้วัดจำนวนคำตอบที่เป็นจำนวนจริง และจุดตัดแกน $X$ ของกราฟ $y = ax^2 + bx + c$
+          </p>
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>เงื่อนไข</th>
+                <th>จำนวนคำตอบจริง</th>
+                <th>ลักษณะกราฟกับแกน $X$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$b^2 - 4ac > 0$</td>
+                <td><strong style="color:var(--success);">มี 2 คำตอบ</strong><br/>$x = \dfrac{-b \pm \sqrt{b^2-4ac}}{2a}$</td>
+                <td>พาราโบลา<strong>ตัดแกน $X$ 2 จุด</strong></td>
+              </tr>
+              <tr>
+                <td>$b^2 - 4ac = 0$</td>
+                <td><strong style="color:var(--warning);">มี 1 คำตอบ</strong><br/>$x = -\dfrac{b}{2a}$</td>
+                <td>พาราโบลา<strong>สัมผัสแกน $X$ 1 จุด</strong> (จุดยอดอยู่บนแกน $X$)</td>
+              </tr>
+              <tr>
+                <td>$b^2 - 4ac < 0$</td>
+                <td><strong style="color:var(--danger);">ไม่มีคำตอบที่เป็นจำนวนจริง</strong></td>
+                <td>พาราโบลา<strong>ไม่ตัดแกน $X$</strong> (ลอยเหนือแกน $X$ เมื่อ $a>0$ หรืออยู่ใต้แกน $X$ เมื่อ $a<0$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Card 3: Word Problem Steps -->
+        <div class="card">
+          <h2 class="card-title">3. ขั้นตอนแก้โจทย์ปัญหาสมการกำลังสอง (สสวท.)</h2>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-head">ขั้นที่ 1: กำหนดตัวแปร</div>
+              อ่านโจทย์และกำหนด $x$ แทนสิ่งที่โจทย์ถาม (หรือปริมาณเริ่มต้นที่เกี่ยวข้อง)
+            </div>
+            <div class="step-item">
+              <div class="step-head">ขั้นที่ 2: สร้างสมการ</div>
+              เขียนความสัมพันธ์จากโจทย์ เช่น พื้นที่สี่เหลี่ยม $= \text{กว้าง} \times \text{ยาว}$, เลขเรียงกัน $x, x+1$, หรือ $t = \frac{s}{v}$
+            </div>
+            <div class="step-item">
+              <div class="step-head">ขั้นที่ 3: จัดรูปมาตรฐานและแก้สมการ</div>
+              จัดให้อยู่ในรูป $ax^2 + bx + c = 0$ แล้วแยกตัวประกอบ ทำกำลังสองสมบูรณ์ หรือใช้สูตร
+            </div>
+            <div class="step-item">
+              <div class="step-head">ขั้นที่ 4: ตรวจสอบความสมเหตุสมผล</div>
+              ตรวจเงื่อนไขตามบริบทจริง เช่น ความยาว อายุ เวลา หรืออัตราเร็ว <strong>ต้องมากกว่า 0</strong> (ตัดคำตอบติดลบออก)
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Vieta's Formulas -->
+        <div class="card">
+          <h2 class="card-title">4. ความสัมพันธ์ผลบวกและผลคูณของราก</h2>
+          <p style="margin-top:0; color:var(--text-muted);">
+            ถ้า $x_1$ และ $x_2$ เป็นคำตอบของสมการ $ax^2 + bx + c = 0$ ($a \neq 0$)
+          </p>
+          <div class="proof-step">
+            <strong>ผลบวกของราก:</strong>
+            $$x_1 + x_2 = \left(\frac{-b + \sqrt{\Delta}}{2a}\right) + \left(\frac{-b - \sqrt{\Delta}}{2a}\right) = \frac{-2b}{2a} = -\frac{b}{a}$$
+          </div>
+          <div class="proof-step">
+            <strong>ผลคูณของราก:</strong>
+            $$x_1 \cdot x_2 = \frac{(-b)^2 - (\sqrt{\Delta})^2}{4a^2} = \frac{b^2 - (b^2 - 4ac)}{4a^2} = \frac{4ac}{4a^2} = \frac{c}{a}$$
+          </div>
+          <div class="proof-step" style="border-left:4px solid var(--purple);">
+            <strong>การสร้างสมการเมื่อทราบราก $x_1, x_2$:</strong>
+            $$x^2 - (x_1 + x_2)x + (x_1 \cdot x_2) = 0$$
+            <span style="font-size:0.9em; color:var(--text-muted);">ตัวอย่าง: ถ้ารากคือ $3$ และ $-5$ จะได้ $x^2 - (-2)x + (-15) = 0 \implies x^2 + 2x - 15 = 0$</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Drawing Palette -->
+  <div id="drawPalette" class="draw-palette">
+    <button type="button" class="color-swatch active" data-color="#EF4444" style="background:#EF4444;" title="สีแดง"></button>
+    <button type="button" class="color-swatch" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-swatch" data-color="#10B981" style="background:#10B981;" title="สีเขียว"></button>
+    <button type="button" class="color-swatch" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลือง"></button>
+    <button type="button" id="btnClearDraw" class="chip-btn">ล้างเส้น</button>
+    <button type="button" id="btnCloseDraw" class="chip-btn">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/chapters/quadratic-equations-data.js"></script>
+  <script src="assets/chapters/quadratic-equations.js"></script>
+</body>
+</html>

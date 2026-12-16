@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="th" data-media="advanced-probability" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 3 ความน่าจะเป็น | คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 2 — KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/advanced-probability.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <header id="back" class="top-bar">
+    <div class="brand-group">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">ม.5 เพิ่มเติม • บทที่ 3 ความน่าจะเป็น</span>
+      <span class="brand-sub">KRU DO MATH • สสวท. 2560</span>
+    </div>
+
+    <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+      <button type="button" class="mode-tab active" id="tab-explore" data-mode="explore">1. สำรวจ</button>
+      <button type="button" class="mode-tab" id="tab-quiz" data-mode="quiz">2. ทายคำตอบ</button>
+      <button type="button" class="mode-tab" id="tab-summary" data-mode="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="tool-group">
+      <button type="button" class="tool-btn" id="btn-font" title="ขยายขนาดตัวอักษรสำหรับสอนหน้าชั้น">A+</button>
+      <button type="button" class="tool-btn" id="btn-theme" title="สลับโหมดสว่าง / โหมดมืด">โหมดมืด</button>
+      <button type="button" class="tool-btn" id="btn-pen" title="เปิด/ปิดปากกาวาดบนหน้าจอ">ปากกา</button>
+      <button type="button" class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="panel-explore" class="panel-section active">
+      <div class="sublab-bar" role="tablist" aria-label="เลือกห้องทดลองย่อย">
+        <button type="button" class="sublab-btn active" id="subtab-comb" data-sublab="comb">
+          <span class="sublab-num">1</span>
+          <div>
+            <div class="sublab-title">ความน่าจะเป็นกับการจัดหมู่</div>
+            <div class="sublab-desc">หยิบลูกบอล / ไพ่ / คณะกรรมการ + จำลองสุ่ม</div>
+          </div>
+        </button>
+        <button type="button" class="sublab-btn" id="subtab-venn" data-sublab="venn">
+          <span class="sublab-num">2</span>
+          <div>
+            <div class="sublab-title">กฎการบวกและเหตุการณ์ไม่เกิดร่วมกัน</div>
+            <div class="sublab-desc">แผนภาพเวนน์ SVG โต้ตอบ + ไฮไลต์สูตร</div>
+          </div>
+        </button>
+        <button type="button" class="sublab-btn" id="subtab-cond" data-sublab="cond">
+          <span class="sublab-num">3</span>
+          <div>
+            <div class="sublab-title">ความน่าจะเป็นแบบมีเงื่อนไขและอิสระ</div>
+            <div class="sublab-desc">ตาราง 2×2 + แผนภาพต้นไม้ + ตรวจอิสระ</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- ===== SUB-LAB 1: COMBINATORIAL PROBABILITY ===== -->
+      <div id="sublab-comb" class="sublab-panel active">
+        <div class="grid-2">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">ห้องทดลองที่ 1: ความน่าจะเป็นกับการจัดหมู่</h2>
+                  <p class="card-subtitle">ปรับจำนวนสมาชิกในปริภูมิตัวอย่างและจำลองการสุ่มเทียบกับค่าทฤษฎี $P(E) = \frac{n(E)}{n(S)}$</p>
+                </div>
+              </div>
+
+              <div class="chip-row" aria-label="เลือกสถานการณ์">
+                <button type="button" class="chip-btn active" id="scen-balls" data-scen="balls">หยิบลูกบอลสีจากกล่อง</button>
+                <button type="button" class="chip-btn" id="scen-cards" data-scen="cards">หยิบไพ่จากสำรับ 52 ใบ</button>
+                <button type="button" class="chip-btn" id="scen-committee" data-scen="committee">คัดเลือกคณะกรรมการ ชาย-หญิง</button>
+              </div>
+
+              <!-- Dynamic Sliders Area -->
+              <div id="comb-controls-balls">
+                <div class="grid-2-eq">
+                  <div class="slider-group">
+                    <div class="slider-label"><span>ลูกบอลสีแดง ($R$)</span><span class="slider-val" id="val-red">4</span></div>
+                    <input type="range" id="sl-red" min="1" max="8" value="4">
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label"><span>ลูกบอลสีน้ำเงิน ($B$)</span><span class="slider-val" id="val-blue">3</span></div>
+                    <input type="range" id="sl-blue" min="1" max="8" value="3">
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label"><span>ลูกบอลสีเขียว ($G$)</span><span class="slider-val" id="val-green">2</span></div>
+                    <input type="range" id="sl-green" min="0" max="6" value="2">
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label"><span>จำนวนที่หยิบพร้อมกัน ($r$)</span><span class="slider-val" id="val-ball-r">3</span></div>
+                    <input type="range" id="sl-ball-r" min="1" max="5" value="3">
+                  </div>
+                </div>
+              </div>
+
+              <div id="comb-controls-cards" style="display:none;">
+                <div class="slider-group">
+                  <div class="slider-label"><span>จำนวนไพ่ที่หยิบพร้อมกันจาก 52 ใบ ($r$)</span><span class="slider-val" id="val-card-r">3</span></div>
+                  <input type="range" id="sl-card-r" min="1" max="5" value="3">
+                </div>
+              </div>
+
+              <div id="comb-controls-committee" style="display:none;">
+                <div class="grid-2-eq">
+                  <div class="slider-group">
+                    <div class="slider-label"><span>นักเรียนชาย ($M$)</span><span class="slider-val" id="val-men">5</span></div>
+                    <input type="range" id="sl-men" min="2" max="10" value="5">
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label"><span>นักเรียนหญิง ($W$)</span><span class="slider-val" id="val-women">4</span></div>
+                    <input type="range" id="sl-women" min="2" max="10" value="4">
+                  </div>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label"><span>จำนวนคณะกรรมการที่เลือก ($r$)</span><span class="slider-val" id="val-comm-r">3</span></div>
+                  <input type="range" id="sl-comm-r" min="2" max="6" value="3">
+                </div>
+              </div>
+
+              <div class="grid-2-eq" style="margin-top:8px;">
+                <div class="slider-group">
+                  <div class="slider-label"><span>เหตุการณ์ที่สนใจ ($E$)</span></div>
+                  <select id="comb-event-select" class="styled-select" aria-label="เลือกเหตุการณ์ที่สนใจ"></select>
+                </div>
+                <div class="slider-group" id="comb-k-wrap" style="display:none;">
+                  <div class="slider-label"><span id="comb-k-label">จำนวนที่ต้องการ ($k$)</span><span class="slider-val" id="val-comb-k">2</span></div>
+                  <input type="range" id="sl-comb-k" min="0" max="3" value="2">
+                </div>
+              </div>
+
+              <!-- Pool visual -->
+              <div class="pool-stage">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86em;font-weight:700;">
+                  <span id="comb-pool-title">สมาชิกทั้งหมดในกล่อง</span>
+                  <span id="comb-pool-count" style="color:var(--primary);"></span>
+                </div>
+                <div id="comb-pool-items" class="pool-items"></div>
+              </div>
+
+              <!-- Latest draw visual -->
+              <div id="comb-draw-banner" class="draw-result-banner">
+                <div>
+                  <div style="font-size:0.82em;font-weight:700;color:var(--text-soft);">ผลการสุ่มครั้งล่าสุด</div>
+                  <div id="comb-last-items" class="pool-items" style="margin-top:6px;"></div>
+                </div>
+                <div id="comb-last-badge" style="font-weight:700;font-size:0.95em;">กดปุ่มจำลองการสุ่มเพื่อเริ่มทดลอง</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Formulas + Simulation + Convergence Chart -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">การคำนวณเชิงทฤษฎี</h3>
+              </div>
+              <div class="formula-box" id="comb-formula-box"></div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">ค่าทฤษฎี $P(E)$</div>
+                  <div class="kpi-value primary" id="comb-kpi-theo">0.000</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">ความถี่สัมพัทธ์ ($\frac{f}{n}$)</div>
+                  <div class="kpi-value emerald" id="comb-kpi-emp">—</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">จำนวนครั้งที่สุ่ม ($n$)</div>
+                  <div class="kpi-value" id="comb-kpi-trials">0</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                <button type="button" class="btn-primary" id="btn-sim-1">สุ่ม +1 ครั้ง</button>
+                <button type="button" class="btn-emerald" id="btn-sim-50">สุ่ม +50 ครั้ง</button>
+                <button type="button" class="btn-emerald" id="btn-sim-500">สุ่ม +500 ครั้ง</button>
+                <button type="button" class="btn-secondary" id="btn-sim-reset">รีเซ็ตการทดลอง</button>
+              </div>
+
+              <div class="chart-wrap">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8em;font-weight:600;color:var(--text-soft);margin-bottom:4px;">
+                  <span>กราฟลู่เข้า: ความถี่สัมพัทธ์ (เส้นเขียว) เทียบค่าทฤษฎี $P(E)$ (เส้นประน้ำเงิน)</span>
+                  <span id="comb-hits-text">เกิดเหตุการณ์ E: 0 ครั้ง</span>
+                </div>
+                <svg id="comb-chart-svg" viewBox="0 0 520 200" role="img" aria-label="กราฟเปรียบเทียบความถี่สัมพัทธ์กับค่าทฤษฎี"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-LAB 2: VENN & ADDITION RULE ===== -->
+      <div id="sublab-venn" class="sublab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ห้องทดลองที่ 2: แผนภาพเวนน์และกฎการบวก</h2>
+                <p class="card-subtitle">ปรับความน่าจะเป็นและคลิกเลือกสูตรเพื่อไฮไลต์พื้นที่ที่ตรงกันบนแผนภาพ</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-mutually-exclusive">
+                <span>โหมดไม่เกิดร่วมกัน ($P(A \cap B)=0$)</span>
+              </label>
+            </div>
+
+            <div class="venn-stage">
+              <svg id="venn-svg" viewBox="0 0 520 310" role="img" aria-label="แผนภาพเวนน์แสดงความน่าจะเป็นของเหตุการณ์ A และ B"></svg>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div style="font-size:0.84em;font-weight:700;color:var(--text-soft);margin-bottom:6px;">เลือกพื้นที่เพื่อไฮไลต์ตามสูตร:</div>
+              <div class="chip-row" id="venn-region-chips">
+                <button type="button" class="chip-btn active" id="vreg-union" data-region="union">$P(A \cup B)$</button>
+                <button type="button" class="chip-btn" id="vreg-inter" data-region="inter">$P(A \cap B)$</button>
+                <button type="button" class="chip-btn" id="vreg-compA" data-region="compA">$P(A')$</button>
+                <button type="button" class="chip-btn" id="vreg-onlyA" data-region="onlyA">$P(A - B)$</button>
+                <button type="button" class="chip-btn" id="vreg-onlyB" data-region="onlyB">$P(B - A)$</button>
+                <button type="button" class="chip-btn" id="vreg-neither" data-region="neither">$P(A' \cap B')$</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">ปรับค่าความน่าจะเป็นและตรวจสอบสูตร</h3>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>$P(A)$</span><span class="slider-val" id="val-pa">0.50</span></div>
+              <input type="range" id="sl-pa" min="5" max="90" step="5" value="50">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>$P(B)$</span><span class="slider-val" id="val-pb">0.45</span></div>
+              <input type="range" id="sl-pb" min="5" max="90" step="5" value="45">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>$P(A \cap B)$</span><span class="slider-val" id="val-pab">0.20</span></div>
+              <input type="range" id="sl-pab" min="0" max="45" step="5" value="20">
+            </div>
+
+            <div class="formula-box" id="venn-formula-active"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">$P(A \cup B)$</div>
+                <div class="kpi-value primary" id="vkpi-union">0.75</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">$P(A')$</div>
+                <div class="kpi-value" id="vkpi-compA">0.50</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">$P(A - B)$</div>
+                <div class="kpi-value emerald" id="vkpi-onlyA">0.30</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">$P(B - A)$</div>
+                <div class="kpi-value" id="vkpi-onlyB">0.25</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">$P(A' \cap B')$</div>
+                <div class="kpi-value amber" id="vkpi-neither">0.25</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ผลรวมทั้ง 4 ส่วน</div>
+                <div class="kpi-value">1.00</div>
+              </div>
+            </div>
+
+            <div class="formula-box neutral" id="venn-note-box" style="font-size:0.9em;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-LAB 3: CONDITIONAL PROBABILITY & INDEPENDENCE ===== -->
+      <div id="sublab-cond" class="sublab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ห้องทดลองที่ 3: ความน่าจะเป็นแบบมีเงื่อนไข $P(A|B)$</h2>
+                <p class="card-subtitle">ปรับจำนวนในตาราง 2×2 แล้วกด "กำหนดให้ $B$ เกิดขึ้นแล้ว" เพื่อดูการหดปริภูมิตัวอย่าง</p>
+              </div>
+              <button type="button" class="btn-amber" id="btn-cond-b">กำหนดให้ B เกิดขึ้นแล้ว</button>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" class="chip-btn" id="cpre-club">ตัวอย่างชมรม (ไม่อิสระ)</button>
+              <button type="button" class="chip-btn" id="cpre-indep">ปรับให้อิสระเป๊ะ</button>
+              <button type="button" class="chip-btn" id="cpre-med">ชุดตรวจทางการแพทย์</button>
+            </div>
+
+            <table class="ctable" aria-label="ตารางแจกแจงสองทาง 2 คูณ 2">
+              <thead>
+                <tr>
+                  <th>เหตุการณ์</th>
+                  <th id="th-col-b">$B$ (เกิดเงื่อนไข)</th>
+                  <th id="th-col-bc">$B'$ (ไม่เกิด $B$)</th>
+                  <th id="th-col-tot">รวมแถว</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>$A$</th>
+                  <td id="td-ab">
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="dec-ab" data-cell="ab" data-delta="-1">−</button>
+                      <span class="step-val" id="val-nab">12</span>
+                      <button type="button" class="step-btn" id="inc-ab" data-cell="ab" data-delta="1">+</button>
+                    </div>
+                  </td>
+                  <td id="td-abc">
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="dec-abc" data-cell="abc" data-delta="-1">−</button>
+                      <span class="step-val" id="val-nabc">18</span>
+                      <button type="button" class="step-btn" id="inc-abc" data-cell="abc" data-delta="1">+</button>
+                    </div>
+                  </td>
+                  <td id="td-na"><strong id="val-na">30</strong></td>
+                </tr>
+                <tr>
+                  <th>$A'$</th>
+                  <td id="td-acb">
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="dec-acb" data-cell="acb" data-delta="-1">−</button>
+                      <span class="step-val" id="val-nacb">8</span>
+                      <button type="button" class="step-btn" id="inc-acb" data-cell="acb" data-delta="1">+</button>
+                    </div>
+                  </td>
+                  <td id="td-acbc">
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="dec-acbc" data-cell="acbc" data-delta="-1">−</button>
+                      <span class="step-val" id="val-nacbc">12</span>
+                      <button type="button" class="step-btn" id="inc-acbc" data-cell="acbc" data-delta="1">+</button>
+                    </div>
+                  </td>
+                  <td id="td-nac"><strong id="val-nac">20</strong></td>
+                </tr>
+                <tr>
+                  <th>รวมคอลัมน์</th>
+                  <td id="td-nb"><strong id="val-nb">20</strong></td>
+                  <td id="td-nbc"><strong id="val-nbc">30</strong></td>
+                  <td id="td-ntot"><strong id="val-ntot">50</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Sample Space Reduction Visual -->
+            <div class="venn-stage" style="margin-top:12px;">
+              <div style="font-size:0.84em;font-weight:700;color:var(--text-soft);margin-bottom:6px;" id="cond-visual-caption">ภาพแสดงการหดปริภูมิตัวอย่างเมื่อกำหนดให้ B เกิดขึ้นแล้ว</div>
+              <svg id="cond-shrink-svg" viewBox="0 0 520 155" role="img" aria-label="แผนภาพแสดงการหดปริภูมิตัวอย่างเหลือเฉพาะเหตุการณ์ B"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">แผนภาพต้นไม้และตัวตรวจความเป็นอิสระ</h3>
+              <span id="indep-status-pill" class="status-pill indep">อิสระต่อกัน</span>
+            </div>
+
+            <div class="venn-stage">
+              <svg id="cond-tree-svg" viewBox="0 0 520 225" role="img" aria-label="แผนภาพต้นไม้แสดงความน่าจะเป็นแบบมีเงื่อนไข"></svg>
+            </div>
+
+            <div class="formula-box" id="cond-formula-box"></div>
+            <div class="formula-box neutral" id="indep-formula-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="panel-quiz" class="panel-section">
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="quiz-meta">
+            <div>
+              <h2 class="card-title">โหมดทายคำตอบ (Classroom Quiz)</h2>
+              <p class="card-subtitle">คีย์ลัดหน้าชั้นเรียน: กด <span class="kbd-hint">Space</span> ซ่อน/เฉลยคำตอบ • กด <span class="kbd-hint">R</span> สุ่มโจทย์ข้อใหม่</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="chapter-badge" id="quiz-score-badge">คะแนน: 0 / 0</span>
+              <button type="button" class="btn-secondary" id="btn-quiz-new">สุ่มข้อใหม่ (R)</button>
+            </div>
+          </div>
+
+          <div class="chip-row" aria-label="เลือกหมวดข้อสอบ">
+            <button type="button" class="chip-btn active" id="qcat-all" data-qcat="all">ทุกแนวข้อสอบ</button>
+            <button type="button" class="chip-btn" id="qcat-comb" data-qcat="comb">จัดหมู่ $C_{n,r}$</button>
+            <button type="button" class="chip-btn" id="qcat-add" data-qcat="add">กฎการบวก / อย่างน้อย 1</button>
+            <button type="button" class="chip-btn" id="qcat-cond" data-qcat="cond">มีเงื่อนไข $P(A|B)$</button>
+            <button type="button" class="chip-btn" id="qcat-indep" data-qcat="indep">เหตุการณ์อิสระ</button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span class="summary-tag" id="quiz-cat-tag" style="margin:0;">จัดหมู่ C(n,r)</span>
+            <span style="font-size:0.84em;color:var(--text-soft);" id="quiz-qnum">ข้อที่ 1</span>
+          </div>
+
+          <div id="quiz-prompt" class="quiz-prompt"></div>
+
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <button type="button" class="btn-primary" id="btn-quiz-reveal">เฉลยคำตอบ (Space)</button>
+            <span id="quiz-feedback" style="font-weight:700;font-size:0.92em;"></span>
+          </div>
+
+          <div id="quiz-solution" class="quiz-solution">
+            <div style="font-weight:700;color:var(--emerald);margin-bottom:6px;">วิธีคิดและเฉลยละเอียด</div>
+            <div id="quiz-solution-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY / PROOF ==================== -->
+    <section id="panel-summary" class="panel-section">
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-tag">1. สัจพจน์ความน่าจะเป็น</span>
+          <h3>สมบัติพื้นฐานของความน่าจะเป็น (Axioms)</h3>
+          <p>ให้ $S$ เป็นปริภูมิตัวอย่างจำกัด และ $E \subseteq S$ เป็นเหตุการณ์ใดๆ ความน่าจะเป็นของเหตุการณ์ $E$ มีสมบัติดังนี้</p>
+          <div class="formula-box">
+            $$0 \le P(E) \le 1, \qquad P(S) = 1, \qquad P(\emptyset) = 0$$
+          </div>
+          <p>ถ้าทุกผลลัพธ์ใน $S$ มีโอกาสเกิดขึ้นเท่ากัน จะได้ว่า</p>
+          <div class="formula-box neutral">
+            $$P(E) = \frac{n(E)}{n(S)}$$
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-tag">2. ความน่าจะเป็นกับการจัดหมู่</span>
+          <h3>การเลือกพร้อมกันโดยไม่คำนึงถึงลำดับ</h3>
+          <p>เมื่อหยิบสิ่งของ $r$ ชิ้นพร้อมกันจากทั้งหมด $N$ ชิ้นที่แตกต่างกัน จะใช้สูตรการจัดหมู่ (Combination) ในการนับทั้ง $n(S)$ และ $n(E)$</p>
+          <div class="formula-box">
+            $$n(S) = \binom{N}{r} = \frac{N!}{(N-r)!\,r!}$$
+          </div>
+          <p>หากเลือกแยกกลุ่ม เช่น เลือกของประเภทแรก $k$ ชิ้นจาก $A$ ชิ้น และประเภทที่สอง $r-k$ ชิ้นจาก $N-A$ ชิ้น ใช้หลักการคูณร่วมกับจัดหมู่:</p>
+          <div class="formula-box neutral">
+            $$P(E) = \frac{\binom{A}{k}\binom{N-A}{r-k}}{\binom{N}{r}}$$
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-tag">3. กฎการบวก (Addition Rule)</span>
+          <h3>ความน่าจะเป็นของ $A \cup B$ และแนวคิดพิสูจน์</h3>
+          <p>จากแผนภาพเวนน์ สามารถแยก $A \cup B$ ออกเป็น 2 เซตที่ไม่มีสมาชิกร่วมกันคือ $A$ และ $B - A$ ดังนั้น $n(A \cup B) = n(A) + n(B - A) = n(A) + n(B) - n(A \cap B)$ เมื่อหารตลอดด้วย $n(S)$ จึงได้</p>
+          <div class="formula-box">
+            $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+          </div>
+          <p>และสำหรับเหตุการณ์ 3 เหตุการณ์:</p>
+          <div class="formula-box neutral">
+            $$P(A \cup B \cup C) = P(A)+P(B)+P(C) - P(A\cap B) - P(A\cap C) - P(B\cap C) + P(A\cap B\cap C)$$
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-tag">4. เหตุการณ์ไม่เกิดร่วมกัน</span>
+          <h3>Mutually Exclusive Events</h3>
+          <p>เหตุการณ์ $A$ และ $B$ จะไม่เกิดร่วมกันก็ต่อเมื่อ $A \cap B = \emptyset$ นั่นคือ $P(A \cap B) = 0$ ทำให้กฎการบวกลดรูปเป็น</p>
+          <div class="formula-box emerald">
+            $$P(A \cup B) = P(A) + P(B)$$
+          </div>
+          <div class="pitfall-box">
+            <strong>ข้อควรระวัง:</strong> "ไม่เกิดร่วมกัน" ($P(A \cap B) = 0$) <strong>ไม่เหมือนกับ</strong> "เป็นอิสระต่อกัน" หาก $P(A) > 0$ และ $P(B) > 0$ เหตุการณ์ที่ไม่เกิดร่วมกันจะ<em>ไม่เป็นอิสระต่อกัน</em>เสมอ เพราะถ้า $B$ เกิดขึ้นแล้ว $A$ จะเกิดไม่ได้เลย!
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-tag">5. เหตุการณ์เติมเต็ม</span>
+          <h3>Complement Rule &amp; กลยุทธ์ "อย่างน้อย 1"</h3>
+          <p>เนื่องจาก $E$ และ $E'$ ไม่เกิดร่วมกันและ $E \cup E' = S$ จึงได้ $P(E) + P(E') = 1$ นั่นคือ</p>
+          <div class="formula-box">
+            $$P(E') = 1 - P(E) \quad \text{และ} \quad P(A' \cap B') = 1 - P(A \cup B)$$
+          </div>
+          <p><strong>เคล็ดลับในห้องสอบ:</strong> เมื่อโจทย์ถามคำว่า <em>"อย่างน้อย 1"</em> ให้คิดจาก $1 - P(\text{ไม่ได้เลย})$ จะรวดเร็วและลดโอกาสคิดกรณีซ้ำซ้อน</p>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-tag">6. ความน่าจะเป็นแบบมีเงื่อนไข</span>
+          <h3>Conditional Probability $P(A|B)$</h3>
+          <p>เมื่อทราบว่าเหตุการณ์ $B$ เกิดขึ้นแล้ว ($P(B) > 0$) ปริภูมิตัวอย่างจะหดจาก $S$ เหลือเฉพาะ $B$ ผลลัพธ์ที่ทำให้ $A$ เกิดได้จึงเหลือเฉพาะ $A \cap B$</p>
+          <div class="formula-box">
+            $$P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0$$
+          </div>
+          <p>เมื่อย้ายข้างจะได้ <strong>กฎการคูณ (Multiplication Rule)</strong>:</p>
+          <div class="formula-box neutral">
+            $$P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)$$
+          </div>
+        </article>
+
+        <article class="summary-card" style="grid-column: 1 / -1;">
+          <span class="summary-tag">7. เหตุการณ์อิสระ (Independent Events)</span>
+          <h3>เงื่อนไขการตรวจสอบความเป็นอิสระต่อกัน</h3>
+          <p>เหตุการณ์ $A$ และ $B$ เป็นอิสระต่อกันเมื่อการเกิดหรือไม่เกิดของเหตุการณ์หนึ่งไม่มีผลต่อความน่าจะเป็นของอีกเหตุการณ์หนึ่ง นั่นคือ $P(A \mid B) = P(A)$ ซึ่งเมื่อแทนลงในกฎการคูณจะได้เงื่อนไขหลักที่ใช้ตรวจสอบ:</p>
+          <div class="formula-box emerald">
+            $$P(A \cap B) = P(A) \cdot P(B)$$
+          </div>
+          <p><strong>สมบัติเพิ่มเติม:</strong> ถ้า $A$ และ $B$ เป็นอิสระต่อกันแล้ว คู่ $(A, B')$, $(A', B)$ และ $(A', B')$ จะเป็นอิสระต่อกันด้วยเสมอ</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Classroom Annotation Pen Overlay -->
+  <canvas id="pen-canvas"></canvas>
+  <div id="pen-toolbar" class="pen-toolbar" aria-label="แถบเครื่องมือปากกา">
+    <button type="button" class="pen-swatch active" id="pen-col-red" data-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button type="button" class="pen-swatch" id="pen-col-blue" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="pen-swatch" id="pen-col-green" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button type="button" class="pen-swatch" id="pen-col-amber" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button type="button" class="tool-btn" id="btn-pen-clear">ล้างเส้น</button>
+    <button type="button" class="tool-btn" id="btn-pen-close">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/advanced-probability-data.js"></script>
+  <script src="assets/chapters/advanced-probability.js"></script>
+</body>
+</html>

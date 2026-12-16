@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="th" data-media="transformations" data-lesson="4" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.2 เล่ม 1 บทที่ 4: การแปลงทางเรขาคณิต | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/transformations.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.2 เล่ม 1 • บทที่ 4: การแปลงทางเรขาคณิต</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="โหมดการเรียนรู้">
+        <button class="tab-btn active" data-tab="explore" type="button">1. สำรวจ</button>
+        <button class="tab-btn" data-tab="quiz" type="button">2. ทายคำตอบ</button>
+        <button class="tab-btn" data-tab="summary" type="button">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="tool-actions">
+        <button id="btnFontScale" class="icon-btn" type="button" title="ขยายขนาดตัวอักษร">A+</button>
+        <button id="btnTheme" class="icon-btn" type="button" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button id="btnPen" class="icon-btn" type="button" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button id="btnFullscreen" class="icon-btn" type="button" title="เต็มหน้าจอ">เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EXPLORE -->
+    <section id="tab-explore" class="tab-panel active">
+      <div class="explore-grid">
+        <!-- Left: Coordinate Plane -->
+        <div class="card">
+          <div class="card-title">
+            <span>กระดานพิกัดฉากโต้ตอบ (−8 … 8)</span>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button id="btnAnimate" class="btn-primary" type="button">▶ เล่นแอนิเมชัน</button>
+              <button id="btnResetExplore" class="btn-secondary" type="button">↺ รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="plane-wrapper">
+            <svg id="exploreSvg" class="coord-plane" viewBox="0 0 600 600" aria-label="ระนาบพิกัดฉาก"></svg>
+          </div>
+
+          <div class="legend-bar">
+            <div class="legend-items">
+              <span><span class="legend-dot" style="background:var(--pre-color)"></span>รูปต้นแบบ (ลากจุดยอดได้)</span>
+              <span><span class="legend-dot" style="background:var(--img-color)"></span>รูปภาพที่ได้จากการแปลง</span>
+              <span id="legendAux"><span class="legend-dot" style="background:var(--aux-color)"></span>เวกเตอร์/เส้นช่วย</span>
+            </div>
+            <span id="animStatusText" style="font-weight:600;color:var(--primary);"></span>
+          </div>
+        </div>
+
+        <!-- Right: Controls & Coordinate Table -->
+        <div class="control-stack">
+          <div class="card">
+            <div class="card-title">
+              <span>เลือกรูปต้นแบบ &amp; ชนิดการแปลง</span>
+            </div>
+
+            <div style="margin-bottom:0.75rem;">
+              <div style="font-size:0.84em;font-weight:600;color:var(--text-muted);margin-bottom:0.35rem;">รูปต้นแบบ (Preset)</div>
+              <div class="sub-pills" id="presetPills">
+                <button class="pill-btn active" data-preset="tri1" type="button">△ABC ทั่วไป</button>
+                <button class="pill-btn" data-preset="triRight" type="button">△ มุมฉาก</button>
+                <button class="pill-btn" data-preset="triCross" type="button">△ คร่อมแกน</button>
+                <button class="pill-btn" data-preset="quad" type="button">สี่เหลี่ยม ABCD</button>
+              </div>
+            </div>
+
+            <div class="seg-group" id="transformTypeGroup" style="margin-bottom:0.85rem;">
+              <button class="seg-btn active" data-type="translation" type="button">1. เลื่อนขนาน</button>
+              <button class="seg-btn" data-type="reflection" type="button">2. สะท้อน</button>
+              <button class="seg-btn" data-type="rotation" type="button">3. หมุน</button>
+            </div>
+
+            <!-- Translation Controls -->
+            <div id="ctrl-translation" class="control-stack">
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>เลื่อนตามแนวแกน X (h)</span>
+                  <span class="slider-val" id="valTx">+3</span>
+                </div>
+                <input id="rangeTx" type="range" min="-6" max="6" step="1" value="3" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>เลื่อนตามแนวแกน Y (k)</span>
+                  <span class="slider-val" id="valTy">-2</span>
+                </div>
+                <input id="rangeTy" type="range" min="-6" max="6" step="1" value="-2" />
+              </div>
+            </div>
+
+            <!-- Reflection Controls -->
+            <div id="ctrl-reflection" class="control-stack" style="display:none;">
+              <div style="font-size:0.86em;font-weight:600;color:var(--text-muted);">เลือกเส้นสะท้อน</div>
+              <div class="sub-pills" id="reflectLinePills">
+                <button class="pill-btn active" data-line="xAxis" type="button">แกน X</button>
+                <button class="pill-btn" data-line="yAxis" type="button">แกน Y</button>
+                <button class="pill-btn" data-line="yEqX" type="button">y = x</button>
+                <button class="pill-btn" data-line="yEqNegX" type="button">y = −x</button>
+                <button class="pill-btn" data-line="xEqA" type="button">x = a</button>
+                <button class="pill-btn" data-line="yEqB" type="button">y = b</button>
+              </div>
+              <div id="reflectCustomRow" class="slider-row" style="display:none;">
+                <div class="slider-header">
+                  <span id="reflectCustomLabel">ค่าคงตัว a</span>
+                  <span class="slider-val" id="valReflectK">1</span>
+                </div>
+                <input id="rangeReflectK" type="range" min="-5" max="5" step="1" value="1" />
+              </div>
+            </div>
+
+            <!-- Rotation Controls -->
+            <div id="ctrl-rotation" class="control-stack" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <span style="font-size:0.86em;font-weight:600;color:var(--text-muted);">ทิศทางและมุมหมุน</span>
+                <div class="sub-pills" id="rotDirPills">
+                  <button class="pill-btn active" data-dir="ccw" type="button">↺ ทวนเข็ม</button>
+                  <button class="pill-btn" data-dir="cw" type="button">↻ ตามเข็ม</button>
+                </div>
+              </div>
+              <div class="sub-pills" id="rotAnglePills">
+                <button class="pill-btn active" data-ang="90" type="button">90°</button>
+                <button class="pill-btn" data-ang="180" type="button">180°</button>
+                <button class="pill-btn" data-ang="270" type="button">270°</button>
+                <button class="pill-btn" data-ang="custom" type="button">มุมอิสระ</button>
+              </div>
+              <div id="rotFreeRow" class="slider-row" style="display:none;">
+                <div class="slider-header">
+                  <span>มุมหมุนอิสระ (θ)</span>
+                  <span class="slider-val" id="valRotFree">45°</span>
+                </div>
+                <input id="rangeRotFree" type="range" min="0" max="360" step="5" value="45" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.2rem;">
+                <span style="font-size:0.86em;font-weight:600;color:var(--text-muted);">จุดหมุน</span>
+                <div class="sub-pills" id="rotCenterPills">
+                  <button class="pill-btn active" data-center="origin" type="button">จุดกำเนิด (0,0)</button>
+                  <button class="pill-btn" data-center="custom" type="button">กำหนด (h,k)</button>
+                </div>
+              </div>
+              <div id="rotCenterSliders" style="display:none;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                <div class="slider-row">
+                  <div class="slider-header"><span>h</span><span class="slider-val" id="valRotCx">1</span></div>
+                  <input id="rangeRotCx" type="range" min="-4" max="4" step="1" value="1" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header"><span>k</span><span class="slider-val" id="valRotCy">1</span></div>
+                  <input id="rangeRotCy" type="range" min="-4" max="4" step="1" value="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-time KaTeX Formula -->
+          <div class="card">
+            <div class="formula-box">
+              <div class="formula-label" id="formulaTitle">กฎพิกัดการเลื่อนขนาน</div>
+              <div id="formulaLatex" style="font-size:1.05em;overflow-x:auto;"></div>
+            </div>
+          </div>
+
+          <!-- Real-time Coordinate Table -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:0.45rem;">
+              <span>ตารางเปรียบเทียบพิกัดจุดยอด</span>
+              <span style="font-size:0.8em;color:var(--text-muted);font-weight:500;">ลากจุดสีน้ำเงินบนกราฟได้</span>
+            </div>
+            <table class="coord-table">
+              <thead>
+                <tr>
+                  <th>จุดยอด</th>
+                  <th class="badge-pre">พิกัดต้นแบบ (x, y)</th>
+                  <th>&rarr;</th>
+                  <th class="badge-img">พิกัดภาพ (x', y')</th>
+                </tr>
+              </thead>
+              <tbody id="coordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>โจทย์ฝึกทักษะบนระนาบพิกัด</span>
+            <span id="quizCounter" style="font-size:0.86em;color:var(--primary);font-weight:700;">ข้อที่ 1</span>
+          </div>
+          <div class="plane-wrapper">
+            <svg id="quizSvg" class="coord-plane" viewBox="0 0 600 600" aria-label="ระนาบพิกัดโจทย์"></svg>
+          </div>
+          <div class="legend-bar">
+            <div class="legend-items">
+              <span><span class="legend-dot" style="background:var(--pre-color)"></span>ต้นแบบ</span>
+              <span><span class="legend-dot" style="background:var(--img-color)"></span>ภาพที่ได้</span>
+            </div>
+            <span>คีย์ลัด: <span class="kbd">Space</span> ซ่อน/เฉลย • <span class="kbd">R</span> สุ่มข้อใหม่</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>โหมดทายคำตอบ (Classroom Quiz)</span>
+            <div class="sub-pills" id="quizFilterPills">
+              <button class="pill-btn active" data-qtype="all" type="button">ทั้งหมด</button>
+              <button class="pill-btn" data-qtype="findImage" type="button">หาจุดภาพ</button>
+              <button class="pill-btn" data-qtype="findPre" type="button">หาต้นแบบ</button>
+              <button class="pill-btn" data-qtype="identify" type="button">ระบุชนิด</button>
+            </div>
+          </div>
+
+          <div id="quizQuestionText" class="quiz-prompt-box"></div>
+          <div id="quizOptionsContainer" class="quiz-options"></div>
+
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+            <button id="btnToggleAnswer" class="btn-primary" type="button">👁️ เฉลยคำตอบ (Space)</button>
+            <button id="btnNextQuiz" class="btn-secondary" type="button">🎲 สุ่มข้อใหม่ (R)</button>
+            <span id="quizScoreBadge" style="margin-left:auto;font-weight:700;font-size:0.9em;color:var(--text-muted);">ตอบถูก: 0 / 0</span>
+          </div>
+
+          <div id="quizAnswerBox" class="answer-reveal hidden-ans">
+            กดปุ่ม <strong>เฉลยคำตอบ</strong> หรือกดแป้น <span class="kbd">Space</span> เพื่อแสดงวิธีคิดและคำตอบ
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUMMARY -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="summary-grid">
+        <div class="prop-card">
+          <h3>1. สมบัติของการแปลงที่คงรูป (Isometry)</h3>
+          <ul class="prop-list">
+            <li><strong>ระยะทางคงเดิม:</strong> ส่วนของเส้นตรงต้นแบบและส่วนของเส้นตรงภาพมีความยาวเท่ากันทุกคู่ ($AB = A'B'$)</li>
+            <li><strong>ขนาดมุมคงเดิม:</strong> มุมที่สมนัยกันมีขนาดเท่ากัน ($\angle A = \angle A'$)</li>
+            <li><strong>ความเท่ากันทุกประการ:</strong> รูปต้นแบบและรูปภาพที่ได้มีรูปร่างและขนาดเหมือนกันทุกประการ ($\triangle ABC \cong \triangle A'B'C'$)</li>
+          </ul>
+        </div>
+
+        <div class="prop-card">
+          <h3>2. ข้อสังเกตของทั้ง 3 การแปลง</h3>
+          <ul class="prop-list">
+            <li><strong>การเลื่อนขนาน:</strong> ทุกจุดเลื่อนไปในทิศทางเดียวกันและระยะทางเท่ากัน ทิศทางวนจุดยอดคงเดิม (เช่น ทวนเข็มเหมือนเดิม)</li>
+            <li><strong>การสะท้อน:</strong> เส้นสะท้อนแบ่งครึ่งและตั้งฉากกับส่วนของเส้นตรงเชื่อมจุดต้นแบบ-จุดภาพ ทิศทางวนจุดยอด<strong>กลับด้าน</strong> (เหมือนส่องกระจก)</li>
+            <li><strong>การหมุน:</strong> ทุกจุดหมุนรอบจุดหมุนด้วยมุมเท่ากันและทิศทางเดียวกัน ระยะห่างจากจุดหมุนคงเดิม ($OP = OP'$)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>ตารางสรุปสูตรพิกัดการแปลงทางเรขาคณิต (สสวท. ม.2)</span>
+        </div>
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>ชนิดของการแปลง</th>
+                <th>เงื่อนไข / เส้น / มุม</th>
+                <th>สูตรพิกัด $(x, y) \mapsto (x', y')$</th>
+                <th>ตัวอย่างจาก $(2, 3)$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>การเลื่อนขนาน</strong></td>
+                <td>เวกเตอร์ $\vec{v} = (h, k)$</td>
+                <td>$(x + h,\; y + k)$</td>
+                <td>$\vec{v}=(4,-1) \implies (6, 2)$</td>
+              </tr>
+              <tr>
+                <td><strong>การสะท้อน</strong></td>
+                <td>ข้ามแกน $X$ ($y = 0$)</td>
+                <td>$(x,\; -y)$</td>
+                <td>$(2, -3)$</td>
+              </tr>
+              <tr>
+                <td><strong>การสะท้อน</strong></td>
+                <td>ข้ามแกน $Y$ ($x = 0$)</td>
+                <td>$(-x,\; y)$</td>
+                <td>$(-2, 3)$</td>
+              </tr>
+              <tr>
+                <td><strong>การสะท้อน</strong></td>
+                <td>ข้ามเส้นตรง $y = x$</td>
+                <td>$(y,\; x)$</td>
+                <td>$(3, 2)$</td>
+              </tr>
+              <tr>
+                <td><strong>การสะท้อน</strong></td>
+                <td>ข้ามเส้นตรง $y = -x$</td>
+                <td>$(-y,\; -x)$</td>
+                <td>$(-3, -2)$</td>
+              </tr>
+              <tr>
+                <td><strong>การสะท้อน</strong></td>
+                <td>ข้ามเส้นตรง $x = a$ / $y = b$</td>
+                <td>$(2a - x,\; y)$ / $(x,\; 2b - y)$</td>
+                <td>ข้าม $x=1 \implies (0, 3)$</td>
+              </tr>
+              <tr>
+                <td><strong>การหมุนรอบ $(0,0)$</strong></td>
+                <td>$90^\circ$ ทวนเข็ม (หรือ $270^\circ$ ตามเข็ม)</td>
+                <td>$(-y,\; x)$</td>
+                <td>$(-3, 2)$</td>
+              </tr>
+              <tr>
+                <td><strong>การหมุนรอบ $(0,0)$</strong></td>
+                <td>$180^\circ$ ทวนเข็ม หรือ ตามเข็ม</td>
+                <td>$(-x,\; -y)$</td>
+                <td>$(-2, -3)$</td>
+              </tr>
+              <tr>
+                <td><strong>การหมุนรอบ $(0,0)$</strong></td>
+                <td>$270^\circ$ ทวนเข็ม (หรือ $90^\circ$ ตามเข็ม)</td>
+                <td>$(y,\; -x)$</td>
+                <td>$(3, -2)$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screen Pen Canvas & Palette -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette">
+    <button class="swatch-btn active" data-color="#EF4444" style="background:#EF4444;" type="button" title="สีแดง"></button>
+    <button class="swatch-btn" data-color="#2563EB" style="background:#2563EB;" type="button" title="สีน้ำเงิน"></button>
+    <button class="swatch-btn" data-color="#16A34A" style="background:#16A34A;" type="button" title="สีเขียว"></button>
+    <button class="swatch-btn" data-color="#F59E0B" style="background:#F59E0B;" type="button" title="สีเหลือง"></button>
+    <button id="btnClearPen" class="btn-secondary" style="padding:0.28rem 0.65rem;font-size:0.8em;" type="button">ล้างหมึก</button>
+    <button id="btnClosePen" class="btn-secondary" style="padding:0.28rem 0.65rem;font-size:0.8em;" type="button">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/chapters/transformations-data.js"></script>
+  <script src="assets/chapters/transformations.js"></script>
+</body>
+</html>

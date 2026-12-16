@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th" data-media="sequences-series" data-lesson="1" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ลำดับและอนุกรม (ม.6 เพิ่มเติม) | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/sequences-series.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body id="back">
+  <canvas id="penCanvas"></canvas>
+
+  <div class="pen-palette" id="penPalette">
+    <button type="button" class="color-dot selected" data-color="#DC2626" style="background:#DC2626;" title="สีแดง" onclick="setPenColor('#DC2626', this)"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน" onclick="setPenColor('#2563EB', this)"></button>
+    <button type="button" class="color-dot" data-color="#059669" style="background:#059669;" title="สีเขียว" onclick="setPenColor('#059669', this)"></button>
+    <button type="button" class="color-dot" data-color="#D97706" style="background:#D97706;" title="สีส้ม" onclick="setPenColor('#D97706', this)"></button>
+    <button type="button" class="btn" onclick="clearPenCanvas()">ล้างเส้น</button>
+    <button type="button" class="btn btn-primary" onclick="togglePenMode()">ปิดปากกา</button>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.6 เพิ่มเติม • บทที่ 1: ลำดับและอนุกรม</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore" onclick="switchMode('explore')">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz" onclick="switchMode('quiz')">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary" onclick="switchMode('summary')">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" id="btnFontScale" onclick="cycleFontSize()" title="ขยายขนาดตัวอักษรสำหรับห้องเรียน">A+</button>
+        <button type="button" class="tool-btn" id="btnTheme" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button type="button" class="tool-btn" id="btnPen" onclick="togglePenMode()" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="tool-btn" id="btnFullscreen" onclick="toggleFullscreen()" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- MODE 1: EXPLORE -->
+    <section id="mode-explore" class="mode-section active">
+      <div class="sublab-bar">
+        <button type="button" class="sublab-btn active" data-sublab="seq" onclick="switchSublab('seq')">1) ลำดับจำกัด &amp; ลำดับอนันต์</button>
+        <button type="button" class="sublab-btn" data-sublab="series" onclick="switchSublab('series')">2) อนุกรมอนันต์ &amp; ซิกมา ($\sum$)</button>
+        <button type="button" class="sublab-btn" data-sublab="finance" onclick="switchSublab('finance')">3) ดอกเบี้ยทบต้น &amp; ค่างวด</button>
+      </div>
+
+      <!-- SUBLAB 1: SEQUENCES & LIMITS -->
+      <div id="sublab-seq" class="sublab-panel active">
+        <div class="lab-grid">
+          <div class="card">
+            <h2 class="card-title">ตั้งค่าลำดับ $a_n$</h2>
+            <div class="control-group">
+              <label class="control-label" for="seqType">ประเภทลำดับ</label>
+              <select id="seqType" class="input-select" onchange="onSeqTypeChange()">
+                <option value="arith">1. ลำดับเลขคณิต: aₙ = a₁ + (n−1)d</option>
+                <option value="geom">2. ลำดับเรขาคณิต: aₙ = a₁ · rⁿ⁻¹</option>
+                <option value="recip">3. ลำดับอนันต์: aₙ = c / nᵖ</option>
+                <option value="rational" selected>4. เศษส่วนพหุนาม: aₙ = (an + b)/(cn + d)</option>
+                <option value="alt">5. ลำดับแกว่งกวัด: aₙ = a₁ · (−r)ⁿ⁻¹</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="seqParam1Group">
+              <div class="control-label"><span id="seqParam1Name">พจน์แรก ($a_1$)</span><span class="val-pill" id="seqParam1Val">2</span></div>
+              <input type="range" id="seqParam1" min="-5" max="10" step="0.5" value="2" oninput="updateSeqLab()" />
+            </div>
+
+            <div class="control-group" id="seqParam2Group">
+              <div class="control-label"><span id="seqParam2Name">ค่า $b$</span><span class="val-pill" id="seqParam2Val">1</span></div>
+              <input type="range" id="seqParam2" min="-10" max="10" step="0.5" value="1" oninput="updateSeqLab()" />
+            </div>
+
+            <div class="control-group" id="seqParam3Group">
+              <div class="control-label"><span id="seqParam3Name">ค่า $c$</span><span class="val-pill" id="seqParam3Val">1</span></div>
+              <input type="range" id="seqParam3" min="1" max="5" step="0.5" value="1" oninput="updateSeqLab()" />
+            </div>
+
+            <div class="control-group" id="seqParam4Group">
+              <div class="control-label"><span id="seqParam4Name">ค่า $d$</span><span class="val-pill" id="seqParam4Val">0</span></div>
+              <input type="range" id="seqParam4" min="-5" max="10" step="1" value="0" oninput="updateSeqLab()" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>จำนวนพจน์ที่แสดง ($n$)</span><span class="val-pill" id="seqNVal">25</span></div>
+              <input type="range" id="seqN" min="5" max="45" step="1" value="25" oninput="updateSeqLab()" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="applySeqPreset('2n1_n')">ตัวอย่าง $\frac{2n+1}{n}$</button>
+              <button type="button" class="btn" onclick="applySeqPreset('geom_conv')">เรขาคณิต $|r|&lt;1$</button>
+              <button type="button" class="btn" onclick="applySeqPreset('geom_div')">เรขาคณิต $|r|&gt;1$</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="seqStatusBanner" class="status-banner convergent">
+              <strong id="seqStatusText">ลู่เข้า (Convergent)</strong>
+              <span id="seqLimitText"></span>
+            </div>
+            <div class="formula-box" id="seqFormulaBox"></div>
+            <div class="canvas-box">
+              <canvas id="seqCanvas"></canvas>
+              <div class="canvas-tooltip" id="seqTooltip"></div>
+            </div>
+            <div class="terms-strip" id="seqTermsStrip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBLAB 2: INFINITE SERIES -->
+      <div id="sublab-series" class="sublab-panel">
+        <div class="lab-grid">
+          <div class="card">
+            <h2 class="card-title">ตั้งค่าอนุกรมอนันต์ ($\sum$)</h2>
+            <div class="control-group">
+              <label class="control-label" for="serType">รูปแบบอนุกรม</label>
+              <select id="serType" class="input-select" onchange="onSeriesTypeChange()">
+                <option value="geom" selected>1. อนุกรมเรขาคณิต: ∑ a₁ rⁿ⁻¹</option>
+                <option value="tele1">2. เทเลสโคปิก: ∑ 1 / [n(n+1)]</option>
+                <option value="tele2">3. เทเลสโคปิก: ∑ 1 / [n(n+2)]</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="serA1Group">
+              <div class="control-label"><span>พจน์แรก ($a_1$)</span><span class="val-pill" id="serA1Val">4</span></div>
+              <input type="range" id="serA1" min="1" max="10" step="0.5" value="4" oninput="updateSeriesLab()" />
+            </div>
+
+            <div class="control-group" id="serRGroup">
+              <div class="control-label"><span>อัตราส่วนร่วม ($r$)</span><span class="val-pill" id="serRVal">0.5</span></div>
+              <input type="range" id="serR" min="-0.9" max="1.3" step="0.05" value="0.5" oninput="updateSeriesLab()" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>ผลบวกย่อยถึงพจน์ที่ ($N$)</span><span class="val-pill" id="serNVal">12</span></div>
+              <input type="range" id="serN" min="1" max="30" step="1" value="12" oninput="updateSeriesLab()" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btnSeriesPlay" onclick="toggleSeriesPlay()">▶ เล่นแอนิเมชัน $S_n$</button>
+              <button type="button" class="btn" onclick="setSeriesPreset(1, 0.5)">$r = 0.5$</button>
+              <button type="button" class="btn" onclick="setSeriesPreset(3, -0.5)">$r = -0.5$</button>
+              <button type="button" class="btn" onclick="setSeriesPreset(2, 1.1)">$r = 1.1$</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="serStatusBanner" class="status-banner convergent">
+              <strong id="serStatusText">อนุกรมลู่เข้า (Convergent Series)</strong>
+              <span id="serLimitText"></span>
+            </div>
+            <div class="formula-box" id="serFormulaBox"></div>
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">พจน์ล่าสุด $a_N$</div>
+                <div class="kpi-value" id="serKpiAn">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ผลบวกย่อย $S_N$</div>
+                <div class="kpi-value" id="serKpiSn">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ผลบวกอนันต์ $S_\infty$</div>
+                <div class="kpi-value" id="serKpiSinf">-</div>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="serCanvas"></canvas>
+              <div class="canvas-tooltip" id="serTooltip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBLAB 3: FINANCE & ANNUITY -->
+      <div id="sublab-finance" class="sublab-panel">
+        <div class="lab-grid">
+          <div class="card">
+            <h2 class="card-title">จำลองดอกเบี้ยทบต้น &amp; ค่างวด</h2>
+            <div class="control-group">
+              <label class="control-label" for="finMode">รูปแบบการคำนวณ</label>
+              <select id="finMode" class="input-select" onchange="updateFinanceLab()">
+                <option value="fv_end" selected>1. เงินฝากประจำ (ฝากปลายงวด)</option>
+                <option value="fv_begin">2. เงินฝากประจำ (ฝากต้นงวด)</option>
+                <option value="pv_loan">3. ผ่อนชำระสินเชื่อ (ค่างวดรายงวด)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span id="finAmountLabel">เงินฝากต่องวด (บาท)</span><span class="val-pill" id="finAmountVal">2,000</span></div>
+              <input type="range" id="finAmount" min="500" max="50000" step="500" value="2000" oninput="updateFinanceLab()" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>อัตราดอกเบี้ยต่องวด ($r\%$)</span><span class="val-pill" id="finRateVal">1.5%</span></div>
+              <input type="range" id="finRate" min="0.25" max="12" step="0.25" value="1.5" oninput="updateFinanceLab()" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>จำนวนงวด ($n$)</span><span class="val-pill" id="finPeriodsVal">12 งวด</span></div>
+              <input type="range" id="finPeriods" min="3" max="36" step="1" value="12" oninput="updateFinanceLab()" />
+            </div>
+
+            <div class="formula-box" id="finFormulaBox"></div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label" id="finKpi1Label">เงินต้นรวมที่ฝาก</div>
+                <div class="kpi-value" id="finKpi1Val">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" id="finKpi2Label">มูลค่าอนาคตรวม ($FV$)</div>
+                <div class="kpi-value" id="finKpi2Val">-</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" id="finKpi3Label">ดอกเบี้ยรวม</div>
+                <div class="kpi-value" id="finKpi3Val">-</div>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="finCanvas"></canvas>
+              <div class="canvas-tooltip" id="finTooltip"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>งวดที่</th>
+                    <th id="finCol2">เงินต้นสะสม (บาท)</th>
+                    <th id="finCol3">ดอกเบี้ยสะสม (บาท)</th>
+                    <th id="finCol4">ยอดรวมปลายงวด (บาท)</th>
+                  </tr>
+                </thead>
+                <tbody id="finTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: CLASSROOM QUIZ -->
+    <section id="mode-quiz" class="mode-section">
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="card-title">
+            <span>โหมดทายคำตอบหน้าชั้นเรียน (Classroom Quiz)</span>
+            <span class="val-pill" id="quizCounterBadge">ข้อที่ 1</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:14px;">
+            <select id="quizCategory" class="input-select" style="max-width:300px;" onchange="nextQuizQuestion()">
+              <option value="all">ทุกหัวข้อ (สุ่มรวมบทที่ 1)</option>
+              <option value="limit">1. ลิมิตของลำดับอนันต์</option>
+              <option value="series">2. อนุกรมอนันต์ (เรขาคณิต/เทเลสโคปิก)</option>
+              <option value="decimal">3. แปลงทศนิยมซ้ำด้วยอนุกรมอนันต์</option>
+              <option value="finance">4. ดอกเบี้ยทบต้นและค่างวด</option>
+            </select>
+            <button type="button" class="btn btn-primary" onclick="toggleQuizAnswer()">👁️ ซ่อน / เฉลยคำตอบ</button>
+            <button type="button" class="btn" onclick="nextQuizQuestion()">🎲 สุ่มข้อใหม่</button>
+          </div>
+
+          <div class="kbd-hint" style="margin-bottom:14px;">
+            คีย์ลัดหน้าชั้นเรียน: <kbd>Space</kbd> ซ่อน/เฉลยคำตอบ • <kbd>R</kbd> สุ่มข้อใหม่
+          </div>
+
+          <div class="quiz-question-box" id="quizQuestionBox"></div>
+
+          <div class="quiz-answer-box hidden" id="quizAnswerBox">
+            <div style="font-weight:700; font-size:1.08rem; margin-bottom:8px;" id="quizFinalAns"></div>
+            <div id="quizSteps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SUMMARY / PROOFS -->
+    <section id="mode-summary" class="mode-section">
+      <div class="summary-grid">
+        <article class="card">
+          <h2 class="card-title">1. ลำดับเลขคณิตและลำดับเรขาคณิต</h2>
+          <div class="proof-step">
+            <strong>ลำดับเลขคณิต (Arithmetic Sequence):</strong><br />
+            $$a_n = a_1 + (n-1)d$$
+            $$S_n = \frac{n}{2}(a_1 + a_n) = \frac{n}{2}\big[2a_1 + (n-1)d\big]$$
+          </div>
+          <div class="proof-step">
+            <strong>ลำดับเรขาคณิต (Geometric Sequence):</strong><br />
+            $$a_n = a_1 r^{n-1}$$
+            $$S_n = \frac{a_1(1 - r^n)}{1 - r} = \frac{a_1 - a_n r}{1 - r} \quad (r \neq 1)$$
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">2. ทฤษฎีบทลิมิตของลำดับอนันต์</h2>
+          <div class="proof-step">
+            1) $\lim_{n\to\infty} c = c$ และ $\lim_{n\to\infty} \frac{1}{n^k} = 0$ เมื่อ $k &gt; 0$
+          </div>
+          <div class="proof-step">
+            2) ลำดับ $a_n = r^n$:<br />
+            • ลู่เข้า $0$ เมื่อ $|r| &lt; 1$<br />
+            • ลู่เข้า $1$ เมื่อ $r = 1$<br />
+            • ลู่ออก (Divergent) เมื่อ $r \le -1$ หรือ $r &gt; 1$
+          </div>
+          <div class="proof-step">
+            3) สำหรับเศษส่วนพหุนาม $\lim_{n\to\infty} \frac{a_k n^k + \dots + a_0}{b_m n^m + \dots + b_0}$:<br />
+            • ถ้า $k &lt; m \implies 0$ • ถ้า $k = m \implies \frac{a_k}{b_m}$ • ถ้า $k &gt; m \implies$ ลู่ออก ($\pm\infty$)
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">3. พิสูจน์อนุกรมเรขาคณิตอนันต์ $S_\infty = \frac{a_1}{1-r}$</h2>
+          <div class="proof-step">
+            จากผลบวก $n$ พจน์แรกของอนุกรมเรขาคณิต ($r \neq 1$):
+            $$S_n = \frac{a_1(1 - r^n)}{1 - r}$$
+          </div>
+          <div class="proof-step">
+            เทคลิมิต $n \to \infty$:
+            $$S_\infty = \lim_{n\to\infty} S_n = \lim_{n\to\infty} \frac{a_1(1 - r^n)}{1 - r} = \frac{a_1\big(1 - \lim_{n\to\infty} r^n\big)}{1 - r}$$
+          </div>
+          <div class="proof-step">
+            เมื่อ <strong>$|r| &lt; 1$</strong> จะได้ $\lim_{n\to\infty} r^n = 0$ ดังนั้น:
+            $$S_\infty = \frac{a_1}{1 - r}$$
+            (หาก $|r| \ge 1$ และ $a_1 \neq 0$ อนุกรมจะ<strong>ลู่ออก</strong>)
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">4. อนุกรมเทเลสโคปิก &amp; ทศนิยมซ้ำ</h2>
+          <div class="proof-step">
+            <strong>อนุกรมเทเลสโคปิก (Telescopic Series):</strong><br />
+            $$\sum_{n=1}^{\infty} \frac{1}{n(n+1)} = \sum_{n=1}^{\infty} \left(\frac{1}{n} - \frac{1}{n+1}\right) = \lim_{n\to\infty} \left(1 - \frac{1}{n+1}\right) = 1$$
+          </div>
+          <div class="proof-step">
+            <strong>การแปลงทศนิยมซ้ำ:</strong><br />
+            เช่น $0.\dot{3} = 0.3 + 0.03 + 0.003 + \dots$ เป็นอนุกรมเรขาคณิตที่มี $a_1 = 0.3$, $r = 0.1$:
+            $$S_\infty = \frac{0.3}{1 - 0.1} = \frac{0.3}{0.9} = \frac{1}{3}$$
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">5. ดอกเบี้ยทบต้น &amp; ค่างวด (Annuity)</h2>
+          <div class="proof-step">
+            <strong>เงินก้อนเดียวทบต้น:</strong> $S = P(1+r)^n$ เมื่อ $r$ คืออัตราดอกเบี้ยต่องวด
+          </div>
+          <div class="proof-step">
+            <strong>เงินฝากประจำ (มูลค่าอนาคต $FV$):</strong><br />
+            • ฝากปลายงวด: $FV = P \cdot \frac{(1+r)^n - 1}{r}$<br />
+            • ฝากต้นงวด: $FV = P(1+r) \cdot \frac{(1+r)^n - 1}{r}$
+          </div>
+          <div class="proof-step">
+            <strong>ค่างวดผ่อนชำระ (มูลค่าปัจจุบัน $PV$):</strong><br />
+            $$PV = R \cdot \frac{1 - (1+r)^{-n}}{r} \iff R = \frac{PV \cdot r}{1 - (1+r)^{-n}}$$
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/sequences-series-data.js"></script>
+  <script src="assets/chapters/sequences-series.js"></script>
+</body>
+</html>

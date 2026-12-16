@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th" data-media="logic" data-lesson="2" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>KRU DO MATH • ม.4 เพิ่มเติม เล่ม 1 บทที่ 2: ตรรกศาสตร์</title>
+
+  <!-- KaTeX 0.16.11 CDN + Auto-Render -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/logic.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+
+  <!-- Whiteboard Pen Overlay -->
+  <canvas id="draw-canvas" aria-label="กระดานปากกาวาดบนหน้าจอ"></canvas>
+  <div class="pen-dock" id="pen-dock" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button class="pen-swatch active" data-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button class="pen-swatch" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button class="pen-swatch" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button class="pen-swatch" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button class="pen-swatch" data-color="#0F172A" style="background:#0F172A;" title="สีดำ"></button>
+    <div class="pen-sep"></div>
+    <button class="tool-btn" id="pen-size-btn" title="ขนาดเส้นปากกา">เส้น: กลาง</button>
+    <button class="tool-btn" id="pen-undo-btn" title="ย้อนกลับ">ย้อนกลับ</button>
+    <button class="tool-btn" id="pen-clear-btn" title="ล้างกระดาน">ล้าง</button>
+    <button class="tool-btn active" id="pen-close-btn" title="ปิดโหมดปากกา">ปิดปากกา</button>
+  </div>
+
+  <!-- Top Navigation & Classroom Toolbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <div class="chapter-badge">
+        <span class="brand-tag">KRU DO MATH</span>
+        <span>บทที่ 2: ตรรกศาสตร์</span>
+        <span class="chapter-sub" style="font-weight:500; opacity:0.85;">• ม.4 เพิ่มเติม เล่ม 1</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="ขั้นตอนการเรียนรู้">
+      <button class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">
+        <span class="step-num">1</span> สำรวจ
+      </button>
+      <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">
+        <span class="step-num">2</span> ทายคำตอบ
+      </button>
+      <button class="mode-tab" data-mode="summary" role="tab" aria-selected="false">
+        <span class="step-num">3</span> สรุป/พิสูจน์
+      </button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button class="tool-btn" id="btn-font" title="ขยายขนาดตัวอักษรสำหรับหน้าชั้นเรียน">A+</button>
+      <button class="tool-btn" id="btn-pen" title="เปิด/ปิดปากกาวาดบนหน้าจอ">✎ ปากกา</button>
+      <button class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      <button class="tool-btn" id="btn-theme" title="สลับโหมดสว่าง/มืด">☾ มืด</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="sub-nav" role="tablist" aria-label="เครื่องมือสำรวจตรรกศาสตร์">
+        <button class="sub-pill active" data-studio="truth-lab">1.1 ห้องทดลองตารางค่าความจริง</button>
+        <button class="sub-pill" data-studio="equiv-lab">1.2 ตัวเทียบสมมูล &amp; สัจนิรันดร์</button>
+        <button class="sub-pill" data-studio="quant-lab">1.3 ห้องทดลองตัวบ่งปริมาณ ($\forall, \exists$)</button>
+      </div>
+
+      <!-- 1.1 TRUTH TABLE LAB -->
+      <div id="studio-truth-lab" class="studio-section active">
+        <div class="grid-2-col">
+          <!-- Left Control Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">สร้างและเลือกประพจน์</h2>
+              <div class="chip-group">
+                <button class="chip-btn active" id="vars-2-btn" data-vars="2">2 ตัวแปร ($p,q$)</button>
+                <button class="chip-btn" id="vars-3-btn" data-vars="3">3 ตัวแปร ($p,q,r$)</button>
+              </div>
+            </div>
+
+            <div class="formula-display-box">
+              <input type="text" id="tt-input" class="formula-input" value="p → q" aria-label="รูปแบบประพจน์" />
+              <div class="formula-preview">
+                <span id="tt-katex-preview">$p \rightarrow q$</span>
+                <span class="badge badge-primary" id="tt-var-count-badge">4 แถว</span>
+              </div>
+            </div>
+
+            <div id="tt-error" class="error-banner"></div>
+
+            <div class="keypad-grid" id="tt-keypad">
+              <button class="key-btn" data-insert="p">p</button>
+              <button class="key-btn" data-insert="q">q</button>
+              <button class="key-btn" data-insert="r">r</button>
+              <button class="key-btn op" data-insert="~">~</button>
+              <button class="key-btn op" data-insert=" ∧ ">∧</button>
+              <button class="key-btn op" data-insert=" ∨ ">∨</button>
+              <button class="key-btn op" data-insert=" → ">→</button>
+              <button class="key-btn op" data-insert=" ↔ ">↔</button>
+              <button class="key-btn" data-insert="(">(</button>
+              <button class="key-btn" data-insert=")">)</button>
+              <button class="key-btn danger" data-action="backspace">⌫</button>
+              <button class="key-btn danger" data-action="clear">ล้าง</button>
+            </div>
+
+            <div class="section-label">ตัวเชื่อมพื้นฐาน 5 ตัว</div>
+            <div class="chip-group" id="tt-basic-connectives">
+              <button class="chip-btn" data-expr="~p">นิเสธ ($\sim p$)</button>
+              <button class="chip-btn" data-expr="p ∧ q">และ ($\wedge$)</button>
+              <button class="chip-btn" data-expr="p ∨ q">หรือ ($\vee$)</button>
+              <button class="chip-btn active" data-expr="p → q">ถ้า...แล้ว ($\rightarrow$)</button>
+              <button class="chip-btn" data-expr="p ↔ q">ก็ต่อเมื่อ ($\leftrightarrow$)</button>
+            </div>
+
+            <div class="section-label">ประพจน์ผสมสำเร็จรูป (2 &amp; 3 ตัวแปร)</div>
+            <div class="chip-group" id="tt-presets">
+              <button class="chip-btn" data-expr="(p ∧ q) → p">$(p \wedge q) \rightarrow p$</button>
+              <button class="chip-btn" data-expr="((p → q) ∧ p) → q">Modus Ponens</button>
+              <button class="chip-btn" data-expr="~(p ∧ q) ↔ (~p ∨ ~q)">เดอมอร์แกน</button>
+              <button class="chip-btn" data-expr="p ∧ ~p">$p \wedge \sim p$ (ขัดแย้ง)</button>
+              <button class="chip-btn" data-expr="(p ∧ q) → ~r">$(p \wedge q) \rightarrow \sim r$</button>
+              <button class="chip-btn" data-expr="((p → q) ∧ (q → r)) → (p → r)">กฎลูกโซ่ (3 ตัวแปร)</button>
+            </div>
+
+            <div class="tip-box" id="tt-connective-tip">
+              <strong>จุดสังเกตหน้าชั้นเรียน:</strong> ประพจน์ $p \rightarrow q$ จะเป็น <strong>เท็จ (F)</strong> เพียงกรณีเดียวคือ หน้าจริง-หลังเท็จ ($T \rightarrow F \equiv F$)
+            </div>
+          </div>
+
+          <!-- Right Truth Table & Row Inspector -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ตารางค่าความจริง <span id="tt-title-math" style="color:var(--primary);"></span></h2>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="tt-status-badge" class="badge badge-primary">Contingency</span>
+                <span id="tt-counts-badge" class="badge badge-amber">T: 3 | F: 1</span>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="tt-table-container"></div>
+
+            <div class="inspector-box" id="tt-row-inspector">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <strong>การแทนค่าความจริงแบบทีละขั้น (คลิกที่แถวในตารางเพื่อเปลี่ยนกรณี)</strong>
+                <span id="tt-selected-row-badge" class="badge badge-primary">แถวที่ 1</span>
+              </div>
+              <div id="tt-inspector-steps" class="inspector-steps"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 EQUIVALENCE & TAUTOLOGY COMPARATOR -->
+      <div id="studio-equiv-lab" class="studio-section">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <h2 class="card-title">เทียบประพจน์เคียงข้างกัน (Equivalence &amp; Tautology Comparator)</h2>
+            <div id="eq-verdict-badges" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="section-label" style="margin-top:0;">ชุดเปรียบเทียบมาตรฐาน สสวท. (คลิกเลือกทันที)</div>
+          <div class="chip-group" id="eq-presets" style="margin-bottom:14px;"></div>
+
+          <div class="grid-equal-2">
+            <div class="formula-display-box" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="section-label" style="margin:0;">ประพจน์ฝั่งซ้าย ($A$)</span>
+                <span id="eq-a-badge" class="badge badge-primary"></span>
+              </div>
+              <input type="text" id="eq-input-a" class="formula-input" value="p → q" aria-label="ประพจน์ฝั่งซ้าย A" />
+              <div class="formula-preview"><span id="eq-preview-a"></span></div>
+            </div>
+
+            <div class="formula-display-box" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="section-label" style="margin:0;">ประพจน์ฝั่งขวา ($B$)</span>
+                <span id="eq-b-badge" class="badge badge-violet"></span>
+              </div>
+              <input type="text" id="eq-input-b" class="formula-input" value="~p ∨ q" aria-label="ประพจน์ฝั่งขวา B" />
+              <div class="formula-preview"><span id="eq-preview-b"></span></div>
+            </div>
+          </div>
+
+          <div id="eq-error" class="error-banner" style="margin-top:10px; margin-bottom:0;"></div>
+
+          <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:0.86rem; color:var(--muted);">
+              พิมพ์ตัวเชื่อมได้ทั้งสัญลักษณ์ <code>~ ∧ ∨ → ↔</code> หรือคีย์บอร์ด <code>! &amp; | -> &lt;-></code>
+            </div>
+            <button class="btn btn-primary" id="eq-compare-btn">เปรียบเทียบตารางค่าความจริง</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ตารางเปรียบเทียบค่าความจริง ($A$ เทียบกับ $B$ และ $A \leftrightarrow B$)</h2>
+            <span id="eq-summary-text" style="font-size:0.9rem; font-weight:600; color:var(--muted);"></span>
+          </div>
+          <div class="table-wrap" id="eq-table-container"></div>
+        </div>
+      </div>
+
+      <!-- 1.3 QUANTIFIER LAB -->
+      <div id="studio-quant-lab" class="studio-section">
+        <div class="grid-2-col">
+          <!-- Controls -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ตั้งค่าตัวบ่งปริมาณ</h2>
+            </div>
+
+            <div class="section-label" style="margin-top:0;">1. เลือกตัวบ่งปริมาณ</div>
+            <div class="chip-group" id="quant-type-group">
+              <button class="chip-btn active" data-q="forall">$\forall x$ (สำหรับ $x$ ทุกตัว)</button>
+              <button class="chip-btn" data-q="exists">$\exists x$ (สำหรับ $x$ บางตัว)</button>
+            </div>
+
+            <div class="section-label">2. เลือกเอกภพสัมพัทธ์ ($\mathcal{U}$)</div>
+            <div class="chip-group" id="quant-universe-group"></div>
+
+            <div class="section-label">3. เลือกประโยคเปิด $P(x)$</div>
+            <div class="chip-group" id="quant-pred-group"></div>
+
+            <div class="tip-box" id="quant-negation-box" style="margin-top:16px;"></div>
+          </div>
+
+          <!-- Visual Evaluation -->
+          <div class="card">
+            <div class="quant-formula-banner">
+              <div>
+                <div style="font-size:0.84rem; color:var(--subtle); font-weight:600;">ข้อความที่มีตัวบ่งปริมาณ</div>
+                <div class="quant-big-expr" id="quant-expr-display"></div>
+                <div id="quant-reading-thai" style="font-size:0.94rem; color:var(--muted); margin-top:4px;"></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.82rem; color:var(--subtle); font-weight:600; margin-bottom:4px;">ค่าความจริงของข้อความ</div>
+                <div id="quant-result-badge"></div>
+              </div>
+            </div>
+
+            <div id="quant-spotlight"></div>
+
+            <div class="section-label" id="quant-members-title">ผลการทดสอบสมาชิกในเอกภพสัมพัทธ์ทีละตัว</div>
+            <div class="member-grid" id="quant-member-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="chip-group" id="quiz-cat-filters">
+            <button class="chip-btn active" data-cat="all">ทั้งหมด</button>
+            <button class="chip-btn" data-cat="truth">(ก) หาค่าความจริงประพจน์ย่อย</button>
+            <button class="chip-btn" data-cat="argument">(ข) ตรวจสอบการอ้างเหตุผล</button>
+            <button class="chip-btn" data-cat="quantifier">(ค) นิเสธตัวบ่งปริมาณ</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="badge badge-primary" id="quiz-counter-badge">ข้อที่ 1 / 18</span>
+            <span class="badge badge-emerald" id="quiz-score-badge">ตอบถูก: 0</span>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span class="badge badge-violet" id="quiz-topic-badge">หัวข้อ</span>
+            <div class="kbd-hint">
+              คีย์ลัดหน้าชั้น: <kbd>Space</kbd> ซ่อน/เฉลยทีละขั้น • <kbd>R</kbd> สุ่มข้อใหม่
+            </div>
+          </div>
+
+          <div class="quiz-question-box" id="quiz-question-content"></div>
+
+          <div class="quiz-choices" id="quiz-choices-container"></div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="quiz-reveal-step-btn">เฉลยทีละขั้น (Space)</button>
+              <button class="btn" id="quiz-reveal-all-btn">เฉลยทั้งหมด</button>
+              <button class="btn btn-rose" id="quiz-hide-btn">ซ่อนเฉลย</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="quiz-prev-btn">← ข้อก่อนหน้า</button>
+              <button class="btn btn-emerald" id="quiz-random-btn">สุ่มข้อใหม่ (R)</button>
+              <button class="btn" id="quiz-next-btn">ข้อถัดไป →</button>
+            </div>
+          </div>
+
+          <div class="reveal-steps" id="quiz-reveal-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY / CHEAT SHEET ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="grid-cheat">
+
+        <!-- Card 1: 5 Basic Connectives -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. ตารางค่าความจริงของตัวเชื่อม 5 ตัว</h2>
+            <span class="badge badge-primary">พื้นฐานสำคัญ</span>
+          </div>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead>
+                <tr>
+                  <th>$p$</th>
+                  <th>$q$</th>
+                  <th>$\sim p$</th>
+                  <th>$p \wedge q$</th>
+                  <th>$p \vee q$</th>
+                  <th>$p \rightarrow q$</th>
+                  <th>$p \leftrightarrow q$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-special-match">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-special-tf">F</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-F">F</span></td>
+                  <td><span class="tv-pill tv-special-tf">F</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                  <td><span class="tv-pill tv-T">T</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tip-box">
+            <strong>คีย์ลัดจำแม่น:</strong>
+            $\wedge$ จริงเมื่อ <strong>T ทั้งคู่</strong> •
+            $\vee$ เท็จเมื่อ <strong>F ทั้งคู่</strong> •
+            $\rightarrow$ เท็จกรณีเดียว <strong>$T \rightarrow F$</strong> •
+            $\leftrightarrow$ จริงเมื่อ <strong>เหมือนกัน</strong>
+          </div>
+        </div>
+
+        <!-- Card 2: Key Equivalences -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. รูปแบบประพจน์ที่สมมูลกันสำคัญ ($\equiv$)</h2>
+            <span class="badge badge-emerald">ออกสอบบ่อยมาก</span>
+          </div>
+          <div class="cheat-list">
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">เปลี่ยนถ้า...แล้วเป็นหรือ</div>
+                <div class="rule-math">$p \rightarrow q \equiv \sim p \vee q$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="p → q" data-try-b="~p ∨ q">ทดลองเทียบ</button>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">แย้งสลับที่ (Contrapositive)</div>
+                <div class="rule-math">$p \rightarrow q \equiv \sim q \rightarrow \sim p$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="p → q" data-try-b="~q → ~p">ทดลองเทียบ</button>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">กฎเดอมอร์แกน (De Morgan's Laws)</div>
+                <div class="rule-math">$\sim(p \wedge q) \equiv \sim p \vee \sim q$ &nbsp;และ&nbsp; $\sim(p \vee q) \equiv \sim p \wedge \sim q$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="~(p ∧ q)" data-try-b="~p ∨ ~q">ทดลองเทียบ</button>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">นิเสธของถ้า...แล้ว...</div>
+                <div class="rule-math">$\sim(p \rightarrow q) \equiv p \wedge \sim q$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="~(p → q)" data-try-b="p ∧ ~q">ทดลองเทียบ</button>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">ก็ต่อเมื่อ (Biconditional)</div>
+                <div class="rule-math">$p \leftrightarrow q \equiv (p \rightarrow q) \wedge (q \rightarrow p)$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="p ↔ q" data-try-b="(p → q) ∧ (q → p)">ทดลองเทียบ</button>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">กฎการแจกแจง (Distributive)</div>
+                <div class="rule-math">$p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)$</div>
+              </div>
+              <button class="mini-try-btn" data-try-a="p ∧ (q ∨ r)" data-try-b="(p ∧ q) ∨ (p ∧ r)">ทดลองเทียบ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Quantifiers & Negation -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. ตัวบ่งปริมาณและนิเสธ ($\forall, \exists$)</h2>
+            <span class="badge badge-violet">เอกภพสัมพัทธ์ $\mathcal{U}$</span>
+          </div>
+          <div class="cheat-list">
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">นิเสธของ "สำหรับทุกตัว"</div>
+                <div class="rule-math">$\sim \forall x\,[P(x)] \equiv \exists x\,[\sim P(x)]$</div>
+              </div>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">นิเสธของ "สำหรับบางตัว"</div>
+                <div class="rule-math">$\sim \exists x\,[P(x)] \equiv \forall x\,[\sim P(x)]$</div>
+              </div>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">นิเสธเมื่อมีตัวเชื่อมถ้า...แล้ว...</div>
+                <div class="rule-math">$\sim \forall x\,[P(x) \rightarrow Q(x)] \equiv \exists x\,[P(x) \wedge \sim Q(x)]$</div>
+              </div>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">เงื่อนไขค่าความจริง</div>
+                <div style="font-size:0.9rem; color:var(--muted); margin-top:2px;">
+                  • $\forall x[P(x)]$ เป็น <strong>F</strong> เมื่อเจอ <strong>ตัวอย่างค้าน (Counterexample)</strong> เพียง 1 ตัว<br />
+                  • $\exists x[P(x)]$ เป็น <strong>T</strong> เมื่อเจอ <strong>พยานยืนยัน (Witness)</strong> อย่างน้อย 1 ตัว
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Rules of Inference & Fallacies -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">4. กฎการอ้างเหตุผล &amp; การตรวจสอบ</h2>
+            <span class="badge badge-amber">สมเหตุสมผล / ไม่สมเหตุสมผล</span>
+          </div>
+          <div class="cheat-list">
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">Modus Ponens (แจงผลตามเหตุ) — สมเหตุสมผล</div>
+                <div class="rule-math">เหตุ: $p \rightarrow q,\; p$ &nbsp;$\therefore$&nbsp; ผล: $q$</div>
+              </div>
+              <span class="badge badge-emerald">Valid</span>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">Modus Tollens (แจงเหตุค้านผล) — สมเหตุสมผล</div>
+                <div class="rule-math">เหตุ: $p \rightarrow q,\; \sim q$ &nbsp;$\therefore$&nbsp; ผล: $\sim p$</div>
+              </div>
+              <span class="badge badge-emerald">Valid</span>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">Hypothetical Syllogism (กฎลูกโซ่) — สมเหตุสมผล</div>
+                <div class="rule-math">เหตุ: $p \rightarrow q,\; q \rightarrow r$ &nbsp;$\therefore$&nbsp; ผล: $p \rightarrow r$</div>
+              </div>
+              <span class="badge badge-emerald">Valid</span>
+            </div>
+            <div class="cheat-row">
+              <div>
+                <div class="rule-name">Disjunctive Syllogism — สมเหตุสมผล</div>
+                <div class="rule-math">เหตุ: $p \vee q,\; \sim p$ &nbsp;$\therefore$&nbsp; ผล: $q$</div>
+              </div>
+              <span class="badge badge-emerald">Valid</span>
+            </div>
+            <div class="cheat-row" style="border-color:var(--rose); background:var(--rose-soft);">
+              <div>
+                <div class="rule-name" style="color:var(--rose);">เหตุผลวิบัติที่มักหลง (Fallacies)</div>
+                <div class="rule-math" style="color:var(--text);">
+                  1) $p \rightarrow q,\; q \;\therefore\; p$ &nbsp; | &nbsp;
+                  2) $p \rightarrow q,\; \sim p \;\therefore\; \sim q$
+                </div>
+              </div>
+              <span class="badge badge-rose">Invalid</span>
+            </div>
+          </div>
+          <div class="tip-box">
+            <strong>วิธีตรวจสอบเร็ว (หาข้อขัดแย้ง):</strong> กำหนดให้ <strong>เหตุทุกข้อเป็น T</strong> และ <strong>ผลสรุปเป็น F</strong> ถ้าเกิดข้อขัดแย้ง (เป็นไปไม่ได้) แสดงว่า <strong>สมเหตุสมผล</strong> (เพราะ $(P_1 \wedge \dots \wedge P_n) \rightarrow C$ เป็นสัจนิรันดร์)
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/chapters/logic-data.js"></script>
+  <script src="assets/chapters/logic.js"></script>
+</body>
+</html>

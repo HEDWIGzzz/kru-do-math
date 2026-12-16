@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th" data-media="exponents" data-lesson="5" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>สมบัติของเลขยกกำลัง ม.2 เล่ม 1 บทที่ 5 | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/exponents.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Annotation Canvas -->
+  <canvas id="drawCanvas"></canvas>
+
+  <!-- Pen Floating Palette -->
+  <div class="pen-palette" id="penPalette" aria-label="เครื่องมือปากกา">
+    <button type="button" class="color-dot active" data-color="#DC2626" style="background:#DC2626" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#16A34A" style="background:#16A34A" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B" title="สีเหลือง"></button>
+    <button type="button" class="icon-btn" id="clearCanvasBtn" title="ล้างเส้นวาด">🗑️ ล้าง</button>
+    <button type="button" class="icon-btn" id="closePenBtn" title="ปิดปากกา">✕</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Top Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.2 เล่ม 1 • บทที่ 5: สมบัติของเลขยกกำลัง</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button type="button" class="icon-btn" id="fontScaleBtn" title="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button type="button" class="icon-btn" id="fullscreenBtn" title="เต็มหน้าจอ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+        <button type="button" class="icon-btn" id="penBtn" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-lab="lab1">🔬 1) ห้องทดลองแตกตัวคูณ</button>
+        <button type="button" class="subtab-btn" data-lab="lab2">🔭 2) สัญกรณ์วิทยาศาสตร์</button>
+        <button type="button" class="subtab-btn" data-lab="lab3">🧮 3) ลดรูปนิพจน์ทีละขั้น</button>
+      </div>
+
+      <!-- SUB-LAB 1: Visual Expansion Power Lab -->
+      <div id="lab1" class="lab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">เลือกสมบัติที่ต้องการทดลอง (กฎเลขยกกำลังแบบแตกตัวคูณ)</h2>
+            <div class="pill-group" id="lawPresets">
+              <button type="button" class="pill-btn active" data-law="mul">$a^m \times a^n$</button>
+              <button type="button" class="pill-btn" data-law="div">$\frac{a^m}{a^n}$</button>
+              <button type="button" class="pill-btn" data-law="pow">$(a^m)^n$</button>
+              <button type="button" class="pill-btn" data-law="prod">$(ab)^n$</button>
+              <button type="button" class="pill-btn" data-law="zero">$a^0 = 1$</button>
+              <button type="button" class="pill-btn" data-law="neg">$a^{-n} = \frac{1}{a^n}$</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="control-row">
+                <div class="control-label">
+                  <span>ฐาน $a$</span>
+                  <span class="control-value" id="baseAVal">2</span>
+                </div>
+                <div class="pill-group" id="baseAPills">
+                  <button type="button" class="pill-btn active" data-val="2">2</button>
+                  <button type="button" class="pill-btn" data-val="3">3</button>
+                  <button type="button" class="pill-btn" data-val="5">5</button>
+                  <button type="button" class="pill-btn" data-val="-2">-2</button>
+                  <button type="button" class="pill-btn" data-val="x">x</button>
+                </div>
+              </div>
+
+              <div class="control-row" id="baseBRow" style="display:none;">
+                <div class="control-label">
+                  <span>ฐาน $b$</span>
+                  <span class="control-value" id="baseBVal">3</span>
+                </div>
+                <div class="pill-group" id="baseBPills">
+                  <button type="button" class="pill-btn active" data-val="3">3</button>
+                  <button type="button" class="pill-btn" data-val="5">5</button>
+                  <button type="button" class="pill-btn" data-val="7">7</button>
+                  <button type="button" class="pill-btn" data-val="y">y</button>
+                </div>
+              </div>
+
+              <div class="control-row" id="expMRow">
+                <div class="control-label">
+                  <span>เลขชี้กำลัง $m$</span>
+                  <span class="control-value" id="expMVal">3</span>
+                </div>
+                <input type="range" id="expMRange" min="-4" max="6" step="1" value="3" />
+              </div>
+
+              <div class="control-row" id="expNRow">
+                <div class="control-label">
+                  <span>เลขชี้กำลัง $n$</span>
+                  <span class="control-value" id="expNVal">2</span>
+                </div>
+                <input type="range" id="expNRange" min="-4" max="6" step="1" value="2" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label"><span>ตัวอย่างแนะนำสำหรับสอนหน้าชั้น</span></div>
+                <div class="pill-group" id="lab1QuickExamples">
+                  <button type="button" class="pill-btn" data-m="3" data-n="2">บวกทั้งคู่ (3, 2)</button>
+                  <button type="button" class="pill-btn" data-m="5" data-n="-2">มีติดลบ (5, -2)</button>
+                  <button type="button" class="pill-btn" data-m="2" data-n="5">ตัวส่วนมากกว่า (2, 5)</button>
+                  <button type="button" class="pill-btn" data-m="4" data-n="0">มีศูนย์ (4, 0)</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="formula-banner" id="lab1Formula"></div>
+              <div class="expansion-stage" id="lab1Stage"></div>
+              <div class="explain-box" id="lab1Explain"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 2: Scientific Notation Stepper -->
+      <div id="lab2" class="lab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">สัญกรณ์วิทยาศาสตร์ ($A \times 10^n$ เมื่อ $1 \le A < 10$)</h2>
+            <div class="pill-group" id="sciPresets">
+              <button type="button" class="pill-btn active" data-num="149600000">ระยะทางดวงอาทิตย์ (149,600,000)</button>
+              <button type="button" class="pill-btn" data-num="300000000">ความเร็วแสง (300,000,000)</button>
+              <button type="button" class="pill-btn" data-num="0.00000012">ขนาดไวรัส (0.00000012)</button>
+              <button type="button" class="pill-btn" data-num="0.00045">เกสรดอกไม้ (0.00045)</button>
+            </div>
+          </div>
+
+          <div class="control-row" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <label for="sciInput" style="font-weight:700;">ป้อนตัวเลข:</label>
+            <input type="text" id="sciInput" value="149600000" style="min-width:240px; font-weight:700;" />
+            <button type="button" class="btn btn-primary" id="sciApplyBtn">ตั้งค่าตัวเลข</button>
+            <button type="button" class="btn" id="sciSnapBtn">🎯 ไปยังรูปมาตรฐาน</button>
+            <button type="button" class="btn btn-success" id="sciPlayBtn">▶ เล่นแอนิเมชัน</button>
+          </div>
+
+          <div class="sci-digits-wrap" id="sciDigitsWrap"></div>
+
+          <div class="control-row" style="margin-top:16px;">
+            <div class="control-label">
+              <span>เลื่อนจุดทศนิยมทีละตำแหน่ง (ซ้าย = เพิ่ม $+1$, ขวา = ลด $-1$)</span>
+              <span class="control-value" id="sciShiftReadout">เลื่อน 0 ตำแหน่ง</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="sciLeftBtn">◀ เลื่อนซ้าย (+1)</button>
+              <input type="range" id="sciSlider" min="-10" max="10" step="1" value="0" style="flex:1; min-width:180px;" />
+              <button type="button" class="btn" id="sciRightBtn">เลื่อนขวา (-1) ▶</button>
+            </div>
+          </div>
+
+          <div class="formula-banner" id="sciResultBanner"></div>
+          <div style="text-align:center;">
+            <span class="status-pill" id="sciStatusPill"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 3: Exponent Expression Simplifier -->
+      <div id="lab3" class="lab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">เครื่องคำนวณลดรูปนิพจน์เลขยกกำลัง (จับคู่ฐานเดียวกันทีละขั้น)</h2>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>เลือกโจทย์ตัวอย่าง สสวท.</span></div>
+            <div class="pill-group" id="simpPresets"></div>
+          </div>
+
+          <div class="control-row" style="background:var(--surface-alt); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+            <div class="control-label"><span>หรือสร้างโจทย์เอง (2 พจน์ฐานเดียวกัน/คละฐาน):</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="customB1">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+                <option value="4">4 (2²)</option>
+                <option value="8">8 (2³)</option>
+                <option value="9">9 (3²)</option>
+                <option value="a">a</option>
+              </select>
+              <span>ยกกำลัง</span>
+              <input type="number" id="customE1" value="4" min="-8" max="8" style="width:72px;" />
+              <select id="customOp">
+                <option value="mul">× (คูณ)</option>
+                <option value="div">÷ (หาร)</option>
+              </select>
+              <select id="customB2">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+                <option value="4">4 (2²)</option>
+                <option value="8">8 (2³)</option>
+                <option value="9">9 (3²)</option>
+                <option value="a">a</option>
+              </select>
+              <span>ยกกำลัง</span>
+              <input type="number" id="customE2" value="-2" min="-8" max="8" style="width:72px;" />
+              <button type="button" class="btn btn-primary" id="applyCustomSimpBtn">สร้างโจทย์นี้</button>
+            </div>
+          </div>
+
+          <div class="formula-banner" id="simpTargetBanner"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <button type="button" class="btn btn-primary" id="simpNextBtn">ขั้นถัดไป ▶</button>
+            <button type="button" class="btn" id="simpAllBtn">แสดงทุกขั้น</button>
+            <button type="button" class="btn" id="simpResetBtn">↺ เริ่มใหม่</button>
+          </div>
+
+          <div id="simpStepsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-stage">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ทายคำตอบหน้าชั้นเรียน (Classroom Quiz)</h2>
+              <div style="font-size:0.88rem; color:var(--text-muted); margin-top:2px;">
+                คีย์ลัด: <span class="kbd">Space</span> ซ่อน/เฉลยคำตอบ • <span class="kbd">R</span> สุ่มข้อใหม่
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="status-pill status-ok" id="quizScoreBadge">คะแนน: 0 / 0</span>
+              <button type="button" class="btn" id="quizResetScoreBtn">รีเซ็ตคะแนน</button>
+            </div>
+          </div>
+
+          <div class="pill-group" id="quizCategories" style="margin-bottom:14px;">
+            <button type="button" class="pill-btn active" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="pill-btn" data-cat="ops">คูณ-หารเลขยกกำลัง</button>
+            <button type="button" class="pill-btn" data-cat="neg">เลขชี้กำลังติดลบ/ศูนย์</button>
+            <button type="button" class="pill-btn" data-cat="sci">สัญกรณ์วิทยาศาสตร์</button>
+            <button type="button" class="pill-btn" data-cat="cmp">เปรียบเทียบค่า</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span id="quizMeta" style="font-weight:700; color:var(--primary);"></span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn" id="quizPrevBtn">◀ ข้อก่อนหน้า</button>
+              <button type="button" class="btn" id="quizNextBtn">ข้อถัดไป ▶</button>
+              <button type="button" class="btn btn-warning" id="quizRandomBtn">🎲 สุ่มข้อใหม่ (R)</button>
+            </div>
+          </div>
+
+          <div class="quiz-question-box" id="quizQuestionBox"></div>
+
+          <div class="options-grid" id="quizOptionsGrid"></div>
+
+          <div style="display:flex; justify-content:center;">
+            <button type="button" class="btn btn-primary" id="quizToggleRevealBtn" style="min-width:240px; font-size:1.05rem;">
+              👁️ เฉลยคำตอบ (Space)
+            </button>
+          </div>
+
+          <div class="answer-box" id="quizAnswerBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY / PROOFS ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">สรุปสมบัติเลขยกกำลังทั้ง 7 ข้อ (สสวท. ม.2 เล่ม 1 บทที่ 5)</h2>
+        </div>
+        <div class="summary-grid" id="summaryLawsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">หลักการเลื่อนจุดทศนิยมสัญกรณ์วิทยาศาสตร์</h2>
+        </div>
+        <div class="summary-grid" id="summarySciGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚠️ ข้อควรระวังที่นักเรียนมักพลาด</h2>
+        </div>
+        <div class="summary-grid" id="summaryPitfallsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/exponents-data.js"></script>
+  <script src="assets/chapters/exponents.js"></script>
+</body>
+</html>

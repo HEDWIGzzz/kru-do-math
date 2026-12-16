@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th" data-media="random-variables" data-lesson="4" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.6 เพิ่มเติม บทที่ 4: ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น — KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/random-variables.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">ม.6 เพิ่มเติม ล.2 บทที่ 4: ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</span>
+    </div>
+    <div class="step-tabs">
+      <button class="step-btn active" onclick="switchMode('explore', this)">1. สำรวจ</button>
+      <button class="step-btn" onclick="switchMode('quiz', this)">2. ทายคำตอบ</button>
+      <button class="step-btn" onclick="switchMode('summary', this)">3. สรุป/พิสูจน์</button>
+    </div>
+    <div class="pill-row">
+      <button class="icon-btn" id="fontBtn" onclick="toggleFont()">A+</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 โหมดมืด</button>
+      <button class="icon-btn" id="penBtn" onclick="togglePen()">✏️ ปากกา</button>
+      <button class="icon-btn" onclick="toggleFull()">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="panel-explore" class="panel active">
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="switchSub('discrete', this)">1) ตัวแปรสุ่มไม่ต่อเนื่อง &amp; ค่าคาดหมาย</button>
+        <button class="sub-btn" onclick="switchSub('binomial', this)">2) การแจกแจงทวินาม $B(n, p)$</button>
+        <button class="sub-btn" onclick="switchSub('normal', this)">3) การแจกแจงปกติมาตรฐาน $Z$</button>
+      </div>
+
+      <!-- 1. DISCRETE RV -->
+      <div id="sub-discrete">
+        <div class="grid-2">
+          <div class="card">
+            <h3>กราฟการแจกแจงความน่าจะเป็นของตัวแปรสุ่ม $X$</h3>
+            <div class="pill-row" style="margin-bottom:10px;">
+              <span>สถานการณ์:</span>
+              <button class="btn secondary" onclick="setDiscretePreset('coin2')">โยนเหรียญ 2 เหรียญ</button>
+              <button class="btn secondary" onclick="setDiscretePreset('game')">เกมสุ่มรางวัล</button>
+              <button class="btn secondary" onclick="setDiscretePreset('uniform')">เอกรูป (ลูกเต๋า)</button>
+            </div>
+            <svg id="discSvg" viewBox="0 0 600 280" style="width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--border);"></svg>
+          </div>
+          <div class="card">
+            <h3>ตาราง $P(X = x_i)$ และค่าคาดหมาย $\mu_X$</h3>
+            <table id="discTable">
+              <thead><tr><th>$x_i$</th><th>$P(X=x_i)$</th><th>$x_i P(X=x_i)$</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="stat-grid" id="discStats"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. BINOMIAL -->
+      <div id="sub-binomial" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>การแจกแจงทวินาม $X \sim B(n, p)$</h3>
+            <div class="pill-row" style="margin-bottom:10px;">
+              <label>จำนวนครั้ง $n = <strong id="bnVal">10</strong>$</label>
+              <input id="bnSlider" type="range" min="1" max="20" value="10" oninput="updateBinomial()" />
+              <label>โอกาสสำเร็จ $p = <strong id="bpVal">0.50</strong>$</label>
+              <input id="bpSlider" type="range" min="0.05" max="0.95" step="0.05" value="0.5" oninput="updateBinomial()" />
+            </div>
+            <div class="pill-row" style="margin-bottom:10px;">
+              <label>ไฮไลต์ $X \le k$ เมื่อ $k = <strong id="bkVal">5</strong>$</label>
+              <input id="bkSlider" type="range" min="0" max="20" value="5" oninput="updateBinomial()" />
+            </div>
+            <svg id="binSvg" viewBox="0 0 620 280" style="width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--border);"></svg>
+          </div>
+          <div class="card">
+            <h3>พารามิเตอร์ทวินามและความน่าจะเป็นสะสม</h3>
+            <div class="stat-grid" id="binStats"></div>
+            <div id="binFormulaBox" style="background:var(--card-2);padding:12px;border-radius:12px;border:1px solid var(--border);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. NORMAL & Z -->
+      <div id="sub-normal" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>โค้งปกติ $N(\mu, \sigma^2)$ แปลงเป็น $Z = \frac{X - \mu}{\sigma}$</h3>
+            <div class="pill-row" style="margin-bottom:10px;">
+              <label>$\mu = <strong id="nMuVal">50</strong>$</label>
+              <input id="nMu" type="range" min="20" max="80" value="50" oninput="updateNormal()" />
+              <label>$\sigma = <strong id="nSigVal">10</strong>$</label>
+              <input id="nSig" type="range" min="2" max="20" value="10" oninput="updateNormal()" />
+            </div>
+            <div class="pill-row" style="margin-bottom:10px;">
+              <label>ช่วง $[a, b]$: $a = <strong id="nAVal">40</strong>$</label>
+              <input id="nA" type="range" min="-10" max="110" value="40" oninput="updateNormal()" />
+              <label>$b = <strong id="nBVal">60</strong>$</label>
+              <input id="nB" type="range" min="-10" max="110" value="60" oninput="updateNormal()" />
+            </div>
+            <svg id="normSvg" viewBox="0 0 620 280" style="width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--border);"></svg>
+          </div>
+          <div class="card">
+            <h3>พื้นที่ใต้โค้งปกติ (Empirical Rule 68–95–99.7)</h3>
+            <div class="stat-grid" id="normStats"></div>
+            <div style="background:var(--card-2);padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <p style="margin:0 0 6px;"><strong>กฎ 68% – 95% – 99.7%:</strong></p>
+              <ul style="margin:0;padding-left:20px;">
+                <li>$P(\mu - \sigma \le X \le \mu + \sigma) \approx 0.6827$ (68.3%)</li>
+                <li>$P(\mu - 2\sigma \le X \le \mu + 2\sigma) \approx 0.9545$ (95.5%)</li>
+                <li>$P(\mu - 3\sigma \le X \le \mu + 3\sigma) \approx 0.9973$ (99.7%)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-quiz" class="panel">
+      <div class="card">
+        <div class="pill-row" style="justify-content:space-between;">
+          <h2 style="margin:0;">ทายคำตอบหน้าชั้นเรียน (กด <code>Space</code> ซ่อน/เฉลย | <code>R</code> สุ่มข้อใหม่)</h2>
+          <div class="pill-row">
+            <button class="btn secondary" onclick="nextQuestion()">🔀 สุ่มข้อใหม่ (R)</button>
+            <button class="btn" onclick="toggleAnswer()">👁️ ซ่อน/เฉลย (Space)</button>
+          </div>
+        </div>
+        <div id="quizTag" class="chapter-badge" style="display:inline-block;margin:10px 0;"></div>
+        <div id="quizPrompt" style="font-size:1.15em;font-weight:600;margin-bottom:12px;"></div>
+        <div id="quizReveal" class="reveal-box hidden">
+          <div class="answer-content" id="quizAnswer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-summary" class="panel">
+      <div class="summary-grid">
+        <div class="card">
+          <h3>1. ตัวแปรสุ่มไม่ต่อเนื่อง</h3>
+          <p>ผลรวมความน่าจะเป็น: $$\sum P(X = x_i) = 1$$</p>
+          <p>ค่าคาดหมาย: $$\mu_X = E(X) = \sum x_i P(X = x_i)$$</p>
+          <p>ความแปรปรวน: $$\sigma_X^2 = \sum (x_i - \mu_X)^2 P(X = x_i)$$</p>
+        </div>
+        <div class="card">
+          <h3>2. การแจกแจงทวินาม $B(n, p)$</h3>
+          <p>$$P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}$$</p>
+          <p>ค่าคาดหมาย: $$\mu_X = np$$</p>
+          <p>ส่วนเบี่ยงเบนมาตรฐาน: $$\sigma_X = \sqrt{np(1-p)}$$</p>
+        </div>
+        <div class="card">
+          <h3>3. การแจกแจงปกติมาตรฐาน $Z$</h3>
+          <p>$$Z = \frac{X - \mu}{\sigma} \sim N(0, 1)$$</p>
+          <p>พื้นที่ใต้โค้งปกติทั้งหมด $= 1$ และสมมาตรรอบ $Z = 0$</p>
+          <p>$$P(Z \le -z) = 1 - P(Z \le z)$$</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="drawCanvas"></canvas>
+  <div class="pen-bar" id="penBar">
+    <span class="color-dot" style="background:#EF4444;" onclick="setPenColor('#EF4444')"></span>
+    <span class="color-dot" style="background:#2563EB;" onclick="setPenColor('#2563EB')"></span>
+    <span class="color-dot" style="background:#16A34A;" onclick="setPenColor('#16A34A')"></span>
+    <span class="color-dot" style="background:#0F172A;" onclick="setPenColor('#0F172A')"></span>
+    <button class="btn secondary" onclick="clearCanvas()">ล้างเส้น</button>
+    <button class="btn danger" onclick="togglePen()">ปิดปากกา</button>
+  </div>
+
+  <script src="assets/chapters/random-variables-data.js"></script>
+  <script src="assets/chapters/random-variables.js"></script>
+</body>
+</html>

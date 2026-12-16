@@ -191,7 +191,7 @@ const LibraryUI = (() => {
   document.addEventListener('auxclick',trackLink);
   function shareCatalog() {
     const items=(catalog||[]).flatMap(s=>s.resources.map(r=>({
-      title:r.name,group:(s.grade?'ม.'+s.grade:'รวมระดับ')+' · '+(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+s.name,
+      title:r.name,group:(s.grade?'ม.'+s.grade+' · เทอม '+s.term:'รวมระดับ')+' · '+(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+s.name,
       note:r.url.endsWith('?mode=student')?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
       url:Catalog.shareURL(location.href,s,r)
     })));

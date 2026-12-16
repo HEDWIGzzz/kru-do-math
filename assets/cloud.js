@@ -70,6 +70,11 @@ const Cloud = (() => {
     ["[5,2,2,\"จำนวนเชิงซ้อน\"]", ["m5-complex", "complex"]],
     ["[0,0,3,\"ทบทวนคณิตศาสตร์มัธยม\"]", ["math-practice", "quiz"]]
   ]);
+  for (const [id,row] of Object.entries(Catalog.lessons)) {
+    const [grade,term,course,,unit,slug,cover,badge]=row;
+    topics.set(JSON.stringify([grade,term,course,unit]),[id,cover]);
+    media['media-'+slug+'.html']=[cover,badge];
+  }
   const messages = {
     PIN:'PIN ไม่ถูกต้อง กรุณาลองอีกครั้ง', WAIT:'กรอก PIN ผิดหลายครั้ง กรุณารอ 1 นาที',
     SETUP:'ตรวจการตั้งค่า PIN และรัน setup ใน Apps Script', HEADER:'ชื่อคอลัมน์ในชีตไม่ตรงกับ Code.gs',

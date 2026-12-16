@@ -53,7 +53,7 @@ const response=data=>({ok:true,json:async()=>data});
 test('setup preserves existing sheets, rejects header drift, keeps only the catalog public',()=>{
   const s=server();
   s.setup();
-  assert.equal(s.get().resources.length,19);
+  assert.equal(s.get().resources.length,47);
   assert.equal(s.get('scores').ok,false);
   assert.equal(s.post(attempt).ok,true);
   assert.doesNotMatch(JSON.stringify(s.get()),/นักเรียน|submissions|012345/);
@@ -67,7 +67,7 @@ test('every private operation needs PIN and excess failures are throttled',()=>{
   const s=server();
   for(const action of ['login','scores','create','update','delete']) assert.equal(s.post({action,pin:'wrong'}).error,'PIN');
   assert.equal(s.post({action:'login',pin}).error,'WAIT');
-  assert.equal(s.get().resources.length,19);
+  assert.equal(s.get().resources.length,47);
   assert.equal(s.post(attempt).score,10);
 });
 test('browser API to Apps Script CRUD preserves deep links, rejects duplicates and stale edits',async()=>{
@@ -96,8 +96,8 @@ test('browser API to Apps Script CRUD preserves deep links, rejects duplicates a
   await assert.rejects(api.request('create',{pin,resource}),/ซ้ำ|มีลิงก์/);
   await assert.rejects(api.request('create',{pin,resource:{...resource,url:'javascript:void(0)'}}));
   await assert.rejects(api.request('delete',update),/เปลี่ยน/);
-  assert.equal((await api.request('delete',{...update,updatedAt:edited.updatedAt})).length,19);
-  assert.equal(s.get().resources.length,19);
+  assert.equal((await api.request('delete',{...update,updatedAt:edited.updatedAt})).length,47);
+  assert.equal(s.get().resources.length,47);
 });
 test('grade from actual answers, reject duplicates, export Thai CSV and re-import into item analysis',async()=>{
   const s=server();
@@ -126,16 +126,16 @@ test('cache paints synchronously, empty response wins and delayed reads cannot u
     save:(key,rows)=>saved.push(rows),load:()=>{throw Error('unneeded')},
     display:sets=>draws.push(sets.length),status(){}});
   const refresh=source.refresh();
-  assert.deepEqual(draws,[13]);
+  assert.deepEqual(draws,[41]);
   resolve(response({ok:true,resources:[]}));
   await refresh;
-  assert.deepEqual(draws,[13,0]);
+  assert.deepEqual(draws,[41,0]);
   assert.deepEqual(saved,[[]]);
   const stale=source.refresh();
   source.publish([]);
   resolve(response(s.get()));
   await stale;
-  assert.deepEqual(draws,[13,0,13,0]);
+  assert.deepEqual(draws,[41,0,41,0]);
 });
 test('unconfigured, offline and invalid remote catalog fall back without losing existing data',async()=>{
   const rows=server().get().resources;
@@ -158,7 +158,7 @@ test('upgrade a four-row sheet twice, preserve teacher changes and retain set ID
   rows[1][1]='บทของครู';
   s.addLibraryMedia();
   s.addLibraryMedia();
-  assert.equal(rows.length,20);
+  assert.equal(rows.length,48);
   assert.equal(rows[1][1],'บทของครู');
   const live=JSON.parse(read('assets/catalog.json'));
   const remote=client().catalog(s.get().resources);
@@ -175,6 +175,7 @@ test('upgrade a four-row sheet twice, preserve teacher changes and retain set ID
 
 test('upgrade eleven existing activities without replacing chapter 2 or duplicating new rows',()=>{
   const s=server(),rows=s.tables.resources.rows;
+  removeNewLessons(rows);
   for(let i=rows.length-1;i>0;i--){
     if([2,3].includes(rows[i][2]) && !['media-congruence','media-circle'].includes(rows[i][0])) rows.splice(i,1);
   }
@@ -182,14 +183,15 @@ test('upgrade eleven existing activities without replacing chapter 2 or duplicat
   const original=rows.find(row=>row[0]==='media-congruence');
   original[1]='บทที่ครูปรับเอง';
   s.addLibraryMedia();s.addLibraryMedia();
-  assert.equal(rows.length,20);
+  assert.equal(rows.length,48);
   const sets=Array.from(client().catalog(s.get().resources)).filter(set=>set.grade===2);
   assert.deepEqual(sets.map(set=>set.id),JSON.parse(read('assets/catalog.json')).filter(set=>set.grade===2).map(set=>set.id));
-  assert.equal(sets[1].resources[0].name,'บทที่ครูปรับเอง');
+  assert.equal(sets.find(set=>set.id==='m2-congruence').resources[0].name,'บทที่ครูปรับเอง');
 });
 
 test('upgrade the 15-activity sheet twice and keep the original circle lesson and title',()=>{
   const s=server(),rows=s.tables.resources.rows;
+  removeNewLessons(rows);
   for(let i=rows.length-1;i>0;i--){
     if(rows[i][2]===3 && rows[i][0]!=='media-circle') rows.splice(i,1);
   }
@@ -197,9 +199,30 @@ test('upgrade the 15-activity sheet twice and keep the original circle lesson an
   rows.find(row=>row[0]==='media-circle')[1]='วงกลมของครู';
   s.addLibraryMedia();
   s.addLibraryMedia();
-  assert.equal(rows.length,20);
+  assert.equal(rows.length,48);
   const grade3=Array.from(client().catalog(s.get().resources)).filter(set=>set.grade===3);
   assert.deepEqual(grade3.map(set=>set.id),JSON.parse(read('assets/catalog.json')).filter(set=>set.grade===3).map(set=>set.id));
-  assert.equal(grade3[1].resources[0].name,'วงกลมของครู');
-  assert.equal(grade3[1].resources[0].url,'media-circle.html');
+  assert.equal(grade3.find(set=>set.id==='m3-circle').resources[0].name,'วงกลมของครู');
+  assert.equal(grade3.find(set=>set.id==='m3-circle').resources[0].url,'media-circle.html');
+});
+
+function removeNewLessons(rows) {
+  const {lessons}=vm.runInNewContext(read('assets/catalog.js')+'\nCatalog',{URL});
+  const inserted=new Set(Object.values(lessons).map(row=>'media-'+row[5]+'.html'));
+  for(let i=rows.length-1;i>0;i--) if(inserted.has(rows[i][7])) rows.splice(i,1);
+}
+test('upgrade a 19-activity catalog without replacing prior resources or creating duplicates',()=>{
+  const s=server(),rows=s.tables.resources.rows;
+  removeNewLessons(rows);
+  assert.equal(rows.length,20);
+  const before=JSON.stringify(rows);
+  s.addLibraryMedia();
+  s.addLibraryMedia();
+  assert.equal(rows.length,48);
+  assert.equal(JSON.stringify(rows.slice(0,20)),before);
+  assert.equal(new Set(rows.slice(1).map(r=>r[7])).size,47);
+  const sets=Array.from(client().catalog(s.get().resources));
+  assert.equal(sets.length,41);
+  assert.equal(sets.find(set=>set.id==='m4-functions').resources.length,6);
+  assert.equal(sets.find(set=>set.id==='m5-complex').resources.length,2);
 });

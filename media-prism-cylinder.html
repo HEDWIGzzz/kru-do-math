@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th" data-media="prism-cylinder" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ปริซึมและทรงกระบอก 3 มิติ | KRU DO MATH (ม.2 เล่ม 1 บทที่ 3)</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js r128 + OrbitControls + CSS2DRenderer -->
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/prism-cylinder.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Classroom Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-badge">ม.2 เล่ม 1 • บทที่ 3: ปริซึมและทรงกระบอก</div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button id="tab-explore" class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+        <button id="tab-quiz" class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+        <button id="tab-summary" class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btn-font" class="tool-btn" title="ขยายขนาดตัวอักษร">A+</button>
+        <button id="btn-theme" class="tool-btn" title="สลับโหมดสว่าง/มืด">☀️ สว่าง</button>
+        <button id="btn-pen" class="tool-btn" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button id="btn-fullscreen" class="tool-btn" title="เต็มหน้าจอ" aria-label="เต็มหน้าจอ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+      </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- MODE 1: EXPLORE -->
+      <section id="view-explore" class="view-panel active">
+        <div class="explore-layout">
+          <div class="canvas-stage" id="canvas-stage">
+            <div id="three-container"></div>
+            <div id="label-layer"></div>
+
+            <div class="stage-top-hud">
+              <div class="hud-pill">
+                <button id="cam-iso" class="cam-btn">มุมมอง 3D</button>
+                <button id="cam-front" class="cam-btn">หน้าตรง (ดูรูปคลี่)</button>
+                <button id="cam-top" class="cam-btn">ด้านบน</button>
+                <button id="btn-labels" class="cam-btn">ซ่อน/แสดงป้าย</button>
+              </div>
+              <div class="hud-pill panel-toggle-float">
+                <button id="btn-toggle-panel" class="cam-btn">พับ/เปิดแผงควบคุม</button>
+              </div>
+            </div>
+
+            <div class="stage-bottom-hud">
+              <div class="unfold-bar">
+                <div class="unfold-header">
+                  <span>คลี่รูปเรขาคณิต 3 มิติ → รูปคลี่ 2 มิติ (Net)</span>
+                  <span id="unfold-pct" style="color: var(--primary);">0%</span>
+                </div>
+                <div class="unfold-controls">
+                  <input id="slider-unfold" type="range" min="0" max="100" value="0" />
+                  <button id="btn-animate-unfold" class="btn-play">▶ คลี่อัตโนมัติ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-panel" id="side-panel">
+            <div class="side-scroll">
+              <div class="card">
+                <div class="card-title">
+                  <span>เลือกรูปทรง 3 มิติ</span>
+                </div>
+                <div class="shape-grid">
+                  <button id="shape-rect" class="shape-btn active" data-shape="rect">
+                    <strong>ปริซึมสี่เหลี่ยม</strong>
+                    <span>ทรงสี่เหลี่ยมมุมฉาก</span>
+                  </button>
+                  <button id="shape-tri" class="shape-btn" data-shape="tri">
+                    <strong>ปริซึมฐานสามเหลี่ยม</strong>
+                    <span>ฐานสามเหลี่ยมหน้าจั่ว</span>
+                  </button>
+                  <button id="shape-hex" class="shape-btn" data-shape="hex">
+                    <strong>ปริซึมหกเหลี่ยม</strong>
+                    <span>ฐานหกเหลี่ยมด้านเท่า</span>
+                  </button>
+                  <button id="shape-cyl" class="shape-btn" data-shape="cyl">
+                    <strong>ทรงกระบอก</strong>
+                    <span>ฐานวงกลมรัศมี r</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>ปรับขนาดรูปทรง (หน่วย)</span>
+                </div>
+                <div id="dim-sliders" class="slider-group"></div>
+                <div id="pi-selector" class="pi-row" style="display: none;">
+                  <span style="font-size: 0.85em; font-weight: 600;">ค่า $\pi$:</span>
+                  <div class="seg-group">
+                    <button id="pi-sym" class="seg-btn active" data-pi="sym">ติด $\pi$</button>
+                    <button id="pi-227" class="seg-btn" data-pi="227">$\frac{22}{7}$</button>
+                    <button id="pi-314" class="seg-btn" data-pi="314">$3.14$</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prompt-tip" id="unfold-insight">
+                ลองเลื่อนสไลเดอร์ <strong>คลี่รูป</strong> เพื่อสังเกตว่าผิวข้างคลี่ออกเป็น <strong>สี่เหลี่ยมผืนผ้า</strong> ที่กว้างเท่ากับความยาวรอบฐาน
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>คำนวณพื้นที่ผิวและปริมาตร</span>
+                </div>
+                <div class="calc-list">
+                  <div class="calc-item is-lateral">
+                    <div class="calc-head"><span>1. พื้นที่ผิวข้าง</span><span>ความยาวรอบฐาน × สูง</span></div>
+                    <div id="calc-lateral" class="calc-math"></div>
+                  </div>
+                  <div class="calc-item is-base">
+                    <div class="calc-head"><span>2. พื้นที่ฐาน (2 หน้า)</span><span>2 × พื้นที่ฐาน</span></div>
+                    <div id="calc-bases" class="calc-math"></div>
+                  </div>
+                  <div class="calc-item is-total">
+                    <div class="calc-head"><span>3. พื้นที่ผิวรวม</span><span>ผิวข้าง + ฐาน 2 หน้า</span></div>
+                    <div id="calc-total" class="calc-math"></div>
+                  </div>
+                  <div class="calc-item is-volume">
+                    <div class="calc-head"><span>4. ปริมาตร</span><span>พื้นที่ฐาน × สูง</span></div>
+                    <div id="calc-volume" class="calc-math"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MODE 2: CLASSROOM QUIZ -->
+      <section id="view-quiz" class="view-panel">
+        <div class="quiz-layout">
+          <div class="quiz-container">
+            <div class="quiz-toolbar">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span style="font-weight: 700;">เลือกข้อ / หมวดโจทย์:</span>
+                <select id="quiz-select" style="font-family: inherit; font-size: 0.92em; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main);"></select>
+              </div>
+              <div class="kbd-hint">
+                คีย์ลัด: <kbd>Space</kbd> ซ่อน/เฉลย &nbsp;•&nbsp; <kbd>R</kbd> สุ่มข้อใหม่
+              </div>
+            </div>
+
+            <div class="quiz-card">
+              <div class="quiz-meta">
+                <span id="quiz-tag" class="tag-chip">ปริซึม</span>
+                <span id="quiz-counter" style="font-size: 0.88em; color: var(--text-faint); font-weight: 600;">ข้อที่ 1</span>
+              </div>
+
+              <div id="quiz-question" class="quiz-question"></div>
+
+              <div id="quiz-hint" class="quiz-hint-box"></div>
+
+              <div class="quiz-actions">
+                <button id="btn-toggle-answer" class="btn-primary">เฉลยคำตอบ (Space)</button>
+                <button id="btn-next-random" class="btn-secondary">สุ่มข้อใหม่ (R)</button>
+                <button id="btn-prev-quiz" class="btn-secondary">ข้อก่อนหน้า</button>
+              </div>
+
+              <div id="quiz-solution" class="quiz-solution">
+                <div style="font-weight: 700; color: var(--lateral-color);">วิธีทำและคำตอบ</div>
+                <div id="quiz-steps" style="display: flex; flex-direction: column; gap: 6px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: SUMMARY & PROOF -->
+      <section id="view-summary" class="view-panel">
+        <div class="summary-layout">
+          <div class="summary-grid">
+            <div class="formula-card full-span">
+              <div class="card-title" style="font-size: 1.08em; margin-bottom: 4px;">
+                <span>แนวคิดหลัก: ทำไมพื้นที่ผิวข้างจึงเท่ากับ ความยาวรอบฐาน × สูง ?</span>
+              </div>
+              <ol class="proof-steps">
+                <li>เมื่อตัดผิวข้างของ <strong>ปริซึม</strong> หรือ <strong>ทรงกระบอก</strong> ตามแนวความสูง $h$ แล้วคลี่ออกให้แบนราบ จะได้ <strong>รูปสี่เหลี่ยมผืนผ้า</strong> เสมอ</li>
+                <li>ความกว้างของสี่เหลี่ยมผืนผ้ารูปนี้คือระยะขอบของฐานทั้งหมด ซึ่งเท่ากับ <strong>ความยาวรอบฐาน</strong> ($P$ สำหรับปริซึม หรือ $2\pi r$ สำหรับทรงกระบอก)</li>
+                <li>ความยาวอีกด้านหนึ่งของสี่เหลี่ยมผืนผ้าคือ <strong>ความสูง ($h$)</strong> ของรูปทรง ดังนั้น $\text{พื้นที่ผิวข้าง} = \text{ความยาวรอบฐาน} \times h$</li>
+              </ol>
+            </div>
+
+            <div class="formula-card">
+              <div class="card-title" style="color: var(--base-color);">1. ปริซึม (Prism)</div>
+              <div class="formula-box">
+                $$V_{\text{ปริซึม}} = \text{พื้นที่ฐาน} \times \text{ความสูง } (h)$$
+              </div>
+              <div class="formula-box">
+                $$A_{\text{ผิวปริซึม}} = 2(\text{พื้นที่ฐาน}) + (\text{ความยาวรอบฐาน} \times h)$$
+              </div>
+              <div style="font-size: 0.88em; color: var(--text-muted);">
+                • ปริซึมสี่เหลี่ยมมุมฉาก: $V = \text{กว้าง} \times \text{ยาว} \times \text{สูง}$<br/>
+                • ปริซึมฐานสามเหลี่ยม: $\text{พื้นที่ฐาน} = \frac{1}{2} \times \text{ฐาน} \times \text{สูง}_\triangle$<br/>
+                • ปริซึมหกเหลี่ยมด้านเท่า: $\text{พื้นที่ฐาน} = 6 \times \frac{\sqrt{3}}{4} a^2$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="card-title" style="color: var(--lateral-color);">2. ทรงกระบอก (Cylinder)</div>
+              <div class="formula-box">
+                $$V_{\text{ทรงกระบอก}} = \pi r^2 h$$
+              </div>
+              <div class="formula-box">
+                $$A_{\text{ผิวทรงกระบอก}} = 2\pi r^2 + 2\pi r h = 2\pi r(r + h)$$
+              </div>
+              <div style="font-size: 0.88em; color: var(--text-muted);">
+                • เมื่อ $r$ คือ รัศมีของฐานวงกลม และ $h$ คือ ความสูง<br/>
+                • ทรงกระบอกมีฐาน 2 หน้าเป็นวงกลมที่เท่ากันทุกประการ ($\pi r^2$ ต่อหน้า)<br/>
+                • ผิวข้างคลี่ออกเป็นสี่เหลี่ยมผืนผ้า กว้าง $2\pi r$ ยาว $h$
+              </div>
+            </div>
+
+            <div class="formula-card full-span">
+              <div class="card-title" style="color: var(--height-color);">3. กรณีพิเศษที่พบบ่อยในข้อสอบ สสวท.</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+                <div class="formula-box">
+                  <strong>ถังน้ำ / แก้วทรงกระบอกไม่มีฝา:</strong>
+                  $$A_{\text{ผิว}} = \pi r^2 + 2\pi r h$$
+                  <span style="font-size: 0.85em; color: var(--text-muted);">นับฐานเพียง 1 หน้า (ก้นถัง) + ผิวข้าง</span>
+                </div>
+                <div class="formula-box">
+                  <strong>ท่อกลวง (รัศมีนอก $R$, รัศมีใน $r$):</strong>
+                  $$V_{\text{เนื้อวัสดุ}} = \pi (R^2 - r^2) h$$
+                  <span style="font-size: 0.85em; color: var(--text-muted);">พื้นที่หน้าตัดวงแหวน × ความยาวท่อ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Screen Pen Annotation Layer -->
+  <canvas id="draw-canvas"></canvas>
+  <div id="draw-palette" class="draw-palette">
+    <button id="pen-red" class="color-dot active" style="background: #EF4444;" data-color="#EF4444" title="สีแดง"></button>
+    <button id="pen-blue" class="color-dot" style="background: #2563EB;" data-color="#2563EB" title="สีน้ำเงิน"></button>
+    <button id="pen-amber" class="color-dot" style="background: #F59E0B;" data-color="#F59E0B" title="สีเหลืองอำพัน"></button>
+    <button id="pen-green" class="color-dot" style="background: #10B981;" data-color="#10B981" title="สีเขียว"></button>
+    <button id="btn-clear-draw" class="cam-btn">ล้างเส้น</button>
+    <button id="btn-close-draw" class="cam-btn">ปิดปากกา</button>
+  </div>
+
+  <script src="assets/chapters/prism-cylinder-data.js"></script>
+  <script src="assets/chapters/prism-cylinder.js"></script>
+</body>
+</html>

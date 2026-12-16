@@ -124,14 +124,14 @@ test('back links restore only supported filters and always stay on the same site
 });
 
 test('the published library counts the cross-grade quiz once and keeps student links public',()=>{
-  assert.deepEqual([...catalog.gradeCounts(live)],[13,0,5,5,1,1,0]);
-  assert.deepEqual([...catalog.gradeCounts(live,1)],[12,0,5,5,1,1,0]);
+  assert.deepEqual([...catalog.gradeCounts(live)],[41,0,11,11,6,6,6]);
+  assert.deepEqual([...catalog.gradeCounts(live,1)],[40,0,11,11,6,6,6]);
   assert.deepEqual([...catalog.gradeCounts(live,2)],[2,0,0,0,1,0,0]);
-  assert.equal(catalog.filter(live,{tab:1}).length,16);
+  assert.equal(catalog.filter(live,{tab:1}).length,44);
   assert.equal(catalog.filter(live,{tab:2}).length,3);
   assert.equal(catalog.filter(live,{tab:2,grade:4}).length,2);
   const links=live.flatMap(s=>s.resources.map(r=>r.url));
-  assert.equal(new Set(links).size,19);
+  assert.equal(new Set(links).size,47);
   for (const link of links.filter(u=>u.startsWith('media-'))) {
     const html=source(link.split('?')[0]);
     assert.match(html,/class="back-library" href="index.html"/);
@@ -184,4 +184,20 @@ test('grade 9 has five term 2 chapters, independent of grade 8 ordering, bookmar
   assert.equal(saved.length,1);
   assert.equal(saved[0].s,m3[1]);
   assert.equal(catalog.chapterLabel({...m3[0],grade:2}),'');
+});
+
+test('new chapter records match their grade, semester, cover and unique public destination',()=>{
+  const lessons=Object.entries(catalog.lessons);
+  assert.equal(lessons.length,28);
+  assert.equal(new Set(lessons.map(([,record])=>record[6])).size,lessons.length);
+  const resources=live.flatMap(s=>s.resources);
+  for(const [id,[grade,term,course,n,unit,slug,art]] of lessons){
+    const set=live.find(s=>s.id===id);
+    assert.ok(set,id);
+    assert.equal(catalog.chapterLabel(set),'บทที่ '+n);
+    assert.deepEqual([set.grade,set.term,set.course,set.name,set.cover],[grade,term,course,unit,art]);
+    const url='media-'+slug+'.html';
+    assert.equal(set.resources[0].url,url);
+    assert.equal(resources.filter(r=>r.url===url).length,1);
+  }
 });

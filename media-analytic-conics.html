@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="th" data-media="analytic-conics" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>เรขาคณิตวิเคราะห์และภาคตัดกรวย ม.4 | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js r128 + OrbitControls + CSS2DRenderer -->
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/analytic-conics.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- ================= TOP TOOLBAR ================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <div class="chapter-badge">
+        <span class="dot"></span>
+        <span>ม.4 เพิ่มเติม เล่ม 2 • บทที่ 3 เรขาคณิตวิเคราะห์และภาคตัดกรวย</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+      <button class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+      <button class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+      <button class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="tool-btn" id="btn-font-scale" title="ขยายขนาดตัวอักษรสำหรับหลังห้อง">A+</button>
+      <button class="tool-btn" id="btn-theme" title="สลับโหมดสว่าง/มืด">โหมดมืด</button>
+      <button class="tool-btn" id="btn-pen" title="เปิด/ปิดปากกาวาดบนหน้าจอ">ปากกา</button>
+      <button class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">เต็มจอ</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container">
+
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-section active">
+      <div class="subtab-bar">
+        <button class="subtab-btn active" data-subtab="cone3d">1) ห้องทดลองตัดกรวย 3 มิติ</button>
+        <button class="subtab-btn" data-subtab="conic2d">2) ห้องทดลองภาคตัดกรวย 2 มิติ</button>
+        <button class="subtab-btn" data-subtab="analytic">3) เรขาคณิตวิเคราะห์</button>
+      </div>
+
+      <!-- SUBTAB 1: 3D DOUBLE-NAPPED CONE SLICER -->
+      <div id="subtab-cone3d" class="subtab-panel active">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-header">
+              <div class="stage-title">กรวยคู่ 3 มิติ (Double-Napped Cone) &amp; ระนาบตัด</div>
+              <div class="stage-actions">
+                <button class="chip-btn" id="cam-iso">มุมมองอิสระ</button>
+                <button class="chip-btn" id="cam-side">มองด้านข้าง</button>
+                <button class="chip-btn" id="cam-top">มองด้านบน</button>
+                <button class="chip-btn active" id="toggle-wire">เส้นโครงกรวย</button>
+                <button class="chip-btn active" id="toggle-labels3d">ป้ายสมการ</button>
+              </div>
+            </div>
+            <div class="viewport-wrap">
+              <div class="hud-overlay-top">
+                <div class="hud-pill">
+                  <span id="cone3d-type-badge" class="hud-badge" style="background:#2563EB;">วงกลม</span>
+                  <span id="cone3d-cond-math"></span>
+                </div>
+              </div>
+              <div id="cone3d-container"></div>
+            </div>
+            <div class="stage-footer-hint">
+              <span>ลากเพื่อหมุนมุมกล้อง 360° • เลื่อนลูกกลิ้ง/จีบนิ้วเพื่อซูม • คลิกขวาเพื่อเลื่อนฉาก</span>
+              <span>มุมเอียงกรวยคงที่: $\alpha = 60^\circ$</span>
+            </div>
+          </div>
+
+          <aside class="control-panel">
+            <div class="panel-card">
+              <div class="panel-title">เลือกชนิดภาคตัดกรวย (Preset)</div>
+              <div class="preset-grid">
+                <button class="preset-btn active" data-cone-preset="circle">
+                  <span class="p-name" style="color:#2563EB;">วงกลม (Circle)</span>
+                  <span class="p-cond">$\theta = 0^\circ$</span>
+                </button>
+                <button class="preset-btn" data-cone-preset="ellipse">
+                  <span class="p-name" style="color:#059669;">วงรี (Ellipse)</span>
+                  <span class="p-cond">$0^\circ &lt; \theta &lt; \alpha$</span>
+                </button>
+                <button class="preset-btn" data-cone-preset="parabola">
+                  <span class="p-name" style="color:#D97706;">พาราโบลา (Parabola)</span>
+                  <span class="p-cond">$\theta = \alpha = 60^\circ$</span>
+                </button>
+                <button class="preset-btn" data-cone-preset="hyperbola">
+                  <span class="p-name" style="color:#E11D48;">ไฮเพอร์โบลา (Hyperbola)</span>
+                  <span class="p-cond">$\theta &gt; \alpha$</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">ปรับระนาบตัด (Cutting Plane)</div>
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <span>มุมเอียงระนาบตัด ($\theta$)</span>
+                  <span class="slider-val" id="val-theta">0°</span>
+                </div>
+                <input type="range" id="slider-theta" min="0" max="84" step="1" value="0" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <span>ความสูงระนาบตัด ($z_0$)</span>
+                  <span class="slider-val" id="val-z0">1.50</span>
+                </div>
+                <input type="range" id="slider-z0" min="-2.4" max="2.4" step="0.05" value="1.5" />
+              </div>
+              <div class="toggle-row">
+                <label class="check-pill">
+                  <input type="checkbox" id="chk-auto-rotate" />
+                  <span>หมุนกรวยอัตโนมัติ</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="chk-plane-visible" checked />
+                  <span>แสดงแผ่นระนาบตัด</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">วิเคราะห์รอยตัด 3 มิติ</div>
+              <div class="eq-box">
+                <div class="eq-label">สมการระนาบตัด &amp; กรวยคู่</div>
+                <div class="eq-math" id="cone3d-eq-plane"></div>
+              </div>
+              <div class="prop-grid">
+                <div class="prop-item">
+                  <div class="prop-k">ชนิดรอยตัด</div>
+                  <div class="prop-v" id="cone3d-prop-type">วงกลม</div>
+                </div>
+                <div class="prop-item">
+                  <div class="prop-k">ความเยื้องศูนย์กลาง ($e$)</div>
+                  <div class="prop-v" id="cone3d-prop-e">0.00</div>
+                </div>
+                <div class="prop-item full">
+                  <div class="prop-k">คำอธิบายเชิงเรขาคณิต</div>
+                  <div class="prop-v" id="cone3d-prop-desc" style="font-weight:500; font-size:0.84rem; color:var(--text-secondary);"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: INTERACTIVE 2D CONIC SECTIONS LAB -->
+      <div id="subtab-conic2d" class="subtab-panel">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-header">
+              <div class="stage-title">ระนาบพิกัด 2 มิติ (Interactive Conic Graph)</div>
+              <div class="stage-actions">
+                <button class="chip-btn active" data-conic-type="circle">วงกลม</button>
+                <button class="chip-btn" data-conic-type="parabola">พาราโบลา</button>
+                <button class="chip-btn" data-conic-type="ellipse">วงรี</button>
+                <button class="chip-btn" data-conic-type="hyperbola">ไฮเพอร์โบลา</button>
+                <button class="chip-btn" id="btn-conic2d-reset">รีเซ็ตค่า</button>
+              </div>
+            </div>
+            <div class="viewport-wrap">
+              <canvas id="conic2d-canvas" class="canvas-2d"></canvas>
+            </div>
+            <div class="stage-footer-hint">
+              <span>ลากจุดศูนย์กลาง/จุดยอดสีน้ำเงินบนกราฟเพื่อเลื่อน $(h, k)$ ได้โดยตรง</span>
+              <span id="conic2d-cursor-coords">พิกัด: (0.0, 0.0)</span>
+            </div>
+          </div>
+
+          <aside class="control-panel">
+            <div class="panel-card">
+              <div class="panel-title">พารามิเตอร์ภาคตัดกรวย</div>
+
+              <div id="conic-orient-wrap" style="display:none;">
+                <div class="segment-control">
+                  <button class="segment-btn active" data-orient="h" id="btn-orient-h">แกนหลักขนานแกน X</button>
+                  <button class="segment-btn" data-orient="v" id="btn-orient-v">แกนหลักขนานแกน Y</button>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <span>พิกัดแกน X ($h$)</span>
+                  <span class="slider-val" id="val-c2d-h">0</span>
+                </div>
+                <input type="range" id="sl-c2d-h" min="-6" max="6" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <span>พิกัดแกน Y ($k$)</span>
+                  <span class="slider-val" id="val-c2d-k">0</span>
+                </div>
+                <input type="range" id="sl-c2d-k" min="-6" max="6" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-group" id="grp-c2d-r">
+                <div class="slider-label-row">
+                  <span>รัศมี ($r$)</span>
+                  <span class="slider-val" id="val-c2d-r">4</span>
+                </div>
+                <input type="range" id="sl-c2d-r" min="1" max="8" step="0.5" value="4" />
+              </div>
+
+              <div class="slider-group" id="grp-c2d-c" style="display:none;">
+                <div class="slider-label-row">
+                  <span>ระยะโฟกัส ($c$)</span>
+                  <span class="slider-val" id="val-c2d-c">2</span>
+                </div>
+                <input type="range" id="sl-c2d-c" min="-4" max="4" step="0.5" value="2" />
+              </div>
+
+              <div class="slider-group" id="grp-c2d-a" style="display:none;">
+                <div class="slider-label-row">
+                  <span>ครึ่งแกนหลัก ($a$)</span>
+                  <span class="slider-val" id="val-c2d-a">5</span>
+                </div>
+                <input type="range" id="sl-c2d-a" min="1" max="8" step="0.5" value="5" />
+              </div>
+
+              <div class="slider-group" id="grp-c2d-b" style="display:none;">
+                <div class="slider-label-row">
+                  <span>ครึ่งแกนรอง/สังยุค ($b$)</span>
+                  <span class="slider-val" id="val-c2d-b">3</span>
+                </div>
+                <input type="range" id="sl-c2d-b" min="1" max="7.5" step="0.5" value="3" />
+              </div>
+
+              <div class="toggle-row">
+                <label class="check-pill"><input type="checkbox" id="chk-show-foci" checked /> <span>จุดยอด/โฟกัส</span></label>
+                <label class="check-pill"><input type="checkbox" id="chk-show-aux" checked /> <span>ไดเรกตริกซ์/เส้นกำกับ</span></label>
+                <label class="check-pill"><input type="checkbox" id="chk-show-lr" checked /> <span>เลตัสเรกตัม</span></label>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">สมการแบบเรียลไทม์</div>
+              <div class="eq-box">
+                <div class="eq-label">สมการรูปมาตรฐาน (Standard Form)</div>
+                <div class="eq-math" id="c2d-eq-std"></div>
+              </div>
+              <div class="eq-box">
+                <div class="eq-label">สมการรูปทั่วไป (General Form)</div>
+                <div class="eq-math" id="c2d-eq-gen"></div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">องค์ประกอบสำคัญ</div>
+              <div class="prop-grid" id="c2d-props-grid"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: ANALYTIC GEOMETRY SANDBOX -->
+      <div id="subtab-analytic" class="subtab-panel">
+        <div class="lab-grid">
+          <div class="stage-card">
+            <div class="stage-header">
+              <div class="stage-title">กระดานเรขาคณิตวิเคราะห์ (ลากจุด $P_1, P_2, Q$ ได้อิสระ)</div>
+              <div class="stage-actions">
+                <button class="chip-btn" data-ag-preset="tri345">สามเหลี่ยม 3-4-5</button>
+                <button class="chip-btn" data-ag-preset="horiz">เส้นขนานแกน X</button>
+                <button class="chip-btn" data-ag-preset="vert">เส้นตั้งฉากแกน X</button>
+                <button class="chip-btn active" id="ag-snap-btn">ล็อกลงตาราง 0.5</button>
+              </div>
+            </div>
+            <div class="viewport-wrap">
+              <canvas id="analytic-canvas" class="canvas-2d"></canvas>
+            </div>
+            <div class="stage-footer-hint">
+              <span>ลาก <strong style="color:#2563EB;">P1</strong>, <strong style="color:#059669;">P2</strong> เพื่อเปลี่ยนเส้นตรง $L$ • ลาก <strong style="color:#E11D48;">Q</strong> เพื่อดูระยะตั้งฉากถึงเส้นตรง $L$</span>
+              <span id="ag-status-text">กำลังแสดงเส้นตั้งฉากจาก Q ไปยัง L</span>
+            </div>
+          </div>
+
+          <aside class="control-panel">
+            <div class="panel-card">
+              <div class="panel-title">พิกัดจุดบนระนาบ</div>
+              <div class="prop-grid">
+                <div class="prop-item">
+                  <div class="prop-k" style="color:#2563EB;">จุด $P_1(x_1, y_1)$</div>
+                  <div class="prop-v" id="ag-p1-txt">(-3, -1)</div>
+                </div>
+                <div class="prop-item">
+                  <div class="prop-k" style="color:#059669;">จุด $P_2(x_2, y_2)$</div>
+                  <div class="prop-v" id="ag-p2-txt">(3, 3)</div>
+                </div>
+                <div class="prop-item full">
+                  <div class="prop-k" style="color:#E11D48;">จุดภายนอก $Q(x_0, y_0)$ (วัดระยะถึงเส้นตรง $L$)</div>
+                  <div class="prop-v" id="ag-q-txt">(-2, 4)</div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <label class="check-pill"><input type="checkbox" id="chk-ag-q" checked /> <span>แสดงจุด $Q$ และระยะตั้งฉาก</span></label>
+                <label class="check-pill"><input type="checkbox" id="chk-ag-tri" checked /> <span>แสดงสามเหลี่ยม $\Delta x, \Delta y$</span></label>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">ผลคำนวณเส้นตรง $L$ ผ่าน $P_1, P_2$</div>
+              <div class="eq-box">
+                <div class="eq-label">ระยะห่าง $d(P_1, P_2)$ และ จุดกึ่งกลาง $M$</div>
+                <div class="eq-math" id="ag-eq-dist"></div>
+              </div>
+              <div class="eq-box">
+                <div class="eq-label">ความชัน ($m$) และ ความชันเส้นตั้งฉาก ($m_\perp$)</div>
+                <div class="eq-math" id="ag-eq-slope"></div>
+              </div>
+              <div class="eq-box">
+                <div class="eq-label">สมการเส้นตรง $L$ (รูปมาตรฐาน &amp; รูปทั่วไป)</div>
+                <div class="eq-math" id="ag-eq-line"></div>
+              </div>
+            </div>
+
+            <div class="panel-card" id="ag-q-card">
+              <div class="panel-title">ระยะห่างจากจุด $Q$ ถึงเส้นตรง $L$</div>
+              <div class="eq-box">
+                <div class="eq-label">สูตร $d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$</div>
+                <div class="eq-math" id="ag-eq-ptline"></div>
+              </div>
+              <div class="prop-item">
+                <div class="prop-k">จุดตั้งฉาก $H$ บนเส้นตรง $L$</div>
+                <div class="prop-v" id="ag-foot-txt"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-section">
+      <div class="quiz-shell">
+        <div class="quiz-toolbar">
+          <div class="quiz-filters" id="quiz-cat-filters">
+            <button class="chip-btn active" data-qcat="all">ทั้งหมด</button>
+            <button class="chip-btn" data-qcat="analytic">เรขาคณิตวิเคราะห์</button>
+            <button class="chip-btn" data-qcat="circle">วงกลม</button>
+            <button class="chip-btn" data-qcat="parabola">พาราโบลา</button>
+            <button class="chip-btn" data-qcat="ellipse">วงรี</button>
+            <button class="chip-btn" data-qcat="hyperbola">ไฮเพอร์โบลา</button>
+            <button class="chip-btn" data-qcat="classify">จำแนกสมการทั่วไป</button>
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; color:var(--text-secondary);">
+            ข้อที่ <span id="quiz-counter">1</span> • คีย์ลัด: <span class="kbd">Space</span> ซ่อน/เฉลย • <span class="kbd">R</span> สุ่มข้อใหม่
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <span class="quiz-tag" id="quiz-topic-badge">เรขาคณิตวิเคราะห์</span>
+            <span style="font-size:0.84rem; color:var(--text-muted);" id="quiz-diff-label">ระดับ: มาตรฐาน สสวท.</span>
+          </div>
+
+          <div class="quiz-question" id="quiz-question-text"></div>
+
+          <div class="quiz-hint-box" id="quiz-hint-box"></div>
+
+          <div class="quiz-answer-box" id="quiz-answer-box">
+            <div class="quiz-answer-title">เฉลยคำตอบ</div>
+            <div class="quiz-answer-main" id="quiz-answer-main"></div>
+            <div class="quiz-answer-steps" id="quiz-answer-steps"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" id="btn-quiz-toggle">
+                <span id="btn-quiz-toggle-label">เฉลยคำตอบ</span>
+                <span class="kbd">Space</span>
+              </button>
+              <button class="btn-secondary" id="btn-quiz-hint">ดูคำใบ้</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-secondary" id="btn-quiz-prev">&lt; ข้อก่อนหน้า</button>
+              <button class="btn-secondary" id="btn-quiz-next">สุ่มข้อใหม่ <span class="kbd">R</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOFS ==================== -->
+    <section id="mode-summary" class="mode-section">
+      <div class="summary-stack">
+        <div class="summary-card">
+          <h2>ตารางเปรียบเทียบภาคตัดกรวยทั้ง 4 ชนิด (สสวท. ม.4 เพิ่มเติม เล่ม 2)</h2>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>หัวข้อเปรียบเทียบ</th>
+                  <th style="color:#2563EB;">วงกลม (Circle)</th>
+                  <th style="color:#D97706;">พาราโบลา (Parabola)</th>
+                  <th style="color:#059669;">วงรี (Ellipse)</th>
+                  <th style="color:#E11D48;">ไฮเพอร์โบลา (Hyperbola)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>สมการมาตรฐาน<br/>(แกนนอน / แกนตั้ง)</strong></td>
+                  <td>$(x-h)^2 + (y-k)^2 = r^2$</td>
+                  <td>
+                    แกนตั้ง: $(x-h)^2 = 4c(y-k)$<br/>
+                    แกนนอน: $(y-k)^2 = 4c(x-h)$
+                  </td>
+                  <td>
+                    แกนเอก X: $\dfrac{(x-h)^2}{a^2} + \dfrac{(y-k)^2}{b^2} = 1$<br/>
+                    แกนเอก Y: $\dfrac{(x-h)^2}{b^2} + \dfrac{(y-k)^2}{a^2} = 1$<br/>
+                    (โดย $a &gt; b &gt; 0$)
+                  </td>
+                  <td>
+                    แกนตามขวาง X: $\dfrac{(x-h)^2}{a^2} - \dfrac{(y-k)^2}{b^2} = 1$<br/>
+                    แกนตามขวาง Y: $\dfrac{(y-k)^2}{a^2} - \dfrac{(x-h)^2}{b^2} = 1$
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>จุดศูนย์กลาง / จุดยอด</strong></td>
+                  <td>ศูนย์กลาง $(h, k)$<br/>รัศมี $r &gt; 0$</td>
+                  <td>จุดยอด $V(h, k)$</td>
+                  <td>
+                    ศูนย์กลาง $(h, k)$<br/>
+                    แกนเอก X: $V(h \pm a, k)$<br/>
+                    แกนเอก Y: $V(h, k \pm a)$
+                  </td>
+                  <td>
+                    ศูนย์กลาง $(h, k)$<br/>
+                    แกน X: $V(h \pm a, k)$<br/>
+                    แกน Y: $V(h, k \pm a)$
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>จุดโฟกัส ($F$)</strong></td>
+                  <td>อยู่ที่จุดศูนย์กลาง $(h, k)$</td>
+                  <td>
+                    แกนตั้ง: $F(h, k + c)$<br/>
+                    แกนนอน: $F(h + c, k)$
+                  </td>
+                  <td>
+                    แกนเอก X: $F(h \pm c, k)$<br/>
+                    แกนเอก Y: $F(h, k \pm c)$
+                  </td>
+                  <td>
+                    แกน X: $F(h \pm c, k)$<br/>
+                    แกน Y: $F(h, k \pm c)$
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>ความสัมพันธ์ $a, b, c$<br/>และความเยื้องศูนย์กลาง</strong></td>
+                  <td>$c = 0$<br/>$e = 0$</td>
+                  <td>$c \neq 0$<br/>$e = 1$</td>
+                  <td>$a^2 = b^2 + c^2$<br/>$0 &lt; e = \dfrac{c}{a} &lt; 1$</td>
+                  <td>$c^2 = a^2 + b^2$<br/>$e = \dfrac{c}{a} &gt; 1$</td>
+                </tr>
+                <tr>
+                  <td><strong>ไดเรกตริกซ์ / เส้นกำกับ</strong></td>
+                  <td>ไม่มี</td>
+                  <td>
+                    ไดเรกตริกซ์:<br/>
+                    แกนตั้ง: $y = k - c$<br/>
+                    แกนนอน: $x = h - c$
+                  </td>
+                  <td>ไม่มีเส้นกำกับ<br/>(แกนเอกยาว $2a$, แกนโทยาว $2b$)</td>
+                  <td>
+                    เส้นกำกับ (Asymptotes):<br/>
+                    แกน X: $y - k = \pm\dfrac{b}{a}(x - h)$<br/>
+                    แกน Y: $y - k = \pm\dfrac{a}{b}(x - h)$
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>ความยาวเลตัสเรกตัม</strong></td>
+                  <td>เส้นผ่านศูนย์กลาง $2r$</td>
+                  <td>$|4c|$</td>
+                  <td>$\dfrac{2b^2}{a}$</td>
+                  <td>$\dfrac{2b^2}{a}$</td>
+                </tr>
+                <tr>
+                  <td><strong>เงื่อนไขสมการทั่วไป<br/>$Ax^2+Cy^2+Dx+Ey+F=0$</strong></td>
+                  <td>$A = C \neq 0$</td>
+                  <td>$AC = 0$<br/>($A=0$ หรือ $C=0$ เพียงตัวเดียว)</td>
+                  <td>$AC &gt; 0$ และ $A \neq C$<br/>($A, C$ เครื่องหมายเดียวกัน)</td>
+                  <td>$AC &lt; 0$<br/>($A, C$ เครื่องหมายต่างกัน)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h2>สรุปสูตรเรขาคณิตวิเคราะห์ (Analytic Geometry)</h2>
+          <div class="formula-grid">
+            <div class="formula-box">
+              <h3>1. ระยะห่างระหว่างจุด $P_1(x_1, y_1)$ และ $P_2(x_2, y_2)$</h3>
+              $$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+            </div>
+            <div class="formula-box">
+              <h3>2. จุดกึ่งกลางระหว่าง $P_1$ และ $P_2$</h3>
+              $$M = \left(\frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2}\right)$$
+            </div>
+            <div class="formula-box">
+              <h3>3. ความชันของเส้นตรง ($x_1 \neq x_2$)</h3>
+              $$m = \frac{y_2 - y_1}{x_2 - x_1} = \tan\theta$$
+              <div style="font-size:0.86rem; color:var(--text-secondary);">
+                เส้นขนาน: $m_1 = m_2$ &nbsp;|&nbsp; เส้นตั้งฉาก: $m_1 \cdot m_2 = -1$
+              </div>
+            </div>
+            <div class="formula-box">
+              <h3>4. สมการเส้นตรง</h3>
+              <div style="font-size:0.9rem; line-height:1.9;">
+                • รูปจุด-ความชัน: $y - y_1 = m(x - x_1)$<br/>
+                • รูปความชัน-ระยะตัดแกน Y: $y = mx + c$<br/>
+                • รูปทั่วไป: $Ax + By + C = 0$ (ความชัน $m = -\frac{A}{B}$)
+              </div>
+            </div>
+            <div class="formula-box">
+              <h3>5. ระยะห่างจากจุด $Q(x_0, y_0)$ ถึงเส้นตรง $Ax+By+C=0$</h3>
+              $$d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$$
+            </div>
+            <div class="formula-box">
+              <h3>6. ระยะห่างระหว่างเส้นตรงขนานสองเส้น</h3>
+              $$L_1: Ax+By+C_1=0,\; L_2: Ax+By+C_2=0$$
+              $$d = \frac{|C_1 - C_2|}{\sqrt{A^2 + B^2}}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h2>แนวคิดการพิสูจน์และข้อควรระวัง (คลิกเพื่อเปิดอ่าน)</h2>
+          <details class="proof-details">
+            <summary>ทำไมวงรีจึงมี $a^2 = b^2 + c^2$ แต่ไฮเพอร์โบลามี $c^2 = a^2 + b^2$ ?</summary>
+            <div class="proof-body">
+              <p><strong>วงรี:</strong> นิยามคือผลบวกของระยะจากจุดใดๆ ไปยังโฟกัสทั้งสองเท่ากับ $2a$ เสมอ ($PF_1 + PF_2 = 2a$) เมื่อนำจุด $P$ ไปวางที่ปลายแกนโท $(0, b)$ จะได้สามเหลี่ยมมุมฉากที่มีด้านประกอบมุมฉากยาว $b$ และ $c$ ส่วนด้านตรงข้ามมุมฉากยาว $a$ (เพราะ $PF_1 = PF_2 = a$) ดังนั้นโดยทฤษฎีบทพีทาโกรัสจึงได้ $a^2 = b^2 + c^2$ (ทำให้ $a &gt; c$ เสมอ)</p>
+              <p style="margin-top:8px;"><strong>ไฮเพอร์โบลา:</strong> นิยามคือผลต่างของระยะจากจุดใดๆ ไปยังโฟกัสทั้งสองเท่ากับ $2a$ ($|PF_1 - PF_2| = 2a$) ซึ่งตามอสมการสามเหลี่ยม ระยะระหว่างโฟกัส $2c$ ต้องมากกว่าผลต่าง $2a$ เสมอ จึงได้ $c &gt; a$ และเรากำหนด $b^2 = c^2 - a^2$ เพื่อให้รูปสี่เหลี่ยมผืนผ้าแกนกลางสร้างเส้นกำกับที่มีความชัน $\pm\frac{b}{a}$ ดังนั้นจึงได้ $c^2 = a^2 + b^2$</p>
+            </div>
+          </details>
+          <details class="proof-details">
+            <summary>ความสัมพันธ์ระหว่างมุมระนาบตัด $\theta$ กับความเยื้องศูนย์กลาง $e$ ใน 3 มิติ</summary>
+            <div class="proof-body">
+              <p>เมื่อตัดกรวยตรงที่มีมุมเอียงของเส้นกำเนิดเทียบกับระนาบฐานเท่ากับ $\alpha$ ด้วยระนาบที่เอียงทำมุม $\theta$ กับระนาบฐาน (ไม่ผ่านจุดยอดกรวย) จะได้ความเยื้องศูนย์กลางของภาคตัดกรวยเป็น:</p>
+              $$e = \frac{\sin\theta}{\sin\alpha}$$
+              <p>• ถ้า $\theta = 0^\circ \implies e = 0$ (วงกลม)<br/>
+              • ถ้า $0^\circ &lt; \theta &lt; \alpha \implies 0 &lt; e &lt; 1$ (วงรี)<br/>
+              • ถ้า $\theta = \alpha \implies e = 1$ (พาราโบลา)<br/>
+              • ถ้า $\theta &gt; \alpha \implies e &gt; 1$ (ไฮเพอร์โบลา)</p>
+            </div>
+          </details>
+          <details class="proof-details">
+            <summary>เทคนิคจัดรูปสมการทั่วไปเป็นรูปมาตรฐาน (กำลังสองสมบูรณ์)</summary>
+            <div class="proof-body">
+              <p>จาก $Ax^2 + Cy^2 + Dx + Ey + F = 0$ ให้จัดกลุ่มพจน์ $x$ และพจน์ $y$ ดึงสัมประสิทธิ์ $A$ และ $C$ ออก แล้วบวกด้วย $(\frac{\text{สัมประสิทธิ์กลาง}}{2})^2$ ทั้งสองข้างของสมการ (อย่าลืมคูณตัวเลขที่ดึงออกไว้หน้าวงเล็บก่อนบวกทางขวา!)</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SCREEN PEN OVERLAY ================= -->
+  <canvas id="pen-overlay"></canvas>
+  <div class="pen-dock" id="pen-dock">
+    <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">ปากกา:</span>
+    <button class="pen-swatch active" data-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button class="pen-swatch" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button class="pen-swatch" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button class="pen-swatch" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลืองส้ม"></button>
+    <button class="chip-btn" id="pen-clear">ล้างเส้น</button>
+    <button class="chip-btn" id="pen-close">ปิดปากกา</button>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/chapters/analytic-conics-data.js"></script>
+  <script src="assets/chapters/analytic-conics.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th" data-media="qualitative-data" data-lesson="2" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.6 เพิ่มเติม เล่ม 2 บทที่ 2: การวิเคราะห์และนำเสนอข้อมูลเชิงคุณภาพ | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/qualitative-data.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">คณิตศาสตร์เพิ่มเติม ม.6 ล.2 • บทที่ 2 ข้อมูลเชิงคุณภาพ</span>
+    </div>
+
+    <nav class="step-tabs" aria-label="โหมดการเรียนรู้">
+      <button type="button" class="step-tab active" data-tab="explore">1. สำรวจ</button>
+      <button type="button" class="step-tab" data-tab="quiz">2. ทายคำตอบ</button>
+      <button type="button" class="step-tab" data-tab="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button type="button" id="btn-font" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับห้องเรียน">A+</button>
+      <button type="button" id="btn-pen" class="tool-btn" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+      <button type="button" id="btn-theme" class="tool-btn" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+      <button type="button" id="btn-fullscreen" class="tool-btn" title="แสดงผลเต็มจอ">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="panel-explore" class="mode-panel active">
+      <div class="control-bar">
+        <div class="btn-group">
+          <label for="dataset-select" style="font-weight:700;font-size:0.9rem;">ชุดข้อมูล:</label>
+          <select id="dataset-select" class="select-input">
+            <option value="hobby">งานอดิเรกของนักเรียน ม.6 (แยก ชาย/หญิง)</option>
+            <option value="commute">ช่องทางเดินทางมาโรงเรียน (แยก ม.ต้น/ม.ปลาย)</option>
+            <option value="satisfaction">ผลสำรวจความพึงพอใจกิจกรรม (แยก นักเรียน/ครู)</option>
+          </select>
+          <button type="button" id="btn-reset-data" class="btn">↺ รีเซ็ตค่าเริ่มต้น</button>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="btn-misleading" class="btn">🔍 โหมดจับผิดกราฟ (Misleading)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">ขนาดตัวอย่างรวม ($n$)</div>
+          <div class="kpi-value accent" id="kpi-n">0</div>
+          <div class="kpi-sub" id="kpi-groups">รวมทุกกลุ่ม</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">จำนวนประเภทข้อมูล ($k$)</div>
+          <div class="kpi-value" id="kpi-k">0</div>
+          <div class="kpi-sub">ข้อมูลเชิงคุณภาพ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ฐานนิยม (Mode)</div>
+          <div class="kpi-value accent" id="kpi-mode">-</div>
+          <div class="kpi-sub" id="kpi-mode-sub">ความถี่สูงสุด</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">สัดส่วนสูงสุด</div>
+          <div class="kpi-value" id="kpi-max-pct">0%</div>
+          <div class="kpi-sub" id="kpi-max-deg">0° บนวงกลม</div>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <!-- Left: Frequency & Contingency Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>ตารางแจกแจงความถี่และความถี่สัมพัทธ์</span>
+            <div class="btn-group">
+              <button type="button" class="btn active" data-table-view="oneway">ตาราง 1 ทาง</button>
+              <button type="button" class="btn" data-table-view="twoway">ตารางสองทาง</button>
+            </div>
+          </div>
+
+          <div id="table-oneway-wrap" class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ประเภทข้อมูล</th>
+                  <th>ความถี่ ($f$)</th>
+                  <th>สัดส่วน ($\frac{f}{n}$)</th>
+                  <th>ร้อยละ ($\%$)</th>
+                  <th>มุม ($^\circ$)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-oneway"></tbody>
+              <tfoot id="tfoot-oneway"></tfoot>
+            </table>
+          </div>
+
+          <div id="table-twoway-wrap" class="table-wrap" style="display:none;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ประเภทข้อมูล</th>
+                  <th id="th-grp-a">กลุ่ม A</th>
+                  <th id="th-grp-b">กลุ่ม B</th>
+                  <th>รวมแถว ($f$)</th>
+                  <th>ร้อยละรวม</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-twoway"></tbody>
+              <tfoot id="tfoot-twoway"></tfoot>
+            </table>
+          </div>
+
+          <div class="add-row-form">
+            <input type="text" id="new-cat-name" class="text-input" placeholder="เพิ่มประเภทข้อมูลใหม่..." style="flex:1;min-width:160px;" />
+            <input type="number" id="new-cat-a" class="text-input" placeholder="กลุ่ม 1" min="0" value="5" style="width:76px;" />
+            <input type="number" id="new-cat-b" class="text-input" placeholder="กลุ่ม 2" min="0" value="5" style="width:76px;" />
+            <button type="button" id="btn-add-cat" class="btn primary">+ เพิ่ม</button>
+          </div>
+        </div>
+
+        <!-- Right: 4 Charts in 1 Click -->
+        <div class="card">
+          <div class="card-title">
+            <span>นำเสนอด้วยแผนภูมิ (4 แบบ)</span>
+          </div>
+
+          <div class="btn-group" style="margin-bottom:0.5rem;">
+            <button type="button" class="btn active" data-chart="bar">📊 แท่งเชิงเดี่ยว</button>
+            <button type="button" class="btn" data-chart="multi">📶 แท่งพหุคูณ/ซ้อน</button>
+            <button type="button" class="btn" data-chart="pie">🥧 รูปวงกลม</button>
+            <button type="button" class="btn" data-chart="pareto">📈 พาเรโต</button>
+          </div>
+
+          <div id="multi-subbar" class="sub-toggle-row" style="display:none;">
+            <span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">รูปแบบแผนภูมิแท่งสองทาง:</span>
+            <div class="btn-group">
+              <button type="button" class="btn active" data-multi-mode="grouped">แท่งพหุคูณ (Grouped)</button>
+              <button type="button" class="btn" data-multi-mode="stacked">แท่งซ้อน (Stacked)</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="explore-chart"></canvas>
+            <div id="chart-tooltip" class="chart-tooltip"></div>
+          </div>
+
+          <div id="misleading-banner" class="misleading-banner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="panel-quiz" class="mode-panel">
+      <div class="quiz-container">
+        <div class="control-bar">
+          <div class="btn-group">
+            <label for="quiz-topic" style="font-weight:700;font-size:0.9rem;">หัวข้อโจทย์:</label>
+            <select id="quiz-topic" class="select-input">
+              <option value="all">คละทุกหัวข้อ (ตาม สสวท.)</option>
+              <option value="pie">ร้อยละและมุมที่จุดศูนย์กลางวงกลม</option>
+              <option value="twoway">ตารางความถี่สองทาง (Two-way Table)</option>
+              <option value="mode">ฐานนิยมข้อมูลเชิงคุณภาพ</option>
+              <option value="chart">วิเคราะห์แผนภูมิและจับผิดกราฟ</option>
+            </select>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" id="btn-quiz-toggle" class="btn">👁️ เฉลยคำตอบ</button>
+            <button type="button" id="btn-quiz-next" class="btn primary">🎲 สุ่มข้อใหม่</button>
+          </div>
+        </div>
+
+        <div class="card quiz-question-card">
+          <div class="quiz-meta">
+            <span class="quiz-tag" id="quiz-tag">หมวด: -</span>
+            <span class="kbd-hint">คีย์ลัด: <kbd>Space</kbd> ซ่อน/เฉลย &bull; <kbd>R</kbd> สุ่มข้อใหม่</span>
+          </div>
+
+          <div class="quiz-prompt" id="quiz-prompt">กำลังโหลดโจทย์...</div>
+          <div class="quiz-visual" id="quiz-visual"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-solution" id="quiz-solution"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY ==================== -->
+    <section id="panel-summary" class="mode-panel">
+      <div class="summary-grid">
+        <div class="card">
+          <h3 class="card-title">1. ความถี่สัมพัทธ์และร้อยละ</h3>
+          <p>เมื่อ $f$ แทนความถี่ของข้อมูลในประเภทนั้น และ $n$ แทนจำนวนข้อมูลทั้งหมด</p>
+          <div class="formula-box">
+            $$\text{ความถี่สัมพัทธ์ (สัดส่วน)} = \frac{f}{n}$$
+            $$\text{ร้อยละของความถี่สัมพัทธ์} = \frac{f}{n} \times 100\%$$
+          </div>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+            <strong>ข้อสังเกต:</strong> ผลรวมของความถี่สัมพัทธ์ทุกประเภทเท่ากับ $1$ เสมอ และผลรวมของร้อยละเท่ากับ $100\%$
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">2. มุมที่จุดศูนย์กลางของแผนภูมิรูปวงกลม</h3>
+          <p>มุมที่จุดศูนย์กลางของวงกลมมีขนาดรวม $360^\circ$ จึงแบ่งมุมตามสัดส่วนของความถี่:</p>
+          <div class="formula-box">
+            $$\theta = \frac{f}{n} \times 360^\circ = \text{สัดส่วน} \times 360^\circ$$
+            $$f = \frac{\theta}{360^\circ} \times n$$
+          </div>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+            <strong>ข้อสังเกต:</strong> ผลรวมของมุมทุกภาคส่วนต้องเท่ากับ $360^\circ$ เสมอ
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">3. ฐานนิยม (Mode) ของข้อมูลเชิงคุณภาพ</h3>
+          <p>ข้อมูลเชิงคุณภาพไม่สามารถนำมาบวก ลบ คูณ หาร เพื่อหาค่าเฉลี่ยเลขคณิตหรือมัธยฐานได้ ค่ากลางที่เหมาะสมคือ <strong>ฐานนิยม</strong>:</p>
+          <ul style="margin:0.4rem 0 0;padding-left:1.2rem;">
+            <li><strong>1 ฐานนิยม:</strong> มีประเภทข้อมูลที่มีความถี่สูงสุดเพียง 1 ประเภท</li>
+            <li><strong>หลายฐานนิยม:</strong> มีตั้งแต่ 2 ประเภทขึ้นไปที่มีความถี่สูงสุดเท่ากัน (แต่ไม่เท่ากันทั้งหมด)</li>
+            <li><strong>ไม่มีฐานนิยม:</strong> ทุกประเภทข้อมูลมีความถี่เท่ากันหมด</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">4. ตารางความถี่สองทาง (Two-way Table)</h3>
+          <p>ใช้จัดหมวดหมู่ข้อมูลเชิงคุณภาพตาม <strong>2 ลักษณะพร้อมกัน</strong> (เช่น กิจกรรม $\times$ เพศ) เพื่อเปรียบเทียบความสัมพันธ์:</p>
+          <ul style="margin:0.4rem 0 0;padding-left:1.2rem;">
+            <li><strong>ความถี่ร่วม (Joint Frequency):</strong> ตัวเลขในช่องตัดกันของแถวและคอลัมน์</li>
+            <li><strong>ความถี่ตามขอบ (Marginal Frequency):</strong> ผลรวมตามแถวและผลรวมตามคอลัมน์</li>
+            <li><strong>ขนาดตัวอย่างรวม ($n$):</strong> ผลรวมทั้งหมดที่มุมขวาล่าง</li>
+          </ul>
+        </div>
+
+        <div class="card summary-full">
+          <h3 class="card-title">5. เกณฑ์การเลือกใช้แผนภูมิแต่ละชนิด และข้อควรระวัง (Misleading Charts)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ชนิดแผนภูมิ</th>
+                  <th>เหมาะกับสถานการณ์ใด</th>
+                  <th>จุดเด่นสำคัญ</th>
+                  <th>ข้อควรระวัง (จับผิดกราฟ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>แผนภูมิแท่งเชิงเดี่ยว</strong></td>
+                  <td>เปรียบเทียบความถี่/ร้อยละของข้อมูล 1 ลักษณะ</td>
+                  <td>อ่านความแตกต่างระหว่างประเภทได้ชัดเจน</td>
+                  <td>แกน Y ต้องเริ่มที่ $0$ และความกว้างแท่งเท่ากัน</td>
+                </tr>
+                <tr>
+                  <td><strong>แผนภูมิแท่งพหุคูณ / ซ้อน</strong></td>
+                  <td>เปรียบเทียบข้อมูลจากตารางความถี่สองทาง</td>
+                  <td>เห็นทั้งภาพรวมและสัดส่วนย่อยของแต่ละกลุ่ม</td>
+                  <td>ต้องมีคำอธิบายสัญลักษณ์ (Legend) ชัดเจน</td>
+                </tr>
+                <tr>
+                  <td><strong>แผนภูมิรูปวงกลม</strong></td>
+                  <td>เน้นแสดงสัดส่วนเทียบกับทั้งหมด ($100\%$)</td>
+                  <td>เห็นสัดส่วนเทียบกับส่วนรวมในทันที (ควรไม่เกิน 6-7 กลุ่ม)</td>
+                  <td>ผลรวมต้องครบ $100\%$ และหลีกเลี่ยงภาพ 3 มิติที่บิดเบือนมุม</td>
+                </tr>
+                <tr>
+                  <td><strong>แผนภูมิพาเรโต</strong></td>
+                  <td>จัดลำดับความสำคัญ (เช่น ปัญหาที่พบบ่อย)</td>
+                  <td>เรียงแท่งจากมากไปน้อย + เส้นร้อยละสะสม (หลักการ 80/20)</td>
+                  <td>ต้องเรียงจากมากไปน้อยเสมอ ยกเว้นกลุ่ม "อื่นๆ"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="draw-canvas"></canvas>
+  <div id="pen-bar" class="pen-bar">
+    <span style="font-size:0.82rem;font-weight:700;">สีปากกา:</span>
+    <button type="button" class="pen-color-btn active" data-color="#2563EB" style="background:#2563EB;" title="น้ำเงิน"></button>
+    <button type="button" class="pen-color-btn" data-color="#DC2626" style="background:#DC2626;" title="แดง"></button>
+    <button type="button" class="pen-color-btn" data-color="#16A34A" style="background:#16A34A;" title="เขียว"></button>
+    <button type="button" class="pen-color-btn" data-color="#F59E0B" style="background:#F59E0B;" title="ส้ม/เหลือง"></button>
+    <button type="button" id="btn-pen-clear" class="btn" style="padding:0.25rem 0.6rem;font-size:0.8rem;">ล้างเส้น</button>
+    <button type="button" id="btn-pen-close" class="btn" style="padding:0.25rem 0.6rem;font-size:0.8rem;">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/chapters/qualitative-data-data.js"></script>
+  <script src="assets/chapters/qualitative-data.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th" data-media="statistics-intro" data-lesson="1" data-theme="light" data-font-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.6 เพิ่มเติม บทที่ 1: ความหมายของสถิติศาสตร์และข้อมูล | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/statistics-intro.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-badge">ม.6 เพิ่มเติม เล่ม 2 • บทที่ 1: ความหมายของสถิติศาสตร์และข้อมูล</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="tab-btn active" data-mode="explore" onclick="switchMode('explore')">1. สำรวจ</button>
+        <button type="button" class="tab-btn" data-mode="quiz" onclick="switchMode('quiz')">2. ทายคำตอบ</button>
+        <button type="button" class="tab-btn" data-mode="summary" onclick="switchMode('summary')">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" id="btnFontScale" class="tool-btn" onclick="cycleFontSize()" title="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" id="btnTheme" class="tool-btn" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด">โหมดมืด</button>
+        <button type="button" id="btnPen" class="tool-btn" onclick="togglePenMode()" title="ปากกาวาดบนหน้าจอ">ปากกา</button>
+        <button type="button" id="btnFullscreen" class="tool-btn" onclick="toggleFullscreen()" title="เต็มหน้าจอ">เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="penBar" class="pen-bar">
+    <span style="font-size:0.85em;font-weight:700;">สีปากกา:</span>
+    <button type="button" class="pen-swatch active" style="background:#DC2626;" data-color="#DC2626" onclick="setPenColor('#DC2626', this)" aria-label="สีแดง"></button>
+    <button type="button" class="pen-swatch" style="background:#2563EB;" data-color="#2563EB" onclick="setPenColor('#2563EB', this)" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-swatch" style="background:#059669;" data-color="#059669" onclick="setPenColor('#059669', this)" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-swatch" style="background:#D97706;" data-color="#D97706" onclick="setPenColor('#D97706', this)" aria-label="สีส้ม"></button>
+    <button type="button" id="btnClearCanvas" class="tool-btn" onclick="clearPenCanvas()">ล้างเส้น</button>
+    <button type="button" id="btnClosePen" class="tool-btn" onclick="togglePenMode()">ปิดปากกา</button>
+  </div>
+
+  <main class="container">
+    <!-- MODE 1: EXPLORE -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="subtab-row">
+        <div class="subtabs">
+          <button type="button" id="subtabClassify" class="subtab-btn active" onclick="switchExploreLab('classify')">ห้องทดลองจำแนกประเภทข้อมูล (14 สถานการณ์)</button>
+          <button type="button" id="subtabSampling" class="subtab-btn" onclick="switchExploreLab('sampling')">ห้องทดลองประชากร $N$ ตัวอย่าง $n$ &amp; พารามิเตอร์ vs ค่าสถิติ</button>
+        </div>
+        <div class="stats-pill" id="labProgressPill">ความคืบหน้า: 0 / 14 ข้อ</div>
+      </div>
+
+      <!-- Lab A: Data Classification -->
+      <div id="lab-classify">
+        <div class="filter-row">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setClassifyFilter('all', this)">ทั้งหมด (14)</button>
+          <button type="button" class="filter-chip" data-filter="todo" onclick="setClassifyFilter('todo', this)">ยังไม่ทำ</button>
+          <button type="button" class="filter-chip" data-filter="done" onclick="setClassifyFilter('done', this)">ตรวจแล้ว</button>
+          <button type="button" class="filter-chip" onclick="resetClassifyLab()">รีเซ็ตคำตอบ</button>
+        </div>
+        <div id="scenarioGrid" class="scenario-grid"></div>
+      </div>
+
+      <!-- Lab B: Population, Sample & Parameter vs Statistic -->
+      <div id="lab-sampling" style="display:none;">
+        <div class="sampling-layout">
+          <div class="card">
+            <h3 style="margin-bottom:0.85rem;">ตั้งค่าการสุ่มตัวอย่าง</h3>
+
+            <div class="control-block">
+              <div class="control-label">
+                <span>ขนาดประชากร ($N$)</span>
+                <span id="lblPopSize">60 คน</span>
+              </div>
+              <input type="range" id="rangePop" min="30" max="90" step="30" value="60" oninput="updateSamplingConfig()" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <span>ขนาดตัวอย่าง ($n$)</span>
+                <span id="lblSampleSize">12 คน</span>
+              </div>
+              <input type="range" id="rangeSample" min="6" max="30" step="3" value="12" oninput="updateSamplingConfig()" />
+            </div>
+
+            <div class="control-block">
+              <div class="choice-group-label">วิธีการสุ่มตัวอย่าง (Sampling Method)</div>
+              <div class="method-cards">
+                <button type="button" class="method-btn active" data-method="simple" onclick="setSamplingMethod('simple', this)">
+                  <strong>1. สุ่มอย่างง่าย (Simple Random)</strong>
+                  <span>ทุกหน่วยในประชากร $N$ มีโอกาสถูกเลือกเท่ากัน</span>
+                </button>
+                <button type="button" class="method-btn" data-method="stratified" onclick="setSamplingMethod('stratified', this)">
+                  <strong>2. สุ่มแบบแบ่งชั้นภูมิ (Stratified)</strong>
+                  <span>แบ่งกลุ่ม (ม.4, ม.5, ม.6) แล้วสุ่มตามสัดส่วนเท่าๆ กัน</span>
+                </button>
+                <button type="button" class="method-btn" data-method="systematic" onclick="setSamplingMethod('systematic', this)">
+                  <strong>3. สุ่มอย่างมีระบบ (Systematic)</strong>
+                  <span>สุ่มจุดเริ่มต้นแล้วเลือกทุกๆ ช่วง $k = \lfloor N/n \rfloor$</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="btnResample" class="primary-btn" onclick="runSampling()">สุ่มตัวอย่างใหม่ ($n$)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <h3>แผนภาพประชากร $N$ (คะแนนสอบคณิตศาสตร์)</h3>
+              <span id="samplingStepInfo" style="font-size:0.85em;font-weight:600;color:var(--primary-text);"></span>
+            </div>
+
+            <div class="legend-row" style="margin-top:0.5rem;">
+              <span class="legend-item"><span class="dot" style="background:#2563EB;"></span> ชั้นภูมิ 1 (ม.4)</span>
+              <span class="legend-item"><span class="dot" style="background:#059669;"></span> ชั้นภูมิ 2 (ม.5)</span>
+              <span class="legend-item"><span class="dot" style="background:#D97706;"></span> ชั้นภูมิ 3 (ม.6)</span>
+              <span class="legend-item">กรอบทึบ = หน่วยที่ถูกสุ่มเป็นตัวอย่าง ($n$)</span>
+            </div>
+
+            <div id="popGrid" class="pop-grid"></div>
+
+            <div class="compare-grid">
+              <div class="stat-box param">
+                <h4>
+                  <span>พารามิเตอร์ (Parameter)</span>
+                  <span style="font-size:0.8em;color:var(--purple);">จากประชากร $N$</span>
+                </h4>
+                <div class="stat-metrics">
+                  <div class="metric-val">
+                    <div class="lbl">ค่าเฉลี่ยประชากร ($\mu$)</div>
+                    <div class="num" id="valMu">-</div>
+                  </div>
+                  <div class="metric-val">
+                    <div class="lbl">ส่วนเบี่ยงเบนฯ ($\sigma$)</div>
+                    <div class="num" id="valSigma">-</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stat-box statistic">
+                <h4>
+                  <span>ค่าสถิติ (Statistic)</span>
+                  <span style="font-size:0.8em;color:var(--primary-text);">จากตัวอย่าง $n$</span>
+                </h4>
+                <div class="stat-metrics">
+                  <div class="metric-val">
+                    <div class="lbl">ค่าเฉลี่ยตัวอย่าง ($\bar{x}$)</div>
+                    <div class="num" id="valXbar">-</div>
+                  </div>
+                  <div class="metric-val">
+                    <div class="lbl">ส่วนเบี่ยงเบนฯ ($s$)</div>
+                    <div class="num" id="valS">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="samplingInsight" class="scenario-example" style="margin-top:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: QUIZ -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="quiz-controls-top">
+          <div class="filter-row" style="margin-bottom:0;">
+            <button type="button" class="filter-chip active" data-qcat="all" onclick="setQuizCategory('all', this)">ทุกหัวข้อ (16)</button>
+            <button type="button" class="filter-chip" data-qcat="pop_sample" onclick="setQuizCategory('pop_sample', this)">ประชากร/ตัวอย่าง</button>
+            <button type="button" class="filter-chip" data-qcat="desc_inf" onclick="setQuizCategory('desc_inf', this)">พรรณนา/อนุมาน</button>
+            <button type="button" class="filter-chip" data-qcat="qual_quant" onclick="setQuizCategory('qual_quant', this)">คุณภาพ/ปริมาณ</button>
+            <button type="button" class="filter-chip" data-qcat="source_time" onclick="setQuizCategory('source_time', this)">ปฐมภูมิ/ทุติยภูมิ/เวลา</button>
+          </div>
+          <div class="stats-pill" id="quizScorePill">คะแนนทายถูก: 0 ข้อ</div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-badge-row">
+            <span class="quiz-cat" id="quizCatBadge">หมวดหมู่</span>
+            <span style="font-weight:700;color:var(--text-muted);" id="quizCounter">ข้อ 1 / 16</span>
+          </div>
+
+          <div class="quiz-question" id="quizQuestionText">กำลังโหลดคำถาม...</div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div id="quizAnswerPanel" class="quiz-answer-panel">
+            <div style="font-weight:700;margin-bottom:0.35rem;" id="quizCorrectTitle">เฉลย:</div>
+            <div id="quizExplanationText"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" id="btnPrevQ" class="tool-btn" onclick="stepQuiz(-1)">&lt; ข้อก่อนหน้า</button>
+              <button type="button" id="btnNextQ" class="tool-btn" onclick="stepQuiz(1)">ข้อถัดไป &gt;</button>
+              <button type="button" id="btnRandomQ" class="tool-btn" onclick="randomQuiz()">สุ่มข้อใหม่ (R)</button>
+            </div>
+            <button type="button" id="btnToggleAnswer" class="primary-btn" style="width:auto;padding:0.6rem 1.25rem;" onclick="toggleQuizAnswer()">เฉลยคำตอบ (Space)</button>
+          </div>
+
+          <div class="kbd-hint" style="margin-top:0.85rem;">
+            คีย์ลัดหน้าชั้นเรียน: กด <kbd>Space</kbd> เพื่อซ่อน/เฉลยคำตอบ • กด <kbd>R</kbd> เพื่อสุ่มข้อใหม่
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SUMMARY / PROOF -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <div class="card summary-card">
+          <h3>1. ความหมายและประเภทของสถิติศาสตร์</h3>
+          <ul class="summary-list">
+            <li>
+              <strong>สถิติศาสตร์เชิงพรรณนา (Descriptive Statistics):</strong>
+              ใช้จัดระเบียบ นำเสนอ และสรุปลักษณะของข้อมูลที่เก็บรวบรวมมาได้โดยตรง เช่น ตาราง กราฟ ค่าเฉลี่ย ($\bar{x}$ หรือ $\mu$) โดย<em>ไม่อ้างอิงไปสู่ประชากรที่ใหญ่กว่า</em>
+            </li>
+            <li>
+              <strong>สถิติศาสตร์เชิงอนุมาน (Inferential Statistics):</strong>
+              ใช้ค่าสถิติจากกลุ่มตัวอย่าง ($n$) เพื่อ<em>ประมาณค่าหรือสรุปอ้างอิง</em>ลักษณะของประชากรทั้งหมด ($N$) บนพื้นฐานของความน่าจะเป็น
+            </li>
+          </ul>
+          <div class="formula-box">
+            <div><strong>พารามิเตอร์ (ประชากร $N$):</strong> $\mu = \frac{1}{N}\sum_{i=1}^{N} x_i$, &nbsp; $\sigma = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i - \mu)^2}$</div>
+            <div style="margin-top:0.35rem;"><strong>ค่าสถิติ (ตัวอย่าง $n$):</strong> $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$, &nbsp; $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$</div>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3>2. ประเภทของข้อมูล (แบ่งตามแหล่งที่มา &amp; ระยะเวลา)</h3>
+          <ul class="summary-list">
+            <li>
+              <strong>เกณฑ์ที่ 1: แบ่งตามแหล่งที่มาของข้อมูล</strong><br />
+              • <strong>ข้อมูลปฐมภูมิ (Primary Data):</strong> เก็บจากแหล่งกำเนิดโดยตรง (สัมภาษณ์, แบบสอบถาม, ทดลอง, สังเกตการณ์)<br />
+              • <strong>ข้อมูลทุติยภูมิ (Secondary Data):</strong> นำข้อมูลที่ผู้อื่นเก็บรวบรวมไว้แล้วมาใช้ต่อ (รายงานสำนักงานสถิติฯ, ทะเบียนราษฎร์, เอกสารวิจัย)
+            </li>
+            <li>
+              <strong>เกณฑ์ที่ 2: แบ่งตามระยะเวลาที่จัดเก็บ</strong><br />
+              • <strong>ข้อมูลอนุกรมเวลา (Time Series Data):</strong> เก็บต่อเนื่องตามลำดับเวลา (ยอดขายรายเดือน ปี 2565–2569)<br />
+              • <strong>ข้อมูลตัดขวาง (Cross-sectional Data):</strong> เก็บ ณ ช่วงเวลาใดเวลาหนึ่งเพียงจุดเดียว (ผลสำรวจรายได้เดือน ม.ค. 2569)
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card summary-card">
+        <h3>3. ประเภทของข้อมูลแบ่งตามลักษณะของข้อมูล และมาตรวัด 4 ระดับ (สสวท. 2560)</h3>
+        <div class="summary-grid" style="margin-top:0.5rem;margin-bottom:0.75rem;">
+          <div class="summary-list">
+            <li>
+              <strong>ข้อมูลเชิงคุณภาพ (Qualitative Data):</strong>
+              แสดงลักษณะ ประเภท หรือคุณสมบัติ <em>ไม่สามารถนำมาบวก ลบ คูณ หาร เพื่อหาความหมายเชิงปริมาณได้</em> (แม้จะเขียนแทนด้วยตัวเลข เช่น เบอร์เสื้อนักกีฬา, รหัสไปรษณีย์, เบอร์โทรศัพท์)
+            </li>
+          </div>
+          <div class="summary-list">
+            <li>
+              <strong>ข้อมูลเชิงปริมาณ (Quantitative Data):</strong>
+              วัดค่าออกมาเป็นจำนวนจริง นำมาเปรียบเทียบ บวก ลบ คูณ หาร และหาค่าเฉลี่ยได้ แบ่งเป็น <strong>ข้อมูลไม่ต่อเนื่อง</strong> (นับเป็นจำนวนเต็ม เช่น จำนวนบุตร) และ <strong>ข้อมูลต่อเนื่อง</strong> (วัดค่าได้ละเอียด เช่น ส่วนสูง, น้ำหนัก, เวลา)
+            </li>
+          </div>
+        </div>
+
+        <table class="scale-table">
+          <thead>
+            <tr>
+              <th>มาตรวัด (Scale)</th>
+              <th>ประเภทข้อมูล</th>
+              <th>สมบัติสำคัญ</th>
+              <th>ตัวอย่างตามหลักสูตร สสวท.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. นามบัญญัติ (Nominal)</strong></td>
+              <td>เชิงคุณภาพ</td>
+              <td>ใช้จำแนกกลุ่มเท่านั้น เรียงลำดับไม่ได้</td>
+              <td>เพศ, หมู่เลือด, เบอร์เสื้อนักกีฬา, รหัสไปรษณีย์</td>
+            </tr>
+            <tr>
+              <td><strong>2. เรียงอันดับ (Ordinal)</strong></td>
+              <td>เชิงคุณภาพ</td>
+              <td>จำแนกกลุ่ม + เรียงลำดับได้ แต่ระยะห่างไม่เท่ากันแน่นอน</td>
+              <td>เกรด (A, B, C), อันดับผลการแข่งขัน, ระดับความพึงพอใจ</td>
+            </tr>
+            <tr>
+              <td><strong>3. อันตรภาค (Interval)</strong></td>
+              <td>เชิงปริมาณ</td>
+              <td>เรียงลำดับ + ระยะห่างเท่ากัน แต่ <strong>ศูนย์เป็นศูนย์สมมติ ($0$ ไม่ได้แปลว่าไม่มี)</strong></td>
+              <td>อุณหภูมิ (°C / °F), ปี ค.ศ. / พ.ศ., คะแนนสอบมาตรฐาน</td>
+            </tr>
+            <tr>
+              <td><strong>4. อัตราส่วน (Ratio)</strong></td>
+              <td>เชิงปริมาณ</td>
+              <td>มีสมบัติครบ + <strong>ศูนย์แท้ ($0$ แปลว่าไม่มีเลย)</strong> เปรียบเทียบเป็นเท่าได้</td>
+              <td>ส่วนสูง, น้ำหนัก, อายุ, รายได้ (บาท), ยอดขายรายเดือน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/chapters/statistics-intro-data.js"></script>
+  <script src="assets/chapters/statistics-intro.js"></script>
+</body>
+</html>
