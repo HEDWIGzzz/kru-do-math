@@ -184,12 +184,14 @@ button, input, select {
 /* Topic Tabs (4.1, 4.2, 4.3) */
 .topic-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   margin-bottom: 1rem;
 }
 
 .topic-tab {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -251,9 +253,8 @@ button, input, select {
 .tab-sub {
   font-size: 0.78rem;
   opacity: 0.85;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* 3-Step Classroom Rhythm Bar */
@@ -1113,4 +1114,8 @@ button, input, select {
   .topbar { padding:0 }
   .brand-kicker { display:none }
   .brand-name { white-space:normal; line-height:1.4 }
+}
+@media(min-width:721px) and (max-width:960px) {
+  .topic-tab { flex-direction:column; align-items:flex-start; padding:0.65rem; gap:0.4rem }
+  .tab-title { line-height:1.45 }
 }
