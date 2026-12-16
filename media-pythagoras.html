@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th" data-media="pythagoras" data-lesson="1" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ทฤษฎีบทพีทาโกรัส ม.2 | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/pythagoras.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <div class="draw-dock" id="drawDock" aria-label="เครื่องมือวาดบนหน้าจอ">
+    <span style="font-size:0.82rem;font-weight:700;">ปากกา:</span>
+    <button type="button" class="color-dot selected" data-color="#DC2626" style="background:#DC2626" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#16A34A" style="background:#16A34A" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B" title="สีส้ม"></button>
+    <button type="button" class="chip-btn" id="clearDrawBtn">ล้างเส้น</button>
+    <button type="button" class="chip-btn" id="closeDrawBtn">ปิดปากกา</button>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">คณิตฯ ม.2 เล่ม 1 • บทที่ 1: ทฤษฎีบทพีทาโกรัส</span>
+      </div>
+
+      <nav class="tabs-nav" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="tab-btn active" data-mode="explore">1. สำรวจ</button>
+        <button type="button" class="tab-btn" data-mode="quiz">2. ทายคำตอบ</button>
+        <button type="button" class="tab-btn" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="tools-group">
+        <button type="button" class="tool-btn" id="fontScaleBtn" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="tool-btn" id="penToggleBtn" title="ปากกาวาดบนหน้าจอ">ปากกา</button>
+        <button type="button" class="tool-btn" id="fullscreenBtn" title="เต็มหน้าจอ">เต็มจอ</button>
+        <button type="button" class="tool-btn" id="themeToggleBtn" title="สลับโหมดสี">โหมดมืด</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="subtabs" role="tablist">
+        <button type="button" class="subtab-btn active" data-subtab="squares">1.1 พิสูจน์พื้นที่จัตุรัส ($a^2 + b^2 = c^2$)</button>
+        <button type="button" class="subtab-btn" data-subtab="converse">1.2 บทกลับของทฤษฎีบทพีทาโกรัส</button>
+        <button type="button" class="subtab-btn" data-subtab="apps">1.3 การประยุกต์ในชีวิตจริง</button>
+      </div>
+
+      <!-- SUBTAB 1.1: SQUARES & BHASKARA PROOF -->
+      <div id="sub-squares" class="subpanel active">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="lab1Title">พื้นที่รูปสี่เหลี่ยมจัตุรัสบนด้านทั้งสาม</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="chip-btn active" id="viewSquaresBtn">มุมมองจัตุรัส 3 ด้าน</button>
+                <button type="button" class="chip-btn" id="viewBhaskaraBtn">พิสูจน์แบบ Bhaskara</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg id="pythagorasSvg" viewBox="0 0 640 500" aria-label="แบบจำลองทฤษฎีบทพีทาโกรัส"></svg>
+            </div>
+            <div class="bhaskara-controls" id="bhaskaraBar" style="display:none;">
+              <button type="button" class="btn-primary" id="playBhaskaraBtn">เล่นแอนิเมชัน Bhaskara</button>
+              <button type="button" class="btn-secondary" id="resetBhaskaraBtn">รีเซ็ต</button>
+              <div style="flex:1;min-width:160px;display:flex;align-items:center;gap:8px;">
+                <span class="muted" style="white-space:nowrap;">ขั้นการย้าย:</span>
+                <input type="range" id="bhaskaraSlider" min="0" max="100" value="0" />
+                <span id="bhaskaraPct" class="val-pill pill-c">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">ปรับความยาวด้านประกอบมุมฉาก</h2>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ด้านประกอบมุมฉาก $a$</span>
+                <span class="val-pill pill-a" id="valA">3 หน่วย</span>
+              </div>
+              <input type="range" id="sliderA" min="1" max="24" step="1" value="3" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ด้านประกอบมุมฉาก $b$</span>
+                <span class="val-pill pill-b" id="valB">4 หน่วย</span>
+              </div>
+              <input type="range" id="sliderB" min="1" max="24" step="1" value="4" />
+            </div>
+
+            <div class="control-group">
+              <span class="muted" style="font-weight:600;">ชุดเลขพีทาโกรัสสวยๆ (Pythagorean Triples):</span>
+              <div class="preset-row">
+                <button type="button" class="chip-btn triple-preset active" data-a="3" data-b="4">(3, 4, 5)</button>
+                <button type="button" class="chip-btn triple-preset" data-a="5" data-b="12">(5, 12, 13)</button>
+                <button type="button" class="chip-btn triple-preset" data-a="8" data-b="15">(8, 15, 17)</button>
+                <button type="button" class="chip-btn triple-preset" data-a="7" data-b="24">(7, 24, 25)</button>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="m-label">พื้นที่ $a^2$</div>
+                <div class="m-val" id="areaA" style="color:var(--accent-a)">9</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">พื้นที่ $b^2$</div>
+                <div class="m-val" id="areaB" style="color:var(--accent-b)">16</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">พื้นที่ $c^2$</div>
+                <div class="m-val" id="areaC" style="color:var(--accent-c)">25</div>
+              </div>
+            </div>
+
+            <div class="formula-box" id="squaresFormulaBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 1.2: CONVERSE OF PYTHAGORAS -->
+      <div id="sub-converse" class="subpanel">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ทดสอบสร้างรูปสามเหลี่ยมจากความยาว 3 ด้าน</h2>
+              <span class="muted">เปรียบเทียบ $c^2$ กับ $a^2 + b^2$</span>
+            </div>
+            <div class="svg-stage">
+              <svg id="converseSvg" viewBox="0 0 640 440" aria-label="บทกลับของทฤษฎีบทพีทาโกรัส"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">กำหนดความยาวด้าน $(a, b, c)$</h2>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ด้านที่ 1 ($a$)</span>
+                <span class="val-pill pill-a" id="convValA">3</span>
+              </div>
+              <input type="range" id="convA" min="1" max="15" step="1" value="3" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ด้านที่ 2 ($b$)</span>
+                <span class="val-pill pill-b" id="convValB">4</span>
+              </div>
+              <input type="range" id="convB" min="1" max="15" step="1" value="4" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ด้านที่ 3 ($c$)</span>
+                <span class="val-pill pill-c" id="convValC">5</span>
+              </div>
+              <input type="range" id="convC" min="1" max="20" step="1" value="5" />
+            </div>
+
+            <div class="control-group">
+              <span class="muted" style="font-weight:600;">ตัวอย่างทดสอบ:</span>
+              <div class="preset-row">
+                <button type="button" class="chip-btn conv-preset" data-a="3" data-b="4" data-c="5">มุมฉาก (3,4,5)</button>
+                <button type="button" class="chip-btn conv-preset" data-a="5" data-b="6" data-c="7">มุมแหลม (5,6,7)</button>
+                <button type="button" class="chip-btn conv-preset" data-a="4" data-b="5" data-c="8">มุมป้าน (4,5,8)</button>
+                <button type="button" class="chip-btn conv-preset" data-a="3" data-b="4" data-c="8">สร้างไม่ได้ (3,4,8)</button>
+              </div>
+            </div>
+
+            <div id="converseResultBanner" class="status-banner status-right"></div>
+            <div class="formula-box" id="converseFormulaBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 1.3: REAL-WORLD APPLICATIONS -->
+      <div id="sub-apps" class="subpanel">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="appSceneTitle">สถานการณ์ที่ 1: บันไดพาดกำแพง</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="chip-btn app-scene-btn active" data-scene="ladder">บันไดพาดกำแพง</button>
+                <button type="button" class="chip-btn app-scene-btn" data-scene="distance">ระยะทางขวาง/แนวตั้ง</button>
+                <button type="button" class="chip-btn app-scene-btn" data-scene="diagonal">เส้นทแยงมุม/ความสูง</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg id="appSvg" viewBox="0 0 640 440" aria-label="การประยุกต์ทฤษฎีบทพีทาโกรัส"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">ปรับค่าตัวแปรในสถานการณ์</h2>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="appLabel1">ระยะโคนบันไดถึงกำแพง ($a$)</span>
+                <span class="val-pill pill-a" id="appVal1">3 ม.</span>
+              </div>
+              <input type="range" id="appSlider1" min="1" max="12" step="0.5" value="3" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="appLabel2">ความยาวบันได ($c$)</span>
+                <span class="val-pill pill-c" id="appVal2">5 ม.</span>
+              </div>
+              <input type="range" id="appSlider2" min="2" max="15" step="0.5" value="5" />
+            </div>
+
+            <div class="formula-box" id="appFormulaBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="quiz-meta">
+            <div>
+              <h2 class="card-title">โหมดทายคำตอบหน้าชั้นเรียน (Classroom Quiz)</h2>
+              <span class="muted">กด <span class="kbd">Space</span> เพื่อซ่อน/เฉลยคำตอบ • กด <span class="kbd">R</span> เพื่อสุ่มข้อใหม่</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="quizTopicFilter" class="tool-btn" aria-label="เลือกหัวข้อโจทย์">
+                <option value="all">ทุกหัวข้อ (สุ่มคละ)</option>
+                <option value="hyp">หาด้านตรงข้ามมุมฉาก (c)</option>
+                <option value="leg">หาด้านประกอบมุมฉาก (a หรือ b)</option>
+                <option value="converse">บทกลับ (ตรวจชนิดสามเหลี่ยม)</option>
+                <option value="word">โจทย์ปัญหาประยุกต์</option>
+              </select>
+              <button type="button" class="btn-primary" id="newQuizBtn">สุ่มข้อใหม่ (R)</button>
+            </div>
+          </div>
+
+          <div class="quiz-question-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <span class="chapter-badge" id="quizCategoryBadge">หาด้านตรงข้ามมุมฉาก</span>
+              <span class="muted" id="quizCounter">ข้อที่ 1</span>
+            </div>
+            <p class="quiz-question-text" id="quizQuestionText"></p>
+            <div class="svg-stage" style="max-height:300px;background:var(--surface);">
+              <svg id="quizSvg" viewBox="0 0 560 260" aria-label="ภาพประกอบโจทย์"></svg>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="btn-primary" id="toggleAnswerBtn">เฉลยคำตอบ (Space)</button>
+            <button type="button" class="btn-secondary" id="prevQuizBtn">ข้อก่อนหน้า</button>
+          </div>
+
+          <div class="quiz-answer-card" id="quizAnswerCard">
+            <div id="quizHiddenPrompt" style="text-align:center;padding:10px 0;">
+              <strong>คำตอบถูกซ่อนอยู่</strong> — ให้นักเรียนลองคิดคำนวณก่อน แล้วกด <strong>เฉลยคำตอบ</strong> หรือปุ่ม <span class="kbd">Space</span>
+            </div>
+            <div id="quizSolutionBody" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">1. ทฤษฎีบทพีทาโกรัส (Pythagorean Theorem)</h2>
+          <p>สำหรับรูปสามเหลี่ยมมุมฉากใดๆ กำลังสองของความยาวของด้านตรงข้ามมุมฉาก เท่ากับผลบวกของกำลังสองของความยาวของด้านประกอบมุมฉาก</p>
+          <div class="formula-box" style="text-align:center;font-size:1.2rem;">
+            $$c^2 = a^2 + b^2$$
+          </div>
+          <ul style="margin:12px 0 0;padding-left:20px;">
+            <li><strong>$c$</strong> คือ ด้านตรงข้ามมุมฉาก (ยาวที่สุด เสมอ)</li>
+            <li><strong>$a, b$</strong> คือ ด้านประกอบมุมฉาก (ตั้งฉากกันทำมุม $90^\circ$)</li>
+            <li>สูตรหาด้านประกอบมุมฉาก: $a^2 = c^2 - b^2$ หรือ $a = \sqrt{c^2 - b^2}$</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">2. บทกลับของทฤษฎีบทพีทาโกรัส</h2>
+          <p>กำหนดให้ความยาวด้านทั้งสามของรูปสามเหลี่ยมคือ $a, b, c$ โดยให้ <strong>$c$ เป็นด้านที่ยาวที่สุด</strong> (ต้องมี $a + b > c$ จึงจะสร้างสามเหลี่ยมได้):</p>
+          <ul style="margin:10px 0 0;padding-left:20px;">
+            <li>ถ้า $c^2 = a^2 + b^2$ $\rightarrow$ เป็น<strong>รูปสามเหลี่ยมมุมฉาก</strong></li>
+            <li>ถ้า $c^2 < a^2 + b^2$ $\rightarrow$ เป็น<strong>รูปสามเหลี่ยมมุมแหลม</strong></li>
+            <li>ถ้า $c^2 > a^2 + b^2$ $\rightarrow$ เป็น<strong>รูปสามเหลี่ยมมุมป้าน</strong></li>
+          </ul>
+          <div class="formula-box">
+            <strong>ข้อควรระวัง:</strong> ก่อนตรวจสอบ ให้เลือกด้านที่ยาวที่สุดเป็น $c$ เสมอ แล้วนำอีกสองด้านมายกกำลังสองบวกกัน
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">3. ชุดเลขพีทาโกรัสที่ควรจำ (Pythagorean Triples)</h2>
+          <p class="muted" style="margin-top:0;">ชุดจำนวนเต็มบวก $(a, b, c)$ ที่สอดคล้องกับ $a^2 + b^2 = c^2$ รวมถึงพหุคูณ $(ka, kb, kc)$</p>
+          <table class="triple-table">
+            <thead>
+              <tr>
+                <th>ชุดพื้นฐาน</th>
+                <th>พหุคูณ $\times 2$</th>
+                <th>พหุคูณ $\times 3$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>$(3, 4, 5)$</td><td>$(6, 8, 10)$</td><td>$(9, 12, 15)$</td></tr>
+              <tr><td>$(5, 12, 13)$</td><td>$(10, 24, 26)$</td><td>$(15, 36, 39)$</td></tr>
+              <tr><td>$(7, 24, 25)$</td><td>$(14, 48, 50)$</td><td>$(21, 72, 75)$</td></tr>
+              <tr><td>$(8, 15, 17)$</td><td>$(16, 30, 34)$</td><td>$(24, 45, 51)$</td></tr>
+              <tr><td>$(9, 40, 41)$</td><td>$(18, 80, 82)$</td><td>$(27, 120, 123)$</td></tr>
+              <tr><td>$(11, 60, 61)$</td><td>$(22, 120, 122)$</td><td>$(33, 180, 183)$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">4. ตัวอย่างการคำนวณทีละขั้น (สสวท.)</h2>
+          <div class="example-item">
+            <strong>ตัวอย่าง 1 (หาด้าน $c$):</strong> สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว $6$ และ $8$ หน่วย จงหาด้าน $c$<br/>
+            <span>วิธีทำ: $c^2 = 6^2 + 8^2 = 36 + 64 = 100 \Rightarrow c = \sqrt{100} = 10$ หน่วย</span>
+          </div>
+          <div class="example-item">
+            <strong>ตัวอย่าง 2 (หาด้าน $a$):</strong> ด้านตรงข้ามมุมฉากยาว $13$ ซม. ด้านประกอบมุมฉากด้านหนึ่งยาว $5$ ซม. อีกด้านยาวเท่าใด<br/>
+            <span>วิธีทำ: $a^2 = 13^2 - 5^2 = 169 - 25 = 144 \Rightarrow a = \sqrt{144} = 12$ ซม.</span>
+          </div>
+          <div class="example-item">
+            <strong>ตัวอย่าง 3 (บทกลับ):</strong> รูปสามเหลี่ยมมีด้านยาว $9, 12, 15$ ซม. เป็นสามเหลี่ยมมุมฉากหรือไม่<br/>
+            <span>วิธีทำ: $15^2 = 225$ และ $9^2 + 12^2 = 81 + 144 = 225$ จะได้ $15^2 = 9^2 + 12^2$ ดังนั้น <strong>เป็นรูปสามเหลี่ยมมุมฉาก</strong></span>
+          </div>
+          <div class="example-item">
+            <strong>ตัวอย่าง 4 (ประยุกต์):</strong> บันไดยาว $5$ ม. พาดกำแพงโดยโคนบันไดห่างกำแพง $3$ ม. ปลายบันไดสูงจากพื้นเท่าใด<br/>
+            <span>วิธีทำ: $h^2 = 5^2 - 3^2 = 25 - 9 = 16 \Rightarrow h = 4$ เมตร</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script src="assets/chapters/pythagoras-data.js"></script>
+  <script src="assets/chapters/pythagoras.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="th" data-media="linear-inequalities" data-lesson="1" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>อสมการเชิงเส้นตัวแปรเดียว | KRU DO MATH ม.3 เล่ม 1 บทที่ 1</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="assets/chapters/inequalities-utilities.css">
+
+  <link rel="stylesheet" href="assets/chapters/linear-inequalities.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-blue-900 dark:selection:bg-blue-800 dark:selection:text-white">
+
+  <!-- Annotation Canvas -->
+  <canvas id="drawCanvas"></canvas>
+
+  <!-- Pen Floating Toolbar (Hidden unless pen mode active) -->
+  <div id="penToolbar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-2 px-4 py-2.5 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">ปากกา:</span>
+    <button type="button" data-pen-color="#2563EB" class="pen-color-btn w-7 h-7 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-blue-600 dark:ring-offset-slate-900 transition" title="สีน้ำเงิน"></button>
+    <button type="button" data-pen-color="#DC2626" class="pen-color-btn w-7 h-7 rounded-full bg-red-600 transition" title="สีแดง"></button>
+    <button type="button" data-pen-color="#16A34A" class="pen-color-btn w-7 h-7 rounded-full bg-green-600 transition" title="สีเขียว"></button>
+    <button type="button" data-pen-color="#D97706" class="pen-color-btn w-7 h-7 rounded-full bg-amber-600 transition" title="สีส้ม"></button>
+    <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+    <button type="button" id="penWidthBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">เส้น: กลาง</button>
+    <button type="button" id="penClearBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 hover:bg-rose-100 transition">ล้างเส้น</button>
+    <button type="button" id="penCloseBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 transition">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="hidden fixed top-20 right-4 z-[80] px-4 py-2.5 rounded-xl shadow-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-medium transition-opacity"></div>
+
+  <!-- Top Classroom Toolbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Back + Chapter Badge -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="hidden sm:flex items-center gap-2 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shrink-0">
+            KRU DO MATH • ม.3 เล่ม 1
+          </span>
+          <h1 class="text-sm md:text-base font-bold truncate text-slate-900 dark:text-white">
+            บทที่ 1: อสมการเชิงเส้นตัวแปรเดียว
+          </h1>
+        </div>
+      </div>
+
+      <!-- Center: 3-Step Tabs -->
+      <nav aria-label="โหมดการเรียนรู้" class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1">
+        <button type="button" data-tab="explore" class="tab-btn flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm">
+          1. สำรวจ
+        </button>
+        <button type="button" data-tab="quiz" class="tab-btn flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          2. ทายคำตอบ
+        </button>
+        <button type="button" data-tab="summary" class="tab-btn flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          3. สรุป/พิสูจน์
+        </button>
+      </nav>
+
+      <!-- Right: Classroom Controls -->
+      <div class="order-2 lg:order-3 flex items-center gap-1.5">
+        <button type="button" id="fontScaleBtn" class="px-2.5 py-1.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="ปรับขนาดตัวอักษร">
+          A+
+        </button>
+        <button type="button" id="penToggleBtn" class="px-2.5 py-1.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition inline-flex items-center gap-1" title="ปากกาวาดบนหน้าจอ">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" /></svg>
+          <span class="hidden md:inline">ปากกา</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="px-2.5 py-1.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition inline-flex items-center gap-1" title="สลับโหมดสว่าง/มืด">
+          <span id="themeIcon">🌙</span>
+          <span class="hidden xl:inline" id="themeLabel">โหมดมืด</span>
+        </button>
+        <button type="button" id="fullscreenBtn" class="px-2.5 py-1.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="เต็มหน้าจอ">
+          ⛶
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== TAB 1: สำรวจ ==================== -->
+    <section id="tab-explore" class="tab-panel space-y-6">
+
+      <!-- Lab 1: Interactive Inequality & Number Line -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">ห้องทดลอง 1</span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">เส้นจำนวนโต้ตอบ &amp; ตัวแก้โจทย์ทีละขั้น ($ax + b \ \square\ c$)</h2>
+          </div>
+          <!-- Presets -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="preset-ineq-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 transition" data-a="2" data-b="3" data-op="<" data-c="9">2x + 3 &lt; 9</button>
+            <button type="button" class="preset-ineq-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 transition" data-a="-3" data-b="5" data-op="<=" data-c="14">-3x + 5 ≤ 14</button>
+            <button type="button" class="preset-ineq-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 transition" data-a="4" data-b="-2" data-op=">" data-c="10">4x - 2 &gt; 10</button>
+            <button type="button" class="preset-ineq-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 transition" data-a="-2" data-b="0" data-op=">=" data-c="6">-2x ≥ 6</button>
+            <button type="button" class="preset-ineq-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 transition" data-a="1" data-b="4" data-op="!=" data-c="7">x + 4 ≠ 7</button>
+          </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- a control -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-700 dark:text-slate-200">สัมประสิทธิ์ $a$</span>
+              <span id="valA" class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 font-bold text-sm">2</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="decA" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">−</button>
+              <input type="range" id="rangeA" min="-6" max="6" step="1" value="2" class="flex-1" />
+              <button type="button" id="incA" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">+</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">หมายเหตุ: $a \ne 0$ (ลองปรับเป็นค่าลบ!)</p>
+          </div>
+
+          <!-- b control -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-700 dark:text-slate-200">ค่าคงตัว $b$</span>
+              <span id="valB" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 font-bold text-sm">3</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="decB" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">−</button>
+              <input type="range" id="rangeB" min="-12" max="12" step="1" value="3" class="flex-1" />
+              <button type="button" id="incB" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">+</button>
+            </div>
+          </div>
+
+          <!-- Operator control -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-700 dark:text-slate-200">เครื่องหมายอสมการ</span>
+              <span id="opDotHint" class="text-xs font-semibold text-blue-600 dark:text-blue-400">จุดโปร่ง ○</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" class="op-btn py-2 rounded-lg font-bold text-base border transition bg-blue-600 text-white border-blue-600" data-op="<">&lt;</button>
+              <button type="button" class="op-btn py-2 rounded-lg font-bold text-base border transition bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600" data-op="<=">≤</button>
+              <button type="button" class="op-btn py-2 rounded-lg font-bold text-base border transition bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600" data-op=">">&gt;</button>
+              <button type="button" class="op-btn py-2 rounded-lg font-bold text-base border transition bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600" data-op=">=">≥</button>
+              <button type="button" class="op-btn py-2 rounded-lg font-bold text-base border transition bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600" data-op="!=">≠</button>
+            </div>
+          </div>
+
+          <!-- c control -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-700 dark:text-slate-200">ฝั่งขวา $c$</span>
+              <span id="valC" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 font-bold text-sm">9</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="decC" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">−</button>
+              <input type="range" id="rangeC" min="-15" max="15" step="1" value="9" class="flex-1" />
+              <button type="button" id="incC" class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold hover:bg-slate-100 dark:hover:bg-slate-700">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Number Line & Step-by-step Solution -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Number Line Visualizer (7 cols) -->
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/50 p-4 flex flex-col justify-between space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">กราฟคำตอบบนเส้นจำนวน</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">คลิกหรือลากบนเส้นจำนวนเพื่อทดสอบค่า $x$</p>
+              </div>
+              <div id="ineqSummaryBadge" class="px-3 py-1 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm">
+                $x < 3$
+              </div>
+            </div>
+
+            <!-- Interactive SVG Number Line -->
+            <div class="w-full overflow-hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2">
+              <svg id="numberLineSvg" viewBox="0 0 800 185" class="w-full h-auto select-none cursor-pointer" aria-label="เส้นจำนวนแสดงคำตอบอสมการ"></svg>
+            </div>
+
+            <!-- Test Point Control & Evaluation -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-slate-700 dark:text-slate-200">จุดทดสอบ $x = $</span>
+                  <button type="button" id="decTestX" class="w-7 h-7 rounded-md border border-slate-300 dark:border-slate-600 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800">−</button>
+                  <span id="testXVal" class="min-w-[3rem] text-center font-bold text-blue-600 dark:text-blue-400 text-base">0</span>
+                  <button type="button" id="incTestX" class="w-7 h-7 rounded-md border border-slate-300 dark:border-slate-600 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800">+</button>
+                </div>
+                <span id="testResultBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  ✓ เป็นจริง (อยู่ในคำตอบ)
+                </span>
+              </div>
+              <input type="range" id="rangeTestX" min="-10" max="10" step="0.5" value="0" class="w-full" />
+              <div id="testSubstitution" class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-3 py-2 rounded-lg"></div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Solver (5 cols) -->
+          <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">วิธีแก้อสมการทีละขั้น</h3>
+                <button type="button" id="toggleStepsBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                  ทีละขั้น
+                </button>
+              </div>
+              <div id="solverStepsContainer" class="space-y-2.5"></div>
+            </div>
+
+            <div id="stepRevealControls" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <button type="button" id="prevStepBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800">← ย้อนกลับ</button>
+              <span id="stepProgressText" class="text-xs font-semibold text-slate-500">ขั้นที่ 1 / 4</span>
+              <button type="button" id="nextStepBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">ขั้นถัดไป →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Negative Flip Visualizer -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">ห้องทดลอง 2</span>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">ทำไมคูณ/หารด้วยจำนวนลบจึงต้อง "กลับเครื่องหมาย"?</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">สังเกตการสะท้อนข้ามเลข $0$ บนเส้นจำนวน: ตัวที่อยู่ทางขวา (มากกว่า) จะถูกพลิกไปอยู่ทางซ้าย (น้อยกว่า) ทันที</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="flip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950 transition" data-p="2" data-q="5">$2 &lt; 5$</button>
+            <button type="button" class="flip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950 transition" data-p="-3" data-q="4">$-3 &lt; 4$</button>
+            <button type="button" class="flip-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950 transition" data-p="-6" data-q="-2">$-6 &lt; -2$</button>
+          </div>
+        </div>
+
+        <!-- Flip Action Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div id="flipStatement" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="flip-op-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition" data-factor="-1">
+              คูณด้วย $-1$
+            </button>
+            <button type="button" class="flip-op-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 shadow-sm transition" data-factor="-2">
+              คูณด้วย $-2$
+            </button>
+            <button type="button" class="flip-op-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-purple-600 text-white hover:bg-purple-700 shadow-sm transition" data-factor="-0.5">
+              หารด้วย $-2$
+            </button>
+            <button type="button" class="flip-op-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition" data-factor="2">
+              คูณด้วย $+2$ (เทียบ)
+            </button>
+            <button type="button" id="flipResetBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              รีเซ็ต
+            </button>
+          </div>
+        </div>
+
+        <!-- Flip SVG Visualization -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3">
+          <svg id="flipSvg" viewBox="0 0 800 180" class="w-full h-auto select-none" aria-label="แผนภาพการสะท้อนบนเส้นจำนวนเมื่อคูณด้วยจำนวนลบ"></svg>
+        </div>
+
+        <div id="flipExplanation" class="rounded-xl p-3.5 text-sm font-medium bg-blue-50 text-blue-900 dark:bg-blue-950/60 dark:text-blue-200 border border-blue-200 dark:border-blue-800"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: ทายคำตอบ ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-5">
+        <!-- Quiz Header & Filters -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-sm font-semibold bg-blue-600 text-white transition" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" data-cat="translate">แปลงประโยคภาษา</button>
+            <button type="button" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" data-cat="solve">แก้อสมการ 1–2 ขั้น</button>
+            <button type="button" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" data-cat="word">โจทย์ปัญหา</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizCounter" class="text-sm font-bold text-slate-500 dark:text-slate-400">ข้อที่ 1 / 12</span>
+            <button type="button" id="quizPrevBtn" class="px-3 py-1.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">← ก่อนหน้า</button>
+            <button type="button" id="quizNextBtn" class="px-3 py-1.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ถัดไป →</button>
+            <button type="button" id="quizRandomBtn" class="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              สุ่มข้อใหม่ (R)
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="quizCategoryBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">แปลงประโยคภาษา</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">คีย์ลัด: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">Space</kbd> ซ่อน/เฉลย • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">R</kbd> สุ่มข้อใหม่</span>
+          </div>
+
+          <div id="quizPrompt" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700"></div>
+
+          <!-- Choices Grid -->
+          <div id="quizChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Reveal / Hide Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" id="quizRevealBtn" class="px-5 py-2.5 rounded-xl text-base font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition">
+              👁️ เฉลยคำตอบ (Space)
+            </button>
+            <div id="quizPickStatus" class="text-sm font-semibold text-slate-500 dark:text-slate-400">
+              เลือกตัวเลือกเพื่อลองตอบ หรือกด Space เพื่อเฉลยบนกระดาน
+            </div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="quizExplanationBox" class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-5 space-y-4">
+            <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-base">
+              <span>✓ เฉลยและวิธีคิด</span>
+            </div>
+            <div id="quizExplanationText" class="text-slate-800 dark:text-slate-200 space-y-2 text-base leading-relaxed"></div>
+            <div id="quizNumberLineWrap" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 p-2">
+              <svg id="quizNumberLineSvg" viewBox="0 0 800 130" class="w-full h-auto"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: สรุป/พิสูจน์ ==================== -->
+    <section id="tab-summary" class="tab-panel hidden space-y-6">
+
+      <!-- Card 1: Vocabulary & Symbols -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">ส่วนที่ 1</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">คำศัพท์ภาษาไทยแทนเครื่องหมายอสมการ</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">$&lt;$</div>
+            <div class="font-bold text-slate-900 dark:text-white">น้อยกว่า</div>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>น้อยกว่า</li>
+              <li>ไม่ถึง</li>
+              <li>ต่ำกว่า</li>
+            </ul>
+            <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-700">เช่น $x$ ไม่ถึง $10 \Rightarrow x &lt; 10$</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">$\le$</div>
+            <div class="font-bold text-slate-900 dark:text-white">น้อยกว่าหรือเท่ากับ</div>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>ไม่เกิน</li>
+              <li>อย่างมาก</li>
+              <li>มากที่สุด</li>
+            </ul>
+            <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-700">เช่น มีเงินไม่เกิน $50 \Rightarrow x \le 50$</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">$&gt;$</div>
+            <div class="font-bold text-slate-900 dark:text-white">มากกว่า</div>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>มากกว่า</li>
+              <li>เกิน</li>
+              <li>สูงกว่า</li>
+            </ul>
+            <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-700">เช่น หนักเกิน $45 \Rightarrow x &gt; 45$</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">$\ge$</div>
+            <div class="font-bold text-slate-900 dark:text-white">มากกว่าหรือเท่ากับ</div>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>อย่างน้อย</li>
+              <li>ไม่น้อยกว่า</li>
+              <li>ตั้งแต่ ... ขึ้นไป</li>
+            </ul>
+            <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-700">เช่น อย่างน้อย $18$ ปี $\Rightarrow x \ge 18$</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">$\ne$</div>
+            <div class="font-bold text-slate-900 dark:text-white">ไม่เท่ากับ</div>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+              <li>ไม่เท่ากับ</li>
+              <li>ยกเว้น</li>
+              <li>ไม่ใช่</li>
+            </ul>
+            <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 dark:border-slate-700">เช่น $x$ ไม่เท่ากับ $0 \Rightarrow x \ne 0$</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Properties of Inequality -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">ส่วนที่ 2</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">สมบัติของการไม่เท่ากัน (สำหรับจำนวนจริง $a, b, c$ ใดๆ)</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">1. สมบัติการบวก/ลบ</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">บวกหรือลบด้วยจำนวนจริงใดๆ ทั้งสองข้าง **เครื่องหมายเหมือนเดิม**</p>
+            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+              ถ้า $a &lt; b$ แล้ว $a + c &lt; b + c$ และ $a - c &lt; b - c$
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">2. คูณ/หารด้วยจำนวนบวก ($c &gt; 0$)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">คูณหรือหารด้วยจำนวนบวกทั้งสองข้าง **เครื่องหมายเหมือนเดิม**</p>
+            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+              ถ้า $a &lt; b$ และ $c &gt; 0$ แล้ว $ac &lt; bc$ และ $\frac{a}{c} &lt; \frac{b}{c}$
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border-2 border-rose-300 dark:border-rose-700 bg-rose-50/70 dark:bg-rose-950/30 space-y-2">
+            <h3 class="font-bold text-rose-700 dark:text-rose-300">3. คูณ/หารด้วยจำนวนลบ ($c &lt; 0$)</h3>
+            <p class="text-sm text-rose-800 dark:text-rose-200">คูณหรือหารด้วยจำนวนลบทั้งสองข้าง **ต้องกลับเครื่องหมายทันที!**</p>
+            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-sm">
+              ถ้า $a &lt; b$ และ $c &lt; 0$ แล้ว $ac &gt; bc$ และ $\frac{a}{c} &gt; \frac{b}{c}$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Reading Open vs Closed Dots -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">ส่วนที่ 3</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">วิธีอ่านและเขียนจุดโปร่ง ○ กับจุดทึบ ● บนเส้นจำนวน</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-blue-600 bg-white dark:bg-slate-900 text-blue-600 font-bold">○</span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">จุดโปร่ง (Open Circle): $&lt;, &gt;, \ne$</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">ไม่รวมตัวเลข ณ จุดนั้นเป็นคำตอบ</p>
+              </div>
+            </div>
+            <svg id="summaryOpenSvg" viewBox="0 0 400 75" class="w-full h-auto bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"></svg>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white font-bold">●</span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">จุดทึบ (Closed Circle): $\le, \ge$</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">รวมตัวเลข ณ จุดนั้นเป็นคำตอบด้วย</p>
+              </div>
+            </div>
+            <svg id="summaryClosedSvg" viewBox="0 0 400 75" class="w-full h-auto bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"></svg>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="assets/chapters/linear-inequalities-data.js"></script>
+  <script src="assets/chapters/linear-inequalities.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th" data-media="similarity" data-lesson="4" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 4: ความคล้าย | ม.3 เล่ม 1 — KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/similarity.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <canvas id="pen-canvas"></canvas>
+
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.3 เล่ม 1 • บทที่ 4: ความคล้าย</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button class="mode-tab active" data-mode="explore" id="tab-explore">1. สำรวจ</button>
+        <button class="mode-tab" data-mode="quiz" id="tab-quiz">2. ทายคำตอบ</button>
+        <button class="mode-tab" data-mode="summary" id="tab-summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="tool-actions">
+        <button class="icon-btn" id="btn-font" title="ขยายขนาดตัวอักษรหน้าชั้นเรียน">A+</button>
+        <button class="icon-btn" id="btn-theme" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button class="icon-btn" id="btn-pen" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button class="icon-btn" id="btn-fullscreen" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pen-dock" id="pen-dock">
+    <span style="font-size:0.84rem;font-weight:700;">สีปากกา:</span>
+    <button class="pen-color-btn active" data-color="#E11D48" style="background:#E11D48;" title="แดง"></button>
+    <button class="pen-color-btn" data-color="#2563EB" style="background:#2563EB;" title="น้ำเงิน"></button>
+    <button class="pen-color-btn" data-color="#059669" style="background:#059669;" title="เขียว"></button>
+    <button class="pen-color-btn" data-color="#D97706" style="background:#D97706;" title="ส้ม"></button>
+    <button class="btn" id="btn-pen-clear" style="padding:4px 10px;font-size:0.82rem;">ล้างเส้น</button>
+    <button class="btn" id="btn-pen-close" style="padding:4px 10px;font-size:0.82rem;">ปิดปากกา</button>
+  </div>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section class="mode-panel active" id="panel-explore">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-sublab="lab-triangles">1.1 ห้องทดลอง $\triangle ABC \sim \triangle DEF$</button>
+        <button class="subtab-btn" data-sublab="lab-nested">1.2 โหมดแยกภาพวางซ้อน (Nested / Bowtie)</button>
+        <button class="subtab-btn" data-sublab="lab-shadow">1.3 ประยุกต์วัดความสูงจากเงา / กระจก</button>
+      </div>
+
+      <!-- SUBLAB 1.1: SIMILAR TRIANGLES -->
+      <div class="sublab-panel active" id="lab-triangles">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>รูปสามเหลี่ยมคล้าย ($\triangle ABC \sim \triangle DEF$)</span>
+              <div class="btn-row">
+                <button class="btn active-pill" id="btn-orient-normal" style="padding:5px 10px;font-size:0.82rem;">วางปกติ</button>
+                <button class="btn" id="btn-orient-rotate" style="padding:5px 10px;font-size:0.82rem;">หมุน $\triangle DEF$</button>
+                <button class="btn" id="btn-orient-flip" style="padding:5px 10px;font-size:0.82rem;">พลิก $\triangle DEF$</button>
+              </div>
+            </div>
+            <div class="stage-box">
+              <svg id="svg-triangles" viewBox="0 0 760 410" role="img" aria-label="แผนภาพรูปสามเหลี่ยมคล้าย"></svg>
+            </div>
+            <div class="pair-chips">
+              <span style="font-size:0.85rem;font-weight:700;align-self:center;color:var(--text-muted);">ไฮไลต์คู่สมนัย:</span>
+              <button class="pair-chip active" data-hl="all">แสดงทั้งหมด</button>
+              <button class="pair-chip" data-hl="pairA"><span class="badge-dot" style="background:#2563EB;"></span>$\hat{A}=\hat{D}$ &amp; ด้าน $BC, EF$</button>
+              <button class="pair-chip" data-hl="pairB"><span class="badge-dot" style="background:#059669;"></span>$\hat{B}=\hat{E}$ &amp; ด้าน $CA, FD$</button>
+              <button class="pair-chip" data-hl="pairC"><span class="badge-dot" style="background:#D97706;"></span>$\hat{C}=\hat{F}$ &amp; ด้าน $AB, DE$</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">ตัวควบคุมและค่าคำนวณเรียลไทม์</h2>
+            <div class="control-group">
+              <div class="control-label">
+                <span>อัตราส่วนขยาย ($k = \frac{\text{ด้าน }\triangle DEF}{\text{ด้าน }\triangle ABC}$)</span>
+                <span class="value-pill" id="val-k">1.50</span>
+              </div>
+              <input type="range" id="slider-k" min="0.50" max="2.50" step="0.05" value="1.50" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ขนาดมุม $\hat{A}$</span>
+                <span class="value-pill" id="val-angA">55°</span>
+              </div>
+              <input type="range" id="slider-angA" min="25" max="105" step="1" value="55" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ขนาดมุม $\hat{B}$ (มุม $\hat{C} = 180^\circ - \hat{A} - \hat{B}$)</span>
+                <span class="value-pill" id="val-angB">65°</span>
+              </div>
+              <input type="range" id="slider-angB" min="25" max="105" step="1" value="65" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ความยาวฐาน $AB$</span>
+                <span class="value-pill" id="val-base">6.0 หน่วย</span>
+              </div>
+              <input type="range" id="slider-base" min="4" max="10" step="0.5" value="6" />
+            </div>
+
+            <div class="math-box">
+              <div class="math-box-title">1) มุมคู่ที่สมนัยกันมีขนาดเท่ากันทุกคู่</div>
+              <div id="readout-angles"></div>
+            </div>
+
+            <div class="math-box">
+              <div class="math-box-title">2) อัตราส่วนของด้านคู่ที่สมนัยกันเท่ากัน</div>
+              <div id="readout-ratios"></div>
+            </div>
+
+            <div class="math-box">
+              <div class="math-box-title">ความสัมพันธ์ของพื้นที่</div>
+              <div id="readout-area"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBLAB 1.2: NESTED / BOWTIE EXPLORER -->
+      <div class="sublab-panel" id="lab-nested">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>โหมดแยกภาพวางซ้อน (ฝึกจับคู่ด้านสมนัยไม่ให้หลง)</span>
+              <div class="btn-row">
+                <button class="btn active-pill" id="btn-mode-nested" style="padding:6px 12px;font-size:0.86rem;">แบบซ้อนกัน ($DE \parallel BC$)</button>
+                <button class="btn" id="btn-mode-bowtie" style="padding:6px 12px;font-size:0.86rem;">แบบผีเสื้อ ($AB \parallel DE$)</button>
+              </div>
+            </div>
+            <div class="stage-box">
+              <svg id="svg-nested" viewBox="0 0 760 400" role="img" aria-label="แผนภาพสามเหลี่ยมซ้อนกันและรูปผีเสื้อ"></svg>
+            </div>
+            <div class="callout" id="nested-tip"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">แยกภาพ &amp; จับคู่ด้านสมนัย</h2>
+            <div class="control-group">
+              <div class="control-label">
+                <span>ดึงแยกสามเหลี่ยมออกจากกัน</span>
+                <span class="value-pill" id="val-explode">0%</span>
+              </div>
+              <input type="range" id="slider-explode" min="0" max="100" step="2" value="0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="label-nested-ratio">สัดส่วนความยาว $\frac{AD}{AB}$</span>
+                <span class="value-pill" id="val-nested-k">0.55</span>
+              </div>
+              <input type="range" id="slider-nested-k" min="0.35" max="0.80" step="0.05" value="0.55" />
+            </div>
+
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn btn-primary" id="btn-explode-toggle">แยกภาพทันที / วางซ้อน</button>
+            </div>
+
+            <div class="math-box">
+              <div class="math-box-title">ตารางจับคู่สมนัยกัน</div>
+              <div id="nested-table-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBLAB 1.3: SHADOW & MIRROR APPLICATION -->
+      <div class="sublab-panel" id="lab-shadow">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>จำลองวัดความสูงจากเงา / กระจกเงา</span>
+              <div class="btn-row">
+                <button class="btn active-pill" id="btn-app-shadow" style="padding:6px 12px;font-size:0.86rem;">☀️ วิธีวัดจากเงา</button>
+                <button class="btn" id="btn-app-mirror" style="padding:6px 12px;font-size:0.86rem;">🪞 วิธีใช้กระจกเงา</button>
+              </div>
+            </div>
+            <div class="stage-box">
+              <svg id="svg-shadow" viewBox="0 0 760 400" role="img" aria-label="จำลองการวัดความสูงด้วยสามเหลี่ยมคล้าย"></svg>
+            </div>
+            <div class="btn-row" style="margin-top:12px;justify-content:space-between;align-items:center;">
+              <div class="btn-row">
+                <button class="btn active-pill" id="btn-obj-tree" style="padding:5px 11px;font-size:0.84rem;">🌳 ต้นไม้</button>
+                <button class="btn" id="btn-obj-flag" style="padding:5px 11px;font-size:0.84rem;">🚩 เสาธง</button>
+              </div>
+              <button class="btn" id="btn-hide-height">👁️ ซ่อนความสูง $H$ เพื่อให้นักเรียนคำนวณ</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">ปรับระยะวัดและสมการสัดส่วน</h2>
+            <div class="control-group">
+              <div class="control-label">
+                <span>ความสูงจริงของวัตถุ ($H$)</span>
+                <span class="value-pill" id="val-H">6.0 ม.</span>
+              </div>
+              <input type="range" id="slider-H" min="3.0" max="12.0" step="0.5" value="6.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ความสูงคน / หลักวัด ($h$)</span>
+                <span class="value-pill" id="val-h">1.5 ม.</span>
+              </div>
+              <input type="range" id="slider-h" min="1.0" max="2.0" step="0.1" value="1.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="label-dist-small">ความยาวเงาคน ($s$)</span>
+                <span class="value-pill" id="val-s">2.0 ม.</span>
+              </div>
+              <input type="range" id="slider-s" min="1.0" max="4.0" step="0.2" value="2.0" />
+            </div>
+
+            <div class="math-box">
+              <div class="math-box-title">ระยะที่วัดได้บนพื้น &amp; การตั้งสัดส่วน</div>
+              <div id="readout-shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section class="mode-panel" id="panel-quiz">
+      <div class="quiz-header-bar">
+        <div class="btn-row">
+          <button class="btn active-pill quiz-cat" data-cat="all">ทั้งหมด (12 ข้อ)</button>
+          <button class="btn quiz-cat" data-cat="check">ตรวจสอบความคล้าย (ม.ม.ม./ด.ม.ด./ด.ด.ด.)</button>
+          <button class="btn quiz-cat" data-cat="missing">หาด้านที่หายไป $x$</button>
+          <button class="btn quiz-cat" data-cat="app">โจทย์เงา / กระจก / แม่น้ำ</button>
+        </div>
+        <div class="btn-row">
+          <span style="font-size:0.86rem;color:var(--text-muted);align-self:center;">
+            คีย์ลัด: <span class="kbd">Space</span> ซ่อน/เฉลย • <span class="kbd">R</span> สุ่มข้อใหม่
+          </span>
+        </div>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="quiz-badge" class="theorem-tag">ข้อที่ 1 / 12</span>
+            <div class="btn-row">
+              <button class="btn" id="btn-quiz-prev" style="padding:5px 11px;font-size:0.85rem;">◀ ข้อก่อน</button>
+              <button class="btn" id="btn-quiz-next" style="padding:5px 11px;font-size:0.85rem;">ข้อถัดไป ▶</button>
+              <button class="btn btn-primary" id="btn-quiz-random" style="padding:5px 12px;font-size:0.85rem;">🎲 สุ่มข้อใหม่ (R)</button>
+            </div>
+          </div>
+          <div class="stage-box">
+            <svg id="svg-quiz" viewBox="0 0 600 350" role="img" aria-label="รูปประกอบโจทย์ความคล้าย"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" id="quiz-topic">โจทย์ฝึกทักษะ</h2>
+          <div id="quiz-question" style="font-size:1.08rem;font-weight:500;"></div>
+
+          <div class="btn-row" style="margin-top:16px;">
+            <button class="btn btn-emerald" id="btn-quiz-toggle">👁️ เฉลยคำตอบ (Space)</button>
+          </div>
+
+          <div id="quiz-answer-area"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section class="mode-panel" id="panel-summary">
+      <div class="summary-grid">
+        <article class="card">
+          <div class="card-title">
+            <span>1. บทนิยามรูปหลายเหลี่ยมคล้าย</span>
+            <span class="theorem-tag">นิยามพื้นฐาน</span>
+          </div>
+          <p>รูปหลายเหลี่ยมสองรูปคล้ายกัน (ใช้สัญลักษณ์ $\sim$) ก็ต่อเมื่อ</p>
+          <ol style="padding-left:20px;margin:8px 0;">
+            <li>ขนาดของ<strong>มุมคู่ที่สมนัยกันเท่ากันเป็นคู่ๆ ทุกคู่</strong></li>
+            <li><strong>อัตราส่วนของความยาวของด้านคู่ที่สมนัยกันทุกคู่เท่ากัน</strong></li>
+          </ol>
+          <div class="callout">
+            <strong>ข้อควรระวัง:</strong> ต้องเป็นจริง<strong>ทั้ง 2 เงื่อนไขพร้อมกัน</strong> เช่น
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li>สี่เหลี่ยมจัตุรัส กับ สี่เหลี่ยมผืนผ้า: มุมเท่ากันทุกคู่ ($90^\circ$) แต่ด้านไม่ได้สัดส่วน $\rightarrow$ <strong>ไม่คล้าย</strong></li>
+              <li>สี่เหลี่ยมจัตุรัส กับ สี่เหลี่ยมขนมเปียกปูน: ด้านได้สัดส่วนเท่ากัน แต่มุมไม่เท่า $\rightarrow$ <strong>ไม่คล้าย</strong></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <span>2. เงื่อนไขความคล้ายแบบ ม.ม.ม. (AA / AAA)</span>
+            <span class="theorem-tag">ใช้บ่อยที่สุด</span>
+          </div>
+          <div class="stage-box" style="margin-bottom:10px;">
+            <svg viewBox="0 0 420 165" aria-label="รูปสามเหลี่ยมคล้ายแบบ ม.ม.ม.">
+              <polygon points="45,140 165,140 115,35" fill="rgba(37,99,235,0.10)" stroke="#2563EB" stroke-width="2.5"/>
+              <path d="M 65,140 A 20,20 0 0,0 54,122" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+              <path d="M 145,140 A 20,20 0 0,1 157,122" fill="none" stroke="#059669" stroke-width="2.5"/>
+              <text x="35" y="154" fill="currentColor" font-size="14" font-weight="700">A</text>
+              <text x="165" y="154" fill="currentColor" font-size="14" font-weight="700">B</text>
+              <text x="110" y="26" fill="currentColor" font-size="14" font-weight="700">C</text>
+
+              <polygon points="225,140 385,140 318,16" fill="rgba(37,99,235,0.10)" stroke="#2563EB" stroke-width="2.5"/>
+              <path d="M 248,140 A 23,23 0 0,0 236,119" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+              <path d="M 362,140 A 23,23 0 0,1 374,120" fill="none" stroke="#059669" stroke-width="2.5"/>
+              <text x="214" y="154" fill="currentColor" font-size="14" font-weight="700">D</text>
+              <text x="386" y="154" fill="currentColor" font-size="14" font-weight="700">E</text>
+              <text x="313" y="13" fill="currentColor" font-size="14" font-weight="700">F</text>
+            </svg>
+          </div>
+          <p>ถ้ารูปสามเหลี่ยมสองรูปมีขนาดของ<strong>มุมเท่ากันเป็นคู่ๆ 3 คู่</strong> (หรือเพียง <strong>2 คู่</strong> มุมที่ 3 ย่อมเท่ากันเพราะมุมภายในรวมกันได้ $180^\circ$) แล้วรูปสามเหลี่ยมสองรูปนั้นจะคล้ายกัน</p>
+          <div class="math-box">
+            $$\hat{A}=\hat{D},\ \hat{B}=\hat{E} \implies \hat{C}=\hat{F} \implies \triangle ABC \sim \triangle DEF$$
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <span>3. เงื่อนไขความคล้ายแบบ ด.ม.ด. (SAS)</span>
+            <span class="theorem-tag">ด้าน-มุม-ด้าน</span>
+          </div>
+          <div class="stage-box" style="margin-bottom:10px;">
+            <svg viewBox="0 0 420 165" aria-label="รูปสามเหลี่ยมคล้ายแบบ ด.ม.ด.">
+              <polygon points="40,140 165,140 95,45" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.5"/>
+              <line x1="40" y1="140" x2="165" y2="140" stroke="#D97706" stroke-width="4"/>
+              <line x1="40" y1="140" x2="95" y2="45" stroke="#2563EB" stroke-width="4"/>
+              <path d="M 62,140 A 22,22 0 0,0 51,121" fill="none" stroke="#E11D48" stroke-width="3"/>
+              <text x="28" y="154" fill="currentColor" font-size="14" font-weight="700">A</text>
+              <text x="166" y="154" fill="currentColor" font-size="14" font-weight="700">B</text>
+              <text x="90" y="36" fill="currentColor" font-size="14" font-weight="700">C</text>
+
+              <polygon points="220,140 390,140 295,18" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.5"/>
+              <line x1="220" y1="140" x2="390" y2="140" stroke="#D97706" stroke-width="4"/>
+              <line x1="220" y1="140" x2="295" y2="18" stroke="#2563EB" stroke-width="4"/>
+              <path d="M 244,140 A 24,24 0 0,0 234,121" fill="none" stroke="#E11D48" stroke-width="3"/>
+              <text x="208" y="154" fill="currentColor" font-size="14" font-weight="700">D</text>
+              <text x="392" y="154" fill="currentColor" font-size="14" font-weight="700">E</text>
+              <text x="290" y="13" fill="currentColor" font-size="14" font-weight="700">F</text>
+            </svg>
+          </div>
+          <p>อัตราส่วนของความยาวด้านคู่ที่สมนัยกันเท่ากัน <strong>2 คู่</strong> และ<strong>มุมในระหว่างด้านทั้งสองคู่</strong>มีขนาดเท่ากัน</p>
+          <div class="math-box">
+            $$\frac{AB}{DE} = \frac{AC}{DF} \quad \text{และ} \quad \hat{A} = \hat{D} \implies \triangle ABC \sim \triangle DEF$$
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <span>4. เงื่อนไขความคล้ายแบบ ด.ด.ด. (SSS)</span>
+            <span class="theorem-tag">ด้าน-ด้าน-ด้าน</span>
+          </div>
+          <div class="stage-box" style="margin-bottom:10px;">
+            <svg viewBox="0 0 420 165" aria-label="รูปสามเหลี่ยมคล้ายแบบ ด.ด.ด.">
+              <polygon points="40,140 160,140 105,45" fill="rgba(124,58,237,0.10)" stroke="#7C3AED" stroke-width="2.5"/>
+              <text x="95" y="156" fill="currentColor" font-size="13" font-weight="700">c</text>
+              <text x="60" y="88" fill="currentColor" font-size="13" font-weight="700">b</text>
+              <text x="140" y="88" fill="currentColor" font-size="13" font-weight="700">a</text>
+
+              <polygon points="220,140 390,140 312,15" fill="rgba(124,58,237,0.10)" stroke="#7C3AED" stroke-width="2.5"/>
+              <text x="295" y="156" fill="currentColor" font-size="13" font-weight="700">kc</text>
+              <text x="252" y="75" fill="currentColor" font-size="13" font-weight="700">kb</text>
+              <text x="360" y="75" fill="currentColor" font-size="13" font-weight="700">ka</text>
+            </svg>
+          </div>
+          <p>อัตราส่วนของความยาวของด้านคู่ที่สมนัยกัน<strong>เท่ากันทั้ง 3 คู่</strong> จะส่งผลให้มุมคู่ที่สมนัยกันเท่ากันโดยอัตโนมัติ</p>
+          <div class="math-box">
+            $$\frac{AB}{DE} = \frac{BC}{EF} = \frac{CA}{FD} = k \implies \triangle ABC \sim \triangle DEF$$
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <span>5. อัตราส่วนความยาวรอบรูป และอัตราส่วนพื้นที่ ($k^2$)</span>
+            <span class="theorem-tag">สมบัติสำคัญ</span>
+          </div>
+          <div class="stage-box" style="margin-bottom:10px;">
+            <svg viewBox="0 0 420 155" aria-label="อัตราส่วนพื้นที่เมื่อขยาย k เท่า">
+              <polygon points="45,130 115,130 80,70" fill="rgba(37,99,235,0.22)" stroke="#2563EB" stroke-width="2.5"/>
+              <text x="72" y="114" fill="currentColor" font-size="13" font-weight="700">1</text>
+              <text x="70" y="148" fill="currentColor" font-size="12" font-weight="700">ฐาน = 1</text>
+
+              <text x="160" y="102" fill="currentColor" font-size="16" font-weight="700">k = 2 →</text>
+
+              <polygon points="240,135 380,135 310,15" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2.5"/>
+              <line x1="275" y1="75" x2="345" y2="75" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="275" y1="75" x2="310" y2="135" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="345" y1="75" x2="310" y2="135" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="306" y="58" fill="currentColor" font-size="12" font-weight="700">1</text>
+              <text x="272" y="118" fill="currentColor" font-size="12" font-weight="700">2</text>
+              <text x="306" y="96" fill="currentColor" font-size="12" font-weight="700">3</text>
+              <text x="342" y="118" fill="currentColor" font-size="12" font-weight="700">4</text>
+              <text x="292" y="150" fill="currentColor" font-size="12" font-weight="700">ฐาน = 2 (พื้นที่ 4 เท่า)</text>
+            </svg>
+          </div>
+          <p>เมื่อรูปสามเหลี่ยมคล้ายกันด้วยอัตราส่วนความยาวด้าน $k$:</p>
+          <div class="math-box">
+            $$\frac{\text{ความยาวรอบรูป }\triangle DEF}{\text{ความยาวรอบรูป }\triangle ABC} = k$$
+            $$\frac{\text{พื้นที่ }\triangle DEF}{\text{พื้นที่ }\triangle ABC} = k^2$$
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <span>6. เทคนิคเขียนสัดส่วนไม่ให้ผิดพลาด</span>
+            <span class="theorem-tag">ทริคหน้าห้อง</span>
+          </div>
+          <ol style="padding-left:20px;margin:6px 0;">
+            <li><strong>เรียงชื่อมุมที่เท่ากันให้ตรงตำแหน่ง</strong> เช่น ถ้ารู้ว่า $\hat{A}=\hat{E}$, $\hat{B}=\hat{D}$, $\hat{C}=\hat{F}$ ให้เขียนว่า $\triangle ABC \sim \triangle EDF$</li>
+            <li><strong>จับคู่ด้านตรงข้ามมุมที่เท่ากัน</strong> ด้านที่อยู่ตรงข้ามมุม $\hat{A}$ คือ $BC$ จะสมนัยกับด้านที่อยู่ตรงข้ามมุม $\hat{E}$ คือ $DF$</li>
+            <li><strong>ระวังรูปสามเหลี่ยมซ้อนกัน:</strong> ความยาวด้านของสามเหลี่ยมใหญ่ต้องใช้ความยาวเต็ม เช่น $AB = AD + DB$</li>
+          </ol>
+          <div class="callout success">
+            <strong>ตัวอย่าง:</strong> $\triangle ABC \sim \triangle EDF$ จะได้ทันทีว่า
+            $$\frac{AB}{ED} = \frac{BC}{DF} = \frac{AC}{EF}$$
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/similarity-data.js"></script>
+  <script src="assets/chapters/similarity.js"></script>
+</body>
+</html>

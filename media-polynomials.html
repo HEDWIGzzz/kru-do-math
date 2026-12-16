@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th" data-media="polynomials" data-lesson="6" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 6 พหุนาม (ม.2 เล่ม 1) — KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/polynomials.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <canvas id="draw-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">คณิต ม.2 เล่ม 1 • บทที่ 6 พหุนาม</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button id="tab-explore" class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+        <button id="tab-quiz" class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+        <button id="tab-summary" class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button id="btn-font" class="tool-btn" title="ปรับขนาดตัวอักษรสำหรับหน้าชั้นเรียน">A+</button>
+        <button id="btn-theme" class="tool-btn" title="สลับโหมดสว่าง / มืด">โหมดมืด</button>
+        <button id="btn-pen" class="tool-btn" title="ปากกาวาดบนหน้าจอ">ปากกา</button>
+        <button id="btn-fullscreen" class="tool-btn" title="แสดงเต็มจอ">เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="pen-palette" class="pen-palette" aria-label="เครื่องมือปากกา">
+    <span style="font-weight:700;font-size:0.84em;">สีปากกา:</span>
+    <button class="pen-swatch active" data-color="#DC2626" style="background:#DC2626;" title="สีแดง"></button>
+    <button class="pen-swatch" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button class="pen-swatch" data-color="#16A34A" style="background:#16A34A;" title="สีเขียว"></button>
+    <button class="pen-swatch" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button id="btn-pen-clear" class="btn btn-sm">ล้างเส้น</button>
+    <button id="btn-pen-close" class="btn btn-sm btn-danger">ปิดปากกา</button>
+  </div>
+
+  <main class="main-wrap">
+    <!-- ================= MODE 1: EXPLORE ================= -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-lab="tiles">1) แผ่นกระเบื้องพีชคณิต (บวก-ลบ &amp; Zero Pairs)</button>
+        <button class="subtab-btn" data-lab="area">2) ตารางพื้นที่คูณพหุนาม (Area Model)</button>
+        <button class="subtab-btn" data-lab="division">3) การหารพหุนามด้วยเอกนาม</button>
+      </div>
+
+      <!-- Lab 1: Algebra Tiles -->
+      <div id="lab-tiles" class="lab-section active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">แผ่นกระเบื้องพีชคณิต (Interactive Algebra Tiles)</h2>
+              <p class="card-subtitle">สำรวจเอกนามคล้าย การบวก-ลบพหุนาม และการจับคู่หักล้างศูนย์ (Zero Pairs)</p>
+            </div>
+            <div class="pill-group">
+              <button class="btn btn-sm btn-primary" data-tile-op="single">พหุนามเดียว</button>
+              <button class="btn btn-sm" data-tile-op="add">บวกพหุนาม (A + B)</button>
+              <button class="btn btn-sm" data-tile-op="sub">ลบพหุนาม (A - B)</button>
+            </div>
+          </div>
+
+          <div class="pill-group" style="margin-bottom:14px;">
+            <span style="font-weight:700;font-size:0.88em;align-self:center;color:var(--text-muted);">ตัวอย่างด่วน:</span>
+            <button id="preset-tile-1" class="btn btn-sm">(2x² + 3x - 1) + (x² - 2x + 4)</button>
+            <button id="preset-tile-2" class="btn btn-sm">(3x² - 2x + 1) - (x² + x - 2)</button>
+            <button id="preset-tile-3" class="btn btn-sm">(2x - 3) + (-x + 5)</button>
+            <button id="btn-tile-reset" class="btn btn-sm btn-danger">ล้างกระดาน</button>
+          </div>
+
+          <div class="tile-controls-grid">
+            <div class="tile-group-box">
+              <div class="tile-group-title">
+                <span>เพิ่มแผ่นเข้ากลุ่ม A</span>
+                <button id="btn-clear-a" class="btn btn-sm">ล้าง A</button>
+              </div>
+              <div class="tile-palette-row">
+                <button class="tile-add-btn t-pos-x2" data-add-group="A" data-term="x2" data-sign="1">+x²</button>
+                <button class="tile-add-btn t-pos-x" data-add-group="A" data-term="x" data-sign="1">+x</button>
+                <button class="tile-add-btn t-pos-1" data-add-group="A" data-term="1" data-sign="1">+1</button>
+                <button class="tile-add-btn t-neg" data-add-group="A" data-term="x2" data-sign="-1">-x²</button>
+                <button class="tile-add-btn t-neg" data-add-group="A" data-term="x" data-sign="-1">-x</button>
+                <button class="tile-add-btn t-neg" data-add-group="A" data-term="1" data-sign="-1">-1</button>
+              </div>
+            </div>
+
+            <div id="group-b-controls" class="tile-group-box" style="display:none;">
+              <div class="tile-group-title">
+                <span>เพิ่มแผ่นเข้ากลุ่ม B</span>
+                <button id="btn-clear-b" class="btn btn-sm">ล้าง B</button>
+              </div>
+              <div class="tile-palette-row">
+                <button class="tile-add-btn t-pos-x2" data-add-group="B" data-term="x2" data-sign="1">+x²</button>
+                <button class="tile-add-btn t-pos-x" data-add-group="B" data-term="x" data-sign="1">+x</button>
+                <button class="tile-add-btn t-pos-1" data-add-group="B" data-term="1" data-sign="1">+1</button>
+                <button class="tile-add-btn t-neg" data-add-group="B" data-term="x2" data-sign="-1">-x²</button>
+                <button class="tile-add-btn t-neg" data-add-group="B" data-term="x" data-sign="-1">-x</button>
+                <button class="tile-add-btn t-neg" data-add-group="B" data-term="1" data-sign="-1">-1</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-flip-bar" style="display:none;margin-bottom:14px;">
+            <button id="btn-flip-b" class="btn btn-warn">กระจายเครื่องหมายลบเข้า B (เปลี่ยน A - B เป็น A + (-B))</button>
+            <span id="flip-status-text" style="margin-left:10px;font-size:0.9em;font-weight:600;color:var(--warn);"></span>
+          </div>
+
+          <div id="tiles-stage" class="tiles-stage">
+            <div class="tile-zone">
+              <div class="tile-zone-header">
+                <span>พหุนาม A (คลิกที่แผ่นเพื่อลบออก 1 แผ่น)</span>
+                <span id="zone-a-expr"></span>
+              </div>
+              <div id="zone-a-tiles" class="tile-canvas-wrap"></div>
+            </div>
+            <div id="zone-b-wrap" class="tile-zone" style="display:none;">
+              <div class="tile-zone-header">
+                <span id="zone-b-title">พหุนาม B</span>
+                <span id="zone-b-expr"></span>
+              </div>
+              <div id="zone-b-tiles" class="tile-canvas-wrap"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+            <button id="btn-zero-pairs" class="btn btn-primary">จับคู่หักล้างศูนย์ (Zero Pairs)</button>
+            <span id="zero-pair-info" style="font-size:0.92em;font-weight:600;color:var(--text-muted);"></span>
+          </div>
+
+          <div id="tile-math-output" class="math-banner"></div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Area Model Multiplier -->
+      <div id="lab-area" class="lab-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ตารางพื้นที่คูณพหุนาม (Area Model Multiplier)</h2>
+              <p class="card-subtitle">ปรับสัมประสิทธิ์เพื่อดูการคูณทีละส่วนและการรวมพจน์คล้ายตรงกลางด้วยสีที่แยกชัด</p>
+            </div>
+            <div class="pill-group">
+              <button class="btn btn-sm btn-primary" data-area-mode="binomial">ทวินาม × ทวินาม (ax+b)(cx+d)</button>
+              <button class="btn btn-sm" data-area-mode="monomial">เอกนาม × พหุนาม</button>
+            </div>
+          </div>
+
+          <div id="area-sliders" class="sliders-grid"></div>
+          <div id="area-table-container" class="area-table-wrap"></div>
+          <div id="area-math-output" class="math-banner"></div>
+        </div>
+      </div>
+
+      <!-- Lab 3: Polynomial Division -->
+      <div id="lab-division" class="lab-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">การหารพหุนามด้วยเอกนาม</h2>
+              <p class="card-subtitle">แยกหารทีละพจน์ $\frac{A+B+C}{D} = \frac{A}{D} + \frac{B}{D} + \frac{C}{D}$ พร้อมใช้สมบัติเลขยกกำลัง</p>
+            </div>
+            <div class="pill-group">
+              <button class="btn btn-sm" data-div-preset="0">ตัวอย่าง 1: (6x³ - 9x² + 3x) ÷ 3x</button>
+              <button class="btn btn-sm" data-div-preset="1">ตัวอย่าง 2: (8x⁴ + 4x³ - 12x²) ÷ (-4x²)</button>
+              <button class="btn btn-sm" data-div-preset="2">ตัวอย่าง 3: (10x² - 15x + 5) ÷ 5</button>
+            </div>
+          </div>
+
+          <div id="div-controls" class="sliders-grid"></div>
+          <div id="div-problem-banner" class="math-banner" style="margin-bottom:14px;"></div>
+          <div id="div-steps-container" class="div-steps-grid"></div>
+          <div id="div-result-banner" class="math-banner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODE 2: QUIZ ================= -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-stage">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ทายคำตอบหน้าชั้นเรียน (Classroom Quiz)</h2>
+              <p class="card-subtitle">
+                คีย์ลัด: <span class="kbd-hint">Space</span> ซ่อน/เฉลยคำตอบ &nbsp;|&nbsp; <span class="kbd-hint">R</span> สุ่มข้อใหม่
+              </p>
+            </div>
+            <div style="font-weight:700;color:var(--primary);" id="quiz-score-badge">ทำแล้ว: 0 ข้อ</div>
+          </div>
+
+          <div class="pill-group" style="margin-bottom:12px;">
+            <button class="btn btn-sm btn-primary" data-qcat="all">ทั้งหมด</button>
+            <button class="btn btn-sm" data-qcat="degree">สัมประสิทธิ์ &amp; ดีกรี</button>
+            <button class="btn btn-sm" data-qcat="addsub">บวก-ลบ (ระวังลบหน้าวงเล็บ)</button>
+            <button class="btn btn-sm" data-qcat="mul">การคูณพหุนาม</button>
+            <button class="btn btn-sm" data-qcat="div">การหารด้วยเอกนาม</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div class="pill-group">
+              <button id="btn-quiz-prev" class="btn btn-sm">&lt; ข้อก่อนหน้า</button>
+              <span id="quiz-counter" style="font-weight:700;padding:4px 8px;">ข้อที่ 1 / 12</span>
+              <button id="btn-quiz-next" class="btn btn-sm">ข้อถัดไป &gt;</button>
+            </div>
+            <div class="pill-group">
+              <button id="btn-quiz-random" class="btn btn-sm">สุ่มข้อใหม่ (R)</button>
+              <button id="btn-quiz-toggle" class="btn btn-primary">เฉลยคำตอบ (Space)</button>
+            </div>
+          </div>
+
+          <div id="quiz-question-box" class="quiz-question-box"></div>
+          <div id="quiz-options-grid" class="quiz-options-grid"></div>
+          <div id="quiz-answer-panel" class="quiz-answer-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODE 3: SUMMARY ================= -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>1. เอกนาม (Monomial) และสัมประสิทธิ์</h3>
+          <p><strong>เอกนาม</strong> คือนิพจน์ที่เขียนในรูปการคูณของค่าคงตัวกับตัวแปรตั้งแต่หนึ่งตัวขึ้นไป โดยเลขชี้กำลังของตัวแปรแต่ละตัวเป็น <strong>ศูนย์หรือจำนวนเต็มบวก</strong></p>
+          <ul>
+            <li><strong>สัมประสิทธิ์ (Coefficient):</strong> ส่วนที่เป็นค่าคงตัว เช่น $ -7x^3y $ มีสัมประสิทธิ์เป็น $ -7 $</li>
+            <li><strong>ดีกรีของเอกนาม:</strong> ผลบวกของเลขชี้กำลังของตัวแปรทั้งหมด เช่น $ -7x^3y^2 $ มีดีกรี $ 3 + 2 = 5 $</li>
+            <li><strong>เอกนามคล้าย:</strong> ตัวแปรชุดเดียวกัน และเลขชี้กำลังของตัวแปรแต่ละตัวเท่ากัน เช่น $ 4x^2y $ คล้ายกับ $ -9x^2y $</li>
+          </ul>
+          <div class="callout-tip">
+            <strong>ระวัง!</strong> นิพจน์ที่มีตัวแปรเป็นตัวส่วนหรือเลขชี้กำลังติดลบ เช่น $ \frac{5}{x} = 5x^{-1} $ <strong>ไม่เป็นเอกนาม</strong>
+          </div>
+        </article>
+
+        <article class="summary-card accent-teal">
+          <h3>2. พหุนาม (Polynomial) และดีกรีพหุนาม</h3>
+          <p><strong>พหุนาม</strong> คือนิพจน์ที่อยู่ในรูปเอกนาม หรือการบวกกันของเอกนามตั้งแต่สองเอกนามขึ้นไป</p>
+          <ul>
+            <li><strong>พหุนามในรูปผลสำเร็จ:</strong> พหุนามที่ไม่มีพจน์คล้ายเหลืออยู่</li>
+            <li><strong>ดีกรีของพหุนาม:</strong> ดีกรีสูงสุดของพจน์ในพหุนามรูปผลสำเร็จ</li>
+            <li><strong>ตัวอย่าง:</strong> $ 3x^4 - 5x^2y^3 + 7 $ มีดีกรีแต่ละพจน์เป็น $ 4, 5, 0 $ ดังนั้นดีกรีพหุนามเท่ากับ <strong>$ 5 $</strong></li>
+          </ul>
+        </article>
+
+        <article class="summary-card accent-red">
+          <h3>3. การบวกและการลบพหุนาม</h3>
+          <p>หลักการสำคัญคือ <strong>จับกลุ่มเอกนามคล้ายแล้วนำสัมประสิทธิ์มาบวกหรือลบกัน</strong></p>
+          <ul>
+            <li><strong>การบวก:</strong> $(2x^2 + 3x - 1) + (x^2 - 5x + 4) = 3x^2 - 2x + 3$</li>
+            <li><strong>การลบ:</strong> $ P - Q = P + (-Q) $ ต้องเปลี่ยนเครื่องหมายของ <strong>ทุกพจน์</strong> ในพหุนามตัวลบเป็นตรงข้าม</li>
+          </ul>
+          <div class="callout-tip">
+            <strong>จุดหลอกยอดฮิต:</strong> $ -(x^2 - 3x + 2) = -x^2 + 3x - 2 $ อย่าลืมกระจายลบเข้าพจน์กลางและพจน์ท้าย!
+          </div>
+        </article>
+
+        <article class="summary-card accent-amber">
+          <h3>4. การคูณเอกนามกับพหุนาม และทวินาม (FOIL)</h3>
+          <p>ใช้ <strong>สมบัติการแจกแจง</strong> คูณกระจายเข้าทุกพจน์ (นำสัมประสิทธิ์คูณกัน และเลขชี้กำลังของตัวแปรเดียวกันบวกกัน $ x^m \cdot x^n = x^{m+n} $)</p>
+          <ul>
+            <li><strong>เอกนาม $\times$ พหุนาม:</strong> $ 2x(3x - 5) = 6x^2 - 10x $</li>
+            <li><strong>ทวินาม $\times$ ทวินาม (FOIL):</strong> $(ax+b)(cx+d) = acx^2 + (ad+bc)x + bd$</li>
+            <li><strong>สูตรลัดพบบ่อย:</strong> $(x+a)(x+b) = x^2 + (a+b)x + ab$</li>
+          </ul>
+        </article>
+
+        <article class="summary-card accent-purple">
+          <h3>5. การคูณพหุนามแบบแนวตั้ง</h3>
+          <p>เหมาะสำหรับพหุนามหลายพจน์ โดยตั้งพหุนามที่มีพจน์มากกว่าไว้ด้านบน แล้วคูณทีละพจน์จากด้านล่าง จากนั้นวางพจน์คล้ายให้ตรงคอลัมน์แล้วบวกลงมา</p>
+          <div style="overflow-x:auto;margin-top:8px;">
+            $$
+            \begin{array}{r}
+              2x^2 + 3x - 1 \\
+              \times \quad\quad\quad x + 2 \\
+              \hline
+              4x^2 + 6x - 2 \\
+              2x^3 + 3x^2 - x\phantom{ + 0} \\
+              \hline
+              2x^3 + 7x^2 + 5x - 2
+            \end{array}
+            $$
+          </div>
+        </article>
+
+        <article class="summary-card accent-green">
+          <h3>6. การหารพหุนามด้วยเอกนาม</h3>
+          <p>แยกหารพหุนามตัวตั้ง <strong>ทีละพจน์</strong> ด้วยเอกนามตัวหาร ($D \neq 0$):</p>
+          <p style="text-align:center;">$$\frac{A + B + C}{D} = \frac{A}{D} + \frac{B}{D} + \frac{C}{D}$$</p>
+          <ul>
+            <li>หารสัมประสิทธิ์ด้วยกัน และใช้สมบัติเลขยกกำลัง $ x^m \div x^n = x^{m-n} $</li>
+            <li><strong>ตัวอย่าง:</strong> $\frac{12x^3 - 8x^2 + 4x}{4x} = 3x^2 - 2x + 1$</li>
+            <li><strong>ตรวจคำตอบ:</strong> นำ <strong>ตัวหาร $\times$ ผลหาร</strong> ต้องได้เท่ากับ <strong>ตัวตั้ง</strong> เสมอ</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/polynomials-data.js"></script>
+  <script src="assets/chapters/polynomials.js"></script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="th" data-media="trig-functions" data-lesson="1" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 1: ฟังก์ชันตรีโกณมิติ | คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 — KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/trig-functions.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Sticky Top Classroom Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-brand">
+          <span class="chapter-badge">KRU DO MATH · คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 (สสวท. 2560)</span>
+          <span class="chapter-title">บทที่ 1: ฟังก์ชันตรีโกณมิติ</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary" role="tab" aria-selected="false">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" class="tool-btn" id="btn-theme" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button type="button" class="tool-btn" id="btn-pen" title="เปิดปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="panel-explore" class="mode-panel active">
+      <div class="sublab-bar" role="tablist" aria-label="ห้องทดลองย่อย">
+        <button type="button" class="sublab-btn active" data-lab="lab1">
+          <span class="sublab-num">1</span>
+          <span>
+            <span class="sublab-title">วงกลมหนึ่งหน่วยเชื่อมกราฟคลื่น</span>
+            <span class="sublab-sub">Unit Circle + Sine/Cosine/Tangent &amp; y = A sin(Bx+C)+D</span>
+          </span>
+        </button>
+        <button type="button" class="sublab-btn" data-lab="lab2">
+          <span class="sublab-num">2</span>
+          <span>
+            <span class="sublab-title">ฟังก์ชันผกผัน &amp; สูตรผลบวก/มุมสองเท่า</span>
+            <span class="sublab-sub">arcsin, arccos, arctan &amp; Identity Verifier</span>
+          </span>
+        </button>
+        <button type="button" class="sublab-btn" data-lab="lab3">
+          <span class="sublab-num">3</span>
+          <span>
+            <span class="sublab-title">กฎของไซน์และกฎของโคไซน์</span>
+            <span class="sublab-sub">Interactive Non-Right Triangle Solver (SSS / SAS / ASA)</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- ===== LAB 1: UNIT CIRCLE + WAVE SYNC ===== -->
+      <div id="lab1" class="lab-section active">
+        <div class="grid-lab1-top">
+          <!-- Visual Dual Stage -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                วงกลมหนึ่งหน่วยเชื่อมกราฟคลื่นแบบเรียลไทม์
+                <span class="badge badge-blue" id="lab1-quad-badge">จตุภาคที่ 1 (All +)</span>
+              </div>
+              <div class="flex-row">
+                <button type="button" class="pill-btn sin-on" id="toggle-sin">sin θ</button>
+                <button type="button" class="pill-btn cos-on" id="toggle-cos">cos θ</button>
+                <button type="button" class="pill-btn" id="toggle-tan">tan θ</button>
+                <button type="button" class="pill-btn" id="toggle-transform">แสดงคลื่นปรับรูป A,B,C,D</button>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <svg id="unit-wave-svg" class="stage-svg draggable" viewBox="0 0 920 400" aria-label="วงกลมหนึ่งหน่วยและกราฟคลื่นตรีโกณมิติ">
+                <!-- Rendered dynamically by JS -->
+              </svg>
+            </div>
+
+            <div class="flex-between" style="margin-top:0.75rem;">
+              <div class="flex-row">
+                <button type="button" class="btn-primary" id="btn-play-angle">▶ เล่นแอนิเมชัน</button>
+                <button type="button" class="btn-secondary" id="btn-angle-reset">รีเซ็ตมุม 30°</button>
+              </div>
+              <span class="muted-sm">ลากจุดสีน้ำเงินเข้ม $P(\cos\theta, \sin\theta)$ บนวงกลมได้โดยตรง</span>
+            </div>
+
+            <div class="control-row" style="margin-top:0.75rem;">
+              <div class="control-label">
+                <span>ปรับมุม $\theta$ (องศา / เรเดียน)</span>
+                <span class="control-val" id="angle-slider-label">30° (π/6 rad)</span>
+              </div>
+              <input type="range" id="angle-slider" min="-360" max="360" step="1" value="30" />
+            </div>
+
+            <div style="margin-top:0.4rem;">
+              <div class="muted-sm" style="margin-bottom:0.35rem;font-weight:600;">เลือกมุมพิเศษอย่างเร็ว:</div>
+              <div class="pill-group" id="special-angle-pills"></div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Readouts + Wave Transform Sliders -->
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.5rem;">
+                <div class="card-title">ค่าฟังก์ชันตรีโกณมิติ ณ มุม $\theta$</div>
+                <span class="badge badge-amber" id="lab1-angle-pill">30°</span>
+              </div>
+              <div class="callout" style="margin-bottom:0.65rem;" id="lab1-coord-readout">
+                $P(\cos\theta, \sin\theta) = \left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$
+              </div>
+              <div class="metrics-grid">
+                <div class="metric-box is-sin">
+                  <div class="metric-label">$\sin\theta$ (สีแดง)</div>
+                  <div class="metric-exact" id="val-sin-exact"></div>
+                  <div class="metric-dec" id="val-sin-dec">0.5000</div>
+                </div>
+                <div class="metric-box is-cos">
+                  <div class="metric-label">$\cos\theta$ (สีน้ำเงิน)</div>
+                  <div class="metric-exact" id="val-cos-exact"></div>
+                  <div class="metric-dec" id="val-cos-dec">0.8660</div>
+                </div>
+                <div class="metric-box is-tan">
+                  <div class="metric-label">$\tan\theta$ (สีเขียว)</div>
+                  <div class="metric-exact" id="val-tan-exact"></div>
+                  <div class="metric-dec" id="val-tan-dec">0.5774</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">$\csc\theta$</div>
+                  <div class="metric-exact" id="val-csc-exact"></div>
+                  <div class="metric-dec" id="val-csc-dec">2.0000</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">$\sec\theta$</div>
+                  <div class="metric-exact" id="val-sec-exact"></div>
+                  <div class="metric-dec" id="val-sec-dec">1.1547</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">$\cot\theta$</div>
+                  <div class="metric-exact" id="val-cot-exact"></div>
+                  <div class="metric-dec" id="val-cot-dec">1.7321</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wave Transformation Card -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.5rem;">
+                <div class="card-title">ปรับรูปกราฟคลื่น $y = A\sin(Bx + C) + D$</div>
+                <button type="button" class="pill-btn" id="btn-wave-reset">รีเซ็ตคลื่น</button>
+              </div>
+              <div class="callout" id="wave-eq-box" style="margin-bottom:0.65rem;text-align:center;">
+                $y = \sin(x)$
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <span>$A$ (แอมพลิจูด / การสะท้อนแกน X)</span>
+                  <span class="control-val" id="wave-a-val">1.00</span>
+                </div>
+                <input type="range" id="wave-a" min="-2.5" max="2.5" step="0.25" value="1" />
+              </div>
+              <div class="control-row">
+                <div class="control-label">
+                  <span>$B$ (ความถี่ / ปรับคาบ $T = \frac{2\pi}{|B|}$)</span>
+                  <span class="control-val" id="wave-b-val">1.0</span>
+                </div>
+                <input type="range" id="wave-b" min="0.5" max="4" step="0.5" value="1" />
+              </div>
+              <div class="control-row">
+                <div class="control-label">
+                  <span>$C$ (เลื่อนเฟสในหน่วย $\frac{\pi}{4}$)</span>
+                  <span class="control-val" id="wave-c-val">0</span>
+                </div>
+                <input type="range" id="wave-c" min="-8" max="8" step="1" value="0" />
+              </div>
+              <div class="control-row">
+                <div class="control-label">
+                  <span>$D$ (เลื่อนขึ้น-ลงตามแกน Y)</span>
+                  <span class="control-val" id="wave-d-val">0.00</span>
+                </div>
+                <input type="range" id="wave-d" min="-1.5" max="1.5" step="0.25" value="0" />
+              </div>
+
+              <div class="metrics-grid" style="margin-top:0.5rem;">
+                <div class="metric-box">
+                  <div class="metric-label">แอมพลิจูด $|A|$</div>
+                  <div class="metric-exact" id="wave-amp-out">1</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">คาบ $T = \frac{2\pi}{|B|}$</div>
+                  <div class="metric-exact" id="wave-period-out"></div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">เรนจ์ของฟังก์ชัน</div>
+                  <div class="metric-exact" id="wave-range-out">[-1, 1]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAB 2: INVERSE TRIG & IDENTITIES ===== -->
+      <div id="lab2" class="lab-section">
+        <div class="grid-2">
+          <!-- Part A: Inverse Trig -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">ฟังก์ชันตรีโกณมิติผกผัน (Inverse Trig)</div>
+              <div class="pill-group" id="inv-fn-pills">
+                <button type="button" class="pill-btn active" data-inv="asin">$\arcsin x$</button>
+                <button type="button" class="pill-btn" data-inv="acos">$\arccos x$</button>
+                <button type="button" class="pill-btn" data-inv="atan">$\arctan x$</button>
+              </div>
+            </div>
+
+            <div class="callout" id="inv-domain-range" style="margin-bottom:0.75rem;">
+              โดเมน $[-1, 1]$ · เรนจ์ถูกจำกัดในช่วง $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ (จตุภาค 1 และ 4)
+            </div>
+
+            <div class="stage-box">
+              <svg id="inv-svg" class="stage-svg" viewBox="0 0 560 320" aria-label="กราฟฟังก์ชันตรีโกณมิติผกผัน"></svg>
+            </div>
+
+            <div class="control-row" style="margin-top:0.75rem;">
+              <div class="control-label">
+                <span>เลือกค่าอินพุต $x$</span>
+                <span class="control-val" id="inv-x-label">0.50</span>
+              </div>
+              <input type="range" id="inv-x-slider" min="-1" max="1" step="0.01" value="0.5" />
+            </div>
+
+            <div class="pill-group" id="inv-preset-pills" style="margin-bottom:0.75rem;"></div>
+
+            <div class="callout callout-success" id="inv-result-box">
+              $\arcsin\left(\frac{1}{2}\right) = \frac{\pi}{6} \text{ rad} = 30^\circ$
+            </div>
+          </div>
+
+          <!-- Part B: Identity Verifier -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">เครื่องตรวจสอบสูตรผลบวก-ผลต่าง และมุมสองเท่า</div>
+              <span class="badge badge-green">เทียบค่าสดๆ</span>
+            </div>
+
+            <div class="pill-group" id="id-formula-pills" style="margin-bottom:0.8rem;">
+              <button type="button" class="pill-btn active" data-id="sin_add">$\sin(A+B)$</button>
+              <button type="button" class="pill-btn" data-id="sin_sub">$\sin(A-B)$</button>
+              <button type="button" class="pill-btn" data-id="cos_add">$\cos(A+B)$</button>
+              <button type="button" class="pill-btn" data-id="cos_sub">$\cos(A-B)$</button>
+              <button type="button" class="pill-btn" data-id="sin_2a">$\sin 2A$</button>
+              <button type="button" class="pill-btn" data-id="cos_2a">$\cos 2A$</button>
+            </div>
+
+            <div class="callout" id="id-formula-display" style="text-align:center;font-size:1.05rem;margin-bottom:0.75rem;">
+              $\sin(A+B) = \sin A\cos B + \cos A\sin B$
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>มุม $A$</span>
+                <span class="control-val" id="id-a-label">45°</span>
+              </div>
+              <input type="range" id="id-a-slider" min="-180" max="360" step="5" value="45" />
+              <div class="pill-group" id="id-a-presets" style="margin-top:0.25rem;"></div>
+            </div>
+
+            <div class="control-row" id="id-b-wrap">
+              <div class="control-label">
+                <span>มุม $B$</span>
+                <span class="control-val" id="id-b-label">30°</span>
+              </div>
+              <input type="range" id="id-b-slider" min="-180" max="360" step="5" value="30" />
+              <div class="pill-group" id="id-b-presets" style="margin-top:0.25rem;"></div>
+            </div>
+
+            <div class="verify-grid">
+              <div class="verify-side">
+                <div class="verify-side-title">ฝั่งซ้าย (LHS) — คำนวณโดยตรง</div>
+                <div id="id-lhs-expr"></div>
+                <div class="verify-num" id="id-lhs-val">0.965926</div>
+              </div>
+              <div class="verify-side">
+                <div class="verify-side-title">ฝั่งขวา (RHS) — แทนค่าตามสูตร</div>
+                <div id="id-rhs-expr"></div>
+                <div class="verify-num" id="id-rhs-val">0.965926</div>
+              </div>
+            </div>
+
+            <div id="id-extra-cos2a" class="callout" style="margin-top:0.7rem;display:none;"></div>
+
+            <div class="callout callout-success" style="margin-top:0.7rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+              <strong>ผลต่าง $|\text{LHS} - \text{RHS}|$</strong>
+              <span id="id-diff-badge">0.000000 ✓ เอกลักษณ์เป็นจริงทุกมุม</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAB 3: LAW OF SINES & COSINES ===== -->
+      <div id="lab3" class="lab-section">
+        <div class="grid-lab3">
+          <!-- Interactive SVG Triangle -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                สามเหลี่ยมไม่มุมฉากแบบโต้ตอบ
+                <span class="badge badge-violet" id="tri-type-badge">สามเหลี่ยมมุมแหลม</span>
+              </div>
+              <div class="pill-group" id="tri-mode-pills">
+                <button type="button" class="pill-btn active" data-trimode="sss">SSS (ด้าน-ด้าน-ด้าน)</button>
+                <button type="button" class="pill-btn" data-trimode="sas">SAS (ด้าน-มุม-ด้าน)</button>
+                <button type="button" class="pill-btn" data-trimode="asa">ASA (มุม-ด้าน-มุม)</button>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <svg id="tri-svg" class="stage-svg" viewBox="0 0 600 380" aria-label="รูปสามเหลี่ยมกฎของไซน์และกฎของโคไซน์"></svg>
+            </div>
+
+            <div id="tri-warning" class="callout callout-danger" style="margin-top:0.75rem;display:none;">
+              ความยาวด้านทั้งสามไม่เป็นไปตามอสมการสามเหลี่ยม ($a+b>c$) กรุณาปรับค่าด้านให้เหมาะสม
+            </div>
+
+            <div class="metrics-grid" style="margin-top:0.75rem;">
+              <div class="metric-box is-sin">
+                <div class="metric-label">ด้าน $a$ / มุม $A$</div>
+                <div class="metric-exact" id="tri-out-a">a = 7.0, A = 53.1°</div>
+              </div>
+              <div class="metric-box is-cos">
+                <div class="metric-label">ด้าน $b$ / มุม $B$</div>
+                <div class="metric-exact" id="tri-out-b">b = 8.0, B = 64.6°</div>
+              </div>
+              <div class="metric-box is-tan">
+                <div class="metric-label">ด้าน $c$ / มุม $C$</div>
+                <div class="metric-exact" id="tri-out-c">c = 7.8, C = 62.3°</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Inputs & Formulas -->
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.5rem;">
+                <div class="card-title">ปรับค่าพารามิเตอร์ของสามเหลี่ยม</div>
+                <button type="button" class="pill-btn" id="btn-tri-preset-right">ตัวอย่าง 3-4-5</button>
+              </div>
+
+              <div id="tri-controls-sss">
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $a$ (ตรงข้ามมุม $A$)</span><span class="control-val" id="tri-sss-a-val">7.0</span></div>
+                  <input type="range" id="tri-sss-a" min="2" max="15" step="0.5" value="7" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $b$ (ตรงข้ามมุม $B$)</span><span class="control-val" id="tri-sss-b-val">8.0</span></div>
+                  <input type="range" id="tri-sss-b" min="2" max="15" step="0.5" value="8" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $c$ (ตรงข้ามมุม $C$)</span><span class="control-val" id="tri-sss-c-val">9.0</span></div>
+                  <input type="range" id="tri-sss-c" min="2" max="15" step="0.5" value="9" />
+                </div>
+              </div>
+
+              <div id="tri-controls-sas" style="display:none;">
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $a$</span><span class="control-val" id="tri-sas-a-val">7.0</span></div>
+                  <input type="range" id="tri-sas-a" min="2" max="15" step="0.5" value="7" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $b$</span><span class="control-val" id="tri-sas-b-val">9.0</span></div>
+                  <input type="range" id="tri-sas-b" min="2" max="15" step="0.5" value="9" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>มุม $C$ (มุมในระหว่าง $a$ และ $b$)</span><span class="control-val" id="tri-sas-C-val">60°</span></div>
+                  <input type="range" id="tri-sas-C" min="15" max="155" step="1" value="60" />
+                </div>
+              </div>
+
+              <div id="tri-controls-asa" style="display:none;">
+                <div class="control-row">
+                  <div class="control-label"><span>มุม $A$</span><span class="control-val" id="tri-asa-A-val">50°</span></div>
+                  <input type="range" id="tri-asa-A" min="15" max="120" step="1" value="50" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>มุม $B$</span><span class="control-val" id="tri-asa-B-val">65°</span></div>
+                  <input type="range" id="tri-asa-B" min="15" max="120" step="1" value="65" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label"><span>ด้าน $c$ (ด้านระหว่างมุม $A$ และ $B$)</span><span class="control-val" id="tri-asa-c-val">10.0</span></div>
+                  <input type="range" id="tri-asa-c" min="2" max="15" step="0.5" value="10" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:0.5rem;">การคำนวณด้วยกฎของไซน์และกฎของโคไซน์</div>
+              <div class="callout" id="tri-law-sines" style="margin-bottom:0.6rem;"></div>
+              <div class="callout" id="tri-law-cosines" style="margin-bottom:0.6rem;"></div>
+              <div class="callout callout-success" id="tri-area-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="panel-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              โหมดทายคำตอบหน้าชั้นเรียน (Classroom Quiz)
+              <span class="badge badge-blue" id="quiz-progress-badge">ข้อ 1 / 15</span>
+            </div>
+            <div class="flex-row">
+              <span class="badge badge-green" id="quiz-score-badge">ตอบถูก 0 / 0</span>
+              <button type="button" class="pill-btn" id="btn-quiz-reset-score">ล้างคะแนน</button>
+            </div>
+          </div>
+
+          <div class="pill-group" id="quiz-cat-pills" style="margin-bottom:0.75rem;">
+            <button type="button" class="pill-btn active" data-cat="all">ทั้งหมด</button>
+            <button type="button" class="pill-btn" data-cat="unit">มุมเรเดียน/วงกลมหนึ่งหน่วย</button>
+            <button type="button" class="pill-btn" data-cat="wave">แอมพลิจูดและคาบ</button>
+            <button type="button" class="pill-btn" data-cat="inverse">ฟังก์ชันผกผัน</button>
+            <button type="button" class="pill-btn" data-cat="equation">สมการตรีโกณมิติ</button>
+            <button type="button" class="pill-btn" data-cat="triangle">กฎไซน์และโคไซน์</button>
+          </div>
+
+          <div class="flex-between">
+            <span class="badge badge-amber" id="quiz-topic-tag">มุมเรเดียน</span>
+            <span class="muted-sm">คีย์ลัดหน้าชั้น: กด <span class="kbd">Space</span> ซ่อน/เฉลยคำตอบ · กด <span class="kbd">R</span> สุ่มข้อใหม่</span>
+          </div>
+
+          <div class="quiz-question-box" id="quiz-question-text"></div>
+
+          <div class="quiz-choices" id="quiz-choices-wrap"></div>
+
+          <div class="flex-between">
+            <div class="flex-row">
+              <button type="button" class="btn-secondary" id="btn-quiz-prev">&larr; ข้อก่อนหน้า</button>
+              <button type="button" class="btn-secondary" id="btn-quiz-next">ข้อถัดไป &rarr;</button>
+              <button type="button" class="btn-secondary" id="btn-quiz-random">🎲 สุ่มข้อใหม่ (R)</button>
+            </div>
+            <button type="button" class="btn-primary" id="btn-quiz-reveal">👁️ เฉลยคำตอบ (Space)</button>
+          </div>
+
+          <div class="solution-box" id="quiz-solution-box">
+            <div style="font-weight:700;margin-bottom:0.35rem;color:var(--success-text);" id="quiz-answer-line"></div>
+            <div id="quiz-solution-steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOFS ==================== -->
+    <section id="panel-summary" class="mode-panel">
+      <div class="summary-grid">
+        <!-- Card 1: Special Angles & ASTC -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. ตารางมุมพิเศษและกฎเครื่องหมาย 4 จตุภาค (ASTC)</div>
+            <span class="badge badge-blue">พื้นฐานสำคัญ</span>
+          </div>
+          <div class="table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>มุม $\theta$</th>
+                  <th>$0$ ($0^\circ$)</th>
+                  <th>$\frac{\pi}{6}$ ($30^\circ$)</th>
+                  <th>$\frac{\pi}{4}$ ($45^\circ$)</th>
+                  <th>$\frac{\pi}{3}$ ($60^\circ$)</th>
+                  <th>$\frac{\pi}{2}$ ($90^\circ$)</th>
+                  <th>$\pi$ ($180^\circ$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>$\sin\theta$</strong></td>
+                  <td>$0$</td>
+                  <td>$\frac{1}{2}$</td>
+                  <td>$\frac{\sqrt{2}}{2}$</td>
+                  <td>$\frac{\sqrt{3}}{2}$</td>
+                  <td>$1$</td>
+                  <td>$0$</td>
+                </tr>
+                <tr>
+                  <td><strong>$\cos\theta$</strong></td>
+                  <td>$1$</td>
+                  <td>$\frac{\sqrt{3}}{2}$</td>
+                  <td>$\frac{\sqrt{2}}{2}$</td>
+                  <td>$\frac{1}{2}$</td>
+                  <td>$0$</td>
+                  <td>$-1$</td>
+                </tr>
+                <tr>
+                  <td><strong>$\tan\theta$</strong></td>
+                  <td>$0$</td>
+                  <td>$\frac{\sqrt{3}}{3}$</td>
+                  <td>$1$</td>
+                  <td>$\sqrt{3}$</td>
+                  <td>ไม่นิยาม</td>
+                  <td>$0$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="metrics-grid" style="margin-top:0.75rem;grid-template-columns:repeat(2,minmax(0,1fr));">
+            <div class="metric-box is-sin">
+              <div class="metric-label">จตุภาคที่ 2 (S : $\frac{\pi}{2} &lt; \theta &lt; \pi$)</div>
+              <div class="muted-sm"><strong>$\sin, \csc$ เป็นบวก</strong> · ที่เหลือลบ</div>
+            </div>
+            <div class="metric-box is-tan">
+              <div class="metric-label">จตุภาคที่ 1 (A : $0 &lt; \theta &lt; \frac{\pi}{2}$)</div>
+              <div class="muted-sm"><strong>All เป็นบวกทั้งหมด</strong></div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">จตุภาคที่ 3 (T : $\pi &lt; \theta &lt; \frac{3\pi}{2}$)</div>
+              <div class="muted-sm"><strong>$\tan, \cot$ เป็นบวก</strong> · ที่เหลือลบ</div>
+            </div>
+            <div class="metric-box is-cos">
+              <div class="metric-label">จตุภาคที่ 4 (C : $\frac{3\pi}{2} &lt; \theta &lt; 2\pi$)</div>
+              <div class="muted-sm"><strong>$\cos, \sec$ เป็นบวก</strong> · ที่เหลือลบ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Fundamental Identities -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. เอกลักษณ์พื้นฐานและมุมติดลบ</div>
+            <span class="badge badge-green">ใช้บ่อยในการพิสูจน์</span>
+          </div>
+          <ul class="formula-list">
+            <li><strong>เอกลักษณ์พีทาโกรัส:</strong><br />$\sin^2\theta + \cos^2\theta = 1$, &nbsp; $1 + \tan^2\theta = \sec^2\theta$, &nbsp; $1 + \cot^2\theta = \csc^2\theta$</li>
+            <li><strong>ความสัมพันธ์ส่วนกลับและอัตราส่วน:</strong><br />$\tan\theta = \frac{\sin\theta}{\cos\theta}$, &nbsp; $\cot\theta = \frac{\cos\theta}{\sin\theta}$, &nbsp; $\csc\theta = \frac{1}{\sin\theta}$, &nbsp; $\sec\theta = \frac{1}{\cos\theta}$</li>
+            <li><strong>มุมติดลบ (ฟังก์ชันคู่/คี่):</strong><br />$\sin(-\theta) = -\sin\theta$, &nbsp; $\cos(-\theta) = \cos\theta$, &nbsp; $\tan(-\theta) = -\tan\theta$</li>
+            <li><strong>Co-function:</strong><br />$\sin\left(\frac{\pi}{2}-\theta\right) = \cos\theta$, &nbsp; $\cos\left(\frac{\pi}{2}-\theta\right) = \sin\theta$</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Sum & Difference -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">3. สูตรผลบวกและผลต่างของมุม</div>
+            <span class="badge badge-amber">Sum &amp; Difference</span>
+          </div>
+          <ul class="formula-list">
+            <li>$\sin(A + B) = \sin A\cos B + \cos A\sin B$</li>
+            <li>$\sin(A - B) = \sin A\cos B - \cos A\sin B$</li>
+            <li>$\cos(A + B) = \cos A\cos B - \sin A\sin B$</li>
+            <li>$\cos(A - B) = \cos A\cos B + \sin A\sin B$</li>
+            <li>$\tan(A \pm B) = \dfrac{\tan A \pm \tan B}{1 \mp \tan A\tan B}$</li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Double & Half Angle -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">4. สูตรมุมสองเท่า และมุมครึ่งหนึ่ง</div>
+            <span class="badge badge-violet">Double &amp; Half Angle</span>
+          </div>
+          <ul class="formula-list">
+            <li>$\sin 2A = 2\sin A\cos A$</li>
+            <li>$\cos 2A = \cos^2 A - \sin^2 A = 2\cos^2 A - 1 = 1 - 2\sin^2 A$</li>
+            <li>$\tan 2A = \dfrac{2\tan A}{1 - \tan^2 A}$</li>
+            <li>$\sin\dfrac{A}{2} = \pm\sqrt{\dfrac{1 - \cos A}{2}}, \quad \cos\dfrac{A}{2} = \pm\sqrt{\dfrac{1 + \cos A}{2}}$</li>
+          </ul>
+        </div>
+
+        <!-- Card 5: Inverse Trig -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">5. ฟังก์ชันตรีโกณมิติผกผัน (Inverse Functions)</div>
+            <span class="badge badge-red">ระวังช่วงเรนจ์!</span>
+          </div>
+          <div class="table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>ฟังก์ชัน</th>
+                  <th>โดเมน ($x$)</th>
+                  <th>เรนจ์ ($y$)</th>
+                  <th>จตุภาคที่อนุญาต</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$y = \arcsin x$</td>
+                  <td>$[-1, 1]$</td>
+                  <td>$\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$</td>
+                  <td>Q1 (+), Q4 (−)</td>
+                </tr>
+                <tr>
+                  <td>$y = \arccos x$</td>
+                  <td>$[-1, 1]$</td>
+                  <td>$[0, \pi]$</td>
+                  <td>Q1 (+), Q2 (−)</td>
+                </tr>
+                <tr>
+                  <td>$y = \arctan x$</td>
+                  <td>$(-\infty, \infty)$</td>
+                  <td>$\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$</td>
+                  <td>Q1 (+), Q4 (−)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-warn" style="margin-top:0.65rem;">
+            <strong>จุดที่นักเรียนมักพลาด:</strong> $\arcsin\left(\sin\frac{5\pi}{6}\right) \neq \frac{5\pi}{6}$ แต่เท่ากับ $\frac{\pi}{6}$ เพราะคำตอบของ $\arcsin$ ต้องอยู่ในช่วง $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ เท่านั้น
+          </div>
+        </div>
+
+        <!-- Card 6: Law of Sines & Cosines + Proof Idea -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">6. กฎของไซน์ กฎของโคไซน์ และแนวคิดการพิสูจน์</div>
+            <span class="badge badge-blue">การประยุกต์สามเหลี่ยม</span>
+          </div>
+          <ul class="formula-list">
+            <li><strong>กฎของไซน์:</strong> $\dfrac{\sin A}{a} = \dfrac{\sin B}{b} = \dfrac{\sin C}{c}$ (ใช้เมื่อทราบคู่ด้าน-มุมตรงข้าม เช่น ASA, AAS, SSA)</li>
+            <li><strong>กฎของโคไซน์:</strong> $c^2 = a^2 + b^2 - 2ab\cos C$ (ใช้เมื่อทราบ SSS หรือ SAS)</li>
+            <li><strong>พื้นที่สามเหลี่ยม:</strong> $\Delta = \frac{1}{2}ab\sin C = \frac{1}{2}bc\sin A = \frac{1}{2}ca\sin B$</li>
+            <li><strong>แนวคิดการพิสูจน์ย่อ:</strong> ลากส่วนสูง $h$ จากจุดยอด $C$ ตั้งฉากฐาน $c$ จะได้ $h = b\sin A = a\sin B \Rightarrow \frac{\sin A}{a} = \frac{\sin B}{b}$ และจากพีทาโกรัส $a^2 = h^2 + (c - b\cos A)^2 = b^2 + c^2 - 2bc\cos A$</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Whiteboard Drawing Overlay -->
+  <canvas id="draw-canvas"></canvas>
+  <div class="pen-dock" id="pen-dock" role="toolbar" aria-label="เครื่องมือปากกาวาดหน้าจอ">
+    <button type="button" class="pen-swatch active" data-color="#DC2626" style="background:#DC2626;" title="สีแดง"></button>
+    <button type="button" class="pen-swatch" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="pen-swatch" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button type="button" class="pen-swatch" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button type="button" class="pill-btn" id="pen-undo">ย้อนกลับ</button>
+    <button type="button" class="pill-btn" id="pen-clear">ล้างกระดาน</button>
+    <button type="button" class="pill-btn" id="pen-close">ปิดปากกา</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/trig-functions-data.js"></script>
+  <script src="assets/chapters/trig-functions.js"></script>
+</body>
+</html>

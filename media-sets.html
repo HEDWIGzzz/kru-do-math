@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th" data-media="sets" data-lesson="1" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 1: เซต | คณิตศาสตร์เพิ่มเติม ม.4 เล่ม 1 — KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/sets.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Drawing Overlay -->
+  <canvas id="drawCanvas" aria-label="กระดานปากกาวาดบนหน้าจอ"></canvas>
+  <div id="penDock" class="pen-dock" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="color-dot active" data-color="#EF4444" style="background:#EF4444" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#10B981" style="background:#10B981" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B" title="สีส้ม"></button>
+    <button type="button" id="penWidthBtn" class="tool-btn" style="height:30px;font-size:0.78rem" title="เปลี่ยนขนาดเส้น">เส้นกลาง</button>
+    <button type="button" id="penUndoBtn" class="tool-btn" style="height:30px;font-size:0.78rem">ย้อนกลับ</button>
+    <button type="button" id="penClearBtn" class="tool-btn" style="height:30px;font-size:0.78rem">ล้างเส้น</button>
+    <button type="button" id="penCloseBtn" class="btn-primary" style="padding:0.32rem 0.72rem;font-size:0.82rem;border-radius:999px">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Classroom Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-badge">
+          <span class="brand-tag">KRU DO MATH</span>
+          <span>ม.4 เพิ่มเติม เล่ม 1 • บทที่ 1: เซต</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-tab="explore" role="tab" aria-selected="true">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-tab="quiz" role="tab" aria-selected="false">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-tab="reference" role="tab" aria-selected="false">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" id="fontScaleBtn" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับจอทีวีหลังห้อง">A+</button>
+        <button type="button" id="penToggleBtn" class="tool-btn" title="ปากกาวาดบนหน้าจอ">✎ ปากกา</button>
+        <button type="button" id="themeToggleBtn" class="tool-btn" title="สลับโหมดสว่าง / โหมดมืด">🌙</button>
+        <button type="button" id="fullscreenBtn" class="tool-btn" title="แสดงเต็มจอ (Fullscreen)" aria-label="แสดงเต็มจอ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="tab-explore" class="mode-section active">
+      <div class="grid-lab">
+        <!-- Left: Interactive Venn Diagram -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ห้องทดลองแผนภาพเวนน์และการดำเนินการของเซต</h2>
+              <p class="card-sub">คลิกพื้นที่บนแผนภาพเพื่อระบายสี หรือเลือกตัวดำเนินการด้านล่าง</p>
+            </div>
+            <div class="pill-group" role="group" aria-label="เลือกรูปแบบแผนภาพเวนน์">
+              <button type="button" class="pill-btn active" data-venn-mode="2">2 เซต (A, B)</button>
+              <button type="button" class="pill-btn" data-venn-mode="3">3 เซต (A, B, C)</button>
+              <button type="button" class="pill-btn" data-venn-mode="demorgan">พิสูจน์เดอมอร์แกน</button>
+            </div>
+          </div>
+
+          <!-- Standard 2-Set / 3-Set Venn View -->
+          <div id="standardVennWrap">
+            <div class="venn-stage">
+              <svg id="vennSvg" class="venn-svg" viewBox="0 0 460 310" role="img" aria-label="แผนภาพเวนน์แบบโต้ตอบ"></svg>
+              <div style="font-size:0.83rem;color:var(--muted);text-align:center;">
+                เคล็ดลับ: คลิกแต่ละพื้นที่ย่อยเพื่อสลับสี หรือกดปุ่มดำเนินการด้านล่างเพื่อดูพื้นที่และสมาชิกทันที
+              </div>
+            </div>
+
+            <div id="opButtons" class="op-grid"></div>
+          </div>
+
+          <!-- De Morgan Side-by-Side Proof View -->
+          <div id="demorganWrap" style="display:none;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-dm-law="1">กฎข้อ 1: $(A \cup B)' = A' \cap B'$</button>
+                <button type="button" class="pill-btn" data-dm-law="2">กฎข้อ 2: $(A \cap B)' = A' \cup B'$</button>
+              </div>
+              <div style="display:flex;gap:0.35rem;">
+                <button type="button" id="dmStepBtn" class="btn-secondary" style="padding:0.35rem 0.72rem;font-size:0.84rem;">ขั้นถัดไป</button>
+                <button type="button" id="dmResetBtn" class="btn-secondary" style="padding:0.35rem 0.72rem;font-size:0.84rem;">เริ่มใหม่</button>
+              </div>
+            </div>
+
+            <div class="demorgan-grid">
+              <div class="demorgan-box">
+                <div id="dmLeftTitle" style="font-weight:700;font-size:1rem;"></div>
+                <svg id="dmLeftSvg" class="venn-svg" viewBox="0 0 460 300"></svg>
+                <div id="dmLeftRoster" style="font-size:0.88rem;color:var(--muted);text-align:center;"></div>
+              </div>
+              <div class="demorgan-box">
+                <div id="dmRightTitle" style="font-weight:700;font-size:1rem;"></div>
+                <svg id="dmRightSvg" class="venn-svg" viewBox="0 0 460 300"></svg>
+                <div id="dmRightRoster" style="font-size:0.88rem;color:var(--muted);text-align:center;"></div>
+              </div>
+            </div>
+
+            <div id="dmProofBanner" class="demorgan-proof-banner" style="margin-top:0.75rem;"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live Results & Set Member Editor -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">ผลลัพธ์และสมาชิกของเซต</h2>
+            <select id="presetSelect" class="select-input" style="width:auto;min-width:190px;" aria-label="เลือกชุดข้อมูลตัวอย่าง">
+              <option value="default">ชุดมาตรฐาน (1 ถึง 10)</option>
+              <option value="prime_even">จำนวนคู่ / จำนวนเฉพาะ</option>
+              <option value="disjoint">เซตไม่มีสมาชิกร่วม (Disjoint)</option>
+              <option value="subset">สับเซต (B ⊂ A)</option>
+            </select>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-expr-row">
+              <div id="activeExprMath" style="font-size:1.12rem;font-weight:700;"></div>
+              <span id="activeCountBadge" class="result-badge"></span>
+            </div>
+            <div id="activeRosterMath" class="result-roster"></div>
+            <div id="cardinalityStats" class="card-stat-row"></div>
+          </div>
+
+          <div style="margin-bottom:0.65rem;font-weight:700;font-size:0.95rem;">
+            ปรับสมาชิกของเซต (คั่นด้วยเครื่องหมายจุลภาค ,)
+          </div>
+          <div class="input-row">
+            <label class="input-label" for="inputU"><span class="dot" style="background:var(--venn-stroke)"></span>$\mathcal{U} =$</label>
+            <input id="inputU" type="text" class="text-input" value="1, 2, 3, 4, 5, 6, 7, 8, 9, 10" />
+          </div>
+          <div class="input-row">
+            <label class="input-label" for="inputA"><span class="dot" style="background:var(--set-a)"></span>$A =$</label>
+            <input id="inputA" type="text" class="text-input" value="1, 2, 3, 4, 5" />
+          </div>
+          <div class="input-row">
+            <label class="input-label" for="inputB"><span class="dot" style="background:var(--set-b)"></span>$B =$</label>
+            <input id="inputB" type="text" class="text-input" value="4, 5, 6, 7" />
+          </div>
+          <div class="input-row" id="inputCRow" style="display:none;">
+            <label class="input-label" for="inputC"><span class="dot" style="background:var(--set-c)"></span>$C =$</label>
+            <input id="inputC" type="text" class="text-input" value="2, 5, 7, 8" />
+          </div>
+          <p id="setSyncNote" style="font-size:0.8rem;color:var(--muted);margin-top:0.35rem;">
+            ระบบจะรวมสมาชิกของ $A, B, C$ เข้าในเอกภพสัมพัทธ์ $\mathcal{U}$ โดยอัตโนมัติหากยังไม่มีใน $\mathcal{U}$
+          </p>
+
+          <div id="inclusionCheckBox" class="formula-block" style="margin-top:0.85rem;margin-bottom:0;"></div>
+        </div>
+      </div>
+
+      <!-- Power Set & Subset Explorer -->
+      <div class="card powerset-section">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">สำรวจสับเซตและเพาเวอร์เซต — $P(A)$</h2>
+            <p class="card-sub">เลือกจำนวนสมาชิก $n(A) = 0 \dots 4$ เพื่อดูสับเซตทั้งหมด สับเซตแท้ และสูตร $n(P(A)) = 2^n$</p>
+          </div>
+          <div class="n-selector" role="group" aria-label="เลือกจำนวนสมาชิก n">
+            <button type="button" class="n-btn" data-n="0">n = 0</button>
+            <button type="button" class="n-btn" data-n="1">n = 1</button>
+            <button type="button" class="n-btn" data-n="2">n = 2</button>
+            <button type="button" class="n-btn active" data-n="3">n = 3</button>
+            <button type="button" class="n-btn" data-n="4">n = 4</button>
+          </div>
+        </div>
+
+        <div id="powersetSummary" class="powerset-summary"></div>
+        <div id="powersetGroups" class="subset-groups"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="tab-quiz" class="mode-section">
+      <div class="card">
+        <div class="quiz-topbar">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+            <h2 class="card-title">โจทย์ปัญหาเซตหน้าชั้นเรียน</h2>
+            <div class="pill-group" role="group" aria-label="กรองประเภทโจทย์">
+              <button type="button" class="pill-btn active" data-quiz-filter="all">ทั้งหมด</button>
+              <button type="button" class="pill-btn" data-quiz-filter="2">2 เซต</button>
+              <button type="button" class="pill-btn" data-quiz-filter="3">3 เซต</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+            <button type="button" id="quizRandomBtn" class="btn-secondary">🎲 สุ่มโจทย์ใหม่ <span class="kbd">R</span></button>
+            <button type="button" id="quizToggleAnsBtn" class="btn-primary">👁️ เฉลยคำตอบ <span class="kbd" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35);">Space</span></button>
+          </div>
+        </div>
+
+        <div class="grid-lab">
+          <!-- Left: Problem Statement & Sub-questions -->
+          <div>
+            <div id="quizStatementBox" class="quiz-statement"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+              <span style="font-weight:700;font-size:0.96rem;">คำถามชวนคิดหน้าชั้นเรียน</span>
+              <span id="quizStatusLabel" style="font-size:0.84rem;color:var(--muted);">สถานะ: ซ่อนคำตอบ</span>
+            </div>
+            <div id="quizQaList" class="quiz-qa-list"></div>
+          </div>
+
+          <!-- Right: Step-by-Step Venn Fill -->
+          <div>
+            <div class="venn-stage">
+              <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <span style="font-weight:700;font-size:0.92rem;">เติมตัวเลขในแผนภาพเวนน์ทีละขั้น (จากวงในสุด)</span>
+                <span id="quizStepCounter" class="result-badge">ขั้นที่ 0 / 4</span>
+              </div>
+              <svg id="quizVennSvg" class="venn-svg" viewBox="0 0 460 310" role="img" aria-label="แผนภาพเวนน์เฉลยโจทย์ปัญหา"></svg>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;width:100%;">
+                <button type="button" id="quizStepPrevBtn" class="btn-secondary">← ขั้นก่อนหน้า</button>
+                <button type="button" id="quizStepNextBtn" class="btn-primary">ขั้นถัดไป →</button>
+                <button type="button" id="quizStepAllBtn" class="btn-secondary">แสดงครบทุกช่อง</button>
+                <button type="button" id="quizStepResetBtn" class="btn-secondary">ล้างแผนภาพ</button>
+              </div>
+            </div>
+            <div id="quizStepExplain" class="step-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: REFERENCE ==================== -->
+    <section id="tab-reference" class="mode-section">
+      <div class="ref-grid">
+        <!-- Card 1: Core Symbols -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. สัญลักษณ์พื้นฐานของเซต (สสวท.)</h2>
+          </div>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">สัญลักษณ์</th>
+                <th style="width:42%;">ความหมาย</th>
+                <th>ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\in \,,\, \notin$</td>
+                <td>เป็นสมาชิก / ไม่เป็นสมาชิก</td>
+                <td>$2 \in \{1, 2, 3\}$ , $5 \notin \{1, 2, 3\}$</td>
+              </tr>
+              <tr>
+                <td>$\subset \,,\, \not\subset$</td>
+                <td>เป็นสับเซต / ไม่เป็นสับเซต</td>
+                <td>$\{1, 2\} \subset \{1, 2, 3\}$</td>
+              </tr>
+              <tr>
+                <td>$\emptyset$ หรือ $\{\}$</td>
+                <td>เซตว่าง (ไม่มีสมาชิก)</td>
+                <td>$n(\emptyset) = 0$ และ $\emptyset \subset A$ เสมอ</td>
+              </tr>
+              <tr>
+                <td>$\mathcal{U}$</td>
+                <td>เอกภพสัมพัทธ์ (ขอบเขตที่พิจารณา)</td>
+                <td>$A \subset \mathcal{U}$ และ $A \cup A' = \mathcal{U}$</td>
+              </tr>
+              <tr>
+                <td>$P(A)$</td>
+                <td>เพาเวอร์เซต (เซตของสับเซตทั้งหมดของ $A$)</td>
+                <td>$n(P(A)) = 2^{n(A)}$</td>
+              </tr>
+              <tr>
+                <td>$n(A)$</td>
+                <td>จำนวนสมาชิกของเซตจำกัด $A$</td>
+                <td>$A = \{a, b, c\} \Rightarrow n(A) = 3$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Card 2: Set Operations -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. นิยามการดำเนินการของเซต</h2>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">ยูเนียน (Union) — รวมสมาชิกทั้งหมด</div>
+            $$A \cup B = \{x \in \mathcal{U} \mid x \in A \text{ หรือ } x \in B\}$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">อินเตอร์เซกชัน (Intersection) — สมาชิกที่ซ้ำกัน</div>
+            $$A \cap B = \{x \in \mathcal{U} \mid x \in A \text{ และ } x \in B\}$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">ผลต่างระหว่างเซต (Difference) — อยู่ใน A แต่ไม่อยู่ใน B</div>
+            $$A - B = \{x \in \mathcal{U} \mid x \in A \text{ และ } x \notin B\} = A \cap B'$$
+          </div>
+          <div class="formula-block" style="margin-bottom:0;">
+            <div class="formula-title">คอมพลีเมนต์ (Complement) — อยู่นอก A</div>
+            $$A' = \{x \in \mathcal{U} \mid x \notin A\} = \mathcal{U} - A$$
+          </div>
+        </div>
+
+        <!-- Card 3: Algebraic Laws & De Morgan -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. สมบัติการดำเนินการและกฎเดอมอร์แกน</h2>
+            <button type="button" id="jumpDemorganBtn" class="btn-secondary" style="padding:0.32rem 0.68rem;font-size:0.82rem;">ไปดูภาพพิสูจน์ →</button>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">สมบัติสลับที่ (Commutative Laws)</div>
+            $$A \cup B = B \cup A \qquad , \qquad A \cap B = B \cap A$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">สมบัติเปลี่ยนหมู่ (Associative Laws)</div>
+            $$(A \cup B) \cup C = A \cup (B \cup C)$$
+            $$(A \cap B) \cap C = A \cap (B \cap C)$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">สมบัติการแจกแจง (Distributive Laws)</div>
+            $$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$$
+            $$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">กฎของเดอมอร์แกน (De Morgan's Laws)</div>
+            $$(A \cup B)' = A' \cap B' \qquad , \qquad (A \cap B)' = A' \cup B'$$
+          </div>
+          <div class="formula-block" style="margin-bottom:0;">
+            <div class="formula-title">สมบัติเอกลักษณ์และคอมพลีเมนต์</div>
+            $$(A')' = A \quad,\quad A \cup \emptyset = A \quad,\quad A \cap \mathcal{U} = A \quad,\quad A \cap A' = \emptyset$$
+          </div>
+        </div>
+
+        <!-- Card 4: Cardinality Formulas -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">4. สูตรจำนวนสมาชิกของเซตจำกัด</h2>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">กรณี 2 เซต (หลักการเพิ่มเข้า-ตัดออก)</div>
+            $$n(A \cup B) = n(A) + n(B) - n(A \cap B)$$
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">
+              หาก $A \cap B = \emptyset$ (เซตไม่มีสมาชิกร่วม) จะได้ $n(A \cup B) = n(A) + n(B)$
+            </div>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">กรณี 3 เซต</div>
+            $$n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">ผลต่างและคอมพลีเมนต์</div>
+            $$n(A - B) = n(A) - n(A \cap B) \qquad , \qquad n(A') = n(\mathcal{U}) - n(A)$$
+          </div>
+          <div class="formula-block" style="margin-bottom:0;">
+            <div class="formula-title">จำนวนสับเซตและสับเซตแท้</div>
+            $$n(P(A)) = 2^{n(A)} \qquad , \qquad \text{จำนวนสับเซตแท้} = 2^{n(A)} - 1$$
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/sets-data.js"></script>
+  <script src="assets/chapters/sets.js"></script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="th" data-media="advanced-real-numbers" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>บทที่ 3 จำนวนจริง | คณิตศาสตร์เพิ่มเติม ม.4 — KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="assets/chapters/advanced-real-numbers.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Annotation Canvas -->
+  <canvas id="pen-canvas"></canvas>
+  <div id="pen-dock" class="pen-dock" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">ปากกา:</span>
+    <button class="swatch active" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button class="swatch" data-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button class="swatch" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button class="swatch" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button class="tool-btn" id="pen-undo" title="ย้อนกลับเส้นล่าสุด">ย้อนกลับ</button>
+    <button class="tool-btn" id="pen-clear" title="ล้างกระดาน">ล้าง</button>
+    <button class="tool-btn" id="pen-close" title="ปิดโหมดปากกา">ปิด</button>
+  </div>
+  <div id="toast" class="status-toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Classroom Toolbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">ม.4 เพิ่มเติม • บทที่ 3 จำนวนจริง</span>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="โหมดการเรียนรู้">
+      <button class="main-tab-btn active" data-mode="explore" role="tab" aria-selected="true">1. สำรวจ</button>
+      <button class="main-tab-btn" data-mode="quiz" role="tab" aria-selected="false">2. ทายคำตอบ</button>
+      <button class="main-tab-btn" data-mode="summary" role="tab" aria-selected="false">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="tool-btn" id="btn-font" title="ขยายขนาดตัวอักษรสำหรับจอห้องเรียน">A+</button>
+      <button class="tool-btn" id="btn-theme" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+      <button class="tool-btn" id="btn-fullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      <button class="tool-btn" id="btn-pen" title="ปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="subtabs" role="tablist" aria-label="ห้องทดลองย่อย">
+        <button class="subtab-btn active" data-lab="lab-interval">
+          <span class="subtab-num">1</span>
+          <span>
+            <span class="subtab-title">เส้นจำนวนและช่วง</span>
+            <span class="subtab-desc">ปฏิบัติการ $A \cup B, A \cap B, A - B, A'$</span>
+          </span>
+        </button>
+        <button class="subtab-btn" data-lab="lab-signchart">
+          <span class="subtab-num">2</span>
+          <span>
+            <span class="subtab-title">อสมการพหุนามและเศษส่วน</span>
+            <span class="subtab-desc">ช่วงเครื่องหมาย `+ / -` กำลังคู่ &amp; ส่วน $\neq 0$</span>
+          </span>
+        </button>
+        <button class="subtab-btn" data-lab="lab-abs-syn">
+          <span class="subtab-num">3</span>
+          <span>
+            <span class="subtab-title">ค่าสัมบูรณ์ &amp; การหารสังเคราะห์</span>
+            <span class="subtab-desc">ระยะห่าง $|x-c|$ และตัวหารทีละขั้น</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- ===== LAB 1.1: INTERVAL LAB ===== -->
+      <div id="lab-interval" class="lab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📏 ห้องทดลองเส้นจำนวนและช่วง (Number Line &amp; Interval Lab)</h2>
+            <div class="pill-group" id="interval-presets">
+              <button class="pill-btn" data-preset="overlap">ซ้อนทับกัน</button>
+              <button class="pill-btn" data-preset="disjoint">แยกจากกัน</button>
+              <button class="pill-btn" data-preset="infinite">ช่วงอนันต์</button>
+              <button class="pill-btn" data-preset="subset">สับเซต</button>
+            </div>
+          </div>
+
+          <!-- Operation Selector -->
+          <div class="control-row" style="margin-bottom:0.9rem;">
+            <span class="control-label">เลือกการดำเนินการระหว่างช่วง:</span>
+            <div class="pill-group" id="interval-op-group">
+              <button class="pill-btn active-emerald" data-op="union">$A \cup B$</button>
+              <button class="pill-btn" data-op="intersect">$A \cap B$</button>
+              <button class="pill-btn" data-op="diffAB">$A - B$</button>
+              <button class="pill-btn" data-op="diffBA">$B - A$</button>
+              <button class="pill-btn" data-op="compA">$A'$</button>
+            </div>
+          </div>
+
+          <!-- SVG Number Line -->
+          <div class="svg-stage">
+            <svg id="svg-interval" viewBox="0 0 920 265" aria-label="เส้นจำนวนแสดงช่วง A ช่วง B และผลลัพธ์"></svg>
+          </div>
+
+          <!-- Readout Cards -->
+          <div class="grid-3" style="margin-top:1rem;">
+            <div class="math-card blue">
+              <div class="math-card-label">ช่วง $A$</div>
+              <div class="math-big" id="out-int-A"></div>
+              <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.3rem;" id="out-set-A"></div>
+            </div>
+            <div class="math-card violet">
+              <div class="math-card-label">ช่วง $B$</div>
+              <div class="math-big" id="out-int-B"></div>
+              <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.3rem;" id="out-set-B"></div>
+            </div>
+            <div class="math-card emerald">
+              <div class="math-card-label" id="out-res-label">ผลลัพธ์ $A \cup B$</div>
+              <div class="math-big" id="out-int-Res"></div>
+              <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.3rem;" id="out-set-Res"></div>
+            </div>
+          </div>
+
+          <!-- Interval Controls -->
+          <div class="grid-2" style="margin-top:1rem;">
+            <!-- Control A -->
+            <div class="control-box" style="border-color:var(--primary-border);">
+              <div class="control-row">
+                <strong style="color:var(--primary);">ตั้งค่าช่วง $A$</strong>
+                <span style="font-size:0.82rem;color:var(--text-subtle);">จุดโปร่ง `(` = ไม่รวม, จุดทึบ `[` = รวม</span>
+              </div>
+              <div class="control-row">
+                <span class="control-label">ปลายซ้าย:</span>
+                <div class="pill-group">
+                  <button class="pill-btn" id="a-l-inf">$-\infty$</button>
+                  <button class="pill-btn" id="a-l-open">โปร่ง `(`</button>
+                  <button class="pill-btn active" id="a-l-closed">ทึบ `[`</button>
+                </div>
+                <strong id="a-l-val-label">-3</strong>
+              </div>
+              <input type="range" id="a-l-slider" min="-8" max="8" step="1" value="-3" />
+
+              <div class="control-row" style="margin-top:0.75rem;">
+                <span class="control-label">ปลายขวา:</span>
+                <div class="pill-group">
+                  <button class="pill-btn active" id="a-r-open">โปร่ง `)`</button>
+                  <button class="pill-btn" id="a-r-closed">ทึบ `]`</button>
+                  <button class="pill-btn" id="a-r-inf">$+\infty$</button>
+                </div>
+                <strong id="a-r-val-label">4</strong>
+              </div>
+              <input type="range" id="a-r-slider" min="-8" max="8" step="1" value="4" />
+            </div>
+
+            <!-- Control B -->
+            <div class="control-box" style="border-color:var(--secondary-border);">
+              <div class="control-row">
+                <strong style="color:var(--secondary);">ตั้งค่าช่วง $B$</strong>
+                <span style="font-size:0.82rem;color:var(--text-subtle);">ปรับขอบเขตเพื่อดูการทับซ้อน</span>
+              </div>
+              <div class="control-row">
+                <span class="control-label">ปลายซ้าย:</span>
+                <div class="pill-group">
+                  <button class="pill-btn" id="b-l-inf">$-\infty$</button>
+                  <button class="pill-btn active-violet" id="b-l-open">โปร่ง `(`</button>
+                  <button class="pill-btn" id="b-l-closed">ทึบ `[`</button>
+                </div>
+                <strong id="b-l-val-label">1</strong>
+              </div>
+              <input type="range" id="b-l-slider" min="-8" max="8" step="1" value="1" />
+
+              <div class="control-row" style="margin-top:0.75rem;">
+                <span class="control-label">ปลายขวา:</span>
+                <div class="pill-group">
+                  <button class="pill-btn" id="b-r-open">โปร่ง `)`</button>
+                  <button class="pill-btn active-violet" id="b-r-closed">ทึบ `]`</button>
+                  <button class="pill-btn" id="b-r-inf">$+\infty$</button>
+                </div>
+                <strong id="b-r-val-label">6</strong>
+              </div>
+              <input type="range" id="b-r-slider" min="-8" max="8" step="1" value="6" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAB 1.2: SIGN-CHART INEQUALITY LAB ===== -->
+      <div id="lab-signchart" class="lab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">➕➖ ห้องทดลองอสมการพหุนามและเศษส่วนพหุนาม (Sign-Chart Lab)</h2>
+            <div class="pill-group" id="sc-op-group">
+              <button class="pill-btn active" data-op=">=">$\ge 0$</button>
+              <button class="pill-btn" data-op=">">$> 0$</button>
+              <button class="pill-btn" data-op="<=">$\le 0$</button>
+              <button class="pill-btn" data-op="<">$< 0$</button>
+            </div>
+          </div>
+
+          <!-- Template Selector -->
+          <div class="control-row" style="margin-bottom:0.9rem;">
+            <span class="control-label">รูปแบบอสมการ:</span>
+            <div class="pill-group" id="sc-template-group">
+              <button class="pill-btn active" data-tpl="poly2">ดีกรี 2: $(x-a)(x-b)$</button>
+              <button class="pill-btn" data-tpl="poly3">ดีกรี 3: $(x-a)(x-b)(x-c)$</button>
+              <button class="pill-btn" data-tpl="even">กำลังคู่: $(x-a)(x-k)^2$</button>
+              <button class="pill-btn" data-tpl="rational">เศษส่วน: $\frac{(x-a)(x-b)}{x-c}$</button>
+              <button class="pill-btn" data-tpl="ratEven">เศษส่วน+กำลังคู่: $\frac{(x-a)(x-k)^2}{x-c}$</button>
+            </div>
+          </div>
+
+          <!-- Live Inequality Equation -->
+          <div class="math-card blue" style="text-align:center;margin-bottom:1rem;">
+            <div class="math-card-label">อสมการที่กำลังสำรวจ</div>
+            <div class="math-big" style="font-size:1.45rem;" id="sc-equation"></div>
+          </div>
+
+          <!-- Interactive Sign-Chart SVG -->
+          <div class="svg-stage" style="position:relative;">
+            <div style="font-size:0.84rem;color:var(--text-subtle);margin-bottom:0.4rem;">
+              💡 <strong>คลิกหรือลากบนเส้นจำนวน</strong> เพื่อเลือกค่าทดสอบ $x_{\text{test}}$ แล้วสังเกตเครื่องหมายของแต่ละวงเล็บด้านล่าง
+            </div>
+            <svg id="svg-signchart" viewBox="0 0 920 215" style="cursor:pointer;" aria-label="เส้นจำนวนแสดงช่วงเครื่องหมายบวกและลบ"></svg>
+          </div>
+
+          <!-- Critical Points Controls + Solution Readout -->
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="control-box">
+              <div class="control-row">
+                <strong>ปรับค่าวิกฤต (Critical Points)</strong>
+                <span style="font-size:0.8rem;color:var(--text-subtle);">ช่วง `-6` ถึง `6`</span>
+              </div>
+              <div id="sc-sliders-container"></div>
+            </div>
+
+            <div class="math-card emerald">
+              <div class="math-card-label">เซตคำตอบของอสมการ</div>
+              <div class="math-big" id="sc-solution"></div>
+              <div id="sc-special-notes" style="font-size:0.88rem;color:var(--text-muted);margin-top:0.55rem;"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Test Point Inspector -->
+          <div class="control-box" style="margin-top:1rem;border-color:var(--amber-border);background:var(--amber-soft);">
+            <div class="control-row">
+              <div>
+                <strong style="color:var(--amber);">🔎 ทดสอบแทนค่า $x_{\text{test}}$ บนเส้นจำนวน:</strong>
+                <span id="sc-test-x-badge" class="badge-tag badge-amber" style="margin-left:0.4rem;font-size:0.95rem;">x = 0.0</span>
+              </div>
+              <div id="sc-test-verdict"></div>
+            </div>
+            <input type="range" id="sc-test-slider" min="-8" max="8" step="0.5" value="0" />
+            <div class="factor-pills" id="sc-factor-pills"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAB 1.3: ABSOLUTE VALUE & SYNTHETIC DIVISION ===== -->
+      <div id="lab-abs-syn" class="lab-panel">
+        <!-- Sub-switcher inside Lab 1.3 -->
+        <div class="pill-group" style="margin-bottom:1rem;" id="lab3-subswitch">
+          <button class="pill-btn active" data-sub3="abs-section">📐 ค่าสัมบูรณ์บนเส้นจำนวน (Distance Lab)</button>
+          <button class="pill-btn" data-sub3="syn-section">🧮 การหารสังเคราะห์ทีละขั้น (Synthetic Division Stepper)</button>
+        </div>
+
+        <!-- PART A: ABSOLUTE VALUE DISTANCE LAB -->
+        <div id="abs-section" class="card">
+          <div class="card-header">
+            <h2 class="card-title">📐 ความหมายเรขาคณิตของค่าสัมบูรณ์ (Absolute Value Distance Lab)</h2>
+            <div class="pill-group" id="abs-mode-group">
+              <button class="pill-btn active" data-absmode="lt">$|x - c| < r$</button>
+              <button class="pill-btn" data-absmode="le">$|x - c| \le r$</button>
+              <button class="pill-btn" data-absmode="gt">$|x - c| > r$</button>
+              <button class="pill-btn" data-absmode="ge">$|x - c| \ge r$</button>
+              <button class="pill-btn" data-absmode="eq">$|x - c| = r$</button>
+              <button class="pill-btn" data-absmode="linear">$|ax + b| = c$</button>
+            </div>
+          </div>
+
+          <div class="math-card blue" style="text-align:center;margin-bottom:1rem;">
+            <div class="math-card-label">โจทย์ค่าสัมบูรณ์และรูปเรขาคณิต</div>
+            <div class="math-big" style="font-size:1.4rem;" id="abs-equation"></div>
+            <div style="font-size:0.92rem;color:var(--text-muted);margin-top:0.35rem;" id="abs-geo-desc"></div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-abs" viewBox="0 0 920 195" aria-label="เส้นจำนวนแสดงระยะห่างค่าสัมบูรณ์"></svg>
+          </div>
+
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="control-box" id="abs-controls-box">
+              <!-- Populated dynamically for standard vs linear mode -->
+            </div>
+
+            <div class="math-card emerald">
+              <div class="math-card-label">การถอดค่าสัมบูรณ์และเซตคำตอบ</div>
+              <div id="abs-solution-steps" style="font-size:1rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: SYNTHETIC DIVISION STEPPER -->
+        <div id="syn-section" class="card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">🧮 การหารสังเคราะห์พหุนามดีกรี 3 (Synthetic Division Stepper)</h2>
+            <div class="pill-group" id="syn-presets">
+              <button class="pill-btn" data-syn="factor">หารลงตัว (ตัวประกอบ)</button>
+              <button class="pill-btn" data-syn="remainder">มีเศษเหลือ</button>
+              <button class="pill-btn" data-syn="missing">พจน์ $x^2$ หาย (ใส่ 0)</button>
+            </div>
+          </div>
+
+          <!-- Polynomial Input Controls -->
+          <div class="control-box" style="margin-bottom:1rem;">
+            <div class="control-row">
+              <strong>กำหนดพหุนามตั้งหาร $P(x) = a_3 x^3 + a_2 x^2 + a_1 x + a_0$ หารด้วย $(x - c)$</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;margin-top:0.5rem;">
+              <label>$a_3$: <input type="number" class="num-input" id="syn-a3" value="1" min="-9" max="9" /></label>
+              <label>$a_2$: <input type="number" class="num-input" id="syn-a2" value="-4" min="-20" max="20" /></label>
+              <label>$a_1$: <input type="number" class="num-input" id="syn-a1" value="1" min="-20" max="20" /></label>
+              <label>$a_0$: <input type="number" class="num-input" id="syn-a0" value="6" min="-30" max="30" /></label>
+              <label style="color:var(--primary);font-weight:700;">ตัวหาร $c$ (จาก $x - c = 0$): <input type="number" class="num-input" id="syn-c" value="2" min="-9" max="9" /></label>
+            </div>
+            <div style="margin-top:0.65rem;font-size:1.05rem;" id="syn-poly-preview"></div>
+          </div>
+
+          <!-- Stepper Buttons -->
+          <div class="control-row" style="margin-bottom:0.85rem;">
+            <div class="pill-group">
+              <button class="btn-secondary" id="syn-reset">↺ เริ่มใหม่</button>
+              <button class="btn-secondary" id="syn-prev">◀ ย้อนกลับ</button>
+              <button class="btn-primary" id="syn-next">ขั้นถัดไป ▶</button>
+              <button class="btn-secondary" id="syn-all">แสดงทั้งหมด</button>
+            </div>
+            <span class="badge-tag badge-blue" id="syn-step-badge">ขั้นที่ 0 / 7</span>
+          </div>
+
+          <!-- Step Explanation Banner -->
+          <div class="math-card amber" style="margin-bottom:1rem;">
+            <div class="math-card-label">คำอธิบายขั้นตอนปัจจุบัน</div>
+            <div id="syn-step-explain" style="font-size:1rem;font-weight:600;"></div>
+          </div>
+
+          <!-- Synthetic Division Table -->
+          <div class="syn-table-wrap">
+            <table class="syn-table" id="syn-table" aria-label="ตารางการหารสังเคราะห์"></table>
+          </div>
+
+          <!-- Remainder & Factor Theorem Check -->
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="math-card blue">
+              <div class="math-card-label">ผลหารและรูปการหารพหุนาม</div>
+              <div id="syn-result-quotient" style="font-size:1.02rem;"></div>
+            </div>
+            <div class="math-card emerald" id="syn-theorem-card">
+              <div class="math-card-label">ตรวจสอบทฤษฎีบทเศษเหลือและตัวประกอบ</div>
+              <div id="syn-theorem-check" style="font-size:1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 โหมดทายคำตอบในห้องเรียน (Classroom Quiz)</h2>
+          <div class="pill-group" id="quiz-cat-group">
+            <button class="pill-btn active" data-cat="all">ทั้งหมด</button>
+            <button class="pill-btn" data-cat="ineq">อสมการพหุนาม/เศษส่วน</button>
+            <button class="pill-btn" data-cat="abs">ค่าสัมบูรณ์</button>
+            <button class="pill-btn" data-cat="poly">หารพหุนาม/เศษเหลือ</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge-tag badge-blue" id="quiz-counter">ข้อที่ 1 / 12</span>
+            <span class="badge-tag badge-amber" id="quiz-cat-badge">อสมการพหุนาม</span>
+            <span class="badge-tag badge-emerald" id="quiz-diff-badge">ระดับกลาง</span>
+          </div>
+          <div class="pill-group">
+            <button class="btn-secondary" id="quiz-prev">◀ ข้อก่อนหน้า</button>
+            <button class="btn-secondary" id="quiz-next">ข้อถัดไป ▶</button>
+            <button class="btn-primary" id="quiz-random">🎲 สุ่มข้อใหม่ (R)</button>
+          </div>
+        </div>
+
+        <div class="quiz-prompt-box">
+          <div class="quiz-prompt-text" id="quiz-question-text"></div>
+          <div class="quiz-prompt-math" id="quiz-question-math"></div>
+          <div style="margin-top:1.1rem;">
+            <button class="btn-primary" id="quiz-toggle-ans" style="padding:0.7rem 1.6rem;font-size:1rem;">
+              👁️ แสดงเฉลย (Space)
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-answer-box hidden" id="quiz-answer-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <strong style="color:var(--success);font-size:1.05rem;">✅ คำตอบที่ถูกต้อง:</strong>
+            <div style="font-size:1.25rem;font-weight:700;" id="quiz-final-ans"></div>
+          </div>
+
+          <div class="quiz-steps">
+            <strong>วิธีคิดทีละขั้น:</strong>
+            <ol id="quiz-steps-list"></ol>
+          </div>
+
+          <div id="quiz-visual-wrap" style="margin-top:0.9rem;"></div>
+        </div>
+
+        <div style="margin-top:1rem;font-size:0.84rem;color:var(--text-subtle);display:flex;flex-wrap:wrap;gap:1rem;">
+          <span>คีย์ลัดห้องเรียน:</span>
+          <span><span class="kbd">Space</span> ซ่อน / เฉลยคำตอบ</span>
+          <span><span class="kbd">R</span> สุ่มข้อใหม่</span>
+          <span><span class="kbd">←</span> / <span class="kbd">→</span> เปลี่ยนข้อ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <!-- Card 1: Real Number System Diagram -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌳 แผนผังระบบจำนวนจริง ($\mathbb{R}$)</h2>
+          <span class="badge-tag badge-blue">สสวท. ม.4 เพิ่มเติม เล่ม 1</span>
+        </div>
+        <div class="svg-stage">
+          <svg viewBox="0 0 900 310" aria-label="แผนผังโครงสร้างระบบจำนวนจริง">
+            <!-- Connectors -->
+            <g stroke="var(--border-strong)" stroke-width="2.5" fill="none">
+              <path d="M450 58 L450 84 L265 84 L265 106" />
+              <path d="M450 84 L695 84 L695 106" />
+              <path d="M265 162 L265 186 L155 186 L155 206" />
+              <path d="M265 186 L390 186 L390 206" />
+              <path d="M155 256 L155 272" />
+            </g>
+
+            <!-- R -->
+            <g transform="translate(335, 10)">
+              <rect width="230" height="48" rx="12" fill="var(--primary)" />
+              <text x="115" y="29" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="16">จำนวนจริง (ℝ)</text>
+            </g>
+
+            <!-- Q -->
+            <g transform="translate(145, 106)">
+              <rect width="240" height="56" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2" />
+              <text x="120" y="24" text-anchor="middle" fill="var(--primary)" font-weight="700" font-size="15">จำนวนตรรกยะ (ℚ)</text>
+              <text x="120" y="44" text-anchor="middle" fill="var(--text-muted)" font-size="12">เขียนเป็น a/b ได้ (b ≠ 0) เช่น -3, 0.5, 0.3̇</text>
+            </g>
+
+            <!-- Q' -->
+            <g transform="translate(560, 106)">
+              <rect width="270" height="56" rx="12" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="135" y="24" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="15">จำนวนอตรรกยะ (ℚ')</text>
+              <text x="135" y="44" text-anchor="middle" fill="var(--text-muted)" font-size="12">ทศนิยมไม่รู้จบไม่ซ้ำ เช่น √2, π, e</text>
+            </g>
+
+            <!-- Z -->
+            <g transform="translate(35, 206)">
+              <rect width="240" height="52" rx="12" fill="var(--success-soft)" stroke="var(--success)" stroke-width="2" />
+              <text x="120" y="22" text-anchor="middle" fill="var(--success)" font-weight="700" font-size="14">จำนวนเต็ม (ℤ)</text>
+              <text x="120" y="41" text-anchor="middle" fill="var(--text-muted)" font-size="12">ℤ⁻ = {-1,-2,...}, {0}, ℤ⁺ = ℕ = {1,2,3,...}</text>
+            </g>
+
+            <!-- Non-integer Q -->
+            <g transform="translate(295, 206)">
+              <rect width="230" height="52" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" />
+              <text x="115" y="22" text-anchor="middle" fill="var(--amber)" font-weight="700" font-size="14">เศษส่วน/ทศนิยมซ้ำที่ไม่เต็ม</text>
+              <text x="115" y="41" text-anchor="middle" fill="var(--text-muted)" font-size="12">เช่น 1/2, -3/4, 2.75, 0.666...</text>
+            </g>
+
+            <!-- Note on Natural Numbers -->
+            <text x="155" y="294" text-anchor="middle" fill="var(--text-subtle)" font-size="12.5" font-weight="600">
+              ความสัมพันธ์สับเซต: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ และ ℚ ∩ ℚ' = ∅, ℚ ∪ ℚ' = ℝ
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2 & 3: Theorems & Sign Chart Steps -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🧩 ทฤษฎีบทเศษเหลือและตัวประกอบ</h2>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="math-card blue">
+              <div class="math-card-label">1. ขั้นตอนวิธีการหารพหุนาม</div>
+              <div>ให้ $P(x)$ และ $D(x) \neq 0$ จะมีพหุนาม $Q(x)$ และ $R(x)$ เพียงคู่เดียวที่</div>
+              <div style="margin-top:0.35rem;">$$P(x) = D(x)Q(x) + R(x)$$</div>
+              <div style="font-size:0.86rem;color:var(--text-muted);">โดยที่ $R(x) = 0$ หรือ $\deg(R(x)) < \deg(D(x))$</div>
+            </div>
+
+            <div class="math-card emerald">
+              <div class="math-card-label">2. ทฤษฎีบทเศษเหลือ (Remainder Theorem)</div>
+              <div>เมื่อหารพหุนาม $P(x)$ ด้วยพหุนาม $(x - c)$ เศษเหลือจากการหารจะเท่ากับ $P(c)$</div>
+            </div>
+
+            <div class="math-card violet">
+              <div class="math-card-label">3. ทฤษฎีบทตัวประกอบ (Factor Theorem)</div>
+              <div>$(x - c)$ เป็นตัวประกอบของ $P(x)$ ก็ต่อเมื่อ $P(c) = 0$</div>
+            </div>
+
+            <div class="math-card amber">
+              <div class="math-card-label">4. ทฤษฎีบทตัวประกอบตรรกยะ</div>
+              <div>ถ้า $P(x) = a_n x^n + \dots + a_1 x + a_0$ มีสัมประสิทธิ์เป็นจำนวนเต็ม และ $(x - \frac{k}{m})$ เป็นตัวประกอบ (โดย $\text{ห.ร.ม.}(k, m)=1$) แล้ว $k \mid a_0$ และ $m \mid a_n$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📈 ขั้นตอนเขียนช่วงเครื่องหมาย `+ - +`</h2>
+          </div>
+          <ol style="padding-left:1.3rem;margin:0;display:flex;flex-direction:column;gap:0.65rem;">
+            <li><strong>จัดรูปขวามือให้เป็น 0:</strong> ย้ายทุกพจน์มาด้านซ้าย รวมเป็นเศษส่วนเดียว (ห้ามคูณไขว้ตัวแปรที่ไม่รู้เครื่องหมาย!)</li>
+            <li><strong>แยกตัวประกอบและทำสัมประสิทธิ์หน้า $x$ เป็นบวก:</strong> เช่น $(3 - x)$ ให้ดึง $-1$ ออกเป็น $-(x - 3)$ แล้วคูณ $-1$ ทั้งสองข้างพร้อม<strong>กลับเครื่องหมายอสมการ</strong></li>
+            <li><strong>หาค่าวิกฤต (Critical Points):</strong> จับทุกวงเล็บทั้งเศษและส่วนเท่ากับ $0$ แล้วเรียงบนเส้นจำนวนจากน้อยไปมาก</li>
+            <li><strong>ใส่เครื่องหมายจากขวาไปซ้าย:</strong> ช่วงขวาสุดเป็น <strong>`+`</strong> เสมอ เมื่อผ่านค่าวิกฤตที่<strong>กำลังคี่</strong>ให้สลับเครื่องหมาย แต่ถ้าผ่าน<strong>กำลังคู่</strong> เช่น $(x - k)^2$ <strong>เครื่องหมายไม่สลับ!</strong></li>
+            <li><strong>เลือกช่วงคำตอบและตรวจจุดปลาย:</strong>
+              <ul style="margin-top:0.3rem;padding-left:1.2rem;">
+                <li>เครื่องหมาย $>, \ge$ เลือกช่วง `+` และ $<, \le$ เลือกช่วง `-`</li>
+                <li>ค่าวิกฤตจาก<strong>ตัวส่วนต้องเป็นจุดโปร่งเสมอ</strong> (ห้ามส่วนเป็น $0$)</li>
+                <li>กรณี $\ge 0$ หรือ $\le 0$ อย่าลืมตรวจสอบจุดจากวงเล็บกำลังคู่ของตัวเศษด้วย!</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Card 4: 8 Absolute Value Properties -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛡️ สมบัติของค่าสัมบูรณ์ 8 ข้อสำคัญ</h2>
+          <span class="badge-tag badge-emerald">สำหรับ $x, y \in \mathbb{R}$ และ $a > 0$</span>
+        </div>
+        <div class="prop-grid">
+          <div class="prop-item">
+            <span class="prop-num">1</span>
+            <div>
+              <strong>ค่าไม่เป็นลบและสมมาตร:</strong><br />
+              $|x| \ge 0$ และ $|-x| = |x|$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">2</span>
+            <div>
+              <strong>ผลคูณของค่าสัมบูรณ์:</strong><br />
+              $|xy| = |x||y|$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">3</span>
+            <div>
+              <strong>ผลหารของค่าสัมบูรณ์:</strong><br />
+              $\left|\dfrac{x}{y}\right| = \dfrac{|x|}{|y|}$ เมื่อ $y \neq 0$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">4</span>
+            <div>
+              <strong>กำลังสองและรากที่สอง:</strong><br />
+              $|x|^2 = x^2$ และ $\sqrt{x^2} = |x|$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">5</span>
+            <div>
+              <strong>สมการค่าสัมบูรณ์เท่ากัน:</strong><br />
+              $|x| = |y| \iff x = y \text{ หรือ } x = -y \iff x^2 = y^2$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">6</span>
+            <div>
+              <strong>อสมการน้อยกว่า (ช่วงเชื่อมตรงกลาง):</strong><br />
+              $|x| < a \iff -a < x < a$ (และ $|x| \le a \iff -a \le x \le a$)
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">7</span>
+            <div>
+              <strong>อสมการมากกว่า (แยกออกสองฝั่ง):</strong><br />
+              $|x| > a \iff x < -a \text{ หรือ } x > a$
+            </div>
+          </div>
+          <div class="prop-item">
+            <span class="prop-num">8</span>
+            <div>
+              <strong>อสมการสามเหลี่ยม (Triangle Inequality):</strong><br />
+              $|x + y| \le |x| + |y|$ และ $|x - y| \ge \big||x| - |y|\big|$
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/advanced-real-numbers-data.js"></script>
+  <script src="assets/chapters/advanced-real-numbers.js"></script>
+</body>
+</html>

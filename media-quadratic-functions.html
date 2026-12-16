@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th" data-media="quadratic-functions" data-lesson="5" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.3 เล่ม 1 บทที่ 5: กราฟของฟังก์ชันกำลังสอง | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/quadratic-functions.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Drawing Overlay -->
+  <canvas id="drawCanvas"></canvas>
+  <div id="drawPalette" class="draw-palette">
+    <span style="font-size:0.85em;font-weight:700;">ปากกา:</span>
+    <button type="button" class="color-dot selected" data-color="#DC2626" style="background:#DC2626;" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button type="button" id="btnClearDraw" class="tool-btn">ล้างเส้น</button>
+    <button type="button" id="btnCloseDraw" class="tool-btn">ปิดปากกา</button>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.3 เล่ม 1 • บทที่ 5 กราฟของฟังก์ชันกำลังสอง</span>
+      </div>
+
+      <nav class="tab-group" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="tab-btn active" data-tab="explore">1. สำรวจ</button>
+        <button type="button" class="tab-btn" data-tab="quiz">2. ทายคำตอบ</button>
+        <button type="button" class="tab-btn" data-tab="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnFontScale" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับห้องเรียน">A+</button>
+        <button type="button" id="btnTheme" class="tool-btn" title="สลับโหมดสว่าง/มืด">โหมดมืด</button>
+        <button type="button" id="btnDraw" class="tool-btn" title="ปากกาวาดบนหน้าจอ">ปากกา</button>
+        <button type="button" id="btnFullscreen" class="tool-btn" title="เต็มหน้าจอ">เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- MODE 1: EXPLORE -->
+    <section id="panel-explore" class="mode-panel active">
+      <div class="studio-grid">
+        <!-- Left Control Panel -->
+        <div class="card">
+          <h2 class="card-title">ห้องทดลองพาราโบลา (Parabola Studio)</h2>
+
+          <div class="segmented">
+            <button type="button" id="btnFormVertex" class="seg-btn active">รูปจุดยอด: a(x-h)² + k</button>
+            <button type="button" id="btnFormGeneral" class="seg-btn">รูปทั่วไป: ax² + bx + c</button>
+          </div>
+
+          <div class="eq-banner">
+            <div id="eqDisplayMain" class="eq-main"></div>
+            <div id="eqDisplayAlt" class="eq-sub"></div>
+          </div>
+
+          <!-- Vertex Form Sliders -->
+          <div id="controlsVertex">
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>พารามิเตอร์ $a$ (ความกว้าง &amp; ทิศทาง)</span>
+                <span id="val-va" class="val-pill">1</span>
+              </div>
+              <input type="range" id="slider-va" min="-3" max="3" step="0.5" value="1" />
+              <div class="slider-hint">$a &gt; 0$ หงาย, $a &lt; 0$ คว่ำ, $|a|$ มากกราฟยิ่งแคบ</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>พารามิเตอร์ $h$ (เลื่อนแนวนอน)</span>
+                <span id="val-vh" class="val-pill">0</span>
+              </div>
+              <input type="range" id="slider-vh" min="-5" max="5" step="0.5" value="0" />
+              <div class="slider-hint">จุดยอดอยู่ที่ $x = h$ ($h &gt; 0$ เลื่อนขวา, $h &lt; 0$ เลื่อนซ้าย)</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>พารามิเตอร์ $k$ (เลื่อนแนวตั้ง)</span>
+                <span id="val-vk" class="val-pill">0</span>
+              </div>
+              <input type="range" id="slider-vk" min="-5" max="5" step="0.5" value="0" />
+              <div class="slider-hint">ค่าต่ำสุด/สูงสุด $= k$ ($k &gt; 0$ เลื่อนขึ้น, $k &lt; 0$ เลื่อนลง)</div>
+            </div>
+          </div>
+
+          <!-- General Form Sliders -->
+          <div id="controlsGeneral" style="display:none;">
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>สัมประสิทธิ์ $a$ (หน้า $x^2$)</span>
+                <span id="val-ga" class="val-pill">1</span>
+              </div>
+              <input type="range" id="slider-ga" min="-3" max="3" step="0.5" value="1" />
+              <div class="slider-hint">กำหนดหงาย/คว่ำ และความกว้างของพาราโบลา</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>สัมประสิทธิ์ $b$ (หน้า $x$)</span>
+                <span id="val-gb" class="val-pill">0</span>
+              </div>
+              <input type="range" id="slider-gb" min="-8" max="8" step="1" value="0" />
+              <div class="slider-hint">ร่วมกับ $a$ กำหนดแกนสมมาตร $x = -\frac{b}{2a}$</div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>ค่าคงตัว $c$ (จุดตัดแกน $Y$)</span>
+                <span id="val-gc" class="val-pill">0</span>
+              </div>
+              <input type="range" id="slider-gc" min="-6" max="6" step="0.5" value="0" />
+              <div class="slider-hint">กราฟตัดแกน $Y$ ที่จุด $(0, c)$ เสมอ</div>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="pill-btn" data-preset="base">$y = x^2$</button>
+            <button type="button" class="pill-btn" data-preset="shift">$y = (x-2)^2 - 3$</button>
+            <button type="button" class="pill-btn" data-preset="narrow">$y = 2(x+1)^2 - 2$</button>
+            <button type="button" class="pill-btn" data-preset="down">$y = -0.5(x-1)^2 + 4$</button>
+            <button type="button" class="pill-btn" data-preset="roots">$y = x^2 - 4x + 3$</button>
+          </div>
+
+          <div class="props-grid">
+            <div class="prop-box">
+              <div class="prop-label">ลักษณะกราฟ</div>
+              <div id="propType" class="prop-val">-</div>
+            </div>
+            <div class="prop-box">
+              <div class="prop-label">จุดยอด (Vertex)</div>
+              <div id="propVertex" class="prop-val">-</div>
+            </div>
+            <div class="prop-box">
+              <div class="prop-label">แกนสมมาตร</div>
+              <div id="propAxis" class="prop-val">-</div>
+            </div>
+            <div class="prop-box">
+              <div class="prop-label">ค่าต่ำสุด / สูงสุด</div>
+              <div id="propExtrema" class="prop-val">-</div>
+            </div>
+            <div class="prop-box">
+              <div class="prop-label">จุดตัดแกน $Y$</div>
+              <div id="propYInt" class="prop-val">-</div>
+            </div>
+            <div class="prop-box">
+              <div class="prop-label">จุดตัดแกน $X$</div>
+              <div id="propXInt" class="prop-val">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Graph & Table Panel -->
+        <div class="card graph-card">
+          <div class="graph-toolbar">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+              <button type="button" id="btnCompareRef" class="tool-btn">เทียบกราฟ $y = x^2$</button>
+              <button type="button" id="btnToggleSym" class="tool-btn active">แกนสมมาตร</button>
+              <button type="button" id="btnTogglePoints" class="tool-btn active">จุดบนกราฟ</button>
+            </div>
+            <div style="display:flex;gap:0.35rem;align-items:center;">
+              <button type="button" id="btnZoomOut" class="tool-btn" title="ซูมออก">-</button>
+              <button type="button" id="btnZoomReset" class="tool-btn" title="รีเซ็ตมุมมอง">1:1</button>
+              <button type="button" id="btnZoomIn" class="tool-btn" title="ซูมเข้า">+</button>
+            </div>
+          </div>
+
+          <div id="shiftBanner" class="shift-banner"></div>
+
+          <div class="svg-frame">
+            <svg id="parabolaSvg" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟพาราโบลา"></svg>
+          </div>
+
+          <div>
+            <div style="font-weight:700;margin-bottom:0.4rem;font-size:0.95em;">ตารางค่า $(x, y)$ รอบจุดยอด</div>
+            <div class="table-wrap">
+              <table id="valueTable" class="val-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: QUIZ -->
+    <section id="panel-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="quiz-controls">
+            <div class="quiz-cat-row">
+              <button type="button" class="pill-btn active" data-qcat="all">ทั้งหมด</button>
+              <button type="button" class="pill-btn" data-qcat="direction">หงาย-คว่ำ / กว้าง-แคบ</button>
+              <button type="button" class="pill-btn" data-qcat="vertex">จุดยอด &amp; แกนสมมาตร</button>
+              <button type="button" class="pill-btn" data-qcat="extrema">ค่าสูงสุด/ต่ำสุด</button>
+              <button type="button" class="pill-btn" data-qcat="convert">แปลงรูปทั่วไป → จุดยอด</button>
+              <button type="button" class="pill-btn" data-qcat="word">โจทย์ปัญหาประยุกต์</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span id="quizCounter" style="font-weight:700;color:var(--primary);">ข้อที่ 1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <div class="card">
+            <div id="quizCategoryBadge" class="chapter-badge" style="margin-bottom:0.75rem;">หมวดหมู่</div>
+            <div id="quizQuestion" class="question-box">กำลังโหลดโจทย์...</div>
+
+            <div class="quiz-actions">
+              <button type="button" id="btnToggleAnswer" class="btn-primary">เฉลยคำตอบ</button>
+              <button type="button" id="btnNextQuestion" class="btn-secondary">สุ่มข้อใหม่</button>
+              <span class="kbd-hint">คีย์ลัด: <kbd>Space</kbd> ซ่อน/เฉลย • <kbd>R</kbd> สุ่มข้อใหม่</span>
+            </div>
+
+            <div id="quizAnswerPanel" class="answer-panel">
+              <div class="answer-title">เฉลยและวิธีคิด</div>
+              <div id="quizAnswerMain" style="font-weight:700;font-size:1.08em;margin-bottom:0.5rem;"></div>
+              <div id="quizAnswerSteps" style="font-size:0.95em;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>ภาพประกอบกราฟ</span>
+              <span id="quizGraphStatus" style="font-size:0.8em;color:var(--text-muted);">ซ่อนกราฟเฉลยอยู่</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="quizSvg" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กราฟประกอบเฉลย"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SUMMARY / PROOF -->
+    <section id="panel-summary" class="mode-panel">
+      <div class="summary-shell">
+        <div class="card">
+          <h2 class="card-title">สรุป 5 รูปแบบสมการพาราโบลา (ตามหลักสูตร สสวท. ม.3 เล่ม 1)</h2>
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>รูปแบบที่</th>
+                  <th>สมการ ($a \neq 0$)</th>
+                  <th>จุดยอด (Vertex)</th>
+                  <th>แกนสมมาตร</th>
+                  <th>ค่าต่ำสุด / สูงสุด</th>
+                  <th>ข้อสังเกตสำคัญ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td>$y = ax^2$</td>
+                  <td>$(0, 0)$</td>
+                  <td>$x = 0$ (แกน $Y$)</td>
+                  <td>$y = 0$</td>
+                  <td>จุดยอดอยู่ที่จุดกำเนิด; $|a|$ ยิ่งมาก กราฟยิ่งแคบ</td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td>$y = ax^2 + k$</td>
+                  <td>$(0, k)$</td>
+                  <td>$x = 0$ (แกน $Y$)</td>
+                  <td>$y = k$</td>
+                  <td>เลื่อนกราฟ $y = ax^2$ ตามแนวตั้ง $k$ หน่วย</td>
+                </tr>
+                <tr>
+                  <td><strong>3</strong></td>
+                  <td>$y = a(x - h)^2$</td>
+                  <td>$(h, 0)$</td>
+                  <td>$x = h$</td>
+                  <td>$y = 0$</td>
+                  <td>เลื่อนกราฟ $y = ax^2$ ตามแนวนอน $h$ หน่วย</td>
+                </tr>
+                <tr>
+                  <td><strong>4</strong></td>
+                  <td>$y = a(x - h)^2 + k$</td>
+                  <td>$(h, k)$</td>
+                  <td>$x = h$</td>
+                  <td>$y = k$</td>
+                  <td>รูปมาตรฐาน (รูปจุดยอด) อ่านจุดยอดได้ทันที</td>
+                </tr>
+                <tr>
+                  <td><strong>5</strong></td>
+                  <td>$y = ax^2 + bx + c$</td>
+                  <td>$\left(-\dfrac{b}{2a},\; \dfrac{4ac - b^2}{4a}\right)$</td>
+                  <td>$x = -\dfrac{b}{2a}$</td>
+                  <td>$y = \dfrac{4ac - b^2}{4a}$</td>
+                  <td>รูปทั่วไป; ตัดแกน $Y$ ที่จุด $(0, c)$ เสมอ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <div class="card">
+            <h3 class="card-title">พิสูจน์สูตรจุดยอดจากรูปทั่วไป $y = ax^2 + bx + c$</h3>
+            <div class="step-list">
+              <div class="proof-step">
+                <strong>ขั้นที่ 1 ดึงตัวร่วม $a$ ออกจากพจน์ที่มี $x$:</strong><br />
+                $$y = a\left(x^2 + \frac{b}{a}x\right) + c$$
+              </div>
+              <div class="proof-step">
+                <strong>ขั้นที่ 2 จัดรูปกำลังสองสมบูรณ์ (บวก-ลบ $\left(\frac{b}{2a}\right)^2$):</strong><br />
+                $$y = a\left(x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} - \frac{b^2}{4a^2}\right) + c$$
+              </div>
+              <div class="proof-step">
+                <strong>ขั้นที่ 3 แยกพจน์คงตัวออกนอกวงเล็บ:</strong><br />
+                $$y = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2}{4a} + c$$
+              </div>
+              <div class="proof-step">
+                <strong>ขั้นที่ 4 รวมพจน์ท้ายและเทียบกับ $y = a(x - h)^2 + k$:</strong><br />
+                $$y = a\left(x - \left(-\frac{b}{2a}\right)\right)^2 + \frac{4ac - b^2}{4a}$$
+                ดังนั้น จุดยอดคือ $\left(-\dfrac{b}{2a},\; \dfrac{4ac - b^2}{4a}\right)$ และแกนสมมาตรคือ $x = -\dfrac{b}{2a}$
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">สรุปหลักการวิเคราะห์กราฟและจุดตัดแกน</h3>
+            <div class="step-list">
+              <div class="proof-step">
+                <strong>1. ทิศทางและความกว้างของพาราโบลา:</strong><br />
+                • ถ้า $a &gt; 0$ กราฟเป็น <strong>พาราโบลาหงาย</strong> มีจุดต่ำสุดอยู่ที่จุดยอด<br />
+                • ถ้า $a &lt; 0$ กราฟเป็น <strong>พาราโบลาคว่ำ</strong> มีจุดสูงสุดอยู่ที่จุดยอด<br />
+                • ค่า $|a|$ ยิ่งมาก กราฟยิ่ง <strong>แคบ (ชิดแกนสมมาตร)</strong>; ค่า $|a|$ ยิ่งน้อย กราฟยิ่ง <strong>กว้าง (บานออก)</strong>
+              </div>
+              <div class="proof-step">
+                <strong>2. การหาจุดตัดแกน $X$ (แทน $y = 0$):</strong><br />
+                พิจารณาค่า $b^2 - 4ac$ (หรือ $-\frac{k}{a}$):<br />
+                • $b^2 - 4ac &gt; 0$ : ตัดแกน $X$ <strong>2 จุด</strong><br />
+                • $b^2 - 4ac = 0$ : ตัดแกน $X$ <strong>1 จุด</strong> (จุดยอดแตะแกน $X$)<br />
+                • $b^2 - 4ac &lt; 0$ : <strong>ไม่ตัดแกน $X$</strong>
+              </div>
+              <div class="proof-step">
+                <strong>3. ทริคคิดเลขเร็วในห้องสอบ:</strong><br />
+                เมื่อหา $h = -\dfrac{b}{2a}$ ได้แล้ว ไม่จำเป็นต้องจำสูตร $k = \dfrac{4ac - b^2}{4a}$ ให้สับสน — สามารถนำ $x = h$ ไปแทนค่าในสมการตั้งต้น $y = ah^2 + bh + c$ เพื่อหาค่า $k$ ได้ทันที!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chapters/quadratic-functions-data.js"></script>
+  <script src="assets/chapters/quadratic-functions.js"></script>
+</body>
+</html>

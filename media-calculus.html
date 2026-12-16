@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th" data-media="calculus" data-lesson="2" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>แคลคูลัสเบื้องต้น (ม.6 เพิ่มเติม เล่ม 1 บทที่ 2) | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/calculus.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">ม.6 เพิ่มเติม เล่ม 1 • บทที่ 2: แคลคูลัสเบื้องต้น</span>
+    </div>
+
+    <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+      <button type="button" class="mode-tab active" data-mode="explore">1. สำรวจ</button>
+      <button type="button" class="mode-tab" data-mode="quiz">2. ทายคำตอบ</button>
+      <button type="button" class="mode-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="btnFontScale" title="ขยายตัวอักษรสำหรับโปรเจกเตอร์">A+</button>
+      <button type="button" class="icon-btn" id="btnPen" title="ปากกาวาดบนหน้าจอ">ปากกา</button>
+      <button type="button" class="icon-btn" id="btnTheme" title="สลับโหมดสว่าง/มืด">Dark</button>
+      <button type="button" class="icon-btn" id="btnFullscreen" title="เต็มหน้าจอ">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="sublab-bar">
+        <button type="button" class="sublab-btn active" data-lab="lab1">1) ลิมิตและความต่อเนื่อง</button>
+        <button type="button" class="sublab-btn" data-lab="lab2">2) อนุพันธ์ จุดวิกฤต &amp; ค่าสุดขีด</button>
+        <button type="button" class="sublab-btn" data-lab="lab3">3) ปริพันธ์และพื้นที่ใต้โค้ง</button>
+      </div>
+
+      <!-- LAB 1: Limit & Secant-to-Tangent -->
+      <div id="lab1" class="sublab-view active">
+        <div class="lab-grid">
+          <div class="card canvas-card">
+            <div class="canvas-header">
+              <h2 class="canvas-title">Secant-to-Tangent &amp; Continuity Lab</h2>
+              <span class="canvas-hint">ลากจุด Q สีแดงเข้าใกล้จุด P สีน้ำเงิน หรือปรับสไลเดอร์ h</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvasLab1" class="lab-canvas"></canvas>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563EB"></span>กราฟ f(x) และเส้นสัมผัส (Tangent)</span>
+              <span class="legend-item"><span class="swatch" style="background:#DC2626"></span>จุด Q และเส้นตัดโค้ง (Secant)</span>
+              <span class="legend-item"><span class="swatch" style="background:#059669"></span>จุด P(x, f(x))</span>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <div class="control-label">เลือกฟังก์ชันทดสอบ</div>
+              <div class="btn-row" id="lab1Presets">
+                <button type="button" class="pill-btn active" data-fn="quad">พาราโบลา: 0.25x² + 0.5x</button>
+                <button type="button" class="pill-btn" data-fn="cubic">พหุนามดีกรี 3</button>
+                <button type="button" class="pill-btn" data-fn="hole">มีรูโหว่ (x²-4)/(x-2)</button>
+                <button type="button" class="pill-btn" data-fn="jump">ฟังก์ชันกระโดด (Jump)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ตำแหน่งจุด P (x₀)</span>
+                <span class="val-pill" id="lab1XVal">x₀ = 1.00</span>
+              </div>
+              <input type="range" id="lab1X" min="-3.5" max="3.5" step="0.1" value="1" />
+
+              <div class="control-label" style="margin-top:0.65rem;">
+                <span>ระยะห่าง h (จุด Q อยู่ที่ x₀ + h)</span>
+                <span class="val-pill" id="lab1HVal">h = 1.50</span>
+              </div>
+              <input type="range" id="lab1H" min="-2.5" max="2.5" step="0.05" value="1.5" />
+
+              <div class="btn-row" style="margin-top:0.65rem;">
+                <button type="button" class="action-btn" id="btnAnimateH">เล่นภาพ h → 0</button>
+                <button type="button" class="action-btn secondary" id="btnResetLab1">รีเซ็ต</button>
+              </div>
+            </div>
+
+            <div class="readout-box">
+              <div style="font-weight:700;">ผลลัพธ์ความชันและลิมิต</div>
+              <div class="readout-grid">
+                <div class="metric-tile">
+                  <div class="metric-label">ความชันเส้นตัดโค้ง (Secant)</div>
+                  <div class="metric-value" id="lab1SecantSlope">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ความชันเส้นสัมผัส f'(x₀)</div>
+                  <div class="metric-value" id="lab1TangentSlope">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ลิมิตซ้าย / ลิมิตขวา ณ x₀</div>
+                  <div class="metric-value" id="lab1Limits">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ค่าฟังก์ชัน f(x₀)</div>
+                  <div class="metric-value" id="lab1FVal">-</div>
+                </div>
+              </div>
+              <div id="lab1ContinuityBanner" class="status-banner status-ok">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: Derivative & Extrema -->
+      <div id="lab2" class="sublab-view">
+        <div class="lab-grid">
+          <div class="card canvas-card">
+            <div class="canvas-header">
+              <h2 class="canvas-title">กราฟ f(x), อนุพันธ์อันดับหนึ่ง f'(x) และอันดับสอง f''(x)</h2>
+              <span class="canvas-hint">ลากจุดบนกราฟเพื่อดูความชันเส้นสัมผัสเทียบกับค่า f'(x)</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvasLab2" class="lab-canvas"></canvas>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563EB"></span>f(x)</span>
+              <span class="legend-item"><span class="swatch" style="background:#059669"></span>f'(x)</span>
+              <span class="legend-item"><span class="swatch" style="background:#7C3AED"></span>f''(x)</span>
+              <span class="legend-item"><span class="swatch" style="background:#DC2626"></span>จุดสูงสุดสัมพัทธ์</span>
+              <span class="legend-item"><span class="swatch" style="background:#D97706"></span>จุดต่ำสุดสัมพัทธ์</span>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <div class="control-label">เลือกฟังก์ชันพหุนามดีกรี 3</div>
+              <div class="btn-row" id="lab2Presets">
+                <button type="button" class="pill-btn active" data-poly="0">x³ - 3x</button>
+                <button type="button" class="pill-btn" data-poly="1">⅓x³ - x² - 3x + 2</button>
+                <button type="button" class="pill-btn" data-poly="2">-x³ + 3x² + 1</button>
+                <button type="button" class="pill-btn" data-poly="3">x³ - 3x² + 3x</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">แสดงกราฟประกอบ</div>
+              <div class="toggle-row">
+                <label class="check-label"><input type="checkbox" id="chkShowF1" checked /> แสดง f'(x)</label>
+                <label class="check-label"><input type="checkbox" id="chkShowF2" /> แสดง f''(x)</label>
+                <label class="check-label"><input type="checkbox" id="chkShowZones" checked /> แรเงาช่วงเพิ่ม/ลด</label>
+              </div>
+
+              <div class="control-label" style="margin-top:0.7rem;">
+                <span>สำรวจจุด x</span>
+                <span class="val-pill" id="lab2XVal">x = 0.00</span>
+              </div>
+              <input type="range" id="lab2X" min="-3.5" max="4.5" step="0.05" value="0" />
+            </div>
+
+            <div class="readout-box">
+              <div style="font-weight:700;">ค่า ณ ตำแหน่ง x และจุดวิกฤต (f'(x) = 0)</div>
+              <div class="readout-grid">
+                <div class="metric-tile">
+                  <div class="metric-label">f(x) / ความชัน f'(x)</div>
+                  <div class="metric-value" id="lab2SlopeVal">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ความเว้า f''(x)</div>
+                  <div class="metric-value" id="lab2F2Val">-</div>
+                </div>
+              </div>
+              <div id="lab2ExtremaList" class="status-banner status-info" style="margin-top:0.6rem;">-</div>
+              <div id="lab2Intervals" style="margin-top:0.55rem; font-size:0.86rem; color:var(--text-muted);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: Riemann Sum & Definite Integral -->
+      <div id="lab3" class="sublab-view">
+        <div class="lab-grid">
+          <div class="card canvas-card">
+            <div class="canvas-header">
+              <h2 class="canvas-title">Riemann Sum &amp; Definite Integral Lab</h2>
+              <span class="canvas-hint">เพิ่มจำนวนสี่เหลี่ยม n เพื่อให้ผลบวกพื้นที่เข้าใกล้ค่าอินทิกรัลจำกัดเขต</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvasLab3" class="lab-canvas"></canvas>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#2563EB"></span>กราฟ f(x)</span>
+              <span class="legend-item"><span class="swatch" style="background:rgba(5,150,105,0.45)"></span>พื้นที่เหนือแกน X (+)</span>
+              <span class="legend-item"><span class="swatch" style="background:rgba(220,38,38,0.45)"></span>พื้นที่ใต้แกน X (-)</span>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <div class="control-label">เลือกฟังก์ชันและรูปแบบสี่เหลี่ยม</div>
+              <div class="btn-row" id="lab3Presets">
+                <button type="button" class="pill-btn active" data-int="0">0.25x² + 0.5</button>
+                <button type="button" class="pill-btn" data-int="1">4 - x²</button>
+                <button type="button" class="pill-btn" data-int="2">0.2x³ - 0.8x</button>
+                <button type="button" class="pill-btn" data-int="3">sin(x) + 1.2</button>
+              </div>
+              <div class="btn-row" id="lab3Methods" style="margin-top:0.55rem;">
+                <button type="button" class="pill-btn active" data-method="left">ซ้าย (Left)</button>
+                <button type="button" class="pill-btn" data-method="midpoint">กึ่งกลาง (Midpoint)</button>
+                <button type="button" class="pill-btn" data-method="right">ขวา (Right)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>จำนวนสี่เหลี่ยม (n)</span>
+                <span class="val-pill" id="lab3NVal">n = 8</span>
+              </div>
+              <input type="range" id="lab3N" min="2" max="50" step="1" value="8" />
+
+              <div class="control-label" style="margin-top:0.6rem;">
+                <span>ขอบเขตล่าง a</span>
+                <span class="val-pill" id="lab3AVal">a = -1.0</span>
+              </div>
+              <input type="range" id="lab3A" min="-3.5" max="2.5" step="0.5" value="-1" />
+
+              <div class="control-label" style="margin-top:0.6rem;">
+                <span>ขอบเขตบน b</span>
+                <span class="val-pill" id="lab3BVal">b = 3.0</span>
+              </div>
+              <input type="range" id="lab3B" min="-2.5" max="3.5" step="0.5" value="3" />
+            </div>
+
+            <div class="readout-box">
+              <div style="font-weight:700;">เปรียบเทียบผลบวกสี่เหลี่ยมกับค่าอินทิกรัลจริง</div>
+              <div class="readout-grid">
+                <div class="metric-tile">
+                  <div class="metric-label">ผลบวก Riemann (n รูป)</div>
+                  <div class="metric-value" id="lab3Riemann">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">∫ f(x) dx = F(b) - F(a)</div>
+                  <div class="metric-value" id="lab3Exact">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ความกว้าง Δx = (b-a)/n</div>
+                  <div class="metric-value" id="lab3Dx">-</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="metric-label">ความคลาดเคลื่อน |Error|</div>
+                  <div class="metric-value" id="lab3Error">-</div>
+                </div>
+              </div>
+              <div id="lab3FormulaNote" class="status-banner status-info">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-shell">
+        <div class="card quiz-topbar">
+          <div class="btn-row" id="quizFilterBtns">
+            <button type="button" class="pill-btn active" data-cat="all">ทุกหัวข้อ (12 ข้อ)</button>
+            <button type="button" class="pill-btn" data-cat="limit">ลิมิต 0/0</button>
+            <button type="button" class="pill-btn" data-cat="deriv">อนุพันธ์ &amp; เส้นสัมผัส</button>
+            <button type="button" class="pill-btn" data-cat="extrema">ค่าสูงสุด-ต่ำสุด</button>
+            <button type="button" class="pill-btn" data-cat="integral">ปริพันธ์ &amp; พื้นที่</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="action-btn secondary" id="btnPrevQuiz">ก่อนหน้า</button>
+            <button type="button" class="action-btn secondary" id="btnNextQuiz">ถัดไป</button>
+            <button type="button" class="action-btn" id="btnRandomQuiz">สุ่มข้อใหม่ <span class="kbd">R</span></button>
+          </div>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="quiz-meta">
+            <span class="topic-tag" id="quizTopicTag">ลิมิต 0/0</span>
+            <span class="val-pill" id="quizCounter">ข้อที่ 1 / 12</span>
+          </div>
+
+          <div class="quiz-question" id="quizQuestionText"></div>
+
+          <div class="quiz-controls">
+            <button type="button" class="action-btn" id="btnToggleAnswer">
+              เฉลยคำตอบ <span class="kbd">Space</span>
+            </button>
+            <button type="button" class="action-btn secondary" id="btnToggleHint">
+              ดูคำใบ้
+            </button>
+          </div>
+
+          <div class="hint-box" id="quizHintBox"></div>
+
+          <div class="answer-box" id="quizAnswerBox">
+            <div class="answer-final" id="quizAnswerFinal"></div>
+            <div class="answer-steps" id="quizAnswerSteps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <div class="card summary-card">
+          <h3>1. ทฤษฎีบทลิมิตและความต่อเนื่อง</h3>
+          <div class="formula-block">
+            <div class="formula-title">การมีอยู่ของลิมิต</div>
+            $$\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">รูปแบบไม่กำหนด $\frac{0}{0}$</div>
+            หากแทนค่าแล้วได้ $\frac{0}{0}$ ให้จัดรูปใหม่ด้วยการ <strong>แยกตัวประกอบ</strong> หรือ <strong>คูณด้วยสังยุค (Conjugate)</strong> ก่อนตัดตัวประกอบร่วมที่เป็นศูนย์
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">เงื่อนไขความต่อเนื่องของ $f$ ที่ $x = a$ (ครบทั้ง 3 ข้อ)</div>
+            1) $f(a)$ หาค่าได้<br />
+            2) $\lim_{x \to a} f(x)$ หาค่าได้<br />
+            3) $\lim_{x \to a} f(x) = f(a)$
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3>2. อนุพันธ์ของฟังก์ชันและกฎลูกโซ่</h3>
+          <div class="formula-block">
+            <div class="formula-title">นิยามอนุพันธ์ (ความชันเส้นสัมผัส ณ จุด $x$)</div>
+            $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">สูตรอนุพันธ์พื้นฐาน</div>
+            $\frac{d}{dx}(c) = 0$, $\quad \frac{d}{dx}(x^n) = nx^{n-1}$<br />
+            $(fg)' = f'g + fg'$, $\quad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">กฎลูกโซ่ (Chain Rule)</div>
+            $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} \quad \text{หรือ} \quad \frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$$
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3>3. การประยุกต์อนุพันธ์และค่าสุดขีด</h3>
+          <div class="formula-block">
+            <div class="formula-title">ช่วงฟังก์ชันเพิ่มและลด</div>
+            $f'(x) > 0$ บนช่วง $I \implies f$ เป็น<strong>ฟังก์ชันเพิ่ม</strong><br />
+            $f'(x) < 0$ บนช่วง $I \implies f$ เป็น<strong>ฟังก์ชันลด</strong>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">การทดสอบอนุพันธ์อันดับหนึ่ง (First Derivative Test)</div>
+            ที่จุดวิกฤต $c$ ($f'(c) = 0$):<br />
+            • $f'$ เปลี่ยนจาก $+ \to -$ ที่ $c$ $\implies$ <strong>สูงสุดสัมพัทธ์</strong><br />
+            • $f'$ เปลี่ยนจาก $- \to +$ ที่ $c$ $\implies$ <strong>ต่ำสุดสัมพัทธ์</strong>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">การทดสอบอนุพันธ์อันดับสอง (Second Derivative Test)</div>
+            ถ้า $f'(c) = 0$:<br />
+            • $f''(c) < 0 \implies$ <strong>สูงสุดสัมพัทธ์</strong> (กราฟคว่ำ)<br />
+            • $f''(c) > 0 \implies$ <strong>ต่ำสุดสัมพัทธ์</strong> (กราฟหงาย)
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3>4. ปริพันธ์และพื้นที่ใต้เส้นโค้ง</h3>
+          <div class="formula-block">
+            <div class="formula-title">ปริพันธ์ไม่จำกัดเขต</div>
+            $$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$$
+            $$\int [k f(x) \pm g(x)]\,dx = k\int f(x)\,dx \pm \int g(x)\,dx$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">ทฤษฎีบทหลักมูลของแคลคูลัส (ปริพันธ์จำกัดเขต)</div>
+            $$\int_a^b f(x)\,dx = F(b) - F(a) \quad \text{เมื่อ } F'(x) = f(x)$$
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">พื้นที่ปิดล้อมด้วยเส้นโค้งบน $[a, b]$</div>
+            • ถ้า $f(x) \ge 0$: พื้นที่ $= \int_a^b f(x)\,dx$<br />
+            • ถ้า $f(x) \le 0$: พื้นที่ $= -\int_a^b f(x)\,dx = \left|\int_a^b f(x)\,dx\right|$
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Screen Annotation Canvas & Floating Palette -->
+  <canvas id="drawCanvas"></canvas>
+  <div class="pen-palette" id="penPalette">
+    <button type="button" class="color-dot active" data-color="#DC2626" style="background:#DC2626" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#059669" style="background:#059669" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#D97706" style="background:#D97706" title="สีส้ม"></button>
+    <button type="button" class="pill-btn" id="btnClearDraw">ล้างหน้าจอ</button>
+    <button type="button" class="pill-btn" id="btnCloseDraw">ปิดปากกา</button>
+  </div>
+
+  <script src="assets/chapters/calculus-data.js"></script>
+  <script src="assets/chapters/calculus.js"></script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th" data-media="counting" data-lesson="2" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>หลักการนับเบื้องต้น — คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 2 (KRU DO MATH)</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/counting.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Annotation Canvas -->
+  <canvas id="pen-canvas"></canvas>
+  <div id="pen-toolbar" class="pen-toolbar" role="toolbar" aria-label="เครื่องมือปากกา">
+    <span style="font-weight:700;font-size:0.82rem;">ปากกา:</span>
+    <button type="button" class="color-dot active" data-pen-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-pen-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-pen-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-pen-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button type="button" id="btn-pen-undo" class="chip" title="ย้อนกลับ 1 เส้น">ย้อนกลับ</button>
+    <button type="button" id="btn-pen-clear" class="chip" title="ล้างกระดาน">ล้าง</button>
+    <button type="button" id="btn-pen-close" class="chip" title="ปิดโหมดปากกา">ปิด</button>
+  </div>
+
+  <!-- Top Classroom Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <div class="brand-badge">
+        <span class="brand-pill">KRU DO MATH</span>
+        <div>
+          <div class="chapter-title">บทที่ 2: หลักการนับเบื้องต้น</div>
+          <span class="chapter-sub">คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 2 (สสวท. 2560)</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-tabs" aria-label="โหมดการเรียนรู้">
+      <button type="button" class="main-tab active" data-mode="explore">1. สำรวจ</button>
+      <button type="button" class="main-tab" data-mode="quiz">2. ทายคำตอบ</button>
+      <button type="button" class="main-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-tools">
+      <button type="button" id="btn-font" class="tool-btn" title="ขยายฟอนต์สำหรับสอนหน้าชั้นเรียน">A+</button>
+      <button type="button" id="btn-theme" class="tool-btn" title="สลับโหมดมืด/สว่าง">โหมดมืด</button>
+      <button type="button" id="btn-pen" class="tool-btn" title="ปากกาวาดเขียนบนหน้าจอ">ปากกา</button>
+      <button type="button" id="btn-fullscreen" class="tool-btn" title="เต็มหน้าจอ">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-section active">
+      <div class="sublab-bar">
+        <button type="button" class="sublab-btn active" data-sublab="tree">
+          <div class="sublab-num">ห้องทดลอง 1</div>
+          <div class="sublab-name">กฎการคูณ/บวก &amp; แผนภาพต้นไม้</div>
+          <div class="sublab-desc">ปรับขั้นตอน วาดแผนภาพต้นไม้ SVG อัตโนมัติ</div>
+        </button>
+        <button type="button" class="sublab-btn" data-sublab="perm">
+          <div class="sublab-num">ห้องทดลอง 2</div>
+          <div class="sublab-name">เรียงสับเปลี่ยน vs จัดหมู่</div>
+          <div class="sublab-desc">เทียบ P(n,r) กับ C(n,r), วงกลม (n-1)!, เรียงของซ้ำ</div>
+        </button>
+        <button type="button" class="sublab-btn" data-sublab="pascal">
+          <div class="sublab-num">ห้องทดลอง 3</div>
+          <div class="sublab-name">สามเหลี่ยมปาสคาล &amp; ทวินาม</div>
+          <div class="sublab-desc">คลิกดูความสัมพันธ์ปาสคาล กระจาย (a+b)^n</div>
+        </button>
+      </div>
+
+      <!-- SUB-LAB 1: Multiplication/Addition Rule & Tree Visualizer -->
+      <div id="sublab-tree" class="sublab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">ตั้งค่าสถานการณ์การนับ</h2>
+
+            <div class="control-group">
+              <div class="control-label"><span>หลักการนับ</span></div>
+              <div class="chip-row">
+                <button type="button" class="chip active" data-tree-rule="mult">กฎการคูณ (ทำต่อเนื่อง)</button>
+                <button type="button" class="chip" data-tree-rule="add">กฎการบวก (แยกกรณี)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>สถานการณ์ตัวอย่าง</span></div>
+              <div class="chip-row">
+                <button type="button" class="chip active" data-tree-preset="outfit">เสื้อ × กางเกง × รองเท้า</button>
+                <button type="button" class="chip" data-tree-preset="code">รหัสเลข 3 หลัก</button>
+                <button type="button" class="chip" data-tree-preset="route">เส้นทาง A → B → C</button>
+                <button type="button" class="chip" data-tree-preset="menu">ชุดอาหาร</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="tree-norepeat-wrap" style="display:none;">
+              <div class="control-label"><span>เงื่อนไขตัวเลข</span></div>
+              <div class="chip-row">
+                <button type="button" class="chip active" data-code-rep="allow">ใช้เลขซ้ำได้</button>
+                <button type="button" class="chip" data-code-rep="unique">ห้ามใช้เลขซ้ำ</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>จำนวนขั้นตอน / กรณี</span>
+                <span id="tree-stages-val" class="badge-val">3 ขั้นตอน</span>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="chip" data-tree-stages="2">2 ขั้นตอน</button>
+                <button type="button" class="chip active" data-tree-stages="3">3 ขั้นตอน</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="tree-s1-label">ขั้นที่ 1 (เสื้อ)</span>
+                <span id="tree-s1-val" class="badge-val">3 แบบ</span>
+              </div>
+              <input id="tree-s1" type="range" min="1" max="4" value="3">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span id="tree-s2-label">ขั้นที่ 2 (กางเกง)</span>
+                <span id="tree-s2-val" class="badge-val">2 แบบ</span>
+              </div>
+              <input id="tree-s2" type="range" min="1" max="4" value="2">
+            </div>
+
+            <div class="control-group" id="tree-s3-wrap">
+              <div class="control-label">
+                <span id="tree-s3-label">ขั้นที่ 3 (รองเท้า)</span>
+                <span id="tree-s3-val" class="badge-val">2 แบบ</span>
+              </div>
+              <input id="tree-s3" type="range" min="1" max="3" value="2">
+            </div>
+
+            <div class="muted" style="margin-top:8px;">
+              เคล็ดลับสอนหน้าชั้น: คลิกที่จุดปลายกิ่งใดก็ได้บนแผนภาพต้นไม้ เพื่อไฮไลต์เส้นทางที่เลือก
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="formula-banner">
+              <div>
+                <div style="font-size:0.8rem;font-weight:700;color:var(--primary);" id="tree-rule-title">กฎการคูณ (Multiplication Rule)</div>
+                <div id="tree-formula-tex" style="font-size:1.15rem;margin-top:4px;"></div>
+              </div>
+              <div style="text-align:right;">
+                <div class="muted">ผลลัพธ์ทั้งหมด</div>
+                <div id="tree-total-num" style="font-size:1.65rem;font-weight:700;color:var(--primary);line-height:1.1;">12 วิธี</div>
+              </div>
+            </div>
+
+            <div class="svg-stage" id="tree-svg-container"></div>
+
+            <div id="tree-selected-info" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);font-size:0.9rem;">
+              คลิกที่ปลายกิ่งในแผนภาพต้นไม้เพื่อดูรายละเอียดเส้นทาง
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 2: Permutations vs Combinations, Circular, Repetition -->
+      <div id="sublab-perm" class="sublab-panel">
+        <div class="chip-row" style="margin-bottom:14px;">
+          <button type="button" class="chip active" data-perm-tab="compare">2.1 เทียบสดๆ P(n,r) vs C(n,r)</button>
+          <button type="button" class="chip" data-perm-tab="circular">2.2 เรียงเชิงวงกลม (n-1)!</button>
+          <button type="button" class="chip" data-perm-tab="repeat">2.3 เรียงของซ้ำ n! / (n1! n2! ...)</button>
+        </div>
+
+        <!-- 2.1 Compare P(n,r) vs C(n,r) -->
+        <div id="perm-view-compare">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;">
+              <div style="flex:1 1 200px;">
+                <div class="control-label">
+                  <span>จำนวนสิ่งของทั้งหมด ($n$)</span>
+                  <span id="pc-n-val" class="badge-val">n = 4</span>
+                </div>
+                <input id="pc-n" type="range" min="2" max="6" value="4">
+              </div>
+              <div style="flex:1 1 200px;">
+                <div class="control-label">
+                  <span>จำนวนที่เลือกมา ($r$)</span>
+                  <span id="pc-r-val" class="badge-val">r = 2</span>
+                </div>
+                <input id="pc-r" type="range" min="1" max="4" value="2">
+              </div>
+              <div style="flex:1 1 220px;">
+                <div class="control-label"><span>สัญลักษณ์สิ่งของ</span></div>
+                <div class="chip-row">
+                  <button type="button" class="chip active" data-pc-set="letters">A, B, C, ...</button>
+                  <button type="button" class="chip" data-pc-set="numbers">1, 2, 3, ...</button>
+                  <button type="button" class="chip" data-pc-set="emoji">คน / สัญลักษณ์</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="formula-banner violet" style="margin-top:14px;margin-bottom:0;">
+              <div id="pc-bridge-tex" style="font-size:1.08rem;"></div>
+              <div class="muted">คลิกกลุ่มในฝั่ง <b>จัดหมู่</b> เพื่อไฮไลต์ทุกรูปแบบที่สลับที่ได้ในฝั่ง <b>เรียงสับเปลี่ยน</b> ($r!$ แบบต่อกลุ่ม)</div>
+            </div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <h3 class="card-title">
+                <span>การเรียงสับเปลี่ยน — ลำดับสำคัญ</span>
+                <span id="pc-p-count" class="badge-val">12 วิธี</span>
+              </h3>
+              <div id="pc-p-formula" class="formula-box"></div>
+              <div class="muted" style="margin-bottom:8px;">ตัวอย่าง: เลือกประธานและรองประธาน (สลับตำแหน่ง = วิธีใหม่)</div>
+              <div id="pc-p-list" class="outcome-grid"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">
+                <span>การจัดหมู่ — ลำดับไม่สำคัญ</span>
+                <span id="pc-c-count" class="badge-val" style="background:var(--emerald-soft);color:var(--emerald);">6 วิธี</span>
+              </h3>
+              <div id="pc-c-formula" class="formula-box"></div>
+              <div class="muted" style="margin-bottom:8px;">ตัวอย่าง: เลือกตัวแทน 2 คน (AB กับ BA ถือเป็นชุดเดียวกัน)</div>
+              <div id="pc-c-list" class="outcome-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Circular Permutation -->
+        <div id="perm-view-circular" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">ตั้งค่าโต๊ะกลม / พวงกุญแจ</h3>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>จำนวนคน / ลูกปัด ($n$)</span>
+                  <span id="circ-n-val" class="badge-val">n = 5</span>
+                </div>
+                <input id="circ-n" type="range" min="3" max="8" value="5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>ประเภทวงกลม</span></div>
+                <div class="chip-row">
+                  <button type="button" class="chip active" data-circ-mode="2d">โต๊ะกลม 2 มิติ (พลิกไม่ได้)</button>
+                  <button type="button" class="chip" data-circ-mode="3d">พวงกุญแจ/กำไล 3 มิติ (พลิกได้)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>ทดลองหมุนโต๊ะให้เห็นการซ้ำ</span></div>
+                <div class="chip-row">
+                  <button type="button" id="btn-circ-ccw" class="btn-secondary">↺ หมุนทวนเข็ม</button>
+                  <button type="button" id="btn-circ-cw" class="btn-primary">↻ หมุนตามเข็ม</button>
+                  <button type="button" id="btn-circ-auto" class="btn-secondary">หมุนอัตโนมัติ</button>
+                  <button type="button" id="btn-circ-flip" class="btn-amber" style="display:none;">⇄ พลิกด้าน</button>
+                  <button type="button" id="btn-circ-reset" class="btn-secondary">รีเซ็ต</button>
+                </div>
+              </div>
+
+              <div id="circ-explain" class="formula-box" style="margin-top:14px;font-size:0.9rem;"></div>
+            </div>
+
+            <div class="card">
+              <div class="formula-banner emerald">
+                <div id="circ-formula-tex" style="font-size:1.12rem;"></div>
+                <div id="circ-rot-badge" class="badge-val">หมุนไปแล้ว 0 / 5 ครั้ง (แบบเดิม!)</div>
+              </div>
+              <div class="svg-stage" id="circ-svg-container" style="min-height:350px;"></div>
+              <div class="muted" style="margin-top:10px;">
+                สังเกตว่าไม่ว่าจะหมุนโต๊ะไปกี่ตำแหน่ง <b>คนข้างซ้ายและคนข้างขวาของทุกคนยังเป็นคนเดิม</b> จึงถือเป็นวิธีเดียวกันทั้งหมด $n$ รูปแบบ
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 Permutations with Repetition -->
+        <div id="perm-view-repeat" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">สร้างคำจากตัวอักษรที่มีของซ้ำ</h3>
+              <div class="control-group">
+                <div class="control-label"><span>พิมพ์คำหรือตัวเลข (สูงสุด 11 ตัว)</span></div>
+                <input id="rep-input" type="text" class="text-input" maxlength="11" value="BANANA" aria-label="พิมพ์คำสำหรับคำนวณการเรียงของซ้ำ">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>คำตัวอย่างยอดฮิตในข้อสอบ</span></div>
+                <div class="chip-row">
+                  <button type="button" class="chip" data-rep-word="MATH">MATH</button>
+                  <button type="button" class="chip" data-rep-word="BOOK">BOOK</button>
+                  <button type="button" class="chip active" data-rep-word="BANANA">BANANA</button>
+                  <button type="button" class="chip" data-rep-word="SUCCESS">SUCCESS</button>
+                  <button type="button" class="chip" data-rep-word="MISSISSIPPI">MISSISSIPPI</button>
+                  <button type="button" class="chip" data-rep-word="11223">11223</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>ตารางนับจำนวนตัวอักษรซ้ำ</span></div>
+                <div id="rep-freq-list" class="chip-row"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="formula-banner amber">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:700;color:var(--amber);">การเรียงสับเปลี่ยนสิ่งของที่ซ้ำกันบางส่วน</div>
+                  <div id="rep-formula-tex" style="font-size:1.15rem;margin-top:4px;"></div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="muted">จำนวนวิธีที่แตกต่างกัน</div>
+                  <div id="rep-total-val" style="font-size:1.55rem;font-weight:700;color:var(--amber);">60 วิธี</div>
+                </div>
+              </div>
+
+              <div class="muted">ตัวอักษรสีเดียวกันคือของที่เหมือนกัน (สลับกันเองไม่เกิดคำใหม่ จึงต้องหารด้วย $n_i!$)</div>
+              <div id="rep-tiles" class="letter-tiles"></div>
+
+              <div style="margin-top:14px;">
+                <div class="control-label">
+                  <span>ตัวอย่างคำที่เรียงได้จริง</span>
+                  <span id="rep-sample-note" class="muted"></span>
+                </div>
+                <div id="rep-samples" class="outcome-grid" style="max-height:170px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 3: Pascal's Triangle & Binomial Theorem -->
+      <div id="sublab-pascal" class="sublab-panel">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;">
+            <div style="flex:1 1 260px;">
+              <div class="control-label">
+                <span>กำลังของทวินาม ($n$)</span>
+                <span id="pascal-n-val" class="badge-val">n = 5</span>
+              </div>
+              <input id="pascal-n" type="range" min="0" max="8" value="5">
+            </div>
+            <div style="flex:1 1 240px;">
+              <div class="control-label">
+                <span>พจน์ที่สนใจ ($r$) ในแถว $n$</span>
+                <span id="pascal-r-val" class="badge-val">r = 2 (พจน์ที่ 3)</span>
+              </div>
+              <input id="pascal-r" type="range" min="0" max="5" value="2">
+            </div>
+            <div style="flex:0 0 auto;">
+              <div class="control-label"><span>เครื่องหมายในวงเล็บ</span></div>
+              <div class="chip-row">
+                <button type="button" class="chip active" data-binom-sign="+">(a + b)ⁿ</button>
+                <button type="button" class="chip" data-binom-sign="-">(a − b)ⁿ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">
+              <span>สามเหลี่ยมปาสคาล (คลิกดูความสัมพันธ์)</span>
+              <span id="pascal-row-sum" class="badge-val">ผลบวกแถว = 32</span>
+            </h3>
+            <div class="pascal-wrap" id="pascal-triangle"></div>
+            <div id="pascal-identity-box" class="formula-box" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">การกระจายทวินาม &amp; พจน์ทั่วไป</h3>
+            <div class="formula-banner">
+              <div style="width:100%;">
+                <div style="font-size:0.8rem;font-weight:700;color:var(--primary);">การกระจายเต็มรูป (Full Expansion)</div>
+                <div id="binom-expansion-tex" style="margin-top:6px;overflow-x:auto;padding-bottom:4px;"></div>
+              </div>
+            </div>
+
+            <div class="formula-banner violet">
+              <div style="width:100%;">
+                <div style="font-size:0.8rem;font-weight:700;color:var(--violet);">สูตรพจน์ทั่วไป $T_{r+1}$ (General Term)</div>
+                <div id="binom-general-tex" style="margin-top:6px;overflow-x:auto;"></div>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">สมบัติสำคัญของแถวที่ <span id="pascal-prop-n">5</span></div>
+              <div id="pascal-props-tex" style="font-size:0.92rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CLASSROOM QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-section">
+      <div class="quiz-stage">
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div class="chip-row" id="quiz-cat-row">
+            <button type="button" class="chip active" data-quiz-cat="all">ทั้งหมด</button>
+            <button type="button" class="chip" data-quiz-cat="mult">กฎการคูณ/สร้างเลข</button>
+            <button type="button" class="chip" data-quiz-cat="line">แถวตรง (ติด/แยก)</button>
+            <button type="button" class="chip" data-quiz-cat="circle">วงกลม</button>
+            <button type="button" class="chip" data-quiz-cat="comb">จัดหมู่/กรรมการ</button>
+            <button type="button" class="chip" data-quiz-cat="binom">ทวินาม</button>
+          </div>
+          <div class="muted">
+            คีย์ลัด: <span class="kbd">Space</span> ซ่อน/เฉลย • <span class="kbd">R</span> สุ่มข้อใหม่
+          </div>
+        </div>
+
+        <div class="quiz-question-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="quiz-tag" class="badge-val">กฎการคูณ/สร้างเลข</span>
+            <span id="quiz-counter" class="muted">ข้อที่ 1 • เฉลยแล้ว 0 ข้อ</span>
+          </div>
+
+          <div id="quiz-problem" class="quiz-problem-text"></div>
+
+          <div id="quiz-hint" class="quiz-hint-box"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" id="btn-quiz-reveal" class="btn-primary">เฉลยคำตอบ (Space)</button>
+            <button type="button" id="btn-quiz-hint" class="btn-amber">แสดงคำใบ้</button>
+            <button type="button" id="btn-quiz-random" class="btn-secondary">สุ่มข้อใหม่ (R)</button>
+          </div>
+
+          <div id="quiz-hidden-box" class="quiz-hidden-placeholder">
+            คำตอบถูกซ่อนอยู่ — ให้นักเรียนช่วยกันคิดก่อน แล้วกด <b>เฉลยคำตอบ</b> หรือกด <span class="kbd">Space</span>
+          </div>
+
+          <div id="quiz-answer" class="quiz-answer-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section id="mode-summary" class="mode-section">
+      <div class="card" style="margin-bottom:16px;">
+        <h2 class="card-title">ผังตัดสินใจ: โจทย์ข้อนี้ใช้สูตรไหนดี?</h2>
+        <div class="grid-3">
+          <div class="flow-step">
+            <div class="flow-q">ขั้นที่ 1: ลำดับสำคัญไหม?</div>
+            <div class="flow-branch">
+              <div class="flow-outcome" style="border-left:4px solid var(--emerald);">
+                <b>ไม่สำคัญ</b> (สลับที่แล้วถือเป็นกลุ่มเดิม เช่น เลือกตัวแทน/คณะกรรมการ/ไพ่ในมือ)
+                <div style="margin-top:6px;">$\Rightarrow$ ใช้ <b>การจัดหมู่</b> $C_{n,r} = \binom{n}{r} = \frac{n!}{(n-r)!r!}$</div>
+              </div>
+              <div class="flow-outcome" style="border-left:4px solid var(--primary);">
+                <b>สำคัญ</b> (สลับที่แล้วถือเป็นวิธีใหม่ เช่น ตำแหน่ง/รหัส/แถวคิว)
+                <div style="margin-top:6px;">$\Rightarrow$ ไปดู <b>ขั้นที่ 2</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-q">ขั้นที่ 2: เรียงแบบแถวตรง หรือ วงกลม?</div>
+            <div class="flow-branch">
+              <div class="flow-outcome" style="border-left:4px solid var(--primary);">
+                <b>แถวตรง (ของต่างกันทั้งหมด)</b>
+                <div style="margin-top:4px;">เลือกมา $r$ ชิ้น: $P_{n,r} = \frac{n!}{(n-r)!}$<br>เรียงครบ $n$ ชิ้น: $n!$</div>
+              </div>
+              <div class="flow-outcome" style="border-left:4px solid var(--amber);">
+                <b>แถวตรง (มีของซ้ำกัน)</b>
+                <div style="margin-top:4px;">เรียงครบ $n$ ชิ้น: $\frac{n!}{n_1! n_2! \dots n_k!}$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-q">ขั้นที่ 3: ถ้าเป็นวงกลม พลิกได้ไหม?</div>
+            <div class="flow-branch">
+              <div class="flow-outcome" style="border-left:4px solid var(--violet);">
+                <b>2 มิติ (พลิกไม่ได้)</b> เช่น นั่งรอบโต๊ะกลม
+                <div style="margin-top:4px;">$\Rightarrow (n-1)!$ วิธี</div>
+              </div>
+              <div class="flow-outcome" style="border-left:4px solid var(--rose);">
+                <b>3 มิติ (พลิกกลับด้านได้)</b> เช่น พวงกุญแจ กำไล สร้อยคอ ($n \ge 3$)
+                <div style="margin-top:4px;">$\Rightarrow \frac{(n-1)!}{2}$ วิธี</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="formula-card">
+          <h3>1. กฎการคูณ &amp; กฎการบวก</h3>
+          <div class="formula-box">
+            $$\text{งานต่อเนื่อง } k \text{ ขั้น: } n_1 \times n_2 \times \dots \times n_k$$
+            $$\text{แยกกรณีไม่เกิดร่วมกัน: } n_1 + n_2 + \dots + n_k$$
+          </div>
+          <p class="muted">งานยังไม่เสร็จให้ <b>คูณ</b> • งานเสร็จแล้วแยกกรณีให้ <b>บวก</b></p>
+        </div>
+
+        <div class="formula-card">
+          <h3>2. แฟกทอเรียล (Factorial)</h3>
+          <div class="formula-box">
+            $$n! = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1$$
+            $$0! = 1, \quad n! = n \cdot (n-1)!$$
+          </div>
+          <p class="muted">ทำไม $0! = 1$? จาก $n! = n(n-1)!$ แทน $n=1$ จะได้ $1! = 1 \cdot 0! \Rightarrow 0! = 1$</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>3. เทคนิคแถวตรง: มัดรวม vs แทรกช่อง</h3>
+          <div class="formula-box">
+            $$\text{ติดกัน: มัดรวมเป็น 1 ก้อน แล้วคูณสลับในมัด}$$
+            $$\text{แยกกัน: เรียงคนอื่นก่อน แล้วแทรกในช่องว่าง}$$
+          </div>
+          <p class="muted">หากห้ามติดกันเพียง 2 คน สามารถใช้ <b>ทั้งหมด − ติดกัน</b> ได้เช่นกัน</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>4. ความสัมพันธ์ $P_{n,r}$ และ $C_{n,r}$</h3>
+          <div class="formula-box">
+            $$P_{n,r} = C_{n,r} \cdot r! \iff C_{n,r} = \frac{P_{n,r}}{r!}$$
+            $$\binom{n}{r} = \binom{n}{n-r}, \quad \binom{n}{0} = \binom{n}{n} = 1$$
+          </div>
+          <p class="muted">เลือกของ $r$ ชิ้นก่อน แล้วค่อยนำมาเรียงสลับที่ได้ $r!$ วิธี</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>5. สามเหลี่ยมปาสคาล (Pascal's Identity)</h3>
+          <div class="formula-box">
+            $$\binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}$$
+            $$\sum_{r=0}^{n} \binom{n}{r} = 2^n$$
+          </div>
+          <p class="muted">จำนวนสับเซตทั้งหมดของเซตที่มีสมาชิก $n$ ตัว เท่ากับ $2^n$</p>
+        </div>
+
+        <div class="formula-card">
+          <h3>6. ทฤษฎีบททวินาม (Binomial Theorem)</h3>
+          <div class="formula-box">
+            $$(a+b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r$$
+            $$T_{r+1} = \binom{n}{r} a^{n-r} b^r$$
+          </div>
+          <p class="muted">ระวัง: กระจายแล้วมีทั้งหมด $n+1$ พจน์ และพจน์ที่ $k$ ให้ใช้ $r = k - 1$</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/counting-data.js"></script>
+  <script src="assets/chapters/counting.js"></script>
+</body>
+</html>

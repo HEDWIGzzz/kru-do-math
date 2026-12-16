@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th" data-media="higher-factoring" data-lesson="2" data-class-theme>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.3 เล่ม 1 บทที่ 2: การแยกตัวประกอบของพหุนามที่มีดีกรีสูงกว่าสอง | KRU DO MATH</title>
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="assets/chapters/higher-factoring.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Annotation Canvas -->
+  <canvas id="drawCanvas"></canvas>
+
+  <!-- Floating Pen Palette -->
+  <div id="penBar" class="pen-bar" role="toolbar" aria-label="เครื่องมือปากกา">
+    <span style="font-size:0.82rem;font-weight:700;padding:0 0.25rem;">ปากกา</span>
+    <button type="button" class="color-dot active" data-pen-color="#DC2626" style="background:#DC2626;" aria-label="สีแดง"></button>
+    <button type="button" class="color-dot" data-pen-color="#2563EB" style="background:#2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-pen-color="#D97706" style="background:#D97706;" aria-label="สีส้ม"></button>
+    <button type="button" class="color-dot" data-pen-color="#059669" style="background:#059669;" aria-label="สีเขียว"></button>
+    <button type="button" id="clearPenBtn" class="tool-btn" style="padding:0.25rem 0.6rem;min-height:28px;">ล้างเส้น</button>
+    <button type="button" id="closePenBtn" class="tool-btn" style="padding:0.25rem 0.6rem;min-height:28px;">ปิด</button>
+  </div>
+
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <span class="chapter-badge">ม.3 เล่ม 1 • บทที่ 2 การแยกตัวประกอบดีกรีสูงกว่าสอง</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">1. สำรวจ</button>
+        <button type="button" class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">2. ทายคำตอบ</button>
+        <button type="button" class="mode-tab" data-mode="summary" role="tab" aria-selected="false">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" id="fontBtn" class="tool-btn" title="ปรับขนาดตัวอักษรสำหรับจอห้องเรียน">A+</button>
+        <button type="button" id="themeBtn" class="tool-btn" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button type="button" id="penBtn" class="tool-btn" title="เปิดปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="fullscreenBtn" class="tool-btn" title="ขยายเต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="panel-explore" class="panel active">
+      <div class="sub-pill-bar">
+        <button type="button" class="sub-pill active" data-lab="cubes">1A. ห้องทดลองผลบวกและผลต่างกำลังสาม ($A^3 \pm B^3$)</button>
+        <button type="button" class="sub-pill" data-lab="grouping">1B. ห้องทดลองพหุนามดีกรีสูงกว่าสอง (จัดกลุ่ม &amp; แทนตัวแปร)</button>
+      </div>
+
+      <!-- Lab 1A: Cubes -->
+      <div id="lab-cubes" class="grid-2">
+        <div class="card">
+          <h2 class="section-title">ห้องทดลองผลบวกและผลต่างกำลังสาม</h2>
+          <p class="section-sub">เลือกค่า $A$, ค่า $B$ และเครื่องหมายเพื่อดูการจัดรูปและการใช้กฎ <strong>SOAP (เหมือน-ตรงข้าม-บวกเสมอ)</strong></p>
+
+          <div class="control-group">
+            <div class="control-label"><span>รูปแบบสูตร</span></div>
+            <div class="op-toggle">
+              <button type="button" class="op-btn active" data-op="plus">ผลบวกกำลังสาม ($A^3 + B^3$)</button>
+              <button type="button" class="op-btn" data-op="minus">ผลต่างกำลังสาม ($A^3 - B^3$)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>กำหนดพจน์หน้า $A$</span>
+              <span id="labelA" style="color:var(--primary);font-weight:700;">$A = x$</span>
+            </div>
+            <div class="chip-row" id="chipsA">
+              <button type="button" class="chip-btn active" data-a="1">$x$</button>
+              <button type="button" class="chip-btn" data-a="2">$2x$</button>
+              <button type="button" class="chip-btn" data-a="3">$3x$</button>
+              <button type="button" class="chip-btn" data-a="4">$4x$</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>กำหนดพจน์หลัง $B$</span>
+              <span id="labelB" style="color:var(--primary);font-weight:700;">$B = 2$</span>
+            </div>
+            <div class="chip-row" id="chipsB">
+              <button type="button" class="chip-btn" data-b="1">1</button>
+              <button type="button" class="chip-btn active" data-b="2">2</button>
+              <button type="button" class="chip-btn" data-b="3">3</button>
+              <button type="button" class="chip-btn" data-b="4">4</button>
+              <button type="button" class="chip-btn" data-b="5">5</button>
+            </div>
+          </div>
+
+          <div class="formula-stage">
+            <div style="font-size:0.86rem;font-weight:600;color:var(--text-muted);">จัดรูปพหุนามตั้งต้นเป็นกำลังสาม</div>
+            <div id="cubeSetupMath" class="formula-main"></div>
+            <div style="font-size:0.86rem;font-weight:600;color:var(--text-muted);margin-top:0.65rem;">แยกตัวประกอบได้เป็น</div>
+            <div id="cubeFactoredMath" class="formula-main" style="color:var(--primary);"></div>
+
+            <div id="soapTokenRow" class="soap-token-row"></div>
+
+            <div class="soap-legend">
+              <div class="soap-pill soap-s">S: เหมือน (Same)<br><span id="soapDescS">เหมือนเครื่องหมายโจทย์</span></div>
+              <div class="soap-pill soap-o">O: ตรงข้าม (Opposite)<br><span id="soapDescO">ตรงข้ามเครื่องหมายโจทย์</span></div>
+              <div class="soap-pill soap-ap">AP: บวกเสมอ (Always +)<br><span>หน้า $B^2$ เป็น $+$ เสมอ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">ภาพจำลองเชิงเรขาคณิตของปริมาตรลูกบาศก์</h2>
+          <p class="section-sub">แสดงแนวคิดพื้นที่/ปริมาตรเมื่อเทียบด้าน $A$ และ $B$ (จำลองสัดส่วนสำหรับ $x=2$ หรือหน่วยเชิงเปรียบเทียบ)</p>
+          <div class="svg-box">
+            <svg id="cubeSvg" viewBox="0 0 420 320" aria-label="ภาพจำลองปริมาตรลูกบาศก์"></svg>
+            <div id="geoCaption" class="geo-caption"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 1B: Higher Degree Grouping & Substitution -->
+      <div id="lab-grouping" class="grid-2" style="display:none;">
+        <div class="card">
+          <h2 class="section-title">เลือกตัวอย่างพหุนามดีกรี 3–6</h2>
+          <p class="section-sub">ฝึกมองโครงสร้างแล้วกดเดินทีละขั้นตามลำดับจนแยกตัวประกอบสมบูรณ์</p>
+
+          <div class="chip-row" id="exampleSelector" style="margin-bottom:1rem;"></div>
+
+          <div class="formula-stage" style="text-align:left;">
+            <div style="font-size:0.85rem;font-weight:700;color:var(--primary);" id="exCategory"></div>
+            <div id="exTitleMath" class="formula-main" style="text-align:left;font-size:1.55rem;"></div>
+            <div id="exHint" style="font-size:0.9rem;color:var(--text-muted);"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="prevStepBtn" class="btn-secondary">◀ ขั้นก่อนหน้า</button>
+            <button type="button" id="nextStepBtn" class="btn-primary">ขั้นถัดไป ▶</button>
+            <button type="button" id="allStepsBtn" class="btn-secondary">แสดงทั้งหมด</button>
+            <button type="button" id="resetStepBtn" class="btn-secondary">เริ่มใหม่</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">ขั้นตอนการแยกตัวประกอบ (<span id="stepProgress">1 / 4</span>)</h2>
+          <div id="stepListContainer" class="step-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-stage card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <h2 class="section-title">ทายคำตอบหน้าชั้นเรียน (Classroom Quiz)</h2>
+            <p class="section-sub" style="margin-bottom:0;">เลือกหมวดโจทย์ ให้นักเรียนช่วยกันแยกตัวประกอบ แล้วกดเฉลยทีละขั้น</p>
+          </div>
+          <div class="kbd-hint">
+            <span>คีย์ลัด:</span>
+            <kbd>Space</kbd><span>ซ่อน/เฉลย</span>
+            <kbd>R</kbd><span>สุ่มข้อใหม่</span>
+          </div>
+        </div>
+
+        <div class="chip-row" id="quizFilterRow" style="margin-top:0.9rem;">
+          <button type="button" class="chip-btn active" data-qcat="all">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-qcat="sum_cube">ผลบวกกำลังสาม ($A^3+B^3$)</button>
+          <button type="button" class="chip-btn" data-qcat="diff_cube">ผลต่างกำลังสาม ($A^3-B^3$)</button>
+          <button type="button" class="chip-btn" data-qcat="deg4">ดีกรี 4 รูปกำลังสอง</button>
+          <button type="button" class="chip-btn" data-qcat="group3">จัดกลุ่มดีกรี 3</button>
+        </div>
+
+        <div class="quiz-problem-box">
+          <div id="quizMeta" style="font-size:0.88rem;font-weight:700;color:var(--primary);"></div>
+          <div id="quizQuestionMath" class="quiz-q-math"></div>
+          <div id="quizPromptText" style="font-size:0.92rem;color:var(--text-muted);">จงแยกตัวประกอบของพหุนามต่อไปนี้</div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" id="toggleAnswerBtn" class="btn-primary">👁️ เฉลยคำตอบ (Space)</button>
+          <button type="button" id="randomQuizBtn" class="btn-secondary">🎲 สุ่มข้อใหม่ (R)</button>
+          <button type="button" id="prevQuizBtn" class="btn-secondary">◀ ข้อก่อนหน้า</button>
+          <button type="button" id="nextQuizBtn" class="btn-secondary">ข้อถัดไป ▶</button>
+        </div>
+
+        <div id="quizAnswerBox" class="quiz-answer-box hidden-state">
+          <div id="quizAnswerContent">กดปุ่ม <strong>เฉลยคำตอบ</strong> หรือกด <kbd>Space</kbd> เพื่อแสดงวิธีทำและคำตอบ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY & PROOF ==================== -->
+    <section id="panel-summary" class="panel">
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h3 class="section-title" style="color:var(--primary);">1. ผลบวกของกำลังสาม</h3>
+          <div class="formula-main" style="text-align:left;">$$A^3 + B^3 = (A + B)(A^2 - AB + B^2)$$</div>
+          <div class="proof-box">
+            <strong>พิสูจน์โดยการคูณกระจาย:</strong><br />
+            $(A+B)(A^2 - AB + B^2) = A^3 - A^2B + AB^2 + A^2B - AB^2 + B^3 = A^3 + B^3$
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3 class="section-title" style="color:var(--primary);">2. ผลต่างของกำลังสาม</h3>
+          <div class="formula-main" style="text-align:left;">$$A^3 - B^3 = (A - B)(A^2 + AB + B^2)$$</div>
+          <div class="proof-box">
+            <strong>พิสูจน์โดยการคูณกระจาย:</strong><br />
+            $(A-B)(A^2 + AB + B^2) = A^3 + A^2B + AB^2 - A^2B - AB^2 - B^3 = A^3 - B^3$
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3 class="section-title">3. ผลต่างของกำลังสอง</h3>
+          <div class="formula-main" style="text-align:left;">$$A^2 - B^2 = (A - B)(A + B)$$</div>
+          <div class="proof-box">
+            <strong>ใช้บ่อยในดีกรี 4 และการจัดกลุ่ม:</strong><br />
+            เช่น $x^4 - 16 = (x^2)^2 - 4^2 = (x^2 - 4)(x^2 + 4) = (x-2)(x+2)(x^2+4)$
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <h3 class="section-title">4. กำลังสองสมบูรณ์</h3>
+          <div class="formula-main" style="text-align:left;">$$(A \pm B)^2 = A^2 \pm 2AB + B^2$$</div>
+          <div class="proof-box">
+            <strong>ใช้จัดรูปพหุนามดีกรี 4:</strong><br />
+            เช่น $x^4 + 6x^2 + 9 = (x^2 + 3)^2$ หรือใช้เทคนิคบวกเข้า–ลบออกให้เป็น $A^2 - B^2$
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">แผนผัง 4 ขั้น การแยกตัวประกอบพหุนามดีกรีสูงกว่าสอง</h2>
+        <p class="section-sub">ใช้เป็นเข็มทิศตัดสินใจทุกครั้งที่เจอโจทย์ดีกรี 3 ขึ้นไป</p>
+        <div class="flowchart-grid">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <strong>ดึงตัวร่วมก่อนเสมอ</strong>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0.35rem 0 0;">
+              ตรวจหา ห.ร.ม. ของทุกพจน์ก่อน เช่น $2x^4 - 16x = 2x(x^3 - 8)$
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <strong>สังเกตจำนวนพจน์</strong>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0.35rem 0 0;">
+              <strong>2 พจน์:</strong> $A^2-B^2$ หรือ $A^3 \pm B^3$<br />
+              <strong>3 พจน์:</strong> แทน $u=x^2$<br />
+              <strong>4 พจน์:</strong> จัดกลุ่ม 2-2
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <strong>ใช้สูตร / เทคนิค</strong>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0.35rem 0 0;">
+              ใช้กฎ <strong>SOAP</strong> (เหมือน-ตรงข้าม-บวกเสมอ) สำหรับกำลังสาม หรือแยกสองวงเล็บสำหรับดีกรี 4
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <strong>เช็กแยกต่อจนสุด</strong>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin:0.35rem 0 0;">
+              ตรวจทุกวงเล็บว่ายังมี $x^2 - k^2$ ที่แยกต่อได้อีกไหม (เช่น $x^2 - 4 = (x-2)(x+2)$)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/higher-factoring-data.js"></script>
+  <script src="assets/chapters/higher-factoring.js"></script>
+</body>
+</html>

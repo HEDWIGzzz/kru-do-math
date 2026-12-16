@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th" data-media="quantitative-data" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>ม.6 เพิ่มเติม บทที่ 3: การวิเคราะห์และนำเสนอข้อมูลเชิงปริมาณ — KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/quantitative-data.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">ม.6 เพิ่มเติม ล.2 บทที่ 3: ข้อมูลเชิงปริมาณ</span>
+    </div>
+    <div class="step-tabs">
+      <button class="step-btn active" onclick="switchMode('explore', this)">1. สำรวจ</button>
+      <button class="step-btn" onclick="switchMode('quiz', this)">2. ทายคำตอบ</button>
+      <button class="step-btn" onclick="switchMode('summary', this)">3. สรุป/พิสูจน์</button>
+    </div>
+    <div class="tool-actions">
+      <button class="icon-btn" id="fontBtn" onclick="toggleFont()">A+</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 โหมดมืด</button>
+      <button class="icon-btn" id="penBtn" onclick="togglePen()">✏️ ปากกา</button>
+      <button class="icon-btn" onclick="toggleFull()">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MODE 1: EXPLORE -->
+    <section id="panel-explore" class="panel active">
+      <div class="sub-tabs">
+        <button class="sub-btn active" onclick="switchSub('hist', this)">1) ฮิสโตแกรม &amp; แผนภาพต้น-ใบ</button>
+        <button class="sub-btn" onclick="switchSub('center', this)">2) ค่ากลาง, ความไวต่อ Outlier &amp; z-score</button>
+      </div>
+
+      <!-- SUB 1: HISTOGRAM & STEM-LEAF -->
+      <div id="sub-hist">
+        <div class="grid-2">
+          <div class="card">
+            <h3>ฮิสโตแกรม (Histogram) จากตารางแจกแจงความถี่</h3>
+            <div class="pill-row">
+              <label>ชุดข้อมูล:</label>
+              <button class="btn secondary" onclick="loadPreset('scores')">คะแนนสอบ (20 คน)</button>
+              <button class="btn secondary" onclick="loadPreset('heights')">ส่วนสูง นร. (18 คน)</button>
+              <button class="btn secondary" onclick="loadPreset('skew')">มีค่านอกเกณฑ์</button>
+            </div>
+            <div class="pill-row">
+              <label for="dataInput">ข้อมูล (คั่นด้วยจุลภาค):</label>
+              <input id="dataInput" type="text" style="flex:1;min-width:220px;" value="42, 48, 51, 55, 58, 60, 62, 64, 65, 67, 68, 70, 72, 74, 76, 78, 81, 84, 88, 92" />
+              <button class="btn" onclick="updateAllData()">อัปเดต</button>
+            </div>
+            <div class="pill-row">
+              <label for="binsRange">จำนวนอันตรภาคชั้น $k = <span id="kVal">5</span>$ ชั้น</label>
+              <input id="binsRange" type="range" min="3" max="8" value="5" oninput="updateHistogram()" />
+              <span id="widthInfo" style="color:var(--muted);font-weight:600;"></span>
+            </div>
+            <svg id="histSvg" viewBox="0 0 640 300" style="width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--border);"></svg>
+          </div>
+          <div class="card">
+            <h3>ตารางแจกแจงความถี่ &amp; แผนภาพต้น-ใบ</h3>
+            <div style="overflow-x:auto;margin-bottom:12px;">
+              <table id="freqTable">
+                <thead>
+                  <tr><th>อันตรภาคชั้น</th><th>ขอบล่าง–ขอบบน</th><th>จุดกึ่งกลาง</th><th>ความถี่ ($f$)</th><th>สะสม ($F$)</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <h3>แผนภาพต้น-ใบ (Stem-and-Leaf Plot)</h3>
+            <div id="stemLeafBox" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;font-family:monospace;font-size:1em;white-space:pre-line;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 2: CENTRAL TENDENCY, DISPERSION & OUTLIERS -->
+      <div id="sub-center" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>ห้องทดลองค่ากลาง การกระจาย และค่านอกเกณฑ์ ($1.5\cdot IQR$)</h3>
+            <p style="margin:0 0 10px;color:var(--muted);">คลิกเพิ่ม/ลบจุดข้อมูล หรือเลื่อนสไลเดอร์ "ค่าเพิ่มพิเศษ" เพื่อสังเกตว่า $\bar{x}$ ขยับตามค่าสุดโต่งมากกว่ามัธยฐานอย่างไร</p>
+            <div class="pill-row">
+              <label>ค่าเพิ่มพิเศษ: <strong id="extraValLbl">95</strong></label>
+              <input id="extraSlider" type="range" min="10" max="150" value="95" oninput="updateExtraPoint(this.value)" />
+              <button class="btn secondary" onclick="toggleExtra(true)">+ ใส่ค่านี้</button>
+              <button class="btn danger" onclick="toggleExtra(false)">นำออก</button>
+            </div>
+            <div id="dotPlotWrap" style="margin:10px 0;">
+              <svg id="dotSvg" viewBox="0 0 640 160" style="width:100%;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--border);"></svg>
+            </div>
+            <div id="chipList" class="pill-row"></div>
+          </div>
+          <div class="card">
+            <h3>ค่าสถิติที่คำนวณได้แบบเรียลไทม์</h3>
+            <div class="stat-grid" id="statCards"></div>
+            <div id="outlierBanner" style="padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);margin-bottom:10px;"></div>
+            <h3>ตารางค่ามาตรฐาน $z_i = \frac{x_i - \bar{x}}{s}$ (ตัวอย่าง 6 ค่าแรก)</h3>
+            <div style="overflow-x:auto;">
+              <table id="zTable">
+                <thead><tr><th>$x_i$</th><th>$x_i - \bar{x}$</th><th>$z_i$</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="card">
+        <div class="pill-row" style="justify-content:space-between;">
+          <h2 style="margin:0;">ทายคำตอบหน้าชั้นเรียน (กด <code>Space</code> ซ่อน/เฉลย | <code>R</code> สุ่มข้อใหม่)</h2>
+          <div class="pill-row" style="margin:0;">
+            <button class="btn secondary" onclick="nextQuestion()">🔀 สุ่มข้อใหม่ (R)</button>
+            <button class="btn" onclick="toggleAnswer()">👁️ ซ่อน/เฉลย (Space)</button>
+          </div>
+        </div>
+        <div id="quizTag" class="chapter-badge" style="display:inline-block;margin-bottom:10px;"></div>
+        <div id="quizPrompt" style="font-size:1.15em;font-weight:600;margin-bottom:12px;"></div>
+        <div id="quizReveal" class="reveal-box hidden">
+          <div class="answer-content" id="quizAnswer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SUMMARY -->
+    <section id="panel-summary" class="panel">
+      <div class="summary-grid">
+        <div class="card">
+          <h3>1. ค่ากลางของข้อมูล</h3>
+          <p><strong>ค่าเฉลี่ยเลขคณิต (ตัวอย่าง):</strong> $$\bar{x} = \frac{\sum_{i=1}^n x_i}{n}$$</p>
+          <p><strong>แบบจัดกลุ่ม:</strong> $$\bar{x} \approx \frac{\sum f_i x_i}{n}$$ เมื่อ $x_i$ คือจุดกึ่งกลางชั้น</p>
+          <p><strong>มัธยฐาน ($\text{Med}$):</strong> ค่ากึ่งกลางเมื่อเรียงข้อมูลจากน้อยไปมาก (ทนต่อค่านอกเกณฑ์ได้ดี)</p>
+        </div>
+        <div class="card">
+          <h3>2. การวัดตำแหน่ง ($Q_k, P_r$) และค่านอกเกณฑ์</h3>
+          <p><strong>ตำแหน่งควอร์ไทล์:</strong> $$Q_k \text{ อยู่ที่ } \frac{k(n+1)}{4} \quad (k=1,2,3)$$</p>
+          <p><strong>ตำแหน่งเปอร์เซ็นไทล์:</strong> $$P_r \text{ อยู่ที่ } \frac{r(n+1)}{100} \quad (r=1,\dots,99)$$</p>
+          <p><strong>เกณฑ์ตรวจค่านอกเกณฑ์ (Outlier):</strong><br/>ค่าน้อยกว่า $Q_1 - 1.5(Q_3 - Q_1)$ หรือ มากกว่า $Q_3 + 1.5(Q_3 - Q_1)$</p>
+        </div>
+        <div class="card">
+          <h3>3. ค่าการกระจายสัมบูรณ์และค่ามาตรฐาน</h3>
+          <p><strong>พิสัย:</strong> $R = x_{\max} - x_{\min}$ | <strong>พิสัยควอร์ไทล์:</strong> $IQR = Q_3 - Q_1$</p>
+          <p><strong>ความแปรปรวนตัวอย่าง:</strong> $$s^2 = \frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n - 1}$$</p>
+          <p><strong>ความแปรปรวนประชากร:</strong> $$\sigma^2 = \frac{\sum_{i=1}^N (x_i - \mu)^2}{N}$$</p>
+          <p><strong>ค่ามาตรฐาน:</strong> $$z_i = \frac{x_i - \bar{x}}{s}$$</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="drawCanvas"></canvas>
+  <div class="pen-bar" id="penBar">
+    <span class="color-dot" style="background:#EF4444;" onclick="setPenColor('#EF4444')"></span>
+    <span class="color-dot" style="background:#2563EB;" onclick="setPenColor('#2563EB')"></span>
+    <span class="color-dot" style="background:#16A34A;" onclick="setPenColor('#16A34A')"></span>
+    <span class="color-dot" style="background:#0F172A;" onclick="setPenColor('#0F172A')"></span>
+    <button class="btn secondary" onclick="clearCanvas()">ล้างเส้น</button>
+    <button class="btn danger" onclick="togglePen()">ปิดปากกา</button>
+  </div>
+
+  <script src="assets/chapters/quantitative-data-data.js"></script>
+  <script src="assets/chapters/quantitative-data.js"></script>
+</body>
+</html>

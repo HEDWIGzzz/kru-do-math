@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th" data-media="vectors" data-lesson="3" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>เวกเตอร์ในสามมิติ (3D) — คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 บทที่ 3 | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+  <link rel="stylesheet" href="assets/chapters/vectors.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Classroom-First Toolbar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+        <div class="chapter-badge" title="คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 บทที่ 3 (สสวท. 2560)">
+          <span>ม.5 เพิ่มเติม เล่ม 1 • บทที่ 3 เวกเตอร์ (3D)</span>
+        </div>
+      </div>
+
+      <!-- 3-Step Pedagogical Tabs -->
+      <nav class="step-tabs" aria-label="เลือกโหมดการเรียนรู้">
+        <button id="tab-explore" type="button" class="tab-btn active" data-mode="explore">1. สำรวจ</button>
+        <button id="tab-quiz" type="button" class="tab-btn" data-mode="quiz">2. ทายคำตอบ</button>
+        <button id="tab-summary" type="button" class="tab-btn" data-mode="summary">3. สรุป/พิสูจน์</button>
+      </nav>
+
+      <!-- Classroom Utility Controls -->
+      <div class="tool-group">
+        <button id="btn-font" type="button" class="btn-subtle" title="ขยายขนาดตัวอักษรสำหรับหลังห้องเรียน">A+</button>
+        <button id="btn-theme" type="button" class="btn-subtle" title="สลับโหมดสว่าง / โหมดมืด">โหมดมืด</button>
+        <button id="btn-pen" type="button" class="btn-subtle" title="เปิดปากกาวาดอธิบายบนหน้าจอ">ปากกา</button>
+        <button id="btn-fullscreen" type="button" class="btn-subtle" title="แสดงผลเต็มหน้าจอ">เต็มจอ</button>
+        <button id="btn-sidebar" type="button" class="btn-subtle" title="ซ่อนหรือแสดงแผงควบคุม">ซ่อนแผง</button>
+      </div>
+    </header>
+
+    <!-- MODE 1: 3D VECTOR STUDIO -->
+    <section id="panel-explore" class="mode-panel active">
+      <div class="studio-layout">
+        <main class="stage-wrap" id="stage-wrap">
+          <div id="vector-frame">
+            <div id="scene-container"></div>
+            <div id="label-layer"></div>
+          </div>
+
+          <!-- Real-Time KaTeX HUD -->
+          <div class="hud-top-wrap">
+            <div class="hud-card">
+              <div class="hud-header">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="hud-mode-tag" class="hud-tag">การบวก-ลบเวกเตอร์</span>
+                  <span id="ortho-badge" class="ortho-badge">✓ ตั้งฉากกัน (90°)</span>
+                </div>
+                <span style="font-size:11px;color:var(--text-muted);">ลากเพื่อหมุน 3 มิติ • เลื่อนลูกกลิ้งเพื่อซูม</span>
+              </div>
+              <div id="hud-formula-main" class="hud-formula-main"></div>
+              <div id="hud-formula-sub" class="hud-formula-sub"></div>
+            </div>
+          </div>
+
+          <!-- Camera Viewpoint Bar -->
+          <div class="cam-bar" aria-label="มุมมองกล้อง 3 มิติ">
+            <button type="button" class="cam-btn" id="cam-iso">3D มาตรฐาน</button>
+            <button type="button" class="cam-btn" id="cam-xy">ด้านบน (XY)</button>
+            <button type="button" class="cam-btn" id="cam-xz">ด้านหน้า (XZ)</button>
+            <button type="button" class="cam-btn" id="cam-yz">ด้านข้าง (YZ)</button>
+          </div>
+        </main>
+
+        <!-- Control Sidebar -->
+        <aside id="studio-sidebar" class="sidebar">
+          <!-- 4 Sub-modes -->
+          <div class="panel-box">
+            <div class="panel-title"><span>หัวข้อสำรวจ 3 มิติ</span></div>
+            <div class="submode-grid">
+              <button type="button" class="submode-btn active" data-submode="addsub">
+                <span>1. บวก-ลบเวกเตอร์</span>
+                <small>u + v, u - v</small>
+              </button>
+              <button type="button" class="submode-btn" data-submode="unit">
+                <span>2. ขนาดและหนึ่งหน่วย</span>
+                <small>|u|, û และกล่อง 3 มิติ</small>
+              </button>
+              <button type="button" class="submode-btn" data-submode="dot">
+                <span>3. ผลคูณเชิงสเกลาร์</span>
+                <small>u · v, มุม θ, เงาฉาย</small>
+              </button>
+              <button type="button" class="submode-btn" data-submode="cross">
+                <span>4. ผลคูณเชิงเวกเตอร์</span>
+                <small>u × v, พื้นที่, กฎมือขวา</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-mode Specific Options -->
+          <div class="panel-box" id="submode-options-box">
+            <div class="panel-title"><span id="submode-options-title">ตัวเลือกการแสดงผล</span></div>
+            <div id="opt-addsub" class="opt-row">
+              <button type="button" class="toggle-pill active" id="toggle-para">สี่เหลี่ยมด้านขนาน</button>
+              <button type="button" class="toggle-pill" id="toggle-headtail">หางต่อหัว</button>
+              <button type="button" class="toggle-pill active" id="toggle-show-plus">แสดง u + v</button>
+              <button type="button" class="toggle-pill" id="toggle-show-minus">แสดง u - v</button>
+            </div>
+            <div id="opt-unit" class="opt-row" style="display:none;">
+              <button type="button" class="toggle-pill active" id="toggle-box3d">กล่องพิกัด 3 มิติ</button>
+              <button type="button" class="toggle-pill active" id="toggle-unit-vec">เวกเตอร์หนึ่งหน่วย û</button>
+              <button type="button" class="toggle-pill" id="toggle-unit-sphere">ทรงกลมหนึ่งหน่วย</button>
+            </div>
+            <div id="opt-dot" class="opt-row" style="display:none;">
+              <button type="button" class="toggle-pill active" id="toggle-angle-arc">ส่วนโค้งมุม θ</button>
+              <button type="button" class="toggle-pill active" id="toggle-proj">เงาฉายของ u บน v</button>
+            </div>
+            <div id="opt-cross" class="opt-row" style="display:none;">
+              <button type="button" class="toggle-pill active" id="toggle-cross-area">แรเงาพื้นที่สี่เหลี่ยม</button>
+              <button type="button" class="toggle-pill" id="toggle-vu-compare">เทียบ v × u = -(u × v)</button>
+              <button type="button" class="toggle-pill active" id="toggle-cross-scale">ปรับสเกลลูกศรอัตโนมัติ</button>
+            </div>
+          </div>
+
+          <!-- Presets -->
+          <div class="panel-box">
+            <div class="panel-title"><span>ตัวอย่างสำเร็จรูป (Presets)</span></div>
+            <div class="preset-wrap">
+              <button type="button" class="preset-chip" data-preset="general">3 มิติทั่วไป</button>
+              <button type="button" class="preset-chip" data-preset="ortho">ตั้งฉากกัน (90°)</button>
+              <button type="button" class="preset-chip" data-preset="parallel">ขนานกัน</button>
+              <button type="button" class="preset-chip" data-preset="basis">แกนมาตรฐาน i, j</button>
+              <button type="button" class="preset-chip" data-preset="pythag">พีทาโกรัส (2,3,6)</button>
+            </div>
+          </div>
+
+          <!-- Vector u Sliders -->
+          <div class="panel-box">
+            <div class="vec-header">
+              <span style="font-weight:700;font-size:14px;"><span class="vec-dot" style="background:var(--accent);"></span>เวกเตอร์ <span id="lbl-vec-u-hdr"></span></span>
+              <span id="val-u-tuple" style="font-size:12px;font-weight:700;color:var(--accent);">(3, 1, 2)</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">u<sub>x</sub></span>
+              <input type="range" id="sl-ux" min="-6" max="6" step="1" value="3">
+              <span class="slider-val" id="out-ux">3</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">u<sub>y</sub></span>
+              <input type="range" id="sl-uy" min="-6" max="6" step="1" value="1">
+              <span class="slider-val" id="out-uy">1</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">u<sub>z</sub></span>
+              <input type="range" id="sl-uz" min="-6" max="6" step="1" value="2">
+              <span class="slider-val" id="out-uz">2</span>
+            </div>
+          </div>
+
+          <!-- Vector v Sliders -->
+          <div class="panel-box" id="box-vec-v">
+            <div class="vec-header">
+              <span style="font-weight:700;font-size:14px;"><span class="vec-dot" style="background:var(--accent-2);"></span>เวกเตอร์ <span id="lbl-vec-v-hdr"></span></span>
+              <span id="val-v-tuple" style="font-size:12px;font-weight:700;color:var(--accent-2);">(1, 4, 2)</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">v<sub>x</sub></span>
+              <input type="range" id="sl-vx" class="range-v" min="-6" max="6" step="1" value="1">
+              <span class="slider-val" id="out-vx">1</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">v<sub>y</sub></span>
+              <input type="range" id="sl-vy" class="range-v" min="-6" max="6" step="1" value="4">
+              <span class="slider-val" id="out-vy">4</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-axis">v<sub>z</sub></span>
+              <input type="range" id="sl-vz" class="range-v" min="-6" max="6" step="1" value="2">
+              <span class="slider-val" id="out-vz">2</span>
+            </div>
+          </div>
+
+          <!-- Projection Toggle -->
+          <div class="panel-box" style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;font-weight:600;">เส้นประฉายเงาลงระนาบ XY</span>
+            <button type="button" class="toggle-pill active" id="toggle-drop-lines">เปิดอยู่</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODE 2: CLASSROOM QUIZ -->
+    <section id="panel-quiz" class="mode-panel">
+      <div class="scroll-panel">
+        <div class="quiz-container">
+          <div class="quiz-controls-bar">
+            <div class="cat-pills" id="quiz-cat-pills">
+              <button type="button" class="btn-subtle active" data-qcat="all">สุ่มทุกหัวข้อ</button>
+              <button type="button" class="btn-subtle" data-qcat="mag">ขนาดเวกเตอร์ 3 มิติ</button>
+              <button type="button" class="btn-subtle" data-qcat="dot">ผลคูณสเกลาร์และมุม</button>
+              <button type="button" class="btn-subtle" data-qcat="ortho">หาค่า k ตั้งฉาก</button>
+              <button type="button" class="btn-subtle" data-qcat="cross">ผลคูณเวกเตอร์และพื้นที่</button>
+            </div>
+            <div class="kbd-hint">
+              <span>คีย์ลัด:</span>
+              <kbd>Space</kbd> ซ่อน/เฉลย
+              <kbd>R</kbd> สุ่มข้อใหม่
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-meta">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="quiz-badge" class="hud-tag">ข้อที่ 1</span>
+                <span id="quiz-topic-label" style="font-weight:700;color:var(--text-muted);font-size:14px;">ขนาดเวกเตอร์ 3 มิติ</span>
+              </div>
+              <span id="quiz-counter" style="font-size:13px;color:var(--text-muted);font-weight:600;">ฝึกแล้ว 1 ข้อ</span>
+            </div>
+
+            <div id="quiz-question" class="quiz-question-box"></div>
+
+            <div class="quiz-actions">
+              <button type="button" id="btn-quiz-reveal" class="btn-reveal">เฉลยคำตอบ (Space)</button>
+              <button type="button" id="btn-quiz-next" class="btn-primary">สุ่มข้อใหม่ (R)</button>
+              <button type="button" id="btn-quiz-to-3d" class="btn-subtle">ดูภาพ 3 มิติของโจทย์นี้</button>
+            </div>
+
+            <div id="quiz-solution" class="quiz-solution">
+              <div style="font-weight:700;color:var(--accent-3);margin-bottom:8px;font-size:15px;">แนวคิดและวิธีทำ</div>
+              <div id="quiz-steps"></div>
+              <div id="quiz-final" class="sol-final"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: SUMMARY & PROOFS -->
+    <section id="panel-summary" class="mode-panel">
+      <div class="scroll-panel">
+        <div class="summary-container">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 style="margin:0;font-size:calc(20px * var(--font-scale));">สรุปสูตรและหลักการสำคัญ: เวกเตอร์ในสามมิติ</h2>
+              <p class="note-text">คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 บทที่ 3 ตามมาตรฐานหลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560)</p>
+            </div>
+          </div>
+
+          <div class="summary-grid" id="summary-cards">
+            <!-- Card 1: 3D Coordinate System -->
+            <article class="formula-card">
+              <h3>1. ระบบพิกัดฉาก 3 มิติ และเวกเตอร์</h3>
+              <div class="formula-block">
+                $$\overrightarrow{PQ} = \begin{bmatrix} x_2 - x_1 \\ y_2 - y_1 \\ z_2 - z_1 \end{bmatrix} = (x_2 - x_1)\vec{i} + (y_2 - y_1)\vec{j} + (z_2 - z_1)\vec{k}$$
+              </div>
+              <div class="formula-block">
+                ระยะห่างระหว่างจุด $P(x_1,y_1,z_1)$ และ $Q(x_2,y_2,z_2)$:
+                $$PQ = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$$
+              </div>
+              <p class="note-text">เวกเตอร์ฐานมาตรฐาน: $\vec{i} = \begin{bmatrix}1\\0\\0\end{bmatrix},\ \vec{j} = \begin{bmatrix}0\\1\\0\end{bmatrix},\ \vec{k} = \begin{bmatrix}0\\0\\1\end{bmatrix}$ โดยแกน $X, Y, Z$ ตั้งฉากซึ่งกันและกันตามกฎมือขวา</p>
+            </article>
+
+            <!-- Card 2: Magnitude & Unit Vector -->
+            <article class="formula-card purple">
+              <h3>2. ขนาดและเวกเตอร์หนึ่งหน่วย</h3>
+              <div class="formula-block">
+                ถ้า $\vec{u} = \begin{bmatrix} u_x \\ u_y \\ u_z \end{bmatrix}$ แล้วขนาดของ $\vec{u}$ คือ
+                $$|\vec{u}| = \sqrt{u_x^2 + u_y^2 + u_z^2}$$
+              </div>
+              <div class="formula-block">
+                เวกเตอร์หนึ่งหน่วยที่มีทิศเดียวกับ $\vec{u}$ (เมื่อ $\vec{u} \neq \vec{0}$):
+                $$\hat{u} = \frac{\vec{u}}{|\vec{u}|} = \frac{1}{\sqrt{u_x^2 + u_y^2 + u_z^2}}\begin{bmatrix} u_x \\ u_y \\ u_z \end{bmatrix}$$
+              </div>
+              <p class="note-text">แนวคิดพิสูจน์: ใช้ทฤษฎีบทพีทาโกรัส 2 ขั้น เริ่มจากเส้นทแยงมุมบนระนาบ $XY$ ยาว $\sqrt{u_x^2 + u_y^2}$ แล้วต่อขึ้นตามแกน $Z$ อีก $u_z$</p>
+            </article>
+
+            <!-- Card 3: Direction Cosines -->
+            <article class="formula-card amber">
+              <h3>3. โคไซน์แสดงทิศทาง (Direction Cosines)</h3>
+              <div class="formula-block">
+                ให้ $\alpha, \beta, \gamma$ เป็นมุมที่ $\vec{u}$ ทำกับแกน $+X, +Y, +Z$ ตามลำดับ:
+                $$\cos\alpha = \frac{u_x}{|\vec{u}|},\quad \cos\beta = \frac{u_y}{|\vec{u}|},\quad \cos\gamma = \frac{u_z}{|\vec{u}|}$$
+              </div>
+              <div class="formula-block">
+                เอกลักษณ์สำคัญ:
+                $$\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$$
+              </div>
+              <p class="note-text">เวกเตอร์สองเวกเตอร์ที่ไม่ใช่เวกเตอร์ศูนย์จะมีทิศทางเดียวกันก็ต่อเมื่อมีโคไซน์แสดงทิศทางชุดเดียวกัน</p>
+            </article>
+
+            <!-- Card 4: Dot Product -->
+            <article class="formula-card green">
+              <h3>4. ผลคูณเชิงสเกลาร์ (Dot Product)</h3>
+              <div class="formula-block">
+                $$\vec{u} \cdot \vec{v} = u_x v_x + u_y v_y + u_z v_z = |\vec{u}||\vec{v}|\cos\theta$$
+              </div>
+              <div class="formula-block">
+                • มุมระหว่างเวกเตอร์ ($0^\circ \le \theta \le 180^\circ$): $\cos\theta = \dfrac{\vec{u}\cdot\vec{v}}{|\vec{u}||\vec{v}|}$<br>
+                • เงื่อนไขตั้งฉาก ($\vec{u},\vec{v}\neq\vec{0}$): $\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$<br>
+                • เงาฉายของ $\vec{u}$ บน $\vec{v}$: $\operatorname{proj}_{\vec{v}}\vec{u} = \dfrac{\vec{u}\cdot\vec{v}}{|\vec{v}|^2}\vec{v}$
+              </div>
+              <p class="note-text">พิสูจน์จากกฎของโคไซน์ใน $\triangle$ ที่ด้านยาว $|\vec{u}|, |\vec{v}|, |\vec{u}-\vec{v}|$: $|\vec{u}-\vec{v}|^2 = |\vec{u}|^2 + |\vec{v}|^2 - 2|\vec{u}||\vec{v}|\cos\theta$</p>
+            </article>
+
+            <!-- Card 5: Cross Product -->
+            <article class="formula-card">
+              <h3>5. ผลคูณเชิงเวกเตอร์ (Cross Product)</h3>
+              <div class="formula-block">
+                $$\vec{u} \times \vec{v} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ u_x & u_y & u_z \\ v_x & v_y & v_z \end{vmatrix} = \begin{bmatrix} u_y v_z - u_z v_y \\ u_z v_x - u_x v_z \\ u_x v_y - u_y v_x \end{bmatrix}$$
+              </div>
+              <div class="formula-block">
+                • ขนาด: $|\vec{u} \times \vec{v}| = |\vec{u}||\vec{v}|\sin\theta$<br>
+                • ทิศทาง: ตั้งฉากทั้ง $\vec{u}$ และ $\vec{v}$ ตามกฎมือขวา<br>
+                • สมบัติสลับที่: $\vec{v} \times \vec{u} = -(\vec{u} \times \vec{v})$<br>
+                • เงื่อนไขขนาน: $\vec{u} \parallel \vec{v} \iff \vec{u} \times \vec{v} = \vec{0}$
+              </div>
+            </article>
+
+            <!-- Card 6: Area & Volume -->
+            <article class="formula-card green">
+              <h3>6. การประยุกต์: พื้นที่และปริมาตร</h3>
+              <div class="formula-block">
+                • พื้นที่รูปสี่เหลี่ยมด้านขนานที่มี $\vec{u}, \vec{v}$ เป็นด้านประชิด:
+                $$\text{Area}_{\square} = |\vec{u} \times \vec{v}|$$
+              </div>
+              <div class="formula-block">
+                • พื้นที่รูปสามเหลี่ยมที่มี $\vec{u}, \vec{v}$ เป็นด้านประชิด:
+                $$\text{Area}_{\triangle} = \frac{1}{2}|\vec{u} \times \vec{v}|$$
+              </div>
+              <div class="formula-block">
+                • ปริมาตรทรงสี่เหลี่ยมด้านขนานที่มี $\vec{u}, \vec{v}, \vec{w}$ เป็นด้านประกอบ:
+                $$V = |\vec{u} \cdot (\vec{v} \times \vec{w})| = \left|\det\begin{bmatrix} u_x & u_y & u_z \\ v_x & v_y & v_z \\ w_x & w_y & w_z \end{bmatrix}\right|$$
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pen / Whiteboard Overlay -->
+    <canvas id="draw-canvas"></canvas>
+    <div id="pen-toolbar" class="pen-toolbar" aria-label="เครื่องมือปากกาวาดหน้าจอ">
+      <button type="button" class="color-dot active" data-color="#e11d48" style="background:#e11d48;" title="สีแดง"></button>
+      <button type="button" class="color-dot" data-color="#0284c7" style="background:#0284c7;" title="สีฟ้า"></button>
+      <button type="button" class="color-dot" data-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+      <button type="button" class="color-dot" data-color="#d97706" style="background:#d97706;" title="สีส้ม"></button>
+      <button type="button" id="btn-pen-clear" class="btn-subtle" style="padding:4px 9px;font-size:12px;">ล้างเส้น</button>
+      <button type="button" id="btn-pen-close" class="btn-subtle" style="padding:4px 9px;font-size:12px;">ปิดปากกา</button>
+    </div>
+
+    <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="assets/chapters/vectors-data.js"></script>
+  <script src="assets/chapters/vectors.js"></script>
+</body>
+</html>

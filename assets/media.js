@@ -2,6 +2,33 @@
 (() => {
   const root = document.documentElement;
   const page = root.dataset.media;
+  if (root.hasAttribute('data-lesson')) {
+    // The classroom pages initialize at different points during page loading.
+    let failed = false;
+    const onError = event => {
+      if (event.filename && event.filename.includes('/assets/chapters/')) failed = true;
+    };
+    window.addEventListener('error',onError);
+    if (root.hasAttribute('data-class-theme')) {
+      const sync = () => { root.dataset.theme = root.classList.contains('dark') ? 'dark' : 'light' };
+      new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
+    }
+
+    window.addEventListener('load',()=>{
+      // Let the lesson's own load listeners finish before recording a visit.
+      setTimeout(()=>{
+        window.removeEventListener('error',onError);
+        const needs3D = ['prism-cylinder','vectors','analytic-conics'].includes(page);
+        const ready3D = window.THREE?.CSS2DRenderer && window.THREE?.OrbitControls;
+        if (!failed && window.KruLessonLoaded && (!needs3D || ready3D)) {
+          window.KruProgress.opened(location.href);
+          return;
+        }
+        showError();
+      },120);
+    },{once:true});
+    return;
+  }
   if (root.dataset.chapter) {
     // These chapters manage their own scene, toolbar and shared theme preference.
     const ready = () => {
@@ -48,7 +75,7 @@
     const notice=document.createElement('div');
     notice.className='scene-error';
     notice.setAttribute('role','status');
-    notice.textContent=root.dataset.chapter && !['parallel-lines','pyramid-cone-sphere'].includes(page)
+    notice.textContent=(root.dataset.chapter || root.dataset.lesson) && !['parallel-lines','pyramid-cone-sphere','prism-cylinder','vectors','analytic-conics'].includes(page)
       ? 'โหลดบทเรียนไม่ได้ กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ต'
       : 'เปิดภาพ 3 มิติไม่ได้ กรุณาตรวจอินเทอร์เน็ตและใช้เบราว์เซอร์ที่รองรับ WebGL';
     const retry=document.createElement('button');

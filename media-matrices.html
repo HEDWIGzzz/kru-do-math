@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th" data-media="matrices" data-lesson="2" data-theme="light" data-scale="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/NotoSansThai-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/progress.js"></script>
+  <script src="assets/media.js"></script>
+  <title>เมทริกซ์ — คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1 บทที่ 2 | KRU DO MATH</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="assets/chapters/matrices.css">
+  <link rel="stylesheet" href="assets/media.css">
+  <link rel="stylesheet" href="assets/chapters/lesson-shell.css">
+</head>
+<body>
+  <!-- Top Classroom Toolbar -->
+  <header id="back" class="topbar">
+    <div class="topbar-left">
+      <a class="back-library" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>กลับคลังสื่อ</a>
+      <span class="chapter-badge">
+        <span class="brand-dot"></span>
+        <span>KRU DO MATH • ม.5 เพิ่มเติม บทที่ 2: เมทริกซ์</span>
+      </span>
+    </div>
+
+    <nav class="topbar-center stage-tabs" aria-label="เลือกโหมดการเรียนรู้">
+      <button type="button" class="stage-tab active" data-mode="explore">1. สำรวจ</button>
+      <button type="button" class="stage-tab" data-mode="quiz">2. ทายคำตอบ</button>
+      <button type="button" class="stage-tab" data-mode="summary">3. สรุป/พิสูจน์</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" class="tool-btn" id="btnFontScale" title="ขยายขนาดตัวอักษรสำหรับหลังห้อง">A+</button>
+      <button type="button" class="tool-btn" id="btnPen" title="เปิด/ปิดปากกาวาดบนหน้าจอ">✎ ปากกา</button>
+      <button type="button" class="tool-btn" id="btnTheme" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+      <button type="button" class="tool-btn" id="btnFullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== MODE 1: EXPLORE ==================== -->
+    <section id="mode-explore" class="mode-panel active">
+      <div class="sublab-bar">
+        <button type="button" class="sublab-btn active" data-sublab="mul">
+          <span class="sublab-num">1</span>
+          <span>คูณเมทริกซ์ทีละตำแหน่ง &amp; ทรานสโพส</span>
+        </button>
+        <button type="button" class="sublab-btn" data-sublab="det">
+          <span class="sublab-num">2</span>
+          <span>ดีเทอร์มิแนนต์ อินเวอร์ส &amp; กฎของคราเมอร์</span>
+        </button>
+        <button type="button" class="sublab-btn" data-sublab="geo">
+          <span class="sublab-num">3</span>
+          <span>การแปลงเชิงเส้น 2 มิติ &amp; พื้นที่ $|\det(A)|$</span>
+        </button>
+      </div>
+
+      <!-- SUB-LAB 1: MATRIX MULTIPLY & TRANSPOSE -->
+      <div id="sublab-mul" class="sublab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ห้องปฏิบัติการคูณเมทริกซ์ทีละตำแหน่ง (Matrix Multiply &amp; Transpose Lab)</h2>
+              <p class="card-sub">คลิกที่ช่องผลลัพธ์ $c_{ij}$ ในเมทริกซ์ $A \times B$ เพื่อไฮไลต์แถวที่ $i$ ของ $A$ กับหลักที่ $j$ ของ $B$ และดูวิธีคูณ-บวกทีละคู่</p>
+            </div>
+            <div class="btn-group">
+              <div class="pill-toggle" role="group" aria-label="ขนาดเมทริกซ์">
+                <button type="button" class="pill-opt active" data-mul-size="2">2×2</button>
+                <button type="button" class="pill-opt" data-mul-size="3">3×3</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnMulRandom">🎲 สุ่มเลขสวย</button>
+              <button type="button" class="btn btn-sm" id="btnMulSwap">⇄ สลับ $A \leftrightarrow B$</button>
+              <button type="button" class="btn btn-sm" id="btnMulIdentity">เอกลักษณ์ $I$</button>
+            </div>
+          </div>
+
+          <div class="matrix-row-stage">
+            <div class="matrix-box">
+              <div class="matrix-label">เมทริกซ์ $A$</div>
+              <div class="matrix-bracket">
+                <div id="mulGridA" class="matrix-grid"></div>
+              </div>
+            </div>
+
+            <div class="op-symbol">×</div>
+
+            <div class="matrix-box">
+              <div class="matrix-label">เมทริกซ์ $B$</div>
+              <div class="matrix-bracket">
+                <div id="mulGridB" class="matrix-grid"></div>
+              </div>
+            </div>
+
+            <div class="op-symbol">=</div>
+
+            <div class="matrix-box">
+              <div class="matrix-label">ผลลัพธ์ $C = A \times B$ <span style="font-weight:500;color:var(--ink-soft);font-size:0.85em;">(คลิกเลือกช่อง)</span></div>
+              <div class="matrix-bracket">
+                <div id="mulGridC" class="matrix-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-blue">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong style="color:var(--primary);" id="mulStepTitle">วิธีคิดตำแหน่ง $c_{11}$</strong>
+              <span class="badge badge-blue">แถว (น้ำเงิน) × หลัก (เขียว)</span>
+            </div>
+            <div id="mulStepFormula" class="math-display"></div>
+          </div>
+
+          <div class="btn-group" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btnTestCommute">⚡ ทดสอบสมบัติการสลับที่ ($AB \ne BA$)</button>
+            <button type="button" class="btn" id="btnTestTranspose">↻ ตรวจทรานสโพส $(AB)^t = B^t A^t$</button>
+          </div>
+
+          <div id="commutePanel" class="callout" style="display:none;"></div>
+          <div id="transposePanel" class="callout callout-violet" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 2: DET, INVERSE & CRAMER -->
+      <div id="sublab-det" class="sublab-panel">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ดีเทอร์มิแนนต์ เมทริกซ์ผกผัน และแก้ระบบสมการเชิงเส้น $AX = B$</h2>
+              <p class="card-sub">ป้อนสมาชิกเมทริกซ์ $A$ และเวกเตอร์ค่าคงตัว $B$ เพื่อดูการหา $\det(A)$, $A^{-1}$ และคำตอบด้วยวิธีอินเวอร์สกับกฎของคราเมอร์</p>
+            </div>
+            <div class="btn-group">
+              <div class="pill-toggle" role="group" aria-label="ขนาดเมทริกซ์สำหรับดีเทอร์มิแนนต์">
+                <button type="button" class="pill-opt active" data-det-size="2">2×2</button>
+                <button type="button" class="pill-opt" data-det-size="3">3×3</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnDetNice">🎲 สุ่มคำตอบสวย</button>
+              <button type="button" class="btn btn-sm btn-rose" id="btnDetSingular">⚠ ทดลอง $\det = 0$</button>
+              <button type="button" class="btn btn-sm" id="btnDetPreset">📘 ตัวอย่าง สสวท.</button>
+            </div>
+          </div>
+
+          <div class="matrix-row-stage">
+            <div class="matrix-box">
+              <div class="matrix-label">เมทริกซ์สัมประสิทธิ์ $A$</div>
+              <div class="matrix-bracket">
+                <div id="detGridA" class="matrix-grid"></div>
+              </div>
+            </div>
+
+            <div class="op-symbol">·</div>
+
+            <div class="matrix-box">
+              <div class="matrix-label">ตัวแปร $X$</div>
+              <div class="matrix-bracket">
+                <div id="detGridX" class="matrix-grid"></div>
+              </div>
+            </div>
+
+            <div class="op-symbol">=</div>
+
+            <div class="matrix-box">
+              <div class="matrix-label">ค่าคงตัว $B$</div>
+              <div class="matrix-bracket">
+                <div id="detGridB" class="matrix-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="detSystemPreview" class="callout" style="text-align:center;"></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <!-- Det Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">1. การหาดีเทอร์มิแนนต์ $\det(A)$</h3>
+              <div class="pill-toggle" id="detMethodToggle" style="display:none;">
+                <button type="button" class="pill-opt active" data-det-method="sarrus">วิธีซาร์รัส</button>
+                <button type="button" class="pill-opt" data-det-method="cofactor">โคแฟกเตอร์</button>
+              </div>
+            </div>
+            <div id="detVisualBox" class="sarrus-wrap"></div>
+            <div id="detCalcBox" class="callout callout-blue math-display"></div>
+          </div>
+
+          <!-- Inverse Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">2. เมทริกซ์ผกผัน $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$</h3>
+              <span id="invStatusBadge" class="badge badge-emerald">มีอินเวอร์ส</span>
+            </div>
+            <div id="invResultBox" class="math-display"></div>
+          </div>
+        </div>
+
+        <!-- System Solver Panel -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">3. แก้ระบบสมการเชิงเส้น $AX = B$ (เทียบ 2 วิธี)</h3>
+            <div class="pill-toggle">
+              <button type="button" class="pill-opt active" data-solve-tab="both">แสดงคู่กัน</button>
+              <button type="button" class="pill-opt" data-solve-tab="inverse">วิธีอินเวอร์ส</button>
+              <button type="button" class="pill-opt" data-solve-tab="cramer">กฎของคราเมอร์</button>
+            </div>
+          </div>
+          <div id="solverOutput" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 3: 2D GEOMETRIC TRANSFORMATION -->
+      <div id="sublab-geo" class="sublab-panel">
+        <div class="grid-asym">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">เมทริกซ์แปลงเชิงเส้น $A$ (2×2)</h2>
+                <p class="card-sub">ปรับค่าสมาชิกเพื่อสังเกตรูปสี่เหลี่ยมหนึ่งหน่วยและพื้นที่ $|\det(A)|$</p>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label for="geoA">$a_{11}$</label>
+              <input type="range" id="geoA" min="-3" max="3" step="0.25" value="2" />
+              <input type="number" id="geoANum" class="slider-num" step="0.25" min="-4" max="4" value="2" />
+            </div>
+            <div class="slider-row">
+              <label for="geoB">$a_{12}$</label>
+              <input type="range" id="geoB" min="-3" max="3" step="0.25" value="1" />
+              <input type="number" id="geoBNum" class="slider-num" step="0.25" min="-4" max="4" value="1" />
+            </div>
+            <div class="slider-row">
+              <label for="geoC">$a_{21}$</label>
+              <input type="range" id="geoC" min="-3" max="3" step="0.25" value="0" />
+              <input type="number" id="geoCNum" class="slider-num" step="0.25" min="-4" max="4" value="0" />
+            </div>
+            <div class="slider-row">
+              <label for="geoD">$a_{22}$</label>
+              <input type="range" id="geoD" min="-3" max="3" step="0.25" value="1.5" />
+              <input type="number" id="geoDNum" class="slider-num" step="0.25" min="-4" max="4" value="1.5" />
+            </div>
+
+            <div id="geoMatrixMath" class="callout callout-blue math-display" style="text-align:center;"></div>
+
+            <div style="margin-top:14px;">
+              <div style="font-weight:700;font-size:0.88em;color:var(--ink-muted);margin-bottom:8px;">รูปแบบการแปลงยอดนิยม (Presets):</div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-sm" data-geo-preset="identity">เอกลักษณ์ $I$</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="scale">ยืดขยาย (2, 1.5)</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="rot45">หมุน $45^\circ$</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="rot90">หมุน $90^\circ$</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="reflectX">สะท้อนแกน $x$</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="reflectDiag">สะท้อน $y=x$</button>
+                <button type="button" class="btn btn-sm" data-geo-preset="shear">เฉือน (Shear)</button>
+                <button type="button" class="btn btn-sm btn-rose" data-geo-preset="singular">เอกฐาน ($\det=0$)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-primary" id="btnGeoAnimate" style="width:100%;">▶ เล่นแอนิเมชันการแปลงจาก $I \to A$</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ระนาบพิกัด 2 มิติ (Unit Square Transformation)</h2>
+                <p class="card-sub">กรอบเส้นประ = รูปสี่เหลี่ยมหนึ่งหน่วยเดิม (พื้นที่ $1$) • สีทึบ = รูปใหม่หลังแปลงด้วย $A$</p>
+              </div>
+              <span id="geoOrientBadge" class="badge badge-blue">คงทิศทาง ($\det > 0$)</span>
+            </div>
+
+            <div class="transform-canvas-wrap">
+              <canvas id="geoCanvas"></canvas>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-label">ดีเทอร์มิแนนต์ $\det(A)$</div>
+                <div class="metric-val" id="geoDetVal">3.00</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">พื้นที่รูปใหม่ $|\det(A)|$</div>
+                <div class="metric-val" id="geoAreaVal" style="color:var(--primary);">3.00 ตร.หน่วย</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">สถานะการวางตัว</div>
+                <div class="metric-val" id="geoStatusVal" style="font-size:1em;">คงทิศทาง</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: QUIZ ==================== -->
+    <section id="mode-quiz" class="mode-panel">
+      <div class="quiz-stage">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ทายคำตอบในชั้นเรียน (Classroom Quiz)</h2>
+              <p class="card-sub">กด <span class="kbd">Space</span> เพื่อซ่อน/เฉลยคำตอบ หรือกด <span class="kbd">R</span> เพื่อสุ่มโจทย์ข้อใหม่ทันที</p>
+            </div>
+            <div class="btn-group">
+              <span class="badge badge-blue" id="quizCounterBadge">ข้อที่ 1</span>
+              <span class="badge badge-emerald" id="quizScoreBadge">ถูก 0 / ทำแล้ว 0</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="btn-group" id="quizCatBar">
+              <button type="button" class="btn btn-sm btn-primary" data-qcat="all">สุ่มทุกหัวข้อ</button>
+              <button type="button" class="btn btn-sm" data-qcat="mul">คูณเมทริกซ์</button>
+              <button type="button" class="btn btn-sm" data-qcat="det">$\det(A)$ 2×2 / 3×3</button>
+              <button type="button" class="btn btn-sm" data-qcat="singular">หา $x$ เมทริกซ์เอกฐาน</button>
+              <button type="button" class="btn btn-sm" data-qcat="inverse">หา $A^{-1}$</button>
+              <button type="button" class="btn btn-sm" data-qcat="prop">สมบัติ $\det$</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btnQuizNext">🎲 สุ่มข้อใหม่ (R)</button>
+          </div>
+
+          <div class="quiz-q-box">
+            <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span id="quizTopicTag" class="badge badge-violet">หัวข้อ</span>
+              <span style="font-size:0.78em;color:var(--ink-soft);" id="quizDiffTag">ระดับ สสวท. ม.5</span>
+            </div>
+            <div id="quizQuestionHtml" class="math-display"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <button type="button" class="btn btn-primary" id="btnQuizToggle">👁 เฉลยคำตอบ (Space)</button>
+            <div class="btn-group" id="quizJudgeBar" style="display:none;">
+              <span style="font-size:0.86em;color:var(--ink-muted);">บันทึกผลในห้อง:</span>
+              <button type="button" class="btn btn-sm btn-emerald" id="btnMarkRight">✓ ตอบถูก</button>
+              <button type="button" class="btn btn-sm btn-rose" id="btnMarkWrong">✕ ยังไม่ถูก</button>
+            </div>
+          </div>
+
+          <div id="quizAnswerBox" class="quiz-ans-box hidden-ans">
+            <div style="color:var(--ink-soft);font-weight:600;">คำตอบถูกซ่อนอยู่ — กดปุ่ม "เฉลยคำตอบ" หรือกดปุ่ม <span class="kbd">Space</span> บนคีย์บอร์ด</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SUMMARY / PROOFS ==================== -->
+    <section id="mode-summary" class="mode-panel">
+      <div class="summary-grid">
+        <!-- Card 1: Operations & Transpose -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. สมบัติการบวก การคูณ และทรานสโพส</h2>
+            <span class="badge badge-blue">พื้นฐานเมทริกซ์</span>
+          </div>
+          <ul class="prop-list">
+            <li><strong>การบวก (มิติเท่ากัน):</strong> $A + B = B + A$, $(A + B) + C = A + (B + C)$, มีเมทริกซ์ศูนย์ $\mathbf{0}$ เป็นเอกลักษณ์</li>
+            <li><strong>การคูณเมทริกซ์:</strong> $A_{m \times n} \cdot B_{n \times p} = C_{m \times p}$ โดย $c_{ij} = \sum_{k=1}^{n} a_{ik}b_{kj}$</li>
+            <li><strong>ข้อควรระวังสำคัญ:</strong> โดยทั่วไป $AB \ne BA$ (ไม่มีสมบัติการสลับที่) และ $AB = \mathbf{0}$ ไม่จำเป็นต้องได้ $A=\mathbf{0}$ หรือ $B=\mathbf{0}$</li>
+            <li><strong>สมบัติการเปลี่ยนหมู่และแจกแจง:</strong> $(AB)C = A(BC)$, $A(B+C) = AB + AC$, $(A+B)C = AC + BC$</li>
+            <li><strong>ทรานสโพส ($A^t$):</strong> $(A^t)^t = A$, $(A \pm B)^t = A^t \pm B^t$, $(kA)^t = kA^t$</li>
+            <li><strong>ทรานสโพสของผลคูณ (สลับลำดับ!):</strong> $(AB)^t = B^t A^t$</li>
+          </ul>
+          <button type="button" class="btn btn-sm" style="margin-top:12px;" data-proof-toggle="proof1">ดูแนวคิดเหตุใด $(AB)^t = B^t A^t$</button>
+          <div id="proof1" class="proof-box">
+            ให้ $A$ มีมิติ $m \times n$ และ $B$ มีมิติ $n \times p$ จะได้สมาชิกแถว $i$ หลัก $j$ ของ $(AB)^t$ คือสมาชิกแถว $j$ หลัก $i$ ของ $AB$:
+            $$[(AB)^t]_{ij} = (AB)_{ji} = \sum_{k=1}^{n} a_{jk} b_{ki} = \sum_{k=1}^{n} (B^t)_{ik} (A^t)_{kj} = (B^t A^t)_{ij}$$
+          </div>
+        </div>
+
+        <!-- Card 2: Determinant Properties -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. สมบัติของดีเทอร์มิแนนต์ ($A, B$ ขนาด $n \times n$)</h2>
+            <span class="badge badge-violet">ออกสอบบ่อยมาก</span>
+          </div>
+          <ul class="prop-list">
+            <li>$\det(I_n) = 1$ และ $\det(A^t) = \det(A)$</li>
+            <li><strong>คูณด้วยค่าคงตัว $k$:</strong> $\det(kA) = k^n \det(A)$ (ดึง $k$ ออกได้ทีละแถว ครบ $n$ แถว!)</li>
+            <li><strong>ผลคูณและเลขชี้กำลัง:</strong> $\det(AB) = \det(A)\det(B)$ และ $\det(A^m) = (\det(A))^m$</li>
+            <li><strong>เมทริกซ์ผกผัน:</strong> $\det(A^{-1}) = \dfrac{1}{\det(A)}$ เมื่อ $\det(A) \ne 0$</li>
+            <li><strong>เมทริกซ์สามเหลี่ยม/ทแยงมุม:</strong> $\det(A) =$ ผลคูณสมาชิกบนเส้นทแยงมุมหลัก</li>
+            <li><strong>การดำเนินการตามแถว:</strong> สลับ 2 แถว $\to$ เครื่องหมายเปลี่ยน ($-\det$); มีแถวศูนย์หรือแถวซ้ำกัน $\to \det = 0$; บวกพหุคูณของแถวหนึ่งใส่อีกแถว $\to \det$ เท่าเดิม</li>
+          </ul>
+          <button type="button" class="btn btn-sm" style="margin-top:12px;" data-proof-toggle="proof2">ดูตัวอย่างพิสูจน์ $\det(kA) = k^n \det(A)$</button>
+          <div id="proof2" class="proof-box">
+            สำหรับขนาด $2 \times 2$ ให้ $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ จะได้ $kA = \begin{bmatrix} ka & kb \\ kc & kd \end{bmatrix}$:
+            $$\det(kA) = (ka)(kd) - (kb)(kc) = k^2(ad - bc) = k^2 \det(A)$$
+            ในกรณีทั่วไป $n \times n$ ทุกพจน์ของการกระจายดีเทอร์มิแนนต์เลือกสมาชิกแถวละ 1 ตัว จึงมีตัวประกอบ $k$ คูณกัน $n$ ตัว ได้ $\det(kA) = k^n \det(A)$
+          </div>
+        </div>
+
+        <!-- Card 3: Inverse & Adjoint -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. เมทริกซ์ผกผัน ($A^{-1}$) และเมทริกซ์ผูกพัน</h2>
+            <span class="badge badge-emerald">Non-Singular</span>
+          </div>
+          <ul class="prop-list">
+            <li><strong>นิยาม:</strong> $A^{-1}$ คือเมทริกซ์ที่ทำให้ $AA^{-1} = A^{-1}A = I_n$</li>
+            <li><strong>เงื่อนไขการมีอินเวอร์ส:</strong> มี $A^{-1}$ ก็ต่อเมื่อ $\det(A) \ne 0$ (เรียกว่าเมทริกซ์ไม่เอกฐาน) ถ้า $\det(A) = 0$ เรียกว่า <strong>เมทริกซ์เอกฐาน (Singular)</strong> ไม่มี $A^{-1}$</li>
+            <li><strong>สูตรลัด $2 \times 2$:</strong> ถ้า $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ แล้ว $A^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$</li>
+            <li><strong>สูตรทั่วไป $n \times n$:</strong> $A^{-1} = \dfrac{1}{\det(A)}\operatorname{adj}(A)$ โดย $\operatorname{adj}(A) = [C_{ij}(A)]^t$ และ $C_{ij}(A) = (-1)^{i+j} M_{ij}(A)$</li>
+            <li><strong>สมบัติสำคัญ:</strong> $(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^t)^{-1} = (A^{-1})^t$, $(kA)^{-1} = \dfrac{1}{k}A^{-1}$ ($k \ne 0$)</li>
+          </ul>
+          <button type="button" class="btn btn-sm" style="margin-top:12px;" data-proof-toggle="proof3">ตรวจการคูณสูตร $2 \times 2$ ให้ได้ $I_2$</button>
+          <div id="proof3" class="proof-box">
+            $$\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = \begin{bmatrix} ad - bc & -ab + ab \\ cd - cd & -bc + ad \end{bmatrix} = (ad-bc)\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$$
+            หารทั้งสองข้างด้วย $\det(A) = ad - bc \ne 0$ จะได้ $A \cdot \left(\dfrac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\right) = I_2$
+          </div>
+        </div>
+
+        <!-- Card 4: 3 Methods to Solve Linear Systems -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">4. การแก้ระบบสมการเชิงเส้น $AX = B$ (ครบ 3 วิธี)</h2>
+            <span class="badge badge-amber">สสวท. ม.5</span>
+          </div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>วิธีแก้ระบบสมการ</th>
+                <th>หลักการ / สูตร</th>
+                <th>ข้อดีและเงื่อนไขการใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. ใช้เมทริกซ์ผกผัน</strong></td>
+                <td>$AX = B \implies X = A^{-1}B$</td>
+                <td>ต้องมี $\det(A) \ne 0$ เหมาะมากเมื่อ $A$ คงเดิมแต่เปลี่ยนค่าคงตัว $B$ หลายชุด</td>
+              </tr>
+              <tr>
+                <td><strong>2. กฎของคราเมอร์</strong><br />(Cramer's Rule)</td>
+                <td>$x_i = \dfrac{\det(A_i)}{\det(A)}$<br /><small>($A_i$ คือแทนหลักที่ $i$ ด้วย $B$)</small></td>
+                <td>ต้องมี $\det(A) \ne 0$ เร็วมากเมื่อโจทย์ถามหาค่าตัวแปรเพียงตัวเดียว เช่น ถามแค่ $y$</td>
+              </tr>
+              <tr>
+                <td><strong>3. การดำเนินการตามแถว</strong><br />(Gauss-Jordan / ERO)</td>
+                <td>$[A \mid B] \xrightarrow{\text{ERO}} [I \mid X]$</td>
+                <td><strong>ใช้ได้ทุกกรณี</strong> แม้ $\det(A) = 0$ สามารถแยกได้ว่า <em>มีคำตอบอนันต์</em> หรือ <em>ไม่มีคำตอบ</em></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout callout-emerald" style="margin-top:12px;font-size:0.9em;">
+            <strong>ความหมายเชิงเรขาคณิตของ $\det(A)$:</strong> ใน 2 มิติ $|\det(A)|$ คืออัตราส่วนการขยายพื้นที่ของรูปสี่เหลี่ยมหนึ่งหน่วย หาก $\det(A) = 0$ พื้นที่จะยุบเป็น $0$ (แปลงระนาบ 2 มิติลงเป็นเส้นตรงหรือจุด) จึงย้อนกลับไม่ได้ — นี่คือเหตุผลเชิงภาพว่าทำไม $\det(A)=0$ จึงไม่มี $A^{-1}$!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Drawing Canvas Overlay -->
+  <canvas id="drawCanvas"></canvas>
+  <div id="drawPalette" class="draw-palette" role="toolbar" aria-label="เครื่องมือปากกาวาดหน้าจอ">
+    <button type="button" class="color-dot active" data-pen-color="#E11D48" style="background:#E11D48;" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-pen-color="#2563EB" style="background:#2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-pen-color="#059669" style="background:#059669;" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-pen-color="#D97706" style="background:#D97706;" title="สีส้ม"></button>
+    <button type="button" class="btn btn-sm" id="btnPenUndo">↶ ย้อนกลับ</button>
+    <button type="button" class="btn btn-sm btn-rose" id="btnPenClear">ล้างเส้น</button>
+    <button type="button" class="btn btn-sm" id="btnPenClose">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/chapters/matrices-data.js"></script>
+  <script src="assets/chapters/matrices.js"></script>
+</body>
+</html>

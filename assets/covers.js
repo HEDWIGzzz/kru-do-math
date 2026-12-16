@@ -38,7 +38,78 @@ function surfaceGrid() {
   }
   return lines;
 }
+// Small SVG illustrations use the same 370 × 156 coordinate space as the existing covers.
+const thumb = {
+  point(x,y,r=5,fill='#ffbd50') {
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+  },
+  caption(x,y,value,size=23) {
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" style="font-size:'+size+'px">'+value+'</text>';
+  },
+  bars(values,width,origin,baseline) {
+    return values.map((v,i)=>'<rect x="'+(origin+i*width)+'" y="'+(baseline-v)+'" width="'+(width-3)+'" height="'+v+'" rx="3" fill="'+(i%3===1?'#ffcd73':'currentColor')+'" fill-opacity=".55"/>').join('');
+  },
+  axis:'<path d="M70 111H302m-6-5 6 5-6 5M154 139V16l-5 6m5-6 5 6" stroke-width="1.8"/>',
+  ray:'<path d="M68 90H302l-7-6m7 6-7 6M93 84v12m46-12v12m46-12v12m46-12v12m46-12v12"/>',
+  cube:'<path d="M0 24 42 2 84 24 42 46Z" fill="#fff9"/><path d="M0 24v54l42 22V46Z" fill="#83baff"/><path d="M84 24v54l-42 22V46Z" fill="#568ffc"/>'
+};
 const drawings={
+mathPythagoras:['#dcecff','#2656ac',
+  '<g transform="translate(31 17) scale(.9)"><path d="M145 85h48v-36Z" fill="white"/><path d="M145 85v48h48V85Z" fill="#89b6ff"/><path d="M193 85h36V49h-36Z" fill="#66d6bd"/><path d="M145 85l48-36-36-48-48 36Z" fill="#ffc86c"/><path d="M184 85V76h9"/></g>'],
+mathBasicRealNumbers:['#ddf7f0','#076c63',thumb.ray+
+  '<path d="M185 90l46-46v46M250 90a65 65 0 0 0-19-46" fill="#49cfa82e"/>'+thumb.point(250,90)+thumb.caption(185,120,'0',17)+thumb.caption(231,120,'1',17)+thumb.caption(264,62,'√2',24)],
+mathPrismCylinder:['#eee7ff','#633fb2',
+  '<g transform="translate(79 26)">'+thumb.cube+'</g><path d="M206 44v70a41 13 0 0 0 82 0V44" fill="#c5a9ff"/><ellipse cx="247" cy="44" rx="41" ry="13" fill="#fff"/><path d="M206 114a41 13 0 0 1 82 0M247 44v70" stroke-dasharray="4 5"/>'],
+mathTransformations:['#fff0d9','#a34913',
+  '<path d="M185 16V140" stroke-dasharray="5 5"/><path d="M85 110l25-74 47 74Z" fill="#ffb260"/><path d="M285 110l-25-74-47 74Z" fill="#73d5c6"/><path d="M130 33Q185 0 240 33l-10-1m10 1-5-9"/>'],
+mathExponents:['#fce4ef','#a42c66',thumb.caption(184,89,'2³ = 2 × 2 × 2',34)+
+  '<path d="M153 102q0 10 10 10h50l8 7 8-7h48q10 0 10-10M110 45q54-44 111 0l-9-1m9 1-3-8"/>'],
+mathPolynomials:['#e2efff','#204fa7',
+  '<rect x="108" y="34" width="86" height="86" rx="4" fill="#93bcff"/><rect x="199" y="34" width="28" height="86" rx="4" fill="#89dbc6"/><rect x="232" y="34" width="28" height="86" rx="4" fill="#89dbc6"/>'+thumb.caption(151,87,'x²',34)+thumb.caption(213,84,'x')+thumb.caption(246,84,'x')],
+mathLinearInequalities:['#ece8ff','#633ab6',thumb.ray+
+  '<path d="M139 90H301m-10-9 10 9-10 9" stroke="#9061f2" stroke-width="6"/>'+thumb.point(139,90,7,'white')+thumb.caption(185,55,'x > 2',30)+thumb.caption(139,120,'2',19)],
+mathHigherFactoring:['#def6f1','#12635d',
+  '<g transform="translate(81 24)">'+thumb.cube+'</g><path d="M183 77h22" stroke-width="4"/><g transform="translate(229 55) scale(.65)">'+thumb.cube+'</g>'+thumb.caption(120,88,'a³')+thumb.caption(255,98,'b³',18)],
+mathQuadraticEquations:['#fff0d8','#974710',
+  '<path d="M88 76H282M133 42Q188 2 241 42" opacity=".6"/>'+thumb.caption(185,63,'x² − 5x + 6 = 0',25)+thumb.caption(185,110,'(x − 2)(x − 3) = 0',22)],
+mathSimilarity:['#def2ff','#155697',
+  '<path d="M75 118h88L118 54Z" fill="#8ed9eb"/><path d="M177 118H309L241.5 22Z" fill="#9dadff"/><path d="M97 118a22 22 0 0 0-10-18M210 118a33 33 0 0 0-15-27" stroke="#c95a22" stroke-width="4"/>'],
+mathQuadraticFunctions:['#fce2eb','#aa3858',thumb.axis+
+  '<path d="M99 21Q188 241 277 21" stroke-width="4"/><path d="M188 16V140" stroke-dasharray="4 6"/>'+thumb.point(188,131)+thumb.point(150,111)+thumb.point(226,111)],
+mathStatisticsBoxPlot:['#e1f5e9','#076c51',
+  '<path d="M83 30v40m0-20h209m0-20v40M102 86v40m0-20h174m0-20v40"/><rect x="127" y="27" width="114" height="46" rx="3" fill="#73ddb4"/><rect x="159" y="83" width="91" height="46" rx="3" fill="#ffd37b"/><path d="M169 27v46M216 83v46" stroke-width="4"/>'],
+mathSets:['#e1ecff','#2352aa',
+  '<rect x="80" y="17" width="210" height="122" rx="10" fill="#fff7"/><circle cx="155" cy="78" r="49" fill="#8caeff99"/><circle cx="215" cy="78" r="49" fill="#64dfce99"/><path d="M185 39.3a49 49 0 0 1 0 77.4 49 49 0 0 1 0-77.4" fill="#ffca67"/>'+thumb.caption(135,85,'A')+thumb.caption(235,85,'B')],
+mathLogic:['#fff0dd','#934612',
+  '<rect x="108" y="18" width="154" height="120" rx="6" fill="#fffc"/><path d="M108 55h154M150 18v120M192 18v120"/><path d="M193 56h68v40h-68Z" fill="#67d9b0" stroke="none"/>'+thumb.caption(129,43,'p')+thumb.caption(171,43,'q')+thumb.caption(227,43,'p ∧ q',20)+thumb.caption(129,85,'T')+thumb.caption(171,85,'T')+thumb.caption(227,85,'T')+thumb.caption(129,126,'T')+thumb.caption(171,126,'F')+thumb.caption(227,126,'F')],
+mathAdvancedRealNumbers:['#e1f7f2','#126f64',thumb.ray+
+  '<path d="M139 90h92" stroke-width="7"/>'+thumb.point(139,90,7,'#fff')+thumb.point(231,90,7,'#fff')+thumb.caption(185,55,'|x| < 1',28)+thumb.caption(139,119,'−1',18)+thumb.caption(231,119,'1',18)],
+mathExpoLog:['#eee6ff','#6432af',thumb.axis+
+  '<path d="M125 140L250 15" stroke-dasharray="4 5"/><path d="M66 108C152 108 184 100 206 15" stroke-width="3.4"/><path d="M157 140C160 63 220 55 294 45" stroke="#ea6d46" stroke-width="3.4"/>'],
+mathAnalyticConics:['#deefff','#174d9b',
+  '<ellipse cx="185" cy="78" rx="102" ry="54" fill="#8cd2ff66"/><path d="M98.5 78 205 25 271.5 78" stroke-dasharray="5 4"/>'+thumb.point(98.5,78)+thumb.point(271.5,78)+thumb.point(205,25,5,'white')+thumb.caption(100,104,'F₁',18)+thumb.caption(268,104,'F₂',18)],
+mathTrigFunctions:['#e1f6ee','#076e61',
+  '<circle cx="121" cy="78" r="50" fill="#8fe2c890"/><path d="M62 78h248M121 16v124m0-62 25-43.3M146 35h56" stroke-dasharray="4 4"/><path d="M175 78C191 20 221 20 237 78S283 136 299 78" stroke-width="3.5"/>'+thumb.point(146,35)],
+mathMatrices:['#e8e6ff','#5237ae',
+  '<path d="M106 30H92v96h14M169 30h14v96h-14M232 30h-14v96h14M265 30h14v96h-14"/><rect x="99" y="39" width="77" height="34" rx="5" stroke="none" fill="#b6a2ff"/><rect x="230" y="35" width="38" height="86" rx="5" stroke="none" fill="#ffce89"/>'+thumb.caption(118,65,'2')+thumb.caption(156,65,'1')+thumb.caption(118,108,'3')+thumb.caption(156,108,'4')+thumb.caption(249,65,'x')+thumb.caption(249,108,'y')],
+mathVectors:['#dfeeff','#134797',
+  '<path d="M72 131l222-65M205 139 82 75M153 128V14" opacity=".5"/><path d="M153 107 260 76 197 36 90 67Z" fill="#8db6ff70" stroke-dasharray="5 5"/><path d="M153 107l107-31-10-4m10 4-5 9M153 107 90 67l4 10m-4-10 11-1" stroke-width="3.2"/><path d="M153 107l44-71-10 6m10-6v11" stroke="#d35432" stroke-width="4"/>'],
+mathCounting:['#ffead9','#a1421f',
+  '<path d="M96 78l76-34 94-24M96 78l76 34 94 24M172 44l94 15m-94 53 94-15"/>'+[[96,78],[172,44],[172,112],[266,20],[266,59],[266,97],[266,136]].map(([x,y],i)=>thumb.point(x,y,10,i>2?'#74d7c1':i?'#ffbf72':'white')).join('')],
+mathAdvancedProbability:['#fce6f2','#a62a69',
+  '<path d="M78 81H287"/>'+[104,185,266].map((x,i)=>thumb.point(x,81,31,i===1?'#ffca6f':'#fff')+thumb.caption(x,90,i===1?'T':'H',25)).join('')],
+mathSequencesSeries:['#e3edff','#2351ab',
+  '<rect x="81" y="23" width="208" height="110" fill="#fff"/><path d="M81 23h104v110H81Z" fill="#91b7ff"/><path d="M185 23h104v55H185Z" fill="#75dcc6"/><path d="M185 78h52v55h-52Z" fill="#ffd182"/><path d="M237 105h52M263 105v28"/>'+thumb.caption(133,87,'½',30)+thumb.caption(237,58,'¼',26)+thumb.caption(211,114,'⅛',21)],
+mathCalculus:['#ddf6ec','#006f60',thumb.axis+
+  '<path d="M78 132C124 120 137 50 191 63S249 128 296 19" stroke-width="3.5"/><path d="M94 40 287 86" stroke="#e36e35" stroke-width="3"/>'+thumb.point(191,63,6)],
+mathStatisticsIntro:['#fff0d8','#9b4815',
+  Array.from({length:28},(_,i)=>thumb.point(88+i%7*31,34+Math.floor(i/7)*29,8,[2,5,8,17,20,22,25].includes(i)?'#ff9a50':'#fff')).join('')],
+mathQualitativeData:['#fce3ee','#a33161',
+  '<circle cx="185" cy="78" r="60" fill="#f49ebe"/><path d="M185 18a60 60 0 0 1 60 60h-60Z" fill="#ffce75"/><path d="M245 78a60 60 0 0 1-102 43l42-43Z" fill="#86dfd4"/>'],
+mathQuantitativeData:['#e1efff','#184c9a',thumb.bars([24,50,94,78,62,27,16],28,88,126)+'<path d="M72 126h226M82 126V20"/>'],
+mathRandomVariables:['#ede7ff','#5734ac',
+  '<path d="M65 124C151 124 140 26 185 26S219 124 305 124" fill="#fff9"/><path d="M150 54Q165 26 185 26T220 54V124H150Z" fill="#b7a0fa" opacity=".8"/><path d="M65 124H305M185 26V124" stroke-dasharray="4 5"/>'+thumb.caption(185,144,'μ',18)],
+
 intersect:['#e0edff','#2455b9',
   '<path d="M78 116h217l-7-5m7 5-7 5M142 141V16l-5 7m5-7 5 7" stroke-width="1.8"/>'+
   '<path d="M142 71h60v45" stroke-dasharray="4 5" opacity=".6"/><path d="M96 124l200-100" stroke-width="3.6"/>'+
