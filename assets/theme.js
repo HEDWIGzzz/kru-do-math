@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const target = new URL('index.html',location.href);
   for (const key of ['grade','tab','term','course','order']) {
     const value=from.get(key);
-    if (/^[1-6]$/.test(value) && (key==='grade' || +value<=2)) target.searchParams.set(key,value);
+    if (/^[1-6]$/.test(value) && (key==='grade' || +value<=(key==='order'?3:2))) target.searchParams.set(key,value);
   }
   document.querySelectorAll('.back-library').forEach(a=>a.href=target.href);
 });

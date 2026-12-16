@@ -20,7 +20,7 @@ ctx.fillStyle='hsl('+(208+x*.139+y*.09)+' 91% '+l+'%)';ctx.fill();
 ctx.strokeStyle='rgba(212,253,255,'+(.31+.49*Math.max(n,0))+')';ctx.lineWidth=.89;ctx.stroke()}
 const p=pt(5.84,1.03);ctx.strokeStyle='#fff';ctx.lineWidth=1.3;line(p,[154,-90]);line([154,-90],[183,-90]);ctx.beginPath();ctx.arc(p[0],p[1],5,0,2*PI);ctx.fillStyle='#ffbd39';ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='italic 17px Georgia';ctx.fillText('P',189,-84)
 }
-torus();
+
 // Project a sampled surface onto the thumbnail without loading the 3D engine.
 function surfaceGrid() {
   let lines='';
@@ -192,6 +192,8 @@ bell:['#e2eaff','#3d51cb','<path d="M63 123C156 123 138 25 185 25S214 123 308 12
   }
   mesh.onpointerdown = e => {
     if (!e.isPrimary || e.button !== 0) return;
+    mesh.classList.add("spinning");
+    torus(tilt);
     mesh.setPointerCapture(e.pointerId);
     lastX = e.clientX;
   };
@@ -200,9 +202,13 @@ bell:['#e2eaff','#3d51cb','<path d="M63 123C156 123 138 25 185 25S214 123 308 12
     rotate((e.clientX - lastX) / 145);
     lastX = e.clientX;
   };
+  const restore=()=>mesh.classList.remove('spinning');
+  mesh.onblur=mesh.onpointercancel=mesh.onlostpointercapture=restore;
   mesh.onkeydown = e => {
+    if (e.key==='Escape') {mesh.classList.remove('spinning');mesh.blur();return}
     if (!['ArrowLeft','ArrowRight','Home'].includes(e.key)) return;
     e.preventDefault();
+    mesh.classList.add("spinning");
     rotate(e.key === 'Home' ? -tilt : e.key === 'ArrowLeft' ? -.1 : .1);
   };
 })();

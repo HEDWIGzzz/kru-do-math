@@ -24,56 +24,69 @@
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/config.js"></script>
 <script defer src="assets/cloud.js"></script>
+<script defer src="assets/gallery.js"></script>
 <script defer src="assets/home.js"></script>
 <script defer src="assets/teacher.js"></script>
 <script defer src="assets/editor.js"></script>
 </head><body>
-
-<header><div class="wrap">
-<button class="brand" id="home" aria-label="KRU DO MATH เปิดคลังทั้งหมด"><span class="logo">f(x)</span><span>KRU DO <b>MATH</b></span></button>
-<nav aria-label="หมวดเนื้อหา">
-<button data-kind="0">คลังทั้งหมด</button>
-<button data-kind="1">สื่อการสอน</button>
-<button data-kind="2">ใบงาน / ข้อสอบ</button></nav>
-<div class="acts">
-<button class="theme plain" aria-label="สลับโหมดแสง"><i data-lucide="moon" class="ico moon"></i><i data-lucide="sun" class="ico sun"></i></button>
-<button class="plain" id="saved" aria-label="รายการที่บันทึก" title="ชุดที่บันทึกไว้" data-icon="bookmark"></button>
-<button class="btn" data-icon="graduation-cap" id="teacher">พื้นที่ครู</button></div>
+<a href="#library" class="skip">ไปยังชุดการเรียนรู้</a>
+<header><div class="wrap top">
+<button class="brand" id="home" aria-label="KRU DO MATH หน้าแรก">
+<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+<defs><linearGradient id="brandColor" x2=".8" y2="1"><stop stop-color="#4389ff"/><stop offset="1" stop-color="#1945e6"/></linearGradient></defs>
+<rect width="44" height="44" fill="url(#brandColor)" rx="13"/><path d="M8 31c6 0 7.2-20.7 13-20.7S26.8 31 36 31M11.8 24.6C18 25.9 25.3 23 31 16.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="33" cy="14.4" r="3.55" fill="#ffca4a"/></svg>
+<span>KRU DO <b>MATH</b></span></button>
+<nav id="tabs" aria-label="เมนูหลัก">
+<button data-tab="0"><i data-lucide="layout-grid"></i>คลังทั้งหมด</button>
+<button data-tab="1"><i data-lucide="monitor-play"></i>สื่อการสอน</button>
+<button data-tab="2"><i data-lucide="file-text"></i><span>ใบงาน<span class="full-label">และข้อสอบ</span></span></button>
+<button data-tab="3" id="saved"><i data-lucide="bookmark"></i>บันทึกไว้</button>
+</nav>
+<div class="actions"><button class="icon" id="theme" class="theme" aria-label="โหมดมืด" title="โหมดมืด"><i class="moon" data-lucide="moon"></i><i class="sun" data-lucide="sun"></i></button><span class="divider"></span>
+<button class="teacher" id="teacher"><i data-lucide="graduation-cap"></i>พื้นที่ครู</button></div>
 </div></header>
-<section class="hero"><div class="wrap"><div class="over">คณิตศาสตร์ ม.1 – ม.6</div><h1>คลังสื่อและใบงาน</h1>
-<p class="intro">สื่อจำลองคณิตศาสตร์ 3 มิติ และใบงานโต้ตอบตรวจคำตอบอัตโนมัติ</p>
-<form role="search" id="search"><i data-icon="search"></i><input type="search" id="q" placeholder="ค้นหาบทเรียน สื่อ หรือใบงาน" aria-label="ค้นหาบทเรียน สื่อ หรือใบงาน" autocomplete="off">
-<button class="btn primary">ค้นหา</button></form>
-<div class="shortcuts">
-  <a href="3d-function.html?view=3d" data-icon="monitor-play">เปิดสื่อกราฟ 3 มิติ</a>
-  <a href="worksheet.html?mode=student" data-icon="file-text">ทำใบงานออนไลน์</a>
-</div>
-<canvas id="mesh" width="1120" height="540" tabindex="0" role="img" aria-label="วงแหวนสามมิติ ลากหรือกดลูกศรเพื่อหมุน"></canvas></div></section>
 <main class="wrap">
-<div class="filters">
-  <div id="grades" role="group" aria-label="ระดับชั้น"></div>
-  <button class="btn" id="more" aria-label="ตัวกรองเพิ่มเติม" data-icon="sliders-horizontal" aria-controls="advanced" aria-expanded="false"><span>ตัวกรอง<span class="extra-label">เพิ่มเติม</span></span><span id="active-count" hidden></span></button>
-  <div id="advanced" hidden>
-    <label class="pick"><select aria-label="ภาคเรียน" id="term"><option value="0">ทุกเทอม</option><option value="1">เทอม 1</option><option value="2">เทอม 2</option></select><i data-icon="chevron-down"></i></label>
-    <label class="pick"><select id="course" aria-label="รายวิชา"><option value="0">ทุกวิชา</option><option value="1">คณิตพื้นฐาน</option><option value="2">คณิตเพิ่มเติม</option></select><i data-icon="chevron-down"></i></label>
-    <label class="pick"><select id="order" aria-label="เรียงลำดับ"><option value="0">ล่าสุดก่อน</option><option value="1">ระดับชั้น</option><option value="2">ชื่อ ก–ฮ</option></select><i data-icon="chevron-down"></i></label>
-    <button id="clear" data-icon="rotate-ccw">ล้างตัวกรอง</button>
-  </div>
+<section class="hero" aria-label="ค้นหาบทเรียน">
+<div class="math"><canvas id="mesh" tabindex="0" width="1120" height="540" role="img" aria-label="หมุนวงแหวนโดยลากหรือใช้ปุ่มลูกศร กด Escape เพื่อกลับ" title="ลากเพื่อหมุนวงแหวน"></canvas>
+<svg aria-hidden="true" viewBox="0 0 620 324" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="white" opacity=".6" stroke-width="1.3"><ellipse rx="285" ry="91" cx="315" cy="161" transform="rotate(-13 315 161)" stroke-dasharray="5 6"/><ellipse rx="243" ry="105" cx="342" cy="171" transform="rotate(19 342 171)" opacity=".65"/></g>
+<g fill="#fff" opacity=".86" font-family="georgia,serif" font-style="italic"><text x="38" y="122" font-size="35" transform="rotate(-12 38 122)">π</text><text x="557" y="64" font-size="30" transform="rotate(12 557 64)">x²</text><text x="165" y="294" font-size="23" transform="rotate(9 165 294)">f(x)</text></g>
+<g fill="#fff"><path id="spark" d="M0 -13Q1 -1 11 0Q1 1 0 13Q-1 1 -11 0Q-1 -1 0 -13" transform="translate(181 83)"/><use href="#spark" x="318" y="110"/><use href="#spark" transform="translate(-79 209) scale(.64)"/><circle cx="57" cy="203" r="4.7"/><circle cx="487" cy="37" r="3.1"/><circle cx="579" cy="169" r="3.9"/></g>
+<circle cx="255" cy="34" r="4.8" fill="#ffd859"/>
+</svg>
+<img width="1580" height="850" alt="วงแหวน ลูกบาศก์ และไม้ฉาก" fetchpriority="high" src="assets/art/hero.webp">
 </div>
-<div class="bar"><div class="group"><h2 id="heading">ชุดการเรียนรู้</h2><span id="count" role="status"></span></div><div class="sort">
-<div class="switch">
-<button id="tiles" data-icon="layout-grid" aria-label="แบบการ์ด"></button>
-<button id="rows" data-icon="list" aria-label="แบบรายการ"></button></div></div></div>
+<div class="hero-main">
+<h1>คลังสื่อคณิตศาสตร์<svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M6 18 11 4M16 25l16-13M20 35l14-1" stroke="#ffcf45" stroke-linecap="round" stroke-width="5"/></svg></h1>
+<p>สำรวจสื่อ 3&nbsp;มิติ ทำใบงาน และฝึกโจทย์พร้อมตรวจคำตอบทันที</p>
+<form id="search" role="search">
+<label for="q" class="sr">ค้นหาบทเรียน</label><i data-lucide="search"></i><input type="search" id="q" placeholder="ค้นหาบทเรียน เช่น ฟังก์ชัน พีทาโกรัส" autocomplete="off" enterkeyhint="search" maxlength="100"><kbd>/</kbd><button id="clearQ" class="icon" type="button" aria-label="ล้างคำค้น" hidden><i data-lucide="x"></i></button><button class="primary" type="submit">ค้นหา</button></form>
+<div class="quick shortcuts"><a href="3d-function.html?view=3d" rel="noopener"><i data-lucide="box"></i>เปิดสื่อกราฟ 3 มิติ</a><a href="worksheet.html?mode=student" rel="noopener"><i data-lucide="file-text"></i>ทำใบงานออนไลน์</a></div>
+</div>
+</section>
+<section id="library" tabindex="-1" aria-labelledby="heading">
+<div class="toolbar">
+<div class="grades" id="grades" role="group" aria-label="เลือกระดับชั้น"></div>
+<button id="filters" aria-label="ตัวกรอง" class="outlined"><i data-lucide="sliders-horizontal"></i>ตัวกรอง<span id="nFilters" class="count" hidden></span></button></div>
+<div id="active"></div>
+<div class="lineup">
+<div class="heading-group"><h2 id="heading">ชุดการเรียนรู้</h2><span id="total" role="status"></span></div>
+<div class="viewtools"><label class="order"><i data-lucide="list-filter"></i><span id="orderTxt">แนะนำ</span><i data-lucide="chevron-down"></i><select id="sort" aria-label="เรียงลำดับ"><option value="0">แนะนำ</option><option value="3">ล่าสุดก่อน</option><option value="1">ระดับชั้น</option><option value="2">ชื่อ ก–ฮ</option></select></label>
+<div class="switch" role="group" aria-label="มุมมอง"><button aria-label="แบบการ์ด" title="แบบการ์ด" class="icon" id="tiles" data-layout="grid"><i data-lucide="layout-grid"></i></button><button class="icon" id="rows" data-layout="list" aria-label="แบบรายการ" title="แบบรายการ"><i data-lucide="list"></i></button></div></div>
+</div>
 <p id="connection" role="status"></p><p id="message" role="status"></p>
-<section id="grid" aria-labelledby="heading">
+<section id="grid" class="grid" aria-labelledby="heading">
 <div class="empty"><h3>ความสัมพันธ์และฟังก์ชัน ม.4</h3>
 <p>เปิดกิจกรรมโดยตรงได้ขณะโหลดคลัง</p>
 <a class="btn" href="3d-function.html?view=vertical">เปิดห้องทดลอง</a> <a class="btn" href="worksheet.html?mode=student">ทำใบงาน</a></div>
 </section>
-<footer>
+
+<div id="moreBox"><button class="outlined" id="loadMore"></button></div>
+</section>
+<footer><span>KRU DO MATH</span>
 <button type="button" id="clear-progress" hidden>ล้างความคืบหน้าในเครื่อง</button>
 <button type="button" id="teacher-footer" data-icon="graduation-cap">พื้นที่ครู</button></footer>
-<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" hidden role="status" aria-live="polite" aria-atomic="true"></div>
 <dialog id="clear-dialog" aria-labelledby="clear-title">
   <h2 id="clear-title">ล้างป้ายความคืบหน้าในเครื่องนี้?</h2>
   <p class="notice">ลบสถานะดูแล้วและคะแนนบนการ์ดในเบราว์เซอร์นี้ ที่คั่น ประวัติในหน้าใบงาน และผลใน Google Sheets จะยังอยู่</p>
@@ -98,4 +111,5 @@
     <button class="btn primary" type="button" id="draft-continue"></button>
   </div>
 </dialog>
+<dialog id="popup" aria-labelledby="filter-title"><div class="pophead"><h2 id="filter-title"></h2><button class="icon" data-close aria-label="ปิด"><i data-lucide="x"></i></button></div><div id="filter-body"></div><span class="sr" role="status" id="popstatus"></span></dialog>
 </body></html>
