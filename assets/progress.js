@@ -9,6 +9,7 @@ window.KruProgress = (() => {
     const url=new URL(raw,root);
     if (url.origin===root.origin) {
       const page=url.pathname.slice(root.pathname.length);
+      if(url.pathname.startsWith(root.pathname) && /^p[1-6]-\d{2}-[a-z0-9-]+\.html$/.test(page)) return page.slice(0,5);
       if (url.pathname.startsWith(root.pathname) && /^media-[a-z-]+\.html$/.test(page)) return page.slice(0,-5);
       if (url.pathname===root.pathname+'worksheet.html') return worksheet;
       if (url.pathname===root.pathname+'3d-function.html') {
@@ -35,7 +36,7 @@ window.KruProgress = (() => {
   }
   function opened(url) {
     const id=identify(url);
-    return (id.startsWith('link-') || (id.startsWith('media-') && !scored.has(id))) && save(id,{});
+    return (id.startsWith('p') || id.startsWith('link-') || (id.startsWith('media-') && !scored.has(id))) && save(id,{});
   }
   function valid(score,total) {
     return Number.isInteger(total) && total>0 && Number.isInteger(score) && score>=0 && score<=total;
@@ -69,7 +70,7 @@ window.KruProgress = (() => {
   const starPrefix=prefix+'star:';
   const memory=new Set();
   let limited=false;
-  const validKey=id=>/^(?:vertical|mapping|3d|media-[a-z-]+|m4-functions-graph)$/.test(id);
+  const validKey=id=>/^(?:p[1-6]-\d{2}|vertical|mapping|3d|media-[a-z-]+|m4-functions-graph)$/.test(id);
   function starKey(id,n){return starPrefix+id+':'+n}
   function hasStar(key) {
     if(memory.has(key))return true;

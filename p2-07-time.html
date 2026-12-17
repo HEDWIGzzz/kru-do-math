@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.2 เล่ม 2 บทที่ 7: เวลา — KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF7E6;
+      --surface-mint: #ECFDF5;
+      --surface-sky: #EFF6FF;
+      --surface-pink: #FDF2F8;
+      --text: #2D2A32;
+      --text-muted: #6B6575;
+      --border: #F1E6D2;
+      --primary: #FF7A59;
+      --primary-dark: #E85D3B;
+      --secondary: #38BDF8;
+      --secondary-dark: #0284C7;
+      --accent-yellow: #FBBF24;
+      --accent-green: #22C55E;
+      --accent-purple: #A855F7;
+      --shadow: 0 10px 28px rgba(255, 122, 89, 0.10), 0 2px 8px rgba(45, 42, 50, 0.05);
+      --radius: 1.5rem;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #181826;
+      --surface: #232336;
+      --surface-soft: #2D2B42;
+      --surface-mint: #1B332C;
+      --surface-sky: #1E2E4A;
+      --surface-pink: #3B2336;
+      --text: #F8FAFC;
+      --text-muted: #B6B2C8;
+      --border: #383652;
+      --primary: #FF8B6D;
+      --primary-dark: #FF704D;
+      --secondary: #38BDF8;
+      --secondary-dark: #7DD3FC;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body.font-lg { --font-scale: 1.15; }
+    body.font-xl { --font-scale: 1.28; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle classroom polka-dot background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 122, 89, 0.08) 2px, transparent 2px);
+      background-size: 28px 28px;
+      z-index: 0;
+    }
+
+    body.dark::before {
+      background-image: radial-gradient(rgba(125, 211, 252, 0.07) 2px, transparent 2px);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1rem 2.5rem;
+    }
+
+    /* Top Classroom Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #FF7A59, #FFB347);
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(255, 122, 89, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(255, 122, 89, 0.3);
+    }
+
+    .btn-sky {
+      background: var(--surface-sky);
+      border-color: #BAE6FD;
+      color: #0369A1;
+    }
+    body.dark .btn-sky {
+      color: #7DD3FC;
+      border-color: #2B4C7E;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(255, 122, 89, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: #22C55E;
+      border-color: #22C55E;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
+    }
+
+    /* 3-Step Navigation Pills */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-pill {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 1.35rem;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .step-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, #FF7A59, #FF9E6D);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(255, 122, 89, 0.28);
+    }
+
+    .step-num {
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 999px;
+      background: rgba(255, 122, 89, 0.14);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-pill.active .step-num {
+      background: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* Cards & Layout */
+    .step-panel {
+      display: none;
+      animation: popIn 0.25s ease;
+    }
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border-color: #FDE68A;
+    }
+    body.dark .card-soft {
+      border-color: #4B4268;
+    }
+
+    .card-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Step 1: Analog Clock */
+    .clock-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .clock-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .clock-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(45, 42, 50, 0.08));
+      user-select: none;
+    }
+
+    .clock-num-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .daynight-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem;
+      gap: 0.3rem;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .dn-btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 0.9rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .dn-btn.active.day {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .dn-btn.active.night {
+      background: linear-gradient(135deg, #4F46E5, #312E81);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .reading-hero {
+      background: var(--surface-sky);
+      border: 2px solid #BAE6FD;
+      border-radius: 1.35rem;
+      padding: 1.15rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    body.dark .reading-hero {
+      border-color: #2B4C7E;
+    }
+
+    .digital-pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.9rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--secondary-dark);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.05em;
+    }
+
+    .thai-time-text {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0.2rem 0;
+    }
+    body.dark .thai-time-text {
+      color: #FF9E80;
+    }
+
+    .period-note {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hand-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .legend-box {
+      border-radius: 1rem;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid transparent;
+    }
+
+    .legend-hour {
+      background: #FFF1EC;
+      border-color: #FECACA;
+      color: #C2410C;
+    }
+    .legend-min {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+    body.dark .legend-hour { background: #3B2420; border-color: #7C2D12; color: #FDBA74; }
+    body.dark .legend-min { background: #1E2E4A; border-color: #1E40AF; color: #93C5FD; }
+
+    .dot-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-section {
+      margin-bottom: 0.95rem;
+    }
+
+    .ctrl-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .owl-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--surface-mint);
+      border: 2px solid #A7F3D0;
+      border-radius: 1.25rem;
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    body.dark .owl-bubble {
+      border-color: #10B981;
+    }
+
+    .owl-avatar {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Step 2: Calendar & Elapsed Time */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cal-month-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    body.dark .cal-month-title { color: #FF9E80; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.38rem;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.4rem 0;
+      color: var(--text-muted);
+    }
+    .cal-dow.sun { color: #EF4444; }
+    .cal-dow.sat { color: #8B5CF6; }
+
+    .cal-day {
+      appearance: none;
+      border: 2px solid transparent;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 0.9rem;
+      padding: 0.55rem 0.2rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cal-day:hover {
+      border-color: var(--primary);
+      transform: scale(1.04);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(255, 122, 89, 0.3);
+    }
+
+    .cal-day.range-end {
+      background: var(--secondary-dark);
+      color: #FFFFFF;
+      border-color: var(--secondary-dark);
+    }
+
+    .cal-day.in-range {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+    body.dark .cal-day.in-range {
+      background: #1E3A5F;
+      color: #BAE6FD;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-info-box {
+      margin-top: 0.9rem;
+      background: var(--surface-sky);
+      border: 2px solid #BAE6FD;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+    }
+    body.dark .cal-info-box { border-color: #2B4C7E; }
+
+    /* Elapsed Time Bar */
+    .elapsed-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .time-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .time-box-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0.25rem 0 0.5rem;
+    }
+    body.dark .time-box-val { color: #FF9E80; }
+
+    .timeline-track {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-bar {
+      height: 2.2rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      margin: 0.65rem 0;
+    }
+
+    .tl-seg-hour {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px solid rgba(255, 255, 255, 0.6);
+      min-width: 24px;
+    }
+
+    .tl-seg-min {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+    }
+
+    .elapsed-result {
+      background: var(--surface-mint);
+      border: 2px solid #86EFAC;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    body.dark .elapsed-result { border-color: #10B981; }
+
+    /* Step 3: Quiz */
+    .quiz-card {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FF7A59, #FBBF24);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-body {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .quiz-visual {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1.35rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      text-align: center;
+    }
+
+    .quiz-question-text {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .opt-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 1.15rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--secondary);
+      background: var(--surface-sky);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn.correct {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+
+    .opt-btn.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1.2rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-feedback.show {
+      display: flex;
+    }
+
+    .quiz-feedback.ok {
+      background: #DCFCE7;
+      color: #166534;
+      border: 2px solid #86EFAC;
+    }
+
+    .quiz-feedback.no {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FDE68A;
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    /* Pen Drawing Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 900;
+      pointer-events: none;
+    }
+    #penCanvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-toolbar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .pen-toolbar.show {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--border);
+      cursor: pointer;
+    }
+    .pen-color.active {
+      box-shadow: 0 0 0 3px var(--text);
+      transform: scale(1.12);
+    }
+
+    .footer-hint {
+      text-align: center;
+      margin-top: 1.35rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2, .quiz-body {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .elapsed-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p2">‹ กลับคลังสื่อ</a>
+    <span>ป.2 · บท 7</span>
+    <a href="missions.html?activity=207">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <div id="penToolbar" class="pen-toolbar" aria-label="เครื่องมือปากกา">
+    <span style="font-weight:800;font-size:0.88rem;">✏️ ปากกา:</span>
+    <button type="button" class="pen-color active" style="background:#EF4444;" onclick="setPenColor('#EF4444', this)" aria-label="สีแดง"></button>
+    <button type="button" class="pen-color" style="background:#2563EB;" onclick="setPenColor('#2563EB', this)" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color" style="background:#16A34A;" onclick="setPenColor('#16A34A', this)" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-color" style="background:#F59E0B;" onclick="setPenColor('#F59E0B', this)" aria-label="สีส้ม"></button>
+    <button type="button" class="btn" style="padding:0.3rem 0.7rem;font-size:0.82rem;" onclick="clearPen()">ล้างกระดาน</button>
+    <button type="button" class="btn btn-primary" style="padding:0.3rem 0.7rem;font-size:0.82rem;" onclick="togglePen()">ปิดปากกา</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Classroom Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+
+        <div class="brand-badge">⏰ KRU DO MATH</div>
+        <div>
+          <div class="brand-title">ป.2 เล่ม 2 บทที่ 7: เวลา</div>
+          <div class="brand-sub">ห้องเรียนคณิตศาสตร์แสนสนุก 🦉</div>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btnDark" onclick="toggleDark()">🌙 โหมดมืด</button>
+        <button type="button" class="btn" id="btnFont" onclick="cycleFont()">A+</button>
+        <button type="button" class="btn" id="btnPen" onclick="togglePen()">✏️ ปากกา</button>
+        <button type="button" class="btn" id="btnFull" onclick="toggleFullscreen()">⛶ เต็มจอ</button>
+      </div>
+    </header>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-pill active" id="tab1" onclick="setStep(1)">
+        <span class="step-num">1</span>
+        <span>นาฬิกาหน้าปัดยิ้ม</span>
+      </button>
+      <button type="button" class="step-pill" id="tab2" onclick="setStep(2)">
+        <span class="step-num">2</span>
+        <span>ปฏิทินและระยะเวลา</span>
+      </button>
+      <button type="button" class="step-pill" id="tab3" onclick="setStep(3)">
+        <span class="step-num">3</span>
+        <span>ทดสอบความเข้าใจ</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Analog Clock -->
+    <section class="step-panel active" id="step1">
+      <div class="grid-2">
+        <div class="card clock-stage">
+          <div class="daynight-switch" role="group" aria-label="เลือกเวลากลางวันหรือกลางคืน">
+            <button type="button" class="dn-btn active day" id="btnDay" onclick="setPeriod('day')">🌞 กลางวัน</button>
+            <button type="button" class="dn-btn night" id="btnNight" onclick="setPeriod('night')">🌙 กลางคืน</button>
+          </div>
+
+          <div class="clock-wrap">
+            <svg id="analogClock" class="clock-svg" viewBox="0 0 320 320" aria-label="นาฬิกาหน้าปัดยิ้ม"></svg>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn btn-sky" id="btnMinuteHelp" onclick="toggleMinuteLabels()">🔢 แสดงเลขนาทีรอบนอก: เปิด</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="reading-hero">
+            <div class="digital-pill" id="digitalReadout">08:15 น.</div>
+            <div class="thai-time-text" id="thaiTimeReadout">8 นาฬิกา 15 นาที</div>
+            <div class="period-note" id="periodNote">🌞 ช่วงเช้า · เวลาเรียนหนังสือ</div>
+          </div>
+
+          <div class="hand-legend">
+            <div class="legend-box legend-hour">
+              <span class="dot-swatch" style="background:#FF5A36;"></span>
+              <span id="hourHandDesc">เข็มสั้นชี้เลข 8 (ชั่วโมง)</span>
+            </div>
+            <div class="legend-box legend-min">
+              <span class="dot-swatch" style="background:#0284C7;"></span>
+              <span id="minHandDesc">เข็มยาวชี้เลข 3 (15 นาที)</span>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <span class="ctrl-label">⏱️ ปรับเวลาทีละ 5 นาที / 15 นาที / 1 ชั่วโมง</span>
+            <div class="pill-row">
+              <button type="button" class="pill-btn" onclick="adjustMinutes(-60)">-1 ชม.</button>
+              <button type="button" class="pill-btn" onclick="adjustMinutes(-5)">-5 นาที</button>
+              <button type="button" class="pill-btn" onclick="adjustMinutes(5)">+5 นาที</button>
+              <button type="button" class="pill-btn" onclick="adjustMinutes(15)">+15 นาที</button>
+              <button type="button" class="pill-btn" onclick="adjustMinutes(30)">+30 นาที</button>
+              <button type="button" class="pill-btn" onclick="adjustMinutes(60)">+1 ชม.</button>
+            </div>
+          </div>
+
+          <div class="ctrl-section">
+            <span class="ctrl-label">🎒 กิจวัตรประจำวันน่ารู้ (กดเพื่อลองดู!)</span>
+            <div class="pill-row">
+              <button type="button" class="pill-btn" onclick="setClockPreset(6, 30, 'day')">🌅 ตื่นนอน 06:30</button>
+              <button type="button" class="pill-btn" onclick="setClockPreset(8, 15, 'day')">🏫 เข้าเรียน 08:15</button>
+              <button type="button" class="pill-btn" onclick="setClockPreset(12, 0, 'day')">🍱 พักเที่ยง 12:00</button>
+              <button type="button" class="pill-btn" onclick="setClockPreset(3, 30, 'day')">⚽ เลิกเรียน 15:30</button>
+              <button type="button" class="pill-btn" onclick="setClockPreset(8, 15, 'night')">🛏️ เข้านอน 20:15</button>
+            </div>
+          </div>
+
+          <div class="owl-bubble">
+            <span class="owl-avatar">🦉</span>
+            <div id="owlClockTip">เคล็ดลับน้องฮูก: 1 ช่องใหญ่ของเข็มยาว = 5 นาที! ลองกดสลับ 🌞 กลางวัน กับ 🌙 กลางคืน ดูความต่างของ 8 นาฬิกา กับ 20 นาฬิกา นะจ๊ะ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Calendar & Elapsed Time -->
+    <section class="step-panel" id="step2">
+      <div class="grid-2">
+        <!-- Calendar -->
+        <div class="card">
+          <h2 class="card-title">📅 ปฏิทินหรรษา (พ.ศ. 2569)</h2>
+          <div class="cal-header">
+            <button type="button" class="btn" onclick="changeMonth(-1)">&larr; เดือนก่อน</button>
+            <div class="cal-month-title" id="calMonthTitle">ธันวาคม พ.ศ. 2569</div>
+            <button type="button" class="btn" onclick="changeMonth(1)">เดือนถัดไป &rarr;</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-info-box" id="calInfoBox">
+            👆 แตะเลือกวันที่ในปฏิทินเพื่ออ่านวันและนับจำนวนวันได้นะ!
+          </div>
+        </div>
+
+        <!-- Elapsed Time -->
+        <div class="card">
+          <h2 class="card-title">⏳ ระยะเวลา: เริ่มเรียน → เลิกเรียน</h2>
+          <div class="elapsed-controls">
+            <div class="time-box">
+              <div style="font-weight:800;">🟢 เวลาเริ่ม</div>
+              <div class="time-box-val" id="startVal">08:30 น.</div>
+              <div class="pill-row" style="justify-content:center;">
+                <button type="button" class="pill-btn" onclick="shiftRange('start', -30)">-30 น.</button>
+                <button type="button" class="pill-btn" onclick="shiftRange('start', 15)">+15 น.</button>
+                <button type="button" class="pill-btn" onclick="shiftRange('start', 60)">+1 ชม.</button>
+              </div>
+            </div>
+            <div class="time-box">
+              <div style="font-weight:800;">🏁 เวลาเลิก</div>
+              <div class="time-box-val" id="endVal">10:00 น.</div>
+              <div class="pill-row" style="justify-content:center;">
+                <button type="button" class="pill-btn" onclick="shiftRange('end', -15)">-15 น.</button>
+                <button type="button" class="pill-btn" onclick="shiftRange('end', 15)">+15 น.</button>
+                <button type="button" class="pill-btn" onclick="shiftRange('end', 60)">+1 ชม.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-track">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem;">
+              <span id="tlStartLabel">เริ่ม 08:30</span>
+              <span>แถบแสดงระยะเวลา</span>
+              <span id="tlEndLabel">เลิก 10:00</span>
+            </div>
+            <div class="timeline-bar" id="timelineBar"></div>
+            <div style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">
+              🟦 สีฟ้า = ชั่วโมงเต็ม &nbsp;|&nbsp; 🟨 สีเหลือง = นาทีที่เหลือ
+            </div>
+          </div>
+
+          <div class="elapsed-result" id="elapsedResult"></div>
+
+          <div style="margin-top:0.9rem;">
+            <span class="ctrl-label">✨ ตัวอย่างกิจกรรมในโรงเรียน:</span>
+            <div class="pill-row">
+              <button type="button" class="pill-btn" onclick="setElapsedPreset(8*60+30, 10*60)">คณิต 08:30–10:00</button>
+              <button type="button" class="pill-btn" onclick="setElapsedPreset(11*60+30, 12*60+30)">พักเที่ยง 11:30–12:30</button>
+              <button type="button" class="pill-btn" onclick="setElapsedPreset(13*60+15, 14*60)">ศิลปะ 13:15–14:00</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 5 Interactive Questions -->
+    <section class="step-panel" id="step3">
+      <div class="card quiz-card">
+        <div class="quiz-progress-row">
+          <div style="font-weight:800;font-size:1.05rem;" id="quizCounter">คำถามข้อที่ 1 / 5</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quizProgressFill" style="width:20%;"></div>
+          </div>
+          <div style="font-weight:800;font-size:1.05rem;color:#D97706;" id="quizScoreBadge">⭐ คะแนน: 0</div>
+        </div>
+
+        <div id="quizActiveArea">
+          <div class="quiz-body">
+            <div class="quiz-visual" id="quizVisual"></div>
+            <div>
+              <h3 class="quiz-question-text" id="quizQuestion"></h3>
+              <div class="quiz-options" id="quizOptions"></div>
+            </div>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback">
+            <span id="quizFeedbackText"></span>
+            <button type="button" class="btn btn-primary" id="quizNextBtn" onclick="nextQuizQuestion()">ข้อถัดไป &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quizSummaryArea" class="quiz-summary" style="display:none;">
+          <div style="font-size:3.5rem;line-height:1.1;">🦉🎉</div>
+          <h2 style="margin:0.5rem 0;" id="summaryTitle">เก่งมากเลย!</h2>
+          <p style="font-size:1.15rem;font-weight:700;color:var(--text-muted);" id="summaryScoreText"></p>
+          <div id="summaryStars" style="font-size:2rem;margin:0.75rem 0 1.25rem;"></div>
+          <button type="button" class="btn btn-primary" style="font-size:1.05rem;padding:0.75rem 1.5rem;" onclick="resetQuiz()">🔄 เล่นใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-hint">
+      คีย์ลัดห้องเรียน: กด <strong>Space</strong> เพื่อไปขั้นถัดไป · กด <strong>R</strong> เพื่อรีเซ็ตขั้นปัจจุบัน
+    </div>
+  </div>
+
+  <script>
+    // ---------- Safe Storage Helpers ----------
+    function safeGet(key, fallback) {
+      try {
+        var val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // ---------- App State ----------
+    var currentStep = 1;
+    var clockHour12 = 8; // 1..12
+    var clockMinute = 15; // 0..55
+    var clockPeriod = 'day'; // 'day' | 'night'
+    var showMinuteLabels = true;
+
+    var calMonth = 11; // 0=Jan .. 11=Dec (2569)
+    var calYearBE = 2569;
+    var calSelectedStart = 16;
+    var calSelectedEnd = null;
+
+    var elapsedStartMin = 8 * 60 + 30;
+    var elapsedEndMin = 10 * 60;
+
+    var quizIndex = 0;
+    var quizScore = 0;
+    var quizAnswered = false;
+
+    var fontLevel = 0; // 0=normal, 1=lg, 2=xl
+
+    // ---------- Topbar Controls ----------
+    function toggleDark() {
+      var isDark = document.body.classList.toggle('dark');
+      var btn = document.getElementById('btnDark');
+      btn.textContent = isDark ? '🌞 โหมดสว่าง' : '🌙 โหมดมืด';
+      btn.classList.toggle('active', isDark);
+      safeSet('p2_time_dark', isDark ? '1' : '0');
+      renderClock();
+    }
+
+    function cycleFont() {
+      fontLevel = (fontLevel + 1) % 3;
+      document.body.classList.remove('font-lg', 'font-xl');
+      var btn = document.getElementById('btnFont');
+      if (fontLevel === 1) {
+        document.body.classList.add('font-lg');
+        btn.textContent = 'A++';
+        btn.classList.add('active');
+      } else if (fontLevel === 2) {
+        document.body.classList.add('font-xl');
+        btn.textContent = 'A (ปกติ)';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = 'A+';
+        btn.classList.remove('active');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+
+    // ---------- Pen Overlay ----------
+    var penActive = false;
+    var penDrawing = false;
+    var penColor = '#EF4444';
+    var penCanvas = document.getElementById('penCanvas');
+    var penCtx = penCanvas.getContext('2d');
+
+    function resizePenCanvas() {
+      var ratio = window.devicePixelRatio || 1;
+      penCanvas.width = Math.floor(window.innerWidth * ratio);
+      penCanvas.height = Math.floor(window.innerHeight * ratio);
+      penCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    window.addEventListener('resize', resizePenCanvas);
+    resizePenCanvas();
+
+    function togglePen() {
+      penActive = !penActive;
+      penCanvas.classList.toggle('drawing-active', penActive);
+      document.getElementById('penToolbar').classList.toggle('show', penActive);
+      document.getElementById('btnPen').classList.toggle('active', penActive);
+    }
+
+    function setPenColor(color, el) {
+      penColor = color;
+      var dots = document.querySelectorAll('.pen-color');
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.remove('active');
+      }
+      if (el) el.classList.add('active');
+    }
+
+    function clearPen() {
+      penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+    }
+
+    function getPointerPos(e) {
+      if (e.touches && e.touches.length > 0) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    penCanvas.addEventListener('pointerdown', function (e) {
+      if (!penActive) return;
+      penDrawing = true;
+      var p = getPointerPos(e);
+      penCtx.beginPath();
+      penCtx.moveTo(p.x, p.y);
+      penCtx.strokeStyle = penColor;
+      penCtx.lineWidth = 4;
+      penCtx.lineCap = 'round';
+      penCtx.lineJoin = 'round';
+    });
+
+    penCanvas.addEventListener('pointermove', function (e) {
+      if (!penActive || !penDrawing) return;
+      var p = getPointerPos(e);
+      penCtx.lineTo(p.x, p.y);
+      penCtx.stroke();
+    });
+
+    window.addEventListener('pointerup', function () {
+      penDrawing = false;
+    });
+
+    // ---------- 3-Step Navigation & Shortcuts ----------
+    function setStep(step) {
+      currentStep = step;
+      for (var i = 1; i <= 3; i++) {
+        document.getElementById('tab' + i).classList.toggle('active', i === step);
+        document.getElementById('step' + i).classList.toggle('active', i === step);
+      }
+    }
+
+    function resetCurrentStep() {
+      if (currentStep === 1) {
+        clockHour12 = 8;
+        clockMinute = 15;
+        clockPeriod = 'day';
+        updatePeriodButtons();
+        renderClock();
+      } else if (currentStep === 2) {
+        calMonth = 11;
+        calSelectedStart = 16;
+        calSelectedEnd = null;
+        elapsedStartMin = 8 * 60 + 30;
+        elapsedEndMin = 10 * 60;
+        renderCalendar();
+        renderElapsed();
+      } else if (currentStep === 3) {
+        resetQuiz();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        var next = currentStep < 3 ? currentStep + 1 : 1;
+        setStep(next);
+      } else if (e.key === 'r' || e.key === 'R') {
+        resetCurrentStep();
+      }
+    });
+
+    // ---------- Step 1: Cute Analog Clock ----------
+    function get24Hour(h12, period) {
+      if (period === 'day') {
+        // 6..11 -> 6..11, 12 -> 12, 1..5 -> 13..17
+        if (h12 >= 6 && h12 <= 12) return h12;
+        return h12 + 12;
+      } else {
+        // night: 6..11 -> 18..23, 12 -> 0, 1..5 -> 1..5
+        if (h12 >= 6 && h12 <= 11) return h12 + 12;
+        if (h12 === 12) return 0;
+        return h12;
+      }
+    }
+
+    function getPeriodLabel(h24) {
+      if (h24 >= 6 && h24 < 12) return '🌞 ช่วงเช้า · สดใสพร้อมเรียนรู้';
+      if (h24 === 12) return '☀️ เที่ยงวัน · พักรับประทานอาหาร';
+      if (h24 >= 13 && h24 < 16) return '🌤️ ช่วงบ่าย · ตั้งใจเรียนต่อนะ';
+      if (h24 >= 16 && h24 < 18) return '🌇 ช่วงเย็น · ใกล้กลับบ้านแล้ว';
+      if (h24 >= 18 && h24 < 22) return '🌙 ช่วงค่ำ · พักผ่อนและเตรียมเข้านอน';
+      return '🦉 ช่วงดึก · นอนหลับฝันดีนะจ๊ะ';
+    }
+
+    function updatePeriodButtons() {
+      document.getElementById('btnDay').classList.toggle('active', clockPeriod === 'day');
+      document.getElementById('btnNight').classList.toggle('active', clockPeriod === 'night');
+    }
+
+    function setPeriod(p) {
+      clockPeriod = p;
+      updatePeriodButtons();
+      renderClock();
+    }
+
+    function toggleMinuteLabels() {
+      showMinuteLabels = !showMinuteLabels;
+      document.getElementById('btnMinuteHelp').textContent =
+        '🔢 แสดงเลขนาทีรอบนอก: ' + (showMinuteLabels ? 'เปิด' : 'ปิด');
+      renderClock();
+    }
+
+    function adjustMinutes(delta) {
+      var h24 = get24Hour(clockHour12, clockPeriod);
+      var total = (h24 * 60 + clockMinute + delta + 1440) % 1440;
+      var newH24 = Math.floor(total / 60);
+      clockMinute = total % 60;
+      clockPeriod = (newH24 >= 6 && newH24 < 18) ? 'day' : 'night';
+      clockHour12 = newH24 % 12 === 0 ? 12 : newH24 % 12;
+      updatePeriodButtons();
+      renderClock();
+    }
+
+    function setClockHour(h12) {
+      clockHour12 = h12;
+      renderClock();
+    }
+
+    function setClockPreset(h12, m, period) {
+      clockHour12 = h12;
+      clockMinute = m;
+      clockPeriod = period;
+      updatePeriodButtons();
+      renderClock();
+    }
+
+    function buildClockSVG(svgEl, h12, minute, period, withLabels, interactive) {
+      var isDark = document.body.classList.contains('dark');
+      var faceBg = period === 'day'
+        ? (isDark ? '#2A2A40' : '#FFFFFF')
+        : (isDark ? '#1A1C33' : '#F5F3FF');
+      var rimColor = period === 'day' ? '#FBBF24' : '#6366F1';
+      var tickColor = isDark ? '#CBD5E1' : '#475569';
+      var numColor = isDark ? '#F8FAFC' : '#2D2A32';
+
+      var svgParts = [];
+      // Outer cute rim
+      svgParts.push('<circle cx="160" cy="160" r="146" fill="' + faceBg + '" stroke="' + rimColor + '" stroke-width="10"/>');
+      svgParts.push('<circle cx="160" cy="160" r="136" fill="none" stroke="' + (period === 'day' ? '#FEF3C7' : '#C7D2FE') + '" stroke-width="3"/>');
+
+      // Cute cheeks & smile in center background
+      svgParts.push('<circle cx="122" cy="176" r="10" fill="#FDA4AF" opacity="0.45"/>');
+      svgParts.push('<circle cx="198" cy="176" r="10" fill="#FDA4AF" opacity="0.45"/>');
+      svgParts.push('<path d="M 136 184 Q 160 202 184 184" fill="none" stroke="#FF7A59" stroke-width="4" stroke-linecap="round" opacity="0.7"/>');
+      // Cute eyes
+      svgParts.push('<circle cx="136" cy="138" r="5" fill="' + numColor + '" opacity="0.75"/>');
+      svgParts.push('<circle cx="184" cy="138" r="5" fill="' + numColor + '" opacity="0.75"/>');
+
+      // 60 ticks
+      for (var i = 0; i < 60; i++) {
+        var ang = (i * 6 - 90) * Math.PI / 180;
+        var isMajor = i % 5 === 0;
+        var r1 = isMajor ? 122 : 128;
+        var r2 = 135;
+        var x1 = 160 + r1 * Math.cos(ang);
+        var y1 = 160 + r1 * Math.sin(ang);
+        var x2 = 160 + r2 * Math.cos(ang);
+        var y2 = 160 + r2 * Math.sin(ang);
+        svgParts.push(
+          '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) +
+          '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+          '" stroke="' + (isMajor ? '#FF7A59' : tickColor) +
+          '" stroke-width="' + (isMajor ? '3.5' : '1.5') + '" stroke-linecap="round"/>'
+        );
+      }
+
+      // Hour numbers 1..12
+      for (var n = 1; n <= 12; n++) {
+        var nang = (n * 30 - 90) * Math.PI / 180;
+        var nx = 160 + 102 * Math.cos(nang);
+        var ny = 160 + 102 * Math.sin(nang);
+        var clickAttr = interactive ? ' class="clock-num-btn" onclick="setClockHour(' + n + ')"' : '';
+        svgParts.push(
+          '<g' + clickAttr + '>' +
+          '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="15" fill="transparent"/>' +
+          '<text x="' + nx.toFixed(1) + '" y="' + (ny + 6).toFixed(1) +
+          '" text-anchor="middle" font-size="19" font-weight="800" fill="' + numColor +
+          '" font-family="IBM Plex Sans Thai, sans-serif">' + n + '</text></g>'
+        );
+
+        if (withLabels) {
+          var mx = 160 + 148 * Math.cos(nang);
+          var my = 160 + 148 * Math.sin(nang);
+          var minLbl = (n === 12 ? 0 : n * 5);
+          svgParts.push(
+            '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="11" fill="#0284C7"/>' +
+            '<text x="' + mx.toFixed(1) + '" y="' + (my + 4).toFixed(1) +
+            '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">' +
+            minLbl + '</text>'
+          );
+        }
+      }
+
+      // Hands
+      var hourAngle = ((h12 % 12) + minute / 60) * 30;
+      var minAngle = minute * 6;
+
+      // Hour hand (short, orange-red)
+      svgParts.push(
+        '<g transform="rotate(' + hourAngle.toFixed(2) + ' 160 160)">' +
+        '<line x1="160" y1="166" x2="160" y2="92" stroke="#FF5A36" stroke-width="9" stroke-linecap="round"/>' +
+        '</g>'
+      );
+
+      // Minute hand (long, sky blue)
+      svgParts.push(
+        '<g transform="rotate(' + minAngle.toFixed(2) + ' 160 160)">' +
+        '<line x1="160" y1="168" x2="160" y2="54" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>' +
+        '</g>'
+      );
+
+      // Center pin
+      svgParts.push('<circle cx="160" cy="160" r="8" fill="#FF7A59" stroke="#FFFFFF" stroke-width="3"/>');
+
+      svgEl.innerHTML = svgParts.join('');
+    }
+
+    function renderClock() {
+      var svg = document.getElementById('analogClock');
+      buildClockSVG(svg, clockHour12, clockMinute, clockPeriod, showMinuteLabels, true);
+
+      var h24 = get24Hour(clockHour12, clockPeriod);
+      var padH = h24 < 10 ? '0' + h24 : '' + h24;
+      var padM = clockMinute < 10 ? '0' + clockMinute : '' + clockMinute;
+
+      document.getElementById('digitalReadout').textContent = padH + ':' + padM + ' น.';
+      var thaiRead = clockMinute === 0
+        ? (h24 + ' นาฬิกาตรง')
+        : (h24 + ' นาฬิกา ' + clockMinute + ' นาที');
+      document.getElementById('thaiTimeReadout').textContent = thaiRead;
+      document.getElementById('periodNote').textContent = getPeriodLabel(h24);
+
+      var nextH = clockHour12 === 12 ? 1 : clockHour12 + 1;
+      var hourDesc = clockMinute === 0
+        ? ('เข็มสั้นชี้ตรงเลข ' + clockHour12 + ' (ชั่วโมง)')
+        : ('เข็มสั้นเลยเลข ' + clockHour12 + ' ไปทางเลข ' + nextH);
+      document.getElementById('hourHandDesc').textContent = hourDesc;
+
+      var minMark = clockMinute === 0 ? 12 : Math.floor(clockMinute / 5);
+      var minDesc = clockMinute % 5 === 0
+        ? ('เข็มยาวชี้เลข ' + (minMark === 0 ? 12 : minMark) + ' (' + clockMinute + ' นาที)')
+        : ('เข็มยาวเดิน ' + clockMinute + ' นาที');
+      document.getElementById('minHandDesc').textContent = minDesc;
+    }
+
+    // ---------- Step 2: Calendar & Elapsed Time ----------
+    var THAI_MONTHS = [
+      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+    ];
+    var THAI_DAYS_FULL = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    var THAI_DAYS_SHORT = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+
+    function changeMonth(delta) {
+      calMonth = (calMonth + delta + 12) % 12;
+      calSelectedStart = 1;
+      calSelectedEnd = null;
+      renderCalendar();
+    }
+
+    function selectCalDay(day) {
+      if (calSelectedStart === null || (calSelectedStart !== null && calSelectedEnd !== null)) {
+        calSelectedStart = day;
+        calSelectedEnd = null;
+      } else if (day === calSelectedStart) {
+        calSelectedEnd = null;
+      } else {
+        calSelectedEnd = day;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      var yearCE = calYearBE - 543; // 2026
+      var daysInMonth = new Date(yearCE, calMonth + 1, 0).getDate();
+      var firstDow = new Date(yearCE, calMonth, 1).getDay();
+
+      document.getElementById('calMonthTitle').textContent = THAI_MONTHS[calMonth] + ' พ.ศ. ' + calYearBE;
+
+      var grid = document.getElementById('calGrid');
+      var html = [];
+
+      for (var d = 0; d < 7; d++) {
+        var cls = d === 0 ? 'cal-dow sun' : (d === 6 ? 'cal-dow sat' : 'cal-dow');
+        html.push('<div class="' + cls + '">' + THAI_DAYS_SHORT[d] + '</div>');
+      }
+
+      for (var b = 0; b < firstDow; b++) {
+        html.push('<div class="cal-day empty"></div>');
+      }
+
+      var lo = calSelectedStart;
+      var hi = calSelectedEnd;
+      if (lo !== null && hi !== null && lo > hi) {
+        var tmp = lo; lo = hi; hi = tmp;
+      }
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var classes = ['cal-day'];
+        if (day === lo) classes.push('selected');
+        else if (hi !== null && day === hi) classes.push('range-end');
+        else if (hi !== null && day > lo && day < hi) classes.push('in-range');
+
+        html.push(
+          '<button type="button" class="' + classes.join(' ') + '" onclick="selectCalDay(' + day + ')">' +
+          day + '</button>'
+        );
+      }
+
+      grid.innerHTML = html.join('');
+
+      var infoBox = document.getElementById('calInfoBox');
+      var monthName = THAI_MONTHS[calMonth];
+      var endingNote = monthName.endsWith('คม')
+        ? 'ลงท้ายด้วย "-คม" มี 31 วัน'
+        : (monthName.endsWith('ยน') ? 'ลงท้ายด้วย "-ยน" มี 30 วัน' : 'เดือนกุมภาพันธ์ ปีนี้มี ' + daysInMonth + ' วัน');
+
+      if (lo !== null && hi !== null) {
+        var diff = hi - lo;
+        infoBox.innerHTML =
+          '📌 นับจากวันที่ <strong>' + lo + '</strong> ถึงวันที่ <strong>' + hi + ' ' + monthName + '</strong>' +
+          '<br>👉 ห่างกัน <strong>' + diff + ' วัน</strong> (หรือรวมทั้งหมด ' + (diff + 1) + ' วัน) · ' + endingNote;
+      } else if (lo !== null) {
+        var dow = new Date(yearCE, calMonth, lo).getDay();
+        infoBox.innerHTML =
+          '📅 <strong>วัน' + THAI_DAYS_FULL[dow] + 'ที่ ' + lo + ' ' + monthName + ' พ.ศ. ' + calYearBE + '</strong>' +
+          '<br>💡 ' + endingNote + ' (ลองแตะอีก 1 วันเพื่อนับระยะห่างได้เลย!)';
+      }
+    }
+
+    function fmtMin(totalMin) {
+      var h = Math.floor(totalMin / 60);
+      var m = totalMin % 60;
+      return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m) + ' น.';
+    }
+
+    function shiftRange(which, delta) {
+      if (which === 'start') {
+        elapsedStartMin = Math.max(6 * 60, Math.min(elapsedEndMin - 15, elapsedStartMin + delta));
+      } else {
+        elapsedEndMin = Math.min(22 * 60, Math.max(elapsedStartMin + 15, elapsedEndMin + delta));
+      }
+      renderElapsed();
+    }
+
+    function setElapsedPreset(s, e) {
+      elapsedStartMin = s;
+      elapsedEndMin = e;
+      renderElapsed();
+    }
+
+    function renderElapsed() {
+      document.getElementById('startVal').textContent = fmtMin(elapsedStartMin);
+      document.getElementById('endVal').textContent = fmtMin(elapsedEndMin);
+      document.getElementById('tlStartLabel').textContent = 'เริ่ม ' + fmtMin(elapsedStartMin);
+      document.getElementById('tlEndLabel').textContent = 'เลิก ' + fmtMin(elapsedEndMin);
+
+      var diff = Math.max(0, elapsedEndMin - elapsedStartMin);
+      var hrs = Math.floor(diff / 60);
+      var mins = diff % 60;
+
+      var bar = document.getElementById('timelineBar');
+      var segs = [];
+      for (var i = 0; i < hrs; i++) {
+        segs.push('<div class="tl-seg-hour" style="flex:60;">1 ชม.</div>');
+      }
+      if (mins > 0) {
+        segs.push('<div class="tl-seg-min" style="flex:' + mins + ';">' + mins + ' น.</div>');
+      }
+      bar.innerHTML = segs.join('');
+
+      var resEl = document.getElementById('elapsedResult');
+      var texStr = '';
+      if (hrs > 0 && mins > 0) {
+        texStr = hrs + '\\text{ ชั่วโมง } ' + mins + '\\text{ นาที}';
+      } else if (hrs > 0) {
+        texStr = hrs + '\\text{ ชั่วโมง}';
+      } else {
+        texStr = mins + '\\text{ นาที}';
+      }
+
+      if (window.katex && window.katex.renderToString) {
+        resEl.innerHTML = '⏱️ ใช้เวลาทั้งหมด: ' +
+          window.katex.renderToString(texStr, { throwOnError: false });
+      } else {
+        resEl.textContent = '⏱️ ใช้เวลาทั้งหมด: ' + (hrs > 0 ? hrs + ' ชั่วโมง ' : '') + (mins > 0 ? mins + ' นาที' : '');
+      }
+    }
+
+    // ---------- Step 3: 5 Interactive Questions ----------
+    var QUIZ_DATA = [
+      {
+        type: 'clock',
+        h12: 9,
+        m: 30,
+        period: 'day',
+        q: '🌞 นาฬิกาเรือนนี้แสดงเวลา "กลางวัน" อ่านว่าอย่างไร?',
+        options: ['9 นาฬิกา 30 นาที', '21 นาฬิกา 30 นาที', '6 นาฬิกา 45 นาที', '9 นาฬิกา 6 นาที'],
+        ans: 0,
+        okMsg: 'เก่งมากเลย! 🌟 เข็มสั้นเลยเลข 9 และเข็มยาวชี้เลข 6 (30 นาที) ในเวลากลางวันคือ 9 นาฬิกา 30 นาที',
+        hintMsg: 'ลองดูดีๆ นะจ๊ะ เข็มสั้นเลยเลข 9 และเป็นเวลากลางวัน 🌞 เข็มยาวชี้เลข 6 คือ 30 นาที!'
+      },
+      {
+        type: 'clock',
+        h12: 8,
+        m: 15,
+        period: 'night',
+        q: '🌙 นาฬิกาเรือนนี้แสดงเวลา "กลางคืน" อ่านว่าอย่างไร?',
+        options: ['8 นาฬิกา 15 นาที', '20 นาฬิกา 15 นาที', '19 นาฬิกา 15 นาที', '20 นาฬิกา 3 นาที'],
+        ans: 1,
+        okMsg: 'สุดยอด! 🦉 กลางคืนนับต่อจาก 12 นาฬิกา เลข 8 จึงเป็น 20 นาฬิกา 15 นาที',
+        hintMsg: 'เอ๊ะ! นี่คือเวลา 🌙 กลางคืน นะจ๊ะ นับต่อจาก 18 นาฬิกา (เลข 6) ไปถึงเลข 8 ดูสิ!'
+      },
+      {
+        type: 'emoji',
+        icon: '📚⏳',
+        caption: 'เริ่ม 08:30 น. → เลิก 10:00 น.',
+        q: 'น้องเจนนิสเริ่มเรียนเวลา 08:30 น. และเลิกเรียนเวลา 10:00 น. ใช้เวลาเรียนนานเท่าใด?',
+        options: ['1 ชั่วโมง', '1 ชั่วโมง 30 นาที', '2 ชั่วโมง', '30 นาที'],
+        ans: 1,
+        okMsg: 'ถูกต้องนะคร้าบ! 🎉 จาก 08:30 ถึง 09:30 คือ 1 ชั่วโมง และต่อไปถึง 10:00 อีก 30 นาที',
+        hintMsg: 'ลองนับทีละช่วงนะ: 08:30 → 09:30 (1 ชั่วโมง) แล้วต่อไป 10:00 อีกกี่นาทีเอ่ย?'
+      },
+      {
+        type: 'emoji',
+        icon: '📅✨',
+        caption: 'เดือนที่มี 30 วัน',
+        q: 'ในปฏิทิน ชื่อเดือนที่มีจำนวน 30 วัน จะลงท้ายด้วยคำว่าอะไร?',
+        options: ['-คม', '-ยน', '-พันธ์', '-สาร'],
+        ans: 1,
+        okMsg: 'เป๊ะเลย! 👏 เดือนที่ลงท้ายด้วย "-ยน" (เช่น เมษายน มิถุนายน) มี 30 วันเสมอจ้า',
+        hintMsg: 'จำง่ายๆ นะจ๊ะ: "-คม" มี 31 วัน ส่วน 30 วันคือ "-..." ลองเลือกใหม่ดูนะ!'
+      },
+      {
+        type: 'clock',
+        h12: 12,
+        m: 45,
+        period: 'day',
+        q: '🌞 เข็มยาวเดินจากเลข 12 มาถึงเลข 9 ใช้เวลากี่นาที?',
+        options: ['15 นาที', '30 นาที', '45 นาที', '9 นาที'],
+        ans: 2,
+        okMsg: 'เก่งที่สุดเลย! 🦉 นับทีละ 5 นาที: 5, 10, 15, 20, 25, 30, 35, 40, 45 นาที!',
+        hintMsg: 'จำได้ไหม 1 ช่องใหญ่ = 5 นาที ลองท่องสูตรคูณแม่ 5: 9 × 5 ได้เท่าไหร่เอ่ย?'
+      }
+    ];
+
+    function renderQuiz() {
+      if (quizIndex >= QUIZ_DATA.length) {
+        document.getElementById('quizActiveArea').style.display = 'none';
+        document.getElementById('quizSummaryArea').style.display = 'block';
+        document.getElementById('quizCounter').textContent = 'เสร็จสิ้นครบ 5 ข้อแล้ว!';
+        document.getElementById('quizProgressFill').style.width = '100%';
+        document.getElementById('summaryTitle').textContent =
+          quizScore >= 4 ? 'ยอดเยี่ยมไปเลย! เก่งมากๆ 🦉🌟' : 'เก่งมาก! ฝึกบ่อยๆ จะคล่องขึ้นอีกนะ 💪';
+        document.getElementById('summaryScoreText').textContent =
+          'หนูทำได้ ' + quizScore + ' คะแนน จากทั้งหมด ' + QUIZ_DATA.length + ' ข้อ';
+        var stars = '';
+        for (var s = 0; s < QUIZ_DATA.length; s++) {
+          stars += s < quizScore ? '⭐' : '☆';
+        }
+        document.getElementById('summaryStars').textContent = stars;
+        return;
+      }
+
+      document.getElementById('quizActiveArea').style.display = 'block';
+      document.getElementById('quizSummaryArea').style.display = 'none';
+      quizAnswered = false;
+
+      var item = QUIZ_DATA[quizIndex];
+      document.getElementById('quizCounter').textContent = 'คำถามข้อที่ ' + (quizIndex + 1) + ' / ' + QUIZ_DATA.length;
+      document.getElementById('quizProgressFill').style.width = (((quizIndex + 1) / QUIZ_DATA.length) * 100) + '%';
+      document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + quizScore;
+      document.getElementById('quizQuestion').textContent = item.q;
+
+      var vis = document.getElementById('quizVisual');
+      if (item.type === 'clock') {
+        vis.innerHTML = '<svg id="quizClockSvg" viewBox="0 0 320 320" style="width:190px;height:190px;"></svg>';
+        buildClockSVG(document.getElementById('quizClockSvg'), item.h12, item.m, item.period, false, false);
+      } else {
+        vis.innerHTML =
+          '<div style="font-size:3.5rem;margin-bottom:0.5rem;">' + item.icon + '</div>' +
+          '<div style="font-weight:800;font-size:1.05rem;color:var(--primary-dark);">' + item.caption + '</div>';
+      }
+
+      var optsEl = document.getElementById('quizOptions');
+      var optsHtml = [];
+      for (var i = 0; i < item.options.length; i++) {
+        optsHtml.push(
+          '<button type="button" class="opt-btn" onclick="answerQuiz(' + i + ', this)">' +
+          item.options[i] + '</button>'
+        );
+      }
+      optsEl.innerHTML = optsHtml.join('');
+
+      var fb = document.getElementById('quizFeedback');
+      fb.className = 'quiz-feedback';
+    }
+
+    function answerQuiz(idx, btnEl) {
+      if (quizAnswered) return;
+      var item = QUIZ_DATA[quizIndex];
+      var fb = document.getElementById('quizFeedback');
+      var fbText = document.getElementById('quizFeedbackText');
+      var nextBtn = document.getElementById('quizNextBtn');
+
+      if (idx === item.ans) {
+        quizAnswered = true;
+        quizScore += 1;
+        btnEl.classList.add('correct');
+        var allBtns = document.querySelectorAll('.opt-btn');
+        for (var i = 0; i < allBtns.length; i++) allBtns[i].disabled = true;
+
+        fb.className = 'quiz-feedback show ok';
+        fbText.textContent = item.okMsg;
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = quizIndex === QUIZ_DATA.length - 1 ? 'ดูสรุปคะแนน 🎉' : 'ข้อถัดไป →';
+        document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + quizScore;
+      } else {
+        btnEl.classList.add('wrong');
+        btnEl.disabled = true;
+        fb.className = 'quiz-feedback show no';
+        fbText.textContent = item.hintMsg;
+        nextBtn.style.display = 'none';
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizIndex += 1;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    // ---------- Initial Boot ----------
+    (function init() {
+      if (safeGet('p2_time_dark', '0') === '1') {
+        document.body.classList.add('dark');
+        document.getElementById('btnDark').textContent = '🌞 โหมดสว่าง';
+        document.getElementById('btnDark').classList.add('active');
+      }
+      updatePeriodButtons();
+      renderClock();
+      renderCalendar();
+      renderElapsed();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

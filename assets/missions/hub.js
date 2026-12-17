@@ -5,7 +5,7 @@
   const app=$('app'),params=new URLSearchParams(location.search);
   const teams=params.get('mode')==='teams',active=R.find(params.get('activity'));
   const grades=[...new Set(R.list.map(a=>a.g))];
-  const grade=g=>g==='all'?'ทุกชั้น':Number(g)?'ม.'+g:'รวมชั้น';
+  const grade=g=>g==='all'?'ทุกชั้น':/^p[1-6]$/.test(g)?'ป.'+g[1]:Number(g)?'ม.'+g:'รวมชั้น';
   const cup=$('trophy').innerHTML;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="star ${on?'on':''}"><path d="M12 2.7l3 6.1 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z"/></svg>`;
@@ -13,6 +13,14 @@
   const teamNames=['ทีมฟ้า','ทีมส้ม','ทีมเขียว','ทีมม่วง'];
   const initial=grades.map(String).includes(params.get('grade'))?params.get('grade'):'all';
   let filter=active?String(active.g):initial,pending=params.get('left')==='1';
+  function syncGrade(g){
+    const query=g==='all'?'':'grade='+g;
+    $('solo').href='missions.html'+(query?'?'+query:'');
+    $('teams').href='missions.html?mode=teams'+(query?'&'+query:'');
+    if(/^p[1-6]$/.test(g))document.querySelector('.back-library').href='index.html?'+query;
+    else document.querySelector('.back-library').href='index.html'+(/^[1-6]$/.test(g)?'?'+query:'');
+  }
+  syncGrade(filter);
   const info=()=>P.limited()?'เบราว์เซอร์จำกัดการบันทึก ดาวอาจหายเมื่อเปลี่ยนหน้าหรือปิดแท็บ':'บันทึกดาวในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันจะเห็นดาวชุดเดียวกัน';
   const back=()=>`missions.html?grade=${filter}${pending?'&left=1':''}`;
   const focus=()=>{const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)};
@@ -58,6 +66,7 @@
         ${a.lab?(a.next===2?`<a href="${esc(a.url)}">กลับไปทดลอง</a>`:`<a href="missions.html?activity=${a.id}">โจทย์ท้าทาย</a>`):`<a href="${esc(a.url)}">เปิดกิจกรรมเดิม</a>`}</div>
       </article>`).join('')}</div>`;
     function refilter(){
+      syncGrade(filter);
       history.replaceState(null,'',back());
       dashboard();
     }
@@ -140,7 +149,7 @@
     $('size').value=settings?.size||2;
     $('grade').value=settings?.grade||filter;
     topics(settings?.topic||active?.id);
-    $('grade').onchange=()=>topics();
+    $('grade').onchange=()=>{syncGrade($('grade').value);topics()};
     $('topic').onchange=()=>amounts();
     $('setup').onsubmit=e=>{
       e.preventDefault();

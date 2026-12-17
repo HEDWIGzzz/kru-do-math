@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ป.5 บทที่ 8: ปริมาตรและความจุของทรงสี่เหลี่ยมมุมฉาก | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-accent: #E8EEF9;
+      --card: #FFFFFF;
+      --card-muted: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-soft: #475569;
+      --text-muted: #64748B;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFF1F2;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+
+      --radius: 1.25rem;
+      --radius-sm: 0.85rem;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-tactile: 0 4px 0 rgba(79, 70, 229, 0.2);
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-accent: #131C31;
+      --card: #151F33;
+      --card-muted: #1E293B;
+      --border: #2B3952;
+      --border-strong: #3B4C6B;
+      --text: #F1F5F9;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --indigo-soft: rgba(79, 70, 229, 0.18);
+      --teal-soft: rgba(13, 148, 136, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --coral-soft: rgba(244, 63, 94, 0.16);
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(79, 70, 229, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(13, 148, 136, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 36%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 3rem;
+    }
+
+    /* ========== Classroom Toolbar ========== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.6rem 1rem;
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(21, 31, 51, 0.9);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: transform 0.2s ease;
+    }
+
+    .hud-chip.xp {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-dark);
+    }
+
+    html[data-theme="dark"] .hud-chip.xp {
+      color: #FCD34D;
+    }
+
+    .hud-chip.streak {
+      background: var(--coral-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: var(--coral-dark);
+    }
+
+    html[data-theme="dark"] .hud-chip.streak {
+      color: #FDA4AF;
+    }
+
+    .hud-chip.bump {
+      animation: pop 0.38s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    /* ========== Buttons ========== */
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.82rem;
+      border-radius: 0.8rem;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card-muted);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--border);
+    }
+
+    .btn.active,
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      border-color: var(--indigo-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+      border-color: var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #0F172A;
+      box-shadow: 0 3px 0 var(--amber-dark);
+    }
+
+    .btn-amber:hover {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    .btn-sm {
+      padding: 0.34rem 0.65rem;
+      font-size: 0.8rem;
+      border-radius: 0.68rem;
+    }
+
+    /* ========== Main Container ========== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    /* ========== Hero Header ========== */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.24), 0 4px 0 rgba(55, 48, 163, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -50px;
+      top: -60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      opacity: 0.94;
+    }
+
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    kbd {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 0.35rem;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* ========== Step Tabs (3-Step Teaching Flow) ========== */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      font-family: inherit;
+      text-align: left;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.16s ease;
+      color: var(--text);
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      box-shadow: 0 4px 0 var(--indigo);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.85rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--bg-accent);
+      color: var(--text-soft);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .step-tab[data-step="2"].active .step-num {
+      background: var(--teal);
+    }
+
+    .step-tab[data-step="2"].active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: 0 4px 0 var(--teal);
+    }
+
+    .step-tab[data-step="3"].active .step-num {
+      background: var(--amber);
+      color: #0F172A;
+    }
+
+    .step-tab[data-step="3"].active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      box-shadow: 0 4px 0 var(--amber);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* ========== Cards & Panels ========== */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-lab {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .badge-coral { background: var(--coral-soft); color: var(--coral-dark); }
+
+    html[data-theme="dark"] .badge-amber { color: #FCD34D; }
+    html[data-theme="dark"] .badge-emerald { color: #6EE7B7; }
+    html[data-theme="dark"] .badge-coral { color: #FDA4AF; }
+
+    /* ========== Step 1: Isometric Lab ========== */
+    .iso-stage {
+      background: linear-gradient(180deg, var(--card-muted) 0%, var(--bg-accent) 100%);
+      border: 2px dashed var(--border-strong);
+      border-radius: 1rem;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0.75rem;
+      overflow: hidden;
+    }
+
+    .iso-stage svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      max-height: 390px;
+      display: block;
+    }
+
+    .layer-chip {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .formula-box {
+      margin-top: 1rem;
+      background: var(--indigo-soft);
+      border: 2px solid rgba(79, 70, 229, 0.3);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+
+    .formula-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 0.25rem;
+    }
+
+    .formula-math {
+      font-size: 1.05rem;
+      overflow-x: auto;
+      padding: 0.2rem 0;
+    }
+
+    .formula-live {
+      margin-top: 0.4rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .stat-mini {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .stat-mini .val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--indigo);
+      line-height: 1.2;
+    }
+
+    .stat-mini.teal .val { color: var(--teal); }
+    .stat-mini.amber .val { color: var(--amber-dark); }
+    html[data-theme="dark"] .stat-mini.amber .val { color: #FCD34D; }
+
+    .stat-mini .lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .control-group {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.8rem 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .control-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 0.72rem;
+      height: 0.72rem;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stepper-val {
+      min-width: 2.2rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    input[type="range"].teal { accent-color: var(--teal); }
+    input[type="range"].amber { accent-color: var(--amber); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .shape-callout {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.9rem;
+      background: var(--emerald-soft);
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--emerald-dark);
+    }
+
+    html[data-theme="dark"] .shape-callout {
+      color: #6EE7B7;
+    }
+
+    /* ========== Step 2: Unit Conversion & Trainer ========== */
+    .conv-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .conv-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conv-card.c-indigo { border-top: 5px solid var(--indigo); }
+    .conv-card.c-teal { border-top: 5px solid var(--teal); }
+    .conv-card.c-amber { border-top: 5px solid var(--amber); }
+
+    .conv-card .eq {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .conv-card .note {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .conv-svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .field {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--border-strong);
+      background: var(--card-muted);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+
+    .conv-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+
+    .res-tile {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .res-tile.highlight {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    .res-tile .res-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      word-break: break-word;
+    }
+
+    html[data-theme="dark"] .res-tile .res-num {
+      color: #5EEAD4;
+    }
+
+    .res-tile .res-unit {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .beaker-bar {
+      margin-top: 0.9rem;
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .beaker-track {
+      height: 16px;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      overflow: hidden;
+      margin-top: 0.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .beaker-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo));
+      transition: width 0.35s ease;
+    }
+
+    .trainer-prompt {
+      background: var(--amber-soft);
+      border: 2px solid rgba(245, 158, 11, 0.4);
+      border-radius: 1rem;
+      padding: 1rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .trainer-solution {
+      background: var(--emerald-soft);
+      border: 2px solid rgba(16, 185, 129, 0.4);
+      border-radius: 1rem;
+      padding: 0.95rem 1rem;
+      margin-top: 0.85rem;
+      display: none;
+    }
+
+    .trainer-solution.show {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .trainer-solution .sol-step {
+      margin-bottom: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    .trainer-solution .sol-ans {
+      margin-top: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(16, 185, 129, 0.45);
+      font-weight: 700;
+      color: var(--emerald-dark);
+      font-size: 1rem;
+    }
+
+    html[data-theme="dark"] .trainer-solution .sol-ans {
+      color: #6EE7B7;
+    }
+
+    /* ========== Step 3: 5-Question Mission ========== */
+    .quest-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 0.7rem;
+      border: 2px solid var(--border-strong);
+      background: var(--card-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-dot.current {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+
+    .q-dot.correct {
+      border-color: var(--emerald-dark);
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .q-dot.wrong {
+      border-color: var(--coral-dark);
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .quest-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .q-visual {
+      background: linear-gradient(180deg, var(--card-muted), var(--bg-accent));
+      border: 2px dashed var(--border-strong);
+      border-radius: 1rem;
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+    }
+
+    .q-visual svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+    }
+
+    .q-stem {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      line-height: 1.48;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 0.95rem;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 3px 0 var(--border);
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.55rem;
+      background: var(--bg-accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .opt-btn.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      box-shadow: 0 3px 0 rgba(16, 185, 129, 0.35);
+    }
+
+    html[data-theme="dark"] .opt-btn.is-correct {
+      color: #6EE7B7;
+    }
+
+    .opt-btn.is-correct .opt-key {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+      box-shadow: 0 3px 0 rgba(244, 63, 94, 0.35);
+    }
+
+    html[data-theme="dark"] .opt-btn.is-wrong {
+      color: #FDA4AF;
+    }
+
+    .opt-btn.is-wrong .opt-key {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .feedback-box.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .feedback-box.bad {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      font-size: 0.98rem;
+    }
+
+    .mission-summary {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .mission-summary .trophy {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-summary h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ========== Touch-Safe Pen Overlay ========== */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--card);
+      border: 2px solid var(--indigo);
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+    }
+
+    .pen-bar.show {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.selected {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* ========== Toast Notification ========== */
+    .toast {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 80;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.6rem 0.95rem;
+      border-radius: 0.85rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 920px) {
+      .grid-lab,
+      .grid-2,
+      .quest-layout,
+      .conv-board {
+        grid-template-columns: 1fr;
+      }
+
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .iso-stage {
+        min-height: 290px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .input-pair,
+      .conv-results {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p5">‹ กลับคลังสื่อ</a>
+    <span>ป.5 · บท 8</span>
+    <a href="missions.html?activity=508">★ เก็บดาว</a>
+  </nav>
+
+  <!-- Classroom-First Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+
+        <span class="brand-pill">🧭 KRU DO MATH · ป.5</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="hud-stats" aria-label="คะแนนสะสมและสตรีค">
+          <span class="hud-chip xp" id="xpChip" title="คะแนนประสบการณ์ XP">⚡ <span id="xpCount">0</span> XP</span>
+          <span class="hud-chip streak" id="streakChip" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakCount">0</span></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="fontBtn" title="ปรับขนาดตัวอักษรสำหรับหน้าห้องเรียน">A+</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button type="button" class="btn btn-sm" id="penBtn" title="เปิดปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="fsBtn" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">⭐ Explorer Quest Edition · สสวท. พ.ศ. 2560</div>
+        <h1>บทที่ 8: ปริมาตรและความจุของทรงสี่เหลี่ยมมุมฉาก</h1>
+        <p>ทดลองต่อกล่องลูกบาศก์หน่วย 3 มิติ แปลงหน่วย ลบ.ซม. / มล. / ลิตร / ลบ.ม. และพิชิตภารกิจ 5 ข้อ</p>
+      </div>
+      <div class="kbd-hint">
+        <span>คีย์ลัดหน้าห้อง:</span>
+        <kbd>Space</kbd> <span>แสดงทีละชั้น / เฉลย</span>
+        <kbd>R</kbd> <span>สุ่มใหม่</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tab-1">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-title">กล่องลูกบาศก์หน่วย 3 มิติ</div>
+          <div class="step-sub">ปรับกว้าง · ยาว · สูง ดูเรียงทีละชั้น</div>
+        </div>
+      </button>
+
+      <button type="button" class="step-tab" data-step="2" id="tab-2">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-title">แปลงหน่วย &amp; โจทย์ปัญหา</div>
+          <div class="step-sub">ลบ.ซม. · มล. · ลิตร · ลบ.ม.</div>
+        </div>
+      </button>
+
+      <button type="button" class="step-tab" data-step="3" id="tab-3">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-title">ภารกิจ 5 ข้อ</div>
+          <div class="step-sub">สะสม ⚡ XP &amp; 🔥 Streak</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ================= STEP 1: INTERACTIVE ISOMETRIC LAB ================= -->
+    <section class="panel active" id="panel-1" aria-labelledby="tab-1">
+      <div class="grid-lab">
+        <div class="card">
+          <div class="section-head">
+            <h2>🧊 ห้องทดลองกล่องลูกบาศก์หน่วย 3 มิติ</h2>
+            <span class="badge badge-indigo" id="shapeBadge">ทรงสี่เหลี่ยมมุมฉาก</span>
+          </div>
+
+          <div class="iso-stage">
+            <span class="layer-chip" id="layerIndicator">แสดง 2 / 2 ชั้น</span>
+            <svg id="isoSvg" viewBox="0 0 600 420" role="img" aria-label="ภาพจำลองลูกบาศก์หน่วยแบบไอโซเมตริก"></svg>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">สูตรหาปริมาตรทรงสี่เหลี่ยมมุมฉาก</div>
+            <div class="formula-math" id="staticFormula">
+              $$V = \text{กว้าง} \times \text{ยาว} \times \text{สูง} = \text{พื้นที่ฐาน} \times \text{สูง}$$
+            </div>
+            <div class="formula-live" id="liveFormula"></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-mini">
+              <div class="val" id="statVolume">24</div>
+              <div class="lbl">ปริมาตร (ลูกบาศก์หน่วย)</div>
+            </div>
+            <div class="stat-mini teal">
+              <div class="val" id="statBase">12</div>
+              <div class="lbl">พื้นที่ฐาน (ตารางหน่วย)</div>
+            </div>
+            <div class="stat-mini amber">
+              <div class="val" id="statLayers">2</div>
+              <div class="lbl">จำนวนชั้น (สูง)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>🎛️ ปรับขนาดกล่อง (1–8 หน่วย)</h2>
+            <span class="badge badge-teal">ซ้อนทีละชั้น</span>
+          </div>
+
+          <!-- Width -->
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name"><span class="dot" style="background: var(--indigo);"></span> กว้าง ($w$)</span>
+              <div class="stepper">
+                <button type="button" class="btn btn-sm" id="wMinus" aria-label="ลดความกว้าง">−</button>
+                <span class="stepper-val" id="wVal">3</span>
+                <button type="button" class="btn btn-sm" id="wPlus" aria-label="เพิ่มความกว้าง">+</button>
+              </div>
+            </div>
+            <input type="range" id="wSlider" min="1" max="8" value="3" />
+          </div>
+
+          <!-- Length -->
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name"><span class="dot" style="background: var(--teal);"></span> ยาว ($l$)</span>
+              <div class="stepper">
+                <button type="button" class="btn btn-sm" id="lMinus" aria-label="ลดความยาว">−</button>
+                <span class="stepper-val" id="lVal">4</span>
+                <button type="button" class="btn btn-sm" id="lPlus" aria-label="เพิ่มความยาว">+</button>
+              </div>
+            </div>
+            <input type="range" class="teal" id="lSlider" min="1" max="8" value="4" />
+          </div>
+
+          <!-- Height -->
+          <div class="control-group">
+            <div class="control-row">
+              <span class="control-name"><span class="dot" style="background: var(--amber);"></span> สูง ($h$)</span>
+              <div class="stepper">
+                <button type="button" class="btn btn-sm" id="hMinus" aria-label="ลดความสูง">−</button>
+                <span class="stepper-val" id="hVal">2</span>
+                <button type="button" class="btn btn-sm" id="hPlus" aria-label="เพิ่มความสูง">+</button>
+              </div>
+            </div>
+            <input type="range" class="amber" id="hSlider" min="1" max="8" value="2" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="animateBtn">▶️ เรียงทีละชั้น (Space)</button>
+            <button type="button" class="btn" id="stepLayerBtn">➕ เพิ่ม 1 ชั้น</button>
+            <button type="button" class="btn" id="baseHighlightBtn">🎯 ไฮไลต์พื้นที่ฐาน</button>
+            <button type="button" class="btn btn-teal" id="ghostBtn">📦 กรอบโปร่ง</button>
+            <button type="button" class="btn" id="randomBoxBtn">🎲 สุ่มขนาด (R)</button>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn btn-sm" id="presetCube">ลูกบาศก์ 3×3×3</button>
+            <button type="button" class="btn btn-sm" id="presetBox">กล่อง 3×4×2</button>
+            <button type="button" class="btn btn-sm" id="presetTank">ตู้ปลา 5×2×4</button>
+            <button type="button" class="btn btn-sm" id="presetFlat">ฐานกว้าง 6×4×1</button>
+          </div>
+
+          <div class="shape-callout" id="layerExplanation">
+            ชั้นที่ 1 (ฐาน) มี $3 \times 4 = 12$ ลูกบาศก์หน่วย ซ้อนทั้งหมด 2 ชั้น รวมได้ $24$ ลูกบาศก์หน่วย
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: UNIT CONVERSION & TRAINER ================= -->
+    <section class="panel" id="panel-2" aria-labelledby="tab-2">
+      <!-- Visual Conversion Board -->
+      <div class="conv-board">
+        <div class="conv-card c-indigo">
+          <svg class="conv-svg" viewBox="0 0 220 76" aria-hidden="true">
+            <polygon points="48,22 72,10 96,22 72,34" fill="#818CF8" stroke="#3730A3" stroke-width="2" />
+            <polygon points="48,22 72,34 72,58 48,46" fill="#4F46E5" stroke="#3730A3" stroke-width="2" />
+            <polygon points="96,22 72,34 72,58 96,46" fill="#6366F1" stroke="#3730A3" stroke-width="2" />
+            <text x="115" y="44" font-size="22" font-weight="700" fill="#4F46E5">=</text>
+            <rect x="148" y="18" width="26" height="42" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
+            <rect x="150" y="39" width="22" height="19" rx="3" fill="#4F46E5" opacity="0.82" />
+            <text x="182" y="44" font-size="12" font-weight="700" fill="#475569">มล.</text>
+          </svg>
+          <div class="eq">1 ลบ.ซม. = 1 มล.</div>
+          <div class="note">ลูกบาศก์ยาวด้านละ 1 ซม. จุของเหลวได้พอดี 1 มิลลิลิตร</div>
+        </div>
+
+        <div class="conv-card c-teal">
+          <svg class="conv-svg" viewBox="0 0 220 76" aria-hidden="true">
+            <rect x="30" y="12" width="44" height="52" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <rect x="33" y="24" width="38" height="37" rx="4" fill="#14B8A6" opacity="0.85" />
+            <text x="52" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1 ล.</text>
+            <text x="90" y="44" font-size="22" font-weight="700" fill="#0D9488">=</text>
+            <g transform="translate(118,16)">
+              <rect x="0" y="0" width="76" height="44" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+              <text x="38" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">1,000 ลบ.ซม.</text>
+              <text x="38" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">1,000 มล.</text>
+            </g>
+          </svg>
+          <div class="eq">1 ลิตร = 1,000 ลบ.ซม. = 1,000 มล.</div>
+          <div class="note">เทียบเท่ากล่องนมใหญ่ขนาด 1 ลิตร หรือ 1,000 ลูกบาศก์เซนติเมตร</div>
+        </div>
+
+        <div class="conv-card c-amber">
+          <svg class="conv-svg" viewBox="0 0 220 76" aria-hidden="true">
+            <polygon points="34,26 64,10 94,26 64,42" fill="#FCD34D" stroke="#B45309" stroke-width="2" />
+            <polygon points="34,26 64,42 64,66 34,50" fill="#F59E0B" stroke="#B45309" stroke-width="2" />
+            <polygon points="94,26 64,42 64,66 94,50" fill="#FBBF24" stroke="#B45309" stroke-width="2" />
+            <text x="64" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">1 ม.</text>
+            <text x="108" y="44" font-size="22" font-weight="700" fill="#B45309">=</text>
+            <g transform="translate(132,16)">
+              <rect x="0" y="0" width="76" height="44" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+              <text x="38" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">1,000 ลิตร</text>
+              <text x="38" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">1,000,000 ซม³</text>
+            </g>
+          </svg>
+          <div class="eq">1 ลบ.ม. = 1,000 ลิตร</div>
+          <div class="note">ถังน้ำขนาด $1 \times 1 \times 1$ เมตร จุน้ำได้ถึง 1,000 ลิตร!</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Live Unit Converter -->
+        <div class="card">
+          <div class="section-head">
+            <h2>🔄 ตัวแปลงหน่วยปริมาตรอัจฉริยะ</h2>
+            <span class="badge badge-teal">คำนวณทันที</span>
+          </div>
+
+          <div class="input-pair">
+            <input type="number" class="field" id="convInput" value="2500" min="0" step="any" aria-label="กรอกค่าปริมาตร" />
+            <select class="field" id="convUnit" aria-label="เลือกหน่วยปริมาตร">
+              <option value="cm3">ลบ.ซม. (cm³)</option>
+              <option value="ml">มิลลิลิตร (มล.)</option>
+              <option value="l">ลิตร (ล.)</option>
+              <option value="m3">ลบ.ม. (m³)</option>
+            </select>
+          </div>
+
+          <div class="btn-row" style="margin-top: 0; margin-bottom: 0.5rem;">
+            <button type="button" class="btn btn-sm" data-quick-val="500" data-quick-unit="cm3">500 ลบ.ซม.</button>
+            <button type="button" class="btn btn-sm" data-quick-val="1500" data-quick-unit="ml">1,500 มล.</button>
+            <button type="button" class="btn btn-sm" data-quick-val="3.5" data-quick-unit="l">3.5 ลิตร</button>
+            <button type="button" class="btn btn-sm" data-quick-val="2" data-quick-unit="m3">2 ลบ.ม.</button>
+          </div>
+
+          <div class="conv-results">
+            <div class="res-tile" id="tile-cm3">
+              <div class="res-num" id="outCm3">2,500</div>
+              <div class="res-unit">ลูกบาศก์เซนติเมตร (ลบ.ซม.)</div>
+            </div>
+            <div class="res-tile" id="tile-ml">
+              <div class="res-num" id="outMl">2,500</div>
+              <div class="res-unit">มิลลิลิตร (มล.)</div>
+            </div>
+            <div class="res-tile" id="tile-l">
+              <div class="res-num" id="outL">2.5</div>
+              <div class="res-unit">ลิตร (ล.)</div>
+            </div>
+            <div class="res-tile" id="tile-m3">
+              <div class="res-num" id="outM3">0.0025</div>
+              <div class="res-unit">ลูกบาศก์เมตร (ลบ.ม.)</div>
+            </div>
+          </div>
+
+          <div class="beaker-bar">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+              <span>ระดับเทียบกับถัง 10 ลิตร</span>
+              <span id="beakerLabel">2.5 / 10 ล. (25%)</span>
+            </div>
+            <div class="beaker-track">
+              <div class="beaker-fill" id="beakerFill"></div>
+            </div>
+          </div>
+
+          <div class="formula-box" style="margin-top:0.9rem; background: var(--teal-soft); border-color: rgba(13, 148, 136, 0.3);">
+            <div class="formula-label" style="color: var(--teal-dark);">วิธีคิดการแปลงหน่วย</div>
+            <div id="convSteps" class="formula-math"></div>
+          </div>
+        </div>
+
+        <!-- Word Problem Trainer -->
+        <div class="card">
+          <div class="section-head">
+            <h2>🧩 ฝึกโจทย์ปัญหา (Word Problem Trainer)</h2>
+            <span class="badge badge-amber" id="trainerTag">แปลงหน่วย</span>
+          </div>
+
+          <div class="trainer-prompt" id="trainerPrompt"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-amber" id="revealBtn">💡 เฉลยวิธีทำ (Space)</button>
+            <button type="button" class="btn btn-primary" id="newProblemBtn">🎲 โจทย์ใหม่ (R)</button>
+          </div>
+
+          <div class="trainer-solution" id="trainerSolution"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3: 5-QUESTION QUEST ================= -->
+    <section class="panel" id="panel-3" aria-labelledby="tab-3">
+      <div class="card">
+        <div class="section-head">
+          <h2>🏆 ภารกิจพิชิตปริมาตร 5 ข้อ</h2>
+          <span class="badge badge-indigo" id="questScoreBadge">คะแนน: 0 / 5</span>
+        </div>
+
+        <div class="quest-progress" id="questProgress" aria-label="ความคืบหน้าภารกิจ"></div>
+
+        <div id="questContent">
+          <div class="quest-layout">
+            <div>
+              <div class="badge badge-teal" id="qTypeBadge" style="margin-bottom:0.55rem;">ข้อที่ 1 / 5</div>
+              <div class="q-stem" id="qStem"></div>
+              <div class="options-list" id="qOptions"></div>
+              <div class="feedback-box" id="qFeedback">
+                <div class="feedback-title" id="qFeedbackTitle"></div>
+                <div id="qFeedbackBody"></div>
+              </div>
+              <div class="btn-row" style="margin-top:0.95rem;">
+                <button type="button" class="btn btn-primary" id="nextQBtn" style="display:none;">ข้อถัดไป &rarr;</button>
+                <button type="button" class="btn" id="restartQuestBtn">🔄 เริ่มภารกิจใหม่</button>
+              </div>
+            </div>
+
+            <div class="q-visual" id="qVisual"></div>
+          </div>
+        </div>
+
+        <div id="questSummary" class="mission-summary" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-bar" id="penBar" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="color-dot selected" data-color="#F43F5E" style="background:#F43F5E;" aria-label="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#4F46E5" style="background:#4F46E5;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#0D9488" style="background:#0D9488;" aria-label="สีเขียวอมฟ้า"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีเหลืองส้ม"></button>
+    <button type="button" class="btn btn-sm" id="penUndoBtn">↩️ ย้อน</button>
+    <button type="button" class="btn btn-sm btn-coral" id="penClearBtn">🧹 ล้าง</button>
+    <button type="button" class="btn btn-sm" id="penCloseBtn">✕ ปิด</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe Storage ----------
+      var STORAGE_KEY = 'krudomath_p5_08_volume_v1';
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return {
+              xp: Number(parsed.xp) || 0,
+              streak: Number(parsed.streak) || 0,
+              theme: parsed.theme === 'dark' ? 'dark' : 'light',
+              fontIdx: Number(parsed.fontIdx) || 0
+            };
+          }
+        } catch (e) { /* ignore storage errors */ }
+        return { xp: 0, streak: 0, theme: 'light', fontIdx: 0 };
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            xp: state.xp,
+            streak: state.streak,
+            theme: state.theme,
+            fontIdx: state.fontIdx
+          }));
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      var saved = loadState();
+      var state = {
+        step: 1,
+        xp: saved.xp,
+        streak: saved.streak,
+        theme: saved.theme,
+        fontIdx: saved.fontIdx,
+        // Step 1
+        w: 3,
+        l: 4,
+        h: 2,
+        visibleLayers: 2,
+        highlightBase: false,
+        showGhost: true,
+        animTimer: null,
+        // Step 2
+        problemIdx: 0,
+        solutionShown: false,
+        // Step 3
+        qIdx: 0,
+        answers: [null, null, null, null, null],
+        xpAwarded: [false, false, false, false, false],
+        showSummary: false
+      };
+
+      var FONT_SCALES = [1, 1.12, 1.24];
+      var FONT_LABELS = ['A+', 'A++', 'A'];
+
+      // ---------- Helpers ----------
+      function $(id) { return document.getElementById(id); }
+
+      function fmtNum(n, maxDec) {
+        if (!isFinite(n)) return '0';
+        var dec = typeof maxDec === 'number' ? maxDec : 6;
+        return Number(n.toFixed(dec)).toLocaleString('th-TH', { maximumFractionDigits: dec });
+      }
+
+      function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function renderMath(el) {
+        if (!el) return;
+        if (window.renderMathInElement) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) { /* ignore KaTeX errors */ }
+        }
+      }
+
+      function playChime(ok) {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = ok ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(ok ? 523.25 : 220, ctx.currentTime);
+          if (ok) {
+            osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+          } else {
+            osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+          }
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } catch (e) { /* ignore audio errors */ }
+      }
+
+      function updateHUD(bumpXp, bumpStreak) {
+        $('xpCount').textContent = state.xp.toLocaleString('th-TH');
+        $('streakCount').textContent = state.streak.toLocaleString('th-TH');
+        if (bumpXp) {
+          $('xpChip').classList.remove('bump');
+          void $('xpChip').offsetWidth;
+          $('xpChip').classList.add('bump');
+        }
+        if (bumpStreak) {
+          $('streakChip').classList.remove('bump');
+          void $('streakChip').offsetWidth;
+          $('streakChip').classList.add('bump');
+        }
+        saveState();
+      }
+
+      // ---------- Toolbar Controls ----------
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      function applyFont() {
+        var idx = ((state.fontIdx % FONT_SCALES.length) + FONT_SCALES.length) % FONT_SCALES.length;
+        state.fontIdx = idx;
+        document.documentElement.style.setProperty('--font-scale', String(FONT_SCALES[idx]));
+        $('fontBtn').textContent = FONT_LABELS[idx];
+      }
+
+      $('themeBtn').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+        renderIsoScene();
+      });
+
+      $('fontBtn').addEventListener('click', function () {
+        state.fontIdx = (state.fontIdx + 1) % FONT_SCALES.length;
+        applyFont();
+        saveState();
+        toast('ปรับขนาดตัวอักษรเป็น ' + Math.round(FONT_SCALES[state.fontIdx] * 100) + '%');
+      });
+
+      $('fsBtn').addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            }
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen();
+            }
+          }
+        } catch (e) {
+          toast('เบราว์เซอร์นี้ไม่อนุญาตให้ขยายเต็มจอ');
+        }
+      });
+
+      // ---------- Step Navigation ----------
+      function setStep(stepNum) {
+        state.step = stepNum;
+        [1, 2, 3].forEach(function (n) {
+          $('tab-' + n).classList.toggle('active', n === stepNum);
+          $('panel-' + n).classList.toggle('active', n === stepNum);
+        });
+        if (stepNum === 1) {
+          renderIsoScene();
+        } else if (stepNum === 2) {
+          updateConverter();
+          renderTrainer();
+        } else if (stepNum === 3) {
+          renderQuest();
+        }
+        renderMath(document.getElementById('panel-' + stepNum));
+      }
+
+      [1, 2, 3].forEach(function (n) {
+        $('tab-' + n).addEventListener('click', function () { setStep(n); });
+      });
+
+      // ---------- Isometric SVG Builder (Shared) ----------
+      function buildIsometricSVG(svgEl, w, l, h, opts) {
+        opts = opts || {};
+        var visibleLayers = typeof opts.visibleLayers === 'number' ? opts.visibleLayers : h;
+        var highlightBase = !!opts.highlightBase;
+        var showGhost = opts.showGhost !== false;
+        var showDims = opts.showDims !== false;
+        var unitText = opts.unitText || 'หน่วย';
+        var customDimLabels = opts.customDimLabels || null;
+        var vbW = opts.vbW || 600;
+        var vbH = opts.vbH || 420;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        // Isometric projection vectors
+        var cos30 = 0.866;
+        var sin30 = 0.5;
+        // Compute tight bounding box for unit scale = 1
+        // x along +length (down-right), y along +width (down-left), z along +height (up)
+        var rawMinX = -w * cos30;
+        var rawMaxX = l * cos30;
+        var rawMinY = -h;
+        var rawMaxY = (w + l) * sin30;
+
+        var spanX = Math.max(1, rawMaxX - rawMinX);
+        var spanY = Math.max(1, rawMaxY - rawMinY);
+        var padX = showDims ? 115 : 54;
+        var padY = showDims ? 90 : 50;
+        var s = Math.min((vbW - padX) / spanX, (vbH - padY) / spanY, 44);
+
+        var centerX = vbW / 2 - ((rawMinX + rawMaxX) / 2) * s;
+        var centerY = vbH / 2 - ((rawMinY + rawMaxY) / 2) * s - 4;
+
+        function proj(x, y, z) {
+          return {
+            x: centerX + (x - y) * cos30 * s,
+            y: centerY + (x + y) * sin30 * s - z * s
+          };
+        }
+
+        function pts(arr) {
+          return arr.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+        }
+
+        var parts = [];
+
+        // Soft floor shadow
+        var f0 = proj(0, 0, 0);
+        var f1 = proj(l, 0, 0);
+        var f2 = proj(l, w, 0);
+        var f3 = proj(0, w, 0);
+        parts.push('<polygon points="' + pts([f0, f1, f2, f3]) + '" fill="' + (isDark ? 'rgba(15,23,42,0.55)' : 'rgba(79,70,229,0.08)') + '" />');
+
+        // Back wireframe edges (behind cubes)
+        if (showGhost && visibleLayers < h) {
+          var bTop0 = proj(0, 0, h);
+          var bTop1 = proj(l, 0, h);
+          var bTop3 = proj(0, w, h);
+          var ghostCol = isDark ? 'rgba(148,163,184,0.38)' : 'rgba(79,70,229,0.28)';
+          parts.push('<g stroke="' + ghostCol + '" stroke-width="1.6" stroke-dasharray="5,4" fill="none">');
+          parts.push('<line x1="' + f0.x.toFixed(1) + '" y1="' + f0.y.toFixed(1) + '" x2="' + bTop0.x.toFixed(1) + '" y2="' + bTop0.y.toFixed(1) + '" />');
+          parts.push('<line x1="' + bTop0.x.toFixed(1) + '" y1="' + bTop0.y.toFixed(1) + '" x2="' + bTop1.x.toFixed(1) + '" y2="' + bTop1.y.toFixed(1) + '" />');
+          parts.push('<line x1="' + bTop0.x.toFixed(1) + '" y1="' + bTop0.y.toFixed(1) + '" x2="' + bTop3.x.toFixed(1) + '" y2="' + bTop3.y.toFixed(1) + '" />');
+          parts.push('</g>');
+        }
+
+        // Layer color palette
+        var layerColors = [
+          { top: '#5EEAD4', left: '#0D9488', right: '#14B8A6', stroke: '#0F766E' }, // Teal (layer 1 / base)
+          { top: '#A5B4FC', left: '#4F46E5', right: '#6366F1', stroke: '#3730A3' }, // Indigo
+          { top: '#FCD34D', left: '#D97706', right: '#F59E0B', stroke: '#B45309' }, // Amber
+          { top: '#FDA4AF', left: '#E11D48', right: '#F43F5E', stroke: '#BE123C' }, // Coral
+          { top: '#6EE7B7', left: '#059669', right: '#10B981', stroke: '#047857' }, // Emerald
+          { top: '#C4B5FD', left: '#6D28D9', right: '#8B5CF6', stroke: '#5B21B6' }, // Violet
+          { top: '#7DD3FC', left: '#0284C7', right: '#0EA5E9', stroke: '#0369A1' }, // Sky
+          { top: '#FDBA74', left: '#EA580C', right: '#F97316', stroke: '#C2410C' }  // Orange
+        ];
+
+        var strokeW = Math.max(0.85, Math.min(1.6, s * 0.045));
+
+        // Draw cubes back-to-front using painter's algorithm (x + y + z)
+        for (var z = 0; z < visibleLayers; z++) {
+          var pal = layerColors[z % layerColors.length];
+          if (highlightBase && z > 0) {
+            pal = { top: '#CBD5E1', left: '#94A3B8', right: '#A8B5C7', stroke: '#64748B' };
+          }
+          if (opts.uniformColor) {
+            pal = opts.uniformColor;
+          }
+          var opacity = (highlightBase && z > 0) ? '0.42' : '1';
+          for (var x = 0; x < l; x++) {
+            for (var y = 0; y < w; y++) {
+              // Skip completely hidden interior cubes for speed on large boxes
+              if (x < l - 1 && y < w - 1 && z < visibleLayers - 1 && !highlightBase) {
+                continue;
+              }
+              var p000 = proj(x, y, z);
+              var p100 = proj(x + 1, y, z);
+              var p110 = proj(x + 1, y + 1, z);
+              var p010 = proj(x, y + 1, z);
+              var p001 = proj(x, y, z + 1);
+              var p101 = proj(x + 1, y, z + 1);
+              var p111 = proj(x + 1, y + 1, z + 1);
+              var p011 = proj(x, y + 1, z + 1);
+
+              var gAttr = opacity !== '1' ? ' opacity="' + opacity + '"' : '';
+              parts.push('<g' + gAttr + ' stroke="' + pal.stroke + '" stroke-width="' + strokeW.toFixed(2) + '" stroke-linejoin="round">');
+              // Top face
+              if (z === visibleLayers - 1) {
+                parts.push('<polygon points="' + pts([p001, p101, p111, p011]) + '" fill="' + pal.top + '" />');
+              }
+              // Front-left face (facing +y)
+              if (y === w - 1) {
+                parts.push('<polygon points="' + pts([p010, p110, p111, p011]) + '" fill="' + pal.left + '" />');
+              }
+              // Front-right face (facing +x)
+              if (x === l - 1) {
+                parts.push('<polygon points="' + pts([p100, p110, p111, p101]) + '" fill="' + pal.right + '" />');
+              }
+              parts.push('</g>');
+            }
+          }
+        }
+
+        // Front wireframe container when layers < h
+        if (showGhost && visibleLayers < h) {
+          var t1 = proj(l, 0, h);
+          var t2 = proj(l, w, h);
+          var t3 = proj(0, w, h);
+          var frontGhost = isDark ? 'rgba(165,180,252,0.55)' : 'rgba(79,70,229,0.42)';
+          parts.push('<g stroke="' + frontGhost + '" stroke-width="1.8" stroke-dasharray="6,4" fill="none">');
+          parts.push('<line x1="' + f1.x.toFixed(1) + '" y1="' + f1.y.toFixed(1) + '" x2="' + t1.x.toFixed(1) + '" y2="' + t1.y.toFixed(1) + '" />');
+          parts.push('<line x1="' + f2.x.toFixed(1) + '" y1="' + f2.y.toFixed(1) + '" x2="' + t2.x.toFixed(1) + '" y2="' + t2.y.toFixed(1) + '" />');
+          parts.push('<line x1="' + f3.x.toFixed(1) + '" y1="' + f3.y.toFixed(1) + '" x2="' + t3.x.toFixed(1) + '" y2="' + t3.y.toFixed(1) + '" />');
+          parts.push('<polyline points="' + pts([t3, t2, t1]) + '" />');
+          parts.push('</g>');
+        }
+
+        // Dimension labels
+        if (showDims) {
+          var wLabel = customDimLabels ? customDimLabels.w : ('กว้าง ' + w + ' ' + unitText);
+          var lLabel = customDimLabels ? customDimLabels.l : ('ยาว ' + l + ' ' + unitText);
+          var hLabel = customDimLabels ? customDimLabels.h : ('สูง ' + h + ' ' + unitText);
+
+          var pWmid = proj(l + 0.35, w / 2, -0.15);
+          var pLmid = proj(l / 2, w + 0.4, -0.15);
+          var pHmid = proj(l + 0.45, -0.1, h / 2);
+
+          var pillBg = isDark ? '#1E293B' : '#FFFFFF';
+          function dimPill(cx, cy, text, color) {
+            var tw = Math.max(66, text.length * 7.4 + 18);
+            return '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' +
+              '<rect x="' + (-tw / 2).toFixed(1) + '" y="-13" width="' + tw.toFixed(1) + '" height="25" rx="12.5" fill="' + pillBg + '" stroke="' + color + '" stroke-width="2" />' +
+              '<text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="' + color + '">' + text + '</text>' +
+              '</g>';
+          }
+
+          parts.push(dimPill(pLmid.x, pLmid.y + 12, lLabel, '#0D9488'));
+          parts.push(dimPill(pWmid.x + 12, pWmid.y + 12, wLabel, '#4F46E5'));
+          parts.push(dimPill(pHmid.x + 18, pHmid.y, hLabel, '#D97706'));
+        }
+
+        svgEl.setAttribute('viewBox', '0 0 ' + vbW + ' ' + vbH);
+        svgEl.innerHTML = parts.join('');
+      }
+
+      // ---------- Step 1 Logic ----------
+      function renderIsoScene() {
+        var w = state.w, l = state.l, h = state.h;
+        var baseArea = w * l;
+        var vol = baseArea * h;
+        var isCube = (w === l && l === h);
+
+        $('wVal').textContent = w;
+        $('lVal').textContent = l;
+        $('hVal').textContent = h;
+        $('wSlider').value = w;
+        $('lSlider').value = l;
+        $('hSlider').value = h;
+
+        $('statVolume').textContent = vol.toLocaleString('th-TH');
+        $('statBase').textContent = baseArea.toLocaleString('th-TH');
+        $('statLayers').textContent = h.toLocaleString('th-TH');
+        $('shapeBadge').textContent = isCube ? '🟩 ลูกบาศก์ (ด้านเท่ากัน)' : '🟦 ทรงสี่เหลี่ยมมุมฉาก';
+        $('layerIndicator').textContent = 'แสดง ' + state.visibleLayers + ' / ' + h + ' ชั้น' +
+          (state.visibleLayers < h ? ' (' + (baseArea * state.visibleLayers) + ' ลูก)' : '');
+
+        $('baseHighlightBtn').classList.toggle('active', state.highlightBase);
+        $('ghostBtn').classList.toggle('active', state.showGhost);
+
+        buildIsometricSVG($('isoSvg'), w, l, h, {
+          visibleLayers: state.visibleLayers,
+          highlightBase: state.highlightBase,
+          showGhost: state.showGhost,
+          showDims: true
+        });
+
+        var liveEl = $('liveFormula');
+        liveEl.innerHTML = '$V = ' + w + ' \\times ' + l + ' \\times ' + h + ' = ' + baseArea + ' \\times ' + h + ' = ' + vol + '$ ลูกบาศก์หน่วย';
+        renderMath(liveEl);
+
+        var expEl = $('layerExplanation');
+        if (state.visibleLayers < h) {
+          expEl.innerHTML = 'กำลังเรียงถึงชั้นที่ <strong>' + state.visibleLayers + '</strong> จาก <strong>' + h +
+            '</strong> ชั้น → ตอนนี้มี $' + baseArea + ' \\times ' + state.visibleLayers + ' = ' + (baseArea * state.visibleLayers) +
+            '$ ลูกบาศก์หน่วย (เต็มกล่องจะได้ $' + vol + '$ ลูก)';
+        } else {
+          expEl.innerHTML = 'ชั้นที่ 1 (พื้นที่ฐาน) มี $' + w + ' \\times ' + l + ' = ' + baseArea +
+            '$ ลูกบาศก์หน่วย ซ้อนทั้งหมด <strong>' + h + ' ชั้น</strong> รวมได้ <strong>$' + vol + '$ ลูกบาศก์หน่วย</strong>';
+        }
+        renderMath(expEl);
+      }
+
+      function stopLayerAnim() {
+        if (state.animTimer) {
+          clearInterval(state.animTimer);
+          state.animTimer = null;
+        }
+      }
+
+      function playLayerAnimation() {
+        stopLayerAnim();
+        state.visibleLayers = 1;
+        renderIsoScene();
+        if (state.h === 1) {
+          toast('กล่องนี้สูง 1 ชั้น (มี ' + (state.w * state.l) + ' ลูกบาศก์หน่วย)');
+          return;
+        }
+        state.animTimer = setInterval(function () {
+          if (state.visibleLayers < state.h) {
+            state.visibleLayers += 1;
+            renderIsoScene();
+          } else {
+            stopLayerAnim();
+          }
+        }, 520);
+      }
+
+      function setDims(w, l, h) {
+        stopLayerAnim();
+        state.w = Math.max(1, Math.min(8, w));
+        state.l = Math.max(1, Math.min(8, l));
+        state.h = Math.max(1, Math.min(8, h));
+        state.visibleLayers = state.h;
+        renderIsoScene();
+      }
+
+      $('wSlider').addEventListener('input', function (e) { setDims(Number(e.target.value), state.l, state.h); });
+      $('lSlider').addEventListener('input', function (e) { setDims(state.w, Number(e.target.value), state.h); });
+      $('hSlider').addEventListener('input', function (e) { setDims(state.w, state.l, Number(e.target.value)); });
+
+      $('wMinus').addEventListener('click', function () { setDims(state.w - 1, state.l, state.h); });
+      $('wPlus').addEventListener('click', function () { setDims(state.w + 1, state.l, state.h); });
+      $('lMinus').addEventListener('click', function () { setDims(state.w, state.l - 1, state.h); });
+      $('lPlus').addEventListener('click', function () { setDims(state.w, state.l + 1, state.h); });
+      $('hMinus').addEventListener('click', function () { setDims(state.w, state.l, state.h - 1); });
+      $('hPlus').addEventListener('click', function () { setDims(state.w, state.l, state.h + 1); });
+
+      $('animateBtn').addEventListener('click', playLayerAnimation);
+      $('stepLayerBtn').addEventListener('click', function () {
+        stopLayerAnim();
+        if (state.visibleLayers >= state.h) {
+          state.visibleLayers = 1;
+        } else {
+          state.visibleLayers += 1;
+        }
+        renderIsoScene();
+      });
+
+      $('baseHighlightBtn').addEventListener('click', function () {
+        state.highlightBase = !state.highlightBase;
+        renderIsoScene();
+      });
+
+      $('ghostBtn').addEventListener('click', function () {
+        state.showGhost = !state.showGhost;
+        renderIsoScene();
+      });
+
+      function randomizeBox() {
+        var rw = Math.floor(Math.random() * 6) + 2;
+        var rl = Math.floor(Math.random() * 6) + 2;
+        var rh = Math.floor(Math.random() * 5) + 2;
+        setDims(rw, rl, rh);
+        toast('สุ่มกล่องขนาด ' + rw + ' × ' + rl + ' × ' + rh + ' หน่วย');
+      }
+
+      $('randomBoxBtn').addEventListener('click', randomizeBox);
+      $('presetCube').addEventListener('click', function () { setDims(3, 3, 3); });
+      $('presetBox').addEventListener('click', function () { setDims(3, 4, 2); });
+      $('presetTank').addEventListener('click', function () { setDims(5, 2, 4); });
+      $('presetFlat').addEventListener('click', function () { setDims(6, 4, 1); });
+
+      // ---------- Step 2: Unit Converter & Word Problem Trainer ----------
+      function updateConverter() {
+        var raw = parseFloat($('convInput').value);
+        var val = (isFinite(raw) && raw >= 0) ? raw : 0;
+        var unit = $('convUnit').value;
+
+        var cm3 = 0;
+        if (unit === 'cm3' || unit === 'ml') cm3 = val;
+        else if (unit === 'l') cm3 = val * 1000;
+        else if (unit === 'm3') cm3 = val * 1000000;
+
+        var ml = cm3;
+        var l = cm3 / 1000;
+        var m3 = cm3 / 1000000;
+
+        $('outCm3').textContent = fmtNum(cm3, 4);
+        $('outMl').textContent = fmtNum(ml, 4);
+        $('outL').textContent = fmtNum(l, 6);
+        $('outM3').textContent = fmtNum(m3, 8);
+
+        ['cm3', 'ml', 'l', 'm3'].forEach(function (u) {
+          $('tile-' + u).classList.toggle('highlight', u === unit);
+        });
+
+        var pct = Math.max(0, Math.min(100, (l / 10) * 100));
+        $('beakerFill').style.width = pct.toFixed(1) + '%';
+        $('beakerLabel').textContent = fmtNum(l, 3) + ' / 10 ล. (' + Math.round(pct) + '%)';
+
+        var stepsEl = $('convSteps');
+        if (unit === 'cm3') {
+          stepsEl.innerHTML = '$' + fmtNum(val) + '\\text{ ลบ.ซม.} = ' + fmtNum(ml) + '\\text{ มล.} = ' + fmtNum(val) + ' \\div 1{,}000 = ' + fmtNum(l, 6) + '\\text{ ลิตร}$';
+        } else if (unit === 'ml') {
+          stepsEl.innerHTML = '$' + fmtNum(val) + '\\text{ มล.} = ' + fmtNum(cm3) + '\\text{ ลบ.ซม.} = ' + fmtNum(val) + ' \\div 1{,}000 = ' + fmtNum(l, 6) + '\\text{ ลิตร}$';
+        } else if (unit === 'l') {
+          stepsEl.innerHTML = '$' + fmtNum(val) + '\\text{ ลิตร} = ' + fmtNum(val) + ' \\times 1{,}000 = ' + fmtNum(cm3) + '\\text{ ลบ.ซม.} = ' + fmtNum(m3, 6) + '\\text{ ลบ.ม.}$';
+        } else {
+          stepsEl.innerHTML = '$' + fmtNum(val) + '\\text{ ลบ.ม.} = ' + fmtNum(val) + ' \\times 1{,}000 = ' + fmtNum(l) + '\\text{ ลิตร} = ' + fmtNum(cm3) + '\\text{ ลบ.ซม.}$';
+        }
+        renderMath(stepsEl);
+      }
+
+      $('convInput').addEventListener('input', updateConverter);
+      $('convUnit').addEventListener('change', updateConverter);
+
+      document.querySelectorAll('[data-quick-val]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          $('convInput').value = btn.getAttribute('data-quick-val');
+          $('convUnit').value = btn.getAttribute('data-quick-unit');
+          updateConverter();
+        });
+      });
+
+      // Dynamic Word Problem Pool
+      var WORD_PROBLEMS = [
+        {
+          tag: 'แปลง ลบ.ซม. → ลิตร',
+          q: 'ขวดน้ำใบหนึ่งมีความจุ $3{,}500$ ลูกบาศก์เซนติเมตร คิดเป็นกี่ลิตร?',
+          steps: [
+            '1) จากความสัมพันธ์ $1{,}000\\text{ ลบ.ซม.} = 1\\text{ ลิตร}$',
+            '2) นำปริมาตรมาหารด้วย $1{,}000$: $3{,}500 \\div 1{,}000 = 3.5$'
+          ],
+          ans: 'ตอบ 3.5 ลิตร (หรือ 3 ลิตร 500 มิลลิลิตร)'
+        },
+        {
+          tag: 'แปลง ลบ.ม. → ลิตร',
+          q: 'ถังเก็บน้ำฝนมีความจุ $4.2$ ลูกบาศก์เมตร จะเก็บน้ำได้ทั้งหมดกี่ลิตร?',
+          steps: [
+            '1) จากความสัมพันธ์ $1\\text{ ลบ.ม.} = 1{,}000\\text{ ลิตร}$',
+            '2) นำความจุมาคูณด้วย $1{,}000$: $4.2 \\times 1{,}000 = 4{,}200$'
+          ],
+          ans: 'ตอบ 4,200 ลิตร'
+        },
+        {
+          tag: 'ความจุกล่องนม',
+          q: 'กล่องนมทรงสี่เหลี่ยมมุมฉากวัดภายในได้กว้าง $8$ ซม. ยาว $10$ ซม. สูง $15$ ซม. กล่องนี้จุนมได้กี่ลิตร?',
+          steps: [
+            '1) หาความจุเป็น ลบ.ซม.: $8 \\times 10 \\times 15 = 1{,}200\\text{ ลบ.ซม.}$',
+            '2) แปลงเป็นลิตร: $1{,}200 \\div 1{,}000 = 1.2\\text{ ลิตร}$'
+          ],
+          ans: 'ตอบ 1.2 ลิตร'
+        },
+        {
+          tag: 'ปริมาตรน้ำในตู้ปลา',
+          q: 'ตู้ปลากว้าง $30$ ซม. ยาว $50$ ซม. เติมน้ำสูง $20$ ซม. ในตู้ปลามีน้ำกี่ลิตร?',
+          steps: [
+            '1) พื้นที่ฐานของตู้ปลา: $30 \\times 50 = 1{,}500\\text{ ตร.ซม.}$',
+            '2) ปริมาตรน้ำ: $1{,}500 \\times 20 = 30{,}000\\text{ ลบ.ซม.}$',
+            '3) แปลงเป็นลิตร: $30{,}000 \\div 1{,}000 = 30\\text{ ลิตร}$'
+          ],
+          ans: 'ตอบ 30 ลิตร'
+        },
+        {
+          tag: 'พื้นที่ฐาน × สูง',
+          q: 'ลังไม้ทรงสี่เหลี่ยมมุมฉากมีพื้นที่ฐาน $240$ ตร.ซม. และสูง $25$ ซม. ลังไม้มีความจุกี่ลิตร?',
+          steps: [
+            '1) ปริมาตร $= \\text{พื้นที่ฐาน} \\times \\text{สูง} = 240 \\times 25 = 6{,}000\\text{ ลบ.ซม.}$',
+            '2) แปลงเป็นลิตร: $6{,}000 \\div 1{,}000 = 6\\text{ ลิตร}$'
+          ],
+          ans: 'ตอบ 6 ลิตร'
+        },
+        {
+          tag: 'แปลง มล. → ลบ.ซม.',
+          q: 'น้ำส้มกล่องหนึ่งมีปริมาตร $250$ มิลลิลิตร หากซื้อ $4$ กล่อง จะมีน้ำส้มทั้งหมดกี่ลูกบาศก์เซนติเมตร และกี่ลิตร?',
+          steps: [
+            '1) ปริมาตรรวม: $250 \\times 4 = 1{,}000\\text{ มล.}$',
+            '2) เนื่องจาก $1\\text{ มล.} = 1\\text{ ลบ.ซม.}$ จึงเท่ากับ $1{,}000\\text{ ลบ.ซม.}$ หรือ $1\\text{ ลิตร}$'
+          ],
+          ans: 'ตอบ 1,000 ลบ.ซม. (หรือ 1 ลิตร)'
+        }
+      ];
+
+      function renderTrainer() {
+        var item = WORD_PROBLEMS[state.problemIdx % WORD_PROBLEMS.length];
+        $('trainerTag').textContent = item.tag;
+        $('trainerPrompt').innerHTML = item.q;
+        var solEl = $('trainerSolution');
+        solEl.innerHTML = item.steps.map(function (s) {
+          return '<div class="sol-step">' + s + '</div>';
+        }).join('') + '<div class="sol-ans">✅ ' + item.ans + '</div>';
+        solEl.classList.toggle('show', state.solutionShown);
+        $('revealBtn').textContent = state.solutionShown ? '🙈 ซ่อนเฉลย (Space)' : '💡 เฉลยวิธีทำ (Space)';
+        renderMath($('trainerPrompt'));
+        renderMath(solEl);
+      }
+
+      function toggleSolution() {
+        state.solutionShown = !state.solutionShown;
+        renderTrainer();
+      }
+
+      function nextProblem() {
+        var next = (state.problemIdx + 1) % WORD_PROBLEMS.length;
+        state.problemIdx = next;
+        state.solutionShown = false;
+        renderTrainer();
+        toast('เปลี่ยนโจทย์ข้อใหม่แล้ว!');
+      }
+
+      $('revealBtn').addEventListener('click', toggleSolution);
+      $('newProblemBtn').addEventListener('click', nextProblem);
+
+      // ---------- Step 3: 5-Question Interactive Quest ----------
+      var QUEST_QUESTIONS = [
+        {
+          type: 'ข้อ 1 · นับลูกบาศก์หน่วย',
+          stem: 'ทรงสี่เหลี่ยมมุมฉากที่สร้างจากลูกบาศก์หน่วยขนาดกว้าง $2$ หน่วย ยาว $4$ หน่วย สูง $3$ หน่วย มีปริมาตรกี่ลูกบาศก์หน่วย?',
+          options: ['18 ลูกบาศก์หน่วย', '20 ลูกบาศก์หน่วย', '24 ลูกบาศก์หน่วย', '32 ลูกบาศก์หน่วย'],
+          correct: 2,
+          explain: 'แต่ละชั้นมี $2 \\times 4 = 8$ ลูกบาศก์หน่วย มีทั้งหมด $3$ ชั้น ดังนั้นปริมาตร $= 8 \\times 3 = 24$ ลูกบาศก์หน่วย',
+          draw: function (el) {
+            buildIsometricSVG(el, 2, 4, 3, {
+              visibleLayers: 3,
+              showDims: true,
+              unitText: 'หน่วย',
+              vbW: 400,
+              vbH: 280
+            });
+          }
+        },
+        {
+          type: 'ข้อ 2 · ปริมาตรทรงสี่เหลี่ยมมุมฉาก',
+          stem: 'กล่องของขวัญทรงสี่เหลี่ยมมุมฉากกว้าง $5$ ซม. ยาว $8$ ซม. สูง $6$ ซม. มีปริมาตรเท่าไร?',
+          options: ['190 ลบ.ซม.', '240 ลบ.ซม.', '280 ลบ.ซม.', '320 ลบ.ซม.'],
+          correct: 1,
+          explain: 'ใช้สูตร $V = \\text{กว้าง} \\times \\text{ยาว} \\times \\text{สูง} = 5 \\times 8 \\times 6 = 40 \\times 6 = 240$ ลูกบาศก์เซนติเมตร',
+          draw: function (el) {
+            buildIsometricSVG(el, 3, 4, 3, {
+              visibleLayers: 3,
+              showDims: true,
+              vbW: 400,
+              vbH: 280,
+              uniformColor: { top: '#A5B4FC', left: '#4F46E5', right: '#6366F1', stroke: '#3730A3' },
+              customDimLabels: { w: 'กว้าง 5 ซม.', l: 'ยาว 8 ซม.', h: 'สูง 6 ซม.' }
+            });
+          }
+        },
+        {
+          type: 'ข้อ 3 · พื้นที่ฐาน × สูง',
+          stem: 'กระถางต้นไม้ทรงสี่เหลี่ยมมุมฉากมีพื้นที่ฐาน $45$ ตร.ซม. และสูง $12$ ซม. จะมีความจุเท่าไร?',
+          options: ['450 ลบ.ซม.', '520 ลบ.ซม.', '540 ลบ.ซม.', '600 ลบ.ซม.'],
+          correct: 2,
+          explain: 'ใช้สูตร $V = \\text{พื้นที่ฐาน} \\times \\text{สูง} = 45 \\times 12 = 540$ ลูกบาศก์เซนติเมตร',
+          draw: function (el) {
+            el.setAttribute('viewBox', '0 0 400 260');
+            el.innerHTML =
+              '<g>' +
+              '<polygon points="100,150 200,100 300,150 200,200" fill="#5EEAD4" stroke="#0F766E" stroke-width="2.5" />' +
+              '<polygon points="100,150 200,200 200,215 100,165" fill="#0D9488" stroke="#0F766E" stroke-width="2" />' +
+              '<polygon points="300,150 200,200 200,215 300,165" fill="#14B8A6" stroke="#0F766E" stroke-width="2" />' +
+              '<polygon points="100,60 200,10 300,60 200,110" fill="rgba(79,70,229,0.08)" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6,4" />' +
+              '<line x1="100" y1="60" x2="100" y2="150" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6,4" />' +
+              '<line x1="300" y1="60" x2="300" y2="150" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6,4" />' +
+              '<line x1="200" y1="110" x2="200" y2="200" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6,4" />' +
+              '<rect x="122" y="138" width="156" height="28" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />' +
+              '<text x="200" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">พื้นที่ฐาน 45 ตร.ซม.</text>' +
+              '<rect x="292" y="92" width="90" height="28" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />' +
+              '<text x="337" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">สูง 12 ซม.</text>' +
+              '</g>';
+          }
+        },
+        {
+          type: 'ข้อ 4 · แปลงหน่วยเป็นลิตร',
+          stem: 'ถังน้ำใบหนึ่งมีความจุ $4{,}500$ ลูกบาศก์เซนติเมตร คิดเป็นกี่ลิตร?',
+          options: ['0.45 ลิตร', '4.5 ลิตร', '45 ลิตร', '450 ลิตร'],
+          correct: 1,
+          explain: 'เพราะ $1\\text{ ลิตร} = 1{,}000\\text{ ลบ.ซม.}$ จึงได้ว่า $4{,}500 \\div 1{,}000 = 4.5$ ลิตร',
+          draw: function (el) {
+            el.setAttribute('viewBox', '0 0 400 260');
+            el.innerHTML =
+              '<g>' +
+              '<rect x="55" y="75" width="110" height="115" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3" />' +
+              '<rect x="61" y="112" width="98" height="72" rx="10" fill="#6366F1" opacity="0.85" />' +
+              '<text x="110" y="154" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">4,500</text>' +
+              '<text x="110" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#4F46E5">ลบ.ซม.</text>' +
+              '<text x="200" y="140" text-anchor="middle" font-size="30" font-weight="700" fill="#0D9488">&rarr;</text>' +
+              '<text x="200" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">÷ 1,000</text>' +
+              '<rect x="235" y="65" width="110" height="125" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="3" />' +
+              '<rect x="241" y="108" width="98" height="76" rx="10" fill="#14B8A6" opacity="0.88" />' +
+              '<text x="290" y="154" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">? ล.</text>' +
+              '<text x="290" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">ลิตร</text>' +
+              '</g>';
+          }
+        },
+        {
+          type: 'ข้อ 5 · โจทย์ปัญหาตู้ปลา',
+          stem: 'ตู้ปลาทรงสี่เหลี่ยมมุมฉากวัดภายในได้กว้าง $40$ ซม. ยาว $50$ ซม. เติมน้ำสูง $30$ ซม. มีน้ำในตู้ปลากี่ลิตร?',
+          options: ['6 ลิตร', '12 ลิตร', '60 ลิตร', '120 ลิตร'],
+          correct: 2,
+          explain: 'ปริมาตรน้ำ $= 40 \\times 50 \\times 30 = 60{,}000$ ลบ.ซม. แปลงเป็นลิตร: $60{,}000 \\div 1{,}000 = 60$ ลิตร',
+          draw: function (el) {
+            el.setAttribute('viewBox', '0 0 400 260');
+            el.innerHTML =
+              '<g>' +
+              '<rect x="75" y="55" width="230" height="145" rx="10" fill="#ECFEFF" stroke="#0284C7" stroke-width="3" />' +
+              '<rect x="78" y="95" width="224" height="102" rx="6" fill="#0EA5E9" opacity="0.45" />' +
+              '<path d="M78 95 Q115 86 150 95 T225 95 T302 95" fill="none" stroke="#0284C7" stroke-width="2.5" />' +
+              '<circle cx="135" cy="145" r="9" fill="#F59E0B" />' +
+              '<polygon points="126,145 114,137 114,153" fill="#F59E0B" />' +
+              '<circle cx="220" cy="162" r="7" fill="#F43F5E" />' +
+              '<polygon points="227,162 237,156 237,168" fill="#F43F5E" />' +
+              '<rect x="128" y="208" width="124" height="24" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />' +
+              '<text x="190" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">40 × 50 ซม.</text>' +
+              '<rect x="312" y="130" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />' +
+              '<text x="352" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">น้ำ 30 ซม.</text>' +
+              '</g>';
+          }
+        }
+      ];
+
+      function renderQuest() {
+        var score = state.answers.reduce(function (acc, ans, i) {
+          return acc + (ans === QUEST_QUESTIONS[i].correct ? 1 : 0);
+        }, 0);
+        $('questScoreBadge').textContent = 'คะแนน: ' + score + ' / 5';
+
+        // Progress dots
+        var prog = $('questProgress');
+        prog.innerHTML = '';
+        QUEST_QUESTIONS.forEach(function (q, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-dot';
+          btn.textContent = String(i + 1);
+          if (i === state.qIdx && !state.showSummary) btn.classList.add('current');
+          if (state.answers[i] !== null) {
+            btn.classList.add(state.answers[i] === q.correct ? 'correct' : 'wrong');
+          }
+          btn.addEventListener('click', function () {
+            state.showSummary = false;
+            state.qIdx = i;
+            renderQuest();
+          });
+          prog.appendChild(btn);
+        });
+
+        if (state.showSummary) {
+          $('questContent').style.display = 'none';
+          $('questSummary').style.display = 'block';
+          var trophy = score === 5 ? '🏆' : (score >= 3 ? '🎉' : '🧭');
+          var msg = score === 5
+            ? 'สุดยอดนักสำรวจ! ตอบถูกครบทั้ง 5 ข้อ!'
+            : (score >= 3 ? 'ยอดเยี่ยมมาก! ทบทวนข้อที่พลาดแล้วลองอีกรอบได้นะ' : 'ไม่เป็นไร! ลองกลับไปเล่นกล่อง 3 มิติแล้วมาลุยใหม่อีกครั้ง');
+          $('questSummary').innerHTML =
+            '<div class="trophy">' + trophy + '</div>' +
+            '<h3>สรุปภารกิจ: ' + score + ' / 5 คะแนน</h3>' +
+            '<p style="color:var(--text-soft); margin-bottom:1.1rem;">' + msg + '</p>' +
+            '<div class="btn-row" style="justify-content:center;">' +
+            '<button type="button" class="btn btn-primary" id="summaryRestartBtn">🔄 เล่นภารกิจใหม่อีกครั้ง</button>' +
+            '<button type="button" class="btn btn-teal" id="summaryLabBtn">🧊 กลับไปห้องทดลอง 3 มิติ</button>' +
+            '</div>';
+          $('summaryRestartBtn').addEventListener('click', resetQuest);
+          $('summaryLabBtn').addEventListener('click', function () { setStep(1); });
+          return;
+        }
+
+        $('questContent').style.display = 'block';
+        $('questSummary').style.display = 'none';
+
+        var q = QUEST_QUESTIONS[state.qIdx];
+        $('qTypeBadge').textContent = q.type;
+        $('qStem').innerHTML = q.stem;
+
+        // Visual SVG
+        var vis = $('qVisual');
+        vis.innerHTML = '<svg id="qSvg" role="img" aria-label="ภาพประกอบโจทย์"></svg>';
+        q.draw($('qSvg'));
+
+        // Options
+        var optBox = $('qOptions');
+        optBox.innerHTML = '';
+        var chosen = state.answers[state.qIdx];
+        var keys = ['ก', 'ข', 'ค', 'ง'];
+        q.options.forEach(function (optText, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn';
+          b.innerHTML = '<span class="opt-key">' + keys[idx] + '</span><span>' + optText + '</span>';
+          if (chosen !== null) {
+            b.disabled = true;
+            if (idx === q.correct) b.classList.add('is-correct');
+            else if (idx === chosen && chosen !== q.correct) b.classList.add('is-wrong');
+          } else {
+            b.addEventListener('click', function () { answerQuestion(idx); });
+          }
+          optBox.appendChild(b);
+        });
+
+        // Feedback
+        var fb = $('qFeedback');
+        var nextBtn = $('nextQBtn');
+        if (chosen !== null) {
+          var isOk = chosen === q.correct;
+          fb.className = 'feedback-box show ' + (isOk ? 'ok' : 'bad');
+          $('qFeedbackTitle').textContent = isOk ? '🎉 ถูกต้อง! +20 XP' : '💡 ยังไม่ถูก ลองดูวิธีคิดนะ';
+          $('qFeedbackBody').innerHTML = q.explain;
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.textContent = state.qIdx < QUEST_QUESTIONS.length - 1 ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน 🏆';
+        } else {
+          fb.className = 'feedback-box';
+          nextBtn.style.display = 'none';
+        }
+
+        renderMath($('questContent'));
+      }
+
+      function answerQuestion(optIdx) {
+        var i = state.qIdx;
+        if (state.answers[i] !== null) return;
+        state.answers[i] = optIdx;
+        var isOk = optIdx === QUEST_QUESTIONS[i].correct;
+        if (isOk) {
+          state.streak += 1;
+          var bonus = state.streak >= 3 ? 10 : 0;
+          if (!state.xpAwarded[i]) {
+            state.xp += 20 + bonus;
+            state.xpAwarded[i] = true;
+          }
+          updateHUD(true, true);
+          playChime(true);
+          toast(bonus ? 'ถูกต้อง! +' + (20 + bonus) + ' XP (โบนัสสตรีค!)' : 'ถูกต้อง! +20 XP');
+        } else {
+          state.streak = 0;
+          updateHUD(false, true);
+          playChime(false);
+        }
+        renderQuest();
+      }
+
+      function resetQuest() {
+        state.qIdx = 0;
+        state.answers = [null, null, null, null, null];
+        state.xpAwarded = [false, false, false, false, false];
+        state.showSummary = false;
+        renderQuest();
+        toast('เริ่มภารกิจ 5 ข้อใหม่แล้ว!');
+      }
+
+      $('nextQBtn').addEventListener('click', function () {
+        if (state.qIdx < QUEST_QUESTIONS.length - 1) {
+          state.qIdx += 1;
+        } else {
+          state.showSummary = true;
+        }
+        renderQuest();
+      });
+
+      $('restartQuestBtn').addEventListener('click', resetQuest);
+
+      // ---------- Keyboard Shortcuts (Space / R) ----------
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.step === 1) {
+            playLayerAnimation();
+          } else if (state.step === 2) {
+            toggleSolution();
+          } else if (state.step === 3 && state.answers[state.qIdx] !== null && !state.showSummary) {
+            $('nextQBtn').click();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            randomizeBox();
+          } else if (state.step === 2) {
+            nextProblem();
+          } else if (state.step === 3) {
+            resetQuest();
+          }
+        }
+      });
+
+      // ---------- Touch-Safe Pen Overlay ----------
+      var penCanvas = $('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penActive = false;
+      var drawing = false;
+      var penColor = '#F43F5E';
+      var strokes = [];
+      var currentStroke = null;
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStrokes();
+      }
+
+      function redrawStrokes() {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+        strokes.forEach(function (st) {
+          if (!st.pts.length) return;
+          penCtx.strokeStyle = st.color;
+          penCtx.beginPath();
+          penCtx.moveTo(st.pts[0].x, st.pts[0].y);
+          for (var i = 1; i < st.pts.length; i++) {
+            penCtx.lineTo(st.pts[i].x, st.pts[i].y);
+          }
+          penCtx.stroke();
+        });
+      }
+
+      function setPenActive(on) {
+        penActive = on;
+        penCanvas.classList.toggle('active', on);
+        $('penBar').classList.toggle('show', on);
+        $('penBtn').classList.toggle('active', on);
+        if (on) {
+          resizePenCanvas();
+          toast('เปิดโหมดปากกาแล้ว — วาดได้ทันที');
+        }
+      }
+
+      $('penBtn').addEventListener('click', function () { setPenActive(!penActive); });
+      $('penCloseBtn').addEventListener('click', function () { setPenActive(false); });
+      $('penUndoBtn').addEventListener('click', function () {
+        strokes.pop();
+        redrawStrokes();
+      });
+      $('penClearBtn').addEventListener('click', function () {
+        strokes = [];
+        redrawStrokes();
+      });
+
+      document.querySelectorAll('.color-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          document.querySelectorAll('.color-dot').forEach(function (d) { d.classList.remove('selected'); });
+          dot.classList.add('selected');
+          penColor = dot.getAttribute('data-color') || '#F43F5E';
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        drawing = true;
+        try { penCanvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        currentStroke = { color: penColor, pts: [{ x: e.clientX, y: e.clientY }] };
+        strokes.push(currentStroke);
+        redrawStrokes();
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !drawing || !currentStroke) return;
+        currentStroke.pts.push({ x: e.clientX, y: e.clientY });
+        redrawStrokes();
+      });
+
+      function endDraw() {
+        drawing = false;
+        currentStroke = null;
+      }
+      penCanvas.addEventListener('pointerup', endDraw);
+      penCanvas.addEventListener('pointercancel', endDraw);
+      window.addEventListener('resize', resizePenCanvas);
+
+      // ---------- Init ----------
+      function init() {
+        applyTheme();
+        applyFont();
+        updateHUD(false, false);
+        renderIsoScene();
+        updateConverter();
+        renderTrainer();
+        renderQuest();
+        resizePenCanvas();
+      }
+
+      window.addEventListener('load', function () {
+        renderMath(document.body);
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -55,6 +55,83 @@ const Catalog = (() => {
   for (const [grade,ids] of Object.entries(priorChapters)) {
     ids.forEach((id,i)=>chapterMap.set(id,{grade:Number(grade),term:2,course:grade==='5'?2:1,number:i+1}));
   }
+  // Primary codes are distinct from legacy numeric secondary grades.
+  const primary = {
+    "p1-01": ["p1", 1, 1, 1, "จำนวนนับ 1 ถึง 10 และ 0", "p1-01-numbers-0-to-10.html", "line", "เก็บดาวได้ 3 ดวง", "1 2 3"],
+    "p1-02": ["p1", 1, 1, 2, "การบวกผลบวกไม่เกิน 10", "p1-02-addition-within-10.html", "line", "เก็บดาวได้ 3 ดวง", "3 + 4"],
+    "p1-03": ["p1", 1, 1, 3, "การลบตัวตั้งไม่เกิน 10", "p1-03-subtraction-within-10.html", "line", "เก็บดาวได้ 3 ดวง", "8 − 3"],
+    "p1-04": ["p1", 1, 1, 4, "จำนวนนับ 11 ถึง 20", "p1-04-numbers-11-to-20.html", "line", "เก็บดาวได้ 3 ดวง", "10 + 6"],
+    "p1-05": ["p1", 1, 1, 5, "การบวก การลบไม่เกิน 20", "p1-05-add-sub-within-20.html", "line", "เก็บดาวได้ 3 ดวง", "9 + 8"],
+    "p1-06": ["p1", 1, 1, 6, "แผนภูมิรูปภาพ", "p1-06-pictogram.html", "bars", "เก็บดาวได้ 3 ดวง", "★★★"],
+    "p1-07": ["p1", 1, 1, 7, "การวัดน้ำหนัก", "p1-07-weight.html", "balance", "เก็บดาวได้ 3 ดวง", "1 kg"],
+    "p1-08": ["p1", 2, 1, 8, "การบอกตำแหน่งและอันดับที่", "p1-08-position-ordinal.html", "line", "เก็บดาวได้ 3 ดวง", "1 2 3"],
+    "p1-09": ["p1", 2, 1, 9, "รูปเรขาคณิต", "p1-09-geometry.html", "line", "เก็บดาวได้ 3 ดวง", "△ □ ○"],
+    "p1-10": ["p1", 2, 1, 10, "จำนวนนับ 21 ถึง 100", "p1-10-numbers-21-to-100.html", "line", "เก็บดาวได้ 3 ดวง", "50 + 4"],
+    "p1-11": ["p1", 2, 1, 11, "การวัดความยาว", "p1-11-length.html", "line", "เก็บดาวได้ 3 ดวง", "10 cm"],
+    "p1-12": ["p1", 2, 1, 12, "การบวกที่ผลบวกไม่เกิน 100", "p1-12-addition-within-100.html", "line", "เก็บดาวได้ 3 ดวง", "36 + 12"],
+    "p1-13": ["p1", 2, 1, 13, "การลบจำนวนที่ตัวตั้งไม่เกิน 100", "p1-13-subtraction-within-100.html", "line", "เก็บดาวได้ 3 ดวง", "79 − 25"],
+    "p1-14": ["p1", 2, 1, 14, "โจทย์ปัญหาการบวกและโจทย์ปัญหาการลบ", "p1-14-word-problems.html", "line", "เก็บดาวได้ 3 ดวง", "6 + ?"],
+    "p2-01": ["p2", 1, 1, 1, "จำนวนนับไม่เกิน 1,000 และ 0", "p2-01-numbers-1000.html", "line", "เก็บดาวได้ 3 ดวง", "100"],
+    "p2-02": ["p2", 1, 1, 2, "การบวกและการลบจำนวนนับไม่เกิน 1,000", "p2-02-add-sub-1000.html", "line", "เก็บดาวได้ 3 ดวง", "315 − 28"],
+    "p2-03": ["p2", 1, 1, 3, "การวัดความยาว", "p2-03-length.html", "line", "เก็บดาวได้ 3 ดวง", "1 m"],
+    "p2-04": ["p2", 1, 1, 4, "การวัดน้ำหนัก", "p2-04-weight.html", "balance", "เก็บดาวได้ 3 ดวง", "1 kg"],
+    "p2-05": ["p2", 1, 1, 5, "การคูณ", "p2-05-multiplication.html", "line", "เก็บดาวได้ 3 ดวง", "3 × 4"],
+    "p2-06": ["p2", 2, 1, 6, "การหาร", "p2-06-division.html", "line", "เก็บดาวได้ 3 ดวง", "12 ÷ 3"],
+    "p2-07": ["p2", 2, 1, 7, "เวลา", "p2-07-time.html", "circle", "เก็บดาวได้ 3 ดวง", "10:30"],
+    "p2-08": ["p2", 2, 1, 8, "การวัดปริมาตร", "p2-08-volume.html", "prism", "เก็บดาวได้ 3 ดวง", "1 L"],
+    "p2-09": ["p2", 2, 1, 9, "รูปเรขาคณิต", "p2-09-geometry.html", "line", "เก็บดาวได้ 3 ดวง", "△ □ ○"],
+    "p2-10": ["p2", 2, 1, 10, "การบวก ลบ คูณ หารระคน", "p2-10-mixed-operations.html", "line", "เก็บดาวได้ 3 ดวง", "2 × (3 + 4)"],
+    "p2-11": ["p2", 2, 1, 11, "แผนภูมิรูปภาพ", "p2-11-pictogram.html", "bars", "เก็บดาวได้ 3 ดวง", "★★★★"],
+    "p3-01": ["p3", 1, 1, 1, "จำนวนนับไม่เกิน 100,000", "p3-01-numbers-100000.html", "line", "เก็บดาวได้ 3 ดวง", "10,000"],
+    "p3-02": ["p3", 1, 1, 2, "การบวกและการลบจำนวนนับไม่เกิน 100,000", "p3-02-add-sub-100000.html", "line", "เก็บดาวได้ 3 ดวง", "42,000"],
+    "p3-03": ["p3", 1, 1, 3, "เวลา", "p3-03-time.html", "circle", "เก็บดาวได้ 3 ดวง", "09:30"],
+    "p3-04": ["p3", 1, 1, 4, "รูปเรขาคณิต", "p3-04-geometry.html", "line", "เก็บดาวได้ 3 ดวง", "◇"],
+    "p3-05": ["p3", 1, 1, 5, "แผนภูมิรูปภาพและตารางทางเดียว", "p3-05-pictogram-table.html", "bars", "เก็บดาวได้ 3 ดวง", "★★★"],
+    "p3-06": ["p3", 1, 1, 6, "เศษส่วน", "p3-06-fractions.html", "tiles", "เก็บดาวได้ 3 ดวง", "3/4"],
+    "p3-07": ["p3", 1, 1, 7, "การคูณ", "p3-07-multiplication.html", "line", "เก็บดาวได้ 3 ดวง", "13 × 3"],
+    "p3-08": ["p3", 2, 1, 8, "การหาร", "p3-08-division.html", "line", "เก็บดาวได้ 3 ดวง", "36 ÷ 4"],
+    "p3-09": ["p3", 2, 1, 9, "การวัดความยาว", "p3-09-length.html", "line", "เก็บดาวได้ 3 ดวง", "100 cm"],
+    "p3-10": ["p3", 2, 1, 10, "การวัดน้ำหนัก", "p3-10-weight.html", "balance", "เก็บดาวได้ 3 ดวง", "1,000 g"],
+    "p3-11": ["p3", 2, 1, 11, "การวัดปริมาตร", "p3-11-volume.html", "prism", "เก็บดาวได้ 3 ดวง", "1,000 ml"],
+    "p3-12": ["p3", 2, 1, 12, "เงินและบันทึกรายรับรายจ่าย", "p3-12-money.html", "line", "เก็บดาวได้ 3 ดวง", "฿ 50"],
+    "p3-13": ["p3", 2, 1, 13, "การบวก ลบ คูณ หารระคน", "p3-13-mixed-operations.html", "line", "เก็บดาวได้ 3 ดวง", "8 + 3 × 2"],
+    "p4-01": ["p4", 1, 1, 1, "จำนวนนับที่มากกว่า 100,000", "p4-01-numbers-over-100k.html", "line", "เก็บดาวได้ 3 ดวง", "100,000"],
+    "p4-02": ["p4", 1, 1, 2, "การบวกและการลบจำนวนนับที่มากกว่า 100,000", "p4-02-add-sub-over-100k.html", "line", "เก็บดาวได้ 3 ดวง", "250,000"],
+    "p4-03": ["p4", 1, 1, 3, "การคูณและการหาร", "p4-03-mul-div.html", "line", "เก็บดาวได้ 3 ดวง", "24 × 12"],
+    "p4-04": ["p4", 1, 1, 4, "การบวก ลบ คูณ หารจำนวนนับ", "p4-04-mixed-operations.html", "line", "เก็บดาวได้ 3 ดวง", "8 ÷ (2 + 2)"],
+    "p4-05": ["p4", 1, 1, 5, "เวลา", "p4-05-time.html", "circle", "เก็บดาวได้ 3 ดวง", "13:45"],
+    "p4-06": ["p4", 2, 1, 6, "เศษส่วน", "p4-06-fractions.html", "tiles", "เก็บดาวได้ 3 ดวง", "2/5 + 1/5"],
+    "p4-07": ["p4", 2, 1, 7, "ทศนิยม", "p4-07-decimals.html", "line", "เก็บดาวได้ 3 ดวง", "0.25"],
+    "p4-08": ["p4", 2, 1, 8, "มุม", "p4-08-angles.html", "rightAngle", "เก็บดาวได้ 3 ดวง", "90°"],
+    "p4-09": ["p4", 2, 1, 9, "รูปสี่เหลี่ยมมุมฉาก", "p4-09-rectangles.html", "tiles", "เก็บดาวได้ 3 ดวง", "4 × 6"],
+    "p4-10": ["p4", 2, 1, 10, "การนำเสนอข้อมูล", "p4-10-data-presentation.html", "bars", "เก็บดาวได้ 3 ดวง", "▂ ▅ ▇"],
+    "p5-01": ["p5", 1, 1, 1, "เศษส่วน", "p5-01-fractions.html", "tiles", "เก็บดาวได้ 3 ดวง", "1/2 + 1/4"],
+    "p5-02": ["p5", 1, 1, 2, "ทศนิยม", "p5-02-decimals.html", "line", "เก็บดาวได้ 3 ดวง", "1.5 × 3"],
+    "p5-03": ["p5", 1, 1, 3, "การนำเสนอข้อมูล", "p5-03-data-presentation.html", "bars", "เก็บดาวได้ 3 ดวง", "▂ ▅ ▇"],
+    "p5-04": ["p5", 2, 1, 4, "บัญญัติไตรยางศ์", "p5-04-rule-of-three.html", "line", "เก็บดาวได้ 3 ดวง", "2 : 5"],
+    "p5-05": ["p5", 2, 1, 5, "ร้อยละ", "p5-05-percentage.html", "line", "เก็บดาวได้ 3 ดวง", "25%"],
+    "p5-06": ["p5", 2, 1, 6, "เส้นขนาน", "p5-06-parallel-lines.html", "parallel", "เก็บดาวได้ 3 ดวง", "∥"],
+    "p5-07": ["p5", 2, 1, 7, "รูปสี่เหลี่ยม", "p5-07-quadrilaterals.html", "tiles", "เก็บดาวได้ 3 ดวง", "▱"],
+    "p5-08": ["p5", 2, 1, 8, "ปริมาตรและความจุของทรงสี่เหลี่ยมมุมฉาก", "p5-08-volume.html", "prism", "เก็บดาวได้ 3 ดวง", "3 × 4 × 5"],
+    "p6-01": ["p6", 1, 1, 1, "ห.ร.ม. และ ค.ร.น.", "p6-01-gcd-lcm.html", "line", "เก็บดาวได้ 3 ดวง", "12 • 18"],
+    "p6-02": ["p6", 1, 1, 2, "เศษส่วน", "p6-02-fractions.html", "tiles", "เก็บดาวได้ 3 ดวง", "1/2 ÷ 3"],
+    "p6-03": ["p6", 1, 1, 3, "ทศนิยม", "p6-03-decimals.html", "line", "เก็บดาวได้ 3 ดวง", "4 ÷ 0.5"],
+    "p6-04": ["p6", 1, 1, 4, "ร้อยละและอัตราส่วน", "p6-04-percentage-ratio.html", "line", "เก็บดาวได้ 3 ดวง", "3 : 4"],
+    "p6-05": ["p6", 1, 1, 5, "แบบรูป", "p6-05-patterns.html", "line", "เก็บดาวได้ 3 ดวง", "2 4 8 …"],
+    "p6-06": ["p6", 2, 1, 6, "รูปสามเหลี่ยม", "p6-06-triangles.html", "tri", "เก็บดาวได้ 3 ดวง", "△"],
+    "p6-07": ["p6", 2, 1, 7, "รูปหลายเหลี่ยม", "p6-07-polygons.html", "tiles", "เก็บดาวได้ 3 ดวง", "⬡"],
+    "p6-08": ["p6", 2, 1, 8, "วงกลม", "p6-08-circles.html", "circle", "เก็บดาวได้ 3 ดวง", "2πr"],
+    "p6-09": ["p6", 2, 1, 9, "รูปเรขาคณิตสามมิติ", "p6-09-3d-shapes.html", "prism", "เก็บดาวได้ 3 ดวง", "3D"],
+    "p6-10": ["p6", 2, 1, 10, "การนำเสนอข้อมูล", "p6-10-data-presentation.html", "bars", "เก็บดาวได้ 3 ดวง", "75%"]
+  };
+  for(const [id,[grade,term,course,number,,url]] of Object.entries(primary)){
+    chapterMap.set(id,{grade,term,course,number});
+    lessonLinks.add(url);
+  }
+  const grades=[0,'p1','p2','p3','p4','p5','p6',1,2,3,4,5,6];
+  const gradeName=g=>typeof g==='string'?'ป.'+g[1]:g?'ม.'+g:'รวมระดับ';
+  const gradeOptions=Object.fromEntries(grades.map(g=>[g,gradeName(g)]));
+  const parseGrade=value=>grades.find(g=>String(g)===String(value))||0;
   function chapter(s) {
     const entry=chapterMap.get(s.id);
     return entry && entry.grade===s.grade && entry.term===s.term && entry.course===s.course ? entry.number : 0;
@@ -74,7 +151,7 @@ const Catalog = (() => {
     }
     return result;
   }
-  const path = s => !s.grade ? 'รวมระดับ · คณิตศาสตร์มัธยม' : 'ม.'+s.grade+' · เทอม '+s.term+' · '+subject(s)+(chapter(s)?' · '+chapterLabel(s):'');
+  const path = s => !s.grade ? 'รวมระดับ · คณิตศาสตร์มัธยม' : gradeName(s.grade)+' · เทอม '+s.term+' · '+subject(s)+(chapter(s)?' · '+chapterLabel(s):'');
   const norm = s => s.normalize('NFC').toLowerCase().replace(/[.\s–-]/g,'');
   const validName = s => typeof s === 'string' && s.trim() && s.length <= 120;
   const validTags = s => s === undefined || typeof s === 'string' && s.length <= 250;
@@ -87,7 +164,7 @@ const Catalog = (() => {
     for (const s of sets) {
       if (tab && !s.resources.some(r=>kind(r)===tab)) continue;
       counts[0]++;
-      if (s.grade) counts[s.grade]++;
+      if (s.grade) counts[s.grade]=(counts[s.grade]||0)+1;
     }
     return counts;
   }
@@ -124,7 +201,7 @@ const Catalog = (() => {
       if (!s || typeof s.id !== 'string' || !/^[a-z0-9-]{1,70}$/.test(s.id) || ids.has(s.id))
         throw Error('รหัสชุดการเรียนรู้ไม่ถูกต้องหรือซ้ำกัน');
       ids.add(s.id);
-      if (!optionalText(s.description,160) || !validName(s.name) || !validTags(s.tags) || (!(s.grade===0 && s.term===0 && s.course===3) && (![1,2,3,4,5,6].includes(s.grade) ||
+      if (!optionalText(s.description,160) || !validName(s.name) || !validTags(s.tags) || (!(s.grade===0 && s.term===0 && s.course===3) && (!s.grade || !grades.includes(s.grade) ||
           ![1,2].includes(s.term) || ![1,2].includes(s.course))) || !Object.hasOwn(covers,s.cover))
         throw Error('ตรวจชื่อชุด ระดับชั้น เทอม วิชา และภาพปก');
       if (!Array.isArray(s.resources) || !s.resources.length) throw Error('เพิ่มอย่างน้อย 1 รายการ');
@@ -155,7 +232,7 @@ const Catalog = (() => {
         if (!tab) break;
       }
     }
-    if (order===1) results.sort((a,b)=>(a.s.grade||7)-(b.s.grade||7) || a.s.term-b.s.term || a.s.course-b.s.course);
+    if (order===1) results.sort((a,b)=>(grades.indexOf(a.s.grade)||13)-(grades.indexOf(b.s.grade)||13) || a.s.term-b.s.term || a.s.course-b.s.course);
     if (order===2) results.sort((a,b)=>(a.r||a.s).name.localeCompare((b.r||b.s).name,'th'));
     return results;
   }
@@ -167,5 +244,5 @@ const Catalog = (() => {
       throw Error('ชุดนี้มีการเปลี่ยนแปลงบนเว็บแล้ว กรุณาเปิดฉบับล่าสุดเพื่อตรวจทานอีกครั้ง');
     return sequence(validate([draft.item,...current.filter(s=>s.id!==draft.item.id)]));
   }
-  return {types,covers,lessons,kind,subject,path,chapterLabel,sequence,validate,validUrl,filter,combine,gradeCounts,destination,shareURL};
+  return {primary,grades,gradeName,gradeOptions,parseGrade,types,covers,lessons,kind,subject,path,chapterLabel,sequence,validate,validUrl,filter,combine,gradeCounts,destination,shareURL};
 })();

@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.4 บทที่ 3: การคูณและการหาร | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-accent: #E8EEF9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #DCE4F2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 0 rgba(15, 23, 42, 0.04);
+      --shadow-tactile: 0 4px 0 #CBD5E1;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFF1F2;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+
+      --radius: 1.25rem;
+      --radius-sm: 0.85rem;
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-accent: #111A2E;
+      --surface: #151E32;
+      --surface-soft: #1B2740;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #263554;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.45);
+      --shadow-tactile: 0 4px 0 #0A1020;
+
+      --indigo-soft: rgba(79, 70, 229, 0.2);
+      --teal-soft: rgba(13, 148, 136, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --coral-soft: rgba(244, 63, 94, 0.18);
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(13, 148, 136, 0.09), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Sticky Classroom Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="dark"] .topbar {
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, var(--indigo), var(--teal));
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .hud-pill.xp {
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    html[data-theme="dark"] .hud-pill.xp { color: #FCD34D; }
+    .hud-pill.streak {
+      color: var(--coral-dark);
+      background: var(--coral-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    html[data-theme="dark"] .hud-pill.streak { color: #FDA4AF; }
+    .hud-pill.rank {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border-color: rgba(79, 70, 229, 0.3);
+      font-size: 0.8rem;
+    }
+    html[data-theme="dark"] .hud-pill.rank { color: #A5B4FC; }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.8rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--indigo);
+      background: var(--surface-soft);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn.primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+    .btn.primary:hover { background: #4338CA; }
+    .btn.teal {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+    .btn.teal:hover { background: #0F766E; }
+    .btn.amber {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #0F172A;
+      box-shadow: 0 3px 0 var(--amber-dark);
+    }
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+    .btn.coral {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+    .btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 var(--indigo-dark);
+    }
+    .btn.sm {
+      padding: 0.34rem 0.68rem;
+      font-size: 0.82rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, #312E81 0%, #4F46E5 52%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.35rem, 2.7vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .shortcut-chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .kbd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    kbd {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 0.35rem;
+      padding: 0.08rem 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.78rem;
+    }
+
+    /* 3-Step Teaching Flow Tabs */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 720px) {
+      .step-nav { grid-template-columns: 1fr; }
+    }
+
+    .step-tab {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 0 var(--indigo);
+    }
+    .step-num {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 0.8rem;
+      background: var(--bg-accent);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+    .step-tab-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+    .step-tab-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toggle Pills */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-accent);
+      padding: 0.3rem;
+      border-radius: 0.9rem;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 0.68rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    .seg-btn.active.teal-text { color: var(--teal); }
+
+    /* Control Strip */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .num-input {
+      width: 6.2rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .op-symbol {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    /* Grids */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 1.1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Area Model Table */
+    .area-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0.45rem;
+    }
+    .area-table th {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0.45rem 0.5rem;
+      text-align: center;
+      border-radius: 0.65rem;
+      background: var(--bg-accent);
+    }
+    .area-table th.row-head {
+      min-width: 4.5rem;
+    }
+    .area-cell {
+      text-align: center;
+      padding: 0.75rem 0.5rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      transition: all 0.2s ease;
+    }
+    .area-cell.row-ones {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
+    .area-cell.row-tens {
+      background: var(--indigo-soft);
+      border-color: rgba(79, 70, 229, 0.35);
+    }
+    .area-cell.dim {
+      opacity: 0.35;
+      filter: grayscale(0.4);
+    }
+    .area-cell.highlight {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 3px var(--amber);
+    }
+    .area-expr {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .area-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.12rem;
+    }
+
+    /* Vertical Multiplication Display */
+    .vertical-math {
+      font-family: ui-monospace, SFMono-Regular, 'IBM Plex Sans Thai', monospace;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      display: inline-block;
+      min-width: 240px;
+      text-align: right;
+      line-height: 1.65;
+    }
+    .vm-line {
+      border-bottom: 3px solid var(--text);
+      margin: 0.25rem 0;
+    }
+    .vm-line.double {
+      border-bottom: 4px double var(--emerald-dark);
+    }
+    .vm-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.4rem;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .vm-row.active-ones { background: var(--teal-soft); color: var(--teal-dark); }
+    html[data-theme="dark"] .vm-row.active-ones { color: #5EEAD4; }
+    .vm-row.active-tens { background: var(--indigo-soft); color: var(--indigo); }
+    html[data-theme="dark"] .vm-row.active-tens { color: #A5B4FC; }
+    .vm-row.active-sum { background: var(--emerald-soft); color: var(--emerald-dark); }
+    html[data-theme="dark"] .vm-row.active-sum { color: #6EE7B7; }
+    .vm-row.hidden-step { opacity: 0.12; }
+    .vm-label {
+      font-size: 0.78rem;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    /* Mental Math Zero Shift */
+    .zero-shift-box {
+      background: var(--surface-soft);
+      border: 2px dashed var(--teal);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .digit-tiles {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0;
+    }
+    .digit-tile {
+      min-width: 2.8rem;
+      height: 3.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+    .digit-tile.zero {
+      background: var(--emerald);
+      box-shadow: 0 3px 0 var(--emerald-dark);
+      animation: popIn 0.25s ease;
+    }
+    .digit-tile.comma {
+      min-width: 0.7rem;
+      background: transparent;
+      color: var(--text-muted);
+      box-shadow: none;
+      padding: 0;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Long Division Grid */
+    .dms-cycle {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+    .dms-pill {
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg-accent);
+      color: var(--text-muted);
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .dms-pill.active-d { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo); transform: scale(1.04); }
+    .dms-pill.active-m { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber); transform: scale(1.04); }
+    .dms-pill.active-s { background: var(--coral-soft); color: var(--coral-dark); border-color: var(--coral); transform: scale(1.04); }
+    .dms-pill.active-b { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal); transform: scale(1.04); }
+
+    .ld-stage {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .ld-table {
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+      font-weight: 700;
+    }
+    .ld-table td {
+      width: 2.15rem;
+      height: 2.15rem;
+      text-align: center;
+      vertical-align: middle;
+      padding: 0 0.08rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .ld-table td.ld-divisor {
+      width: auto;
+      padding: 0 0.55rem 0 0.25rem;
+      border-right: 3px solid var(--text);
+      color: var(--indigo);
+      text-align: right;
+    }
+    .ld-table td.ld-dividend {
+      border-top: 3px solid var(--text);
+    }
+    .ld-table td.ld-quotient {
+      color: var(--emerald-dark);
+    }
+    html[data-theme="dark"] .ld-table td.ld-quotient { color: #6EE7B7; }
+    .ld-table td.ld-bar {
+      border-bottom: 2.5px solid var(--text);
+    }
+    .ld-table td.ld-minus {
+      color: var(--coral);
+      font-size: 1.1rem;
+    }
+    .ld-table td.hl-d { background: var(--indigo-soft); border-radius: 0.35rem; color: var(--indigo); }
+    .ld-table td.hl-m { background: var(--amber-soft); border-radius: 0.35rem; color: var(--amber-dark); }
+    .ld-table td.hl-s { background: var(--coral-soft); border-radius: 0.35rem; color: var(--coral-dark); }
+    .ld-table td.hl-b { background: var(--teal-soft); border-radius: 0.35rem; color: var(--teal-dark); }
+
+    .verify-box {
+      background: var(--emerald-soft);
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-top: 0.9rem;
+    }
+    .narration-box {
+      background: var(--surface-soft);
+      border-left: 5px solid var(--indigo);
+      border-radius: 0 0.85rem 0.85rem 0;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.96rem;
+    }
+
+    /* Step 2: Missing Value */
+    .mystery-stage {
+      text-align: center;
+      padding: 1.6rem 1.2rem;
+      background: linear-gradient(180deg, var(--surface-soft), var(--surface));
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .mystery-eq {
+      font-size: clamp(1.6rem, 3.8vw, 2.55rem);
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0.65rem 0 1rem;
+      line-height: 1.4;
+    }
+    .mystery-word {
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      font-weight: 600;
+      max-width: 720px;
+      margin: 0.5rem auto 1rem;
+      color: var(--text);
+    }
+    .answer-reveal {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald);
+      text-align: left;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .answer-reveal.hidden { display: none; }
+
+    /* Step 3: Quest Quiz */
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .progress-track {
+      flex: 1;
+      height: 0.7rem;
+      background: var(--bg-accent);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--teal), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .quiz-q-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .quiz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 0.65rem;
+    }
+    .quiz-question {
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 3px 0 var(--border);
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      box-shadow: 0 3px 0 var(--emerald);
+    }
+    html[data-theme="dark"] .opt-btn.correct { color: #6EE7B7; }
+    .opt-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+      box-shadow: 0 3px 0 var(--coral);
+    }
+    html[data-theme="dark"] .opt-btn.wrong { color: #FDA4AF; }
+    .opt-key {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 0.55rem;
+      background: var(--bg-accent);
+      color: var(--indigo);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-explain {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+    .quiz-explain.good { border-color: var(--emerald); background: var(--emerald-soft); }
+    .quiz-explain.bad { border-color: var(--coral); background: var(--coral-soft); }
+
+    /* Info Chips & Helper Text */
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .est-card {
+      background: var(--amber-soft);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+    }
+    .muted { color: var(--text-muted); }
+
+    /* Touch-Safe Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .pen-dock {
+      position: fixed;
+      bottom: 1.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--surface);
+      border: 2px solid var(--indigo);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pen-dock.visible { display: flex; }
+    .color-dot {
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.selected {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 4.6rem;
+      right: 1rem;
+      z-index: 90;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.65rem 1rem;
+      border-radius: 0.85rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Summary Card */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 600px) {
+      .summary-stats { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+    .hidden { display: none !important; }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p4">‹ กลับคลังสื่อ</a>
+    <span>ป.4 · บท 3</span>
+    <a href="missions.html?activity=403">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <span class="brand-badge">🧭 KRU DO MATH · Explorer Quest</span>
+        <div class="hud-pills" aria-label="ความคืบหน้า">
+          <span class="hud-pill xp" title="คะแนนประสบการณ์">⚡ <span id="xpValue">0</span> XP</span>
+          <span class="hud-pill streak" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakValue">0</span></span>
+          <span class="hud-pill rank" id="rankBadge">นักสำรวจฝึกหัด</span>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn sm" id="fontBtn" title="ขยายขนาดตัวอักษรสำหรับจอทีวี">A+</button>
+        <button type="button" class="btn sm" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" class="btn sm" id="penToggleBtn" title="เปิดปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn sm" id="fullscreenBtn" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">📘 คณิตศาสตร์ ป.4 เล่ม 1 · บทที่ 3 (สสวท. พ.ศ. 2560)</div>
+        <h1>การคูณและการหาร</h1>
+        <p>สำรวจวิธีคูณหลายหลัก ตั้งหารยาวทีละขั้น หาตัวไม่ทราบค่า และพิชิตภารกิจ 5 ข้อ</p>
+      </div>
+      <div class="shortcut-chips">
+        <span class="kbd-chip"><kbd>Space</kbd> ขั้นถัดไป / เฉลย</span>
+        <span class="kbd-chip"><kbd>R</kbd> สุ่มโจทย์ใหม่</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-tab-title">ห้องทดลองคูณ &amp; หารยาว</div>
+          <div class="step-tab-sub">Area Model · Partial Products · DMS</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-tab-title">หาตัวไม่ทราบค่า &amp; โจทย์ปัญหา</div>
+          <div class="step-tab-sub">ความสัมพันธ์ □ × a = b และ □ ÷ a = b</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-tab-title">ภารกิจ 5 ข้อ</div>
+          <div class="step-tab-sub">เก็บ ⚡ XP และ 🔥 Streak พร้อมเฉลย</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- STEP 1: MUL / DIV LAB -->
+    <section id="step1" class="step-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="segmented" role="tablist" aria-label="เลือกห้องทดลอง">
+            <button type="button" class="seg-btn active" id="modeMulBtn">✖️ ห้องทดลองการคูณ</button>
+            <button type="button" class="seg-btn teal-text" id="modeDivBtn">➗ ห้องทดลองหารยาว</button>
+          </div>
+          <div id="mulSubToggle" class="segmented">
+            <button type="button" class="seg-btn active" id="mulMultiBtn">คูณหลายหลัก (3×2)</button>
+            <button type="button" class="seg-btn" id="mulMentalBtn">คิดในใจ ×10, ×100, ×1,000</button>
+          </div>
+          <div id="divSubToggle" class="segmented hidden">
+            <button type="button" class="seg-btn active teal-text" id="div1DigitBtn">ตัวหาร 1 หลัก</button>
+            <button type="button" class="seg-btn teal-text" id="div2DigitBtn">ตัวหาร 2 หลัก</button>
+          </div>
+        </div>
+
+        <!-- MUL MULTI-DIGIT LAB -->
+        <div id="mulMultiView">
+          <div class="control-bar">
+            <label for="mulA"><strong>ตัวตั้ง (3 หลัก):</strong></label>
+            <input type="number" id="mulA" class="num-input" min="100" max="999" value="234">
+            <span class="op-symbol">×</span>
+            <label for="mulB"><strong>ตัวคูณ (2 หลัก):</strong></label>
+            <input type="number" id="mulB" class="num-input" min="10" max="99" value="25">
+            <button type="button" class="btn primary sm" id="mulApplyBtn">แสดงวิธีทำ</button>
+            <button type="button" class="btn sm" id="mulRandomBtn">🎲 สุ่ม (R)</button>
+          </div>
+
+          <div class="preset-row">
+            <span class="muted" style="font-size:0.85rem;font-weight:600;">ตัวอย่างแนะนำ:</span>
+            <button type="button" class="btn sm" data-mula="234" data-mulb="25">234 × 25</button>
+            <button type="button" class="btn sm" data-mula="312" data-mulb="43">312 × 43</button>
+            <button type="button" class="btn sm" data-mula="408" data-mulb="36">408 × 36</button>
+            <button type="button" class="btn sm" data-mula="526" data-mulb="19">526 × 19</button>
+          </div>
+
+          <div class="narration-box" id="mulNarration"></div>
+
+          <div class="control-bar" style="justify-content:space-between;">
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="mulResetBtn">↺ เริ่มใหม่</button>
+              <button type="button" class="btn sm" id="mulPrevBtn">← ย้อนกลับ</button>
+              <button type="button" class="btn primary sm" id="mulNextBtn">ขั้นถัดไป (Space) →</button>
+              <button type="button" class="btn teal sm" id="mulAllBtn">แสดงทั้งหมด</button>
+            </div>
+            <span class="muted" style="font-size:0.86rem;font-weight:700;" id="mulStepCounter">ขั้นที่ 1 / 4</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.65rem;">🧩 โมเดลพื้นที่ (Area Model)</h3>
+              <div id="areaModelContainer" style="overflow-x:auto;"></div>
+              <div class="est-card" id="mulEstBox"></div>
+            </div>
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.65rem;">📝 แสดงวิธีคูณแนวตั้ง (Partial Products)</h3>
+              <div id="verticalMulContainer" style="text-align:center;"></div>
+              <div id="mulMathSummary" style="margin-top:0.85rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MUL MENTAL MATH LAB -->
+        <div id="mulMentalView" class="hidden">
+          <div class="control-bar">
+            <label for="mentalBase"><strong>จำนวนตั้งต้น:</strong></label>
+            <input type="number" id="mentalBase" class="num-input" min="1" max="9999" value="47">
+            <span class="op-symbol">×</span>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="mentalFactors">
+              <button type="button" class="btn sm active" data-factor="10">10</button>
+              <button type="button" class="btn sm" data-factor="100">100</button>
+              <button type="button" class="btn sm" data-factor="1000">1,000</button>
+              <button type="button" class="btn sm" data-factor="20">20</button>
+              <button type="button" class="btn sm" data-factor="300">300</button>
+              <button type="button" class="btn sm" data-factor="4000">4,000</button>
+            </div>
+            <button type="button" class="btn sm" id="mentalRandomBtn">🎲 สุ่ม (R)</button>
+          </div>
+          <div class="zero-shift-box" id="mentalOutput"></div>
+        </div>
+
+        <!-- LONG DIVISION LAB -->
+        <div id="divLabView" class="hidden">
+          <div class="control-bar">
+            <label for="divDividend"><strong>ตัวตั้ง:</strong></label>
+            <input type="number" id="divDividend" class="num-input" min="10" max="9999" value="845">
+            <span class="op-symbol">÷</span>
+            <label for="divDivisor"><strong>ตัวหาร:</strong></label>
+            <input type="number" id="divDivisor" class="num-input" min="2" max="99" value="6">
+            <button type="button" class="btn teal sm" id="divApplyBtn">ตั้งหารยาว</button>
+            <button type="button" class="btn sm" id="divRandomBtn">🎲 สุ่ม (R)</button>
+          </div>
+
+          <div class="preset-row" id="divPresets"></div>
+
+          <div class="dms-cycle" aria-label="วงจรหารยาว">
+            <span class="dms-pill" id="dmsD">1. หาร (Divide)</span>
+            <span class="dms-pill" id="dmsM">2. คูณ (Multiply)</span>
+            <span class="dms-pill" id="dmsS">3. ลบ (Subtract)</span>
+            <span class="dms-pill" id="dmsB">4. ดึงลงมา (Bring Down)</span>
+          </div>
+
+          <div class="narration-box" id="divNarration" style="border-left-color:var(--teal);"></div>
+
+          <div class="control-bar" style="justify-content:space-between;">
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="divResetBtn">↺ เริ่มใหม่</button>
+              <button type="button" class="btn sm" id="divPrevBtn">← ย้อนกลับ</button>
+              <button type="button" class="btn teal sm" id="divNextBtn">ขั้นถัดไป (Space) →</button>
+              <button type="button" class="btn primary sm" id="divAllBtn">แสดงทั้งหมด</button>
+            </div>
+            <span class="muted" style="font-size:0.86rem;font-weight:700;" id="divStepCounter">ขั้นที่ 1 / 1</span>
+          </div>
+
+          <div class="ld-stage" id="ldStage"></div>
+          <div class="verify-box" id="divVerifyBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: MISSING VALUE & WORD PROBLEMS -->
+    <section id="step2" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="segmented">
+            <button type="button" class="seg-btn active" id="mvMulBtn">□ × a = b</button>
+            <button type="button" class="seg-btn" id="mvDivBtn">□ ÷ a = b</button>
+            <button type="button" class="seg-btn" id="mvWordBtn">📝 โจทย์ปัญหา</button>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn amber sm" id="mvRevealBtn">👁️ เฉลย / ซ่อน (Space)</button>
+            <button type="button" class="btn sm" id="mvRandomBtn">🎲 สุ่มข้อใหม่ (R)</button>
+          </div>
+        </div>
+
+        <div class="mystery-stage">
+          <span class="quiz-badge" id="mvBadge">หาตัวไม่ทราบค่า · การคูณ</span>
+          <div id="mvPrompt"></div>
+
+          <div style="display:flex;justify-content:center;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:1rem 0 0.5rem;">
+            <label for="mvGuessInput" class="muted" style="font-weight:600;">ลองตอบก่อนเฉลย:</label>
+            <input type="number" id="mvGuessInput" class="num-input" placeholder="คำตอบ">
+            <button type="button" class="btn primary sm" id="mvCheckBtn">ตรวจคำตอบ</button>
+          </div>
+          <div id="mvCheckMsg" style="font-weight:700;min-height:1.4rem;margin-top:0.25rem;"></div>
+
+          <div id="mvVisualBar" style="margin-top:1rem;"></div>
+
+          <div id="mvAnswerBox" class="answer-reveal hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 5-QUESTION QUEST -->
+    <section id="step3" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ภารกิจ 5 ข้อ: นักสำรวจการคูณและการหาร</h2>
+          <button type="button" class="btn sm" id="quizNewBtn">🔄 สร้างชุดภารกิจใหม่ (R)</button>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <strong id="quizProgressLabel" style="white-space:nowrap;">ข้อที่ 1 / 5</strong>
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressFill" style="width:20%;"></div>
+          </div>
+          <span class="hud-pill xp" style="font-size:0.8rem;">ภารกิจนี้ +<span id="quizXpEarned">0</span> XP</span>
+        </div>
+
+        <div id="quizActiveArea">
+          <div class="quiz-q-card">
+            <span class="quiz-badge" id="quizSkillBadge">ทักษะ</span>
+            <p class="quiz-question" id="quizQuestionText"></p>
+            <div class="options-grid" id="quizOptions"></div>
+            <div class="quiz-explain hidden" id="quizExplain"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+            <button type="button" class="btn primary hidden" id="quizNextBtn">ข้อถัดไป (Space) →</button>
+          </div>
+        </div>
+
+        <div id="quizSummaryArea" class="hidden" style="text-align:center;padding:1.2rem 0.5rem;">
+          <div style="font-size:3rem;">🎉</div>
+          <h3 style="margin:0.25rem 0;font-size:1.5rem;" id="summaryHeadline">ยอดเยี่ยมมาก นักสำรวจ!</h3>
+          <p class="muted" style="margin:0 0 0.9rem;" id="summarySub">คุณพิชิตภารกิจบทที่ 3 การคูณและการหารเรียบร้อยแล้ว</p>
+          <div class="summary-stats">
+            <div class="stat-box">
+              <div class="muted" style="font-size:0.85rem;font-weight:600;">คะแนนที่ได้</div>
+              <div class="stat-num" id="sumScore">0 / 5</div>
+            </div>
+            <div class="stat-box">
+              <div class="muted" style="font-size:0.85rem;font-weight:600;">XP รอบนี้</div>
+              <div class="stat-num" style="color:var(--amber-dark);" id="sumXp">+0</div>
+            </div>
+            <div class="stat-box">
+              <div class="muted" style="font-size:0.85rem;font-weight:600;">Streak สูงสุด</div>
+              <div class="stat-num" style="color:var(--coral);" id="sumStreak">0</div>
+            </div>
+          </div>
+          <button type="button" class="btn emerald" id="quizRetryBtn">🚀 ลุยภารกิจชุดใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-dock" id="penDock" aria-label="เครื่องมือปากกา">
+    <button type="button" class="color-dot selected" data-color="#F43F5E" style="background:#F43F5E;" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#4F46E5" style="background:#4F46E5;" title="สีน้ำเงินม่วง"></button>
+    <button type="button" class="color-dot" data-color="#10B981" style="background:#10B981;" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลืองส้ม"></button>
+    <button type="button" class="btn sm" id="penUndoBtn">↶ ย้อน</button>
+    <button type="button" class="btn sm" id="penClearBtn">🗑️ ล้าง</button>
+    <button type="button" class="btn coral sm" id="penCloseBtn">ปิด</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe Storage & Utilities ----------
+      const STORAGE_KEY = 'kru_do_math_p4_03_state_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* sandbox safe */ }
+        return { xp: 0, streak: 0, theme: 'light', fontStep: 0 };
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            xp: state.xp,
+            streak: state.streak,
+            theme: state.theme,
+            fontStep: state.fontStep
+          }));
+        } catch (e) { /* sandbox safe */ }
+      }
+
+      const saved = loadState();
+      const state = {
+        xp: Number(saved.xp) || 0,
+        streak: Number(saved.streak) || 0,
+        theme: saved.theme === 'dark' ? 'dark' : 'light',
+        fontStep: Number(saved.fontStep) || 0,
+        currentStep: 1,
+        labMode: 'mul', // 'mul' | 'div'
+        mulSub: 'multi', // 'multi' | 'mental'
+        divDigits: 1,
+        // Mul multi-digit
+        mulA: 234,
+        mulB: 25,
+        mulStep: 0,
+        mulMaxStep: 3,
+        // Mental math
+        mentalBase: 47,
+        mentalFactor: 10,
+        // Long division
+        divDividend: 845,
+        divDivisor: 6,
+        divSteps: [],
+        divIdx: 0,
+        // Step 2 Missing Value
+        mvType: 'mul', // 'mul' | 'div' | 'word'
+        mvProblem: null,
+        mvRevealed: false,
+        mvRewarded: false,
+        // Step 3 Quiz
+        quiz: [],
+        quizIndex: 0,
+        quizAnswered: false,
+        quizScore: 0,
+        quizXp: 0,
+        quizMaxStreak: 0
+      };
+
+      const FONT_SCALES = [1, 1.12, 1.24];
+
+      function fmt(n) {
+        return Number(n).toLocaleString('en-US');
+      }
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      // Web Audio feedback (gentle, optional)
+      let audioCtx = null;
+      function playTone(type) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'good') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.12);
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+          } else {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.24);
+          }
+        } catch (e) { /* ignore if blocked */ }
+      }
+
+      function renderMath(el) {
+        if (!el) return;
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) { /* ignore */ }
+        }
+      }
+
+      function getRank(xp) {
+        if (xp >= 250) return '🏅 ปรมาจารย์คณิตฯ';
+        if (xp >= 120) return '🧭 ผู้เชี่ยวชาญการคำนวณ';
+        if (xp >= 50) return '⭐ นักคิดจอมพลัง';
+        return '🌱 นักสำรวจฝึกหัด';
+      }
+
+      function updateHUD() {
+        document.getElementById('xpValue').textContent = fmt(state.xp);
+        document.getElementById('streakValue').textContent = fmt(state.streak);
+        document.getElementById('rankBadge').textContent = getRank(state.xp);
+        saveState();
+      }
+
+      function addXP(amount, reason) {
+        state.xp += amount;
+        updateHUD();
+        if (reason) showToast(`⚡ +${amount} XP · ${reason}`);
+      }
+
+      // ---------- Theme, Font Scale & Fullscreen ----------
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+      function applyFont() {
+        const s = FONT_SCALES[state.fontStep % FONT_SCALES.length];
+        document.documentElement.style.setProperty('--font-scale', String(s));
+        document.getElementById('fontBtn').textContent = state.fontStep === 0 ? 'A+' : state.fontStep === 1 ? 'A++' : 'A';
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+      document.getElementById('fontBtn').addEventListener('click', () => {
+        state.fontStep = (state.fontStep + 1) % FONT_SCALES.length;
+        applyFont();
+        saveState();
+      });
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => showToast('เบราว์เซอร์นี้ไม่อนุญาตโหมดเต็มจอ'));
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (e) {
+          showToast('ไม่สามารถเปิดโหมดเต็มจอในหน้าต่างนี้ได้');
+        }
+      });
+
+      // ---------- Touch-Safe Pen Overlay ----------
+      const penCanvas = document.getElementById('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+      const penDock = document.getElementById('penDock');
+      let penActive = false;
+      let drawing = false;
+      let penColor = '#F43F5E';
+      let strokes = [];
+      let currentStroke = null;
+
+      function resizePenCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCanvas.style.width = window.innerWidth + 'px';
+        penCanvas.style.height = window.innerHeight + 'px';
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStrokes();
+      }
+      function redrawStrokes() {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+        for (const s of strokes) {
+          if (s.points.length < 2) continue;
+          penCtx.strokeStyle = s.color;
+          penCtx.beginPath();
+          penCtx.moveTo(s.points[0].x, s.points[0].y);
+          for (let i = 1; i < s.points.length; i++) {
+            penCtx.lineTo(s.points[i].x, s.points[i].y);
+          }
+          penCtx.stroke();
+        }
+      }
+      function setPenActive(on) {
+        penActive = on;
+        penCanvas.classList.toggle('active', on);
+        penDock.classList.toggle('visible', on);
+        document.getElementById('penToggleBtn').classList.toggle('active', on);
+      }
+
+      penCanvas.addEventListener('pointerdown', (e) => {
+        if (!penActive) return;
+        drawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        currentStroke = { color: penColor, points: [{ x: e.clientX, y: e.clientY }] };
+        strokes.push(currentStroke);
+      });
+      penCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing || !currentStroke) return;
+        currentStroke.points.push({ x: e.clientX, y: e.clientY });
+        redrawStrokes();
+      });
+      penCanvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+      penCanvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+
+      document.getElementById('penToggleBtn').addEventListener('click', () => setPenActive(!penActive));
+      document.getElementById('penCloseBtn').addEventListener('click', () => setPenActive(false));
+      document.getElementById('penUndoBtn').addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+      document.getElementById('penClearBtn').addEventListener('click', () => { strokes = []; redrawStrokes(); });
+      document.querySelectorAll('.color-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+          dot.classList.add('selected');
+          penColor = dot.dataset.color;
+        });
+      });
+      window.addEventListener('resize', resizePenCanvas);
+
+      // ---------- 3-Step Navigation ----------
+      function switchStep(step) {
+        state.currentStep = step;
+        [1, 2, 3].forEach(n => {
+          document.getElementById('tabStep' + n).classList.toggle('active', n === step);
+          document.getElementById('step' + n).classList.toggle('active', n === step);
+        });
+        if (step === 2 && !state.mvProblem) generateMissingProblem();
+        if (step === 3 && state.quiz.length === 0) initQuiz();
+        renderMath(document.getElementById('step' + step));
+      }
+      document.querySelectorAll('.step-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchStep(Number(btn.dataset.step)));
+      });
+
+      // ---------- STEP 1: MUL / DIV LAB ----------
+      function setLabMode(mode) {
+        state.labMode = mode;
+        document.getElementById('modeMulBtn').classList.toggle('active', mode === 'mul');
+        document.getElementById('modeDivBtn').classList.toggle('active', mode === 'div');
+        document.getElementById('mulSubToggle').classList.toggle('hidden', mode !== 'mul');
+        document.getElementById('divSubToggle').classList.toggle('hidden', mode !== 'div');
+        if (mode === 'mul') {
+          document.getElementById('divLabView').classList.add('hidden');
+          setMulSub(state.mulSub);
+        } else {
+          document.getElementById('mulMultiView').classList.add('hidden');
+          document.getElementById('mulMentalView').classList.add('hidden');
+          document.getElementById('divLabView').classList.remove('hidden');
+          renderDivPresets();
+          buildLongDivision();
+        }
+      }
+      function setMulSub(sub) {
+        state.mulSub = sub;
+        document.getElementById('mulMultiBtn').classList.toggle('active', sub === 'multi');
+        document.getElementById('mulMentalBtn').classList.toggle('active', sub === 'mental');
+        document.getElementById('mulMultiView').classList.toggle('hidden', sub !== 'multi');
+        document.getElementById('mulMentalView').classList.toggle('hidden', sub !== 'mental');
+        if (sub === 'multi') renderMulMulti();
+        else renderMentalMath();
+      }
+
+      document.getElementById('modeMulBtn').addEventListener('click', () => setLabMode('mul'));
+      document.getElementById('modeDivBtn').addEventListener('click', () => setLabMode('div'));
+      document.getElementById('mulMultiBtn').addEventListener('click', () => setMulSub('multi'));
+      document.getElementById('mulMentalBtn').addEventListener('click', () => setMulSub('mental'));
+
+      // --- Multiplication Multi-digit ---
+      function renderMulMulti() {
+        const a = Math.max(100, Math.min(999, Math.floor(state.mulA) || 234));
+        const b = Math.max(10, Math.min(99, Math.floor(state.mulB) || 25));
+        state.mulA = a;
+        state.mulB = b;
+        document.getElementById('mulA').value = a;
+        document.getElementById('mulB').value = b;
+
+        const aH = Math.floor(a / 100) * 100;
+        const aT = Math.floor((a % 100) / 10) * 10;
+        const aO = a % 10;
+        const bT = Math.floor(b / 10) * 10;
+        const bO = b % 10;
+
+        const p1 = a * bO;
+        const p2 = a * bT;
+        const total = a * b;
+        const step = state.mulStep;
+
+        const narrations = [
+          `<strong>ขั้นที่ 1 — ตั้งโจทย์และแยกค่าประจำหลัก:</strong> แยก ${fmt(a)} = ${fmt(aH)} + ${fmt(aT)} + ${fmt(aO)} และแยก ${fmt(b)} = ${fmt(bT)} + ${fmt(bO)}`,
+          `<strong>ขั้นที่ 2 — คูณด้วยหลักหน่วย (${fmt(bO)}):</strong> หาผลคูณย่อยแถวแรก $${fmt(a)} \\times ${fmt(bO)} = ${fmt(p1)}$`,
+          `<strong>ขั้นที่ 3 — คูณด้วยหลักสิบ (${fmt(bT)}):</strong> หาผลคูณย่อยแถวที่สอง $${fmt(a)} \\times ${fmt(bT)} = ${fmt(p2)}$ (เติม 0 ไว้ที่หลักหน่วยก่อน!)`,
+          `<strong>ขั้นที่ 4 — รวมผลคูณย่อยทั้งหมด:</strong> $${fmt(p1)} + ${fmt(p2)} = ${fmt(total)}$`
+        ];
+        const narrEl = document.getElementById('mulNarration');
+        narrEl.innerHTML = narrations[step];
+        document.getElementById('mulStepCounter').textContent = `ขั้นที่ ${step + 1} / 4`;
+
+        // Area model
+        const cellClassOnes = step === 1 ? 'area-cell row-ones highlight' : (step >= 1 ? 'area-cell row-ones' : 'area-cell row-ones dim');
+        const cellClassTens = step === 2 ? 'area-cell row-tens highlight' : (step >= 2 ? 'area-cell row-tens' : 'area-cell row-tens dim');
+        document.getElementById('areaModelContainer').innerHTML = `
+          <table class="area-table" aria-label="โมเดลพื้นที่การคูณ">
+            <thead>
+              <tr>
+                <th class="row-head">×</th>
+                <th>${fmt(aH)}</th>
+                <th>${fmt(aT)}</th>
+                <th>${fmt(aO)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="row-head" style="color:var(--indigo);">${fmt(bT)}</th>
+                <td class="${cellClassTens}">
+                  <div class="area-expr">${fmt(aH)} × ${fmt(bT)}</div>
+                  <div class="area-val">${step >= 2 ? fmt(aH * bT) : '?'}</div>
+                </td>
+                <td class="${cellClassTens}">
+                  <div class="area-expr">${fmt(aT)} × ${fmt(bT)}</div>
+                  <div class="area-val">${step >= 2 ? fmt(aT * bT) : '?'}</div>
+                </td>
+                <td class="${cellClassTens}">
+                  <div class="area-expr">${fmt(aO)} × ${fmt(bT)}</div>
+                  <div class="area-val">${step >= 2 ? fmt(aO * bT) : '?'}</div>
+                </td>
+              </tr>
+              <tr>
+                <th class="row-head" style="color:var(--teal);">${fmt(bO)}</th>
+                <td class="${cellClassOnes}">
+                  <div class="area-expr">${fmt(aH)} × ${fmt(bO)}</div>
+                  <div class="area-val">${step >= 1 ? fmt(aH * bO) : '?'}</div>
+                </td>
+                <td class="${cellClassOnes}">
+                  <div class="area-expr">${fmt(aT)} × ${fmt(bO)}</div>
+                  <div class="area-val">${step >= 1 ? fmt(aT * bO) : '?'}</div>
+                </td>
+                <td class="${cellClassOnes}">
+                  <div class="area-expr">${fmt(aO)} × ${fmt(bO)}</div>
+                  <div class="area-val">${step >= 1 ? fmt(aO * bO) : '?'}</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+
+        // Estimation box
+        const estA = Math.round(a / 100) * 100;
+        const estB = Math.round(b / 10) * 10;
+        const estEl = document.getElementById('mulEstBox');
+        estEl.innerHTML = `<strong>🔎 ตรวจความสมเหตุสมผลด้วยการประมาณค่า:</strong><br>
+          $${fmt(a)} \\approx ${fmt(estA)}$ และ $${fmt(b)} \\approx ${fmt(estB)}$
+          ดังนั้น $${fmt(estA)} \\times ${fmt(estB)} = ${fmt(estA * estB)}$
+          (ใกล้เคียงกับคำตอบจริง ${step >= 3 ? `<strong>${fmt(total)}</strong>` : 'ที่กำลังคำนวณ'})`;
+
+        // Vertical partial products
+        document.getElementById('verticalMulContainer').innerHTML = `
+          <div class="vertical-math">
+            <div class="vm-row"><span class="vm-label">ตัวตั้ง</span><span>${fmt(a)}</span></div>
+            <div class="vm-row"><span class="vm-label">ตัวคูณ</span><span>× ${fmt(b)}</span></div>
+            <div class="vm-line"></div>
+            <div class="vm-row ${step === 1 ? 'active-ones' : (step < 1 ? 'hidden-step' : '')}">
+              <span class="vm-label">${fmt(a)} × ${fmt(bO)}</span>
+              <span>${step >= 1 ? fmt(p1) : '—'}</span>
+            </div>
+            <div class="vm-row ${step === 2 ? 'active-tens' : (step < 2 ? 'hidden-step' : '')}">
+              <span class="vm-label">${fmt(a)} × ${fmt(bT)}</span>
+              <span>${step >= 2 ? fmt(p2) : '—'}</span>
+            </div>
+            <div class="vm-line double"></div>
+            <div class="vm-row ${step === 3 ? 'active-sum' : (step < 3 ? 'hidden-step' : '')}">
+              <span class="vm-label">ผลคูณ</span>
+              <span>${step >= 3 ? fmt(total) : '?'}</span>
+            </div>
+          </div>
+        `;
+
+        const sumEl = document.getElementById('mulMathSummary');
+        if (step >= 3) {
+          sumEl.innerHTML = `<div class="verify-box" style="margin-top:0;">
+            <strong>✅ สรุปผลคูณ:</strong> $$${fmt(a)} \\times ${fmt(b)} = (${fmt(a)} \\times ${fmt(bO)}) + (${fmt(a)} \\times ${fmt(bT)}) = ${fmt(p1)} + ${fmt(p2)} = ${fmt(total)}$$
+          </div>`;
+        } else {
+          sumEl.innerHTML = '';
+        }
+
+        renderMath(document.getElementById('mulMultiView'));
+      }
+
+      document.getElementById('mulApplyBtn').addEventListener('click', () => {
+        state.mulA = Number(document.getElementById('mulA').value) || 234;
+        state.mulB = Number(document.getElementById('mulB').value) || 25;
+        state.mulStep = 0;
+        renderMulMulti();
+      });
+      document.getElementById('mulRandomBtn').addEventListener('click', () => {
+        state.mulA = randInt(120, 899);
+        state.mulB = randInt(12, 89);
+        state.mulStep = 0;
+        renderMulMulti();
+      });
+      document.querySelectorAll('[data-mula]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mulA = Number(btn.dataset.mula);
+          state.mulB = Number(btn.dataset.mulb);
+          state.mulStep = 0;
+          renderMulMulti();
+        });
+      });
+      document.getElementById('mulResetBtn').addEventListener('click', () => { state.mulStep = 0; renderMulMulti(); });
+      document.getElementById('mulPrevBtn').addEventListener('click', () => { state.mulStep = Math.max(0, state.mulStep - 1); renderMulMulti(); });
+      document.getElementById('mulNextBtn').addEventListener('click', () => { state.mulStep = Math.min(3, state.mulStep + 1); renderMulMulti(); });
+      document.getElementById('mulAllBtn').addEventListener('click', () => { state.mulStep = 3; renderMulMulti(); });
+
+      // --- Multiplication Mental Math ---
+      function renderMentalMath() {
+        const base = Math.max(1, Math.min(9999, Math.floor(state.mentalBase) || 47));
+        const factor = state.mentalFactor;
+        state.mentalBase = base;
+        document.getElementById('mentalBase').value = base;
+
+        const lead = Number(String(factor).replace(/0+$/, ''));
+        const zeros = (String(factor).match(/0+$/) || [''])[0].length;
+        const coreProd = base * lead;
+        const finalProd = base * factor;
+
+        const coreStr = fmt(coreProd);
+        const totalStr = fmt(finalProd);
+
+        // Build animated digit tiles (core digits + added emerald zeros)
+        const rawDigits = String(coreProd) + '0'.repeat(zeros);
+        const len = rawDigits.length;
+        let tiles = '';
+        for (let i = 0; i < len; i++) {
+          const isZero = i >= String(coreProd).length;
+          tiles += `<span class="digit-tile ${isZero ? 'zero' : ''}">${rawDigits[i]}</span>`;
+          const remaining = len - 1 - i;
+          if (remaining > 0 && remaining % 3 === 0) {
+            tiles += `<span class="digit-tile comma">,</span>`;
+          }
+        }
+
+        const out = document.getElementById('mentalOutput');
+        out.innerHTML = `
+          <div style="font-size:1.25rem;font-weight:700;color:var(--indigo);">
+            $$${fmt(base)} \\times ${fmt(factor)} = ${totalStr}$$
+          </div>
+          <div class="digit-tiles">${tiles}</div>
+          <p style="margin:0.4rem 0 0;font-size:0.96rem;">
+            <strong>เทคนิคคิดในใจ:</strong>
+            ${lead === 1
+              ? `คงตัวเลข <strong>${fmt(base)}</strong> ไว้ แล้วต่อท้ายด้วยเลข <strong>0 จำนวน ${zeros} ตัว</strong>`
+              : `นำ $${fmt(base)} \\times ${lead} = ${coreStr}$ ก่อน แล้วต่อท้ายด้วยเลข <strong>0 จำนวน ${zeros} ตัว</strong>`
+            }
+          </p>
+        `;
+        renderMath(out);
+      }
+
+      document.getElementById('mentalBase').addEventListener('input', (e) => {
+        state.mentalBase = Number(e.target.value) || 47;
+        renderMentalMath();
+      });
+      document.querySelectorAll('#mentalFactors [data-factor]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mentalFactors [data-factor]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mentalFactor = Number(btn.dataset.factor);
+          renderMentalMath();
+        });
+      });
+      document.getElementById('mentalRandomBtn').addEventListener('click', () => {
+        state.mentalBase = randInt(12, 499);
+        renderMentalMath();
+      });
+
+      // --- Long Division Lab ---
+      function renderDivPresets() {
+        const box = document.getElementById('divPresets');
+        const list = state.divDigits === 1
+          ? [[845, 6], [972, 4], [738, 9], [1254, 7]]
+          : [[785, 24], [1428, 12], [936, 18], [2150, 35]];
+        box.innerHTML = `<span class="muted" style="font-size:0.85rem;font-weight:600;">ตัวอย่างแนะนำ:</span>` +
+          list.map(([d, v]) => `<button type="button" class="btn sm" data-divd="${d}" data-divv="${v}">${fmt(d)} ÷ ${v}</button>`).join('');
+        box.querySelectorAll('[data-divd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.divDividend = Number(btn.dataset.divd);
+            state.divDivisor = Number(btn.dataset.divv);
+            document.getElementById('divDividend').value = state.divDividend;
+            document.getElementById('divDivisor').value = state.divDivisor;
+            buildLongDivision();
+          });
+        });
+      }
+
+      document.getElementById('div1DigitBtn').addEventListener('click', () => {
+        state.divDigits = 1;
+        document.getElementById('div1DigitBtn').classList.add('active');
+        document.getElementById('div2DigitBtn').classList.remove('active');
+        state.divDividend = 845;
+        state.divDivisor = 6;
+        document.getElementById('divDividend').value = 845;
+        document.getElementById('divDivisor').value = 6;
+        renderDivPresets();
+        buildLongDivision();
+      });
+      document.getElementById('div2DigitBtn').addEventListener('click', () => {
+        state.divDigits = 2;
+        document.getElementById('div2DigitBtn').classList.add('active');
+        document.getElementById('div1DigitBtn').classList.remove('active');
+        state.divDividend = 785;
+        state.divDivisor = 24;
+        document.getElementById('divDividend').value = 785;
+        document.getElementById('divDivisor').value = 24;
+        renderDivPresets();
+        buildLongDivision();
+      });
+
+      function buildLongDivision() {
+        const dividend = Math.max(10, Math.min(9999, Math.floor(Number(document.getElementById('divDividend').value)) || 845));
+        const divisor = Math.max(2, Math.min(99, Math.floor(Number(document.getElementById('divDivisor').value)) || 6));
+        state.divDividend = dividend;
+        state.divDivisor = divisor;
+        document.getElementById('divDividend').value = dividend;
+        document.getElementById('divDivisor').value = divisor;
+
+        const digits = String(dividend).split('').map(Number);
+        const steps = [];
+        const quotientDigits = Array(digits.length).fill('');
+        // workRows stores rows under the dividend bracket
+        const workRows = [];
+
+        let current = 0;
+        let started = false;
+        let activeRowIdx = -1;
+
+        for (let i = 0; i < digits.length; i++) {
+          current = current * 10 + digits[i];
+          if (!started && current < divisor && i < digits.length - 1) {
+            continue;
+          }
+          started = true;
+          const q = Math.floor(current / divisor);
+          const prod = q * divisor;
+          const rem = current - prod;
+
+          // Step D: Divide
+          quotientDigits[i] = String(q);
+          steps.push({
+            phase: 'D',
+            text: `<strong>หาร (Divide):</strong> พิจารณา <strong>${fmt(current)}</strong> ÷ ${divisor} ได้ <strong>${q}</strong> ครั้ง (เพราะ ${divisor} × ${q} = ${fmt(prod)} ≤ ${fmt(current)}) — เขียน <strong>${q}</strong> บนเส้นหารตรงหลักที่ ${i + 1}`,
+            qSnap: [...quotientDigits],
+            rowsSnap: workRows.map(r => ({ ...r })),
+            hlCol: i,
+            hlRow: 'q'
+          });
+
+          // Step M: Multiply
+          const prodStr = String(prod);
+          const prodCells = Array(digits.length).fill('');
+          for (let k = 0; k < prodStr.length; k++) {
+            const col = i - (prodStr.length - 1 - k);
+            if (col >= 0) prodCells[col] = prodStr[k];
+          }
+          const mulRow = { type: 'mul', cells: prodCells, endCol: i, startCol: Math.max(0, i - prodStr.length + 1), minusCol: Math.max(0, i - prodStr.length) };
+          workRows.push(mulRow);
+          activeRowIdx = workRows.length - 1;
+          steps.push({
+            phase: 'M',
+            text: `<strong>คูณ (Multiply):</strong> นำ ${divisor} × ${q} = <strong>${fmt(prod)}</strong> เขียนให้ตรงหลักด้านล่าง`,
+            qSnap: [...quotientDigits],
+            rowsSnap: workRows.map(r => ({ ...r, cells: [...r.cells] })),
+            hlCol: i,
+            hlRow: activeRowIdx
+          });
+
+          // Step S: Subtract
+          const remStr = String(rem);
+          const remCells = Array(digits.length).fill('');
+          for (let k = 0; k < remStr.length; k++) {
+            const col = i - (remStr.length - 1 - k);
+            if (col >= 0) remCells[col] = remStr[k];
+          }
+          const subRow = { type: 'rem', cells: remCells, endCol: i, broughtCol: -1 };
+          workRows.push(subRow);
+          activeRowIdx = workRows.length - 1;
+          steps.push({
+            phase: 'S',
+            text: `<strong>ลบ (Subtract):</strong> นำ ${fmt(current)} − ${fmt(prod)} = <strong>${fmt(rem)}</strong>`,
+            qSnap: [...quotientDigits],
+            rowsSnap: workRows.map(r => ({ ...r, cells: [...r.cells] })),
+            hlCol: i,
+            hlRow: activeRowIdx
+          });
+
+          // Step B: Bring down next digit if available
+          if (i < digits.length - 1) {
+            const nextDigit = digits[i + 1];
+            const nextVal = rem * 10 + nextDigit;
+            const nextCells = [...remCells];
+            nextCells[i + 1] = String(nextDigit);
+            workRows[activeRowIdx] = { type: 'rem', cells: nextCells, endCol: i + 1, broughtCol: i + 1 };
+            steps.push({
+              phase: 'B',
+              text: `<strong>ดึงลงมา (Bring Down):</strong> ดึงเลข <strong>${nextDigit}</strong> ลงมาต่อท้าย ${fmt(rem)} ได้เป็น <strong>${fmt(nextVal)}</strong> เพื่อหารในรอบถัดไป`,
+              qSnap: [...quotientDigits],
+              rowsSnap: workRows.map(r => ({ ...r, cells: [...r.cells] })),
+              hlCol: i + 1,
+              hlRow: activeRowIdx
+            });
+          }
+          current = rem;
+        }
+
+        state.divSteps = steps;
+        state.divIdx = 0;
+        renderLongDivision();
+      }
+
+      function renderLongDivision() {
+        const steps = state.divSteps;
+        if (!steps.length) return;
+        const s = steps[state.divIdx];
+        const digits = String(state.divDividend).split('');
+        const qFinal = Math.floor(state.divDividend / state.divDivisor);
+        const rFinal = state.divDividend % state.divDivisor;
+
+        // DMS cycle highlight
+        document.getElementById('dmsD').className = 'dms-pill' + (s.phase === 'D' ? ' active-d' : '');
+        document.getElementById('dmsM').className = 'dms-pill' + (s.phase === 'M' ? ' active-m' : '');
+        document.getElementById('dmsS').className = 'dms-pill' + (s.phase === 'S' ? ' active-s' : '');
+        document.getElementById('dmsB').className = 'dms-pill' + (s.phase === 'B' ? ' active-b' : '');
+
+        document.getElementById('divNarration').innerHTML = s.text;
+        document.getElementById('divStepCounter').textContent = `ขั้นที่ ${state.divIdx + 1} / ${steps.length}`;
+
+        // Render table
+        let html = '<table class="ld-table" aria-label="การตั้งหารยาว">';
+        // Quotient row
+        html += '<tr><td></td>';
+        for (let c = 0; c < digits.length; c++) {
+          const hl = s.hlRow === 'q' && s.hlCol === c ? ' hl-d' : '';
+          html += `<td class="ld-quotient${hl}">${s.qSnap[c] || ''}</td>`;
+        }
+        html += '</tr>';
+
+        // Divisor & Dividend row
+        html += `<tr><td class="ld-divisor">${state.divDivisor}</td>`;
+        for (let c = 0; c < digits.length; c++) {
+          html += `<td class="ld-dividend">${digits[c]}</td>`;
+        }
+        html += '</tr>';
+
+        // Work rows
+        s.rowsSnap.forEach((row, rIdx) => {
+          html += '<tr><td></td>';
+          for (let c = 0; c < digits.length; c++) {
+            let content = row.cells[c] || '';
+            let cls = '';
+            if (row.type === 'mul') {
+              if (c >= row.startCol && c <= row.endCol) cls += ' ld-bar';
+              if (c === row.minusCol && !content) { content = '−'; cls += ' ld-minus'; }
+              if (s.hlRow === rIdx && content !== '' && content !== '−') cls += ' hl-m';
+            } else if (row.type === 'rem') {
+              if (s.hlRow === rIdx && c === row.broughtCol) cls += ' hl-b';
+              else if (s.hlRow === rIdx && content !== '') cls += ' hl-s';
+            }
+            html += `<td class="${cls.trim()}">${content}</td>`;
+          }
+          html += '</tr>';
+        });
+        html += '</table>';
+        document.getElementById('ldStage').innerHTML = html;
+
+        // Remainder verification box
+        const done = state.divIdx === steps.length - 1;
+        const verifyEl = document.getElementById('divVerifyBox');
+        if (done) {
+          verifyEl.innerHTML = `<strong>✅ ตรวจคำตอบ (ผลหาร = ${fmt(qFinal)}, เศษ = ${fmt(rFinal)}):</strong>
+            $$(\\text{ตัวหาร} \\times \\text{ผลหาร}) + \\text{เศษ} = (${state.divDivisor} \\times ${fmt(qFinal)}) + ${fmt(rFinal)} = ${fmt(state.divDivisor * qFinal)} + ${fmt(rFinal)} = ${fmt(state.divDividend)}$$`;
+        } else {
+          verifyEl.innerHTML = `<strong>สูตรตรวจคำตอบ:</strong> $(\\text{ตัวหาร} \\times \\text{ผลหาร}) + \\text{เศษ} = \\text{ตัวตั้ง}$ — กด <strong>ขั้นถัดไป</strong> หรือปุ่ม <kbd>Space</kbd> เพื่อดูจนจบ`;
+        }
+        renderMath(verifyEl);
+      }
+
+      document.getElementById('divApplyBtn').addEventListener('click', buildLongDivision);
+      document.getElementById('divRandomBtn').addEventListener('click', () => {
+        if (state.divDigits === 1) {
+          state.divDivisor = randInt(3, 9);
+          state.divDividend = randInt(125, 985);
+        } else {
+          state.divDivisor = randInt(12, 39);
+          state.divDividend = randInt(280, 2450);
+        }
+        document.getElementById('divDividend').value = state.divDividend;
+        document.getElementById('divDivisor').value = state.divDivisor;
+        buildLongDivision();
+      });
+      document.getElementById('divResetBtn').addEventListener('click', () => { state.divIdx = 0; renderLongDivision(); });
+      document.getElementById('divPrevBtn').addEventListener('click', () => { state.divIdx = Math.max(0, state.divIdx - 1); renderLongDivision(); });
+      document.getElementById('divNextBtn').addEventListener('click', () => { state.divIdx = Math.min(state.divSteps.length - 1, state.divIdx + 1); renderLongDivision(); });
+      document.getElementById('divAllBtn').addEventListener('click', () => { state.divIdx = state.divSteps.length - 1; renderLongDivision(); });
+
+      // ---------- STEP 2: MISSING VALUE & WORD PROBLEMS ----------
+      function setMvType(type) {
+        state.mvType = type;
+        document.getElementById('mvMulBtn').classList.toggle('active', type === 'mul');
+        document.getElementById('mvDivBtn').classList.toggle('active', type === 'div');
+        document.getElementById('mvWordBtn').classList.toggle('active', type === 'word');
+        generateMissingProblem();
+      }
+      document.getElementById('mvMulBtn').addEventListener('click', () => setMvType('mul'));
+      document.getElementById('mvDivBtn').addEventListener('click', () => setMvType('div'));
+      document.getElementById('mvWordBtn').addEventListener('click', () => setMvType('word'));
+
+      function generateMissingProblem() {
+        state.mvRevealed = false;
+        state.mvRewarded = false;
+        document.getElementById('mvGuessInput').value = '';
+        document.getElementById('mvCheckMsg').textContent = '';
+
+        let p = {};
+        if (state.mvType === 'mul') {
+          const a = randInt(12, 45);
+          const x = randInt(15, 65);
+          const b = a * x;
+          p = {
+            badge: 'หาตัวไม่ทราบค่า · การคูณ',
+            isWord: false,
+            display: `$$\\square \\times ${a} = ${fmt(b)}$$`,
+            answer: x,
+            ruleTitle: 'ความสัมพันธ์ระหว่างการคูณและการหาร',
+            explain: `จาก $\\square \\times ${a} = ${fmt(b)}$<br>ใช้การหารหาตัวไม่ทราบค่า: $$\\square = ${fmt(b)} \\div ${a} = ${fmt(x)}$$<br><strong>ตรวจคำตอบ:</strong> $${fmt(x)} \\times ${a} = ${fmt(b)}$ ✓`,
+            svgLabelLeft: `□`,
+            svgLabelMid: `× ${a}`,
+            svgLabelRight: `${fmt(b)}`
+          };
+        } else if (state.mvType === 'div') {
+          const a = randInt(6, 25);
+          const b = randInt(14, 75);
+          const x = a * b;
+          p = {
+            badge: 'หาตัวไม่ทราบค่า · การหาร',
+            isWord: false,
+            display: `$$\\square \\div ${a} = ${b}$$`,
+            answer: x,
+            ruleTitle: 'ความสัมพันธ์ระหว่างการหารและการคูณ',
+            explain: `จาก $\\square \\div ${a} = ${b}$<br>ใช้การคูณหาตัวไม่ทราบค่า: $$\\square = ${b} \\times ${a} = ${fmt(x)}$$<br><strong>ตรวจคำตอบ:</strong> $${fmt(x)} \\div ${a} = ${b}$ ✓`,
+            svgLabelLeft: `□`,
+            svgLabelMid: `÷ ${a}`,
+            svgLabelRight: `${b}`
+          };
+        } else {
+          const templates = [
+            () => {
+              const boxes = randInt(12, 28);
+              const perBox = randInt(15, 36);
+              const total = boxes * perBox;
+              return {
+                badge: 'โจทย์ปัญหา · การคูณ',
+                isWord: true,
+                display: `สหกรณ์โรงเรียนจัดดินสอใส่กล่องได้ ${boxes} กล่อง กล่องละ ${perBox} แท่ง สหกรณ์มีดินสอทั้งหมดกี่แท่ง?`,
+                answer: total,
+                explain: `ประโยคสัญลักษณ์: $$${boxes} \\times ${perBox} = \\square$$<br>คำนวณได้: $$${boxes} \\times ${perBox} = ${fmt(total)} \\text{ แท่ง}$$`
+              };
+            },
+            () => {
+              const groups = randInt(6, 15);
+              const each = randInt(18, 45);
+              const total = groups * each;
+              return {
+                badge: 'โจทย์ปัญหา · การหาร',
+                isWord: true,
+                display: `คุณครูมีสมุด ${fmt(total)} เล่ม แบ่งให้นักเรียน ${groups} กลุ่ม กลุ่มละเท่า ๆ กัน นักเรียนจะได้สมุดกลุ่มละกี่เล่ม?`,
+                answer: each,
+                explain: `ประโยคสัญลักษณ์: $$${fmt(total)} \\div ${groups} = \\square$$<br>คำนวณได้: $$${fmt(total)} \\div ${groups} = ${fmt(each)} \\text{ เล่ม}$$`
+              };
+            }
+          ];
+          p = templates[randInt(0, templates.length - 1)]();
+        }
+        state.mvProblem = p;
+        renderMissingProblem();
+      }
+
+      function renderMissingProblem() {
+        const p = state.mvProblem;
+        document.getElementById('mvBadge').textContent = p.badge;
+        document.getElementById('mvPrompt').innerHTML = p.isWord
+          ? `<div class="mystery-word">${p.display}</div>`
+          : `<div class="mystery-eq">${p.display}</div>`;
+
+        const bar = document.getElementById('mvVisualBar');
+        if (!p.isWord) {
+          bar.innerHTML = `<div style="display:inline-flex;align-items:center;gap:0.65rem;flex-wrap:wrap;justify-content:center;padding:0.55rem 0.9rem;border-radius:0.85rem;background:var(--indigo-soft);font-weight:700;font-size:0.9rem;">
+            <span>${p.svgLabelLeft}</span>
+            <span style="color:var(--indigo);">→ ${p.svgLabelMid} →</span>
+            <span>${p.svgLabelRight}</span>
+            <span class="muted">|</span>
+            <span style="color:var(--teal);">ย้อนกลับด้วย ${state.mvType === 'mul' ? '÷ ' + p.svgLabelMid.replace('× ', '') : '× ' + p.svgLabelMid.replace('÷ ', '')}</span>
+          </div>`;
+        } else {
+          bar.innerHTML = '';
+        }
+
+        const ansBox = document.getElementById('mvAnswerBox');
+        ansBox.classList.toggle('hidden', !state.mvRevealed);
+        ansBox.innerHTML = `<strong style="color:var(--emerald-dark);font-size:1.08rem;">✅ คำตอบคือ ${fmt(p.answer)}</strong><div style="margin-top:0.35rem;">${p.explain}</div>`;
+        renderMath(document.getElementById('step2'));
+      }
+
+      function toggleRevealMv() {
+        state.mvRevealed = !state.mvRevealed;
+        renderMissingProblem();
+      }
+      document.getElementById('mvRevealBtn').addEventListener('click', toggleRevealMv);
+      document.getElementById('mvRandomBtn').addEventListener('click', generateMissingProblem);
+      document.getElementById('mvCheckBtn').addEventListener('click', () => {
+        const val = Number(document.getElementById('mvGuessInput').value);
+        const msgEl = document.getElementById('mvCheckMsg');
+        if (!document.getElementById('mvGuessInput').value.trim()) {
+          msgEl.textContent = 'ลองพิมพ์ตัวเลขคำตอบก่อนนะครับ';
+          msgEl.style.color = 'var(--amber-dark)';
+          return;
+        }
+        if (val === state.mvProblem.answer) {
+          msgEl.textContent = '🎉 ถูกต้องเก่งมาก!';
+          msgEl.style.color = 'var(--emerald-dark)';
+          playTone('good');
+          if (!state.mvRewarded) {
+            state.mvRewarded = true;
+            state.streak += 1;
+            addXP(10, 'หาตัวไม่ทราบค่าถูกต้อง!');
+          }
+          state.mvRevealed = true;
+          renderMissingProblem();
+        } else {
+          msgEl.textContent = `ยังไม่ตรง ลองตรวจอีกครั้ง หรือกดปุ่มเฉลย (Space)`;
+          msgEl.style.color = 'var(--coral-dark)';
+          playTone('bad');
+        }
+      });
+
+      // ---------- STEP 3: 5-QUESTION QUEST ----------
+      function makeChoices(correct, spreads) {
+        const set = new Set([correct]);
+        for (const s of spreads) {
+          const cand = correct + s;
+          if (cand > 0) set.add(cand);
+          if (set.size === 4) break;
+        }
+        while (set.size < 4) {
+          const cand = Math.max(1, correct + randInt(-15, 25));
+          set.add(cand);
+        }
+        return Array.from(set).sort(() => Math.random() - 0.5);
+      }
+
+      function initQuiz() {
+        // Q1: Multi-digit multiplication (3-digit x 2-digit)
+        const q1a = randInt(125, 348);
+        const q1b = randInt(12, 34);
+        const q1Ans = q1a * q1b;
+        const q1Choices = makeChoices(q1Ans, [q1a, -q1a, 100]);
+
+        // Q2: Long division with remainder
+        const q2Divisor = randInt(6, 9);
+        const q2Q = randInt(112, 168);
+        const q2R = randInt(1, q2Divisor - 1);
+        const q2Dividend = q2Divisor * q2Q + q2R;
+        const q2Opts = [
+          `${q2Q} เศษ ${q2R}`,
+          `${q2Q - 1} เศษ ${q2R}`,
+          `${q2Q} เศษ ${q2R + 1 >= q2Divisor ? Math.max(0, q2R - 1) : q2R + 1}`,
+          `${q2Q + 1} เศษ ${q2R}`
+        ].sort(() => Math.random() - 0.5);
+
+        // Q3: Estimation
+        const q3a = randInt(282, 319); // rounds to 300
+        const q3b = randInt(38, 42);   // rounds to 40
+        const q3Est = Math.round(q3a / 100) * 100 * Math.round(q3b / 10) * 10;
+        const q3Choices = makeChoices(q3Est, [2000, -2000, 1000]);
+
+        // Q4: Missing value
+        const q4a = randInt(14, 28);
+        const q4Ans = randInt(16, 45);
+        const q4b = q4a * q4Ans;
+        const q4Choices = makeChoices(q4Ans, [2, -2, 10]);
+
+        // Q5: Word problem
+        const q5Bags = randInt(8, 16);
+        const q5PerBag = randInt(24, 48);
+        const q5Total = q5Bags * q5PerBag;
+        const q5Share = 4;
+        const q5Ans = q5Total / q5Share;
+        const q5Choices = makeChoices(q5Ans, [q5PerBag, -12, 24]);
+
+        state.quiz = [
+          {
+            skill: 'ข้อ 1 · การคูณหลายหลัก',
+            text: `ผลคูณของ $${fmt(q1a)} \\times ${q1b}$ เท่ากับเท่าใด?`,
+            options: q1Choices.map(fmt),
+            answer: fmt(q1Ans),
+            explain: `แยกคูณทีละหลัก: $${fmt(q1a)} \\times ${q1b % 10} = ${fmt(q1a * (q1b % 10))}$ และ $${fmt(q1a)} \\times ${Math.floor(q1b / 10) * 10} = ${fmt(q1a * Math.floor(q1b / 10) * 10)}$ นำมารวมกันได้ <strong>${fmt(q1Ans)}</strong>`
+          },
+          {
+            skill: 'ข้อ 2 · การหารยาว (มีเศษ)',
+            text: `ผลหารและเศษของ $${fmt(q2Dividend)} \\div ${q2Divisor}$ คือข้อใด?`,
+            options: q2Opts,
+            answer: `${q2Q} เศษ ${q2R}`,
+            explain: `ตรวจด้วยสูตร: $(${q2Divisor} \\times ${q2Q}) + ${q2R} = ${fmt(q2Divisor * q2Q)} + ${q2R} = ${fmt(q2Dividend)}$ ถูกต้อง!`
+          },
+          {
+            skill: 'ข้อ 3 · การประมาณผลคูณ',
+            text: `ค่าประมาณผลคูณของ $${fmt(q3a)} \\times ${q3b}$ (ปัดเป็นหลักร้อยและหลักสิบ) คือเท่าใด?`,
+            options: q3Choices.map(fmt),
+            answer: fmt(q3Est),
+            explain: `ปัด $${fmt(q3a)} \\approx ${fmt(Math.round(q3a / 100) * 100)}$ และ $${q3b} \\approx ${Math.round(q3b / 10) * 10}$ ดังนั้นผลคูณโดยประมาณคือ <strong>${fmt(q3Est)}</strong>`
+          },
+          {
+            skill: 'ข้อ 4 · หาตัวไม่ทราบค่า',
+            text: `ถ้า $\\square \\times ${q4a} = ${fmt(q4b)}$ แล้วจำนวนใน $\\square$ คือข้อใด?`,
+            options: q4Choices.map(fmt),
+            answer: fmt(q4Ans),
+            explain: `ใช้ความสัมพันธ์ระหว่างการคูณและการหาร: $$\\square = ${fmt(q4b)} \\div ${q4a} = ${fmt(q4Ans)}$$`
+          },
+          {
+            skill: 'ข้อ 5 · โจทย์ปัญหาประยุกต์',
+            text: `แม่ค้ามีส้ม ${q5Bags} ถุง ถุงละ ${q5PerBag} ผล นำมาแบ่งใส่กล่องใหม่ ${q5Share} กล่อง กล่องละเท่า ๆ กัน จะได้ส้มกล่องละกี่ผล?`,
+            options: q5Choices.map(v => `${fmt(v)} ผล`),
+            answer: `${fmt(q5Ans)} ผล`,
+            explain: `หาจำนวนส้มทั้งหมดก่อน: $${q5Bags} \\times ${q5PerBag} = ${fmt(q5Total)}$ ผล แล้วแบ่ง ${q5Share} กล่อง: $$${fmt(q5Total)} \\div ${q5Share} = ${fmt(q5Ans)} \\text{ ผล}$$`
+          }
+        ];
+
+        state.quizIndex = 0;
+        state.quizAnswered = false;
+        state.quizScore = 0;
+        state.quizXp = 0;
+        state.quizMaxStreak = 0;
+        document.getElementById('quizActiveArea').classList.remove('hidden');
+        document.getElementById('quizSummaryArea').classList.add('hidden');
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const q = state.quiz[state.quizIndex];
+        state.quizAnswered = false;
+        const n = state.quizIndex + 1;
+        document.getElementById('quizProgressLabel').textContent = `ข้อที่ ${n} / 5`;
+        document.getElementById('quizProgressFill').style.width = `${n * 20}%`;
+        document.getElementById('quizXpEarned').textContent = fmt(state.quizXp);
+        document.getElementById('quizSkillBadge').textContent = q.skill;
+        document.getElementById('quizQuestionText').innerHTML = q.text;
+        document.getElementById('quizExplain').classList.add('hidden');
+        document.getElementById('quizNextBtn').classList.add('hidden');
+
+        const labels = ['ก', 'ข', 'ค', 'ง'];
+        const optBox = document.getElementById('quizOptions');
+        optBox.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" class="opt-btn" data-opt="${opt.replace(/"/g, '&quot;')}">
+            <span class="opt-key">${labels[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        optBox.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectQuizOption(btn));
+        });
+        renderMath(document.getElementById('quizActiveArea'));
+      }
+
+      function selectQuizOption(btn) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const q = state.quiz[state.quizIndex];
+        const chosen = btn.dataset.opt;
+        const isCorrect = chosen === q.answer;
+
+        document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.opt === q.answer) b.classList.add('correct');
+          else if (b === btn && !isCorrect) b.classList.add('wrong');
+        });
+
+        const exp = document.getElementById('quizExplain');
+        exp.classList.remove('hidden', 'good', 'bad');
+        if (isCorrect) {
+          state.quizScore += 1;
+          state.streak += 1;
+          state.quizMaxStreak = Math.max(state.quizMaxStreak, state.streak);
+          const bonus = state.streak >= 2 ? 5 : 0;
+          const gain = 20 + bonus;
+          state.quizXp += gain;
+          addXP(gain, bonus ? `ตอบถูก! โบนัส Streak +${bonus}` : 'ตอบถูก!');
+          playTone('good');
+          exp.classList.add('good');
+          exp.innerHTML = `<strong>🎉 ถูกต้อง (+${gain} XP)</strong><div style="margin-top:0.35rem;">${q.explain}</div>`;
+        } else {
+          state.streak = 0;
+          updateHUD();
+          playTone('bad');
+          exp.classList.add('bad');
+          exp.innerHTML = `<strong>💡 คำตอบที่ถูกคือ ${q.answer}</strong><div style="margin-top:0.35rem;">${q.explain}</div>`;
+        }
+
+        document.getElementById('quizXpEarned').textContent = fmt(state.quizXp);
+        const nextBtn = document.getElementById('quizNextBtn');
+        nextBtn.textContent = state.quizIndex === 4 ? 'ดูสรุปภารกิจ 🏆' : 'ข้อถัดไป (Space) →';
+        nextBtn.classList.remove('hidden');
+        renderMath(exp);
+      }
+
+      function nextQuizStep() {
+        if (!state.quizAnswered) return;
+        if (state.quizIndex < 4) {
+          state.quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          document.getElementById('quizActiveArea').classList.add('hidden');
+          document.getElementById('quizSummaryArea').classList.remove('hidden');
+          document.getElementById('sumScore').textContent = `${state.quizScore} / 5`;
+          document.getElementById('sumXp').textContent = `+${fmt(state.quizXp)}`;
+          document.getElementById('sumStreak').textContent = fmt(state.quizMaxStreak);
+          document.getElementById('summaryHeadline').textContent =
+            state.quizScore === 5 ? 'สุดยอด! ได้คะแนนเต็ม 5/5 🏆'
+              : state.quizScore >= 3 ? 'เยี่ยมมาก นักสำรวจ! ⭐'
+                : 'ฝึกอีกนิดเก่งแน่นอน! 💪';
+        }
+      }
+
+      document.getElementById('quizNextBtn').addEventListener('click', nextQuizStep);
+      document.getElementById('quizNewBtn').addEventListener('click', initQuiz);
+      document.getElementById('quizRetryBtn').addEventListener('click', initQuiz);
+
+      // ---------- Global Keyboard Shortcuts (Space / R) ----------
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.currentStep === 1) {
+            if (state.labMode === 'mul' && state.mulSub === 'multi') {
+              state.mulStep = Math.min(3, state.mulStep + 1);
+              renderMulMulti();
+            } else if (state.labMode === 'div') {
+              state.divIdx = Math.min(state.divSteps.length - 1, state.divIdx + 1);
+              renderLongDivision();
+            }
+          } else if (state.currentStep === 2) {
+            toggleRevealMv();
+          } else if (state.currentStep === 3) {
+            if (state.quizAnswered) nextQuizStep();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (state.currentStep === 1) {
+            if (state.labMode === 'mul' && state.mulSub === 'multi') {
+              document.getElementById('mulRandomBtn').click();
+            } else if (state.labMode === 'mul' && state.mulSub === 'mental') {
+              document.getElementById('mentalRandomBtn').click();
+            } else {
+              document.getElementById('divRandomBtn').click();
+            }
+          } else if (state.currentStep === 2) {
+            generateMissingProblem();
+          } else if (state.currentStep === 3) {
+            initQuiz();
+          }
+        }
+      });
+
+      // ---------- Initial Boot ----------
+      function boot() {
+        applyTheme();
+        applyFont();
+        updateHUD();
+        resizePenCanvas();
+        renderMulMulti();
+        renderMentalMath();
+        renderDivPresets();
+        buildLongDivision();
+        generateMissingProblem();
+        initQuiz();
+        // Re-render KaTeX once deferred scripts finish loading
+        setTimeout(() => renderMath(document.body), 450);
+      }
+      window.addEventListener('load', boot);
+    })();
+  </script>
+</body>
+</html>

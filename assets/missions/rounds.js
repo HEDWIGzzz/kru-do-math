@@ -12,9 +12,10 @@ window.KruRounds=(()=>{
   for(const [page,item] of Object.entries(lessons))if(page!=='3d-function.html')add(page,item,true);
   for(const [view,item] of Object.entries(studio))add('3d-function.html?view='+view+'&mission=1',item,true);
   for(const [url,item] of Object.entries(extra))add(url,item,false);
-  list.sort((a,b)=>(a.g||9)-(b.g||9)||a.id-b.id);
+  const rank=g=>/^p[1-6]$/.test(g)?Number(g[1])-7:(g||9);
+  list.sort((a,b)=>rank(a.g)-rank(b.g)||a.id-b.id);
   const find=id=>list.find(a=>a.id===Number(id));
-  const subset=g=>list.filter(a=>g==='all'||a.g===Number(g));
+  const subset=g=>list.filter(a=>g==='all'||String(a.g)===String(g));
   const choice=q=>shuffle([q.answer,q.bad,q.worse]);
   function status(a){
     const marks=KruProgress.marks(a.code);

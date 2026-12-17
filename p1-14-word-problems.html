@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.1 บทที่ 14: โจทย์ปัญหาการบวกและโจทย์ปัญหาการลบ | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --border:#E2E8F0; --text:#0F172A; --text-muted:#475569; --primary:#2563EB; --primary-soft:#DBEAFE; --success:#059669; --success-soft:#D1FAE5; --warning:#D97706; --warning-soft:#FEF3C7; --danger:#DC2626; --danger-soft:#FEE2E2; --font-scale:1; }
+    html[data-theme="dark"] { --bg:#0B1120; --surface:#111827; --surface-alt:#1E293B; --border:#334155; --text:#F8FAFC; --text-muted:#94A3B8; --primary:#3B82F6; --primary-soft:rgba(59,130,246,.2); --success:#10B981; --success-soft:rgba(16,185,129,.2); --warning:#F59E0B; --warning-soft:rgba(245,158,11,.2); --danger:#EF4444; --danger-soft:rgba(239,68,68,.2); }
+    html.large-font { --font-scale:1.18; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Noto Sans Thai', 'IBM Plex Sans Thai',sans-serif; background:var(--bg); color:var(--text); font-size:calc(16px * var(--font-scale)); line-height:1.55; min-height:100vh; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border); padding:.6rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+    .row { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .85rem; border-radius:.65rem; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn.active { background:var(--primary-soft); color:var(--primary); border-color:var(--primary); }
+    .badge { padding:.25rem .7rem; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-weight:700; font-size:.9em; }
+    .container { max-width:1120px; margin:0 auto; padding:1rem; }
+    .steps { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1.2rem; margin-bottom:1rem; }
+    .hidden { display:none !important; }
+    .bar-wrap { display:flex; width:100%; height:44px; border-radius:.65rem; overflow:hidden; margin:1rem 0; font-weight:700; color:#fff; }
+    .quiz-opt { width:100%; text-align:left; padding:.8rem 1rem; border-radius:.75rem; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:600; cursor:pointer; margin-bottom:.5rem; }
+    .quiz-opt.correct { background:var(--success-soft); border-color:var(--success); color:var(--success); }
+    .quiz-opt.wrong { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+    #penCanvas { position:fixed; inset:0; z-index:90; pointer-events:none; touch-action:none; }
+    #penCanvas.active { pointer-events:auto; cursor:crosshair; }
+    .pen-bar { position:fixed; bottom:1rem; right:1rem; z-index:95; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:.4rem .8rem; display:flex; gap:.4rem; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 14</span>
+    <a href="missions.html?activity=114">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <header class="topbar">
+    <div class="row">
+
+      <span class="badge">ป.1 บทที่ 14: โจทย์ปัญหาการบวกและการลบ</span>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnFont">A+</button>
+      <button class="btn" id="btnTheme">โหมดมืด</button>
+      <button class="btn" id="btnPen">ปากกา</button>
+      <button class="btn" id="btnFull">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="steps">
+      <button class="btn active" data-step="1">1. วิเคราะห์โจทย์ด้วย Bar Model</button>
+      <button class="btn" data-step="2">2. สร้างประโยคสัญลักษณ์</button>
+      <button class="btn" data-step="3">3. ทดสอบความเข้าใจ</button>
+    </div>
+
+    <section id="step1" class="card">
+      <h2>ขั้นที่ 1: วิเคราะห์โจทย์ปัญหา (สิ่งที่โจทย์บอก vs สิ่งที่โจทย์ถาม)</h2>
+      <div class="row" style="margin-bottom:.75rem">
+        <button class="btn active" data-prob="0">โจทย์รวมทั้งหมด (+)</button>
+        <button class="btn" data-prob="1">โจทย์เหลืออยู่ (-)</button>
+        <button class="btn" data-prob="2">โจทย์เปรียบเทียบ (-)</button>
+      </div>
+      <div id="probCard" style="background:var(--surface-alt);padding:1rem;border-radius:.85rem"></div>
+    </section>
+
+    <section id="step2" class="card hidden">
+      <h2>ขั้นที่ 2: ฝึกเขียนประโยคสัญลักษณ์และหาคำตอบ</h2>
+      <div id="builderBox"></div>
+    </section>
+
+    <section id="step3" class="card hidden">
+      <h2>ขั้นที่ 3: ทดสอบความเข้าใจ (<span id="qCounter">1/5</span>)</h2>
+      <div id="quizBox"></div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn primary" id="btnNextQ">ข้อถัดไป</button>
+        <button class="btn" id="btnResetQ">เริ่มใหม่ (R)</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="pen-bar hidden" id="penBar">
+    <button class="btn" data-color="#DC2626">แดง</button>
+    <button class="btn" data-color="#2563EB">น้ำเงิน</button>
+    <button class="btn" id="btnPenClear">ล้างหมึก</button>
+  </div>
+
+  <script>
+    (function(){
+      let curStep = 1;
+      const stepBtns = document.querySelectorAll('[data-step]');
+      function setStep(s){
+        curStep = s;
+        stepBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.step) === s));
+        [1,2,3].forEach(i => document.getElementById('step'+i).classList.toggle('hidden', i !== s));
+      }
+      stepBtns.forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+
+      document.getElementById('btnFont').addEventListener('click', () => document.documentElement.classList.toggle('large-font'));
+      const btnTheme = document.getElementById('btnTheme');
+      btnTheme.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+        btnTheme.textContent = dark ? 'โหมดมืด' : 'โหมดสว่าง';
+        try { localStorage.setItem('krudo_theme', dark ? 'light' : 'dark'); } catch(e){}
+      });
+      try {
+        if (localStorage.getItem('krudo_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          btnTheme.textContent = 'โหมดสว่าง';
+        }
+      } catch(e){}
+      document.getElementById('btnFull').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen().catch(()=>{});
+      });
+
+      const canvas = document.getElementById('penCanvas'), ctx = canvas.getContext('2d'), penBar = document.getElementById('penBar');
+      let penOn = false, drawing = false, penColor = '#DC2626';
+      function resizePen(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resizePen(); window.addEventListener('resize', resizePen);
+      document.getElementById('btnPen').addEventListener('click', () => { penOn=!penOn; canvas.classList.toggle('active', penOn); penBar.classList.toggle('hidden', !penOn); });
+      penBar.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => penColor = b.dataset.color));
+      document.getElementById('btnPenClear').addEventListener('click', () => ctx.clearRect(0,0,canvas.width,canvas.height));
+      canvas.addEventListener('pointerdown', e => { if(!penOn) return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+      canvas.addEventListener('pointermove', e => { if(!penOn||!drawing) return; ctx.strokeStyle=penColor; ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+      window.addEventListener('pointerup', () => drawing=false);
+
+      const probs = [
+        { text:'ป้ามีมะม่วง 28 ผล เก็บเพิ่มอีก 15 ผล ป้ามีมะม่วงทั้งหมดกี่ผล', given:'มีมะม่วง 28 ผล และเก็บเพิ่ม 15 ผล', ask:'มีมะม่วงทั้งหมดกี่ผล', a:28, b:15, op:'+', ans:43 },
+        { text:'แก้วมีสติกเกอร์ 45 ดวง แบ่งให้น้อง 18 ดวง แก้วเหลือสติกเกอร์กี่ดวง', given:'มีสติกเกอร์ 45 ดวง แบ่งให้น้อง 18 ดวง', ask:'เหลือสติกเกอร์กี่ดวง', a:45, b:18, op:'-', ans:27 },
+        { text:'ต้นกล้ามีดินสอ 32 แท่ง ใบบัวมีดินสอ 19 แท่ง ต้นกล้ามีดินสอมากกว่าใบบัวกี่แท่ง', given:'ต้นกล้ามี 32 แท่ง ใบบัวมี 19 แท่ง', ask:'มากกว่าอยู่กี่แท่ง', a:32, b:19, op:'-', ans:13 }
+      ];
+      function showProb(idx){
+        document.querySelectorAll('[data-prob]').forEach(b => b.classList.toggle('active', Number(b.dataset.prob)===idx));
+        const p = probs[idx];
+        const total = p.op==='+' ? p.ans : p.a;
+        const pctA = Math.round((p.a / total)*100);
+        document.getElementById('probCard').innerHTML = `
+          <p style="font-size:1.15em;font-weight:700">${p.text}</p>
+          <p><strong>สิ่งที่โจทย์บอก:</strong> ${p.given}</p>
+          <p><strong>สิ่งที่โจทย์ถาม:</strong> ${p.ask}</p>
+          <div class="bar-wrap">
+            ${p.op==='+' ? `<div style="width:${pctA}%;background:#2563EB;display:flex;align-items:center;justify-content:center">${p.a}</div><div style="width:${100-pctA}%;background:#059669;display:flex;align-items:center;justify-content:center">${p.b}</div>` : `<div style="width:${Math.round((p.ans/p.a)*100)}%;background:#2563EB;display:flex;align-items:center;justify-content:center">? (${p.ans})</div><div style="width:${Math.round((p.b/p.a)*100)}%;background:#D97706;display:flex;align-items:center;justify-content:center">${p.b}</div>`}
+          </div>
+          <p style="font-weight:700;color:var(--primary)">ประโยคสัญลักษณ์: \\(${p.a} ${p.op} ${p.b} = \\square\\) &rarr; คำตอบคือ <strong>${p.ans}</strong></p>`;
+        if (window.renderMathInElement) renderMathInElement(document.getElementById('probCard'));
+      }
+      document.querySelectorAll('[data-prob]').forEach(b => b.addEventListener('click', () => showProb(Number(b.dataset.prob))));
+      showProb(0);
+
+      // Step 2 Builder
+      let bIdx = 0;
+      function renderBuilder(){
+        const p = probs[bIdx];
+        document.getElementById('builderBox').innerHTML = `
+          <p style="font-size:1.15em;font-weight:700">${p.text}</p>
+          <p>เลือกเครื่องหมายที่ถูกต้องเพื่อสร้างประโยคสัญลักษณ์:</p>
+          <div class="row">
+            <button class="btn primary" id="pickPlus">บวก (+)</button>
+            <button class="btn primary" id="pickMinus">ลบ (-)</button>
+            <button class="btn" id="nextBuild">เปลี่ยนโจทย์</button>
+          </div>
+          <div id="buildRes" style="margin-top:1rem;font-weight:700"></div>`;
+        document.getElementById('pickPlus').addEventListener('click', () => checkBuild('+'));
+        document.getElementById('pickMinus').addEventListener('click', () => checkBuild('-'));
+        document.getElementById('nextBuild').addEventListener('click', () => { bIdx = (bIdx+1)%probs.length; renderBuilder(); });
+      }
+      function checkBuild(op){
+        const p = probs[bIdx];
+        const el = document.getElementById('buildRes');
+        if (op === p.op) {
+          el.style.color = 'var(--success)';
+          el.textContent = `ถูกต้อง! ${p.a} ${p.op} ${p.b} = ${p.ans}`;
+        } else {
+          el.style.color = 'var(--danger)';
+          el.textContent = `ลองดูคำสำคัญในโจทย์อีกครั้ง (${p.ask})`;
+        }
+      }
+      renderBuilder();
+
+      const questions = [
+        { q: 'มานะมีเงิน 35 บาท แม่ให้อีก 25 บาท มานะมีเงินทั้งหมดกี่บาท?', opts: ['60 บาท', '10 บาท', '50 บาท'], ans: 0, exp: '35 + 25 = 60 บาท' },
+        { q: 'ในตะกร้ามีส้ม 50 ผล ขายไป 22 ผล เหลือส้มกี่ผล?', opts: ['72 ผล', '28 ผล', '38 ผล'], ans: 1, exp: '50 - 22 = 28 ผล' },
+        { q: 'ป.1 มีนักเรียนชาย 24 คน นักเรียนหญิง 19 คน นักเรียนชายมากกว่านักเรียนหญิงกี่คน?', opts: ['43 คน', '5 คน', '6 คน'], ans: 1, exp: 'เปรียบเทียบหาส่วนต่าง: 24 - 19 = 5 คน' },
+        { q: 'ฟาร์มมีเป็ด 36 ตัว มีไก่มากกว่าเป็ด 14 ตัว ฟาร์มมีไก่กี่ตัว?', opts: ['22 ตัว', '40 ตัว', '50 ตัว'], ans: 2, exp: 'ไก่มากกว่าเป็ดอยู่ 14 ตัว ดังนั้นมีไก่ 36 + 14 = 50 ตัว' },
+        { q: 'ข้อใดใช้การลบในการหาคำตอบ?', opts: ['ซื้อเพิ่มอีก', 'รวมทั้งหมด', 'เหลืออยู่กี่ชิ้น'], ans: 2, exp: '"เหลืออยู่กี่ชิ้น" คือการเอาออกไป จึงใช้การลบ' }
+      ];
+      let qi = 0, answered = false;
+      function renderQ(){
+        answered = false;
+        const item = questions[qi];
+        document.getElementById('qCounter').textContent = `${qi+1}/${questions.length}`;
+        const box = document.getElementById('quizBox');
+        box.innerHTML = `<p style="font-weight:700;font-size:1.1em">${item.q}</p>` +
+          item.opts.map((o, idx) => `<button class="quiz-opt" data-idx="${idx}">${o}</button>`).join('') +
+          `<div id="qExp" style="margin-top:.75rem;font-weight:600"></div>`;
+        box.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const idx = Number(btn.dataset.idx);
+          box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            if (i === item.ans) b.classList.add('correct');
+            else if (i === idx) b.classList.add('wrong');
+          });
+          document.getElementById('qExp').textContent = (idx === item.ans ? 'ถูกต้อง! ' : 'ยังไม่ถูก: ') + item.exp;
+        }));
+      }
+      document.getElementById('btnNextQ').addEventListener('click', () => { qi = (qi + 1) % questions.length; renderQ(); });
+      document.getElementById('btnResetQ').addEventListener('click', () => { qi = 0; renderQ(); });
+      renderQ();
+
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space') { e.preventDefault(); setStep(curStep % 3 + 1); }
+        else if (e.key === 'r' || e.key === 'R') { qi = 0; renderQ(); setStep(1); }
+      });
+    })();
+  </script>
+</body>
+</html>

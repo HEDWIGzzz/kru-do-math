@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.1 บทที่ 12: การบวกที่ผลบวกไม่เกิน 100 | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --border:#E2E8F0; --text:#0F172A; --text-muted:#475569; --primary:#2563EB; --primary-soft:#DBEAFE; --success:#059669; --success-soft:#D1FAE5; --warning:#D97706; --warning-soft:#FEF3C7; --danger:#DC2626; --danger-soft:#FEE2E2; --font-scale:1; }
+    html[data-theme="dark"] { --bg:#0B1120; --surface:#111827; --surface-alt:#1E293B; --border:#334155; --text:#F8FAFC; --text-muted:#94A3B8; --primary:#3B82F6; --primary-soft:rgba(59,130,246,.2); --success:#10B981; --success-soft:rgba(16,185,129,.2); --warning:#F59E0B; --warning-soft:rgba(245,158,11,.2); --danger:#EF4444; --danger-soft:rgba(239,68,68,.2); }
+    html.large-font { --font-scale:1.18; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Noto Sans Thai', 'IBM Plex Sans Thai',sans-serif; background:var(--bg); color:var(--text); font-size:calc(16px * var(--font-scale)); line-height:1.55; min-height:100vh; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border); padding:.6rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+    .row { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .85rem; border-radius:.65rem; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn.active { background:var(--primary-soft); color:var(--primary); border-color:var(--primary); }
+    .badge { padding:.25rem .7rem; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-weight:700; font-size:.9em; }
+    .container { max-width:1120px; margin:0 auto; padding:1rem; }
+    .steps { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1.2rem; margin-bottom:1rem; }
+    .hidden { display:none !important; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+    .stat-box { background:var(--surface-alt); border-radius:.85rem; padding:1rem; }
+    .col-add { font-family:monospace; font-size:1.8em; font-weight:700; text-align:right; display:inline-block; background:var(--surface); padding:1rem 1.5rem; border-radius:.75rem; border:1px solid var(--border); }
+    .ten-rod { display:inline-block; width:14px; height:42px; background:#2563EB; border-radius:3px; margin:2px; }
+    .one-cube { display:inline-block; width:14px; height:14px; background:#F59E0B; border-radius:3px; margin:2px; }
+    .quiz-opt { width:100%; text-align:left; padding:.8rem 1rem; border-radius:.75rem; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); font:inherit; font-weight:600; cursor:pointer; margin-bottom:.5rem; }
+    .quiz-opt.correct { background:var(--success-soft); border-color:var(--success); color:var(--success); }
+    .quiz-opt.wrong { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+    #penCanvas { position:fixed; inset:0; z-index:90; pointer-events:none; touch-action:none; }
+    #penCanvas.active { pointer-events:auto; cursor:crosshair; }
+    .pen-bar { position:fixed; bottom:1rem; right:1rem; z-index:95; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:.4rem .8rem; display:flex; gap:.4rem; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+    input[type="range"] { width:100%; accent-color:var(--primary); }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 12</span>
+    <a href="missions.html?activity=112">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <header class="topbar">
+    <div class="row">
+
+      <span class="badge">ป.1 บทที่ 12: การบวกที่ผลบวกไม่เกิน 100</span>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnFont">A+</button>
+      <button class="btn" id="btnTheme">โหมดมืด</button>
+      <button class="btn" id="btnPen">ปากกา</button>
+      <button class="btn" id="btnFull">เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="steps">
+      <button class="btn active" data-step="1">1. การบวกไม่มีทด</button>
+      <button class="btn" data-step="2">2. การบวกที่มีการทด</button>
+      <button class="btn" data-step="3">3. ทดสอบความเข้าใจ</button>
+    </div>
+
+    <section id="step1" class="card">
+      <h2>ขั้นที่ 1: การบวกจำนวนสองหลัก (ไม่มีการทด)</h2>
+      <p>ปรับตัวตั้งและตัวบวกที่ผลรวมหลักหน่วยไม่เกิน 9 เพื่อดูการรวมแท่งสิบและลูกบาศก์หน่วย</p>
+      <div class="grid-2">
+        <div class="stat-box">
+          <label>ตัวตั้ง: <strong id="a1Lbl">23</strong>
+            <input type="range" id="a1" min="11" max="54" value="23" />
+          </label>
+          <label style="display:block;margin-top:.75rem">ตัวบวก: <strong id="b1Lbl">14</strong>
+            <input type="range" id="b1" min="10" max="45" value="14" />
+          </label>
+          <div id="blocks1" style="margin-top:1rem"></div>
+        </div>
+        <div class="stat-box" style="text-align:center">
+          <div class="col-add" id="col1"></div>
+          <p id="explain1" style="font-weight:600;margin-top:.75rem"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="step2" class="card hidden">
+      <h2>ขั้นที่ 2: การบวกที่มีการทด (ครบ 10 หน่วย ทด 1 สิบ)</h2>
+      <p>เมื่อรวมหลักหน่วยได้ตั้งแต่ 10 ขึ้นไป ให้มัด 10 หน่วยเป็น <strong>1 สิบ</strong> แล้วทดไปที่หลักสิบ</p>
+      <div class="grid-2">
+        <div class="stat-box">
+          <label>ตัวตั้ง: <strong id="a2Lbl">28</strong>
+            <input type="range" id="a2" min="15" max="69" value="28" />
+          </label>
+          <label style="display:block;margin-top:.75rem">ตัวบวก: <strong id="b2Lbl">17</strong>
+            <input type="range" id="b2" min="12" max="29" value="17" />
+          </label>
+          <div class="row" style="margin-top:.75rem">
+            <button class="btn primary" id="btnToggleCarry">สลับ: แสดงการทด 1 สิบ</button>
+          </div>
+          <div id="blocks2" style="margin-top:1rem"></div>
+        </div>
+        <div class="stat-box" style="text-align:center">
+          <div class="col-add" id="col2"></div>
+          <p id="explain2" style="font-weight:600;margin-top:.75rem"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="step3" class="card hidden">
+      <h2>ขั้นที่ 3: ทดสอบความเข้าใจ (<span id="qCounter">1/5</span>)</h2>
+      <div id="quizBox"></div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn primary" id="btnNextQ">ข้อถัดไป</button>
+        <button class="btn" id="btnResetQ">เริ่มใหม่ (R)</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="pen-bar hidden" id="penBar">
+    <button class="btn" data-color="#DC2626">แดง</button>
+    <button class="btn" data-color="#2563EB">น้ำเงิน</button>
+    <button class="btn" id="btnPenClear">ล้างหมึก</button>
+  </div>
+
+  <script>
+    (function(){
+      let curStep = 1;
+      const stepBtns = document.querySelectorAll('[data-step]');
+      function setStep(s){
+        curStep = s;
+        stepBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.step) === s));
+        [1,2,3].forEach(i => document.getElementById('step'+i).classList.toggle('hidden', i !== s));
+      }
+      stepBtns.forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+
+      document.getElementById('btnFont').addEventListener('click', () => document.documentElement.classList.toggle('large-font'));
+      const btnTheme = document.getElementById('btnTheme');
+      btnTheme.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+        btnTheme.textContent = dark ? 'โหมดมืด' : 'โหมดสว่าง';
+        try { localStorage.setItem('krudo_theme', dark ? 'light' : 'dark'); } catch(e){}
+      });
+      try {
+        if (localStorage.getItem('krudo_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          btnTheme.textContent = 'โหมดสว่าง';
+        }
+      } catch(e){}
+      document.getElementById('btnFull').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen().catch(()=>{});
+      });
+
+      const canvas = document.getElementById('penCanvas'), ctx = canvas.getContext('2d'), penBar = document.getElementById('penBar');
+      let penOn = false, drawing = false, penColor = '#DC2626';
+      function resizePen(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resizePen(); window.addEventListener('resize', resizePen);
+      document.getElementById('btnPen').addEventListener('click', () => { penOn=!penOn; canvas.classList.toggle('active', penOn); penBar.classList.toggle('hidden', !penOn); });
+      penBar.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => penColor = b.dataset.color));
+      document.getElementById('btnPenClear').addEventListener('click', () => ctx.clearRect(0,0,canvas.width,canvas.height));
+      canvas.addEventListener('pointerdown', e => { if(!penOn) return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+      canvas.addEventListener('pointermove', e => { if(!penOn||!drawing) return; ctx.strokeStyle=penColor; ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+      window.addEventListener('pointerup', () => drawing=false);
+
+      function makeBlocks(n){
+        const t = Math.floor(n/10), o = n%10;
+        return '<span class="ten-rod"></span>'.repeat(t) + ' ' + '<span class="one-cube"></span>'.repeat(o);
+      }
+
+      const a1 = document.getElementById('a1'), b1 = document.getElementById('b1');
+      function render1(){
+        let x = Number(a1.value), y = Number(b1.value);
+        if ((x % 10) + (y % 10) > 9) { y = Math.floor(y/10)*10 + (9 - (x%10)); b1.value = y; }
+        document.getElementById('a1Lbl').textContent = x;
+        document.getElementById('b1Lbl').textContent = y;
+        const sum = x + y;
+        document.getElementById('blocks1').innerHTML = `<div>${x}: ${makeBlocks(x)}</div><div style="margin-top:.4rem">${y}: ${makeBlocks(y)}</div>`;
+        document.getElementById('col1').innerHTML = `<div>&nbsp;&nbsp;${x}</div><div style="border-bottom:3px solid var(--text)">+ ${y}</div><div style="color:var(--primary)">&nbsp;&nbsp;${sum}</div>`;
+        document.getElementById('explain1').textContent = `หลักหน่วย: ${x%10} + ${y%10} = ${sum%10} | หลักสิบ: ${Math.floor(x/10)} + ${Math.floor(y/10)} = ${Math.floor(sum/10)}`;
+      }
+      a1.addEventListener('input', render1); b1.addEventListener('input', render1); render1();
+
+      const a2 = document.getElementById('a2'), b2 = document.getElementById('b2');
+      let showCarry = true;
+      document.getElementById('btnToggleCarry').addEventListener('click', () => { showCarry = !showCarry; render2(); });
+      function render2(){
+        let x = Number(a2.value), y = Number(b2.value);
+        if (x + y > 99) { y = 99 - x; b2.value = y; }
+        document.getElementById('a2Lbl').textContent = x;
+        document.getElementById('b2Lbl').textContent = y;
+        const onesSum = (x%10) + (y%10);
+        const carry = onesSum >= 10 ? 1 : 0;
+        const sum = x + y;
+        document.getElementById('blocks2').innerHTML = `<div>${x}: ${makeBlocks(x)}</div><div style="margin-top:.4rem">${y}: ${makeBlocks(y)}</div><div style="margin-top:.5rem;color:var(--success);font-weight:700">ผลรวม (${sum}): ${makeBlocks(sum)}</div>`;
+        document.getElementById('col2').innerHTML = `<div style="font-size:.6em;color:var(--danger)">${showCarry && carry ? '¹&nbsp;&nbsp;' : '&nbsp;'}</div><div>&nbsp;&nbsp;${x}</div><div style="border-bottom:3px solid var(--text)">+ ${y}</div><div style="color:var(--primary)">&nbsp;&nbsp;${sum}</div>`;
+        document.getElementById('explain2').textContent = carry ? `หลักหน่วย: ${x%10} + ${y%10} = ${onesSum} (เขียน ${onesSum%10} ทด 1 ไปหลักสิบ)` : `หลักหน่วย: ${x%10} + ${y%10} = ${onesSum} (ไม่มีทด)`;
+      }
+      a2.addEventListener('input', render2); b2.addEventListener('input', render2); render2();
+
+      const questions = [
+        { q: '34 + 25 เท่ากับเท่าไร?', opts: ['58', '59', '69'], ans: 1, exp: '4 + 5 = 9 และ 30 + 20 = 50 รวมเป็น 59' },
+        { q: '48 + 16 เท่ากับเท่าไร?', opts: ['54', '64', '62'], ans: 1, exp: '8 + 6 = 14 (ใส่ 4 ทด 1) และ 4 + 1 + 1 = 6 ได้ 64' },
+        { q: '57 + 20 เท่ากับเท่าไร?', opts: ['77', '70', '87'], ans: 0, exp: '7 + 0 = 7 และ 50 + 20 = 70 รวมเป็น 77' },
+        { q: '29 + 35 เท่ากับเท่าไร?', opts: ['54', '64', '65'], ans: 1, exp: '9 + 5 = 14 (ใส่ 4 ทด 1) และ 2 + 3 + 1 = 6 ได้ 64' },
+        { q: 'ข้อใดมีผลบวกเท่ากับ 80?', opts: ['45 + 35', '45 + 25', '50 + 20'], ans: 0, exp: '45 + 35 = 80' }
+      ];
+      let qi = 0, answered = false;
+      function renderQ(){
+        answered = false;
+        const item = questions[qi];
+        document.getElementById('qCounter').textContent = `${qi+1}/${questions.length}`;
+        const box = document.getElementById('quizBox');
+        box.innerHTML = `<p style="font-weight:700;font-size:1.1em">${item.q}</p>` +
+          item.opts.map((o, idx) => `<button class="quiz-opt" data-idx="${idx}">${o}</button>`).join('') +
+          `<div id="qExp" style="margin-top:.75rem;font-weight:600"></div>`;
+        box.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const idx = Number(btn.dataset.idx);
+          box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            if (i === item.ans) b.classList.add('correct');
+            else if (i === idx) b.classList.add('wrong');
+          });
+          document.getElementById('qExp').textContent = (idx === item.ans ? 'ถูกต้อง! ' : 'ยังไม่ถูก: ') + item.exp;
+        }));
+      }
+      document.getElementById('btnNextQ').addEventListener('click', () => { qi = (qi + 1) % questions.length; renderQ(); });
+      document.getElementById('btnResetQ').addEventListener('click', () => { qi = 0; renderQ(); });
+      renderQ();
+
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space') { e.preventDefault(); setStep(curStep % 3 + 1); }
+        else if (e.key === 'r' || e.key === 'R') { qi = 0; renderQ(); setStep(1); }
+      });
+    })();
+  </script>
+</body>
+</html>

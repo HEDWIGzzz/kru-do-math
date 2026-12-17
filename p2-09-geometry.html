@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.2 บทที่ 9: รูปเรขาคณิต | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --bg-soft: #FFF6E5;
+      --surface: #FFFFFF;
+      --surface-alt: #F9F5FF;
+      --text: #2B2D42;
+      --text-muted: #5C627D;
+      --border: #EFE5D5;
+      --shadow: 0 10px 28px rgba(43, 45, 66, 0.08);
+      --shadow-sm: 0 4px 12px rgba(43, 45, 66, 0.06);
+      --pink: #FF6B8B;
+      --pink-soft: #FFE4EC;
+      --yellow: #FFB703;
+      --yellow-soft: #FFF3CC;
+      --mint: #2EC4B6;
+      --mint-soft: #DCF8F5;
+      --blue: #4EA8DE;
+      --blue-soft: #E0F2FE;
+      --purple: #9B72CF;
+      --purple-soft: #F1E8FF;
+      --coral: #FF7B54;
+      --radius-lg: 1.5rem;
+      --radius-md: 1.1rem;
+      --radius-pill: 9999px;
+      --font-scale: 1;
+    }
+
+    html.dark {
+      --bg: #171923;
+      --bg-soft: #1F2433;
+      --surface: #232838;
+      --surface-alt: #2A3044;
+      --text: #F7FAFC;
+      --text-muted: #CBD5E0;
+      --border: #363E57;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --pink-soft: #4A2433;
+      --yellow-soft: #42361B;
+      --mint-soft: #1C3E3B;
+      --blue-soft: #1D354A;
+      --purple-soft: #35294A;
+    }
+
+    html.font-lg { --font-scale: 1.14; }
+    html.font-xl { --font-scale: 1.28; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 183, 3, 0.10) 0%, transparent 28%),
+        radial-gradient(circle at 88% 15%, rgba(78, 168, 222, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(255, 107, 139, 0.08) 0%, transparent 32%);
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.5rem;
+    }
+
+    /* Top Classroom Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.7rem 1rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--yellow-soft);
+      color: var(--text);
+      border: 2px solid var(--yellow);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.95em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.92em;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 0.95rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 0 var(--border);
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--blue);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--text);
+      box-shadow: 0 3px 0 var(--blue);
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: #FFFFFF;
+      border-color: #E04F70;
+      box-shadow: 0 4px 0 #C83E5D;
+    }
+
+    .btn-primary:hover {
+      border-color: #C83E5D;
+      background: #F45B7D;
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #FFFFFF;
+      border-color: #22A699;
+      box-shadow: 0 4px 0 #1B8A7F;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #2B2D42;
+      border-color: #E09F00;
+      box-shadow: 0 4px 0 #C98E00;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: #7E56B5;
+      box-shadow: 0 4px 0 #6A449E;
+    }
+
+    /* Header & 3-Step Tabs */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.65em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98em;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .step-tab {
+      font-family: inherit;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 0.9rem;
+      min-height: 58px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.98em;
+      color: var(--text-muted);
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .step-tab .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--yellow);
+      color: #2B2D42;
+    }
+
+    /* Main Card */
+    .stage-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .step-panel {
+      display: none;
+      animation: fadePop 0.25s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceJoy {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.08) rotate(-2deg); }
+      70% { transform: scale(0.97) rotate(2deg); }
+    }
+
+    .joy-anim {
+      animation: bounceJoy 0.45s ease;
+    }
+
+    /* Step 1: Shape Explorer */
+    .shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .shape-pill {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95em;
+      padding: 0.55rem 1rem;
+      min-height: 46px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 3px 0 var(--border);
+      transition: all 0.16s ease;
+    }
+
+    .shape-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    .shape-pill.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      box-shadow: 0 4px 0 var(--pink);
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .canvas-box {
+      background: var(--bg-soft);
+      border: 2.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 330px;
+      position: relative;
+    }
+
+    .shape-svg-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shape-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .shape-name-big {
+      margin: 0;
+      font-size: 1.55em;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86em;
+      font-weight: 700;
+    }
+
+    .tag-polygon {
+      background: var(--mint-soft);
+      color: var(--text);
+      border: 1.5px solid var(--mint);
+    }
+
+    .tag-curved {
+      background: var(--purple-soft);
+      color: var(--text);
+      border: 1.5px solid var(--purple);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 1.35em;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .progress-counter {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .real-world-box {
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.94em;
+    }
+
+    /* Step 2: Pattern Train */
+    .pattern-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .pattern-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .streak-badge {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .train-track-card {
+      background: var(--blue-soft);
+      border: 2.5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1rem 0.9rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .train-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.55rem;
+      min-width: max-content;
+      padding: 0.4rem 0.25rem;
+    }
+
+    .locomotive {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-right: 0.25rem;
+      transform: scaleX(-1);
+      user-select: none;
+    }
+
+    .train-car {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 1.15rem;
+      width: 78px;
+      height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 5px 0 rgba(43, 45, 66, 0.12);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .train-car::after,
+    .train-car::before {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4A5568;
+      border: 2px solid #2D3748;
+    }
+
+    .train-car::before { left: 12px; }
+    .train-car::after { right: 12px; }
+
+    .train-car.core-highlight {
+      border-color: var(--yellow);
+      background: var(--yellow-soft);
+      transform: translateY(-4px);
+    }
+
+    .train-car.mystery-car {
+      border: 3px dashed var(--pink);
+      background: var(--pink-soft);
+    }
+
+    .mystery-q {
+      font-size: 2em;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .train-rule-banner {
+      text-align: center;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      font-size: 0.94em;
+      color: var(--text);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .choice-card {
+      font-family: inherit;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 0.7rem;
+      min-height: 112px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.16s ease;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--purple);
+      box-shadow: 0 6px 0 var(--purple);
+    }
+
+    .choice-card.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      box-shadow: 0 4px 0 var(--mint);
+    }
+
+    .choice-card.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      box-shadow: 0 4px 0 var(--pink);
+    }
+
+    .feedback-banner {
+      margin-top: 0.95rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .feedback-banner.show {
+      display: flex;
+      animation: fadePop 0.2s ease;
+    }
+
+    .feedback-banner.ok {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint);
+    }
+
+    .feedback-banner.retry {
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow);
+    }
+
+    /* Step 3: Quiz */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-dots {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .quiz-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88em;
+      color: var(--text-muted);
+    }
+
+    .quiz-dot.current {
+      border-color: var(--yellow);
+      background: var(--yellow-soft);
+      color: var(--text);
+    }
+
+    .quiz-dot.done-ok {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: #FFFFFF;
+    }
+
+    .quiz-dot.done-no {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .quiz-stage {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .quiz-question-text {
+      margin: 0 0 0.85rem;
+      font-size: 1.25em;
+      font-weight: 700;
+    }
+
+    .quiz-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      min-height: 110px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt-btn {
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      min-height: 58px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      box-shadow: 0 4px 0 var(--mint);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      box-shadow: 0 4px 0 var(--pink);
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .stars-big {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85em;
+      color: var(--text-muted);
+    }
+
+    /* Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 900;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 0.9rem;
+      box-shadow: var(--shadow);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pen-palette.open {
+      display: flex;
+      animation: fadePop 0.2s ease;
+    }
+
+    .pen-color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--border);
+      cursor: pointer;
+    }
+
+    .pen-color-dot.active {
+      box-shadow: 0 0 0 3px var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .explorer-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        justify-content: center;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p2">‹ กลับคลังสื่อ</a>
+    <span>ป.2 · บท 9</span>
+    <a href="missions.html?activity=209">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <div id="penPalette" class="pen-palette" aria-label="เครื่องมือปากกาวาดหน้าจอ">
+    <span style="font-weight:700;font-size:0.9em;">✏️ สีปากกา:</span>
+    <button type="button" class="pen-color-dot active" data-color="#FF477E" style="background:#FF477E;" aria-label="สีชมพูแดง"></button>
+    <button type="button" class="pen-color-dot" data-color="#2563EB" style="background:#2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color-dot" data-color="#10B981" style="background:#10B981;" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-color-dot" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีส้มเหลือง"></button>
+    <button type="button" class="btn" id="clearPenBtn" style="min-height:36px;padding:0.3rem 0.75rem;">🧹 ล้างเส้น</button>
+    <button type="button" class="btn btn-primary" id="closePenBtn" style="min-height:36px;padding:0.3rem 0.75rem;">ปิดปากกา</button>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+
+        <span class="brand-badge">🎨 KRU DO MATH • ป.2</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="fontSizeBtn" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn" id="penToggleBtn" title="เขียนทับหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn" id="themeToggleBtn" title="สลับโหมดมืด/สว่าง">🌙 โหมดมืด</button>
+        <button type="button" class="btn" id="fullscreenBtn" title="ขยายเต็มจอ">⛶ เต็มจอ</button>
+      </div>
+    </header>
+
+    <div class="hero-header">
+      <h1 class="hero-title">🔺 บทที่ 9: รูปเรขาคณิตสุดน่ารัก 🟣</h1>
+      <p class="hero-sub">ป.2 เล่ม 2 • สำรวจรูปหลายเหลี่ยม วงกลม วงรี และขบวนรถไฟแบบรูปซ้ำ</p>
+    </div>
+
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="stepTab1">
+        <span class="step-num">1</span>
+        <span>🔺 รู้จักรูปเรขาคณิต</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="stepTab2">
+        <span class="step-num">2</span>
+        <span>🚂 ขบวนรถไฟแบบรูปซ้ำ</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="stepTab3">
+        <span class="step-num">3</span>
+        <span>⭐ ทดสอบความเข้าใจ</span>
+      </button>
+    </nav>
+
+    <main class="stage-card">
+      <!-- STEP 1 -->
+      <section id="step1Panel" class="step-panel active">
+        <div id="shapePills" class="shape-pills"></div>
+        <div class="explorer-grid">
+          <div class="canvas-box">
+            <div id="shapeSvgWrap" class="shape-svg-wrap"></div>
+            <div class="explorer-controls">
+              <button type="button" class="btn btn-primary" id="countSideBtn">📏 นับด้าน (+1)</button>
+              <button type="button" class="btn btn-purple" id="countVertexBtn">✨ นับมุม (+1)</button>
+              <button type="button" class="btn btn-mint" id="showAllBtn">👀 แสดงทั้งหมด</button>
+              <button type="button" class="btn" id="resetShapeBtn">🔄 เริ่มนับใหม่</button>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-header">
+              <h2 id="shapeTitle" class="shape-name-big">รูปสามเหลี่ยม 🔺</h2>
+              <span id="shapeTypeTag" class="tag-pill tag-polygon">รูปหลายเหลี่ยม</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-card">
+                <div class="stat-label">จำนวนด้าน (ขอบตรง)</div>
+                <div id="shapeSidesMath" class="stat-val"></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">จำนวนมุม</div>
+                <div id="shapeVerticesMath" class="stat-val"></div>
+              </div>
+            </div>
+            <div id="countProgressBox" class="progress-counter">
+              👆 ลองกดปุ่ม <strong>"นับด้าน"</strong> หรือ <strong>"นับมุม"</strong> เพื่อดูตัวเลขบนรูปได้เลย!
+            </div>
+            <div id="shapeDescBox" class="real-world-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step2Panel" class="step-panel">
+        <div class="pattern-toolbar">
+          <div class="pattern-modes">
+            <button type="button" class="btn active" data-pmode="color" id="pmodeColor">🎨 แบบรูปสี</button>
+            <button type="button" class="btn" data-pmode="size" id="pmodeSize">📏 แบบรูปขนาด</button>
+            <button type="button" class="btn" data-pmode="shape" id="pmodeShape">🔺 แบบรูปร่าง</button>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <span class="streak-badge" id="patternStreakBadge">🌟 ทำถูกต่อเนื่อง: 0 ข้อ</span>
+            <button type="button" class="btn btn-yellow" id="toggleRuleBtn">💡 แสดงชุดที่ซ้ำ</button>
+            <button type="button" class="btn btn-primary" id="newPatternBtn">🎲 โจทย์ใหม่</button>
+          </div>
+        </div>
+
+        <div class="train-track-card">
+          <div id="trainRow" class="train-row"></div>
+          <div id="trainRuleText" class="train-rule-banner">เอ๊ะ! โบกี้สุดท้ายควรเป็นรูปไหนดีนะ? เลือกคำตอบด้านล่างเลย 👇</div>
+        </div>
+
+        <div id="patternChoices" class="choice-grid"></div>
+        <div id="patternFeedback" class="feedback-banner">
+          <span id="patternFeedbackMsg"></span>
+          <button type="button" class="btn btn-mint" id="nextPatternBtn">ขบวนต่อไป &rarr;</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step3Panel" class="step-panel">
+        <div class="quiz-top">
+          <div class="quiz-dots" id="quizDots"></div>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <span class="streak-badge" id="quizScoreBadge">🏆 คะแนน: 0 / 5</span>
+            <button type="button" class="btn" id="restartQuizBtn">🔄 เริ่มทดสอบใหม่</button>
+          </div>
+        </div>
+        <div id="quizContent" class="quiz-stage"></div>
+      </section>
+    </main>
+
+    <p class="shortcut-hint">⌨️ ปุ่มลัดห้องเรียน: กด <strong>Space</strong> เพื่อไปขั้นถัดไป • กด <strong>R</strong> เพื่อรีเซ็ตขั้นปัจจุบัน</p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage helpers
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // Toast helper
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2000);
+      }
+
+      // KaTeX helper
+      function renderMath(el, tex, fallbackText) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(tex, el, { throwOnError: false, displayMode: false });
+            return;
+          } catch (e) {}
+        }
+        el.textContent = fallbackText;
+      }
+
+      // Cute Shape SVG Generator
+      function regularPolyPoints(sides, cx, cy, r, offsetDeg) {
+        var pts = [];
+        var offset = (offsetDeg || -90) * Math.PI / 180;
+        for (var i = 0; i < sides; i++) {
+          var a = offset + (i * 2 * Math.PI) / sides;
+          pts.push([
+            +(cx + r * Math.cos(a)).toFixed(1),
+            +(cy + r * Math.sin(a)).toFixed(1)
+          ]);
+        }
+        return pts;
+      }
+
+      function makeCuteFace(cx, cy, scale) {
+        var s = scale || 1;
+        var eyeDx = 16 * s;
+        var eyeY = cy - 4 * s;
+        var eyeR = 4.2 * s;
+        var cheekDx = 24 * s;
+        var cheekY = cy + 6 * s;
+        var cheekR = 5 * s;
+        var mouthW = 10 * s;
+        var mouthY = cy + 8 * s;
+        return (
+          '<circle cx="' + (cx - eyeDx) + '" cy="' + eyeY + '" r="' + eyeR + '" fill="#2B2D42" />' +
+          '<circle cx="' + (cx + eyeDx) + '" cy="' + eyeY + '" r="' + eyeR + '" fill="#2B2D42" />' +
+          '<circle cx="' + (cx - eyeDx - 1.3 * s) + '" cy="' + (eyeY - 1.3 * s) + '" r="' + (1.5 * s) + '" fill="#FFFFFF" />' +
+          '<circle cx="' + (cx + eyeDx - 1.3 * s) + '" cy="' + (eyeY - 1.3 * s) + '" r="' + (1.5 * s) + '" fill="#FFFFFF" />' +
+          '<circle cx="' + (cx - cheekDx) + '" cy="' + cheekY + '" r="' + cheekR + '" fill="#FF8FA3" opacity="0.7" />' +
+          '<circle cx="' + (cx + cheekDx) + '" cy="' + cheekY + '" r="' + cheekR + '" fill="#FF8FA3" opacity="0.7" />' +
+          '<path d="M ' + (cx - mouthW) + ' ' + mouthY + ' Q ' + cx + ' ' + (mouthY + 10 * s) + ' ' + (cx + mouthW) + ' ' + mouthY + '" fill="none" stroke="#2B2D42" stroke-width="' + (3.2 * s) + '" stroke-linecap="round" />'
+        );
+      }
+
+      // Shape database for Step 1
+      var SHAPES = [
+        {
+          id: 'triangle',
+          name: 'รูปสามเหลี่ยม',
+          emoji: '🔺',
+          sides: 3,
+          vertices: 3,
+          isPolygon: true,
+          fill: '#FF8FA3',
+          stroke: '#E04F70',
+          points: regularPolyPoints(3, 140, 138, 92, -90),
+          examples: 'เช่น พิซซ่า 🍕 แซนด์วิช 🥪 และป้ายเตือนจราจร ⚠️'
+        },
+        {
+          id: 'quadrilateral',
+          name: 'รูปสี่เหลี่ยม',
+          emoji: '🟦',
+          sides: 4,
+          vertices: 4,
+          isPolygon: true,
+          fill: '#72EFDD',
+          stroke: '#2EC4B6',
+          points: [[62, 52], [218, 52], [218, 198], [62, 198]],
+          examples: 'เช่น สมุด 📒 หน้าต่าง 🪟 และกระดานหน้าห้อง 🏫'
+        },
+        {
+          id: 'pentagon',
+          name: 'รูปห้าเหลี่ยม',
+          emoji: '⬟',
+          sides: 5,
+          vertices: 5,
+          isPolygon: true,
+          fill: '#FFD166',
+          stroke: '#E09F00',
+          points: regularPolyPoints(5, 140, 132, 92, -90),
+          examples: 'เช่น หลังคาบ้าน 🏠 และลายบนลูกฟุตบอล ⚽'
+        },
+        {
+          id: 'hexagon',
+          name: 'รูปหกเหลี่ยม',
+          emoji: '🛑',
+          sides: 6,
+          vertices: 6,
+          isPolygon: true,
+          fill: '#A0C4FF',
+          stroke: '#4EA8DE',
+          points: regularPolyPoints(6, 140, 125, 92, -90),
+          examples: 'เช่น รังผึ้ง 🍯 และหัวน็อตไขควง 🔩'
+        },
+        {
+          id: 'octagon',
+          name: 'รูปแปดเหลี่ยม',
+          emoji: '🛑',
+          sides: 8,
+          vertices: 8,
+          isPolygon: true,
+          fill: '#CDB4DB',
+          stroke: '#9B72CF',
+          points: regularPolyPoints(8, 140, 125, 92, -67.5),
+          examples: 'เช่น ป้ายหยุดจราจร (STOP) 🛑 และนาฬิกาแขวนผนัง 🕰️'
+        },
+        {
+          id: 'circle',
+          name: 'วงกลม',
+          emoji: '🟣',
+          sides: 0,
+          vertices: 0,
+          isPolygon: false,
+          fill: '#FFADAD',
+          stroke: '#FF6B8B',
+          examples: 'เช่น นาฬิกา ⏰ เหรียญบาท 🪙 และล้อจักรยาน 🚲'
+        },
+        {
+          id: 'ellipse',
+          name: 'วงรี',
+          emoji: '🥚',
+          sides: 0,
+          vertices: 0,
+          isPolygon: false,
+          fill: '#CAFFBF',
+          stroke: '#2EC4B6',
+          examples: 'เช่น ไข่ไก่ 🥚 แตงโม 🍉 และกระจกส่องหน้า 🪞'
+        }
+      ];
+
+      // App State
+      var state = {
+        step: 1,
+        shapeIndex: 0,
+        countedSides: 0,
+        countedVertices: 0,
+        curveTraced: false,
+        patternMode: 'color',
+        patternStreak: 0,
+        showRule: false,
+        patternSolved: false,
+        currentPattern: null,
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: [],
+        quizQuestions: []
+      };
+
+      // --- TOPBAR CONTROLS ---
+      var themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        themeBtn.classList.toggle('active', isDark);
+        safeSet('krudomath_p2_09_dark', isDark ? '1' : '0');
+      }
+      applyTheme(safeGet('krudomath_p2_09_dark', '0') === '1');
+      themeBtn.addEventListener('click', function () {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      var fontSizes = ['normal', 'lg', 'xl'];
+      var fontIdx = Math.max(0, fontSizes.indexOf(safeGet('krudomath_p2_09_font', 'normal')));
+      var fontBtn = document.getElementById('fontSizeBtn');
+      function applyFont(idx) {
+        document.documentElement.classList.remove('font-lg', 'font-xl');
+        if (idx === 1) document.documentElement.classList.add('font-lg');
+        if (idx === 2) document.documentElement.classList.add('font-xl');
+        fontBtn.textContent = idx === 0 ? 'A+' : (idx === 1 ? 'A++' : 'A+++');
+        fontBtn.classList.toggle('active', idx > 0);
+        safeSet('krudomath_p2_09_font', fontSizes[idx]);
+      }
+      applyFont(fontIdx);
+      fontBtn.addEventListener('click', function () {
+        fontIdx = (fontIdx + 1) % fontSizes.length;
+        applyFont(fontIdx);
+        showToast(fontIdx === 0 ? 'ตัวอักษรขนาดปกติ' : 'ขยายตัวอักษรใหญ่ขึ้นแล้ว!');
+      });
+
+      var fsBtn = document.getElementById('fullscreenBtn');
+      fsBtn.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {
+              showToast('เบราว์เซอร์ไม่รองรับโหมดเต็มจอในหน้าต่างนี้');
+            });
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      });
+
+      // --- PEN OVERLAY ---
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penPalette = document.getElementById('penPalette');
+      var penToggleBtn = document.getElementById('penToggleBtn');
+      var penActive = false;
+      var penColor = '#FF477E';
+      var isDrawing = false;
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = window.innerWidth * dpr;
+        penCanvas.height = window.innerHeight * dpr;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        penCanvas.classList.toggle('drawing', penActive);
+        penPalette.classList.toggle('open', penActive);
+        penToggleBtn.classList.toggle('active', penActive);
+      }
+
+      penToggleBtn.addEventListener('click', function () { togglePen(); });
+      document.getElementById('closePenBtn').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('clearPenBtn').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('ล้างเส้นปากกาแล้ว 🧹');
+      });
+
+      var colorDots = penPalette.querySelectorAll('.pen-color-dot');
+      colorDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          colorDots.forEach(function (d) { d.classList.remove('active'); });
+          dot.classList.add('active');
+          penColor = dot.getAttribute('data-color');
+        });
+      });
+
+      function getPos(e) {
+        if (e.touches && e.touches.length) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function startDraw(e) {
+        if (!penActive) return;
+        isDrawing = true;
+        var p = getPos(e);
+        penCtx.beginPath();
+        penCtx.moveTo(p.x, p.y);
+        penCtx.strokeStyle = penColor;
+        penCtx.lineWidth = 4.5;
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+      }
+
+      function moveDraw(e) {
+        if (!penActive || !isDrawing) return;
+        var p = getPos(e);
+        penCtx.lineTo(p.x, p.y);
+        penCtx.stroke();
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      penCanvas.addEventListener('mousedown', startDraw);
+      penCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      penCanvas.addEventListener('touchstart', function (e) { if (penActive) { e.preventDefault(); startDraw(e); } }, { passive: false });
+      penCanvas.addEventListener('touchmove', function (e) { if (penActive) { e.preventDefault(); moveDraw(e); } }, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      // --- 3-STEP NAVIGATION ---
+      function setStep(stepNum) {
+        state.step = stepNum;
+        [1, 2, 3].forEach(function (n) {
+          document.getElementById('stepTab' + n).classList.toggle('active', n === stepNum);
+          document.getElementById('step' + n + 'Panel').classList.toggle('active', n === stepNum);
+        });
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+
+      // --- STEP 1: SHAPE EXPLORER ---
+      var shapePillsEl = document.getElementById('shapePills');
+      SHAPES.forEach(function (sh, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shape-pill' + (idx === 0 ? ' active' : '');
+        btn.setAttribute('data-shape-idx', String(idx));
+        btn.innerHTML = '<span>' + sh.emoji + '</span><span>' + sh.name + '</span>';
+        btn.addEventListener('click', function () {
+          selectShape(idx);
+        });
+        shapePillsEl.appendChild(btn);
+      });
+
+      function selectShape(idx) {
+        state.shapeIndex = idx;
+        state.countedSides = 0;
+        state.countedVertices = 0;
+        state.curveTraced = false;
+        shapePillsEl.querySelectorAll('.shape-pill').forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+        renderStep1();
+      }
+
+      function renderStep1() {
+        var sh = SHAPES[state.shapeIndex];
+        var svgWrap = document.getElementById('shapeSvgWrap');
+        var svgParts = ['<svg viewBox="0 0 280 250" aria-label="' + sh.name + '">'];
+
+        if (sh.isPolygon) {
+          var ptsStr = sh.points.map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+          svgParts.push(
+            '<polygon points="' + ptsStr + '" fill="' + sh.fill + '" stroke="' + sh.stroke + '" stroke-width="5" stroke-linejoin="round" />'
+          );
+
+          // Highlighted sides
+          for (var i = 0; i < state.countedSides; i++) {
+            var p1 = sh.points[i];
+            var p2 = sh.points[(i + 1) % sh.points.length];
+            var mx = (p1[0] + p2[0]) / 2;
+            var my = (p1[1] + p2[1]) / 2;
+            svgParts.push(
+              '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="#FFB703" stroke-width="9" stroke-linecap="round" />' +
+              '<circle cx="' + mx + '" cy="' + my + '" r="13" fill="#FFB703" stroke="#FFFFFF" stroke-width="2.5" />' +
+              '<text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#2B2D42">' + (i + 1) + '</text>'
+            );
+          }
+
+          // Cute smiling face in centroid
+          var cx = sh.points.reduce(function (s, p) { return s + p[0]; }, 0) / sh.points.length;
+          var cy = sh.points.reduce(function (s, p) { return s + p[1]; }, 0) / sh.points.length;
+          svgParts.push(makeCuteFace(cx, cy + 4, 0.95));
+
+          // Highlighted vertices
+          for (var j = 0; j < state.countedVertices; j++) {
+            var vp = sh.points[j];
+            svgParts.push(
+              '<circle cx="' + vp[0] + '" cy="' + vp[1] + '" r="14" fill="#9B72CF" stroke="#FFFFFF" stroke-width="3" />' +
+              '<text x="' + vp[0] + '" y="' + (vp[1] + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">' + (j + 1) + '</text>'
+            );
+          }
+        } else {
+          if (sh.id === 'circle') {
+            svgParts.push(
+              '<circle cx="140" cy="125" r="88" fill="' + sh.fill + '" stroke="' + sh.stroke + '" stroke-width="5" />'
+            );
+            if (state.curveTraced) {
+              svgParts.push(
+                '<circle cx="140" cy="125" r="95" fill="none" stroke="#FFB703" stroke-width="6" stroke-dasharray="12 8" />'
+              );
+            }
+            svgParts.push(makeCuteFace(140, 125, 1.05));
+          } else {
+            svgParts.push(
+              '<ellipse cx="140" cy="125" rx="108" ry="74" fill="' + sh.fill + '" stroke="' + sh.stroke + '" stroke-width="5" />'
+            );
+            if (state.curveTraced) {
+              svgParts.push(
+                '<ellipse cx="140" cy="125" rx="115" ry="81" fill="none" stroke="#FFB703" stroke-width="6" stroke-dasharray="12 8" />'
+              );
+            }
+            svgParts.push(makeCuteFace(140, 125, 1.0));
+          }
+        }
+
+        svgParts.push('</svg>');
+        svgWrap.innerHTML = svgParts.join('');
+
+        document.getElementById('shapeTitle').textContent = sh.name + ' ' + sh.emoji;
+        var tagEl = document.getElementById('shapeTypeTag');
+        if (sh.isPolygon) {
+          tagEl.textContent = 'รูปหลายเหลี่ยม';
+          tagEl.className = 'tag-pill tag-polygon';
+        } else {
+          tagEl.textContent = 'รูปที่มีขอบโค้ง';
+          tagEl.className = 'tag-pill tag-curved';
+        }
+
+        renderMath(document.getElementById('shapeSidesMath'), sh.sides + ' \\text{ ด้าน}', sh.sides + ' ด้าน');
+        renderMath(document.getElementById('shapeVerticesMath'), sh.vertices + ' \\text{ มุม}', sh.vertices + ' มุม');
+
+        var countBtn = document.getElementById('countSideBtn');
+        var vertexBtn = document.getElementById('countVertexBtn');
+        var showAllBtn = document.getElementById('showAllBtn');
+        var progressBox = document.getElementById('countProgressBox');
+
+        if (sh.isPolygon) {
+          countBtn.style.display = 'inline-flex';
+          vertexBtn.style.display = 'inline-flex';
+          showAllBtn.textContent = '👀 แสดงทั้งหมด';
+          if (state.countedSides === 0 && state.countedVertices === 0) {
+            progressBox.innerHTML = '👆 ลองกดปุ่ม <strong>"นับด้าน"</strong> หรือ <strong>"นับมุม"</strong> เพื่อดูตัวเลขบนรูปได้เลย!';
+          } else if (state.countedSides === sh.sides && state.countedVertices === sh.vertices) {
+            progressBox.innerHTML = '🎉 เยี่ยมมาก! <strong>' + sh.name + '</strong> มี <strong>' + sh.sides + ' ด้าน</strong> และ <strong>' + sh.vertices + ' มุม</strong> ครบแล้ว!';
+          } else {
+            progressBox.innerHTML = 'กำลังนับ: ด้าน <strong>' + state.countedSides + '/' + sh.sides + '</strong> • มุม <strong>' + state.countedVertices + '/' + sh.vertices + '</strong>';
+          }
+        } else {
+          countBtn.style.display = 'none';
+          vertexBtn.style.display = 'none';
+          showAllBtn.textContent = '✨ สำรวจขอบโค้ง';
+          progressBox.innerHTML = state.curveTraced
+            ? '🌟 เห็นไหมเอ่ย! <strong>' + sh.name + '</strong> มีแต่ขอบโค้ง ไม่มีด้านตรงและไม่มีมุม (0 ด้าน 0 มุม) จึง<strong>ไม่ใช่</strong>รูปหลายเหลี่ยมนะ!'
+            : '✨ กดปุ่ม <strong>"สำรวจขอบโค้ง"</strong> เพื่อดูลักษณะของ' + sh.name + 'สิ!';
+        }
+
+        document.getElementById('shapeDescBox').innerHTML = '<strong>🔍 สิ่งของรอบตัว:</strong> ' + sh.examples;
+      }
+
+      document.getElementById('countSideBtn').addEventListener('click', function () {
+        var sh = SHAPES[state.shapeIndex];
+        if (!sh.isPolygon) return;
+        if (state.countedSides < sh.sides) {
+          state.countedSides++;
+        } else {
+          state.countedSides = 1;
+        }
+        renderStep1();
+      });
+
+      document.getElementById('countVertexBtn').addEventListener('click', function () {
+        var sh = SHAPES[state.shapeIndex];
+        if (!sh.isPolygon) return;
+        if (state.countedVertices < sh.vertices) {
+          state.countedVertices++;
+        } else {
+          state.countedVertices = 1;
+        }
+        renderStep1();
+      });
+
+      document.getElementById('showAllBtn').addEventListener('click', function () {
+        var sh = SHAPES[state.shapeIndex];
+        if (sh.isPolygon) {
+          state.countedSides = sh.sides;
+          state.countedVertices = sh.vertices;
+        } else {
+          state.curveTraced = true;
+        }
+        renderStep1();
+      });
+
+      document.getElementById('resetShapeBtn').addEventListener('click', function () {
+        state.countedSides = 0;
+        state.countedVertices = 0;
+        state.curveTraced = false;
+        renderStep1();
+      });
+
+      renderStep1();
+
+      // --- STEP 2: PATTERN TRAIN ---
+      var MINI_COLORS = {
+        pink: { fill: '#FF8FA3', stroke: '#E04F70', label: 'สีชมพู' },
+        blue: { fill: '#72C2F1', stroke: '#2B82C9', label: 'สีฟ้า' },
+        yellow: { fill: '#FFD166', stroke: '#E09F00', label: 'สีเหลือง' },
+        mint: { fill: '#72EFDD', stroke: '#2EC4B6', label: 'สีเขียว' },
+        purple: { fill: '#CDB4DB', stroke: '#9B72CF', label: 'สีม่วง' }
+      };
+
+      var MINI_SHAPES = {
+        circle: 'วงกลม',
+        triangle: 'สามเหลี่ยม',
+        square: 'สี่เหลี่ยม',
+        pentagon: 'ห้าเหลี่ยม'
+      };
+
+      function renderMiniShapeSvg(shapeType, colorKey, sizeKey) {
+        var c = MINI_COLORS[colorKey] || MINI_COLORS.pink;
+        var scale = sizeKey === 'sm' ? 0.56 : (sizeKey === 'md' ? 0.78 : 1.0);
+        var r = 22 * scale;
+        var svg = '<svg width="56" height="56" viewBox="0 0 60 60" aria-hidden="true">';
+        if (shapeType === 'circle') {
+          svg += '<circle cx="30" cy="30" r="' + r + '" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="3" />';
+        } else if (shapeType === 'square') {
+          var s = r * 1.65;
+          var x = 30 - s / 2;
+          svg += '<rect x="' + x + '" y="' + x + '" width="' + s + '" height="' + s + '" rx="4" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="3" />';
+        } else if (shapeType === 'triangle') {
+          var pts = regularPolyPoints(3, 30, 32, r * 1.15, -90).map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+          svg += '<polygon points="' + pts + '" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="3" stroke-linejoin="round" />';
+        } else {
+          var pts5 = regularPolyPoints(5, 30, 31, r * 1.08, -90).map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+          svg += '<polygon points="' + pts5 + '" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="3" stroke-linejoin="round" />';
+        }
+        svg += makeCuteFace(30, 30, scale * 0.42);
+        svg += '</svg>';
+        return svg;
+      }
+
+      var PATTERN_BANK = {
+        color: [
+          {
+            core: [
+              { shape: 'circle', color: 'pink', size: 'lg', label: 'วงกลมชมพู' },
+              { shape: 'circle', color: 'blue', size: 'lg', label: 'วงกลมฟ้า' }
+            ],
+            len: 6,
+            rule: 'สลับสีซ้ำกันทีละ 2 รูป: ชมพู - ฟ้า'
+          },
+          {
+            core: [
+              { shape: 'square', color: 'yellow', size: 'lg', label: 'สี่เหลี่ยมเหลือง' },
+              { shape: 'square', color: 'mint', size: 'lg', label: 'สี่เหลี่ยมเขียว' },
+              { shape: 'square', color: 'purple', size: 'lg', label: 'สี่เหลี่ยมม่วง' }
+            ],
+            len: 6,
+            rule: 'ซ้ำชุดสี 3 สี: เหลือง - เขียว - ม่วง'
+          },
+          {
+            core: [
+              { shape: 'triangle', color: 'pink', size: 'lg', label: 'สามเหลี่ยมชมพู' },
+              { shape: 'triangle', color: 'pink', size: 'lg', label: 'สามเหลี่ยมชมพู' },
+              { shape: 'triangle', color: 'blue', size: 'lg', label: 'สามเหลี่ยมฟ้า' }
+            ],
+            len: 6,
+            rule: 'ซ้ำชุดสี: ชมพู - ชมพู - ฟ้า'
+          }
+        ],
+        size: [
+          {
+            core: [
+              { shape: 'circle', color: 'mint', size: 'lg', label: 'วงกลมใหญ่' },
+              { shape: 'circle', color: 'mint', size: 'sm', label: 'วงกลมเล็ก' }
+            ],
+            len: 6,
+            rule: 'สลับขนาดซ้ำกัน: ใหญ่ - เล็ก'
+          },
+          {
+            core: [
+              { shape: 'triangle', color: 'yellow', size: 'lg', label: 'สามเหลี่ยมใหญ่' },
+              { shape: 'triangle', color: 'yellow', size: 'sm', label: 'สามเหลี่ยมเล็ก' },
+              { shape: 'triangle', color: 'yellow', size: 'sm', label: 'สามเหลี่ยมเล็ก' }
+            ],
+            len: 6,
+            rule: 'ซ้ำชุดขนาด: ใหญ่ - เล็ก - เล็ก'
+          },
+          {
+            core: [
+              { shape: 'square', color: 'purple', size: 'sm', label: 'สี่เหลี่ยมเล็ก' },
+              { shape: 'square', color: 'purple', size: 'lg', label: 'สี่เหลี่ยมใหญ่' }
+            ],
+            len: 6,
+            rule: 'สลับขนาดซ้ำกัน: เล็ก - ใหญ่'
+          }
+        ],
+        shape: [
+          {
+            core: [
+              { shape: 'triangle', color: 'pink', size: 'lg', label: 'สามเหลี่ยม' },
+              { shape: 'circle', color: 'pink', size: 'lg', label: 'วงกลม' }
+            ],
+            len: 6,
+            rule: 'สลับรูปร่างซ้ำกัน: สามเหลี่ยม - วงกลม'
+          },
+          {
+            core: [
+              { shape: 'square', color: 'blue', size: 'lg', label: 'สี่เหลี่ยม' },
+              { shape: 'triangle', color: 'blue', size: 'lg', label: 'สามเหลี่ยม' },
+              { shape: 'circle', color: 'blue', size: 'lg', label: 'วงกลม' }
+            ],
+            len: 6,
+            rule: 'ซ้ำชุดรูปร่าง 3 แบบ: สี่เหลี่ยม - สามเหลี่ยม - วงกลม'
+          },
+          {
+            core: [
+              { shape: 'pentagon', color: 'yellow', size: 'lg', label: 'ห้าเหลี่ยม' },
+              { shape: 'circle', color: 'yellow', size: 'lg', label: 'วงกลม' },
+              { shape: 'square', color: 'yellow', size: 'lg', label: 'สี่เหลี่ยม' }
+            ],
+            len: 6,
+            rule: 'ซ้ำชุดรูปร่าง: ห้าเหลี่ยม - วงกลม - สี่เหลี่ยม'
+          }
+        ]
+      };
+
+      var patternIdxByMode = { color: 0, size: 0, shape: 0 };
+
+      function generatePattern() {
+        var list = PATTERN_BANK[state.patternMode];
+        var idx = patternIdxByMode[state.patternMode] % list.length;
+        patternIdxByMode[state.patternMode] = (idx + 1) % list.length;
+        var tpl = list[idx];
+
+        var seq = [];
+        for (var i = 0; i < tpl.len; i++) {
+          seq.push(tpl.core[i % tpl.core.length]);
+        }
+        var answer = seq[tpl.len - 1];
+        var shown = seq.slice(0, tpl.len - 1);
+
+        // Build 3 distinct choices including answer
+        var candidates = [answer];
+        var pool = [];
+        if (state.patternMode === 'color') {
+          Object.keys(MINI_COLORS).forEach(function (ck) {
+            pool.push({ shape: answer.shape, color: ck, size: answer.size, label: MINI_SHAPES[answer.shape] + MINI_COLORS[ck].label.replace('สี', '') });
+          });
+        } else if (state.patternMode === 'size') {
+          pool.push({ shape: answer.shape, color: answer.color, size: 'lg', label: MINI_SHAPES[answer.shape] + 'ใหญ่' });
+          pool.push({ shape: answer.shape, color: answer.color, size: 'sm', label: MINI_SHAPES[answer.shape] + 'เล็ก' });
+          pool.push({ shape: answer.shape === 'circle' ? 'square' : 'circle', color: answer.color, size: answer.size, label: (answer.shape === 'circle' ? 'สี่เหลี่ยม' : 'วงกลม') });
+        } else {
+          Object.keys(MINI_SHAPES).forEach(function (sk) {
+            pool.push({ shape: sk, color: answer.color, size: answer.size, label: MINI_SHAPES[sk] });
+          });
+        }
+
+        pool.forEach(function (item) {
+          var dup = candidates.some(function (c) {
+            return c.shape === item.shape && c.color === item.color && c.size === item.size;
+          });
+          if (!dup && candidates.length < 3) candidates.push(item);
+        });
+
+        // Shuffle choices
+        for (var k = candidates.length - 1; k > 0; k--) {
+          var r = Math.floor(Math.random() * (k + 1));
+          var tmp = candidates[k];
+          candidates[k] = candidates[r];
+          candidates[r] = tmp;
+        }
+
+        state.currentPattern = {
+          shown: shown,
+          answer: answer,
+          coreLen: tpl.core.length,
+          rule: tpl.rule,
+          choices: candidates
+        };
+        state.patternSolved = false;
+        renderStep2();
+      }
+
+      function renderStep2() {
+        var p = state.currentPattern;
+        var trainRow = document.getElementById('trainRow');
+        var html = '<div class="locomotive" aria-hidden="true">🚂</div>';
+
+        p.shown.forEach(function (item, idx) {
+          var isCore = state.showRule && idx < p.coreLen;
+          html += '<div class="train-car' + (isCore ? ' core-highlight' : '') + '">' + renderMiniShapeSvg(item.shape, item.color, item.size) + '</div>';
+        });
+
+        if (state.patternSolved) {
+          html += '<div class="train-car joy-anim" style="border-color:var(--mint);background:var(--mint-soft);">' + renderMiniShapeSvg(p.answer.shape, p.answer.color, p.answer.size) + '</div>';
+        } else {
+          html += '<div class="train-car mystery-car"><span class="mystery-q">?</span></div>';
+        }
+        trainRow.innerHTML = html;
+
+        document.getElementById('trainRuleText').textContent = state.showRule
+          ? '💡 ชุดที่ซ้ำกัน: ' + p.rule
+          : 'เอ๊ะ! โบกี้สุดท้ายควรเป็นรูปไหนดีนะ? เลือกคำตอบด้านล่างเลย 👇';
+
+        var choicesEl = document.getElementById('patternChoices');
+        choicesEl.innerHTML = '';
+        p.choices.forEach(function (ch) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-card';
+          if (state.patternSolved) {
+            btn.disabled = true;
+            if (ch.shape === p.answer.shape && ch.color === p.answer.color && ch.size === p.answer.size) {
+              btn.classList.add('correct');
+            }
+          }
+          btn.innerHTML = renderMiniShapeSvg(ch.shape, ch.color, ch.size) + '<span>' + ch.label + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.patternSolved) return;
+            var isMatch = (ch.shape === p.answer.shape && ch.color === p.answer.color && ch.size === p.answer.size);
+            var fb = document.getElementById('patternFeedback');
+            var fbMsg = document.getElementById('patternFeedbackMsg');
+            var nextBtn = document.getElementById('nextPatternBtn');
+            if (isMatch) {
+              state.patternSolved = true;
+              state.patternStreak++;
+              document.getElementById('patternStreakBadge').textContent = '🌟 ทำถูกต่อเนื่อง: ' + state.patternStreak + ' ข้อ';
+              fb.className = 'feedback-banner show ok';
+              fbMsg.textContent = '🎉 เก่งมากเลย! คำตอบคือ ' + p.answer.label + ' (' + p.rule + ')';
+              nextBtn.style.display = 'inline-flex';
+              renderStep2();
+            } else {
+              state.patternStreak = 0;
+              document.getElementById('patternStreakBadge').textContent = '🌟 ทำถูกต่อเนื่อง: 0 ข้อ';
+              btn.classList.add('wrong');
+              fb.className = 'feedback-banner show retry';
+              fbMsg.textContent = '💪 เกือบถูกแล้ว! ลองกด "แสดงชุดที่ซ้ำ" แล้วสังเกตลำดับอีกครั้งนะ';
+              nextBtn.style.display = 'none';
+            }
+          });
+          choicesEl.appendChild(btn);
+        });
+
+        if (!state.patternSolved) {
+          document.getElementById('patternFeedback').className = 'feedback-banner';
+        }
+      }
+
+      document.querySelectorAll('[data-pmode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-pmode]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.patternMode = btn.getAttribute('data-pmode');
+          generatePattern();
+        });
+      });
+
+      document.getElementById('toggleRuleBtn').addEventListener('click', function () {
+        state.showRule = !state.showRule;
+        this.classList.toggle('active', state.showRule);
+        this.textContent = state.showRule ? '🙈 ซ่อนชุดที่ซ้ำ' : '💡 แสดงชุดที่ซ้ำ';
+        renderStep2();
+      });
+
+      document.getElementById('newPatternBtn').addEventListener('click', generatePattern);
+      document.getElementById('nextPatternBtn').addEventListener('click', generatePattern);
+      generatePattern();
+
+      // --- STEP 3: 5-QUESTION QUIZ ---
+      var QUIZ_DATA = [
+        {
+          question: '1. รูปห้าเหลี่ยมมีกี่ด้าน และกี่มุม?',
+          visual: function () {
+            var pts = regularPolyPoints(5, 60, 62, 46, -90).map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+            return '<svg width="120" height="120" viewBox="0 0 120 120"><polygon points="' + pts + '" fill="#FFD166" stroke="#E09F00" stroke-width="4" stroke-linejoin="round" />' + makeCuteFace(60, 62, 0.55) + '</svg>';
+          },
+          options: ['4 ด้าน 4 มุม', '5 ด้าน 5 มุม', '6 ด้าน 6 มุม', '8 ด้าน 8 มุม'],
+          answerIndex: 1,
+          explain: 'รูปห้าเหลี่ยมมีขอบตรง 5 ด้าน และมีมุม 5 มุมจ้า!'
+        },
+        {
+          question: '2. รูปเรขาคณิตใด "ไม่ใช่" รูปหลายเหลี่ยม?',
+          visual: function () {
+            return (
+              '<svg width="86" height="86" viewBox="0 0 90 90"><polygon points="45,12 78,72 12,72" fill="#FF8FA3" stroke="#E04F70" stroke-width="3.5" stroke-linejoin="round" />' + makeCuteFace(45, 52, 0.4) + '</svg>' +
+              '<svg width="86" height="86" viewBox="0 0 90 90"><circle cx="45" cy="45" r="32" fill="#FFADAD" stroke="#FF6B8B" stroke-width="3.5" />' + makeCuteFace(45, 45, 0.45) + '</svg>' +
+              '<svg width="86" height="86" viewBox="0 0 90 90"><rect x="16" y="16" width="58" height="58" rx="4" fill="#72EFDD" stroke="#2EC4B6" stroke-width="3.5" />' + makeCuteFace(45, 45, 0.45) + '</svg>'
+            );
+          },
+          options: ['รูปสามเหลี่ยม', 'รูปสี่เหลี่ยม', 'วงกลม', 'รูปหกเหลี่ยม'],
+          answerIndex: 2,
+          explain: 'วงกลมมีขอบโค้ง ไม่ได้เกิดจากด้านตรง จึงไม่ใช่รูปหลายเหลี่ยมนะ!'
+        },
+        {
+          question: '3. รูปที่มี 6 ด้าน และ 6 มุม เรียกว่ารูปอะไร?',
+          visual: function () {
+            var pts = regularPolyPoints(6, 60, 60, 46, -90).map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+            return '<svg width="120" height="120" viewBox="0 0 120 120"><polygon points="' + pts + '" fill="#A0C4FF" stroke="#4EA8DE" stroke-width="4" stroke-linejoin="round" />' + makeCuteFace(60, 60, 0.55) + '</svg>';
+          },
+          options: ['รูปห้าเหลี่ยม', 'รูปหกเหลี่ยม', 'รูปแปดเหลี่ยม', 'วงรี'],
+          answerIndex: 1,
+          explain: 'มี 6 ด้าน 6 มุม เรียกว่า รูปหกเหลี่ยม เหมือนรังผึ้งเลย!'
+        },
+        {
+          question: '4. รูปต่อไปในแบบรูปนี้ควรเป็นรูปใด?',
+          visual: function () {
+            return (
+              renderMiniShapeSvg('square', 'blue', 'lg') +
+              renderMiniShapeSvg('circle', 'yellow', 'lg') +
+              renderMiniShapeSvg('square', 'blue', 'lg') +
+              renderMiniShapeSvg('circle', 'yellow', 'lg') +
+              renderMiniShapeSvg('square', 'blue', 'lg') +
+              '<div style="width:52px;height:52px;border-radius:14px;border:3px dashed var(--pink);background:var(--pink-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.5em;color:var(--pink);">?</div>'
+            );
+          },
+          options: ['สี่เหลี่ยมสีฟ้า', 'วงกลมสีเหลือง', 'สามเหลี่ยมสีฟ้า', 'วงกลมสีชมพู'],
+          answerIndex: 1,
+          explain: 'แบบรูปสลับกันทีละ 2 รูป: สี่เหลี่ยมสีฟ้า - วงกลมสีเหลือง ถัดจากสี่เหลี่ยมสีฟ้าจึงเป็น วงกลมสีเหลือง!'
+        },
+        {
+          question: '5. ข้อใดบอกลักษณะของ "วงรี" ได้ถูกต้อง?',
+          visual: function () {
+            return '<svg width="140" height="100" viewBox="0 0 140 100"><ellipse cx="70" cy="50" rx="58" ry="36" fill="#CAFFBF" stroke="#2EC4B6" stroke-width="4" />' + makeCuteFace(70, 50, 0.55) + '</svg>';
+          },
+          options: ['มี 0 ด้าน 0 มุม ขอบโค้งรี', 'มี 2 ด้าน 2 มุม', 'มี 4 ด้าน 4 มุม', 'เป็นรูปหลายเหลี่ยม'],
+          answerIndex: 0,
+          explain: 'วงรีมีขอบโค้งคล้ายไข่ ไม่มีด้านตรงและไม่มีมุม จึงมี 0 ด้าน 0 มุม!'
+        }
+      ];
+
+      function initQuiz() {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = QUIZ_DATA.map(function () { return null; });
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        var dotsEl = document.getElementById('quizDots');
+        dotsEl.innerHTML = '';
+        QUIZ_DATA.forEach(function (_, idx) {
+          var d = document.createElement('span');
+          d.className = 'quiz-dot';
+          if (idx === state.quizIndex && state.quizIndex < QUIZ_DATA.length) {
+            d.classList.add('current');
+          } else if (state.quizAnswered[idx] === true) {
+            d.classList.add('done-ok');
+          } else if (state.quizAnswered[idx] === false) {
+            d.classList.add('done-no');
+          }
+          d.textContent = String(idx + 1);
+          dotsEl.appendChild(d);
+        });
+
+        document.getElementById('quizScoreBadge').textContent = '🏆 คะแนน: ' + state.quizScore + ' / ' + QUIZ_DATA.length;
+
+        var contentEl = document.getElementById('quizContent');
+        if (state.quizIndex >= QUIZ_DATA.length) {
+          var stars = state.quizScore >= 5 ? '⭐⭐⭐' : (state.quizScore >= 3 ? '⭐⭐' : '⭐');
+          var praise = state.quizScore === 5
+            ? 'สุดยอดเลย! เก่งระดับปรมาจารย์เรขาคณิต ป.2!'
+            : (state.quizScore >= 3 ? 'เก่งมาก! อีกนิดเดียวก็เต็มแล้ว สู้ๆ นะ!' : 'ไม่เป็นไรนะคนเก่ง ลองทบทวนขั้นที่ 1-2 แล้วมาเล่นใหม่ได้เลย!');
+          contentEl.innerHTML =
+            '<div class="quiz-summary joy-anim">' +
+              '<div class="stars-big">' + stars + '</div>' +
+              '<h2 style="margin:0 0 0.4rem;">ได้คะแนน ' + state.quizScore + ' เต็ม ' + QUIZ_DATA.length + ' คะแนน!</h2>' +
+              '<p style="margin:0 0 1rem;color:var(--text-muted);font-weight:600;">' + praise + '</p>' +
+              '<button type="button" class="btn btn-primary" id="playQuizAgainBtn">🔄 ทำแบบทดสอบอีกครั้ง</button>' +
+            '</div>';
+          document.getElementById('playQuizAgainBtn').addEventListener('click', initQuiz);
+          return;
+        }
+
+        var q = QUIZ_DATA[state.quizIndex];
+        contentEl.innerHTML =
+          '<h3 class="quiz-question-text">' + q.question + '</h3>' +
+          '<div class="quiz-visual">' + q.visual() + '</div>' +
+          '<div class="quiz-options" id="quizOptionsWrap"></div>' +
+          '<div id="quizFeedbackBox" class="feedback-banner" style="max-width:680px;margin:1rem auto 0;"></div>';
+
+        var optsWrap = document.getElementById('quizOptionsWrap');
+        q.options.forEach(function (optText, optIdx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          btn.addEventListener('click', function () {
+            if (state.quizAnswered[state.quizIndex] !== null) return;
+            var isCorrect = optIdx === q.answerIndex;
+            state.quizAnswered[state.quizIndex] = isCorrect;
+            if (isCorrect) state.quizScore++;
+
+            var allBtns = optsWrap.querySelectorAll('.quiz-opt-btn');
+            allBtns.forEach(function (b, bIdx) {
+              b.disabled = true;
+              if (bIdx === q.answerIndex) b.classList.add('correct');
+              else if (bIdx === optIdx && !isCorrect) b.classList.add('wrong');
+            });
+
+            var fb = document.getElementById('quizFeedbackBox');
+            fb.className = 'feedback-banner show ' + (isCorrect ? 'ok' : 'retry');
+            fb.innerHTML =
+              '<span>' + (isCorrect ? '🎉 ถูกต้อง! ' : '💡 ยังไม่ใช่นะ: ') + q.explain + '</span>' +
+              '<button type="button" class="btn btn-mint" id="quizNextBtn">' +
+              (state.quizIndex === QUIZ_DATA.length - 1 ? 'ดูสรุปคะแนน 🏆' : 'ข้อต่อไป &rarr;') +
+              '</button>';
+
+            document.getElementById('quizScoreBadge').textContent = '🏆 คะแนน: ' + state.quizScore + ' / ' + QUIZ_DATA.length;
+            document.getElementById('quizNextBtn').addEventListener('click', function () {
+              state.quizIndex++;
+              renderQuiz();
+            });
+          });
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      document.getElementById('restartQuizBtn').addEventListener('click', initQuiz);
+      initQuiz();
+
+      // --- KEYBOARD SHORTCUTS (Space / R) ---
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          var nextStep = (state.step % 3) + 1;
+          setStep(nextStep);
+          showToast('ขั้นที่ ' + nextStep);
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            state.countedSides = 0;
+            state.countedVertices = 0;
+            state.curveTraced = false;
+            renderStep1();
+            showToast('รีเซ็ตการนับรูปเรขาคณิตแล้ว 🔄');
+          } else if (state.step === 2) {
+            generatePattern();
+            showToast('สุ่มขบวนรถไฟใหม่แล้ว 🚂');
+          } else if (state.step === 3) {
+            initQuiz();
+            showToast('เริ่มทำแบบทดสอบใหม่แล้ว ⭐');
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

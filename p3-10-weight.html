@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.3 บทที่ 10: การวัดน้ำหนัก | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --bg-soft: #FFF7E6;
+      --surface: #FFFFFF;
+      --surface-alt: #FFF9EE;
+      --border: #F2DFC4;
+      --border-strong: #E4C59E;
+      --text: #3B2F2F;
+      --text-muted: #7A6758;
+      --primary: #FF7A59;
+      --primary-hover: #F26441;
+      --primary-soft: #FFE8E0;
+      --secondary: #4FC3F7;
+      --secondary-soft: #E1F5FE;
+      --mint: #4CAF50;
+      --mint-soft: #E8F5E9;
+      --sunny: #FBC02D;
+      --sunny-soft: #FFF8E1;
+      --lavender: #9C27B0;
+      --lavender-soft: #F3E5F5;
+      --danger: #E53935;
+      --danger-soft: #FFEBEE;
+      --shadow: 0 8px 24px rgba(122, 92, 58, 0.10);
+      --shadow-sm: 0 4px 12px rgba(122, 92, 58, 0.08);
+      --radius-lg: 1.5rem;
+      --radius-md: 1rem;
+      --radius-pill: 9999px;
+      --font-scale: 1;
+      --scale-dial: #FFFDF8;
+      --scale-ring: #FF9F80;
+      --scale-tick: #5D4A3A;
+      --scale-body: #FFD180;
+      --scale-base: #FFAB40;
+      --scale-pan: #ECEFF1;
+      --scale-pan-stroke: #90A4AE;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1E1A18;
+      --bg-soft: #27221F;
+      --surface: #2C2623;
+      --surface-alt: #352E2A;
+      --border: #4A3F38;
+      --border-strong: #63534A;
+      --text: #FAF2EA;
+      --text-muted: #CBBBA8;
+      --primary: #FF8A65;
+      --primary-hover: #FFA080;
+      --primary-soft: #4D2F27;
+      --secondary: #4FC3F7;
+      --secondary-soft: #1B3B4B;
+      --mint: #66BB6A;
+      --mint-soft: #1F3D24;
+      --sunny: #FFD54F;
+      --sunny-soft: #443A1C;
+      --lavender: #CE93D8;
+      --lavender-soft: #3D2442;
+      --danger: #EF5350;
+      --danger-soft: #4A2324;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+      --scale-dial: #332C28;
+      --scale-ring: #FF8A65;
+      --scale-tick: #F5E8DA;
+      --scale-body: #6E5233;
+      --scale-base: #8D6538;
+      --scale-pan: #546E7A;
+      --scale-pan-stroke: #90A4AE;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 12% 10%, rgba(255, 213, 79, 0.14), transparent 28%),
+                        radial-gradient(circle at 88% 15%, rgba(79, 195, 247, 0.12), transparent 26%),
+                        radial-gradient(circle at 82% 88%, rgba(255, 138, 101, 0.12), transparent 28%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1rem 3rem;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.75rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 46px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 122, 89, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--text);
+    }
+
+    .btn-sunny {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      color: var(--text);
+    }
+
+    .btn-lavender {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+      color: var(--text);
+    }
+
+    .btn-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-soft) 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--sunny-soft);
+      border: 1.5px solid var(--sunny);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0.3rem 0 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .shortcut-hint {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.45rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* Stepper Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 64px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-lg);
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .step-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(255, 122, 89, 0.20);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .step-meta strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .step-meta span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Step Panels & Cards */
+    .step-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* Step 1: Spring Scale */
+    .scale-stage {
+      background: var(--surface-alt);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .scale-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #scaleNeedleGroup {
+      transform-origin: 200px 265px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pan-tray-items {
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .placed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.22s ease;
+    }
+
+    .placed-chip:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .readout-box {
+      background: var(--mint-soft);
+      border: 2.5px solid var(--mint);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+
+    .readout-box.hidden-mode {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+    }
+
+    .readout-main {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0.15rem 0;
+    }
+
+    .readout-sub {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      min-height: 112px;
+      padding: 0.75rem 0.6rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .item-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .item-btn:active {
+      transform: scale(0.96);
+    }
+
+    .item-emoji {
+      font-size: 2.15rem;
+      line-height: 1.1;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-weight-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 0.12rem 0.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .formula-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--secondary-soft);
+      border: 2px solid var(--secondary);
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    /* Step 2: Unit Ladder */
+    .ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ladder-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      font-weight: 600;
+    }
+
+    .ladder-ton {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+    }
+
+    .ladder-kg {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      margin-left: 1.5rem;
+    }
+
+    .ladder-kheed {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      margin-left: 3rem;
+    }
+
+    .ladder-gram {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      margin-left: 4.5rem;
+    }
+
+    .ladder-arrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: 2.2rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Converter & Inputs */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0.75rem 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select {
+      min-height: 46px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .result-panel {
+      background: var(--surface-alt);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+
+    .result-big {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Comparator Balance */
+    .balance-visual {
+      margin: 1rem auto 0.75rem;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    #balanceBeam {
+      transform-origin: 200px 66px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .compare-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      min-height: 68px;
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Dual-unit Addition / Subtraction Stepper */
+    .calc-board {
+      max-width: 440px;
+      margin: 0.9rem auto;
+      background: var(--surface-alt);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      font-size: 1.15rem;
+    }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    .calc-table th {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-bottom: 2px dashed var(--border-strong);
+    }
+
+    .calc-table td {
+      padding: 0.45rem 0.6rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .calc-carry-row td {
+      font-size: 0.92rem;
+      color: var(--primary);
+      padding-top: 0.15rem;
+      padding-bottom: 0.15rem;
+    }
+
+    .calc-op-col {
+      width: 44px;
+      text-align: center !important;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .calc-line td {
+      border-bottom: 3px solid var(--text);
+    }
+
+    .calc-ans td {
+      color: var(--mint);
+      border-bottom: 4px double var(--mint);
+      font-size: 1.35rem;
+    }
+
+    .calc-highlight {
+      background: var(--sunny-soft);
+      border-radius: 0.5rem;
+    }
+
+    .stepper-note {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--secondary-soft);
+      border: 2px solid var(--secondary);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sunny), var(--primary));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      margin: 0.65rem 0 1rem;
+      line-height: 1.45;
+    }
+
+    .quiz-visual {
+      text-align: center;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 60px;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--text);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+      animation: popIn 0.22s ease;
+    }
+
+    .feedback-box.ok {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .feedback-box.retry {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .summary-screen {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .stars-big {
+      font-size: 2.5rem;
+      letter-spacing: 0.2rem;
+      margin: 0.4rem 0;
+    }
+
+    /* Footer nav */
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    /* Touch-safe Pen Overlay */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #drawCanvas.drawing-on {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 2.5px solid var(--primary);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .pen-bar.open {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--border-strong);
+      cursor: pointer;
+    }
+
+    .color-dot.selected {
+      box-shadow: 0 0 0 3px var(--text);
+      transform: scale(1.1);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 4.8rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 110;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .grid-2,
+      .grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .ladder-kg { margin-left: 0.75rem; }
+      .ladder-kheed { margin-left: 1.5rem; }
+      .ladder-gram { margin-left: 2.25rem; }
+      .toolbar {
+        border-radius: var(--radius-lg);
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p3">‹ กลับคลังสื่อ</a>
+    <span>ป.3 · บท 10</span>
+    <a href="missions.html?activity=310">★ เก็บดาว</a>
+  </nav>
+  <canvas id="drawCanvas" aria-label="แผ่นกระดานวาดเขียนสำหรับครู"></canvas>
+
+  <div id="penBar" class="pen-bar" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <span style="font-weight:700;font-size:0.9rem;">✏️ ปากกา:</span>
+    <button type="button" class="color-dot selected" data-color="#E53935" style="background:#E53935;" aria-label="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#1E88E5" style="background:#1E88E5;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#43A047" style="background:#43A047;" aria-label="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F9A825" style="background:#F9A825;" aria-label="สีเหลือง"></button>
+    <button type="button" class="btn btn-sm" id="btnClearDraw">🧹 ล้างเส้น</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btnClosePen">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Classroom-First Toolbar -->
+    <header class="toolbar">
+      <div class="toolbar-group">
+
+        <span class="brand-pill">⚖️ KRU DO MATH</span>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn" id="btnFont" title="ปรับขนาดตัวอักษรสำหรับจอทีวี">A+</button>
+        <button type="button" class="btn" id="btnTheme" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        <button type="button" class="btn" id="btnPen" title="เปิดปากกาวาดบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn" id="btnFullscreen" title="แสดงผลเต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-tag">✨ คณิตศาสตร์ ป.3 เล่ม 2 · บทที่ 10 (สสวท. พ.ศ. 2560)</div>
+        <h1>การวัดน้ำหนัก ⚖️🍉</h1>
+        <p>ชั่งจริง อ่านเข็มเป็น เปลี่ยนหน่วยคล่อง และเปรียบเทียบน้ำหนักได้อย่างสนุก!</p>
+      </div>
+      <div class="shortcut-hint">
+        <span>คีย์ลัดห้องเรียน:</span>
+        <span><span class="kbd">Space</span> ขั้นถัดไป</span>
+        <span><span class="kbd">R</span> รีเซ็ตขั้นนี้</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow Tabs -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span class="step-meta">
+          <strong>⚖️ เครื่องชั่งสปริง</strong>
+          <span>วางของจริง อ่าน กก. และ ก. / ขีด</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span class="step-meta">
+          <strong>🪜 ความสัมพันธ์หน่วย & เปรียบเทียบ</strong>
+          <span>ก. / กก. / เมตริกตัน & บวก-ลบหน่วยผสม</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span class="step-meta">
+          <strong>🌟 ทดสอบความเข้าใจ</strong>
+          <span>โจทย์สนุก 5 ข้อ พร้อมกำลังใจทันที</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Interactive Spring Scale -->
+    <main>
+      <section id="step1" class="step-panel active" aria-labelledby="tabStep1">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">⚖️ เครื่องชั่งสปริงแสนสนุก (สูงสุด 5 กก.)</h2>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sunny" id="btnHideReadout">🙈 ซ่อนเฉลย (ทายก่อน!)</button>
+              <button type="button" class="btn" id="btnClearScale">🧹 ล้างจานชั่ง</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Scale SVG Stage -->
+            <div class="scale-stage">
+              <div class="pan-tray-items" id="panTray">
+                <span style="color:var(--text-muted);font-size:0.92rem;">👆 แตะสิ่งของด้านขวาเพื่อวางบนจานชั่ง</span>
+              </div>
+
+              <svg id="springScaleSvg" class="scale-svg" viewBox="0 0 400 410" role="img" aria-label="เครื่องชั่งสปริง 0 ถึง 5 กิโลกรัม">
+                <!-- Pan -->
+                <path d="M88,82 Q200,118 312,82 L302,102 Q200,132 98,102 Z" fill="var(--scale-pan)" stroke="var(--scale-pan-stroke)" stroke-width="4" stroke-linejoin="round" />
+                <ellipse cx="200" cy="82" rx="112" ry="13" fill="var(--scale-pan)" stroke="var(--scale-pan-stroke)" stroke-width="3.5" />
+                <!-- Neck -->
+                <rect x="180" y="108" width="40" height="36" rx="8" fill="var(--scale-pan-stroke)" />
+                <!-- Cute Stand Base -->
+                <path d="M72,380 L106,336 L294,336 L328,380 Z" fill="var(--scale-base)" stroke="#D9822B" stroke-width="4" stroke-linejoin="round" />
+                <rect x="64" y="376" width="272" height="18" rx="9" fill="var(--scale-body)" stroke="#D9822B" stroke-width="3.5" />
+                <!-- Outer Circular Body -->
+                <circle cx="200" cy="265" r="126" fill="var(--scale-body)" stroke="#D9822B" stroke-width="5" />
+                <circle cx="200" cy="265" r="112" fill="var(--scale-ring)" />
+                <circle cx="200" cy="265" r="102" fill="var(--scale-dial)" stroke="var(--scale-tick)" stroke-width="2" />
+                <!-- Label inside dial -->
+                <text x="200" y="314" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-weight="700" font-family="IBM Plex Sans Thai, sans-serif">กิโลกรัม (กก.)</text>
+                <text x="200" y="331" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-weight="600" font-family="IBM Plex Sans Thai, sans-serif">1 ช่องเล็ก = 1 ขีด (100 ก.)</text>
+                <!-- Generated Ticks & Numbers -->
+                <g id="scaleTicks"></g>
+                <!-- Animated Needle -->
+                <g id="scaleNeedleGroup">
+                  <polygon points="200,174 193,270 200,282 207,270" fill="#E53935" stroke="#B71C1C" stroke-width="1.5" stroke-linejoin="round" />
+                  <circle cx="200" cy="265" r="11" fill="#FFD54F" stroke="#D9822B" stroke-width="3" />
+                </g>
+              </svg>
+
+              <div class="readout-box" id="scaleReadoutBox">
+                <div style="font-size:0.9rem;color:var(--text-muted);font-weight:600;" id="readoutTitle">น้ำหนักที่อ่านได้</div>
+                <div class="readout-main" id="readoutMain">0 กิโลกรัม 0 กรัม</div>
+                <div class="readout-sub" id="readoutSub">
+                  <span class="pill-badge" id="readoutKheed">0 กก. 0 ขีด</span>
+                  <span class="pill-badge" id="readoutGrams">0 กรัม</span>
+                </div>
+                <button type="button" class="btn btn-mint" id="btnRevealScale" style="display:none;margin-top:0.65rem;">✨ เฉลยน้ำหนัก</button>
+              </div>
+            </div>
+
+            <!-- Item Picker Panel -->
+            <div>
+              <h3 style="margin:0 0 0.25rem;font-size:1.12rem;">🧺 เลือกสิ่งของวางบนเครื่องชั่ง</h3>
+              <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">แตะได้หลายชิ้นเพื่อรวมน้ำหนัก (แตะป้ายของบนจานชั่งเพื่อนำออก)</p>
+
+              <div class="item-grid" id="scaleItemGrid"></div>
+
+              <div class="formula-banner">
+                💡 จำง่ายๆ: $1\text{ กก.} = 1{,}000\text{ ก.} = 10\text{ ขีด}$ &nbsp;|&nbsp; $1\text{ ขีด} = 100\text{ ก.}$
+              </div>
+
+              <div class="result-panel" style="text-align:left;margin-top:0.9rem;">
+                <div style="font-weight:700;margin-bottom:0.35rem;">🎯 กิจกรรมชวนคิดในห้องเรียน</div>
+                <ul style="margin:0;padding-left:1.25rem;font-size:0.95rem;color:var(--text-muted);">
+                  <li>ลองวาง <strong>แตงโม 🍉</strong> + <strong>แอปเปิ้ล 🍎</strong> เข็มชี้ที่เลขไหน?</li>
+                  <li>ถ้าอยากให้ได้น้ำหนัก <strong>3 กก. พอดี</strong> ต้องวางอะไรคู่กันบ้าง?</li>
+                  <li>กดปุ่ม <strong>“🙈 ซ่อนเฉลย”</strong> เพื่อให้เพื่อนๆ ช่วยกันอ่านเข็มจากหน้าจอทีวี</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span style="color:var(--text-muted);font-size:0.9rem;">ขั้นที่ 1 จาก 3 · ลองวางของให้ครบแล้วไปต่อกันเลย!</span>
+          <button type="button" class="btn btn-primary" data-goto="2">ไปขั้นที่ 2: ความสัมพันธ์หน่วย &rarr;</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Unit Relationships & Comparison -->
+      <section id="step2" class="step-panel" aria-labelledby="tabStep2">
+        <!-- Visual Ladder -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🪜 บันไดความสัมพันธ์หน่วยน้ำหนัก (ก. / กก. / เมตริกตัน)</h2>
+            <span class="pill-badge" style="background:var(--sunny-soft);border-color:var(--sunny);">จากหน่วยใหญ่ &rarr; หน่วยเล็ก</span>
+          </div>
+
+          <div class="ladder-wrap">
+            <div class="ladder-row ladder-ton">
+              <span>🐘 <strong>1 เมตริกตัน (ตัน)</strong></span>
+              <span>$= 1{,}000\text{ กิโลกรัม (กก.)}$</span>
+            </div>
+            <div class="ladder-arrow">⬇️ แปลงเป็น กก. ใช้ <strong>$\times 1{,}000$</strong> &nbsp;|&nbsp; ⬆️ แปลงเป็น ตัน ใช้ <strong>$\div 1{,}000$</strong></div>
+
+            <div class="ladder-row ladder-kg">
+              <span>🍉 <strong>1 กิโลกรัม (กก.)</strong></span>
+              <span>$= 10\text{ ขีด} = 1{,}000\text{ กรัม (ก.)}$</span>
+            </div>
+            <div class="ladder-arrow">⬇️ แปลงเป็น ขีด ใช้ <strong>$\times 10$</strong> &nbsp;|&nbsp; ⬆️ แปลงเป็น กก. ใช้ <strong>$\div 10$</strong></div>
+
+            <div class="ladder-row ladder-kheed">
+              <span>🥕 <strong>1 ขีด</strong></span>
+              <span>$= 100\text{ กรัม (ก.)}$</span>
+            </div>
+            <div class="ladder-arrow">⬇️ แปลงเป็น กรัม ใช้ <strong>$\times 100$</strong> &nbsp;|&nbsp; ⬆️ แปลงเป็น ขีด ใช้ <strong>$\div 100$</strong></div>
+
+            <div class="ladder-row ladder-gram">
+              <span>✨ <strong>หน่วยกรัม (ก.)</strong></span>
+              <span>เหมาะกับของเบา เช่น แอปเปิ้ล, หนังสือ, ขนม</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <!-- Interactive Converter -->
+          <div class="card">
+            <h2 class="card-title">🔄 เครื่องแปลงหน่วยน้ำหนัก</h2>
+            <div class="field" style="margin-top:0.75rem;">
+              <label for="convMode">เลือกรูปแบบการแปลงหน่วย</label>
+              <select id="convMode">
+                <option value="g_to_kg">กรัม (ก.) &rarr; กิโลกรัมและกรัม (และขีด)</option>
+                <option value="kg_to_g">กิโลกรัมและกรัม &rarr; กรัม (ก.)</option>
+                <option value="ton_to_kg">เมตริกตันและ กก. &rarr; กิโลกรัม (กก.)</option>
+                <option value="kg_to_ton">กิโลกรัม (กก.) &rarr; เมตริกตันและ กก.</option>
+              </select>
+            </div>
+
+            <div id="convInputs" class="input-row"></div>
+
+            <div class="result-panel" id="convResultBox">
+              <div style="font-size:0.9rem;color:var(--text-muted);font-weight:600;">ผลลัพธ์การแปลงหน่วย</div>
+              <div class="result-big" id="convResultMain">—</div>
+              <div style="font-size:0.92rem;color:var(--text-muted);margin-top:0.3rem;" id="convExplain">—</div>
+            </div>
+          </div>
+
+          <!-- Item Weight Comparator -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom:0.5rem;">
+              <h2 class="card-title">⚖️ เปรียบเทียบน้ำหนัก</h2>
+              <button type="button" class="btn btn-sunny btn-sm" id="btnToggleCompareQuiz">🙈 ซ่อนเครื่องหมาย</button>
+            </div>
+
+            <div class="input-row">
+              <div class="field">
+                <label for="cmpLeft">ฝั่งซ้าย</label>
+                <select id="cmpLeft"></select>
+              </div>
+              <div class="field">
+                <label for="cmpRight">ฝั่งขวา</label>
+                <select id="cmpRight"></select>
+              </div>
+            </div>
+
+            <div class="balance-visual">
+              <svg id="balanceSvg" viewBox="0 0 400 120" width="100%" aria-label="ตาชั่งเปรียบเทียบน้ำหนัก">
+                <polygon points="180,112 220,112 200,72" fill="var(--scale-base)" stroke="#D9822B" stroke-width="3" stroke-linejoin="round" />
+                <g id="balanceBeam">
+                  <rect x="46" y="60" width="308" height="12" rx="6" fill="var(--primary)" />
+                  <circle cx="200" cy="66" r="9" fill="#FFD54F" stroke="#D9822B" stroke-width="3" />
+                  <line x1="72" y1="66" x2="72" y2="30" stroke="var(--scale-pan-stroke)" stroke-width="3" />
+                  <ellipse cx="72" cy="30" rx="44" ry="8" fill="var(--scale-pan)" stroke="var(--scale-pan-stroke)" stroke-width="3" />
+                  <text id="balanceLeftEmoji" x="72" y="24" text-anchor="middle" font-size="24">🍉</text>
+                  <line x1="328" y1="66" x2="328" y2="30" stroke="var(--scale-pan-stroke)" stroke-width="3" />
+                  <ellipse cx="328" cy="30" rx="44" ry="8" fill="var(--scale-pan)" stroke="var(--scale-pan-stroke)" stroke-width="3" />
+                  <text id="balanceRightEmoji" x="328" y="24" text-anchor="middle" font-size="24">🍈</text>
+                </g>
+              </svg>
+
+              <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:0.25rem;">
+                <span class="pill-badge" id="cmpLeftWeight">—</span>
+                <span class="compare-symbol" id="cmpSymbol">&gt;</span>
+                <span class="pill-badge" id="cmpRightWeight">—</span>
+              </div>
+              <p id="cmpDiffText" style="margin:0.65rem 0 0;font-weight:600;color:var(--text-muted);font-size:0.95rem;"></p>
+              <button type="button" class="btn btn-mint btn-sm" id="btnRevealCompare" style="display:none;margin-top:0.5rem;">✨ เฉลยคำตอบ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-unit Addition / Subtraction Stepper -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">➕➖ บวก-ลบน้ำหนักหน่วยผสม (ทีละขั้นตอน)</h2>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-active" id="btnOpAdd">➕ การบวก</button>
+              <button type="button" class="btn" id="btnOpSub">➖ การลบ</button>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="field">
+              <label for="calcKg1">ตัวตั้ง: กิโลกรัม</label>
+              <input type="number" id="calcKg1" min="0" max="99" value="2" />
+            </div>
+            <div class="field">
+              <label for="calcG1">ตัวตั้ง: กรัม (0–999)</label>
+              <input type="number" id="calcG1" min="0" max="999" step="100" value="600" />
+            </div>
+            <div class="field">
+              <label for="calcKg2">ตัวบวก/ตัวลบ: กิโลกรัม</label>
+              <input type="number" id="calcKg2" min="0" max="99" value="1" />
+            </div>
+            <div class="field">
+              <label for="calcG2">ตัวบวก/ตัวลบ: กรัม (0–999)</label>
+              <input type="number" id="calcG2" min="0" max="999" step="100" value="700" />
+            </div>
+          </div>
+
+          <div class="calc-board" id="calcBoard"></div>
+
+          <div class="stepper-note" id="calcNote"></div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-top:0.85rem;">
+            <button type="button" class="btn" id="btnCalcPrev">&larr; ขั้นก่อนหน้า</button>
+            <button type="button" class="btn btn-primary" id="btnCalcNext">ขั้นถัดไป &rarr;</button>
+            <button type="button" class="btn btn-secondary" id="btnCalcReset">เริ่มดูใหม่</button>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto="1">&larr; กลับขั้นที่ 1</button>
+          <button type="button" class="btn btn-primary" data-goto="3">ไปขั้นที่ 3: ทดสอบความเข้าใจ &rarr;</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Interactive 5-Question Quiz -->
+      <section id="step3" class="step-panel" aria-labelledby="tabStep3">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🌟 ทดสอบความเข้าใจ (5 ข้อแสนสนุก)</h2>
+            <span class="pill-badge" id="quizScoreBadge" style="background:var(--sunny-soft);border-color:var(--sunny);">คะแนน: 0 / 5</span>
+          </div>
+
+          <div class="quiz-progress-wrap">
+            <span id="quizStepLabel" style="font-weight:700;">ข้อที่ 1 จาก 5</span>
+            <div class="progress-bar"><div class="progress-fill" id="quizProgressFill" style="width:20%;"></div></div>
+          </div>
+
+          <div id="quizBody">
+            <span class="pill-badge" id="quizTopicBadge" style="background:var(--secondary-soft);border-color:var(--secondary);">หัวข้อ</span>
+            <p class="quiz-question-text" id="quizQuestionText"></p>
+            <div class="quiz-visual" id="quizVisual"></div>
+            <div class="choices-grid" id="quizChoices"></div>
+            <div id="quizFeedback"></div>
+            <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+              <button type="button" class="btn btn-primary" id="btnQuizNext" style="display:none;">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+
+          <div id="quizSummary" class="summary-screen" style="display:none;">
+            <div class="stars-big" id="summaryStars">⭐⭐⭐⭐⭐</div>
+            <h3 style="font-size:1.6rem;margin:0.25rem 0;" id="summaryHeadline">เก่งสุดๆ ไปเลย!</h3>
+            <p style="font-size:1.1rem;color:var(--text-muted);margin:0.25rem 0 1rem;" id="summaryText"></p>
+            <button type="button" class="btn btn-primary" id="btnQuizRestart">🔄 ทำแบบทดสอบอีกครั้ง</button>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn" data-goto="2">&larr; กลับขั้นที่ 2</button>
+          <button type="button" class="btn btn-mint" data-goto="1">⚖️ กลับไปชั่งของเล่นขั้นที่ 1</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ========= Safe Storage Helpers ========= */
+    function safeGet(key, fallback) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val === null ? fallback : val;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        /* ignore storage restrictions */
+      }
+    }
+
+    /* ========= Toast Helper (No alert/confirm/prompt) ========= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ========= KaTeX Safe Renderer ========= */
+    function renderMathIn(el) {
+      if (typeof window.renderMathInElement === 'function' && el) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    /* ========= Classroom Toolbar ========= */
+    const fontScales = [1, 1.12, 1.24];
+    let fontIdx = 0;
+
+    document.getElementById('btnFont').addEventListener('click', () => {
+      fontIdx = (fontIdx + 1) % fontScales.length;
+      document.documentElement.style.setProperty('--font-scale', String(fontScales[fontIdx]));
+      const labels = ['A+', 'A++', 'A'];
+      document.getElementById('btnFont').textContent = labels[fontIdx];
+      showToast(fontIdx === 0 ? 'ขนาดตัวอักษรปกติ' : `ขยายตัวอักษร (${Math.round(fontScales[fontIdx] * 100)}%)`);
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btnTheme').textContent = theme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+      safeSet('krudomath_theme', theme);
+    }
+    const savedTheme = safeGet('krudomath_theme', 'light');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจออัตโนมัติ');
+            });
+          } else {
+            showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจออัตโนมัติ');
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (e) {
+        showToast('ไม่สามารถสลับเต็มจอได้');
+      }
+    });
+
+    /* ========= Touch-Safe Pen Overlay ========= */
+    const drawCanvas = document.getElementById('drawCanvas');
+    const ctx = drawCanvas.getContext('2d');
+    const penBar = document.getElementById('penBar');
+    let penOn = false;
+    let isDrawing = false;
+    let penColor = '#E53935';
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      drawCanvas.width = w * dpr;
+      drawCanvas.height = h * dpr;
+      drawCanvas.style.width = w + 'px';
+      drawCanvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function togglePen(forceState) {
+      penOn = typeof forceState === 'boolean' ? forceState : !penOn;
+      drawCanvas.classList.toggle('drawing-on', penOn);
+      penBar.classList.toggle('open', penOn);
+      document.getElementById('btnPen').classList.toggle('btn-active', penOn);
+      showToast(penOn ? 'เปิดปากกาวาดบนหน้าจอแล้ว ✏️' : 'ปิดปากกาแล้ว');
+    }
+
+    document.getElementById('btnPen').addEventListener('click', () => togglePen());
+    document.getElementById('btnClosePen').addEventListener('click', () => togglePen(false));
+    document.getElementById('btnClearDraw').addEventListener('click', () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      showToast('ล้างเส้นเขียนทั้งหมดแล้ว 🧹');
+    });
+
+    document.querySelectorAll('.color-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+        dot.classList.add('selected');
+        penColor = dot.dataset.color;
+      });
+    });
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return;
+      isDrawing = true;
+      ctx.strokeStyle = penColor;
+      ctx.beginPath();
+      ctx.moveTo(e.clientX, e.clientY);
+      if (drawCanvas.setPointerCapture) drawCanvas.setPointerCapture(e.pointerId);
+    });
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !penOn) return;
+      ctx.lineTo(e.clientX, e.clientY);
+      ctx.stroke();
+    });
+    function endDraw() { isDrawing = false; }
+    drawCanvas.addEventListener('pointerup', endDraw);
+    drawCanvas.addEventListener('pointercancel', endDraw);
+
+    /* ========= 3-Step Teaching Flow ========= */
+    let currentStep = 1;
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      document.querySelectorAll('.step-tab').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.step) === stepNum);
+      });
+      document.querySelectorAll('.step-panel').forEach(p => {
+        p.classList.toggle('active', p.id === `step${stepNum}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderMathIn(document.getElementById(`step${stepNum}`));
+    }
+
+    document.querySelectorAll('.step-tab').forEach(tab => {
+      tab.addEventListener('click', () => goToStep(Number(tab.dataset.step)));
+    });
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.goto)));
+    });
+
+    /* Keyboard Shortcuts: Space (next step), R (reset current step) */
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const next = currentStep >= 3 ? 1 : currentStep + 1;
+        goToStep(next);
+        showToast(`ไปยังขั้นที่ ${next} ✨`);
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (currentStep === 1) {
+          clearScale();
+          showToast('รีเซ็ตเครื่องชั่งสปริงแล้ว ⚖️');
+        } else if (currentStep === 2) {
+          calcStep = 0;
+          renderCalcStepper();
+          showToast('รีเซ็ตขั้นตอนบวก-ลบแล้ว 🔄');
+        } else if (currentStep === 3) {
+          restartQuiz();
+          showToast('เริ่มแบบทดสอบใหม่แล้ว 🌟');
+        }
+      }
+    });
+
+    /* ========= Helper Formatting ========= */
+    function formatKgG(totalGrams) {
+      const g = Math.max(0, Math.round(totalGrams));
+      const kg = Math.floor(g / 1000);
+      const rem = g % 1000;
+      if (kg === 0) return `${rem.toLocaleString('th-TH')} กรัม`;
+      if (rem === 0) return `${kg.toLocaleString('th-TH')} กิโลกรัม`;
+      return `${kg.toLocaleString('th-TH')} กิโลกรัม ${rem.toLocaleString('th-TH')} กรัม`;
+    }
+
+    function formatKgKheed(totalGrams) {
+      const kg = Math.floor(totalGrams / 1000);
+      const rem = totalGrams % 1000;
+      if (rem % 100 === 0) {
+        return `${kg} กก. ${rem / 100} ขีด`;
+      }
+      return `${kg} กก. ${(rem / 100).toFixed(1)} ขีด`;
+    }
+
+    function formatTonKg(totalKg) {
+      const ton = Math.floor(totalKg / 1000);
+      const rem = totalKg % 1000;
+      if (ton === 0) return `${rem.toLocaleString('th-TH')} กก.`;
+      if (rem === 0) return `${ton.toLocaleString('th-TH')} เมตริกตัน`;
+      return `${ton.toLocaleString('th-TH')} เมตริกตัน ${rem.toLocaleString('th-TH')} กก.`;
+    }
+
+    /* ========= STEP 1: Interactive Spring Scale ========= */
+    const SCALE_ITEMS = [
+      { id: 'watermelon', name: 'แตงโม', emoji: '🍉', grams: 2500 },
+      { id: 'durian', name: 'ทุเรียน', emoji: '🍈', grams: 1800 },
+      { id: 'apple', name: 'แอปเปิ้ล', emoji: '🍎', grams: 300 },
+      { id: 'sugar', name: 'น้ำตาล', emoji: '🧂', grams: 1000 },
+      { id: 'book', name: 'หนังสือ', emoji: '📘', grams: 400 }
+    ];
+    const MAX_SCALE_G = 5000;
+    let placedItems = [];
+    let hideReadout = false;
+
+    function buildDialTicks(containerId, cx, cy, rOuter, maxKg) {
+      const g = document.getElementById(containerId);
+      if (!g) return;
+      g.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+      const totalSteps = maxKg * 10;
+      for (let i = 0; i < totalSteps; i++) {
+        const angleDeg = (i / totalSteps) * 360 - 90;
+        const rad = (angleDeg * Math.PI) / 180;
+        const isKg = i % 10 === 0;
+        const isHalf = i % 5 === 0 && !isKg;
+        const len = isKg ? 16 : (isHalf ? 11 : 7);
+        const r1 = rOuter;
+        const r2 = rOuter - len;
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', cx + r1 * Math.cos(rad));
+        line.setAttribute('y1', cy + r1 * Math.sin(rad));
+        line.setAttribute('x2', cx + r2 * Math.cos(rad));
+        line.setAttribute('y2', cy + r2 * Math.sin(rad));
+        line.setAttribute('stroke', isKg ? '#E53935' : 'var(--scale-tick)');
+        line.setAttribute('stroke-width', isKg ? '3.2' : (isHalf ? '2.2' : '1.4'));
+        line.setAttribute('stroke-linecap', 'round');
+        g.appendChild(line);
+
+        if (isKg) {
+          const rText = rOuter - 30;
+          const text = document.createElementNS(ns, 'text');
+          text.setAttribute('x', cx + rText * Math.cos(rad));
+          text.setAttribute('y', cy + rText * Math.sin(rad) + 7);
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('font-size', '20');
+          text.setAttribute('font-weight', '700');
+          text.setAttribute('fill', 'var(--text)');
+          text.setAttribute('font-family', 'IBM Plex Sans Thai, sans-serif');
+          text.textContent = String(i / 10);
+          g.appendChild(text);
+        }
+      }
+    }
+
+    buildDialTicks('scaleTicks', 200, 265, 96, 5);
+
+    function renderScaleItems() {
+      const grid = document.getElementById('scaleItemGrid');
+      grid.innerHTML = '';
+      SCALE_ITEMS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-btn';
+        btn.innerHTML = `
+          <span class="item-emoji">${item.emoji}</span>
+          <span class="item-name">${item.name}</span>
+          <span class="item-weight-tag">${formatKgG(item.grams)}</span>
+        `;
+        btn.addEventListener('click', () => addItemToScale(item));
+        grid.appendChild(btn);
+      });
+    }
+
+    function addItemToScale(item) {
+      const total = placedItems.reduce((sum, it) => sum + it.grams, 0);
+      if (total + item.grams > MAX_SCALE_G) {
+        showToast('อุ๊ย! เกิน 5 กิโลกรัมแล้วนะ เอาของออกก่อนค่อยวางใหม่ ✨');
+        return;
+      }
+      placedItems.push({ ...item, uid: Date.now() + Math.random() });
+      updateScaleUI();
+      showToast(`วาง${item.name} บนจานชั่งแล้ว! ${item.emoji}`);
+    }
+
+    function removeItemFromScale(uid) {
+      placedItems = placedItems.filter(it => it.uid !== uid);
+      updateScaleUI();
+    }
+
+    function clearScale() {
+      placedItems = [];
+      updateScaleUI();
+    }
+
+    function updateScaleUI() {
+      const tray = document.getElementById('panTray');
+      if (placedItems.length === 0) {
+        tray.innerHTML = '<span style="color:var(--text-muted);font-size:0.92rem;">👆 แตะสิ่งของด้านขวาเพื่อวางบนจานชั่ง</span>';
+      } else {
+        tray.innerHTML = '';
+        placedItems.forEach(it => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'placed-chip';
+          chip.title = 'แตะเพื่อนำออกจากจานชั่ง';
+          chip.innerHTML = `${it.emoji} ${it.name} <span style="color:var(--danger);font-size:0.85rem;">&times;</span>`;
+          chip.addEventListener('click', () => removeItemFromScale(it.uid));
+          tray.appendChild(chip);
+        });
+      }
+
+      const totalGrams = placedItems.reduce((sum, it) => sum + it.grams, 0);
+      const deg = (totalGrams / MAX_SCALE_G) * 360;
+      document.getElementById('scaleNeedleGroup').style.transform = `rotate(${deg}deg)`;
+
+      const box = document.getElementById('scaleReadoutBox');
+      const title = document.getElementById('readoutTitle');
+      const main = document.getElementById('readoutMain');
+      const sub = document.getElementById('readoutSub');
+      const revealBtn = document.getElementById('btnRevealScale');
+
+      if (hideReadout) {
+        box.classList.add('hidden-mode');
+        title.textContent = '👀 ช่วยกันอ่านเข็มบนหน้าปัดนะ!';
+        main.textContent = '??? กิโลกรัม ??? กรัม';
+        sub.style.display = 'none';
+        revealBtn.style.display = 'inline-flex';
+      } else {
+        box.classList.remove('hidden-mode');
+        title.textContent = 'น้ำหนักที่อ่านได้';
+        main.textContent = formatKgG(totalGrams);
+        document.getElementById('readoutKheed').textContent = formatKgKheed(totalGrams);
+        document.getElementById('readoutGrams').textContent = `${totalGrams.toLocaleString('th-TH')} กรัม`;
+        sub.style.display = 'flex';
+        revealBtn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('btnClearScale').addEventListener('click', clearScale);
+    document.getElementById('btnHideReadout').addEventListener('click', () => {
+      hideReadout = !hideReadout;
+      document.getElementById('btnHideReadout').textContent = hideReadout ? '👀 แสดงเฉลยตลอด' : '🙈 ซ่อนเฉลย (ทายก่อน!)';
+      updateScaleUI();
+    });
+    document.getElementById('btnRevealScale').addEventListener('click', () => {
+      hideReadout = false;
+      document.getElementById('btnHideReadout').textContent = '🙈 ซ่อนเฉลย (ทายก่อน!)';
+      updateScaleUI();
+      showToast('เก่งมากเลย! อ่านเข็มได้ตรงเป๊ะ ✨');
+    });
+
+    renderScaleItems();
+    updateScaleUI();
+
+    /* ========= STEP 2: Interactive Unit Converter ========= */
+    const convModeEl = document.getElementById('convMode');
+    const convInputsEl = document.getElementById('convInputs');
+
+    function renderConverterInputs() {
+      const mode = convModeEl.value;
+      if (mode === 'g_to_kg') {
+        convInputsEl.innerHTML = `
+          <div class="field">
+            <label for="cValG">กรัม (ก.)</label>
+            <input type="number" id="cValG" min="0" max="50000" step="100" value="2500" />
+          </div>`;
+      } else if (mode === 'kg_to_g') {
+        convInputsEl.innerHTML = `
+          <div class="field">
+            <label for="cValKg">กิโลกรัม (กก.)</label>
+            <input type="number" id="cValKg" min="0" max="50" value="3" />
+          </div>
+          <div class="field">
+            <label for="cValRemG">กรัม (ก.)</label>
+            <input type="number" id="cValRemG" min="0" max="999" step="100" value="400" />
+          </div>`;
+      } else if (mode === 'ton_to_kg') {
+        convInputsEl.innerHTML = `
+          <div class="field">
+            <label for="cValTon">เมตริกตัน (ตัน)</label>
+            <input type="number" id="cValTon" min="0" max="20" value="2" />
+          </div>
+          <div class="field">
+            <label for="cValRemKg">กิโลกรัม (กก.)</label>
+            <input type="number" id="cValRemKg" min="0" max="999" step="50" value="350" />
+          </div>`;
+      } else {
+        convInputsEl.innerHTML = `
+          <div class="field">
+            <label for="cValTotalKg">กิโลกรัม (กก.)</label>
+            <input type="number" id="cValTotalKg" min="0" max="20000" step="50" value="1500" />
+          </div>`;
+      }
+      convInputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', updateConverter));
+      updateConverter();
+    }
+
+    function updateConverter() {
+      const mode = convModeEl.value;
+      const mainEl = document.getElementById('convResultMain');
+      const expEl = document.getElementById('convExplain');
+
+      if (mode === 'g_to_kg') {
+        const g = Math.max(0, Number(document.getElementById('cValG').value) || 0);
+        const kg = Math.floor(g / 1000);
+        const rem = g % 1000;
+        mainEl.textContent = `${formatKgG(g)}  (${formatKgKheed(g)})`;
+        expEl.innerHTML = `เพราะ $${g.toLocaleString('th-TH')} = (${kg} \\times 1{,}000) + ${rem}$ กรัม`;
+      } else if (mode === 'kg_to_g') {
+        const kg = Math.max(0, Number(document.getElementById('cValKg').value) || 0);
+        const g = Math.max(0, Number(document.getElementById('cValRemG').value) || 0);
+        const total = kg * 1000 + g;
+        mainEl.textContent = `${total.toLocaleString('th-TH')} กรัม`;
+        expEl.innerHTML = `$(${kg} \\times 1{,}000) + ${g} = ${total.toLocaleString('th-TH')}$ กรัม`;
+      } else if (mode === 'ton_to_kg') {
+        const ton = Math.max(0, Number(document.getElementById('cValTon').value) || 0);
+        const kg = Math.max(0, Number(document.getElementById('cValRemKg').value) || 0);
+        const total = ton * 1000 + kg;
+        mainEl.textContent = `${total.toLocaleString('th-TH')} กิโลกรัม`;
+        expEl.innerHTML = `$(${ton} \\times 1{,}000) + ${kg} = ${total.toLocaleString('th-TH')}$ กก.`;
+      } else {
+        const totalKg = Math.max(0, Number(document.getElementById('cValTotalKg').value) || 0);
+        const ton = Math.floor(totalKg / 1000);
+        const rem = totalKg % 1000;
+        mainEl.textContent = formatTonKg(totalKg);
+        expEl.innerHTML = `เพราะ $${totalKg.toLocaleString('th-TH')} = (${ton} \\times 1{,}000) + ${rem}$ กก.`;
+      }
+      renderMathIn(expEl);
+    }
+    convModeEl.addEventListener('change', renderConverterInputs);
+    renderConverterInputs();
+
+    /* ========= STEP 2: Comparator ========= */
+    const CMP_ITEMS = [
+      { id: 'elephant', label: '🐘 ช้างเอเชีย (3 ตัน 500 กก.)', emoji: '🐘', grams: 3500000 },
+      { id: 'car', label: '🚗 รถยนต์เล็ก (1 ตัน 200 กก.)', emoji: '🚗', grams: 1200000 },
+      { id: 'rice', label: '🌾 ข้าวสารกระสอบ (5 กก.)', emoji: '🌾', grams: 5000 },
+      { id: 'watermelon', label: '🍉 แตงโม (2 กก. 500 ก.)', emoji: '🍉', grams: 2500 },
+      { id: 'durian', label: '🍈 ทุเรียน (1 กก. 800 ก.)', emoji: '🍈', grams: 1800 },
+      { id: 'sugar', label: '🧂 น้ำตาล (1 กก. / 1,000 ก.)', emoji: '🧂', grams: 1000 },
+      { id: 'sugar_g', label: '📦 น้ำตาลกล่อง (1,000 ก.)', emoji: '📦', grams: 1000 },
+      { id: 'book', label: '📘 หนังสือ (400 ก.)', emoji: '📘', grams: 400 },
+      { id: 'apple', label: '🍎 แอปเปิ้ล (300 ก.)', emoji: '🍎', grams: 300 }
+    ];
+    let hideCompare = false;
+
+    const cmpLeftEl = document.getElementById('cmpLeft');
+    const cmpRightEl = document.getElementById('cmpRight');
+    CMP_ITEMS.forEach(item => {
+      cmpLeftEl.add(new Option(item.label, item.id));
+      cmpRightEl.add(new Option(item.label, item.id));
+    });
+    cmpLeftEl.value = 'watermelon';
+    cmpRightEl.value = 'durian';
+
+    function formatAnyWeight(grams) {
+      if (grams >= 1000000) return formatTonKg(Math.round(grams / 1000));
+      return formatKgG(grams);
+    }
+
+    function updateCompare() {
+      const L = CMP_ITEMS.find(x => x.id === cmpLeftEl.value) || CMP_ITEMS[0];
+      const R = CMP_ITEMS.find(x => x.id === cmpRightEl.value) || CMP_ITEMS[1];
+
+      document.getElementById('balanceLeftEmoji').textContent = L.emoji;
+      document.getElementById('balanceRightEmoji').textContent = R.emoji;
+      document.getElementById('cmpLeftWeight').textContent = formatAnyWeight(L.grams);
+      document.getElementById('cmpRightWeight').textContent = formatAnyWeight(R.grams);
+
+      const beam = document.getElementById('balanceBeam');
+      const sym = document.getElementById('cmpSymbol');
+      const diffEl = document.getElementById('cmpDiffText');
+      const revealBtn = document.getElementById('btnRevealCompare');
+
+      if (hideCompare) {
+        beam.style.transform = 'rotate(0deg)';
+        sym.textContent = '?';
+        diffEl.textContent = 'ลองทายดูสิว่าฝั่งไหนหนักกว่า หรือเท่ากัน?';
+        revealBtn.style.display = 'inline-flex';
+        return;
+      }
+
+      revealBtn.style.display = 'none';
+      const diff = Math.abs(L.grams - R.grams);
+      if (L.grams > R.grams) {
+        beam.style.transform = 'rotate(-9deg)';
+        sym.textContent = '>';
+        diffEl.textContent = `${L.emoji} หนักกว่า ${R.emoji} อยู่ ${formatAnyWeight(diff)}`;
+      } else if (L.grams < R.grams) {
+        beam.style.transform = 'rotate(9deg)';
+        sym.textContent = '<';
+        diffEl.textContent = `${L.emoji} เบากว่า ${R.emoji} อยู่ ${formatAnyWeight(diff)}`;
+      } else {
+        beam.style.transform = 'rotate(0deg)';
+        sym.textContent = '=';
+        diffEl.textContent = `ทั้งสองฝั่งมีน้ำหนักเท่ากันพอดี! ✨`;
+      }
+    }
+    cmpLeftEl.addEventListener('change', updateCompare);
+    cmpRightEl.addEventListener('change', updateCompare);
+    document.getElementById('btnToggleCompareQuiz').addEventListener('click', () => {
+      hideCompare = !hideCompare;
+      document.getElementById('btnToggleCompareQuiz').textContent = hideCompare ? '👀 แสดงคำตอบ' : '🙈 ซ่อนเครื่องหมาย';
+      updateCompare();
+    });
+    document.getElementById('btnRevealCompare').addEventListener('click', () => {
+      hideCompare = false;
+      document.getElementById('btnToggleCompareQuiz').textContent = '🙈 ซ่อนเครื่องหมาย';
+      updateCompare();
+      showToast('เยี่ยมไปเลย! ดูตาชั่งเอียงไปฝั่งที่หนักกว่า ✨');
+    });
+    updateCompare();
+
+    /* ========= STEP 2: Dual-Unit Addition / Subtraction Stepper ========= */
+    let calcOp = 'add';
+    let calcStep = 0; // 0: setup, 1: compute grams, 2: carry/borrow, 3: compute kg & final
+
+    function setCalcOp(op) {
+      calcOp = op;
+      calcStep = 0;
+      document.getElementById('btnOpAdd').classList.toggle('btn-active', op === 'add');
+      document.getElementById('btnOpSub').classList.toggle('btn-active', op === 'sub');
+      if (op === 'add') {
+        document.getElementById('calcKg1').value = 2;
+        document.getElementById('calcG1').value = 600;
+        document.getElementById('calcKg2').value = 1;
+        document.getElementById('calcG2').value = 700;
+      } else {
+        document.getElementById('calcKg1').value = 4;
+        document.getElementById('calcG1').value = 200;
+        document.getElementById('calcKg2').value = 1;
+        document.getElementById('calcG2').value = 600;
+      }
+      renderCalcStepper();
+    }
+
+    function renderCalcStepper() {
+      let kg1 = Math.max(0, Math.min(99, Number(document.getElementById('calcKg1').value) || 0));
+      let g1 = Math.max(0, Math.min(999, Number(document.getElementById('calcG1').value) || 0));
+      let kg2 = Math.max(0, Math.min(99, Number(document.getElementById('calcKg2').value) || 0));
+      let g2 = Math.max(0, Math.min(999, Number(document.getElementById('calcG2').value) || 0));
+
+      const board = document.getElementById('calcBoard');
+      const note = document.getElementById('calcNote');
+      const opSymbol = calcOp === 'add' ? '+' : '−';
+
+      if (calcOp === 'add') {
+        const rawG = g1 + g2;
+        const carryKg = Math.floor(rawG / 1000);
+        const finalG = rawG % 1000;
+        const finalKg = kg1 + kg2 + carryKg;
+
+        const showRawG = calcStep >= 1;
+        const showCarry = calcStep >= 2 && carryKg > 0;
+        const showFinal = calcStep >= 3;
+
+        board.innerHTML = `
+          <table class="calc-table">
+            <thead>
+              <tr><th class="calc-op-col"></th><th>กิโลกรัม (กก.)</th><th>กรัม (ก.)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="calc-carry-row">
+                <td class="calc-op-col"></td>
+                <td>${showCarry ? `ทด +${carryKg}` : '&nbsp;'}</td>
+                <td>${showCarry ? `(${rawG} − 1,000)` : '&nbsp;'}</td>
+              </tr>
+              <tr>
+                <td class="calc-op-col"></td>
+                <td class="${calcStep === 3 ? 'calc-highlight' : ''}">${kg1}</td>
+                <td class="${calcStep === 1 ? 'calc-highlight' : ''}">${g1}</td>
+              </tr>
+              <tr class="calc-line">
+                <td class="calc-op-col">${opSymbol}</td>
+                <td class="${calcStep === 3 ? 'calc-highlight' : ''}">${kg2}</td>
+                <td class="${calcStep === 1 ? 'calc-highlight' : ''}">${g2}</td>
+              </tr>
+              <tr class="${showFinal ? 'calc-ans' : ''}">
+                <td class="calc-op-col">=</td>
+                <td>${showFinal ? finalKg : '?'}</td>
+                <td>${showFinal ? finalG : (showRawG ? rawG : '?')}</td>
+              </tr>
+            </tbody>
+          </table>`;
+
+        if (calcStep === 0) {
+          note.textContent = 'ขั้นที่ 0: ตั้งบวกให้ตรงหลัก กิโลกรัมตรงกิโลกรัม กรัมตรงกรัม';
+        } else if (calcStep === 1) {
+          note.textContent = `ขั้นที่ 1: บวกหน่วยกรัมก่อน → ${g1} + ${g2} = ${rawG} กรัม`;
+        } else if (calcStep === 2) {
+          note.textContent = carryKg > 0
+            ? `ขั้นที่ 2: เพราะ ${rawG} ก. เกิน 1,000 ก. จึงทด ${carryKg} กก. ไปหลักกิโลกรัม เหลือ ${finalG} ก.`
+            : `ขั้นที่ 2: ${rawG} ก. ไม่ถึง 1,000 ก. ไม่ต้องทดไปหลักกิโลกรัม`;
+        } else {
+          note.textContent = `สรุปคำตอบ: ${kg1} + ${kg2}${carryKg > 0 ? ' + ' + carryKg : ''} = ${finalKg} กก. → รวมเป็น ${finalKg} กิโลกรัม ${finalG} กรัม ✨`;
+        }
+      } else {
+        const total1 = kg1 * 1000 + g1;
+        const total2 = kg2 * 1000 + g2;
+        if (total1 < total2) {
+          board.innerHTML = `<div style="text-align:center;padding:1rem;color:var(--danger);font-weight:700;">⚠️ ตัวตั้งต้องมากกว่าหรือเท่ากับตัวลบนะ ลองปรับตัวเลขด้านบนได้เลย</div>`;
+          note.textContent = 'เช่น 4 กก. 200 ก. ลบ 1 กก. 600 ก.';
+          return;
+        }
+        const needBorrow = g1 < g2;
+        const effKg1 = needBorrow ? kg1 - 1 : kg1;
+        const effG1 = needBorrow ? g1 + 1000 : g1;
+        const finalG = effG1 - g2;
+        const finalKg = effKg1 - kg2;
+
+        const showBorrow = calcStep >= 1 && needBorrow;
+        const showG = calcStep >= 2;
+        const showFinal = calcStep >= 3;
+
+        board.innerHTML = `
+          <table class="calc-table">
+            <thead>
+              <tr><th class="calc-op-col"></th><th>กิโลกรัม (กก.)</th><th>กรัม (ก.)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="calc-carry-row">
+                <td class="calc-op-col"></td>
+                <td>${showBorrow ? `เหลือ ${effKg1}` : '&nbsp;'}</td>
+                <td>${showBorrow ? `เป็น ${effG1}` : '&nbsp;'}</td>
+              </tr>
+              <tr>
+                <td class="calc-op-col"></td>
+                <td class="${calcStep === 3 ? 'calc-highlight' : ''}">${showBorrow ? `<span style="text-decoration:line-through;opacity:0.5;">${kg1}</span>` : kg1}</td>
+                <td class="${calcStep === 2 ? 'calc-highlight' : ''}">${showBorrow ? `<span style="text-decoration:line-through;opacity:0.5;">${g1}</span>` : g1}</td>
+              </tr>
+              <tr class="calc-line">
+                <td class="calc-op-col">${opSymbol}</td>
+                <td class="${calcStep === 3 ? 'calc-highlight' : ''}">${kg2}</td>
+                <td class="${calcStep === 2 ? 'calc-highlight' : ''}">${g2}</td>
+              </tr>
+              <tr class="${showFinal ? 'calc-ans' : ''}">
+                <td class="calc-op-col">=</td>
+                <td>${showFinal ? finalKg : '?'}</td>
+                <td>${showG ? finalG : '?'}</td>
+              </tr>
+            </tbody>
+          </table>`;
+
+        if (calcStep === 0) {
+          note.textContent = 'ขั้นที่ 0: ตั้งลบให้ตรงหลัก แล้วดูที่หน่วยกรัมก่อน';
+        } else if (calcStep === 1) {
+          note.textContent = needBorrow
+            ? `ขั้นที่ 1: ${g1} ก. น้อยกว่า ${g2} ก. จึงขอยืม 1 กก. (= 1,000 ก.) มาเป็น ${effG1} ก. (หลัก กก. เหลือ ${effKg1})`
+            : `ขั้นที่ 1: ${g1} ก. มากกว่าหรือเท่ากับ ${g2} ก. ลบได้เลยไม่ต้องยืม!`;
+        } else if (calcStep === 2) {
+          note.textContent = `ขั้นที่ 2: ลบหน่วยกรัม → ${effG1} − ${g2} = ${finalG} กรัม`;
+        } else {
+          note.textContent = `สรุปคำตอบ: ${effKg1} − ${kg2} = ${finalKg} กก. → เหลือ ${finalKg} กิโลกรัม ${finalG} กรัม ✨`;
+        }
+      }
+    }
+
+    document.getElementById('btnOpAdd').addEventListener('click', () => setCalcOp('add'));
+    document.getElementById('btnOpSub').addEventListener('click', () => setCalcOp('sub'));
+    ['calcKg1', 'calcG1', 'calcKg2', 'calcG2'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        calcStep = 0;
+        renderCalcStepper();
+      });
+    });
+    document.getElementById('btnCalcNext').addEventListener('click', () => {
+      if (calcStep < 3) calcStep++;
+      renderCalcStepper();
+    });
+    document.getElementById('btnCalcPrev').addEventListener('click', () => {
+      if (calcStep > 0) calcStep--;
+      renderCalcStepper();
+    });
+    document.getElementById('btnCalcReset').addEventListener('click', () => {
+      calcStep = 0;
+      renderCalcStepper();
+    });
+    renderCalcStepper();
+
+    /* ========= STEP 3: 5-Question Quiz ========= */
+    const QUIZ_DATA = [
+      {
+        topic: '1. การเลือกหน่วยน้ำหนัก',
+        question: 'น้ำหนักของช้างโตเต็มวัย 1 เชือก 🐘 ควรเลือกใช้หน่วยวัดน้ำหนักใดจึงเหมาะสมที่สุด?',
+        visual: '<div style="font-size:3rem;">🐘</div>',
+        choices: ['กรัม (ก.)', 'ขีด', 'เมตริกตัน (ตัน)', 'มิลลิกรัม'],
+        answer: 2,
+        explain: 'ช้างมีน้ำหนักมากหลายพันกิโลกรัม จึงนิยมใช้หน่วย <strong>เมตริกตัน</strong> ($1\\text{ เมตริกตัน} = 1{,}000\\text{ กก.}$)'
+      },
+      {
+        topic: '2. การอ่านหน้าปัดเครื่องชั่งสปริง',
+        question: 'แตงโมลูกนี้วางอยู่บนเครื่องชั่งสปริง เข็มชี้ดังรูป แตงโมหนักเท่าไร?',
+        visual: 'scale_2700',
+        choices: ['2 กิโลกรัม 2 ขีด', '2 กิโลกรัม 700 กรัม', '3 กิโลกรัม 700 กรัม', '2 กิโลกรัม 5 ขีด'],
+        answer: 1,
+        explain: 'เข็มเลยเลข 2 ไปอีก 7 ช่องเล็ก (7 ขีด = 700 ก.) จึงอ่านได้ <strong>2 กิโลกรัม 700 กรัม</strong> หรือ 2 กก. 7 ขีด'
+      },
+      {
+        topic: '3. การเปลี่ยนหน่วยน้ำหนัก',
+        question: 'ถุงแอปเปิ้ลหนัก $3\\text{ กิโลกรัม } 400\\text{ กรัม}$ คิดเป็นกี่กรัมทั้งหมด?',
+        visual: '<div style="font-size:2.6rem;">🍎 ⚖️ ❓ ก.</div>',
+        choices: ['340 กรัม', '3,040 กรัม', '3,400 กรัม', '4,300 กรัม'],
+        answer: 2,
+        explain: '$1\\text{ กก.} = 1{,}000\\text{ ก.}$ ดังนั้น $(3 \\times 1{,}000) + 400 = 3{,}400$ กรัม'
+      },
+      {
+        topic: '4. การเปรียบเทียบน้ำหนัก',
+        question: 'เปรียบเทียบน้ำหนักระหว่าง $1\\text{ เมตริกตัน } 200\\text{ กก.}$ กับ $1{,}050\\text{ กก.}$ ข้อใดถูกต้อง?',
+        visual: '<div style="font-size:1.25rem;font-weight:700;color:var(--primary);">1 ตัน 200 กก. &nbsp;[ ? ]&nbsp; 1,050 กก.</div>',
+        choices: ['มากกว่า (>)', 'น้อยกว่า (<)', 'เท่ากับ (=)', 'เปรียบเทียบไม่ได้'],
+        answer: 0,
+        explain: '$1\\text{ ตัน } 200\\text{ กก.} = 1{,}200\\text{ กก.}$ ซึ่งมากกว่า $1{,}050\\text{ กก.}$ อยู่ $150$ กก.'
+      },
+      {
+        topic: '5. โจทย์ปัญหาการวัดน้ำหนัก',
+        question: 'แม่ซื้อทุเรียนหนัก $2\\text{ กก. } 600\\text{ ก.}$ และซื้อเงาะหนัก $1\\text{ กก. } 700\\text{ ก.}$ แม่ซื้อผลไม้รวมกันหนักเท่าไร?',
+        visual: '<div style="font-size:2.5rem;">🍈 + 🍒 = ❓</div>',
+        choices: ['3 กก. 300 ก.', '4 กก. 300 ก.', '4 กก. 100 ก.', '3 กก. 1,300 ก.'],
+        answer: 1,
+        explain: 'บวกกรัม: $600 + 700 = 1{,}300$ ก. $= 1$ กก. $300$ ก. รวมกับ $2 + 1 = 3$ กก. ได้ <strong>4 กก. 300 ก.</strong>'
+      }
+    ];
+
+    const PRAISE = [
+      'เก่งมากๆ เลย! ✨',
+      'ยอดเยี่ยมที่สุด! 🌟',
+      'ฉลาดมาก ถูกต้องเป๊ะเลย! 👏',
+      'ว้าว! ทำได้สวยมาก! 🎉'
+    ];
+
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+
+    function buildMiniQuizScaleSvg(grams) {
+      const deg = (grams / 5000) * 360;
+      let ticks = '';
+      for (let i = 0; i < 50; i++) {
+        const ang = (i / 50) * 360 - 90;
+        const rad = ang * Math.PI / 180;
+        const isKg = i % 10 === 0;
+        const isHalf = i % 5 === 0 && !isKg;
+        const len = isKg ? 13 : (isHalf ? 9 : 6);
+        const r1 = 76;
+        const r2 = r1 - len;
+        ticks += `<line x1="${110 + r1 * Math.cos(rad)}" y1="${110 + r1 * Math.sin(rad)}" x2="${110 + r2 * Math.cos(rad)}" y2="${110 + r2 * Math.sin(rad)}" stroke="${isKg ? '#E53935' : 'var(--scale-tick)'}" stroke-width="${isKg ? 2.6 : 1.5}" stroke-linecap="round"/>`;
+        if (isKg) {
+          const rt = 53;
+          ticks += `<text x="${110 + rt * Math.cos(rad)}" y="${110 + rt * Math.sin(rad) + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)" font-family="IBM Plex Sans Thai, sans-serif">${i / 10}</text>`;
+        }
+      }
+      return `
+        <svg viewBox="0 0 220 220" width="210" style="margin:0 auto;display:block;" role="img" aria-label="หน้าปัดเครื่องชั่งสปริงสำหรับโจทย์">
+          <circle cx="110" cy="110" r="98" fill="var(--scale-body)" stroke="#D9822B" stroke-width="4" />
+          <circle cx="110" cy="110" r="88" fill="var(--scale-ring)" />
+          <circle cx="110" cy="110" r="81" fill="var(--scale-dial)" stroke="var(--scale-tick)" stroke-width="1.5" />
+          <text x="110" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">กิโลกรัม</text>
+          ${ticks}
+          <g transform="rotate(${deg} 110 110)">
+            <polygon points="110,38 104,115 110,124 116,115" fill="#E53935" stroke="#B71C1C" stroke-width="1.2" />
+            <circle cx="110" cy="110" r="8" fill="#FFD54F" stroke="#D9822B" stroke-width="2.5" />
+          </g>
+        </svg>`;
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_DATA[qIdx];
+      qAnswered = false;
+      document.getElementById('quizBody').style.display = 'block';
+      document.getElementById('quizSummary').style.display = 'none';
+      document.getElementById('quizStepLabel').textContent = `ข้อที่ ${qIdx + 1} จาก ${QUIZ_DATA.length}`;
+      document.getElementById('quizProgressFill').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+      document.getElementById('quizScoreBadge').textContent = `คะแนน: ${qScore} / ${QUIZ_DATA.length}`;
+      document.getElementById('quizTopicBadge').textContent = q.topic;
+
+      const qText = document.getElementById('quizQuestionText');
+      qText.innerHTML = q.question;
+      renderMathIn(qText);
+
+      const vis = document.getElementById('quizVisual');
+      vis.innerHTML = q.visual === 'scale_2700' ? buildMiniQuizScaleSvg(2700) : q.visual;
+
+      const choicesEl = document.getElementById('quizChoices');
+      choicesEl.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      q.choices.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="choice-letter">${letters[idx]}</span><span>${c}</span>`;
+        btn.addEventListener('click', () => selectAnswer(idx));
+        choicesEl.appendChild(btn);
+      });
+
+      document.getElementById('quizFeedback').innerHTML = '';
+      document.getElementById('btnQuizNext').style.display = 'none';
+    }
+
+    function selectAnswer(idx) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const q = QUIZ_DATA[qIdx];
+      const buttons = document.querySelectorAll('#quizChoices .choice-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('correct');
+        else if (i === idx && idx !== q.answer) b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      if (idx === q.answer) {
+        qScore++;
+        const praise = PRAISE[qIdx % PRAISE.length];
+        fb.innerHTML = `<div class="feedback-box ok">🎉 ${praise}<div style="font-weight:500;margin-top:0.3rem;">${q.explain}</div></div>`;
+        showToast(praise);
+      } else {
+        fb.innerHTML = `<div class="feedback-box retry">💪 เกือบถูกแล้ว ลองดูคำอธิบายนะ!<div style="font-weight:500;margin-top:0.3rem;">${q.explain}</div></div>`;
+        showToast('ไม่เป็นไรนะ ลองดูคำอธิบายแล้วไปข้อต่อไป!');
+      }
+      renderMathIn(fb);
+      document.getElementById('quizScoreBadge').textContent = `คะแนน: ${qScore} / ${QUIZ_DATA.length}`;
+      const nextBtn = document.getElementById('btnQuizNext');
+      nextBtn.textContent = qIdx < QUIZ_DATA.length - 1 ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน 🏆';
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    document.getElementById('btnQuizNext').addEventListener('click', () => {
+      if (qIdx < QUIZ_DATA.length - 1) {
+        qIdx++;
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quizBody').style.display = 'none';
+        document.getElementById('quizSummary').style.display = 'block';
+        const stars = '⭐'.repeat(Math.max(1, qScore));
+        document.getElementById('summaryStars').textContent = stars;
+        document.getElementById('summaryHeadline').textContent =
+          qScore === 5 ? 'สุดยอด! ได้คะแนนเต็ม 5/5 เลย! 🏆' :
+          qScore >= 3 ? `เก่งมากเลย! ได้ ${qScore} จาก 5 คะแนน ✨` :
+          `สู้ๆ นะ! ได้ ${qScore} จาก 5 คะแนน ลองทบทวนอีกครั้งได้เลย 💪`;
+        document.getElementById('summaryText').textContent =
+          'หนูเก่งเรื่องการอ่านเครื่องชั่งสปริง การแปลงหน่วย ก./กก./เมตริกตัน และการเปรียบเทียบน้ำหนักมากขึ้นแล้ว!';
+        safeSet('krudomath_p3_10_best', String(Math.max(qScore, Number(safeGet('krudomath_p3_10_best', '0')) || 0)));
+      }
+    });
+
+    function restartQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      renderQuizQuestion();
+    }
+    document.getElementById('btnQuizRestart').addEventListener('click', restartQuiz);
+
+    renderQuizQuestion();
+
+    window.addEventListener('load', () => {
+      renderMathIn(document.body);
+    });
+  </script>
+</body>
+</html>

@@ -124,14 +124,14 @@ test('back links restore only supported filters and always stay on the same site
 });
 
 test('the published library counts the cross-grade quiz once and keeps student links public',()=>{
-  assert.deepEqual([...catalog.gradeCounts(live)],[41,0,11,11,6,6,6]);
-  assert.deepEqual([...catalog.gradeCounts(live,1)],[40,0,11,11,6,6,6]);
+  assert.deepEqual([...catalog.gradeCounts(live)],[107,0,11,11,6,6,6]);
+  assert.deepEqual([...catalog.gradeCounts(live,1)],[106,0,11,11,6,6,6]);
   assert.deepEqual([...catalog.gradeCounts(live,2)],[2,0,0,0,1,0,0]);
-  assert.equal(catalog.filter(live,{tab:1}).length,44);
+  assert.equal(catalog.filter(live,{tab:1}).length,110);
   assert.equal(catalog.filter(live,{tab:2}).length,3);
   assert.equal(catalog.filter(live,{tab:2,grade:4}).length,2);
   const links=live.flatMap(s=>s.resources.map(r=>r.url));
-  assert.equal(new Set(links).size,47);
+  assert.equal(new Set(links).size,113);
   for (const link of links.filter(u=>u.startsWith('media-'))) {
     const html=source(link.split('?')[0]);
     assert.match(html,/class="back-library" href="index.html"/);
@@ -200,4 +200,24 @@ test('new chapter records match their grade, semester, cover and unique public d
     assert.equal(set.resources[0].url,url);
     assert.equal(resources.filter(r=>r.url===url).length,1);
   }
+});
+
+test('primary levels preserve separate counts, chapter order and direct links',()=>{
+  for(const [i,total] of [14,11,13,10,8,10].entries()){
+    const grade='p'+(i+1);
+    assert.equal(catalog.parseGrade(grade),grade);
+    assert.equal(catalog.parseGrade(String(i+1)),i+1);
+    assert.equal(catalog.gradeName(grade),'ป.'+(i+1));
+    assert.equal(catalog.gradeCounts(live)[grade],total);
+    const results=catalog.filter(live,{grade,tab:1});
+    assert.equal(results.length,total);
+    for(const [index,{s,r}] of results.entries()){
+      assert.equal(catalog.chapterLabel(s),'บทที่ '+(index+1));
+      assert.equal(s.term,index<[7,5,7,5,3,5][i]?1:2);
+      assert.ok(r.url.startsWith(s.id+'-'));
+      assert.ok(source(r.url).includes('missions.html?activity='+((i+1)*100+index+1)));
+    }
+  }
+  assert.equal(catalog.parseGrade('p7'),0);
+  assert.equal(catalog.validUrl('p1-99-nothing.html'),false);
 });

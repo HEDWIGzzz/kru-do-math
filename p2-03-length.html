@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.2 บทที่ 3 : การวัดความยาว — KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF7E6;
+      --surface-mint: #E6FAF7;
+      --surface-pink: #FFF0F3;
+      --surface-lav: #F4EEFF;
+      --border: #F2E2B8;
+      --border-strong: #E6CC8C;
+      --text: #2D2A32;
+      --muted: #6C6578;
+      --primary: #FF7B54;
+      --primary-hover: #F2643B;
+      --primary-soft: #FFE7DF;
+      --secondary: #38B2AC;
+      --secondary-soft: #E0F7F5;
+      --accent: #FFB703;
+      --accent-soft: #FFF4D2;
+      --purple: #8B5CF6;
+      --purple-soft: #EFE9FE;
+      --success: #22A06B;
+      --success-soft: #E2F8EE;
+      --danger: #E5484D;
+      --danger-soft: #FFE6E7;
+      --shadow: 0 10px 26px rgba(94, 72, 32, 0.08);
+      --shadow-sm: 0 4px 12px rgba(94, 72, 32, 0.06);
+      --radius: 1.5rem;
+      --radius-pill: 999px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #181B26;
+      --surface: #222636;
+      --surface-soft: #2A2F42;
+      --surface-mint: #1D3538;
+      --surface-pink: #36252E;
+      --surface-lav: #2C2742;
+      --border: #39405B;
+      --border-strong: #4F587D;
+      --text: #F7F5EE;
+      --muted: #B2B7CC;
+      --primary: #FF8A65;
+      --primary-hover: #FF7043;
+      --primary-soft: #3D2824;
+      --secondary: #4FD1C5;
+      --secondary-soft: #1D383A;
+      --accent: #FFD166;
+      --accent-soft: #3B331D;
+      --purple: #A78BFA;
+      --purple-soft: #2E274A;
+      --success: #34D399;
+      --success-soft: #1B382C;
+      --danger: #F87171;
+      --danger-soft: #3B2225;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 183, 3, 0.10) 0%, transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(56, 178, 172, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 80% 88%, rgba(255, 123, 84, 0.08) 0%, transparent 30%);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Pen Drawing Canvas Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 900;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-toolbar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      max-width: 95vw;
+    }
+
+    .pen-toolbar.visible {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .pen-color.selected {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    /* Top Classroom Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 253, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    body.dark .topbar {
+      background: rgba(24, 27, 38, 0.92);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      border: 2px solid var(--border-strong);
+      color: var(--text);
+      padding: 0.38rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .kru-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+      min-height: 2.5rem;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn.active-toggle {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 4.5rem;
+    }
+
+    /* Stepper Navigation */
+    .stepper-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .step-btn {
+      font-family: inherit;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: left;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .step-btn.active {
+      background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .step-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shortcut-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      padding: 0.28rem 0.9rem;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    kbd {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.4rem;
+      padding: 0.08rem 0.42rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+    }
+
+    .card-mint {
+      background: var(--surface-mint);
+      border-color: rgba(56, 178, 172, 0.35);
+    }
+
+    .card-lav {
+      background: var(--surface-lav);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-tag {
+      background: var(--accent-soft);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    /* Step 1: Ruler & Converter */
+    .tool-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .item-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .item-pill {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .item-pill:hover {
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    .item-pill.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
+    }
+
+    .ruler-stage {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .measure-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 0.85rem 1.1rem;
+      margin-top: 0.9rem;
+    }
+
+    .big-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--primary);
+      height: 0.6rem;
+      cursor: pointer;
+    }
+
+    .conv-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stepper-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 0.65rem 0.9rem;
+    }
+
+    .circle-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .circle-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .meter-blocks {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 2.4rem;
+    }
+
+    .m-block {
+      background: linear-gradient(135deg, var(--accent), #FFD166);
+      color: #3A2700;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cm-block {
+      background: var(--secondary-soft);
+      border: 2px solid var(--secondary);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 0.75rem;
+    }
+
+    /* Step 2: Comparator & Word Problems */
+    .compare-selects {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .cute-select {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .vs-badge {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #3A2700;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin: 0 auto;
+    }
+
+    .compare-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: end;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.1rem;
+      min-height: 230px;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .bar-track {
+      width: 4.5rem;
+      height: 150px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 1rem;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.25rem;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 0.7rem;
+      transition: height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 0.3rem;
+      font-size: 1.45rem;
+    }
+
+    .problem-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .work-grid {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .calc-table {
+      width: 100%;
+      max-width: 420px;
+      margin: 0.65rem auto;
+      border-collapse: collapse;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .calc-table th {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0.35rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .calc-table td {
+      padding: 0.45rem 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .calc-row-carry td {
+      font-size: 0.88rem;
+      color: var(--primary);
+      padding-bottom: 0.1rem;
+    }
+
+    .calc-row-ans td {
+      border-top: 2.5px solid var(--text);
+      border-bottom: 4px double var(--text);
+      color: var(--success);
+      font-size: 1.3rem;
+    }
+
+    .step-reveal-box {
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      margin-top: 0.65rem;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      display: none;
+    }
+
+    .step-reveal-box.shown {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .dot-ind {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .dot-ind.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .dot-ind.done-ok {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .dot-ind.done-try {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #3A2700;
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .choice-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1.2rem;
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1.2rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .feedback-banner.show {
+      display: flex;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-soft);
+      border: 2px solid var(--success);
+      color: var(--success);
+    }
+
+    .feedback-banner.retry {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 980;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .compare-selects {
+        grid-template-columns: 1fr;
+      }
+      .quiz-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p2">‹ กลับคลังสื่อ</a>
+    <span>ป.2 · บท 3</span>
+    <a href="missions.html?activity=203">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+
+  <div class="pen-toolbar" id="penToolbar" aria-label="เครื่องมือปากกา">
+    <span style="font-weight:800;font-size:0.88rem;">✏️ ปากกา:</span>
+    <button type="button" class="pen-color selected" data-color="#E5484D" style="background:#E5484D;" aria-label="สีแดง"></button>
+    <button type="button" class="pen-color" data-color="#2563EB" style="background:#2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color" data-color="#16A34A" style="background:#16A34A;" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-color" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีส้ม"></button>
+    <button type="button" class="btn btn-soft" id="btnPenClear">🧹 ล้างเส้น</button>
+    <button type="button" class="btn btn-primary" id="btnPenClose">ปิดปากกา</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <div class="brand-pill">
+          <span class="kru-badge">KRU DO MATH</span>
+          <span>🦒 ป.2 บทที่ 3 : การวัดความยาว 📏</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btnFontSize" title="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn" id="btnPenToggle" title="ปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn" id="btnDarkMode" title="สลับโหมดมืด/สว่าง">🌙 โหมดมืด</button>
+        <button type="button" class="btn" id="btnFullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stepper-wrap">
+      <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้">
+        <button type="button" class="step-btn active" data-step="1" id="stepBtn1">
+          <span class="step-num">1</span>
+          <span class="step-label">
+            <span class="step-title">📏 เมตรและเซนติเมตร</span>
+            <span class="step-sub">รู้จัก 1 เมตร = 100 เซนติเมตร</span>
+          </span>
+        </button>
+        <button type="button" class="step-btn" data-step="2" id="stepBtn2">
+          <span class="step-num">2</span>
+          <span class="step-label">
+            <span class="step-title">🦒 เปรียบเทียบ &amp; โจทย์ปัญหา</span>
+            <span class="step-sub">บวก-ลบความยาวทีละขั้น</span>
+          </span>
+        </button>
+        <button type="button" class="step-btn" data-step="3" id="stepBtn3">
+          <span class="step-num">3</span>
+          <span class="step-label">
+            <span class="step-title">🌟 ทดสอบความเข้าใจ</span>
+            <span class="step-sub">ภารกิจ 5 ข้อแสนสนุก</span>
+          </span>
+        </button>
+      </nav>
+      <div class="shortcut-hint">
+        <span>💡 ทางลัดคุณครู: กด <kbd>Space</kbd> ไปขั้นถัดไป</span>
+        <span>•</span>
+        <span>กด <kbd>R</kbd> รีเซ็ตขั้นนี้</span>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="step-panel active" id="panelStep1">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">📏 สำรวจไม้บรรทัดและสายวัด</h2>
+          <div class="tool-tabs">
+            <button type="button" class="btn" id="btnModeRuler">📐 ไม้บรรทัด (0–30 ซม.)</button>
+            <button type="button" class="btn btn-primary" id="btnModeTape">🎗️ สายวัดตัว (0–200 ซม.)</button>
+          </div>
+        </div>
+
+        <p style="margin-top:0;color:var(--muted);">
+          จิ้มเลือกสิ่งของหรือเพื่อนสัตว์น่ารักด้านล่าง แล้วดูว่ายาวหรือสูงกี่เซนติเมตร! 🎀
+        </p>
+
+        <div class="item-pills" id="presetItemPills"></div>
+
+        <div class="ruler-stage">
+          <svg id="rulerSvg" viewBox="0 0 860 210" width="100%" style="min-width:620px;display:block;" aria-label="ภาพจำลองไม้บรรทัดและสายวัด"></svg>
+        </div>
+
+        <div class="slider-row">
+          <label for="lengthSlider" style="font-weight:700;">🎚️ ลองเลื่อนปรับความยาวเอง:</label>
+          <input type="range" id="lengthSlider" min="1" max="200" value="145">
+          <span class="pill-tag" id="sliderBadge">145 ซม.</span>
+        </div>
+
+        <div class="measure-readout">
+          <div>
+            <div style="font-size:0.9rem;color:var(--muted);font-weight:600;">ผลการวัดของ <span id="selectedName">🦒 น้องยีราฟตัวน้อย</span></div>
+            <div class="big-num" id="measureMainText">145 เซนติเมตร</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="measureKatex" style="font-size:1.15rem;"></div>
+            <div id="measureTip" style="font-size:0.86rem;color:var(--secondary);font-weight:700;">✨ เกิน 100 ซม. แบ่งเป็น 1 เมตร กับอีก 45 ซม.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-mint">
+          <div class="section-head">
+            <h3 class="section-title">🔄 แปลงหน่วยแสนสนุก</h3>
+            <span class="pill-tag" id="katexRule"></span>
+          </div>
+          <div class="conv-box">
+            <div class="stepper-control">
+              <div>
+                <div style="font-weight:800;">จำนวน เมตร (ม.)</div>
+                <div style="font-size:0.82rem;color:var(--muted);">1 เมตร เท่ากับ 100 ซม.</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <button type="button" class="circle-btn" id="btnMMinus" aria-label="ลดเมตร">−</button>
+                <span id="convMVal" style="font-size:1.4rem;font-weight:800;min-width:2rem;text-align:center;">1</span>
+                <button type="button" class="circle-btn" id="btnMPlus" aria-label="เพิ่มเมตร">+</button>
+              </div>
+            </div>
+
+            <div class="stepper-control">
+              <div>
+                <div style="font-weight:800;">เศษ เซนติเมตร (ซม.)</div>
+                <div style="font-size:0.82rem;color:var(--muted);">เพิ่มทีละ 5 ซม.</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <button type="button" class="circle-btn" id="btnCmMinus" aria-label="ลดเซนติเมตร">−</button>
+                <span id="convCmVal" style="font-size:1.4rem;font-weight:800;min-width:2.5rem;text-align:center;">25</span>
+                <button type="button" class="circle-btn" id="btnCmPlus" aria-label="เพิ่มเซนติเมตร">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-soft">
+          <h3 class="section-title" style="margin-bottom:0.75rem;">🧩 ภาพประกอบการแปลงหน่วย</h3>
+          <div class="meter-blocks" id="meterBlocks"></div>
+          <div id="convResultBox" style="margin-top:0.9rem;padding:0.85rem 1rem;background:var(--surface);border-radius:1rem;border:2px solid var(--border);font-size:1.1rem;font-weight:700;"></div>
+          <div style="margin-top:0.65rem;font-size:0.88rem;color:var(--muted);">
+            💡 จำง่ายๆ: <strong>100 ซม. จับมัดรวมกันได้ 1 เมตร</strong> พอดีเลย!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-panel" id="panelStep2">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">🦒 เปรียบเทียบความสูงและความยาว</h2>
+          <span class="pill-tag">ใครสูงกว่า / ยาวกว่ากันนะ?</span>
+        </div>
+
+        <div class="compare-selects">
+          <select class="cute-select" id="compareSelectA" aria-label="เลือกตัวละครฝั่งซ้าย"></select>
+          <div class="vs-badge" id="compareSymbol">&gt;</div>
+          <select class="cute-select" id="compareSelectB" aria-label="เลือกตัวละครฝั่งขวา"></select>
+        </div>
+
+        <div class="compare-stage">
+          <div class="compare-col">
+            <div class="bar-track">
+              <div class="bar-fill" id="barFillA" style="height:75%;background:linear-gradient(180deg,#FF9E7D,#FF7B54);">🦒</div>
+            </div>
+            <div style="font-weight:800;" id="compNameA">น้องยีราฟ</div>
+            <div class="pill-tag" id="compLenA">1 ม. 50 ซม. (150 ซม.)</div>
+          </div>
+
+          <div class="compare-col">
+            <div class="bar-track">
+              <div class="bar-fill" id="barFillB" style="height:55%;background:linear-gradient(180deg,#6EE7B7,#38B2AC);">🦁</div>
+            </div>
+            <div style="font-weight:800;" id="compNameB">พี่สิงโต</div>
+            <div class="pill-tag" id="compLenB">1 ม. 15 ซม. (115 ซม.)</div>
+          </div>
+        </div>
+
+        <div id="compareSummary" style="margin-top:0.9rem;padding:0.9rem 1.1rem;border-radius:1.15rem;background:var(--accent-soft);border:2px solid var(--border-strong);font-weight:700;font-size:1.05rem;text-align:center;"></div>
+      </div>
+
+      <div class="card card-lav">
+        <div class="section-head">
+          <h2 class="section-title">🧮 โจทย์ปัญหา บวก-ลบ ความยาวทีละขั้น</h2>
+          <button type="button" class="btn btn-primary" id="btnNextRevealStep">👀 เปิดดูขั้นต่อไป</button>
+        </div>
+
+        <div class="problem-pills" id="problemPills"></div>
+
+        <div class="work-grid">
+          <div id="problemStory" style="font-weight:700;font-size:1.08rem;margin-bottom:0.75rem;"></div>
+
+          <div class="step-reveal-box" id="revealBox1">
+            <div style="font-weight:800;color:var(--purple);">ขั้นที่ 1 : ตั้งบวก/ลบ แยกหลัก เมตร และ เซนติเมตร</div>
+            <div id="revealContent1"></div>
+          </div>
+
+          <div class="step-reveal-box" id="revealBox2">
+            <div style="font-weight:800;color:var(--primary);">ขั้นที่ 2 : คำนวณหลักเซนติเมตร (ดูการทด / การยืม)</div>
+            <div id="revealContent2"></div>
+          </div>
+
+          <div class="step-reveal-box" id="revealBox3">
+            <div style="font-weight:800;color:var(--success);">ขั้นที่ 3 : คำนวณหลักเมตร และสรุปคำตอบ 🌟</div>
+            <div id="revealContent3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-panel" id="panelStep3">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">🌟 ทดสอบความเข้าใจ (5 ข้อแสนสนุก)</h2>
+          <div class="quiz-progress">
+            <span class="pill-tag" id="quizScoreBadge">⭐ คะแนน: 0 / 5</span>
+            <div id="quizDots" style="display:flex;gap:0.35rem;"></div>
+          </div>
+        </div>
+
+        <div id="quizBody">
+          <div style="background:var(--surface-soft);border:2px solid var(--border);border-radius:1.25rem;padding:1.15rem;">
+            <div style="font-size:0.9rem;font-weight:800;color:var(--primary);" id="quizQNum">ข้อที่ 1 จาก 5</div>
+            <div style="font-size:1.22rem;font-weight:800;margin-top:0.35rem;" id="quizQText"></div>
+            <div id="quizQVisual" style="margin-top:0.65rem;font-size:2rem;"></div>
+          </div>
+
+          <div class="quiz-choices" id="quizChoices"></div>
+
+          <div class="feedback-banner" id="quizFeedback">
+            <span id="quizFeedbackText"></span>
+            <button type="button" class="btn btn-primary" id="btnNextQuestion">ข้อถัดไป &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quizFinish" style="display:none;text-align:center;padding:1.5rem 1rem;">
+          <div style="font-size:3.2rem;">🎉🏆🌟</div>
+          <h3 style="font-size:1.5rem;margin:0.4rem 0;" id="finishTitle">เก่งสุดยอดไปเลย!</h3>
+          <p style="font-size:1.1rem;color:var(--muted);" id="finishDesc"></p>
+          <button type="button" class="btn btn-primary" id="btnRestartQuiz">🔄 เล่นใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage helper
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function renderKatex(el, tex) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(tex, el, { throwOnError: false });
+            return;
+          } catch (e) {}
+        }
+        el.textContent = tex;
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          t.classList.remove('show');
+        }, 2100);
+      }
+
+      // -----------------------------------------------------------
+      // Global Classroom Toolbar (Dark Mode, A+, Pen, Fullscreen)
+      // -----------------------------------------------------------
+      var state = {
+        step: 1,
+        fontScaleIdx: 0,
+        fontScales: [1, 1.14, 1.28],
+        rulerMode: 'tape', // 'ruler' (30cm) or 'tape' (200cm)
+        selectedLength: 145,
+        selectedName: '🦒 น้องยีราฟตัวน้อย',
+        convM: 1,
+        convCm: 25,
+        problemIdx: 0,
+        revealLevel: 0,
+        quizIdx: 0,
+        quizScore: 0,
+        quizStatus: [null, null, null, null, null],
+        quizAnsweredCurrent: false
+      };
+
+      var btnDarkMode = document.getElementById('btnDarkMode');
+      function applyDark(isDark) {
+        document.body.classList.toggle('dark', isDark);
+        btnDarkMode.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        btnDarkMode.classList.toggle('active-toggle', isDark);
+      }
+      applyDark(safeGet('krudo_p2_dark', '0') === '1');
+
+      btnDarkMode.addEventListener('click', function () {
+        var next = !document.body.classList.contains('dark');
+        applyDark(next);
+        safeSet('krudo_p2_dark', next ? '1' : '0');
+      });
+
+      var btnFontSize = document.getElementById('btnFontSize');
+      btnFontSize.addEventListener('click', function () {
+        state.fontScaleIdx = (state.fontScaleIdx + 1) % state.fontScales.length;
+        var scale = state.fontScales[state.fontScaleIdx];
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        btnFontSize.textContent = state.fontScaleIdx === 0 ? 'A+' : state.fontScaleIdx === 1 ? 'A++' : 'A ปกติ';
+        showToast('ปรับขนาดตัวอักษรแล้ว (' + Math.round(scale * 100) + '%)');
+      });
+
+      var btnFullscreen = document.getElementById('btnFullscreen');
+      btnFullscreen.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {
+              showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจอ');
+            });
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      });
+
+      // Pen Canvas Overlay
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penToolbar = document.getElementById('penToolbar');
+      var btnPenToggle = document.getElementById('btnPenToggle');
+      var penActive = false;
+      var drawing = false;
+      var penColor = '#E5484D';
+
+      function resizePenCanvas() {
+        var imgData = null;
+        try {
+          if (penCanvas.width > 0 && penCanvas.height > 0) {
+            imgData = penCtx.getImageData(0, 0, penCanvas.width, penCanvas.height);
+          }
+        } catch (e) {}
+        penCanvas.width = window.innerWidth;
+        penCanvas.height = window.innerHeight;
+        if (imgData) {
+          try { penCtx.putImageData(imgData, 0, 0); } catch (e) {}
+        }
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(force) {
+        penActive = typeof force === 'boolean' ? force : !penActive;
+        penCanvas.classList.toggle('active', penActive);
+        penToolbar.classList.toggle('visible', penActive);
+        btnPenToggle.classList.toggle('active-toggle', penActive);
+        showToast(penActive ? '✏️ เปิดปากกาเขียนหน้าจอแล้ว' : 'ปิดโหมดปากกาแล้ว');
+      }
+
+      btnPenToggle.addEventListener('click', function () { togglePen(); });
+      document.getElementById('btnPenClose').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('btnPenClear').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('🧹 ล้างเส้นปากกาเรียบร้อย');
+      });
+
+      document.querySelectorAll('.pen-color').forEach(function (el) {
+        el.addEventListener('click', function () {
+          document.querySelectorAll('.pen-color').forEach(function (c) { c.classList.remove('selected'); });
+          el.classList.add('selected');
+          penColor = el.getAttribute('data-color');
+        });
+      });
+
+      function getPos(e) {
+        if (e.touches && e.touches.length) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        drawing = true;
+        var p = getPos(e);
+        penCtx.beginPath();
+        penCtx.moveTo(p.x, p.y);
+      });
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!drawing || !penActive) return;
+        var p = getPos(e);
+        penCtx.lineTo(p.x, p.y);
+        penCtx.strokeStyle = penColor;
+        penCtx.lineWidth = 4;
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.stroke();
+      });
+      window.addEventListener('pointerup', function () { drawing = false; });
+
+      // -----------------------------------------------------------
+      // 3-Step Navigation & Shortcuts (Space / R)
+      // -----------------------------------------------------------
+      function goToStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-step')) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach(function (p, idx) {
+          p.classList.toggle('active', idx + 1 === stepNum);
+        });
+      }
+
+      document.getElementById('stepBtn1').addEventListener('click', function () { goToStep(1); });
+      document.getElementById('stepBtn2').addEventListener('click', function () { goToStep(2); });
+      document.getElementById('stepBtn3').addEventListener('click', function () { goToStep(3); });
+
+      function resetCurrentStep() {
+        if (state.step === 1) {
+          state.rulerMode = 'tape';
+          selectPresetItem(PRESET_ITEMS[6]); // น้องยีราฟ 145 ซม.
+          state.convM = 1;
+          state.convCm = 25;
+          renderConverter();
+          showToast('🔄 รีเซ็ตขั้นที่ 1 แล้ว');
+        } else if (state.step === 2) {
+          document.getElementById('compareSelectA').selectedIndex = 0;
+          document.getElementById('compareSelectB').selectedIndex = 1;
+          renderComparator();
+          selectProblem(0);
+          showToast('🔄 รีเซ็ตขั้นที่ 2 แล้ว');
+        } else if (state.step === 3) {
+          restartQuiz();
+          showToast('🔄 เริ่มแบบทดสอบใหม่แล้ว');
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          var next = (state.step % 3) + 1;
+          goToStep(next);
+          showToast('ไปขั้นที่ ' + next);
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          resetCurrentStep();
+        }
+      });
+
+      // -----------------------------------------------------------
+      // STEP 1: Ruler, Tape Measure & Unit Converter
+      // -----------------------------------------------------------
+      var PRESET_ITEMS = [
+        { name: '✏️ ดินสอสีไม้', emoji: '✏️', cm: 15, mode: 'ruler' },
+        { name: '🎀 ริบบิ้นสีชมพู', emoji: '🎀', cm: 18, mode: 'ruler' },
+        { name: '📚 สมุดเล่มโปรด', emoji: '📚', cm: 26, mode: 'ruler' },
+        { name: '🐰 น้องกระต่าย', emoji: '🐰', cm: 45, mode: 'tape' },
+        { name: '🧸 พี่หมีเท็ดดี้', emoji: '🧸', cm: 85, mode: 'tape' },
+        { name: '🐕 น้องหมาคอร์กี้', emoji: '🐕', cm: 100, mode: 'tape' },
+        { name: '🦒 น้องยีราฟตัวน้อย', emoji: '🦒', cm: 145, mode: 'tape' },
+        { name: '🐘 พี่ช้างน้อย', emoji: '🐘', cm: 180, mode: 'tape' }
+      ];
+
+      var presetWrap = document.getElementById('presetItemPills');
+      var lengthSlider = document.getElementById('lengthSlider');
+      var btnModeRuler = document.getElementById('btnModeRuler');
+      var btnModeTape = document.getElementById('btnModeTape');
+
+      function setRulerMode(mode) {
+        state.rulerMode = mode;
+        btnModeRuler.classList.toggle('btn-primary', mode === 'ruler');
+        btnModeTape.classList.toggle('btn-primary', mode === 'tape');
+        lengthSlider.max = mode === 'ruler' ? '30' : '200';
+        if (mode === 'ruler' && state.selectedLength > 30) {
+          state.selectedLength = 18;
+          state.selectedName = '🎀 ริบบิ้นสีชมพู';
+        }
+        lengthSlider.value = String(state.selectedLength);
+        renderRulerStage();
+      }
+
+      btnModeRuler.addEventListener('click', function () { setRulerMode('ruler'); });
+      btnModeTape.addEventListener('click', function () { setRulerMode('tape'); });
+
+      function selectPresetItem(item) {
+        state.selectedLength = item.cm;
+        state.selectedName = item.name;
+        state.rulerMode = item.mode;
+        btnModeRuler.classList.toggle('btn-primary', item.mode === 'ruler');
+        btnModeTape.classList.toggle('btn-primary', item.mode === 'tape');
+        lengthSlider.max = item.mode === 'ruler' ? '30' : '200';
+        lengthSlider.value = String(item.cm);
+        document.querySelectorAll('#presetItemPills .item-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-name') === item.name);
+        });
+        renderRulerStage();
+      }
+
+      PRESET_ITEMS.forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-pill' + (item.cm === 145 ? ' active' : '');
+        btn.setAttribute('data-name', item.name);
+        btn.textContent = item.name + ' (' + item.cm + ' ซม.)';
+        btn.addEventListener('click', function () { selectPresetItem(item); });
+        presetWrap.appendChild(btn);
+      });
+
+      lengthSlider.addEventListener('input', function () {
+        state.selectedLength = Number(lengthSlider.value);
+        state.selectedName = '📏 ความยาวที่หนูเลือก';
+        document.querySelectorAll('#presetItemPills .item-pill').forEach(function (b) {
+          b.classList.remove('active');
+        });
+        renderRulerStage();
+      });
+
+      function renderRulerStage() {
+        var cm = state.selectedLength;
+        var maxCm = state.rulerMode === 'ruler' ? 30 : 200;
+        var svg = document.getElementById('rulerSvg');
+        var startX = 40;
+        var endX = 820;
+        var spanW = endX - startX;
+        var pxPerCm = spanW / maxCm;
+        var targetX = startX + cm * pxPerCm;
+
+        var ticks = '';
+        var stepTick = state.rulerMode === 'ruler' ? 1 : 5;
+        var labelStep = state.rulerMode === 'ruler' ? 5 : 20;
+
+        for (var i = 0; i <= maxCm; i += stepTick) {
+          var x = startX + i * pxPerCm;
+          var isMajor = (i % labelStep === 0);
+          var isMeter = (i === 100 || i === 200);
+          var tickH = isMeter ? 38 : isMajor ? 28 : 14;
+          var stroke = isMeter ? '#FF7B54' : '#6C6578';
+          ticks += '<line x1="' + x.toFixed(1) + '" y1="120" x2="' + x.toFixed(1) + '" y2="' + (120 + tickH) + '" stroke="' + stroke + '" stroke-width="' + (isMeter ? 3 : 1.8) + '"/>';
+          if (isMajor) {
+            ticks += '<text x="' + x.toFixed(1) + '" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="' + (isMeter ? '#FF7B54' : '#4A4458') + '">' + i + '</text>';
+          }
+          if (i === 100 && state.rulerMode === 'tape') {
+            ticks += '<rect x="' + (x - 32) + '" y="174" width="64" height="22" rx="11" fill="#FFB703"/>';
+            ticks += '<text x="' + x + '" y="189" text-anchor="middle" font-size="12" font-weight="800" fill="#3A2700">1 เมตร!</text>';
+          }
+        }
+
+        var emoji = state.selectedName.split(' ')[0] || '📏';
+        var rulerColor = state.rulerMode === 'ruler' ? '#FFE8A3' : '#D5F5F0';
+        var rulerBorder = state.rulerMode === 'ruler' ? '#E5B84B' : '#38B2AC';
+
+        svg.innerHTML =
+          '<rect x="25" y="120" width="810" height="54" rx="12" fill="' + rulerColor + '" stroke="' + rulerBorder + '" stroke-width="3"/>' +
+          ticks +
+          '<line x1="' + startX + '" y1="30" x2="' + startX + '" y2="120" stroke="#38B2AC" stroke-width="2.5" stroke-dasharray="5,4"/>' +
+          '<rect x="' + startX + '" y="58" width="' + Math.max(8, targetX - startX).toFixed(1) + '" height="34" rx="17" fill="#FF7B54" opacity="0.88"/>' +
+          '<line x1="' + targetX.toFixed(1) + '" y1="30" x2="' + targetX.toFixed(1) + '" y2="120" stroke="#FF7B54" stroke-width="3"/>' +
+          '<circle cx="' + targetX.toFixed(1) + '" cy="46" r="22" fill="#FFFFFF" stroke="#FF7B54" stroke-width="3"/>' +
+          '<text x="' + targetX.toFixed(1) + '" y="54" text-anchor="middle" font-size="24">' + emoji + '</text>' +
+          '<rect x="' + Math.min(700, Math.max(40, (startX + targetX) / 2 - 46)).toFixed(1) + '" y="62" width="92" height="26" rx="13" fill="#FFFFFF"/>' +
+          '<text x="' + Math.min(746, Math.max(86, (startX + targetX) / 2)).toFixed(1) + '" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#FF7B54">' + cm + ' ซม.</text>';
+
+        document.getElementById('sliderBadge').textContent = cm + ' ซม.';
+        document.getElementById('selectedName').textContent = state.selectedName;
+        document.getElementById('measureMainText').textContent = cm + ' เซนติเมตร';
+
+        var m = Math.floor(cm / 100);
+        var rem = cm % 100;
+        var katexEl = document.getElementById('measureKatex');
+        var tipEl = document.getElementById('measureTip');
+
+        if (m > 0) {
+          renderKatex(katexEl, cm + '\\text{ ซม.} = ' + m + '\\text{ ม. }' + rem + '\\text{ ซม.}');
+          tipEl.textContent = '✨ เกิน 100 ซม. แบ่งเป็น ' + m + ' เมตร กับอีก ' + rem + ' เซนติเมตร';
+        } else {
+          renderKatex(katexEl, cm + '\\text{ ซม.} < 1\\text{ ม.}');
+          tipEl.textContent = '🌟 ยังไม่ถึง 100 ซม. จึงน้อยกว่า 1 เมตรนะจ๊ะ';
+        }
+      }
+
+      // Unit Converter
+      renderKatex(document.getElementById('katexRule'), '1\\text{ ม.} = 100\\text{ ซม.}');
+
+      function renderConverter() {
+        var total = state.convM * 100 + state.convCm;
+        document.getElementById('convMVal').textContent = String(state.convM);
+        document.getElementById('convCmVal').textContent = String(state.convCm);
+
+        var blocks = '';
+        for (var i = 0; i < state.convM; i++) {
+          blocks += '<span class="m-block">📦 1 ม. (100 ซม.)</span>';
+        }
+        if (state.convCm > 0 || state.convM === 0) {
+          blocks += '<span class="cm-block">🎀 +' + state.convCm + ' ซม.</span>';
+        }
+        document.getElementById('meterBlocks').innerHTML = blocks;
+
+        var resBox = document.getElementById('convResultBox');
+        resBox.innerHTML = '<div>รวมทั้งหมด = <span style="color:var(--primary);font-size:1.3rem;">' + total + ' เซนติเมตร</span></div>' +
+          '<div id="convKatexExpr" style="margin-top:0.35rem;font-size:1rem;"></div>';
+        renderKatex(document.getElementById('convKatexExpr'),
+          state.convM + '\\text{ ม. }' + state.convCm + '\\text{ ซม.} = (' + state.convM + ' \\times 100) + ' + state.convCm + ' = ' + total + '\\text{ ซม.}');
+      }
+
+      document.getElementById('btnMPlus').addEventListener('click', function () {
+        if (state.convM < 5) { state.convM++; renderConverter(); }
+      });
+      document.getElementById('btnMMinus').addEventListener('click', function () {
+        if (state.convM > 0) { state.convM--; renderConverter(); }
+      });
+      document.getElementById('btnCmPlus').addEventListener('click', function () {
+        state.convCm += 5;
+        if (state.convCm >= 100) {
+          state.convM++;
+          state.convCm -= 100;
+          showToast('🎉 ครบ 100 ซม. ทดเป็น 1 เมตรแล้ว!');
+        }
+        renderConverter();
+      });
+      document.getElementById('btnCmMinus').addEventListener('click', function () {
+        if (state.convCm >= 5) {
+          state.convCm -= 5;
+        } else if (state.convM > 0) {
+          state.convM--;
+          state.convCm = 95;
+        }
+        renderConverter();
+      });
+
+      // -----------------------------------------------------------
+      // STEP 2: Comparator & Guided Addition/Subtraction
+      // -----------------------------------------------------------
+      var COMP_ITEMS = [
+        { name: 'น้องยีราฟ', emoji: '🦒', cm: 150 },
+        { name: 'พี่สิงโต', emoji: '🦁', cm: 115 },
+        { name: 'พี่ช้างน้อย', emoji: '🐘', cm: 180 },
+        { name: 'น้องแพนด้า', emoji: '🐼', cm: 95 },
+        { name: 'น้องกระต่าย', emoji: '🐰', cm: 45 },
+        { name: 'ริบบิ้นยาว', emoji: '🎀', cm: 115 }
+      ];
+
+      var selA = document.getElementById('compareSelectA');
+      var selB = document.getElementById('compareSelectB');
+
+      COMP_ITEMS.forEach(function (it, idx) {
+        var label = it.emoji + ' ' + it.name + ' (' + Math.floor(it.cm / 100) + ' ม. ' + (it.cm % 100) + ' ซม.)';
+        var optA = document.createElement('option');
+        optA.value = String(idx);
+        optA.textContent = label;
+        selA.appendChild(optA);
+
+        var optB = document.createElement('option');
+        optB.value = String(idx);
+        optB.textContent = label;
+        selB.appendChild(optB);
+      });
+      selA.selectedIndex = 0;
+      selB.selectedIndex = 1;
+
+      function fmtMCm(cm) {
+        var m = Math.floor(cm / 100);
+        var rem = cm % 100;
+        return m > 0 ? m + ' ม. ' + rem + ' ซม.' : rem + ' ซม.';
+      }
+
+      function renderComparator() {
+        var a = COMP_ITEMS[Number(selA.value)];
+        var b = COMP_ITEMS[Number(selB.value)];
+        var maxH = 200;
+
+        document.getElementById('barFillA').style.height = Math.max(18, Math.round((a.cm / maxH) * 100)) + '%';
+        document.getElementById('barFillA').textContent = a.emoji;
+        document.getElementById('compNameA').textContent = a.name;
+        document.getElementById('compLenA').textContent = fmtMCm(a.cm) + ' (' + a.cm + ' ซม.)';
+
+        document.getElementById('barFillB').style.height = Math.max(18, Math.round((b.cm / maxH) * 100)) + '%';
+        document.getElementById('barFillB').textContent = b.emoji;
+        document.getElementById('compNameB').textContent = b.name;
+        document.getElementById('compLenB').textContent = fmtMCm(b.cm) + ' (' + b.cm + ' ซม.)';
+
+        var sym = a.cm > b.cm ? '>' : a.cm < b.cm ? '<' : '=';
+        document.getElementById('compareSymbol').textContent = sym;
+
+        var diff = Math.abs(a.cm - b.cm);
+        var summary = document.getElementById('compareSummary');
+        if (diff === 0) {
+          summary.textContent = '✨ ' + a.emoji + ' ' + a.name + ' และ ' + b.emoji + ' ' + b.name + ' ยาว/สูงเท่ากันพอดีเลย (' + fmtMCm(a.cm) + ')';
+        } else if (a.cm > b.cm) {
+          summary.textContent = '📏 ' + a.emoji + ' ' + a.name + ' สูง/ยาวกว่า ' + b.emoji + ' ' + b.name + ' อยู่ ' + fmtMCm(diff) + ' (' + diff + ' ซม.)';
+        } else {
+          summary.textContent = '📏 ' + b.emoji + ' ' + b.name + ' สูง/ยาวกว่า ' + a.emoji + ' ' + a.name + ' อยู่ ' + fmtMCm(diff) + ' (' + diff + ' ซม.)';
+        }
+      }
+
+      selA.addEventListener('change', renderComparator);
+      selB.addEventListener('change', renderComparator);
+
+      // Guided Word Problems
+      var PROBLEMS = [
+        {
+          tag: '➕ บวก (มีทด 1 ม.)',
+          story: '🎀 ริบบิ้นสีชมพูยาว 1 เมตร 65 เซนติเมตร นำมาต่อกับริบบิ้นสีฟ้า 1 เมตร 50 เซนติเมตร จะยาวรวมกันเท่าไร?',
+          op: '+',
+          m1: 1, cm1: 65,
+          m2: 1, cm2: 50,
+          step2Note: '65 + 50 = 115 ซม. → เกิน 100 ซม.! แบ่ง 100 ซม. ไปทดในหลักเมตร +1 ม. เหลือเศษ 15 ซม.',
+          ansM: 3, ansCm: 15,
+          ansText: 'ยาวรวมกัน 3 เมตร 15 เซนติเมตร'
+        },
+        {
+          tag: '➖ ลบ (มียืม 1 ม.)',
+          story: '🦒 น้องยีราฟสูง 2 เมตร 20 เซนติเมตร พี่สิงโตสูง 1 เมตร 45 เซนติเมตร น้องยีราฟสูงกว่าพี่สิงโตเท่าไร?',
+          op: '-',
+          m1: 2, cm1: 20,
+          m2: 1, cm2: 45,
+          step2Note: '20 ลบ 45 ไม่พอ! ขอยืมจากหลักเมตรมา 1 ม. (= 100 ซม.) รวมเป็น 120 ซม. แล้วลบ 45 ได้ 75 ซม. (หลักเมตรเหลือ 1 ม.)',
+          ansM: 0, ansCm: 75,
+          ansText: 'น้องยีราฟสูงกว่า 75 เซนติเมตร'
+        },
+        {
+          tag: '➕ บวก (ไม่ทด)',
+          story: '🧸 โต๊ะเรียนยาว 1 เมตร 20 เซนติเมตร วางต่อกับเก้าอี้ 45 เซนติเมตร จะยาวทั้งหมดเท่าไร?',
+          op: '+',
+          m1: 1, cm1: 20,
+          m2: 0, cm2: 45,
+          step2Note: '20 + 45 = 65 ซม. (ยังไม่ถึง 100 ซม. จึงไม่ต้องทดจ้า)',
+          ansM: 1, ansCm: 65,
+          ansText: 'ยาวทั้งหมด 1 เมตร 65 เซนติเมตร'
+        },
+        {
+          tag: '➖ ลบ (ไม่ยืม)',
+          story: '🚂 เชือกยาว 3 เมตร 80 เซนติเมตร ตัดไปผูกกล่อง 1 เมตร 35 เซนติเมตร จะเหลือเชือกยาวเท่าไร?',
+          op: '-',
+          m1: 3, cm1: 80,
+          m2: 1, cm2: 35,
+          step2Note: '80 - 35 = 45 ซม. ลบได้พอดีไม่ต้องยืม!',
+          ansM: 2, ansCm: 45,
+          ansText: 'เหลือเชือกยาว 2 เมตร 45 เซนติเมตร'
+        }
+      ];
+
+      var problemPills = document.getElementById('problemPills');
+      PROBLEMS.forEach(function (p, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-pill' + (idx === 0 ? ' active' : '');
+        btn.textContent = p.tag;
+        btn.addEventListener('click', function () { selectProblem(idx); });
+        problemPills.appendChild(btn);
+      });
+
+      function buildCalcTable(p, stage) {
+        var carryHtml = '';
+        if (stage >= 2 && p.op === '+' && p.cm1 + p.cm2 >= 100) {
+          carryHtml = '<tr class="calc-row-carry"><td></td><td>ทด +1</td><td>(115 − 100)</td></tr>';
+        } else if (stage >= 2 && p.op === '-' && p.cm1 < p.cm2) {
+          carryHtml = '<tr class="calc-row-carry"><td></td><td>เหลือ ' + (p.m1 - 1) + '</td><td>ยืมมาเป็น ' + (p.cm1 + 100) + '</td></tr>';
+        }
+        var ansMCell = stage >= 3 ? String(p.ansM) : '?';
+        var ansCmCell = stage >= 2 ? String(p.ansCm) : '?';
+        return '<table class="calc-table">' +
+          '<thead><tr><th></th><th>เมตร (ม.)</th><th>เซนติเมตร (ซม.)</th></tr></thead>' +
+          '<tbody>' +
+          carryHtml +
+          '<tr><td></td><td>' + p.m1 + '</td><td>' + p.cm1 + '</td></tr>' +
+          '<tr><td>' + p.op + '</td><td>' + p.m2 + '</td><td>' + p.cm2 + '</td></tr>' +
+          '<tr class="calc-row-ans"><td></td><td>' + ansMCell + '</td><td>' + ansCmCell + '</td></tr>' +
+          '</tbody></table>';
+      }
+
+      function selectProblem(idx) {
+        state.problemIdx = idx;
+        state.revealLevel = 1;
+        document.querySelectorAll('#problemPills .item-pill').forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+        renderProblem();
+      }
+
+      function renderProblem() {
+        var p = PROBLEMS[state.problemIdx];
+        document.getElementById('problemStory').textContent = p.story;
+
+        document.getElementById('revealBox1').classList.toggle('shown', state.revealLevel >= 1);
+        document.getElementById('revealBox2').classList.toggle('shown', state.revealLevel >= 2);
+        document.getElementById('revealBox3').classList.toggle('shown', state.revealLevel >= 3);
+
+        document.getElementById('revealContent1').innerHTML = buildCalcTable(p, 1);
+        document.getElementById('revealContent2').innerHTML =
+          '<p style="margin:0.35rem 0;">' + p.step2Note + '</p>' + buildCalcTable(p, 2);
+        document.getElementById('revealContent3').innerHTML =
+          buildCalcTable(p, 3) +
+          '<div style="text-align:center;font-size:1.15rem;font-weight:800;color:var(--success);margin-top:0.4rem;">✅ ตอบ: ' + p.ansText + '</div>';
+
+        var btn = document.getElementById('btnNextRevealStep');
+        btn.textContent = state.revealLevel >= 3 ? '🔄 ดูใหม่ตั้งแต่ขั้นที่ 1' : '👀 เปิดดูขั้นต่อไป (' + state.revealLevel + '/3)';
+      }
+
+      document.getElementById('btnNextRevealStep').addEventListener('click', function () {
+        if (state.revealLevel >= 3) {
+          state.revealLevel = 1;
+        } else {
+          state.revealLevel++;
+        }
+        renderProblem();
+      });
+
+      // -----------------------------------------------------------
+      // STEP 3: 5-Question Interactive Quiz
+      // -----------------------------------------------------------
+      var QUIZ = [
+        {
+          q: '🧸 พี่หมีเท็ดดี้สูง 125 เซนติเมตร คิดเป็นกี่เมตร กี่เซนติเมตร?',
+          visual: '🧸📏 = 125 ซม.',
+          choices: ['1 เมตร 25 เซนติเมตร', '12 เมตร 5 เซนติเมตร', '2 เมตร 15 เซนติเมตร', '10 เมตร 25 เซนติเมตร'],
+          correct: 0,
+          okMsg: 'เก่งมากเลย! 100 ซม. = 1 เมตร เหลืออีก 25 ซม. จ้า 🌟',
+          hint: 'ลองแยก 125 ออกเป็น 100 + 25 ดูนะ! (100 ซม. = 1 เมตร)'
+        },
+        {
+          q: '🚪 คุณครูต้องการวัดความสูงของประตูห้องเรียน ควรใช้เครื่องมือใดจึงจะเหมาะสมที่สุด?',
+          visual: '🚪❓',
+          choices: ['ไม้บรรทัดสั้น 15 ซม.', 'สายวัดตัว หรือ ตลับเมตร', 'ยางลบดินสอ', 'ไม้โปรแทรกเตอร์'],
+          correct: 1,
+          okMsg: 'ถูกต้องนะคร้าบ! ประตูสูงเกิน 1 เมตร ใช้สายวัดหรือตลับเมตรวัดได้สะดวกที่สุด 🎉',
+          hint: 'ประตูสูงมากเลยนะ เครื่องมือไหนวัดความยาวมากๆ ได้สะดวกที่สุดเอ่ย?'
+        },
+        {
+          q: '🎀 ริบบิ้นแดงยาว 1 เมตร 30 เซนติเมตร ริบบิ้นฟ้ายาว 120 เซนติเมตร ข้อใดถูกต้อง?',
+          visual: '🎀 แดง: 1 ม. 30 ซม.  |  🎀 ฟ้า: 120 ซม.',
+          choices: ['ริบบิ้นฟ้ายาวกว่า 10 ซม.', 'ริบบิ้นทั้งสองเส้นยาวเท่ากัน', 'ริบบิ้นแดงยาวกว่า 10 ซม.', 'ริบบิ้นแดงยาวกว่า 100 ซม.'],
+          correct: 2,
+          okMsg: 'สุดยอด! 1 ม. 30 ซม. = 130 ซม. ซึ่งยาวกว่า 120 ซม. อยู่ 10 ซม. 🥳',
+          hint: 'ลองเปลี่ยน 1 ม. 30 ซม. ให้เป็นเซนติเมตรทั้งหมดก่อน (100 + 30 = 130 ซม.) แล้วเทียบกับ 120 ซม.!'
+        },
+        {
+          q: '✏️ ดินสอยาว 14 ซม. วางต่อกับยางลบยาว 6 ซม. และกบเหลา 5 ซม. ยาวรวมกันกี่เซนติเมตร?',
+          visual: '✏️ 14 ซม. + 🧽 6 ซม. + 🔺 5 ซม.',
+          choices: ['20 เซนติเมตร', '25 เซนติเมตร', '30 เซนติเมตร', '19 เซนติเมตร'],
+          correct: 1,
+          okMsg: 'แม่นมาก! 14 + 6 = 20 แล้วบวกอีก 5 เป็น 25 เซนติเมตร 🌟',
+          hint: 'ค่อยๆ บวกทีละตัวนะ 14 + 6 ได้ 20 แล้วบวกเพิ่มอีก 5 จ้า'
+        },
+        {
+          q: '🦒 น้องยีราฟสูง 2 เมตร 10 เซนติเมตร พี่ม้าลายสูง 1 เมตร 50 เซนติเมตร น้องยีราฟสูงกว่ากี่เซนติเมตร?',
+          visual: '🦒 2 ม. 10 ซม.  −  🦓 1 ม. 50 ซม.',
+          choices: ['60 เซนติเมตร', '40 เซนติเมตร', '1 เมตร 40 เซนติเมตร', '50 เซนติเมตร'],
+          correct: 0,
+          okMsg: 'ปรบมือรัวๆ! ยืม 1 ม. มาเป็น 110 ซม. ลบ 50 ซม. เหลือ 60 ซม. เก่งมากๆ เลย 🏆',
+          hint: '2 ม. 10 ซม. = 210 ซม. และ 1 ม. 50 ซม. = 150 ซม. ลองนำมาลบกันดูนะ!'
+        }
+      ];
+
+      function renderQuizDots() {
+        var wrap = document.getElementById('quizDots');
+        wrap.innerHTML = '';
+        for (var i = 0; i < QUIZ.length; i++) {
+          var d = document.createElement('span');
+          d.className = 'dot-ind';
+          if (i === state.quizIdx) d.classList.add('current');
+          if (state.quizStatus[i] === 'ok') d.classList.add('done-ok');
+          else if (state.quizStatus[i] === 'try') d.classList.add('done-try');
+          d.textContent = String(i + 1);
+          wrap.appendChild(d);
+        }
+        document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + state.quizScore + ' / ' + QUIZ.length;
+      }
+
+      function renderQuestion() {
+        var item = QUIZ[state.quizIdx];
+        state.quizAnsweredCurrent = false;
+        document.getElementById('quizQNum').textContent = 'ข้อที่ ' + (state.quizIdx + 1) + ' จาก ' + QUIZ.length;
+        document.getElementById('quizQText').textContent = item.q;
+        document.getElementById('quizQVisual').textContent = item.visual;
+
+        var fb = document.getElementById('quizFeedback');
+        fb.classList.remove('show', 'ok', 'retry');
+
+        var choicesEl = document.getElementById('quizChoices');
+        choicesEl.innerHTML = '';
+        var prefixes = ['ก.', 'ข.', 'ค.', 'ง.'];
+
+        item.choices.forEach(function (text, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.innerHTML = '<span style="color:var(--primary);font-weight:800;">' + prefixes[idx] + '</span><span>' + text + '</span>';
+          btn.addEventListener('click', function () {
+            if (state.quizAnsweredCurrent) return;
+            if (idx === item.correct) {
+              btn.classList.add('correct');
+              state.quizAnsweredCurrent = true;
+              if (state.quizStatus[state.quizIdx] === null) {
+                state.quizScore++;
+                state.quizStatus[state.quizIdx] = 'ok';
+              }
+              fb.className = 'feedback-banner show ok';
+              document.getElementById('quizFeedbackText').textContent = item.okMsg;
+              document.getElementById('btnNextQuestion').textContent =
+                state.quizIdx === QUIZ.length - 1 ? 'ดูสรุปคะแนน 🏆' : 'ข้อถัดไป →';
+              renderQuizDots();
+            } else {
+              btn.classList.add('wrong');
+              btn.disabled = true;
+              if (state.quizStatus[state.quizIdx] === null) {
+                state.quizStatus[state.quizIdx] = 'try';
+              }
+              fb.className = 'feedback-banner show retry';
+              document.getElementById('quizFeedbackText').textContent = 'ลองดูอีกครั้งนะคนเก่ง 💪 : ' + item.hint;
+              document.getElementById('btnNextQuestion').textContent = 'ข้ามไปข้อถัดไป →';
+              renderQuizDots();
+            }
+          });
+          choicesEl.appendChild(btn);
+        });
+        renderQuizDots();
+      }
+
+      document.getElementById('btnNextQuestion').addEventListener('click', function () {
+        if (state.quizIdx < QUIZ.length - 1) {
+          state.quizIdx++;
+          renderQuestion();
+        } else {
+          document.getElementById('quizBody').style.display = 'none';
+          document.getElementById('quizFinish').style.display = 'block';
+          document.getElementById('finishTitle').textContent =
+            state.quizScore === 5 ? '🎉 เก่งสุดยอด! ได้เต็ม 5/5 เลย!' : '🌟 เก่งมาก! ทำได้ ' + state.quizScore + ' จาก 5 คะแนน!';
+          document.getElementById('finishDesc').textContent =
+            'หนูเก่งเรื่องเมตรและเซนติเมตรขึ้นเยอะเลย ลองกดเล่นใหม่หรือกลับไปทบทวนขั้นที่ 1–2 ได้นะ!';
+        }
+      });
+
+      function restartQuiz() {
+        state.quizIdx = 0;
+        state.quizScore = 0;
+        state.quizStatus = [null, null, null, null, null];
+        document.getElementById('quizBody').style.display = 'block';
+        document.getElementById('quizFinish').style.display = 'none';
+        renderQuestion();
+      }
+
+      document.getElementById('btnRestartQuiz').addEventListener('click', restartQuiz);
+
+      // Initial renders
+      window.addEventListener('load', function () {
+        renderRulerStage();
+        renderConverter();
+        renderComparator();
+        selectProblem(0);
+        renderQuestion();
+      });
+    })();
+  </script>
+</body>
+</html>

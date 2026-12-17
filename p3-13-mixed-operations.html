@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.3 บทที่ 13: การบวก ลบ คูณ หารระคน | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7; --card: #FFFFFF; --surface: #F5F3FF; --surface-mint: #ECFDF5;
+      --text: #1E293B; --muted: #64748B; --primary: #8B5CF6; --primary-dark: #7C3AED;
+      --accent: #EC4899; --ok: #10B981; --bad: #EF4444; --border: #E2E8F0;
+      --shadow: 0 8px 24px rgba(139, 92, 246, 0.1); --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --bg: #0F172A; --card: #1E293B; --surface: #231D3B; --surface-mint: #122923;
+      --text: #F1F5F9; --muted: #94A3B8; --primary: #A78BFA; --primary-dark: #8B5CF6;
+      --accent: #F472B6; --ok: #34D399; --bad: #F87171; --border: #334155;
+      --shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg); color: var(--text);
+      font-size: calc(17px * var(--font-scale)); line-height: 1.6;
+    }
+    body.large-font { --font-scale: 1.18; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: var(--card);
+      border-bottom: 2px solid var(--border); padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .badge { background: #EDE9FE; color: #5B21B6; padding: 4px 12px; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+    [data-theme="dark"] .badge { background: #4C1D95; color: #DDD6FE; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      font-family: inherit; font-weight: 600; font-size: 0.92em;
+      min-height: 44px; padding: 8px 16px; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--card); color: var(--text);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 55%, #E0F2FE 100%);
+      border-radius: 1.5rem; padding: 22px 24px; margin-bottom: 18px;
+      border: 2px solid #DDD6FE;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg, #2E1065 0%, #1E293B 60%, #4C0519 100%); border-color: #6D28D9; }
+    .hero h1 { margin: 0 0 4px; font-size: 1.55em; }
+    .hero p { margin: 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .step-btn {
+      font-family: inherit; min-height: 52px; padding: 10px 14px; border-radius: 1.2rem;
+      border: 2px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+    .step-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: var(--shadow); }
+    .card {
+      background: var(--card); border-radius: 1.5rem; padding: 22px;
+      border: 2px solid var(--border); box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .expr-box {
+      background: var(--surface); border: 2px solid #C4B5FD;
+      border-radius: 1.25rem; padding: 20px; text-align: center;
+      font-size: 1.65em; font-weight: 700; margin-bottom: 14px;
+    }
+    .step-row {
+      background: var(--bg); border: 2px solid var(--border);
+      border-radius: 1rem; padding: 12px 16px; margin-bottom: 10px;
+      font-weight: 600; display: none;
+    }
+    .step-row.show { display: block; border-color: var(--ok); background: var(--surface-mint); }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 10px;
+      border-radius: 1rem; border: 2px solid var(--border); background: var(--bg);
+      color: var(--text); font-family: inherit; font-weight: 600; cursor: pointer; min-height: 50px;
+    }
+    .quiz-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .quiz-opt.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+    .feedback { margin-top: 10px; padding: 12px 16px; border-radius: 1rem; font-weight: 600; background: var(--surface); border: 2px solid var(--primary); display: none; }
+    .feedback.show { display: block; }
+    #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; touch-action: none; }
+    #penCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+    .hint-bar { font-size: 0.85em; color: var(--muted); text-align: center; margin-top: 8px; }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p3">‹ กลับคลังสื่อ</a>
+    <span>ป.3 · บท 13</span>
+    <a href="missions.html?activity=313">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <header class="topbar">
+    <div class="brand">
+
+      <span>🧩 KRU DO MATH</span>
+      <span class="badge">ป.3 บทที่ 13</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btnFont">A+</button>
+      <button type="button" class="btn" id="btnTheme">🌙 โหมดมืด</button>
+      <button type="button" class="btn" id="btnPen">✏️ ปากกา</button>
+      <button type="button" class="btn" id="btnClearPen" style="display:none;">🧹 ล้างเส้น</button>
+      <button type="button" class="btn" id="btnFull">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>🧩 การบวก ลบ คูณ หารระคน</h1>
+        <p>ฝึกทำในวงเล็บก่อนเสมอ แล้วค่อยคำนวณนอกวงเล็บทีละขั้น พร้อมโจทย์ปัญหา 2 ขั้นตอน</p>
+      </div>
+      <div style="font-size:2.4em;">➕➖✖️➗</div>
+    </section>
+
+    <div class="steps">
+      <button type="button" class="step-btn active" data-step="0">1. 🔍 เปิดทีละขั้น (ทำในวงเล็บก่อน!)</button>
+      <button type="button" class="step-btn" data-step="1">2. 📖 โจทย์ปัญหา 2 ขั้นตอน</button>
+      <button type="button" class="step-btn" data-step="2">3. 🌟 ทดสอบความเข้าใจ (5 ข้อ)</button>
+    </div>
+
+    <section class="card panel active" id="step-0">
+      <div class="expr-box" id="exprBox"></div>
+      <div class="step-row" id="s1"></div>
+      <div class="step-row" id="s2"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="btnNextStep">👉 เปิดขั้นต่อไป (Space)</button>
+        <button type="button" class="btn btn-accent" id="btnNewExpr">🎲 สุ่มโจทย์ใหม่ (R)</button>
+      </div>
+    </section>
+
+    <section class="card panel" id="step-1">
+      <div style="background:var(--surface); padding:18px; border-radius:1.25rem; border:2px solid #C4B5FD; margin-bottom:12px;">
+        <div id="wpText" style="font-size:1.15em; font-weight:700;"></div>
+      </div>
+      <div class="step-row" id="wpSol1"></div>
+      <div class="step-row" id="wpSol2"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button type="button" class="btn btn-primary" id="btnToggleWP">👀 เปิดวิธีคิด</button>
+        <button type="button" class="btn btn-accent" id="btnNextWP">➡️ โจทย์ข้อต่อไป</button>
+      </div>
+    </section>
+
+    <section class="card panel" id="step-2">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">🌟 ทดสอบความเข้าใจ</h2>
+        <span class="badge" id="scoreBadge">คะแนน: 0 / 5</span>
+      </div>
+      <div id="quizBox"></div>
+      <button type="button" class="btn btn-primary" id="btnResetQuiz">🔄 เริ่มทำใหม่</button>
+    </section>
+
+    <div class="hint-bar">คีย์ลัดสอนสด: กด <strong>Space</strong> เพื่อเปิดขั้นต่อไป และ <strong>R</strong> เพื่อสุ่มโจทย์ใหม่</div>
+  </main>
+
+  <script>
+    const safeStorage = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const renderMath = (el) => {
+      if (window.renderMathInElement) {
+        renderMathInElement(el || document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
+        });
+      }
+    };
+    const btnTheme = document.getElementById('btnTheme');
+    const savedTheme = safeStorage.get('kdm_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    btnTheme.textContent = savedTheme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    btnTheme.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      safeStorage.set('kdm_theme', next);
+      btnTheme.textContent = next === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    };
+    document.getElementById('btnFont').onclick = () => document.body.classList.toggle('large-font');
+    document.getElementById('btnFull').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    const penCanvas = document.getElementById('penCanvas');
+    const pctx = penCanvas.getContext('2d');
+    const btnPen = document.getElementById('btnPen');
+    const btnClearPen = document.getElementById('btnClearPen');
+    let penOn = false, drawing = false;
+    function resizePen() {
+      const dpr = window.devicePixelRatio || 1;
+      penCanvas.width = window.innerWidth * dpr;
+      penCanvas.height = window.innerHeight * dpr;
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizePen); resizePen();
+    btnPen.onclick = () => {
+      penOn = !penOn; penCanvas.classList.toggle('drawing', penOn);
+      btnPen.classList.toggle('active', penOn);
+      btnClearPen.style.display = penOn ? 'inline-flex' : 'none';
+    };
+    btnClearPen.onclick = () => pctx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+    penCanvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return; drawing = true; pctx.beginPath();
+      pctx.moveTo(e.clientX, e.clientY); pctx.strokeStyle = '#EF4444'; pctx.lineWidth = 4; pctx.lineCap = 'round';
+    });
+    penCanvas.addEventListener('pointermove', (e) => { if (!drawing || !penOn) return; pctx.lineTo(e.clientX, e.clientY); pctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.step);
+      document.querySelectorAll('.step-btn').forEach((x, i) => x.classList.toggle('active', i === idx));
+      document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }));
+
+    // Step-by-step mixed operations
+    const exprPool = [
+      { expr: '(245 + 155) × 3', s1: 'ขั้นที่ 1 (ในวงเล็บ): 245 + 155 = 400', s2: 'ขั้นที่ 2: 400 × 3 = 1,200' },
+      { expr: '850 − (120 × 4)', s1: 'ขั้นที่ 1 (ในวงเล็บ): 120 × 4 = 480', s2: 'ขั้นที่ 2: 850 − 480 = 370' },
+      { expr: '(360 ÷ 6) + 275', s1: 'ขั้นที่ 1 (ในวงเล็บ): 360 ÷ 6 = 60', s2: 'ขั้นที่ 2: 60 + 275 = 335' },
+      { expr: '(520 − 280) ÷ 4', s1: 'ขั้นที่ 1 (ในวงเล็บ): 520 − 280 = 240', s2: 'ขั้นที่ 2: 240 ÷ 4 = 60' },
+      { expr: '1,000 − (350 + 250)', s1: 'ขั้นที่ 1 (ในวงเล็บ): 350 + 250 = 600', s2: 'ขั้นที่ 2: 1,000 − 600 = 400' }
+    ];
+    let exprIdx = 0, stepShown = 0;
+    function loadExpr() {
+      const item = exprPool[exprIdx];
+      document.getElementById('exprBox').textContent = item.expr + ' = ?';
+      document.getElementById('s1').textContent = item.s1;
+      document.getElementById('s2').textContent = item.s2;
+      document.getElementById('s1').classList.remove('show');
+      document.getElementById('s2').classList.remove('show');
+      stepShown = 0;
+    }
+    function nextExprStep() {
+      if (stepShown === 0) { document.getElementById('s1').classList.add('show'); stepShown = 1; }
+      else if (stepShown === 1) { document.getElementById('s2').classList.add('show'); stepShown = 2; }
+    }
+    document.getElementById('btnNextStep').onclick = nextExprStep;
+    document.getElementById('btnNewExpr').onclick = () => { exprIdx = (exprIdx + 1) % exprPool.length; loadExpr(); };
+    loadExpr();
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); nextExprStep(); }
+      if (e.key === 'r' || e.key === 'R') { exprIdx = (exprIdx + 1) % exprPool.length; loadExpr(); }
+    });
+
+    // Word problems
+    const wps = [
+      { q: 'แม่มีคุกกี้ 4 กล่อง กล่องละ 25 ชิ้น นำไปแจกเพื่อน 38 ชิ้น แม่เหลือคุกกี้กี่ชิ้น?', s1: 'ประโยคสัญลักษณ์: (4 × 25) − 38 = ?', s2: 'วิธีทำ: 4 × 25 = 100 แล้ว 100 − 38 = 62 ชิ้น' },
+      { q: 'ต้นกล้ามีส้ม 120 ผล ซื้อเพิ่มอีก 30 ผล แล้วจัดใส่ถุง ถุงละ 5 ผล จะได้กี่ถุง?', s1: 'ประโยคสัญลักษณ์: (120 + 30) ÷ 5 = ?', s2: 'วิธีทำ: 120 + 30 = 150 แล้ว 150 ÷ 5 = 30 ถุง' },
+      { q: 'ซื้อปากกา 6 ด้าม ด้ามละ 12 บาท และสมุด 1 เล่ม ราคา 28 บาท ต้องจ่ายเงินทั้งหมดกี่บาท?', s1: 'ประโยคสัญลักษณ์: (6 × 12) + 28 = ?', s2: 'วิธีทำ: 6 × 12 = 72 แล้ว 72 + 28 = 100 บาท' }
+    ];
+    let wpIdx = 0;
+    function loadWP() {
+      const w = wps[wpIdx];
+      document.getElementById('wpText').textContent = w.q;
+      document.getElementById('wpSol1').textContent = w.s1;
+      document.getElementById('wpSol2').textContent = w.s2;
+      document.getElementById('wpSol1').classList.remove('show');
+      document.getElementById('wpSol2').classList.remove('show');
+    }
+    document.getElementById('btnToggleWP').onclick = () => {
+      document.getElementById('wpSol1').classList.add('show');
+      document.getElementById('wpSol2').classList.add('show');
+    };
+    document.getElementById('btnNextWP').onclick = () => { wpIdx = (wpIdx + 1) % wps.length; loadWP(); };
+    loadWP();
+
+    // Quiz
+    const questions = [
+      { q: 'ผลลัพธ์ของ $(150 + 250) \\times 2$ คือเท่าไร?', opts: ['650', '700', '800', '900'], a: 2, exp: '$150 + 250 = 400$ แล้ว $400 \\times 2 = 800$' },
+      { q: 'ผลลัพธ์ของ $500 - (180 + 120)$ คือเท่าไร?', opts: ['200', '220', '300', '440'], a: 0, exp: '$180 + 120 = 300$ แล้ว $500 - 300 = 200$' },
+      { q: 'ข้อใดทำเป็นอันดับแรกใน $(72 \\div 8) + 45$?', opts: ['$72 \\div 8$', '$8 + 45$', '$72 + 45$', 'ทำตัวไหนก่อนก็ได้'], a: 0, exp: 'ต้องหาผลลัพธ์ในวงเล็บก่อนเสมอ' },
+      { q: 'ผลลัพธ์ของ $(9 \\times 6) - 24$ คือเท่าไร?', opts: ['20', '30', '36', '42'], a: 1, exp: '$9 \\times 6 = 54$ แล้ว $54 - 24 = 30$' },
+      { q: 'มีลูกอม 40 เม็ด แบ่งใส่ถุง 2 ถุงเท่าๆ กัน แล้วกินไป 7 เม็ด แต่ละถุง (ถุงที่กิน) เหลือกี่เม็ด?', opts: ['11 เม็ด', '13 เม็ด', '15 เม็ด', '17 เม็ด'], a: 1, exp: '$(40 \\div 2) - 7 = 20 - 7 = 13$ เม็ด' }
+    ];
+    let score = 0, answered = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizBox');
+      box.innerHTML = '';
+      questions.forEach((item, i) => {
+        const wrap = document.createElement('div');
+        wrap.style.marginBottom = '18px';
+        wrap.innerHTML = `<div style="font-weight:700; margin-bottom:8px;">ข้อ ${i + 1}. ${item.q}</div>`;
+        item.opts.forEach((opt, j) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'quiz-opt'; btn.innerHTML = opt;
+          btn.onclick = () => {
+            if (answered[i] !== undefined) return;
+            answered[i] = j;
+            const fb = wrap.querySelector('.feedback');
+            if (j === item.a) { btn.classList.add('correct'); score++; fb.innerHTML = `🎉 เก่งมากเลย! ${item.exp}`; }
+            else { btn.classList.add('wrong'); wrap.querySelectorAll('.quiz-opt')[item.a].classList.add('correct'); fb.innerHTML = `💡 ลองดูอีกนิดนะ: ${item.exp}`; }
+            fb.classList.add('show');
+            document.getElementById('scoreBadge').textContent = `คะแนน: ${score} / ${questions.length}`;
+            renderMath(fb);
+          };
+          wrap.appendChild(btn);
+        });
+        const fb = document.createElement('div'); fb.className = 'feedback'; wrap.appendChild(fb);
+        box.appendChild(wrap);
+      });
+      renderMath(box);
+    }
+    document.getElementById('btnResetQuiz').onclick = () => {
+      score = 0; answered = {}; document.getElementById('scoreBadge').textContent = `คะแนน: 0 / ${questions.length}`; renderQuiz();
+    };
+    window.addEventListener('DOMContentLoaded', () => { renderQuiz(); renderMath(); });
+  </script>
+</body>
+</html>

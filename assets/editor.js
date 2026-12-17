@@ -90,7 +90,7 @@
     modal('พื้นที่ครู · ฉบับร่าง',s.name?'แก้ไขชุดการเรียนรู้':'เพิ่มชุดการเรียนรู้',
       '<form id="editor">'+field('ชื่อชุดการเรียนรู้','name',s.name)+
       field('คำอธิบายชุด (ถ้ามี)','description',s.description,160,true)+
-      '<div class="fields">'+pick('ระดับชั้น','grade',{0:'รวมระดับ',1:'ม.1',2:'ม.2',3:'ม.3',4:'ม.4',5:'ม.5',6:'ม.6'},s.grade)+
+      '<div class="fields">'+pick('ระดับชั้น','grade',Catalog.gradeOptions,s.grade)+
       pick('ภาคเรียน','term',{0:'ทุกเทอม',1:'เทอม 1',2:'เทอม 2'},s.term)+
       pick('รายวิชา','course',{1:'คณิตพื้นฐาน',2:'คณิตเพิ่มเติม',3:'คณิตรวม'},s.course)+
       pick('ภาพปกชุด','cover',Catalog.covers,s.cover)+'</div>'+
@@ -110,7 +110,7 @@
         if (!r.cover) delete r.cover;
         return r;
       });
-      const item={id:s.id,description:fields.get('description').trim(),name:fields.get('name').trim(),grade:+fields.get('grade'),term:+fields.get('term'),
+      const item={id:s.id,description:fields.get('description').trim(),name:fields.get('name').trim(),grade:Catalog.parseGrade(fields.get('grade')),term:+fields.get('term'),
         course:+fields.get('course'),cover:fields.get('cover'),tags:fields.get('tags').trim(),resources:items};
       try {
         Catalog.validate([item]);

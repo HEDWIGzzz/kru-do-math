@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.1 บทที่ 9: รูปเรขาคณิต | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #fffbf2;
+      --bg-subtle: #f3f6fc;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --green: #10b981;
+      --green-soft: #d1fae5;
+      --rose: #f43f5e;
+      --rose-soft: #ffe4e6;
+      --purple: #8b5cf6;
+      --purple-soft: #ede9fe;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-subtle: #162033;
+      --surface: #1e293b;
+      --surface-2: #263449;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.18);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.18);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    html[data-font="large"] {
+      --font-scale: 1.2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: calc(16px * var(--font-scale));
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-tool:active {
+      transform: scale(0.96);
+    }
+
+    .btn-tool.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Hero / Lesson Header */
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .lesson-title h1 {
+      font-size: calc(1.55rem * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .lesson-title p {
+      color: var(--text-muted);
+      font-size: calc(0.95rem * var(--font-scale));
+      margin-top: 2px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* 3-Step Navigation Tabs */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .step-label {
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    /* Sub-mode pills in Step 1 */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Shape Explorer Layout */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .shape-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shape-item-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: left;
+      font-weight: 700;
+      font-size: calc(1rem * var(--font-scale));
+      transition: all 0.15s ease;
+    }
+
+    .shape-item-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .shape-item-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shape-stage {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stage-svg-wrap {
+      width: 100%;
+      max-width: 320px;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .stage-title {
+      font-size: calc(1.5rem * var(--font-scale));
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prop-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .prop-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+    }
+
+    .prop-badge.blue { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .prop-badge.amber { background: var(--amber-soft); border-color: var(--amber); color: #b45309; }
+    .prop-badge.green { background: var(--green-soft); border-color: var(--green); color: #047857; }
+    .prop-badge.purple { background: var(--purple-soft); border-color: var(--purple); color: #6d28d9; }
+
+    html[data-theme="dark"] .prop-badge.amber { color: #fcd34d; }
+    html[data-theme="dark"] .prop-badge.green { color: #6ee7b7; }
+    html[data-theme="dark"] .prop-badge.purple { color: #c4b5fd; }
+
+    .count-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-action {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:hover {
+      opacity: 0.92;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .examples-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .example-chip {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Everyday Object Matching */
+    .match-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .match-object-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 32px;
+      margin: 12px 0 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .match-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+    }
+
+    .match-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .option-card {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .option-card.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .option-card.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Step 2: Pattern Builder */
+    .pattern-train {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 14px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      margin: 14px 0 18px;
+    }
+
+    .pattern-slot {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pattern-slot.core-end {
+      position: relative;
+      margin-right: 8px;
+    }
+
+    .pattern-slot.missing {
+      border: 3px dashed var(--amber);
+      background: var(--amber-soft);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      animation: pulse 1.5s infinite;
+    }
+
+    .pattern-slot.filled-ok {
+      border: 3px solid var(--green);
+      background: var(--green-soft);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pattern-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .choice-shape-btn {
+      min-width: 110px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-shape-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--green-soft);
+      color: #065f46;
+      border: 1.5px solid var(--green);
+    }
+
+    .feedback-banner.err {
+      background: var(--rose-soft);
+      color: #9f1239;
+      border: 1.5px solid var(--rose);
+    }
+
+    html[data-theme="dark"] .feedback-banner.ok { color: #a7f3d0; }
+    html[data-theme="dark"] .feedback-banner.err { color: #fecdd3; }
+
+    /* Custom Pattern Sandbox */
+    .custom-builder {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quiz-opt-btn {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(1rem * var(--font-scale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 64px;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 50;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pen-palette.show {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .pen-color.selected {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    /* Toast notification (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .explorer-grid {
+        grid-template-columns: 1fr;
+      }
+      .shape-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .shape-item-btn {
+        flex: 1 1 calc(50% - 6px);
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .tool-text {
+        display: none;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 9</span>
+    <a href="missions.html?activity=109">★ เก็บดาว</a>
+  </nav>
+  <header id="back" class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+
+        <div class="brand-pill">📐 KRU DO MATH • ป.1 บทที่ 9</div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" id="btnFont" class="btn-tool" title="ขยายตัวอักษรสำหรับหน้าชั้นเรียน">A+</button>
+        <button type="button" id="btnTheme" class="btn-tool" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button type="button" id="btnPen" class="btn-tool" title="ปากกาเขียนหน้าจอ">✏️ <span class="tool-text">ปากกา</span></button>
+        <button type="button" id="btnSound" class="btn-tool active" title="เปิด/ปิดเสียงเอฟเฟกต์">🔊</button>
+        <button type="button" id="btnFullscreen" class="btn-tool" title="เต็มจอ">⛶ <span class="tool-text">เต็มจอ</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-header">
+      <div class="lesson-title">
+        <h1>บทที่ 9: รูปเรขาคณิต (2 มิติ 3 มิติ และแบบรูปซ้ำ)</h1>
+        <p>สื่อการสอนคณิตศาสตร์ ป.1 เล่ม 2 • สำรวจด้านและมุม จับคู่ของใช้ และต่อแบบรูป</p>
+      </div>
+      <div class="shortcut-hint">
+        <span>คีย์ลัด:</span>
+        <span><span class="kbd">Space</span> ขั้นถัดไป</span>
+        <span><span class="kbd">R</span> รีเซ็ต</span>
+      </div>
+    </section>
+
+    <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" id="tabStep1" class="step-btn active" data-step="1">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-label">รู้จักรูปเรขาคณิต</div>
+          <div class="step-sub">2 มิติ และ 3 มิติ + จับคู่</div>
+        </div>
+      </button>
+      <button type="button" id="tabStep2" class="step-btn" data-step="2">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-label">แบบรูปซ้ำของรูปเรขาคณิต</div>
+          <div class="step-sub">ABAB, AABB, ABCABC</div>
+        </div>
+      </button>
+      <button type="button" id="tabStep3" class="step-btn" data-step="3">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-label">ทดสอบความเข้าใจ</div>
+          <div class="step-sub">แบบทดสอบ 5 ข้อ</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- STEP 1: 2D & 3D Shapes + Everyday Object Matching -->
+    <section id="panelStep1" class="step-panel active">
+      <div class="card">
+        <div class="subtabs">
+          <button type="button" id="mode2dBtn" class="pill-btn active">🔺 รูปเรขาคณิต 2 มิติ (แบน)</button>
+          <button type="button" id="mode3dBtn" class="pill-btn">📦 รูปเรขาคณิต 3 มิติ (ทรง)</button>
+          <button type="button" id="modeMatchBtn" class="pill-btn">🎯 เกมจับคู่ของใช้รอบตัว</button>
+        </div>
+
+        <div id="explorerContainer" class="explorer-grid">
+          <div id="shapeList" class="shape-list"></div>
+          <div id="shapeStage" class="shape-stage"></div>
+        </div>
+
+        <div id="matchContainer" class="match-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Repeating Shape Patterns -->
+    <section id="panelStep2" class="step-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:calc(1.25rem * var(--font-scale));">แบบรูปซ้ำของรูปเรขาคณิต</h2>
+            <p style="color:var(--text-muted); font-size:0.95rem;">สังเกตชุดที่ซ้ำ แล้วเลือกรูปถัดไปที่หายไป</p>
+          </div>
+          <div id="patternScoreBadge" class="prop-badge green">ตอบถูก: 0 ข้อ</div>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="pill-btn active" data-ptype="ABAB">แบบ <span data-tex="A-B-A-B">A-B-A-B</span></button>
+          <button type="button" class="pill-btn" data-ptype="AABB">แบบ <span data-tex="A-A-B-B">A-A-B-B</span></button>
+          <button type="button" class="pill-btn" data-ptype="ABCABC">แบบ <span data-tex="A-B-C">A-B-C</span></button>
+          <button type="button" class="pill-btn" data-ptype="MIX">สุ่มท้าทาย</button>
+        </div>
+
+        <div id="patternHintRule" style="text-align:center; font-weight:600; color:var(--primary);"></div>
+        <div id="patternTrain" class="pattern-train"></div>
+        <div id="patternChoices" class="pattern-choices"></div>
+        <div id="patternFeedback" class="feedback-banner"></div>
+
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:14px;">
+          <button type="button" id="btnNextPattern" class="btn-action">ข้อต่อไป →</button>
+          <button type="button" id="btnToggleCustom" class="btn-secondary">🎨 ลองสร้างแบบรูปเอง</button>
+        </div>
+
+        <div id="customBuilderBox" class="custom-builder" style="display:none;">
+          <h3 style="text-align:center; margin-bottom:8px;">กระดานสร้างแบบรูปของฉัน (คลิกเพื่อเพิ่มรูป)</h3>
+          <div id="customPalette" class="pattern-choices"></div>
+          <div id="customTrain" class="pattern-train" style="min-height:92px;"></div>
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <button type="button" id="btnClearCustom" class="btn-secondary">ล้างกระดาน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 5-Question Quiz -->
+    <section id="panelStep3" class="step-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <h2 id="quizHeaderTitle" style="font-size:calc(1.25rem * var(--font-scale));">ทดสอบความเข้าใจ (ข้อ 1 จาก 5)</h2>
+          <div id="quizScoreText" class="prop-badge blue">คะแนน: 0 / 5</div>
+        </div>
+        <div class="quiz-progress-bar">
+          <div id="quizProgressFill" class="quiz-progress-fill" style="width:20%;"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-Safe Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette">
+    <button type="button" class="pen-color selected" data-color="#ef4444" style="background:#ef4444;" title="สีแดง"></button>
+    <button type="button" class="pen-color" data-color="#2563eb" style="background:#2563eb;" title="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color" data-color="#f59e0b" style="background:#f59e0b;" title="สีส้ม"></button>
+    <button type="button" class="pen-color" data-color="#10b981" style="background:#10b981;" title="สีเขียว"></button>
+    <button type="button" id="btnPenClear" class="btn-secondary" style="padding:4px 10px; font-size:0.82rem;">ล้างเส้น</button>
+    <button type="button" id="btnPenClose" class="btn-secondary" style="padding:4px 10px; font-size:0.82rem;">ปิด</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe Storage & Toast ----------
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore storage restrictions
+        }
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      // ---------- Web Audio Chimes ----------
+      var soundEnabled = true;
+      var audioCtx = null;
+
+      function playTone(freq, duration, type) {
+        if (!soundEnabled) return;
+        try {
+          var AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // ignore audio errors
+        }
+      }
+
+      function playSuccess() {
+        playTone(523.25, 0.12, 'triangle');
+        setTimeout(function () { playTone(659.25, 0.18, 'triangle'); }, 90);
+      }
+
+      function playError() {
+        playTone(220, 0.18, 'sawtooth');
+      }
+
+      function playPop() {
+        playTone(440, 0.08, 'sine');
+      }
+
+      function renderMath() {
+        try {
+          if (typeof window.katex !== 'undefined' && typeof window.katex.render === 'function') {
+            document.querySelectorAll('[data-tex]').forEach(function (el) {
+              var tex = el.getAttribute('data-tex');
+              if (tex) {
+                window.katex.render(tex, el, { throwOnError: false });
+              }
+            });
+          }
+        } catch (e) {
+          // ignore KaTeX errors
+        }
+      }
+
+      // ---------- SVG Shape Helpers ----------
+      function getShapeSVG(id, size, opts) {
+        opts = opts || {};
+        var s = size || 80;
+        var countStep = opts.countStep || 0;
+        var countMode = opts.countMode || 'sides';
+
+        if (id === 'triangle') {
+          var sideColors = [1, 2, 3].map(function (i) {
+            return (countMode === 'sides' && countStep >= i) ? '#f59e0b' : '#2563eb';
+          });
+          var vtx = [
+            { x: 100, y: 22 },
+            { x: 176, y: 158 },
+            { x: 24, y: 158 }
+          ];
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<polygon points="100,22 176,158 24,158" fill="#dbeafe" fill-opacity="0.85" stroke="none"/>' +
+            '<line x1="100" y1="22" x2="176" y2="158" stroke="' + sideColors[0] + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<line x1="176" y1="158" x2="24" y2="158" stroke="' + sideColors[1] + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<line x1="24" y1="158" x2="100" y2="22" stroke="' + sideColors[2] + '" stroke-width="8" stroke-linecap="round"/>' +
+            (countMode === 'corners' ? vtx.map(function (p, idx) {
+              var on = countStep >= idx + 1;
+              return '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 15 : 8) + '" fill="' + (on ? '#f43f5e' : '#94a3b8') + '"/>' +
+                (on ? '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">' + (idx + 1) + '</text>' : '');
+            }).join('') : '') +
+            '</svg>';
+        }
+
+        if (id === 'square' || id === 'rectangle') {
+          var isRect = id === 'rectangle';
+          var x1 = isRect ? 22 : 35, x2 = isRect ? 178 : 165;
+          var y1 = isRect ? 42 : 25, y2 = isRect ? 138 : 155;
+          var sc = [1, 2, 3, 4].map(function (i) {
+            return (countMode === 'sides' && countStep >= i) ? '#f59e0b' : '#10b981';
+          });
+          var pts = [
+            { x: x1, y: y1 },
+            { x: x2, y: y1 },
+            { x: x2, y: y2 },
+            { x: x1, y: y2 }
+          ];
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<rect x="' + x1 + '" y="' + y1 + '" width="' + (x2 - x1) + '" height="' + (y2 - y1) + '" fill="#d1fae5" fill-opacity="0.85"/>' +
+            '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y1 + '" stroke="' + sc[0] + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<line x1="' + x2 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + sc[1] + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<line x1="' + x2 + '" y1="' + y2 + '" x2="' + x1 + '" y2="' + y2 + '" stroke="' + sc[2] + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<line x1="' + x1 + '" y1="' + y2 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="' + sc[3] + '" stroke-width="8" stroke-linecap="round"/>' +
+            (countMode === 'corners' ? pts.map(function (p, idx) {
+              var on = countStep >= idx + 1;
+              return '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 15 : 8) + '" fill="' + (on ? '#f43f5e' : '#94a3b8') + '"/>' +
+                (on ? '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">' + (idx + 1) + '</text>' : '');
+            }).join('') : '') +
+            '</svg>';
+        }
+
+        if (id === 'circle') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<circle cx="100" cy="90" r="65" fill="#fef3c7" stroke="#f59e0b" stroke-width="8"/>' +
+            '</svg>';
+        }
+
+        if (id === 'oval') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<ellipse cx="100" cy="90" rx="78" ry="48" fill="#ede9fe" stroke="#8b5cf6" stroke-width="8"/>' +
+            '</svg>';
+        }
+
+        if (id === 'cuboid') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<polygon points="36,62 128,62 128,150 36,150" fill="#93c5fd" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="36,62 72,30 164,30 128,62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="128,62 164,30 164,118 128,150" fill="#60a5fa" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>' +
+            '</svg>';
+        }
+
+        if (id === 'sphere') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<defs><radialGradient id="spGrad' + s + '" cx="35%" cy="30%" r="70%">' +
+            '<stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>' +
+            '</radialGradient></defs>' +
+            '<circle cx="100" cy="90" r="64" fill="url(#spGrad' + s + ')" stroke="#b45309" stroke-width="3"/>' +
+            '<ellipse cx="100" cy="90" rx="64" ry="20" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-dasharray="6 5"/>' +
+            '</svg>';
+        }
+
+        if (id === 'cylinder') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<path d="M52,44 L52,136 A48,18 0 0,0 148,136 L148,44 Z" fill="#6ee7b7" stroke="#047857" stroke-width="4"/>' +
+            '<ellipse cx="100" cy="44" rx="48" ry="18" fill="#d1fae5" stroke="#047857" stroke-width="4"/>' +
+            '<path d="M52,136 A48,18 0 0,1 148,136" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="5 5"/>' +
+            '</svg>';
+        }
+
+        if (id === 'cone') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 200 180" aria-hidden="true">' +
+            '<path d="M100,22 L46,138 A54,18 0 0,0 154,138 Z" fill="#fda4af" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/>' +
+            '<ellipse cx="100" cy="138" rx="54" ry="18" fill="#ffe4e6" stroke="#be123c" stroke-width="3"/>' +
+            '</svg>';
+        }
+
+        return '';
+      }
+
+      // ---------- Data Definitions ----------
+      var SHAPES_2D = [
+        {
+          id: 'triangle',
+          name: 'รูปสามเหลี่ยม',
+          sides: 3,
+          corners: 3,
+          desc: 'มีด้าน 3 ด้าน และมีมุม 3 มุม',
+          examples: ['🍕 พิซซ่า 1 ชิ้น', '🚩 ธงสามเหลี่ยม', '📐 ไม้ฉาก', '🥪 แซนด์วิชผ่าครึ่ง']
+        },
+        {
+          id: 'square',
+          name: 'รูปสี่เหลี่ยม',
+          sides: 4,
+          corners: 4,
+          desc: 'มีด้าน 4 ด้าน และมีมุม 4 มุม',
+          examples: ['🪟 หน้าต่าง', '📖 หน้าหนังสือ', '📺 หน้าจอทีวี', '🟨 กระดาษโน้ต']
+        },
+        {
+          id: 'circle',
+          name: 'วงกลม',
+          sides: 0,
+          corners: 0,
+          desc: 'ขอบโค้งมน ไม่มีด้าน ไม่มีมุม',
+          examples: ['🪙 เหรียญบาท', '🕒 นาฬิกาแขวน', '🍽️ จานกลม', '🎡 ล้อรถ']
+        },
+        {
+          id: 'oval',
+          name: 'วงรี',
+          sides: 0,
+          corners: 0,
+          desc: 'ขอบโค้งรีคล้ายไข่ ไม่มีด้าน ไม่มีมุม',
+          examples: ['🥚 ไข่ไก่', '🍉 แตงโม (ภาพหน้าตัด)', '🪞 กระจกทรงรี', '🏉 ลูกรักบี้']
+        }
+      ];
+
+      var SHAPES_3D = [
+        {
+          id: 'cuboid',
+          name: 'ทรงสี่เหลี่ยมมุมฉาก',
+          props: ['หน้าเรียบ 6 หน้า', 'วางตั้งได้', 'กลิ้งไม่ได้'],
+          desc: 'มีหน้าเรียบเป็นรูปสี่เหลี่ยม ทรงคล้ายกล่อง',
+          examples: ['🥛 กล่องนม', '📦 กล่องพัสดุ', '🧽 ยางลบ', '🚪 ตู้เย็น']
+        },
+        {
+          id: 'sphere',
+          name: 'ทรงกลม',
+          props: ['ผิวโค้งเรียบ', 'ไม่มีหน้าเรียบ', 'กลิ้งได้ทุกทาง'],
+          desc: 'กลมกลิ้งได้ทุกทิศทาง ไม่มีเหลี่ยมไม่มีมุม',
+          examples: ['⚽ ลูกฟุตบอล', '🍊 ส้ม', '🔮 ลูกแก้ว', '🌍 ลูกโลก']
+        },
+        {
+          id: 'cylinder',
+          name: 'ทรงกระบอก',
+          props: ['หน้าตัดวงกลม 2 หน้า', 'วางตั้งได้', 'กลิ้งได้'],
+          desc: 'หัวและท้ายเป็นวงกลม ด้านข้างโค้ง',
+          examples: ['🥫 กระป๋องน้ำ', '🥛 แก้วน้ำทรงตรง', '🔋 ถ่านไฟฉาย', '🥁 กลอง']
+        },
+        {
+          id: 'cone',
+          name: 'กรวย',
+          props: ['ฐานวงกลม 1 หน้า', 'ปลายแหลม 1 ยอด', 'กลิ้งวนได้'],
+          desc: 'มีฐานเป็นวงกลม และปลายอีกด้านแหลม',
+          examples: ['🍦 โคนไอศกรีม', '🥳 หมวกปาร์ตี้', '🚧 กรวยจราจร', '⛺ กระโจม']
+        }
+      ];
+
+      var MATCH_ITEMS = [
+        { emoji: '⚽', item: 'ลูกฟุตบอล', answer: 'sphere', choices: ['sphere', 'circle', 'cuboid', 'cone'] },
+        { emoji: '🥛', item: 'กล่องนม', answer: 'cuboid', choices: ['cuboid', 'cylinder', 'square', 'cone'] },
+        { emoji: '🥫', item: 'กระป๋องน้ำอัดลม', answer: 'cylinder', choices: ['cylinder', 'cuboid', 'sphere', 'circle'] },
+        { emoji: '🍦', item: 'โคนไอศกรีม', answer: 'cone', choices: ['cone', 'triangle', 'cylinder', 'sphere'] },
+        { emoji: '🪙', item: 'เหรียญบาท (หน้าเหรียญแบน)', answer: 'circle', choices: ['circle', 'oval', 'sphere', 'square'] },
+        { emoji: '🍕', item: 'พิซซ่า 1 ชิ้น', answer: 'triangle', choices: ['triangle', 'square', 'cone', 'circle'] }
+      ];
+
+      var SHAPE_LABELS = {
+        triangle: 'รูปสามเหลี่ยม',
+        square: 'รูปสี่เหลี่ยม',
+        rectangle: 'รูปสี่เหลี่ยมผืนผ้า',
+        circle: 'วงกลม',
+        oval: 'วงรี',
+        cuboid: 'ทรงสี่เหลี่ยมมุมฉาก',
+        sphere: 'ทรงกลม',
+        cylinder: 'ทรงกระบอก',
+        cone: 'กรวย'
+      };
+
+      // ---------- State ----------
+      var currentStep = 1;
+      var step1Mode = '2d'; // '2d' | '3d' | 'match'
+      var active2DIndex = 0;
+      var active3DIndex = 0;
+      var countMode = 'sides'; // 'sides' | 'corners'
+      var countStep = 0;
+
+      var matchIdx = 0;
+      var matchScore = 0;
+      var matchAnswered = false;
+
+      // ---------- Step 1 Logic ----------
+      function renderStep1() {
+        var explorerEl = document.getElementById('explorerContainer');
+        var matchEl = document.getElementById('matchContainer');
+        document.getElementById('mode2dBtn').classList.toggle('active', step1Mode === '2d');
+        document.getElementById('mode3dBtn').classList.toggle('active', step1Mode === '3d');
+        document.getElementById('modeMatchBtn').classList.toggle('active', step1Mode === 'match');
+
+        if (step1Mode === 'match') {
+          explorerEl.style.display = 'none';
+          matchEl.style.display = 'block';
+          renderMatchGame();
+          return;
+        }
+
+        explorerEl.style.display = 'grid';
+        matchEl.style.display = 'none';
+
+        var listEl = document.getElementById('shapeList');
+        var stageEl = document.getElementById('shapeStage');
+        var items = step1Mode === '2d' ? SHAPES_2D : SHAPES_3D;
+        var activeIdx = step1Mode === '2d' ? active2DIndex : active3DIndex;
+        var item = items[activeIdx];
+
+        listEl.innerHTML = items.map(function (sh, idx) {
+          return '<button type="button" class="shape-item-btn ' + (idx === activeIdx ? 'active' : '') + '" data-idx="' + idx + '">' +
+            getShapeSVG(sh.id, 44) +
+            '<span>' + sh.name + '</span>' +
+            '</button>';
+        }).join('');
+
+        listEl.querySelectorAll('.shape-item-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-idx'), 10);
+            if (step1Mode === '2d') {
+              active2DIndex = idx;
+              countStep = 0;
+            } else {
+              active3DIndex = idx;
+            }
+            playPop();
+            renderStep1();
+          });
+        });
+
+        if (step1Mode === '2d') {
+          var maxCount = item.sides;
+          var countStatus = maxCount === 0
+            ? 'รูปนี้มีขอบโค้ง ไม่มีด้านและไม่มีมุม'
+            : (countMode === 'sides' ? 'กำลังนับด้าน: ' + countStep + ' / ' + maxCount : 'กำลังนับมุม: ' + countStep + ' / ' + maxCount);
+
+          stageEl.innerHTML =
+            '<div class="stage-title">' + item.name + '</div>' +
+            '<p style="color:var(--text-muted);">' + item.desc + '</p>' +
+            '<div class="stage-svg-wrap">' + getShapeSVG(item.id, 210, { countMode: countMode, countStep: countStep }) + '</div>' +
+            '<div class="prop-badges">' +
+            '<span class="prop-badge blue"><span data-tex="' + item.sides + '">' + item.sides + '</span> ด้าน</span>' +
+            '<span class="prop-badge amber"><span data-tex="' + item.corners + '">' + item.corners + '</span> มุม</span>' +
+            '</div>' +
+            (maxCount > 0 ? (
+              '<p style="font-weight:700; margin-bottom:6px; color:var(--primary);">' + countStatus + '</p>' +
+              '<div class="count-controls">' +
+              '<button type="button" id="btnCountSide" class="btn-action">' + (countMode === 'sides' && countStep < maxCount ? '➕ นับด้าน (+1)' : 'เริ่มนับด้าน (1-' + maxCount + ')') + '</button>' +
+              '<button type="button" id="btnCountCorner" class="btn-secondary">' + (countMode === 'corners' && countStep < maxCount ? '🔴 นับมุม (+1)' : '🔴 นับมุม (1-' + maxCount + ')') + '</button>' +
+              '</div>'
+            ) : '<p style="font-weight:700; color:var(--amber);">✨ ลองสังเกตความแตกต่างระหว่างวงกลมกับวงรี!</p>') +
+            '<div class="examples-row">' +
+            item.examples.map(function (ex) { return '<span class="example-chip">' + ex + '</span>'; }).join('') +
+            '</div>';
+
+          var btnSide = document.getElementById('btnCountSide');
+          var btnCorner = document.getElementById('btnCountCorner');
+          if (btnSide) {
+            btnSide.addEventListener('click', function () {
+              if (countMode !== 'sides' || countStep >= item.sides) {
+                countMode = 'sides';
+                countStep = 1;
+              } else {
+                countStep += 1;
+              }
+              playPop();
+              renderStep1();
+            });
+          }
+          if (btnCorner) {
+            btnCorner.addEventListener('click', function () {
+              if (countMode !== 'corners' || countStep >= item.corners) {
+                countMode = 'corners';
+                countStep = 1;
+              } else {
+                countStep += 1;
+              }
+              playPop();
+              renderStep1();
+            });
+          }
+        } else {
+          stageEl.innerHTML =
+            '<div class="stage-title">' + item.name + '</div>' +
+            '<p style="color:var(--text-muted);">' + item.desc + '</p>' +
+            '<div class="stage-svg-wrap">' + getShapeSVG(item.id, 210) + '</div>' +
+            '<div class="prop-badges">' +
+            item.props.map(function (p, i) {
+              var cls = i === 0 ? 'purple' : (i === 1 ? 'green' : 'amber');
+              return '<span class="prop-badge ' + cls + '">' + p + '</span>';
+            }).join('') +
+            '</div>' +
+            '<p style="font-weight:700; margin-top:4px;">ของใช้รอบตัวที่คล้าย ' + item.name + ':</p>' +
+            '<div class="examples-row">' +
+            item.examples.map(function (ex) { return '<span class="example-chip">' + ex + '</span>'; }).join('') +
+            '</div>';
+        }
+        renderMath();
+      }
+
+      function renderMatchGame() {
+        var box = document.getElementById('matchContainer');
+        if (matchIdx >= MATCH_ITEMS.length) {
+          box.innerHTML =
+            '<div style="font-size:3rem;">🎉</div>' +
+            '<h3 style="font-size:calc(1.35rem * var(--font-scale)); margin:6px 0;">เยี่ยมมาก! จับคู่ครบทุกข้อแล้ว</h3>' +
+            '<p style="font-weight:700; color:var(--green); margin-bottom:14px;">คะแนนสะสม: ' + matchScore + ' / ' + MATCH_ITEMS.length + '</p>' +
+            '<button type="button" id="btnRestartMatch" class="btn-action">เล่นใหม่อีกครั้ง</button>';
+          document.getElementById('btnRestartMatch').addEventListener('click', function () {
+            matchIdx = 0;
+            matchScore = 0;
+            matchAnswered = false;
+            renderMatchGame();
+          });
+          return;
+        }
+
+        var current = MATCH_ITEMS[matchIdx];
+        box.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+          '<span class="prop-badge blue">ข้อที่ ' + (matchIdx + 1) + ' / ' + MATCH_ITEMS.length + '</span>' +
+          '<span class="prop-badge green">ถูก: ' + matchScore + '</span>' +
+          '</div>' +
+          '<h3 style="font-size:calc(1.15rem * var(--font-scale));">สิ่งของนี้มีลักษณะคล้ายรูปเรขาคณิตใด?</h3>' +
+          '<div class="match-object-card">' +
+          '<div class="match-emoji">' + current.emoji + '</div>' +
+          '<div style="font-weight:700; font-size:1.1rem;">' + current.item + '</div>' +
+          '</div>' +
+          '<div class="match-options">' +
+          current.choices.map(function (c) {
+            return '<button type="button" class="option-card" data-choice="' + c + '">' +
+              getShapeSVG(c, 62) +
+              '<span>' + SHAPE_LABELS[c] + '</span>' +
+              '</button>';
+          }).join('') +
+          '</div>' +
+          '<div id="matchFeedback" class="feedback-banner"></div>';
+
+        box.querySelectorAll('.option-card').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (matchAnswered) return;
+            var chosen = btn.getAttribute('data-choice');
+            var fb = document.getElementById('matchFeedback');
+            if (chosen === current.answer) {
+              matchAnswered = true;
+              matchScore += 1;
+              btn.classList.add('correct');
+              fb.className = 'feedback-banner show ok';
+              fb.textContent = 'เก่งมาก! ' + current.item + ' คล้าย ' + SHAPE_LABELS[current.answer];
+              playSuccess();
+              setTimeout(function () {
+                matchIdx += 1;
+                matchAnswered = false;
+                renderMatchGame();
+              }, 1150);
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'feedback-banner show err';
+              fb.textContent = 'ลองสังเกตรูปร่างของ ' + current.item + ' อีกครั้งนะ!';
+              playError();
+            }
+          });
+        });
+      }
+
+      document.getElementById('mode2dBtn').addEventListener('click', function () {
+        step1Mode = '2d';
+        countStep = 0;
+        playPop();
+        renderStep1();
+      });
+      document.getElementById('mode3dBtn').addEventListener('click', function () {
+        step1Mode = '3d';
+        playPop();
+        renderStep1();
+      });
+      document.getElementById('modeMatchBtn').addEventListener('click', function () {
+        step1Mode = 'match';
+        playPop();
+        renderStep1();
+      });
+
+      // ---------- Step 2: Repeating Patterns ----------
+      var PATTERN_POOL = ['triangle', 'square', 'circle', 'oval'];
+      var patternType = 'ABAB';
+      var patternScore = 0;
+      var currentPattern = null;
+      var patternSolved = false;
+      var customSequence = [];
+
+      function pickDistinctShapes(n) {
+        var copy = PATTERN_POOL.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy.slice(0, n);
+      }
+
+      function generatePattern() {
+        var mode = patternType;
+        if (mode === 'MIX') {
+          var modes = ['ABAB', 'AABB', 'ABCABC'];
+          mode = modes[Math.floor(Math.random() * modes.length)];
+        }
+        var shapes = pickDistinctShapes(3);
+        var A = shapes[0], B = shapes[1], C = shapes[2];
+        var seq = [];
+        var answer = '';
+        var ruleText = '';
+
+        if (mode === 'ABAB') {
+          seq = [A, B, A, B, A];
+          answer = B;
+          ruleText = 'ชุดที่ซ้ำคือ (' + SHAPE_LABELS[A] + ' , ' + SHAPE_LABELS[B] + ') แบบ <span data-tex="A-B-A-B">A-B-A-B</span>';
+        } else if (mode === 'AABB') {
+          seq = [A, A, B, B, A, A, B];
+          answer = B;
+          ruleText = 'ชุดที่ซ้ำคือ (' + SHAPE_LABELS[A] + ', ' + SHAPE_LABELS[A] + ', ' + SHAPE_LABELS[B] + ', ' + SHAPE_LABELS[B] + ') แบบ <span data-tex="A-A-B-B">A-A-B-B</span>';
+        } else {
+          seq = [A, B, C, A, B];
+          answer = C;
+          ruleText = 'ชุดที่ซ้ำคือ (' + SHAPE_LABELS[A] + ', ' + SHAPE_LABELS[B] + ', ' + SHAPE_LABELS[C] + ') แบบ <span data-tex="A-B-C">A-B-C</span>';
+        }
+
+        currentPattern = {
+          mode: mode,
+          seq: seq,
+          answer: answer,
+          ruleText: ruleText,
+          choices: pickDistinctShapes(4)
+        };
+        if (currentPattern.choices.indexOf(answer) === -1) {
+          currentPattern.choices[0] = answer;
+        }
+        patternSolved = false;
+        renderPattern();
+      }
+
+      function renderPattern() {
+        if (!currentPattern) return;
+        document.getElementById('patternScoreBadge').textContent = 'ตอบถูก: ' + patternScore + ' ข้อ';
+        document.getElementById('patternHintRule').innerHTML = 'สังเกตชุดที่ซ้ำกันทางซ้าย แล้วเติมช่องว่าง <strong>?</strong>';
+
+        var trainEl = document.getElementById('patternTrain');
+        var html = currentPattern.seq.map(function (sh) {
+          return '<div class="pattern-slot">' + getShapeSVG(sh, 50) + '</div>';
+        }).join('');
+
+        if (patternSolved) {
+          html += '<div class="pattern-slot filled-ok">' + getShapeSVG(currentPattern.answer, 50) + '</div>';
+        } else {
+          html += '<div class="pattern-slot missing">?</div>';
+        }
+        trainEl.innerHTML = html;
+
+        var choicesEl = document.getElementById('patternChoices');
+        choicesEl.innerHTML = currentPattern.choices.map(function (c) {
+          return '<button type="button" class="choice-shape-btn" data-pchoice="' + c + '">' +
+            getShapeSVG(c, 52) +
+            '<span>' + SHAPE_LABELS[c] + '</span>' +
+            '</button>';
+        }).join('');
+
+        var fb = document.getElementById('patternFeedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+
+        choicesEl.querySelectorAll('.choice-shape-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (patternSolved) return;
+            var picked = btn.getAttribute('data-pchoice');
+            if (picked === currentPattern.answer) {
+              patternSolved = true;
+              patternScore += 1;
+              playSuccess();
+              renderPattern();
+              var fbNow = document.getElementById('patternFeedback');
+              fbNow.className = 'feedback-banner show ok';
+              fbNow.innerHTML = 'ถูกต้อง! ' + currentPattern.ruleText;
+              renderMath();
+            } else {
+              playError();
+              fb.className = 'feedback-banner show err';
+              fb.textContent = 'ยังไม่ใช่นะ ลองไล่ดูทีละรูปจากซ้ายไปขวาอีกครั้ง!';
+            }
+          });
+        });
+        renderMath();
+      }
+
+      document.querySelectorAll('[data-ptype]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-ptype]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          patternType = btn.getAttribute('data-ptype');
+          playPop();
+          generatePattern();
+        });
+      });
+
+      document.getElementById('btnNextPattern').addEventListener('click', function () {
+        playPop();
+        generatePattern();
+      });
+
+      // Custom Pattern Sandbox
+      function renderCustomBuilder() {
+        var pal = document.getElementById('customPalette');
+        pal.innerHTML = PATTERN_POOL.map(function (sh) {
+          return '<button type="button" class="choice-shape-btn" data-addcustom="' + sh + '">' +
+            getShapeSVG(sh, 42) +
+            '<span style="font-size:0.85rem;">+ ' + SHAPE_LABELS[sh] + '</span>' +
+            '</button>';
+        }).join('');
+        pal.querySelectorAll('[data-addcustom]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (customSequence.length >= 10) {
+              showToast('วางได้สูงสุด 10 รูปต่อแถว');
+              return;
+            }
+            customSequence.push(btn.getAttribute('data-addcustom'));
+            playPop();
+            renderCustomTrain();
+          });
+        });
+        renderCustomTrain();
+      }
+
+      function renderCustomTrain() {
+        var train = document.getElementById('customTrain');
+        if (customSequence.length === 0) {
+          train.innerHTML = '<span style="color:var(--text-muted); font-weight:600;">คลิกรูปด้านบนเพื่อเรียงแบบรูปของคุณเอง</span>';
+          return;
+        }
+        train.innerHTML = customSequence.map(function (sh) {
+          return '<div class="pattern-slot">' + getShapeSVG(sh, 48) + '</div>';
+        }).join('');
+      }
+
+      document.getElementById('btnToggleCustom').addEventListener('click', function () {
+        var box = document.getElementById('customBuilderBox');
+        var show = box.style.display === 'none';
+        box.style.display = show ? 'block' : 'none';
+        if (show) renderCustomBuilder();
+      });
+
+      document.getElementById('btnClearCustom').addEventListener('click', function () {
+        customSequence = [];
+        renderCustomTrain();
+      });
+
+      // ---------- Step 3: 5-Question Quiz ----------
+      var QUIZ_DATA = [
+        {
+          prompt: 'รูปสามเหลี่ยม มีกี่ด้าน และกี่มุม?',
+          visual: function () { return getShapeSVG('triangle', 120); },
+          options: ['<span data-tex="3">3</span> ด้าน, <span data-tex="3">3</span> มุม', '<span data-tex="4">4</span> ด้าน, <span data-tex="4">4</span> มุม', '<span data-tex="0">0</span> ด้าน, <span data-tex="0">0</span> มุม', '<span data-tex="2">2</span> ด้าน, <span data-tex="3">3</span> มุม'],
+          answer: 0,
+          explain: 'รูปสามเหลี่ยม มีด้าน 3 ด้าน และมุม 3 มุม'
+        },
+        {
+          prompt: 'รูปเรขาคณิต 2 มิติใด ที่มีขอบโค้ง ไม่มีด้าน และไม่มีมุม?',
+          visual: function () { return '<div style="display:flex;gap:14px;justify-content:center;">' + getShapeSVG('circle', 76) + getShapeSVG('oval', 76) + '</div>'; },
+          options: ['รูปสามเหลี่ยม', 'รูปสี่เหลี่ยม', 'วงกลม และ วงรี', 'ทรงกลม'],
+          answer: 2,
+          explain: 'วงกลมและวงรีเป็นรูปเรขาคณิต 2 มิติที่มีขอบโค้ง ไม่มีด้าน ไม่มีมุม'
+        },
+        {
+          prompt: 'โคนไอศกรีม 🍦 และกรวยจราจร 🚧 มีลักษณะคล้ายรูปเรขาคณิต 3 มิติใด?',
+          visual: function () { return getShapeSVG('cone', 120); },
+          options: ['ทรงกระบอก', 'กรวย', 'ทรงกลม', 'ทรงสี่เหลี่ยมมุมฉาก'],
+          answer: 1,
+          explain: 'มีฐานเป็นวงกลมและปลายแหลม เรียกว่า กรวย'
+        },
+        {
+          prompt: 'แบบรูปซ้ำต่อไปนี้ รูปที่หายไปคือรูปใด?',
+          visual: function () {
+            var seq = ['triangle', 'square', 'triangle', 'square', 'triangle'];
+            return '<div class="pattern-train" style="margin:8px 0;">' +
+              seq.map(function (s) { return '<div class="pattern-slot">' + getShapeSVG(s, 42) + '</div>'; }).join('') +
+              '<div class="pattern-slot missing">?</div></div>';
+          },
+          options: ['รูปสามเหลี่ยม', 'รูปสี่เหลี่ยม', 'วงกลม', 'วงรี'],
+          answer: 1,
+          explain: 'ชุดที่ซ้ำคือ (สามเหลี่ยม, สี่เหลี่ยม) รูปถัดไปจึงเป็น รูปสี่เหลี่ยม'
+        },
+        {
+          prompt: 'แบบรูปซ้ำ <span data-tex="A-B-C">A-B-C</span> ต่อไปนี้ รูปที่หายไปคือรูปใด?',
+          visual: function () {
+            var seq = ['circle', 'triangle', 'square', 'circle', 'triangle'];
+            return '<div class="pattern-train" style="margin:8px 0;">' +
+              seq.map(function (s) { return '<div class="pattern-slot">' + getShapeSVG(s, 42) + '</div>'; }).join('') +
+              '<div class="pattern-slot missing">?</div></div>';
+          },
+          options: ['วงกลม', 'รูปสามเหลี่ยม', 'รูปสี่เหลี่ยม', 'วงรี'],
+          answer: 2,
+          explain: 'ชุดที่ซ้ำคือ (วงกลม, สามเหลี่ยม, สี่เหลี่ยม) รูปถัดไปจึงเป็น รูปสี่เหลี่ยม'
+        }
+      ];
+
+      var quizIndex = 0;
+      var quizScore = 0;
+      var quizLocked = false;
+
+      function renderQuiz() {
+        var headerTitle = document.getElementById('quizHeaderTitle');
+        var scoreText = document.getElementById('quizScoreText');
+        var fill = document.getElementById('quizProgressFill');
+        var body = document.getElementById('quizBody');
+
+        scoreText.textContent = 'คะแนน: ' + quizScore + ' / ' + QUIZ_DATA.length;
+
+        if (quizIndex >= QUIZ_DATA.length) {
+          headerTitle.textContent = 'สรุปผลแบบทดสอบ';
+          fill.style.width = '100%';
+          var stars = quizScore >= 5 ? '⭐⭐⭐' : (quizScore >= 3 ? '⭐⭐' : '⭐');
+          body.innerHTML =
+            '<div class="quiz-question-box">' +
+            '<div style="font-size:3rem; margin-bottom:6px;">' + stars + '</div>' +
+            '<h3 style="font-size:calc(1.5rem * var(--font-scale)); margin-bottom:6px;">ทำแบบทดสอบครบ 5 ข้อแล้ว!</h3>' +
+            '<p style="font-size:calc(1.2rem * var(--font-scale)); font-weight:700; color:var(--primary); margin-bottom:14px;">คะแนนที่ได้: $\\frac{' + quizScore + '}{' + QUIZ_DATA.length + '}$ (' + quizScore + ' คะแนน)</p>' +
+            '<button type="button" id="btnRetryQuiz" class="btn-action">ทำแบบทดสอบใหม่ (R)</button>' +
+            '</div>';
+          document.getElementById('btnRetryQuiz').addEventListener('click', resetQuiz);
+          renderMath();
+          return;
+        }
+
+        var q = QUIZ_DATA[quizIndex];
+        headerTitle.textContent = 'ทดสอบความเข้าใจ (ข้อ ' + (quizIndex + 1) + ' จาก ' + QUIZ_DATA.length + ')';
+        fill.style.width = (((quizIndex + 1) / QUIZ_DATA.length) * 100) + '%';
+        quizLocked = false;
+
+        body.innerHTML =
+          '<div class="quiz-question-box">' +
+          '<h3 style="font-size:calc(1.18rem * var(--font-scale)); margin-bottom:12px;">' + q.prompt + '</h3>' +
+          '<div>' + q.visual() + '</div>' +
+          '</div>' +
+          '<div class="quiz-options">' +
+          q.options.map(function (opt, idx) {
+            return '<button type="button" class="quiz-opt-btn" data-qopt="' + idx + '">' + opt + '</button>';
+          }).join('') +
+          '</div>' +
+          '<div id="quizFeedback" class="feedback-banner"></div>' +
+          '<div id="quizNextWrap" style="display:none; justify-content:center; margin-top:14px;">' +
+          '<button type="button" id="btnQuizNext" class="btn-action">' + (quizIndex === QUIZ_DATA.length - 1 ? 'ดูผลคะแนน →' : 'ข้อถัดไป →') + '</button>' +
+          '</div>';
+
+        body.querySelectorAll('.quiz-opt-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (quizLocked) return;
+            quizLocked = true;
+            var picked = parseInt(btn.getAttribute('data-qopt'), 10);
+            var fb = document.getElementById('quizFeedback');
+            var buttons = body.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach(function (b) { b.disabled = true; });
+
+            if (picked === q.answer) {
+              quizScore += 1;
+              btn.classList.add('correct');
+              fb.className = 'feedback-banner show ok';
+              fb.textContent = 'ถูกต้อง! ' + q.explain;
+              playSuccess();
+            } else {
+              btn.classList.add('wrong');
+              buttons[q.answer].classList.add('correct');
+              fb.className = 'feedback-banner show err';
+              fb.textContent = 'เฉลย: ' + q.explain;
+              playError();
+            }
+            scoreText.textContent = 'คะแนน: ' + quizScore + ' / ' + QUIZ_DATA.length;
+            document.getElementById('quizNextWrap').style.display = 'flex';
+          });
+        });
+
+        var nextBtn = document.getElementById('btnQuizNext');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            quizIndex += 1;
+            playPop();
+            renderQuiz();
+          });
+        }
+        renderMath();
+      }
+
+      function resetQuiz() {
+        quizIndex = 0;
+        quizScore = 0;
+        quizLocked = false;
+        playPop();
+        renderQuiz();
+      }
+
+      // ---------- Step Switching ----------
+      function setStep(step) {
+        currentStep = step;
+        [1, 2, 3].forEach(function (n) {
+          document.getElementById('tabStep' + n).classList.toggle('active', n === step);
+          document.getElementById('panelStep' + n).classList.toggle('active', n === step);
+        });
+        if (step === 1) renderStep1();
+        if (step === 2 && !currentPattern) generatePattern();
+        if (step === 3) renderQuiz();
+        renderMath();
+      }
+
+      document.getElementById('tabStep1').addEventListener('click', function () { playPop(); setStep(1); });
+      document.getElementById('tabStep2').addEventListener('click', function () { playPop(); setStep(2); });
+      document.getElementById('tabStep3').addEventListener('click', function () { playPop(); setStep(3); });
+
+      // ---------- Toolbar Controls ----------
+      var btnFont = document.getElementById('btnFont');
+      var btnTheme = document.getElementById('btnTheme');
+      var btnSound = document.getElementById('btnSound');
+      var btnFullscreen = document.getElementById('btnFullscreen');
+
+      function applySavedPrefs() {
+        var savedTheme = safeGet('kdm_p1_09_theme', 'light');
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        btnTheme.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        var savedFont = safeGet('kdm_p1_09_font', 'normal');
+        if (savedFont === 'large') {
+          document.documentElement.setAttribute('data-font', 'large');
+          btnFont.classList.add('active');
+        }
+      }
+
+      btnFont.addEventListener('click', function () {
+        var isLarge = document.documentElement.getAttribute('data-font') === 'large';
+        if (isLarge) {
+          document.documentElement.removeAttribute('data-font');
+          btnFont.classList.remove('active');
+          safeSet('kdm_p1_09_font', 'normal');
+          showToast('ขนาดตัวอักษรปกติ');
+        } else {
+          document.documentElement.setAttribute('data-font', 'large');
+          btnFont.classList.add('active');
+          safeSet('kdm_p1_09_font', 'large');
+          showToast('เปิดโหมดตัวอักษรใหญ่หน้าชั้นเรียน');
+        }
+      });
+
+      btnTheme.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        btnTheme.textContent = next === 'dark' ? '☀️' : '🌙';
+        safeSet('kdm_p1_09_theme', next);
+      });
+
+      btnSound.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+        btnSound.classList.toggle('active', soundEnabled);
+        showToast(soundEnabled ? 'เปิดเสียงเอฟเฟกต์' : 'ปิดเสียงเอฟเฟกต์');
+      });
+
+      btnFullscreen.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {
+                showToast('เบราว์เซอร์ไม่อนุญาตให้ขยายเต็มจอในโหมดนี้');
+              });
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast('ไม่สามารถสลับเต็มจอได้');
+        }
+      });
+
+      // ---------- Touch-Safe Pen Annotation Overlay ----------
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penPalette = document.getElementById('penPalette');
+      var btnPen = document.getElementById('btnPen');
+      var penActive = false;
+      var penDrawing = false;
+      var penColor = '#ef4444';
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        penCanvas.width = w * dpr;
+        penCanvas.height = h * dpr;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+      }
+
+      window.addEventListener('resize', resizePenCanvas);
+      resizePenCanvas();
+
+      function togglePen(force) {
+        penActive = typeof force === 'boolean' ? force : !penActive;
+        penCanvas.classList.toggle('active', penActive);
+        penPalette.classList.toggle('show', penActive);
+        btnPen.classList.toggle('active', penActive);
+        if (penActive) {
+          showToast('โหมดปากกา: วาดบนหน้าจอได้ทันที');
+        }
+      }
+
+      btnPen.addEventListener('click', function () { togglePen(); });
+      document.getElementById('btnPenClose').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('btnPenClear').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      });
+
+      penPalette.querySelectorAll('.pen-color').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          penPalette.querySelectorAll('.pen-color').forEach(function (d) { d.classList.remove('selected'); });
+          dot.classList.add('selected');
+          penColor = dot.getAttribute('data-color');
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        penDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(e.clientX, e.clientY);
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !penDrawing) return;
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+      });
+
+      function stopDraw() {
+        penDrawing = false;
+      }
+      penCanvas.addEventListener('pointerup', stopDraw);
+      penCanvas.addEventListener('pointercancel', stopDraw);
+
+      // ---------- Keyboard Shortcuts (Space / R) ----------
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          var nextStep = currentStep === 3 ? 1 : currentStep + 1;
+          setStep(nextStep);
+          playPop();
+          showToast('ขั้นที่ ' + nextStep);
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (currentStep === 1) {
+            countStep = 0;
+            matchIdx = 0;
+            matchScore = 0;
+            matchAnswered = false;
+            renderStep1();
+            showToast('รีเซ็ตขั้นที่ 1 แล้ว');
+          } else if (currentStep === 2) {
+            patternScore = 0;
+            customSequence = [];
+            generatePattern();
+            renderCustomTrain();
+            showToast('รีเซ็ตแบบรูปแล้ว');
+          } else if (currentStep === 3) {
+            resetQuiz();
+            showToast('เริ่มแบบทดสอบใหม่แล้ว');
+          }
+        }
+      });
+
+      // ---------- Init ----------
+      applySavedPrefs();
+      setStep(1);
+      window.addEventListener('load', renderMath);
+    })();
+  </script>
+</body>
+</html>
