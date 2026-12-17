@@ -32,7 +32,199 @@ const controls={
   44:['เทียบกราฟ','เน้นจุดเริ่มแกน']
 };
 
-function figure(id,v,closed=null) {
+
+function explore(id,v,s){
+ let g='',note='';
+ const ring=(x,y,r,c=blue,f='none')=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="3" fill="${f}"/>`;
+ const oval=(x,y,a,b,c,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+ const number=x=>Number(x.toFixed(3));
+ if(id===1){
+  const x=200+30*v,r=9-v*v;
+  g=axis(200,120,30,'x','')+label(188,16,'y',16)+ring(200,120,90)+line(x,13,x,227,orange,4)+
+    label(44,24,'x = '+v,16,orange);
+  if(s.touched&&r>=0){
+    const y=30*Math.sqrt(r);
+    g+=dot(x,120-y,8,aqua)+(y?dot(x,120+y,8,aqua):'');
+  }
+  note=s.touched?`x = ${v} · พบ ${r<0?0:r===0?1:2} จุดตัด`:'ทายก่อน แล้วลากเส้นสีส้มเพื่อตรวจ';
+ }else if(id===2){
+  const names=['กาย','ฟ้า'],colors=['น้ำเงิน','แดง'];
+  g=times(2,i=>{
+    const y=i?173:67;
+    return rect(26,y-33,98,66,'#d5e6ff',21)+label(75,y+8,names[i],22)+
+      rect(277,y-33,104,66,i?'#be2847':blue,21)+label(329,y+8,colors[i],21,'white');
+  });
+  s.edges.forEach((on,i)=>{
+    if(!on)return;
+    const a=i<2?67:173,b=i%2?173:67,c=i%2?'#be2847':blue;
+    g+=line(123,a,268,b,c,4)+path(`M254 ${b-8}l16 8 -16 8Z`,c,2,c);
+  });
+  g+='<path class="guide" stroke="#077c70" stroke-dasharray="5 5" stroke-width="4" fill="none"/>';
+  note=s.edges.some(Boolean)?'ลูกศรจากกาย '+(+s.edges[0]+s.edges[1])+' เส้น · จากฟ้า '+(+s.edges[2]+s.edges[3])+' เส้น':'ลากจากชื่อไปหาสี หรือกดปุ่มเพื่อโยงและลบ';
+ }else if(id===7){
+  g=rect(68,22,272,200,'#126f63',12)+rect(84,32,240,180,'#4ab592',2);
+  g+=times(4,i=>rect(84+i*60,32,30,180,'#5bc39f',0));
+  g+=path('M84 32H324V212H84ZM204 32V212M84 86H120V158H84M324 86H288V158H324','white',2)+ring(204,122,33,'white');
+  if(v===2)g+=times(7,i=>line(114+i*30,32,114+i*30,212,ink,1))+times(5,i=>line(84,62+30*i,324,62+30*i,ink,1));
+  if(v)g+=path('M84 212V32H324','#ffce45',7,'none','10 6')+path('M84 51h19V32',ink,2);
+  g+=line(84,212,324,32,ink,8)+line(84,212,324,32,'white',3,'8 7')+
+    dot(84,212,9,blue)+dot(324,32,9,orange)+label(52,222,'A',24,blue)+label(355,38,'B',24,orange)+label(204,19,'8 ม.')+label(41,126,'6 ม.');
+  note=['เส้นประสีขาวคือทางลัด','สีเหลืองคือทางเลียบขอบสนาม','หนึ่งช่องกว้าง 1 เมตร ยาว 1 เมตร'][v];
+ }else if(id===9){
+  if(!v){
+   g=path('M138 39V200C138 226 262 226 262 200V39Z',ink,2,'#b4dcff')+
+     oval(200,39,62,20,ink,'#eff7ff')+line(200,39,262,39,orange,4)+dot(200,39,4,orange)+label(304,45,'3 ซม.')+
+     line(115,39,115,200,ink,2)+label(66,125,'10 ซม.')+rect(139,97,122,58,blue,0)+label(200,135,'ฉลาก',25,'white');
+  }else{
+   const x=v===1?77:22;
+   g=rect(x,57,245,130,'#b8ddff',0)+path(`M${x} 57h245v130h-245Z`,blue,3)+line(x,57,x+245,57,orange,5)+
+     label(x+122,42,'ยาวเท่าไร',21,orange)+label(x+122,129,'ผิวข้าง',25,blue)+label(x+122,214,'สูง 10 ซม.');
+   if(v===2)g+=times(2,i=>ring(332,68+i*105,39,aqua,'#c4f3e8')+label(332,76+i*105,i?'ก้น':'ฝา',20));
+  }
+  note=['เส้นสีส้มแสดงรัศมีของฝา','ขอบสีส้มพันรอบปากกระป๋องพอดี','ลองแยกว่าส่วนไหนต้องใช้กระดาษฉลาก'][v];
+ }else if(id===10){
+  g=axis(200,120,30)+dot(290,60,9)+label(304,48,'P',20);
+  if(s.pin){
+   const [x,y]=s.pin;
+   g+=ring(200+30*x,120-30*y,13,orange);
+  }
+  if(v===1)g+=line(110,60,281,60,aqua,2,'6 4')+dot(110,60,8,aqua)+label(93,45,'P′',20,aqua);
+  if(v===2)g+=path('M290 60A108.17 108.17 0 0 0 110 180',aqua,3,'none','5 4')+dot(110,180,8,aqua)+label(91,207,'P′',20,aqua);
+  note=s.pin?'หมุดของคุณ ('+s.pin.join(', ')+')'+(v?' · เทียบกับจุดสีเขียว':''):(v?['','เทียบระยะจากจุดทั้งสองถึงแกน y','สังเกตพิกัดหลังหมุนครึ่งรอบ'][v]:'แตะตารางเพื่อทายตำแหน่งก่อนลองแปลง');
+ }else if(id===13||id===45){
+  const vals=id===13?[2,3,3,4,v]:[20,25,30,35,v],mean=vals.reduce((a,b)=>a+b,0)/5;
+  if(id===45){
+   g=times(5,i=>{
+    const h=vals[i]*.30,x=47+66*i;
+    return rect(x,179-h,44,h,i===4?orange:blue,2)+label(x+22,170-h,vals[i],18);
+   })+line(30,179,370,179,ink,2);
+  }else{
+   const X=x=>38+18*x;
+   g=line(38,164,362,164)+times(10,i=>label(X(i*2),187,i*2,15))+
+    label(200,36,vals.join('   ·   '),21)+times(5,i=>dot(X(vals[i]),i===2?127:150,10,i===4?orange:blue));
+  }
+  g+=label(200,222,s.touched?'ค่าเฉลี่ย '+number(mean)+'   •   มัธยฐาน '+vals[2]:'ลองทายค่ากลางก่อนปรับข้อมูล',18,aqua);
+  note=id===13?'จุดสีส้มแทนคนสุดท้าย · แต่ละจุดแทนหนึ่งคน':'ลากแท่งสีส้มเพื่อเปลี่ยนค่าคนสุดท้าย';
+ }else if(id===17){
+  const pos=(a,b)=>v?[100+a*100,49+b*100]:[54+a*179,29+b*144];
+  const tile=(a,b,w,h,c,t)=>{
+    const [x,y]=pos(a,b);
+    return rect(x,y,w-2,h-2,c,3)+label(x+w/2,y+h/2+6,t,21);
+  };
+  g=tile(0,0,100,100,'#98c5ff','x²')+tile(1,0,75,100,'#a8e9d7','3x')+
+    tile(0,1,100,50,'#a8e9d7','2x')+tile(1,1,75,50,'#ffcc87','6');
+  if(v===2)g+=label(150,35,'x')+label(237,35,'3')+label(80,105,'x')+label(80,180,'2');
+  note=['จับคู่แผ่นที่มีขอบยาวเท่ากัน','นับความยาวรวมแนวตั้งและแนวนอน','ตัวเลขที่ขอบบอกความยาวแต่ละช่วง'][v];
+ }else if(id===20){
+  const d=v-9,X=x=>74+x*42,Y=y=>151-y*21;
+  g=axis(74,151,42,'x','y',21)+path(curve(x=>[X(x),Y((x-3)**2+d)],.75,5.25))+
+    times(6,i=>label(X(i+1),173,i+1,16))+dot(X(3),Y(d),7,orange);
+  if(s.touched&&d<=0)g+=times(d?2:1,i=>dot(X(3+(i?1:-1)*Math.sqrt(-d)),151,7,aqua));
+  note=s.touched?`Δ = ${-4*d} · จุดร่วม ${d>0?0:d===0?1:2} จุด`:'ทายจำนวนจุดร่วมก่อนเปิดค่า Δ';
+ }else if(id===21){
+  g=line(20,196,380,196,aqua,3)+line(315,55,315,196,blue,7)+line(127,196,315,196,ink,4)+label(221,225,'8 ม.')+
+   line(86,160.75,86,196,blue,5)+line(39,196,86,196,ink,4)+label(61,225,'2 ม.')+label(70,145,'1.5 ม.')+path('M315 55h45l-11 11 11 11h-45Z',orange,2,'#ffbc67');
+  if(v)g+=line(39,196,86,160.75,orange,3,'5 4')+line(127,196,315,55,orange,3,'5 4');
+  if(v===2)g+=line(39,196,86,196,aqua,6)+line(127,196,315,196,aqua,6)+label(341,139,'?',27,blue);
+  note=['เงาทั้งสองวัดบนพื้นราบเวลาเดียวกัน','เส้นประสีส้มขนานกัน','เทียบความสูงสีน้ำเงินกับเงาสีเขียว'][v];
+ }else if(id===23){
+  g=times(2,i=>{
+   const lo=i?13:12,hi=i?17:18,x=v?86:86+(lo-12)*39,y=31+105*i;
+   return label(43,y+32,i?'B':'A',24)+rect(x,y,39*(hi-lo),49,i?'#66d5b9':'#9abffc',4)+
+    (v===1?'':label(x,y+73,lo,17)+label(x+39*(hi-lo),y+73,hi,17))+
+    (v===2?label(x+39*(hi-lo)/2,y+32,`IQR = ${hi-lo}`,20):'');
+  });
+  note=v?'เทียบความกว้างของข้อมูลครึ่งกลางเท่านั้น':'ขอบซ้ายคือ Q₁ · ขอบขวาคือ Q₃';
+ }else if(id===24){
+  g=times(8,i=>{const x=74+(i%4)*84,y=57+Math.floor(i/4)*78;return dot(x,y,34,i<v?'#ffc853':'#bdd4ef')+label(x,y+8,i<v?10:5,22)})+label(200,214,'รวม '+(40+v*5)+' บาท',22);
+  note=`เหรียญสิบ ${v} เหรียญ · เหรียญห้า ${8-v} เหรียญ`;
+ }else if(id===26){
+  const h=150*v/3;
+  g=path('M43 191L103 41 163 191Z',blue,3,'#b9e1ff')+oval(103,191,60,13,blue,'#9ed3ff')+
+    path('M231 41V191C231 209 351 209 351 191V41',ink,3,'#e9f4ff')+oval(291,41,60,13,ink,'#f2faff');
+  if(v)g+=rect(233,191-h,116,h,'#58b8eb',0)+oval(291,191,58,12,'#58b8eb','#58b8eb')+oval(291,191-h,58,12,blue,'#96e3ff');
+  g+=line(178,41,178,191,ink,2,'5 4')+label(200,124,'h',21)+label(103,229,'กรวย')+label(291,229,'ทรงกระบอก');
+  note=v===3?'เต็มพอดี · ทั้งสองรูปมีฐานและความสูงเท่ากัน':'แตะภาพเพื่อเทน้ำเพิ่มทีละกรวย';
+ }else if(id===27){
+  const t=s.tally,total=s.total,max=Math.max(1,...t),hits=t[4]+t[5];
+  g=times(6,i=>{
+   const x=24+60*i,h=106*t[i]/max;
+   return rect(x,153-h,48,h,i>3?aqua:blue,3)+label(x+24,144-h,t[i],17)+
+    rect(x,162,48,48,s.last===i?'#ffcc70':'#d0e2f9',10)+
+    [[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][i].map(j=>dot(x+12+j%3*12,174+Math.floor(j/3)*12,5,ink)).join('');
+  })+label(200,23,'จำนวนครั้งที่ออกแต่ละหน้า',17);
+  const ten=s.firstTen;
+  if(ten&&s.prediction!==null)g+=label(200,233,`ทาย ${s.prediction} ครั้ง · 10 ครั้งแรกออกเกิน 4 จริง ${ten[4]+ten[5]} ครั้ง`,15,aqua);
+  note=total===0?'ทายก่อนทอย · มากกว่า 4 มีหน้าไหนบ้าง':
+   (ten&&total>=100?`10 ครั้งแรก ${ten[4]+ten[5]}/10 · `:'มากกว่า 4 ') + `${hits}/${total} ครั้ง`;
+ }else if(id===28){
+  g=rect(299,29,58,162,'#afcdfd',2)+times(4,i=>rect(310,43+i*36,36,16,blue,2))+
+   line(30,191,377,191,ink,3)+line(155,173,299,29,orange,3,'6 4')+dot(155,173,6)+label(85,170,'ตา 1.5 ม.')+label(225,221,'12 ม.')+label(222,151,'45°',18);
+  if(v)g+=line(155,173,357,173,aqua,3)+path('M187 173A32 32 0 0 0 177.63 150.37',orange,3)+line(299,29,299,173,blue,4);
+  if(v===2)g+=line(299,173,299,191,orange,5)+label(260,87,'12 ม.',17,blue);
+  note=['มุมเงยวัดจากแนวระดับสายตา','เส้นสีเขียวขนานกับพื้น','สีน้ำเงินอยู่เหนือระดับตา · สีส้มอยู่ใต้ระดับตา'][v];
+ }else if(id===32){
+  const X=x=>104+5*x,Y=y=>208-5*y,n=2**v;
+  const graph=(t,swap)=>swap?[X(2**t),Y(t)]:[X(t),Y(2**t)];
+  g=axis(104,208,40)+line(X(-2),Y(-2),X(37),Y(37),aqua,2,'6 5')+
+    label(296,37,'y = x',17,aqua)+path(curve(t=>graph(t,false),-3,5.2),blue,3)+dot(X(v),Y(n),7,blue)+
+    label(213,21,`(${v}, ${n})`,18,blue);
+  if(s.swap)g+=path(curve(t=>graph(t,true),-3,5.2),orange,3)+line(X(v),Y(n),X(n),Y(v),orange,2,'3 4')+
+    dot(X(n),Y(v),7,orange)+label(315,137,`(${n}, ${v})`,19,orange);
+  note=s.swap?'กราฟสีส้มคือ y = log₂ x':`ครบ ${v} รอบ · ${n} แชร์`;
+ }else if(id===33){
+  const [x,y]=s.pin||[0,0],cx=174+13*x,cy=110-13*y;
+  g=axis(174,110,13)+ring(cx,cy,13*v,blue)+line(cx,cy,cx+13*v,cy,orange,3)+
+    dot(cx,cy,6,orange)+label(329,32,`(${x}, ${y})`,20)+label(329,61,`r = ${v}`,18,blue);
+  note='แตะเพื่อปักศูนย์กลาง · 1 ช่องเท่ากับ 1 หน่วย';
+ }else if(id===35){
+  g=label(79,40,'สินค้า')+label(201,40,'จำนวน')+label(315,40,'ราคา/ชิ้น')+
+   times(2,i=>{
+    const y=57+65*i,active=v===3||v===i+1;
+    return rect(22,y,356,56,active?'#c4f3e7':'#e0ecff',11)+label(79,y+35,i?'น้ำ':'ขนม',20)+
+      label(201,y+35,i?2:3,22,blue)+label(315,y+35,i?15:10,22,orange)+(active?label(260,y+36,'×',24):'');
+   })+label(200,218,['จับคู่สินค้าชนิดเดียวกัน','3 × 10','2 × 15','3 × 10 + 2 × 15'][v],21,ink);
+  note='อ่านจำนวนและราคาของสินค้าให้ตรงกันทีละแถว';
+ }else if(id===38){
+  const pairs=[[2,1],[-1,2],[-2,-1],[1,-2],[2,1]],[x,y]=pairs[v],X=a=>200+42*a,Y=b=>120-42*b;
+  g=axis(200,120,42,'Re','Im')+ring(200,120,42*Math.sqrt(5),'#9ebce8')+
+    line(200,120,X(2),Y(1),ink,2,'5 4')+dot(X(2),Y(1),6,ink)+label(310,72,'z',19)+
+    line(200,120,X(x),Y(y),blue,4)+dot(X(x),Y(y),9,orange);
+  if(v)g+=path(curve(t=>[X(2*Math.cos(t)-Math.sin(t)),Y(Math.cos(t)+2*Math.sin(t))],0,v*Math.PI/2),blue,3);
+  note=`ตำแหน่ง (${x}, ${y}) · หมุนทวนเข็ม ${v*90}°`;
+ }else if(id===42){
+  const h=v,t=3+h,X=x=>56+48*x,Y=y=>219-11*y;
+  g=axis(56,219,48,'t','s',44)+path(curve(x=>[X(x),Y(x*x)],0,4.4))+
+    path(curve(x=>[X(x),Y(9+(x-3)*(6+h))],3-9/(6+h),3+10/(6+h)),orange,3)+
+    dot(200,120,7,blue)+(h?dot(X(t),Y(t*t),6,orange):'')+
+    label(129,33,`t = ${number(t)}`,18);
+  note=h?`ความชันเส้นตัด ${number(6+h)} · ลองเข้าใกล้ 0 ทั้งสองด้าน`:'ที่ h = 0 หารตรง ๆ ไม่ได้ · เส้นสัมผัสมาจากลิมิต';
+ }else if(id===46){
+  const total=s.total;
+  if(v===0){
+   g=times(4,i=>{
+    const x=31+174*(i%2),y=20+108*Math.floor(i/2);
+    return rect(x,y,164,94,'#d9e9ff',14)+label(x+82,y+37,['ก้อย ก้อย','ก้อย หัว','หัว ก้อย','หัว หัว'][i],19)+label(x+82,y+73,[0,1,1,2][i]+' แต้ม',21,blue);
+   });
+   note='ผลลัพธ์ทั้ง 4 แบบมีโอกาสเท่ากัน';
+  }else{
+   const empirical=v>1&&total>0;
+   g=times(3,i=>{
+    const x=42+i*115,h=empirical?145*s.tally[i]/total:145*[.25,.5,.25][i];
+    if(!empirical&&i>=s.bars)return label(x+42,211,i+' แต้ม')+label(x+42,150,'?',24);
+    return rect(x,178-h,84,h,i===1?aqua:blue,6)+label(x+42,169-h,empirical?s.tally[i]:['1/4','1/2','1/4'][i],19)+label(x+42,211,i+' แต้ม');
+   })+line(22,179,378,179);
+   note=empirical?`${total} เกม · เฉลี่ย ${number((s.tally[1]+2*s.tally[2])/total)} แต้มต่อเกม`:s.bars<3?'ทายความสูงแท่งถัดไป แล้วกดเพิ่มแท่งกราฟ':'ความน่าจะเป็นตามทฤษฎี';
+  }
+ }
+ return {svg:canvasPic(g,note),note};
+}
+
+
+const trials=window.KruBoard.experiments;
+if(trials)Object.assign(controls,trials.controls);
+function figure(id,v,closed=null,state) {
+ if(trials?.controls[id])return explore(id,v,state||trials.create());
  let g='',note='';
  if(id===3){
   g=axis(200,120,25,v?'y':'x','z')+path(curve(t=>[200+t*25,120+(v?1:-1)*4.25*t*t],-5.2,5.2))+dot(200,120,6,orange);
