@@ -65,12 +65,57 @@ window.KruProgress = (() => {
       return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith(prefix));
     } catch { return []; }
   }
+  // Each achievement has its own key so repeated attempts and parallel tabs are safe.
+  const starPrefix=prefix+'star:';
+  const memory=new Set();
+  let limited=false;
+  const validKey=id=>/^(?:vertical|mapping|3d|media-[a-z-]+|m4-functions-graph)$/.test(id);
+  function starKey(id,n){return starPrefix+id+':'+n}
+  function hasStar(key) {
+    if(memory.has(key))return true;
+    try { if(localStorage.getItem(key)==='1')return true; }
+    catch { limited=true; }
+    try {
+      if(sessionStorage.getItem(key)==='1'){limited=true;return true}
+    }catch {}
+    return false;
+  }
+  function marks(id){
+    return [0,1,2].map(n=>validKey(id)&&hasStar(starKey(id,n)));
+  }
+  function award(id,n) {
+    if(!validKey(id)||![0,1,2].includes(n))return false;
+    const k=starKey(id,n);
+    if(hasStar(k))return false;
+    try { localStorage.setItem(k,'1'); }
+    catch {
+      limited=true;
+      try { sessionStorage.setItem(k,'1'); }catch { memory.add(k); }
+    }
+    return true;
+  }
+  function tempKeys(){
+    try{
+      return Array.from({length:sessionStorage.length},(_,i)=>sessionStorage.key(i)).filter(k=>k?.startsWith(starPrefix));
+    }catch{return []}
+  }
+  function starCount(){
+    const all=new Set([...keys(),...tempKeys(),...memory]);
+    return [...all].filter(k=>{
+      if(!k.startsWith(starPrefix))return false;
+      const [id,n,...more]=k.slice(starPrefix.length).split(':');
+      return !more.length&&validKey(id)&&/^[012]$/.test(n)&&hasStar(k);
+    }).length;
+  }
   function clear() {
     try {
       for (const key of keys()) localStorage.removeItem(key);
+      for (const key of tempKeys()) sessionStorage.removeItem(key);
+      memory.clear();
       return true;
     } catch { return false; }
   }
-  return {identify,visit,opened,complete,summary,clear,has:()=>keys().length>0,
+  return {identify,visit,opened,complete,summary,clear,has:()=>keys().length>0||memory.size>0||tempKeys().length>0,
+    marks,award,starCount,limited:()=>limited,
     changed:key=>key===null || key.startsWith(prefix)};
 })();
