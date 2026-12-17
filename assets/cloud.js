@@ -37,7 +37,7 @@ const Cloud = (() => {
     ],
     "media-quiz.html": [
       "quiz",
-      "20 ข้อตั้งต้น • เลือกเวลาได้"
+      "20 ข้อตั้งต้น • มีคำใบ้"
     ],
     "media-statistics.html": [
       "dotPlot",

@@ -65,7 +65,7 @@ test('submission checks expiry, invalid links and connectivity without blocking 
   function allowed(overrides) {
     return vm.runInNewContext(validate + 'validateSubmission()', {
       refreshExpirationState() {}, showToast() {}, isSubmitted:false, practiceOnly:false, invalidLink:false,
-      isExpired:false, navigator:{onLine:false}, scriptUrl:'', questions,
+      isExpired:false, navigator:{onLine:false}, scriptUrl:'', questions, displayQuestions:questions,
       userAnswers:Object.fromEntries(questions.map(q => [q.id,q.answer])),
       $:() => ({value:'1', checkValidity:() => true}), ...overrides
     });

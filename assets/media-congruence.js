@@ -24,7 +24,7 @@
       subMode: 'no-flip',   // slide 0: 'no-flip'|'flip'; slide 8: 'isosceles'|'river'|'kite'; slide 9: 'aaa'|'ssa'
       progress: 0,
       playing: false,
-      answerHidden: false,  // Teacher "Hide Answer" toggle
+      answerHidden: true,  // Teacher "Hide Answer" toggle
       proofOpen: false,
       proofStepCount: 1,    // Starts at 1 step for live classroom questioning!
       drawerOpen: false,
@@ -1195,6 +1195,7 @@
           b.className = 'btn-teach rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold ' + (state.subMode === item.id ? 'active' : '');
           b.textContent = item.label;
           b.addEventListener('click', () => {
+            state.answerHidden = true;
             state.subMode = item.id;
             state.progress = 0;
             state.playing = false;
@@ -1214,7 +1215,12 @@
     }
 
     function syncAnswerRevealUI() {
-      document.getElementById('top-formula').classList.toggle('formula-blur', state.answerHidden);
+      const formula = document.getElementById('top-formula');
+      formula.hidden = state.answerHidden;
+      formula.style.display = state.answerHidden ? 'none' : '';
+      document.getElementById('slide-assertion').textContent = state.answerHidden
+        ? 'ลองทายก่อนทาบรูป แล้วบอกว่าใช้ข้อมูลคู่ไหน' : currentConfig.assertion;
+      document.getElementById('btn-reveal').setAttribute('aria-expanded', String(!state.answerHidden));
       document.getElementById('btn-reveal').textContent = state.answerHidden ? '👁️ เปิดเฉลย' : '👁️ ซ่อนเฉลย';
       document.getElementById('btn-reveal').classList.toggle('active', state.answerHidden);
     }
@@ -1264,6 +1270,7 @@
     }
 
     function goToSlide(idx) {
+      state.answerHidden = true;
       state.slideIdx = (idx + SLIDE_META.length) % SLIDE_META.length;
       if (state.slideIdx === 0) state.subMode = 'no-flip';
       else if (state.slideIdx === 8) state.subMode = 'isosceles';

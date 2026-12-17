@@ -145,36 +145,81 @@
     // =========================================================================
     // 4. VIEW SWITCHING & LOBBY SYNC
     // =========================================================================
-    function getEffectiveQuestionCount() {
+    const topicSelect = document.getElementById('practiceTopic');
+    let practiceCount = 5;
+
+    function activeBank() {
+      const topic = topicSelect.value;
+      return !examConfig.timed && topic ? questionBank.filter(q => q.topic === topic) : questionBank;
+    }
+
+    function refreshTopics() {
+      const selected = topicSelect.value;
+      topicSelect.replaceChildren(new Option('รวมทุกเรื่อง', ''));
+      const topics = new Set(questionBank.map(q => q.topic).filter(Boolean));
+      for (const topic of topics) topicSelect.add(new Option(topic, topic));
+      if (topics.has(selected)) topicSelect.value = selected;
+    }
+
+    function arrangeAnswers(items, randomize) {
+      const cycle = [1,3,0,2,3,2,1,0,2,0,3,1,0,1,2,3,1,2,0,3];
+      const offset = randomize ? Math.floor(Math.random() * 4) : 0;
+      const slots = items.map((_, i) => (cycle[i % cycle.length] + offset) % 4);
+      const order = randomize ? fisherYatesShuffle(slots) : slots;
+      items.forEach((item, i) => {
+        const index = item.options.findIndex(option => option.isCorrect);
+        const [answer] = item.options.splice(index, 1);
+        item.options.splice(order[i], 0, answer);
+      });
+    }
+
+    function getEffectiveQuestionCount(timed = examConfig.timed) {
+      if (!timed) return Math.min(practiceCount, activeBank().length);
       const maxQ = Math.max(1, questionBank.length);
       const desired = parseInt(examConfig.questionCount, 10) || maxQ;
       return Math.min(Math.max(1, desired), maxQ);
     }
 
     function syncLobbyUI() {
-      const linked=!!examConfig.googleScriptUrl;
+      refreshTopics();
+      const timed = Boolean(examConfig.timed);
+      const linked=timed && !!examConfig.googleScriptUrl;
+      document.getElementById('practiceTools').hidden = timed;
+      document.getElementById('examRules').hidden = !timed;
+      document.getElementById('selectLobbyDuration').parentElement.hidden = !timed;
+      const accept = document.getElementById('chkAcceptRules');
+      accept.closest('label').hidden = accept.disabled = !timed;
+      accept.required = timed;
+      if (!timed) accept.checked = false;
+      document.querySelector('#startExamForm button[type=submit] span').textContent = timed ? 'เริ่มทำข้อสอบ' : 'เริ่มฝึก';
+      document.getElementById('warnLabel').textContent = timed ? 'เตือนออกนอกจอ' : 'แก้คำตอบ';
+      const title = timed ? examConfig.title : 'ฝึกตามบทเรียน';
+      const duration = timed ? examConfig.durationMinutes + ' นาที' : 'ไม่จับเวลา';
       const fields=document.getElementById('studentFields');
       fields.hidden=fields.disabled=!linked;
       document.getElementById('practiceNote').textContent=linked
         ? 'ส่งชื่อ ชั้น เลขที่ และผลไปยัง Google Sheets ที่ตั้งไว้ในเครื่องนี้เมื่อส่งคำตอบ'
-        : 'ฝึกได้โดยไม่ต้องกรอกชื่อ ระบบเก็บผลในเบราว์เซอร์นี้';
+        : 'ไม่ต้องกรอกชื่อ เก็บผลเฉพาะในเบราว์เซอร์นี้';
       const effectiveCount = getEffectiveQuestionCount();
-      document.getElementById('headerTitle').textContent = examConfig.title;
-      document.getElementById('headerSubtitle').textContent = `${effectiveCount} ข้อ • ${examConfig.durationMinutes} นาที`;
+      document.getElementById('headerTitle').textContent = title;
+      document.getElementById('headerSubtitle').textContent = `${effectiveCount} ข้อ • ${duration}`;
       document.getElementById('lobbySubjectTag').textContent = examConfig.subject;
-      document.getElementById('lobbyExamTitle').textContent = examConfig.title;
+      document.getElementById('lobbyExamTitle').textContent = title;
+      document.getElementById('lobbyExamDesc').textContent = timed
+        ? 'โหมดสอบจับเวลา · อ่านกติกาก่อนเริ่มทำข้อสอบ'
+        : 'เลือกเรื่องที่อยากทบทวน ถ้าตอบผิดจะมีคำใบ้ให้ลองใหม่';
       document.getElementById('lobbyCount').textContent = `${effectiveCount} ข้อ`;
-      document.getElementById('lobbyDuration').textContent = `${examConfig.durationMinutes} นาที`;
-      document.getElementById('lobbyMaxWarn').textContent = `${examConfig.maxWarnings} ครั้ง`;
+      document.getElementById('lobbyDuration').textContent = duration;
+      document.getElementById('lobbyMaxWarn').textContent = timed ? `${examConfig.maxWarnings} ครั้ง` : 'ได้เสมอ';
       document.getElementById('lobbyRuleText').textContent =
-        `หากออกนอกหน้าจอครบ ${examConfig.maxWarnings} ครั้ง หรือรวมเวลาที่หายไปเกิน ${examConfig.maxAwaySeconds} วินาที ระบบจะส่งข้อสอบอัตโนมัติ`;
+        `หากออกนอกหน้าจอครบ ${examConfig.maxWarnings} ครั้ง หรือรวมเวลาที่หายไปครบ ${examConfig.maxAwaySeconds} วินาที ระบบจะส่งข้อสอบอัตโนมัติ`;
 
       const selectorWrap = document.getElementById('lobbySelectors');
-      selectorWrap.classList.toggle('hidden', Boolean(examConfig.lockLobbySelectors));
+      selectorWrap.classList.toggle('hidden', timed && Boolean(examConfig.lockLobbySelectors));
 
       // Populate dynamic count options based on questionBank.length
       const countSel = document.getElementById('selectLobbyCount');
-      const maxQ = questionBank.length;
+      const maxQ = activeBank().length;
       const presets = [5, 10, 15, 20].filter(n => n <= maxQ);
       if (!presets.includes(maxQ) && maxQ > 0) presets.push(maxQ);
       if (!presets.includes(effectiveCount)) presets.push(effectiveCount);
@@ -185,7 +230,7 @@
         const opt = document.createElement('option');
         opt.value = String(n);
         const label = n === 5 ? ' (ทดสอบย่อยเร็ว)' : n === 10 ? ' (สอบย่อยในคาบ)' : n === 15 ? ' (สอบท้ายหน่วย)' : n === maxQ ? ' (ทั้งหมดในคลัง)' : '';
-        opt.textContent = `${n} ข้อ${label}`;
+        opt.textContent = `${n} ข้อ${timed ? label : ""}`;
         if (n === effectiveCount) opt.selected = true;
         countSel.appendChild(opt);
       });
@@ -225,13 +270,14 @@
         return;
       }
 
-      const name = document.getElementById('inputStudentName').value.trim() || (examConfig.googleScriptUrl ? '' : 'ผู้ฝึก');
-      const room = document.getElementById('inputStudentClass').value.trim() || (examConfig.googleScriptUrl ? '' : '–');
-      const no = document.getElementById('inputStudentNo').value.trim() || (examConfig.googleScriptUrl ? '' : '–');
+      const timed = Boolean(examConfig.timed);
+      const name = !timed ? 'ผู้ฝึก' : document.getElementById('inputStudentName').value.trim() || (examConfig.googleScriptUrl ? '' : 'ผู้ฝึก');
+      const room = !timed ? '–' : document.getElementById('inputStudentClass').value.trim() || (examConfig.googleScriptUrl ? '' : '–');
+      const no = !timed ? '–' : document.getElementById('inputStudentNo').value.trim() || (examConfig.googleScriptUrl ? '' : '–');
       if (!name || !room || !no) return;
 
       // Build shuffled session questions
-      let prepared = questionBank.map(q => {
+      let prepared = activeBank().map(q => {
         const indexedOptions = q.options.map((text, idx) => ({
           text,
           isCorrect: idx === q.answerIndex
@@ -250,8 +296,10 @@
       }
       prepared = prepared.slice(0, getEffectiveQuestionCount());
 
+      arrangeAnswers(prepared, examConfig.shuffleOptions);
       session = {
         active: true,
+        timed,
         student: { name, room, no },
         questions: prepared,
         answers: {},
@@ -269,11 +317,14 @@
 
       document.getElementById('studentBadge').textContent = `${name} (${room} เลขที่ ${no})`;
       showView('viewExam');
-      updateProctorBadge();
+      document.getElementById('proctorBadge').hidden = !timed;
+      document.getElementById('timerBox').hidden = !timed;
+      document.querySelector('#btnOpenSubmit span').textContent = timed ? 'ส่งข้อสอบ' : 'ตรวจคำตอบ';
+      if (timed) updateProctorBadge();
+      else document.getElementById('studentBadge').textContent = 'ฝึกในเครื่อง';
       renderCurrentQuestion();
       renderNavGrid();
-      startTimer();
-      requestFullscreenSafe();
+      if (timed) { startTimer(); requestFullscreenSafe(); }
     }
 
     function requestFullscreenSafe() {
@@ -355,6 +406,15 @@
       const optionsContainer = document.getElementById('qOptions');
       optionsContainer.innerHTML = '';
       const selectedIdx = session.answers[q.id];
+      const feedback = document.getElementById('practiceFeedback');
+      feedback.hidden = session.timed || selectedIdx === undefined;
+      feedback.textContent = '';
+      if (!feedback.hidden) {
+        feedback.textContent = q.options[selectedIdx].isCorrect
+          ? 'ถูกต้อง · ' + (q.explanation || 'ลองอธิบายวิธีคิดให้เพื่อนฟัง')
+          : 'ลองอีกครั้ง · ' + (PRACTICE_HINTS[q.topic] || 'แยกข้อมูลที่รู้กับสิ่งที่โจทย์ถาม แล้วตรวจตัวเลือกทีละข้อ');
+        renderMath(feedback);
+      }
 
       q.options.forEach((opt, idx) => {
         const isSelected = selectedIdx === idx;
@@ -445,7 +505,7 @@
     }
 
     function handleScreenLeave(reason) {
-      if (!session.active) return;
+      if (!session.timed || !session.active) return;
       const now = Date.now();
       if (now - session.lastLeaveTrigger < 1000) return; // Debounce 1s
       session.lastLeaveTrigger = now;
@@ -469,7 +529,7 @@
     }
 
     function handleScreenReturn() {
-      if (!session.active || !session.leaveStartTime) return;
+      if (!session.timed || !session.active || !session.leaveStartTime) return;
       const awaySec = Math.max(1, Math.round((Date.now() - session.leaveStartTime) / 1000));
       session.totalAwaySeconds += awaySec;
       session.leaveStartTime = null;
@@ -484,7 +544,7 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!session.active) return;
+      if (!session.timed || !session.active) return;
       if (document.visibilityState === 'hidden') {
         handleScreenLeave('สลับแท็บหรือพับหน้าจอ');
       } else {
@@ -493,22 +553,22 @@
     });
 
     window.addEventListener('blur', () => {
-      if (session.active) handleScreenLeave('หน้าต่างข้อสอบหลุดโฟกัส');
+      if (session.timed && session.active) handleScreenLeave('หน้าต่างข้อสอบหลุดโฟกัส');
     });
 
     window.addEventListener('focus', () => {
-      if (session.active) handleScreenReturn();
+      if (session.timed && session.active) handleScreenReturn();
     });
 
     document.addEventListener('fullscreenchange', () => {
-      if (session.active && !document.fullscreenElement) {
+      if (session.timed && session.active && !document.fullscreenElement) {
         showToast('กรุณากลับเข้าสู่โหมดเต็มจอขณะทำข้อสอบ');
       }
     });
 
     ['contextmenu', 'copy', 'paste', 'cut'].forEach(evtName => {
       document.addEventListener(evtName, e => {
-        if (session.active) {
+        if (session.timed && session.active) {
           e.preventDefault();
           showToast('ปิดใช้งานการคลิกขวาและคัดลอกข้อความระหว่างสอบ');
         }
@@ -529,7 +589,7 @@
 
       document.getElementById('modalProctorWarn').classList.add('hidden');
       document.getElementById('modalConfirmSubmit').classList.add('hidden');
-      exitFullscreenSafe();
+      if (session.timed) exitFullscreenSafe();
 
       let score = 0;
       session.questions.forEach(q => {
@@ -555,8 +615,8 @@
         timeUsedSeconds,
         leaveCount: session.leaveCount,
         totalAwaySeconds: session.totalAwaySeconds,
-        status: statusText,
-        examTitle: examConfig.title
+        status: session.timed ? statusText : "ฝึกในเครื่อง",
+        examTitle: session.timed ? examConfig.title : "ฝึก · " + (topicSelect.value || "รวมทุกเรื่อง")
       };
 
       session.lastRecord = record;
@@ -573,7 +633,7 @@
       showView('viewResult');
 
       const pill = document.getElementById('resStatusPill');
-      const isNormal = record.status === 'ส่งปกติ';
+      const isNormal = !session.timed || record.status === 'ส่งปกติ';
       pill.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-2 ${
         isNormal
           ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
@@ -583,6 +643,7 @@
 
       document.getElementById('resStudentInfo').textContent =
         `${record.studentName} • ชั้น ${record.studentClass} เลขที่ ${record.studentNo} • ส่งเมื่อ ${record.submittedAt}`;
+      if (!session.timed) document.getElementById('resStudentInfo').textContent = record.examTitle;
       document.getElementById('resScoreBig').textContent = `${record.score} / ${record.total}`;
       document.getElementById('resPercent').textContent = `คิดเป็นร้อยละ ${record.percent}%`;
       document.getElementById('resTimeUsed').textContent = formatTime(record.timeUsedSeconds);
@@ -592,14 +653,14 @@
       const reviewBtn = document.getElementById('btnToggleReview');
       const reviewBox = document.getElementById('reviewContainer');
       reviewBox.classList.add('hidden');
-      reviewBtn.classList.toggle('hidden', !examConfig.showSolutionsAfterSubmit);
+      reviewBtn.classList.toggle('hidden', session.timed && !examConfig.showSolutionsAfterSubmit);
       reviewBtn.querySelector('span').textContent = 'ดูเฉลยละเอียด';
       buildReviewList();
     }
 
     async function syncToGoogleSheets(record) {
       const syncEl = document.getElementById('resSyncStatus');
-      const url = (examConfig.googleScriptUrl || '').trim();
+      const url = session.timed ? (examConfig.googleScriptUrl || '').trim() : '';
       if (!url || !url.startsWith('https://')) {
         syncEl.textContent = 'ฝึกในเครื่อง • ไม่ส่งข้อมูล';
         syncEl.className = 'text-xs font-semibold mt-1 text-amber-600 dark:text-amber-400';
@@ -700,11 +761,12 @@
     function loadSettingsIntoForm() {
       document.getElementById('cfgTitle').value = examConfig.title;
       document.getElementById('cfgSubject').value = examConfig.subject;
-      document.getElementById('cfgQuestionCount').value = getEffectiveQuestionCount();
+      document.getElementById('cfgQuestionCount').value = getEffectiveQuestionCount(true);
       document.getElementById('cfgDuration').value = examConfig.durationMinutes;
       document.getElementById('cfgMaxWarn').value = examConfig.maxWarnings;
       document.getElementById('cfgMaxAway').value = examConfig.maxAwaySeconds;
       document.getElementById('cfgPin').value = '';
+      document.getElementById('cfgTimed').checked = Boolean(examConfig.timed);
       document.getElementById('cfgShuffleQ').checked = examConfig.shuffleQuestions;
       document.getElementById('cfgShuffleOpt').checked = examConfig.shuffleOptions;
       document.getElementById('cfgShowSol').checked = examConfig.showSolutionsAfterSubmit;
@@ -817,8 +879,14 @@
         applyTheme(isDark);
       });
 
+      topicSelect.addEventListener('change', syncLobbyUI);
       // Lobby quick selectors for question count & duration
       document.getElementById('selectLobbyCount').addEventListener('change', e => {
+        if (!examConfig.timed) {
+          practiceCount = Number(e.target.value);
+          syncLobbyUI();
+          return;
+        }
         examConfig.questionCount = Math.max(1, Math.min(questionBank.length, parseInt(e.target.value, 10) || questionBank.length));
         safeSet(STORAGE_KEYS.config, examConfig);
         syncLobbyUI();
@@ -874,6 +942,10 @@
         document.getElementById('confirmSubmitMsg').textContent = unanswered > 0
           ? `คุณตอบไปแล้ว ${answered} จาก ${total} ข้อ (ยังไม่ได้ตอบอีก ${unanswered} ข้อ) ต้องการส่งข้อสอบตอนนี้เลยหรือไม่?`
           : `คุณตอบครบทั้ง ${total} ข้อแล้ว ต้องการยืนยันส่งข้อสอบหรือไม่?`;
+        if (!session.timed) document.getElementById('confirmSubmitMsg').textContent =
+          `ตอบแล้ว ${answered} จาก ${total} ข้อ · ตรวจคำตอบและเก็บผลในเครื่องนี้ไหม`;
+        document.querySelector('#modalConfirmSubmit h3').textContent = session.timed ? 'ยืนยันการส่งข้อสอบ?' : 'จบรอบฝึกหรือยัง';
+        document.getElementById('btnConfirmSubmit').textContent = session.timed ? 'ยืนยันส่งข้อสอบ' : 'ตรวจคำตอบ';
         document.getElementById('modalConfirmSubmit').classList.remove('hidden');
       });
 
@@ -901,6 +973,7 @@
 
       document.getElementById('btnBackToLobby').addEventListener('click', () => {
         document.getElementById('startExamForm').reset();
+        syncLobbyUI();
         showView('viewLobby');
       });
 
@@ -973,6 +1046,7 @@
         examConfig.maxWarnings = Math.max(1, parseInt(document.getElementById('cfgMaxWarn').value, 10) || 3);
         examConfig.maxAwaySeconds = Math.max(5, parseInt(document.getElementById('cfgMaxAway').value, 10) || 15);
 
+        examConfig.timed = document.getElementById('cfgTimed').checked;
         examConfig.shuffleQuestions = document.getElementById('cfgShuffleQ').checked;
         examConfig.shuffleOptions = document.getElementById('cfgShuffleOpt').checked;
         examConfig.showSolutionsAfterSubmit = document.getElementById('cfgShowSol').checked;

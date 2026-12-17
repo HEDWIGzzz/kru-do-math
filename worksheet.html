@@ -164,6 +164,7 @@
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
             เลื่อนเส้นแนวดิ่งเพื่อดูจำนวนจุดตัด แล้วเลือกคำตอบให้ครบ 10 ข้อ
           </p>
+          <button id="begin-graphs" type="button" class="act">เริ่มที่กราฟแรก ↓</button>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
           <div id="expire-badge" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 text-center">
@@ -259,6 +260,11 @@
         </div>
       </div>
 
+      <div class="graph-tools">
+        <button id="one-graph" type="button">ดูทีละกราฟ</button>
+        <button id="prev-graph" type="button" hidden>ก่อนหน้า</button>
+        <button id="next-graph" type="button" hidden>กราฟถัดไป</button>
+      </div>
       <div id="part1-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
     </section>
 
@@ -896,7 +902,43 @@
           'ฝึกด้วยตัวเอง · เก็บคะแนนในเครื่องนี้เท่านั้น หากต้องส่งงานให้ครู ให้เปิดลิงก์ที่ครูแจก';
       }
 
+      // The server and historical exports always use the original question IDs.
+      const graphOrders = [
+        [3,5,2,8,1,6,4,7], [4,1,7,2,3,5,8,6],
+        [8,2,5,6,4,7,1,3], [5,4,6,1,7,3,2,8]
+      ];
+      function chooseGraphOrder() {
+        const key = draftKey() + ':order';
+        let index = Math.floor(Math.random() * graphOrders.length);
+        try {
+          const stored = sessionStorage.getItem(key);
+          if (stored !== null && Object.hasOwn(graphOrders, Number(stored))) index = Number(stored);
+          else sessionStorage.setItem(key, String(index));
+        } catch {}
+        return graphOrders[index].map(id => part1Questions.find(q => q.id === id));
+      }
+      let displayQuestions = questions;
+      const numberOf = id => displayQuestions.findIndex(q => q.id === id) + 1;
+      let focusedGraph = 0;
+      function focusGraph(id) {
+        focusedGraph = id;
+        for (const q of part1Questions) {
+          const card = $('qcard-' + q.id);
+          if (card) {
+            card.hidden = !!id && id !== q.id;
+            card.querySelector('.graph-forward').hidden = !id;
+          }
+        }
+        $('part1-grid').classList.toggle('focus-graph', !!id);
+        $('one-graph').textContent = id ? 'แสดง 8 กราฟ' : 'ดูทีละกราฟ';
+        $('one-graph').setAttribute('aria-pressed', String(!!id));
+        $('prev-graph').hidden = $('next-graph').hidden = !id;
+        $('prev-graph').disabled = numberOf(id) === 1;
+        $('next-graph').textContent = numberOf(id) === 8 ? 'ไปตอนที่ 2' : 'กราฟถัดไป';
+      }
+
       function jump(id) {
+        if (focusedGraph && numberOf(id) <= 8) focusGraph(id);
         const card = $('qcard-'+id);
         card.tabIndex = -1;
         card.focus({preventScroll:true});
@@ -904,10 +946,10 @@
       }
 
       function buildNavigator() {
-        for (const q of questions) {
+        for (const q of displayQuestions) {
           const btn = document.createElement('button');
           btn.id = 'jump-'+q.id;
-          btn.textContent = q.id;
+          btn.textContent = numberOf(q.id);
           btn.onclick = () => jump(q.id);
           $('question-nav').append(btn);
         }
@@ -915,13 +957,13 @@
 
       function updateNavigator() {
         const pending = [];
-        for (const q of questions) {
+        for (const q of displayQuestions) {
           const btn = $('jump-'+q.id);
           const answered = userAnswers[q.id];
           const state = isSubmitted ? (answered === q.answer ? 'correct' : 'wrong') : answered ? 'done' : 'blank';
           const label = {correct:'ถูกต้อง',wrong:'ทบทวน',done:'ตอบแล้ว',blank:'ยังไม่ตอบ'}[state];
           btn.dataset.state = state;
-          btn.title = 'ข้อ ' + q.id + ' · ' + label;
+          btn.title = 'ข้อ ' + numberOf(q.id) + ' · ' + label;
           btn.setAttribute('aria-label',btn.title);
           if (state === 'blank' || state === 'wrong') pending.push(q.id);
           if (!isSubmitted) $('qstatus-'+q.id).textContent = answered ? 'ตอบแล้ว ✓' : '1 คะแนน';
@@ -969,7 +1011,7 @@
         if (!isStudentMode || preview || invalidLink) return;
         try {
           const draft = JSON.parse(sessionStorage.getItem(draftKey()) || '{}');
-          for (const q of questions) {
+          for (const q of displayQuestions) {
             const options = q.options ? q.options.map(opt=>opt.key) : ['yes','no'];
             if (!options.includes(draft[q.id])) continue;
             userAnswers[q.id] = draft[q.id];
@@ -988,9 +1030,9 @@
           showToast('ยังออฟไลน์อยู่ เชื่อมต่ออินเทอร์เน็ตแล้วกดส่งอีกครั้ง คำตอบยังอยู่ในหน้านี้');
           return false;
         }
-        const first = questions.find(q => !userAnswers[q.id]);
+        const first = displayQuestions.find(q => !userAnswers[q.id]);
         if (first) {
-          showToast('ยังไม่ได้ตอบข้อ ' + first.id);
+          showToast('ยังไม่ได้ตอบข้อ ' + numberOf(first.id));
           jump(first.id);
           return false;
         }
@@ -1019,10 +1061,10 @@
             ' โปรดตรวจว่าลิงก์นี้มาจากครูของคุณ' : 'ผลจะเก็บในเบราว์เซอร์นี้เท่านั้น';
         $('confirm-send').textContent = sending ? 'ยืนยันส่ง' : 'ตรวจคำตอบ';
         $('review-list').replaceChildren();
-        for (const q of questions) {
+        for (const q of displayQuestions) {
           const btn = document.createElement('button');
           const value = userAnswers[q.id];
-          btn.textContent = q.id + ' · ' + ({yes:'เป็นฟังก์ชัน',no:'ไม่เป็นฟังก์ชัน'}[value] || value);
+          btn.textContent = numberOf(q.id) + ' · ' + ({yes:'เป็นฟังก์ชัน',no:'ไม่เป็นฟังก์ชัน'}[value] || value);
           btn.onclick = () => { $('review').close(); jump(q.id); };
           $('review-list').append(btn);
         }
@@ -1420,7 +1462,8 @@
         const grid = document.getElementById('part1-grid');
         grid.innerHTML = '';
 
-        part1Questions.forEach((q) => {
+        displayQuestions.slice(0, 8).forEach((q, index) => {
+          const title = q.title.replace(/^ข้อที่ \d+/, `ข้อที่ ${index + 1}`);
           const card = document.createElement('article');
           card.id = `qcard-${q.id}`;
           card.className = 'worksheet-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3';
@@ -1428,14 +1471,14 @@
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h4 class="text-sm font-bold text-slate-900">${q.title}</h4>
+                <h4 class="text-sm font-bold text-slate-900">${title}</h4>
                 <div id="qeq-${q.id}" class="text-xs text-slate-500 mt-0.5 overflow-x-auto py-1"></div>
               </div>
               <span id="qstatus-${q.id}" class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">1 คะแนน</span>
             </div>
 
             <div class="relative">
-              <svg viewBox="0 0 ${SVG_W} ${SVG_H}" class="graph-svg" aria-label="${q.title}">
+              <svg viewBox="0 0 ${SVG_W} ${SVG_H}" class="graph-svg" aria-label="${title}">
                 ${BASE_GRID_SVG}
                 ${q.drawSvg()}
                 <line id="vline-${q.id}" x1="${toSvgX(q.defaultX)}" y1="4" x2="${toSvgX(q.defaultX)}" y2="${SVG_H - 4}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" />
@@ -1449,7 +1492,7 @@
                 <span class="font-semibold text-amber-800">เลื่อนเส้นทดสอบ (<span id="vxval-${q.id}" class="font-mono">x = ${q.defaultX.toFixed(1)}</span>)</span>
                 <span id="vbadge-${q.id}" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">ตัด 1 จุด</span>
               </div>
-              <input id="vslider-${q.id}" aria-label="เลื่อนเส้นทดสอบข้อ ${q.id}" type="range" min="-4" max="4" step="0.1" value="${q.defaultX}" class="vtest-slider w-full cursor-pointer my-1" />
+              <input id="vslider-${q.id}" aria-label="เลื่อนเส้นทดสอบข้อ ${index+1}" type="range" min="-4" max="4" step="0.1" value="${q.defaultX}" class="vtest-slider w-full cursor-pointer my-1" />
             </div>
 
             <!-- Choice Buttons (Touch-Friendly >=48px) -->
@@ -1463,11 +1506,13 @@
             </div>
 
             <!-- Explanation Box (Shown after submit) -->
+            <button type="button" class="graph-forward act" hidden>${index < 7 ? 'กราฟถัดไป →' : 'ไปตอนที่ 2 →'}</button>
             <div id="qexp-${q.id}" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
           `;
 
+          card.querySelector('.graph-forward').onclick = () => jump(displayQuestions[index+1].id);
           grid.appendChild(card);
-          renderMath(document.getElementById(`qeq-${q.id}`), q.eqTex);
+          renderMath(document.getElementById(`qeq-${q.id}`), q.eqTex.replace(/^r_\d+/, 'r_' + (index + 1)));
           updateVLineOnCard(q, q.defaultX);
 
           const slider = document.getElementById(`vslider-${q.id}`);
@@ -1572,14 +1617,14 @@
       function renderAnswerKey(rows) {
         const list = $('answer-key');
         list.replaceChildren();
-        for (const row of rows) {
+        for (const row of rows.slice().sort((a,b) => numberOf(a.id) - numberOf(b.id))) {
           const li = document.createElement('li');
           const button = document.createElement('button');
           button.type = 'button';
           button.dataset.state = row.correct ? 'correct' : 'wrong';
           button.onclick = () => jump(row.id);
           const heading = document.createElement('strong');
-          heading.textContent = 'ข้อ ' + row.id + (row.correct ? ' · ถูกต้อง' : ' · ทบทวน');
+          heading.textContent = 'ข้อ ' + numberOf(row.id) + (row.correct ? ' · ถูกต้อง' : ' · ทบทวน');
           const answer = document.createElement('span');
           answer.textContent = (row.correct ? '' : 'ตอบ ' + row.chosen + ' · ') + 'เฉลย ' + row.solution;
           const reason = document.createElement('small');
@@ -1723,6 +1768,7 @@
         $('confirm-send').disabled = false;
         updateDestination();
         renderPart1();
+        focusGraph(matchMedia("(max-width: 720px)").matches ? displayQuestions[0].id : 0);
         renderPart2();
         updateProgress();
         refreshExpirationState();
@@ -1979,7 +2025,12 @@
         window.KruIcons?.render();
         loadStorage();
         restoreSubmissionLock();
+        displayQuestions = [...chooseGraphOrder(), ...part2Questions];
         buildNavigator();
+        $('begin-graphs').onclick = () => jump(displayQuestions[0].id);
+        $('one-graph').onclick = () => focusGraph(focusedGraph ? 0 : displayQuestions[0].id);
+        $('next-graph').onclick = () => jump(displayQuestions[numberOf(focusedGraph)].id);
+        $('prev-graph').onclick = () => jump(displayQuestions[numberOf(focusedGraph)-2].id);
         if (!isStudentMode && new URLSearchParams(location.search).get('mode') === 'teacher') {
           document.getElementById('btn-open-teacher').click();
           if (params.get('panel')==='records') switchModalTab('records');
@@ -1987,6 +2038,7 @@
         document.getElementById('btn-open-teacher').classList.toggle('hidden', isStudentMode);
         updateSavedBadge();
         renderPart1();
+        focusGraph(matchMedia("(max-width: 720px)").matches ? displayQuestions[0].id : 0);
         renderPart2();
         restoreDraft();
         updateProgress();
