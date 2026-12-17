@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ป.4 บทที่ 4: การบวก ลบ คูณ หารจำนวนนับ | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08), transparent 38%),
+                 radial-gradient(circle at 88% 8%, rgba(13, 148, 136, 0.08), transparent 36%),
+                 radial-gradient(circle at 85% 92%, rgba(245, 158, 11, 0.07), transparent 40%);
+      --surface: #FFFFFF;
+      --surface-soft: #EEF2FF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+
+      --radius: 1.25rem;
+      --radius-md: 0.9rem;
+      --radius-sm: 0.65rem;
+      --shadow-card: 0 4px 0 rgba(15, 23, 42, 0.05), 0 12px 28px -10px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 3px 0 rgba(15, 23, 42, 0.12);
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16), transparent 40%),
+                 radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.12), transparent 36%),
+                 radial-gradient(circle at 85% 92%, rgba(245, 158, 11, 0.10), transparent 40%);
+      --surface: #111827;
+      --surface-soft: #1E293B;
+      --surface-muted: #1E293B;
+      --border: #2A3548;
+      --border-strong: #3B4963;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --indigo-soft: rgba(79, 70, 229, 0.22);
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.20);
+      --coral-soft: rgba(244, 63, 94, 0.22);
+      --emerald-soft: rgba(16, 185, 129, 0.20);
+
+      --shadow-card: 0 4px 0 rgba(0, 0, 0, 0.35), 0 16px 34px -12px rgba(0, 0, 0, 0.5);
+      --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Sticky Classroom Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      border: 1.5px solid color-mix(in srgb, var(--indigo) 25%, transparent);
+    }
+    html[data-theme="dark"] .brand-pill { color: #A5B4FC; }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Gamification HUD */
+    .hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-right: 0.2rem;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .hud-chip.xp {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+    html[data-theme="dark"] .hud-chip.xp { color: #FCD34D; }
+
+    .hud-chip.streak {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border-color: color-mix(in srgb, var(--coral) 35%, transparent);
+    }
+    html[data-theme="dark"] .hud-chip.streak { color: #FDA4AF; }
+
+    .hud-chip.pop {
+      transform: scale(1.18);
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--indigo);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 rgba(15, 23, 42, 0.08);
+    }
+    .btn:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--indigo) 45%, transparent);
+      outline-offset: 2px;
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+    .btn-primary:hover { background: #4338CA; border-color: var(--indigo-dark); }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal-dark);
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+    .btn-teal:hover { background: #0F766E; border-color: var(--teal-dark); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1E293B;
+      border-color: #D97706;
+      box-shadow: 0 3px 0 #D97706;
+    }
+    .btn-amber:hover { background: #FBBF24; border-color: #B45309; }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald-dark);
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+    .btn-emerald:hover { background: #059669; }
+
+    .btn-sm {
+      padding: 0.36rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    .btn-lg {
+      padding: 0.72rem 1.35rem;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+    }
+    .btn.active-toggle {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .btn.active-toggle { color: #C7D2FE; }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3.5rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 55%, #0D9488 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 rgba(55, 48, 163, 0.38), 0 18px 34px -14px rgba(79, 70, 229, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -50px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 0.45rem;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin: 0.35rem 0 0;
+      font-size: 0.94rem;
+      opacity: 0.92;
+    }
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      z-index: 1;
+    }
+    .shortcut-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.28);
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 0.08rem 0.4rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* 3-Step Flow Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.05);
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--indigo) 30%, transparent), 0 10px 22px -12px rgba(79, 70, 229, 0.4);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-strong);
+    }
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+    }
+    .step-tab.done .step-num {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald-dark);
+    }
+    .step-tab-text strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+    .step-tab-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Panels */
+    .step-panel { display: none; animation: fadeUp 0.25s ease; }
+    .step-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .grid-step1 {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    /* 3-Tier Rule Pyramid */
+    .pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+    .tier {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0.85rem 0.9rem;
+      border-radius: 1rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease, opacity 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: default;
+    }
+    .tier-1 {
+      width: 68%;
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      box-shadow: 0 4px 0 #3730A3;
+    }
+    .tier-2 {
+      width: 84%;
+      background: linear-gradient(135deg, #0D9488, #14B8A6);
+      box-shadow: 0 4px 0 #0F766E;
+    }
+    .tier-3 {
+      width: 100%;
+      background: linear-gradient(135deg, #F43F5E, #FB7185);
+      box-shadow: 0 4px 0 #BE123C;
+    }
+    .tier .tier-badge {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin-bottom: 0.22rem;
+      letter-spacing: 0.02em;
+    }
+    .tier .tier-sym {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .tier .tier-desc {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    .tier.is-highlighted {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px var(--amber), 0 8px 20px -4px rgba(245, 158, 11, 0.55);
+      z-index: 2;
+    }
+    .tier.is-dimmed {
+      opacity: 0.45;
+    }
+
+    .rule-note {
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1.5px solid color-mix(in srgb, var(--amber) 40%, transparent);
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .pill {
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { border-color: var(--indigo); color: var(--indigo); }
+    .pill.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+    }
+
+    .expr-selector {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .expr-chip {
+      padding: 0.42rem 0.78rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .expr-chip:hover { border-color: var(--indigo); }
+    .expr-chip.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .expr-chip.active { color: #C7D2FE; }
+
+    /* Stepper Trace Board */
+    .trace-board {
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .trace-line {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding: 0.68rem 0.9rem;
+      border-radius: 0.95rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-weight: 700;
+      animation: collapseIn 0.3s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes collapseIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .trace-line.is-final {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      box-shadow: 0 4px 16px -6px rgba(16, 185, 129, 0.45);
+    }
+    .line-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      min-width: 3.1rem;
+      text-align: center;
+    }
+    .trace-line.is-final .line-tag {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+    .expr-text {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+      letter-spacing: 0.01em;
+    }
+    .sub-highlight {
+      display: inline-block;
+      padding: 0.06rem 0.42rem;
+      border-radius: 0.55rem;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 2px solid var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .sub-highlight {
+      color: #FDE68A;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.30); }
+    }
+    .sub-result {
+      display: inline-block;
+      padding: 0.06rem 0.42rem;
+      border-radius: 0.55rem;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 2px solid var(--emerald);
+    }
+    html[data-theme="dark"] .sub-result { color: #6EE7B7; }
+
+    .step-explain-box {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--indigo-soft);
+      border-left: 5px solid var(--indigo);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .step-explain-box.is-final {
+      background: var(--emerald-soft);
+      border-left-color: var(--emerald);
+    }
+
+    .mistake-drawer {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--coral-soft);
+      border: 1.5px dashed var(--coral);
+      display: none;
+    }
+    .mistake-drawer.open { display: block; animation: fadeUp 0.2s ease; }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Step 2: Average Lab & 2-Step Word Problems */
+    .grid-step2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .svg-stage {
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .avg-bar-rect {
+      transition: y 0.65s cubic-bezier(.22,1,.36,1), height 0.65s cubic-bezier(.22,1,.36,1), fill 0.35s ease;
+    }
+    .avg-bar-label {
+      transition: y 0.65s cubic-bezier(.22,1,.36,1);
+    }
+
+    .bar-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .bar-ctrl-item {
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 0.5rem 0.6rem;
+      text-align: center;
+    }
+    .bar-ctrl-item .bc-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .bar-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+    .mini-btn {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+    .formula-box {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--teal-soft);
+      border: 1.5px solid color-mix(in srgb, var(--teal) 35%, transparent);
+      text-align: center;
+      overflow-x: auto;
+    }
+    .formula-box .katex-display { margin: 0.35rem 0; }
+
+    /* 2-Step Word Problem Trainer */
+    .wp-story {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      line-height: 1.65;
+    }
+    .wp-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .choice-btn:hover:not([disabled]) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateX(2px);
+    }
+    .choice-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+    html[data-theme="dark"] .choice-btn.correct { color: #6EE7B7; }
+    .choice-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+    }
+    html[data-theme="dark"] .choice-btn.wrong { color: #FDA4AF; }
+    .choice-btn[disabled] { cursor: default; }
+
+    .wp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .wp-step-card {
+      padding: 0.72rem 0.9rem;
+      border-radius: 0.8rem;
+      background: var(--emerald-soft);
+      border-left: 4px solid var(--emerald);
+      font-size: 0.9rem;
+      animation: fadeUp 0.22s ease;
+    }
+
+    /* Step 3: 5-Question Mission */
+    .quest-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .quest-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .q-dots {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .q-dot {
+      width: 2.1rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: all 0.2s ease;
+    }
+    .q-dot.current { background: var(--indigo); width: 2.75rem; }
+    .q-dot.right { background: var(--emerald); }
+    .q-dot.wrong { background: var(--coral); }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 0.55rem;
+    }
+    html[data-theme="dark"] .q-badge { color: #C7D2FE; }
+
+    .q-stem {
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.85rem;
+    }
+    .q-work-box {
+      padding: 0.75rem 1rem;
+      border-radius: 0.9rem;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      margin-bottom: 0.95rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .q-feedback {
+      margin-top: 1rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      animation: fadeUp 0.22s ease;
+    }
+    .q-feedback.right {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+    .q-feedback.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+    .q-feedback h4 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+
+    /* Quest Summary Card */
+    .summary-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+    .summary-stars {
+      font-size: 2.6rem;
+      letter-spacing: 0.2rem;
+      margin-bottom: 0.45rem;
+    }
+    .summary-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin: 1.1rem 0 1.4rem;
+    }
+    .stat-tile {
+      min-width: 120px;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .stat-tile strong { color: #A5B4FC; }
+    .stat-tile span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Step Footer Navigation */
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* Touch-safe Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .pen-dock {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--indigo);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    }
+    .pen-dock.open { display: flex; }
+    .swatch {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.14);
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      top: 4.6rem;
+      right: 1rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.85rem;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      animation: toastIn 0.22s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* KaTeX tweak */
+    .katex { font-size: 1.06em; }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .grid-step1,
+      .grid-step2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta {
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 640px) {
+      .step-nav {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .q-options {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        padding: 0.55rem 0.7rem;
+      }
+      .btn { padding: 0.42rem 0.65rem; font-size: 0.82rem; }
+      .brand-pill { display: none; }
+      .tier-1 { width: 80%; }
+      .tier-2 { width: 90%; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p4">‹ กลับคลังสื่อ</a>
+    <span>ป.4 · บท 4</span>
+    <a href="missions.html?activity=404">★ เก็บดาว</a>
+  </nav>
+
+  <!-- Classroom-First Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="toolbar-left">
+
+        <span class="brand-pill">🧭 KRU DO MATH · Explorer Quest</span>
+      </div>
+      <div class="toolbar-right">
+        <div class="hud-group" aria-label="คะแนนประสบการณ์และความต่อเนื่อง">
+          <span class="hud-chip xp" id="xpChip" title="XP สะสม">⚡ <span id="xpVal">0</span> XP</span>
+          <span class="hud-chip streak" id="streakChip" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakVal">0</span></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="fontBtn" title="ขยายขนาดตัวอักษรสำหรับหน้าจอทีวี">A+</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" class="btn btn-sm" id="penBtn" title="ปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="fsBtn" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="hero" aria-label="หัวข้อบทเรียน">
+      <div>
+        <span class="hero-eyebrow">📚 คณิตศาสตร์ ป.4 เล่ม 1 · บทที่ 4 (สสวท. 2560)</span>
+        <h1>การบวก ลบ คูณ หารจำนวนนับ</h1>
+        <p class="hero-sub">ตะลุยกฎลำดับการคำนวณ • ทดลองเกลี่ยค่าเฉลี่ย • ฝึกโจทย์ปัญหา 2 ขั้นตอน • พิชิตภารกิจ 5 ข้อ</p>
+      </div>
+      <div class="hero-meta">
+        <span class="shortcut-pill"><span class="kbd">Space</span> ขั้นต่อไป</span>
+        <span class="shortcut-pill"><span class="kbd">R</span> เริ่มใหม่</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Flow Navigation -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span class="step-tab-text">
+          <strong>กฎลำดับการคำนวณ</strong>
+          <span>พีระมิด 3 ชั้น &amp; ก้าวทีละขั้น</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span class="step-tab-text">
+          <strong>หาค่าเฉลี่ย &amp; โจทย์ 2 ขั้นตอน</strong>
+          <span>เกลี่ยแท่งกราฟ &amp; สร้างประโยคสัญลักษณ์</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span class="step-tab-text">
+          <strong>ภารกิจ 5 ข้อ</strong>
+          <span>เก็บ XP และ Streak ประจำบท</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1: ORDER OF OPERATIONS ==================== -->
+    <section class="step-panel active" id="panelStep1" aria-labelledby="tabStep1">
+      <div class="grid-step1">
+        <!-- Rule Pyramid Card -->
+        <aside class="card">
+          <div class="card-header" style="margin-bottom:0.5rem;">
+            <div>
+              <h2 class="card-title">🔺 พีระมิดลำดับการคำนวณ</h2>
+              <p class="card-sub">ทำจากยอดพีระมิดลงล่างเสมอ</p>
+            </div>
+          </div>
+
+          <div class="pyramid" id="rulePyramid">
+            <div class="tier tier-1" data-tier="1">
+              <span class="tier-badge">ขั้นที่ 1 · ทำก่อนเสมอ</span>
+              <span class="tier-sym">( &nbsp; )</span>
+              <span class="tier-desc">วงเล็บ</span>
+            </div>
+            <div class="tier tier-2" data-tier="2">
+              <span class="tier-badge">ขั้นที่ 2 · ซ้ายไปขวา</span>
+              <span class="tier-sym">× &nbsp; หรือ &nbsp; ÷</span>
+              <span class="tier-desc">คูณ หรือ หาร</span>
+            </div>
+            <div class="tier tier-3" data-tier="3">
+              <span class="tier-badge">ขั้นที่ 3 · ซ้ายไปขวา</span>
+              <span class="tier-sym">+ &nbsp; หรือ &nbsp; −</span>
+              <span class="tier-desc">บวก หรือ ลบ</span>
+            </div>
+          </div>
+
+          <div class="rule-note">
+            <strong>เคล็ดลับจำง่าย:</strong> ถ้ามี <strong>×</strong> กับ <strong>÷</strong> อยู่ด้วยกัน หรือ <strong>+</strong> กับ <strong>−</strong> อยู่ด้วยกัน ให้ทำตัวที่อยู่ <strong>ซ้ายมือก่อน</strong>
+          </div>
+        </aside>
+
+        <!-- Interactive Expression Stepper -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🧭 สำรวจขั้นตอนการคำนวณ</h2>
+              <p class="card-sub">กด <strong>ขั้นต่อไป</strong> (หรือปุ่ม <span class="kbd" style="background:var(--surface-muted);color:var(--text);border-color:var(--border-strong);">Space</span>) เพื่อดูส่วนที่ต้องทำก่อนและยุบลงมาทีละบรรทัด</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="randomExprBtn">🎲 สุ่มโจทย์</button>
+          </div>
+
+          <!-- Category filter -->
+          <div class="pill-row" role="tablist" aria-label="ประเภทโจทย์">
+            <button type="button" class="pill active" data-filter="all">ทั้งหมด (6)</button>
+            <button type="button" class="pill" data-filter="no-paren">ไม่มีวงเล็บ (3)</button>
+            <button type="button" class="pill" data-filter="paren">มีวงเล็บ (3)</button>
+          </div>
+
+          <!-- Expression Selector -->
+          <div class="expr-selector" id="exprSelector"></div>
+
+          <!-- Stepper Lines -->
+          <div class="trace-board" id="traceBoard" aria-live="polite"></div>
+
+          <!-- Explanation Callout -->
+          <div class="step-explain-box" id="stepExplainBox">
+            <div id="stepExplainText"></div>
+            <span id="stepProgressBadge" class="brand-pill"></span>
+          </div>
+
+          <!-- Controls -->
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary btn-lg" id="nextStepBtn">ขั้นต่อไป (Space) →</button>
+            <button type="button" class="btn btn-lg" id="resetExprBtn">↺ เริ่มใหม่ (R)</button>
+            <button type="button" class="btn" id="compareMistakeBtn">⚠️ ถ้าทำผิดลำดับจะเป็นอย่างไร?</button>
+          </div>
+
+          <!-- Common Mistake Comparison Drawer -->
+          <div class="mistake-drawer" id="mistakeDrawer"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span style="color:var(--text-muted);font-size:0.86rem;">💡 กดทดลองให้ครบอย่างน้อย 1 โจทย์เพื่อรับ <strong>+10 XP</strong></span>
+        <button type="button" class="btn btn-teal btn-lg" data-goto="2">ไปขั้นที่ 2: หาค่าเฉลี่ย &amp; โจทย์ปัญหา →</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: AVERAGE LAB & WORD PROBLEMS ==================== -->
+    <section class="step-panel" id="panelStep2" aria-labelledby="tabStep2">
+      <div class="grid-step2">
+        <!-- Average Lab SVG -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📊 ห้องทดลองหาค่าเฉลี่ย (Average Lab)</h2>
+              <p class="card-sub">ลองกด <strong>เกลี่ยให้เท่ากัน</strong> เพื่อดูว่าค่าเฉลี่ยคือการแบ่งทุกแท่งให้สูงเท่ากัน!</p>
+            </div>
+          </div>
+
+          <div class="pill-row" id="avgPresets"></div>
+
+          <div class="svg-stage">
+            <svg id="avgSvg" viewBox="0 0 600 285" role="img" aria-label="แผนภูมิแท่งแสดงการเกลี่ยข้อมูลให้เท่ากันเพื่อหาค่าเฉลี่ย"></svg>
+          </div>
+
+          <div class="action-bar" style="margin-bottom:0.85rem;">
+            <button type="button" class="btn btn-teal btn-lg" id="equalizeBtn">⚖️ เกลี่ยให้เท่ากัน!</button>
+            <button type="button" class="btn btn-lg" id="restoreAvgBtn">↺ คืนค่าเดิม (R)</button>
+          </div>
+
+          <div class="bar-controls" id="barControls" aria-label="ปรับค่าแต่ละแท่ง"></div>
+
+          <div class="formula-box" id="avgFormulaBox"></div>
+        </div>
+
+        <!-- 2-Step Word Problem Trainer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🧩 ฝึกโจทย์ปัญหา 2 ขั้นตอน</h2>
+              <p class="card-sub">เลือกประโยคสัญลักษณ์ที่ถูกต้อง แล้วดูวิธีคิดทีละขั้น</p>
+            </div>
+          </div>
+
+          <div class="pill-row" id="wpSelector"></div>
+
+          <div class="wp-story" id="wpStory"></div>
+
+          <div style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.45rem;">ข้อใดคือประโยคสัญลักษณ์ที่ถูกต้อง?</div>
+          <div class="wp-choices" id="wpChoices"></div>
+
+          <div class="wp-steps" id="wpSteps"></div>
+
+          <div class="action-bar" style="margin-top:0.9rem;">
+            <button type="button" class="btn btn-sm" id="nextWpBtn">โจทย์ถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" data-goto="1">← กลับขั้นที่ 1</button>
+        <button type="button" class="btn btn-primary btn-lg" data-goto="3">ไปขั้นที่ 3: เริ่มภารกิจ 5 ข้อ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: 5-QUESTION MISSION ==================== -->
+    <section class="step-panel" id="panelStep3" aria-labelledby="tabStep3">
+      <div class="quest-wrap">
+        <div class="card" id="questCard">
+          <div class="quest-progress">
+            <div style="font-weight:700;font-size:0.95rem;" id="questCounter">ข้อที่ 1 / 5</div>
+            <div class="q-dots" id="questDots" aria-label="ความคืบหน้าภารกิจ"></div>
+          </div>
+
+          <div id="questBody"></div>
+        </div>
+      </div>
+
+      <div class="step-footer" style="max-width:820px;margin:1.25rem auto 0;">
+        <button type="button" class="btn" data-goto="2">← กลับขั้นที่ 2</button>
+        <button type="button" class="btn" id="restartQuestTopBtn">↺ เริ่มภารกิจใหม่ (R)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <canvas id="penCanvas" aria-hidden="true"></canvas>
+  <div class="pen-dock" id="penDock" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch active" data-color="#F43F5E" style="background:#F43F5E;" title="สีแดงคอรัล"></button>
+    <button type="button" class="swatch" data-color="#4F46E5" style="background:#4F46E5;" title="สีน้ำเงินคราม"></button>
+    <button type="button" class="swatch" data-color="#0D9488" style="background:#0D9488;" title="สีเขียวน้ำทะเล"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn btn-sm" id="penClearBtn">ล้างเส้น</button>
+    <button type="button" class="btn btn-sm btn-primary" id="penDoneBtn">เสร็จสิ้น</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= SAFE STORAGE ================= */
+      const STORAGE_KEY = 'kdm_p4_04_state_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* ignore storage errors */ }
+        return null;
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            xp: state.xp,
+            streak: state.streak,
+            bestStreak: state.bestStreak,
+            theme: document.documentElement.getAttribute('data-theme'),
+            fontScaleIdx: state.fontScaleIdx,
+            completedExprs: Array.from(state.completedExprs),
+            equalizedOnce: state.equalizedOnce,
+            solvedWp: Array.from(state.solvedWp)
+          }));
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      /* ================= GLOBAL STATE ================= */
+      const saved = loadState();
+      const FONT_SCALES = [1, 1.12, 1.24];
+      const state = {
+        xp: saved && Number.isFinite(saved.xp) ? saved.xp : 0,
+        streak: saved && Number.isFinite(saved.streak) ? saved.streak : 0,
+        bestStreak: saved && Number.isFinite(saved.bestStreak) ? saved.bestStreak : 0,
+        fontScaleIdx: saved && Number.isInteger(saved.fontScaleIdx) ? Math.min(2, Math.max(0, saved.fontScaleIdx)) : 0,
+        currentStep: 1,
+        completedExprs: new Set(saved && Array.isArray(saved.completedExprs) ? saved.completedExprs : []),
+        equalizedOnce: Boolean(saved && saved.equalizedOnce),
+        solvedWp: new Set(saved && Array.isArray(saved.solvedWp) ? saved.solvedWp : []),
+
+        // Step 1
+        exprFilter: 'all',
+        exprId: 'e1',
+        exprStepIdx: 0,
+        mistakeOpen: false,
+
+        // Step 2
+        avgPresetIdx: 0,
+        avgValues: [],
+        avgEqualized: false,
+        wpIdx: 0,
+        wpAnswered: false,
+        wpPickedIdx: null,
+
+        // Step 3
+        qIdx: 0,
+        qAnswers: [null, null, null, null, null],
+        qFinished: false
+      };
+
+      /* ================= DATA ================= */
+      const EXPRESSIONS = [
+        {
+          id: 'e1',
+          type: 'no-paren',
+          label: '24 + 6 × 5',
+          steps: [
+            { before: '24 + ', target: '6 × 5', after: '', tier: 2, result: '30', rule: 'ไม่มีวงเล็บ ต้องทำคูณ (×) ก่อนบวก (+)', latex: '6 \\times 5 = 30' },
+            { before: '', target: '24 + 30', after: '', tier: 3, result: '54', rule: 'เหลือแค่การบวก จึงนำมาบวกกันได้คำตอบ', latex: '24 + 30 = 54' }
+          ],
+          finalAnswer: '54',
+          mistake: {
+            wrongText: '(24 + 6) × 5 = 30 × 5 = 150',
+            why: 'ถ้าเผลอบวกจากซ้ายไปขวาก่อน จะได้ 150 ซึ่งไม่ตรงกับกฎลำดับการคำนวณ (คำตอบที่ถูกคือ 54)'
+          }
+        },
+        {
+          id: 'e2',
+          type: 'no-paren',
+          label: '60 − 36 ÷ 4',
+          steps: [
+            { before: '60 − ', target: '36 ÷ 4', after: '', tier: 2, result: '9', rule: 'ไม่มีวงเล็บ ต้องทำหาร (÷) ก่อนลบ (−)', latex: '36 \\div 4 = 9' },
+            { before: '', target: '60 − 9', after: '', tier: 3, result: '51', rule: 'นำผลหารที่ได้ไปลบออกจาก 60', latex: '60 - 9 = 51' }
+          ],
+          finalAnswer: '51',
+          mistake: {
+            wrongText: '(60 − 36) ÷ 4 = 24 ÷ 4 = 6',
+            why: 'ถ้าเผลอลบก่อนหารจะได้ 6 ซึ่งผิด! ต้องหาร 36 ÷ 4 = 9 ก่อนเสมอ (คำตอบที่ถูกคือ 51)'
+          }
+        },
+        {
+          id: 'e3',
+          type: 'no-paren',
+          label: '48 ÷ 6 × 3 + 10',
+          steps: [
+            { before: '', target: '48 ÷ 6', after: ' × 3 + 10', tier: 2, result: '8', rule: 'มี ÷ กับ × ศักดิ์เท่ากัน ทำจากซ้ายไปขวา จึงหารก่อน', latex: '48 \\div 6 = 8' },
+            { before: '', target: '8 × 3', after: ' + 10', tier: 2, result: '24', rule: 'ทำคูณ (×) ต่อก่อนบวก (+)', latex: '8 \\times 3 = 24' },
+            { before: '', target: '24 + 10', after: '', tier: 3, result: '34', rule: 'เหลือการบวก นำมารวมกันได้คำตอบ', latex: '24 + 10 = 34' }
+          ],
+          finalAnswer: '34',
+          mistake: {
+            wrongText: '48 ÷ (6 × 3) + 10 = 48 ÷ 18 + 10 (ไม่ลงตัว!)',
+            why: 'เมื่อ ÷ และ × อยู่ติดกัน ห้ามคูณก่อนถ้า ÷ อยู่ทางซ้าย ต้องทำจากซ้ายไปขวาเสมอ'
+          }
+        },
+        {
+          id: 'e4',
+          type: 'paren',
+          label: '(18 + 12) × 4',
+          steps: [
+            { before: '', target: '(18 + 12)', after: ' × 4', tier: 1, result: '30', rule: 'มีวงเล็บ ต้องคำนวณในวงเล็บ ( ) ก่อนเสมอ!', latex: '18 + 12 = 30' },
+            { before: '', target: '30 × 4', after: '', tier: 2, result: '120', rule: 'นำผลลัพธ์ในวงเล็บไปคูณกับ 4', latex: '30 \\times 4 = 120' }
+          ],
+          finalAnswer: '120',
+          mistake: {
+            wrongText: '18 + (12 × 4) = 18 + 48 = 66',
+            why: 'ถ้าลืมดูวงเล็บแล้วไปคูณก่อน จะได้ 66 ซึ่งผิด! วงเล็บมีลำดับสูงสุด (คำตอบที่ถูกคือ 120)'
+          }
+        },
+        {
+          id: 'e5',
+          type: 'paren',
+          label: '100 − (15 + 9) × 3',
+          steps: [
+            { before: '100 − ', target: '(15 + 9)', after: ' × 3', tier: 1, result: '24', rule: 'ทำในวงเล็บ (15 + 9) ก่อนเป็นอันดับแรก', latex: '15 + 9 = 24' },
+            { before: '100 − ', target: '24 × 3', after: '', tier: 2, result: '72', rule: 'ต่อมาทำคูณ (×) ก่อนลบ (−)', latex: '24 \\times 3 = 72' },
+            { before: '', target: '100 − 72', after: '', tier: 3, result: '28', rule: 'สุดท้ายนำ 100 ลบด้วย 72 ได้คำตอบ', latex: '100 - 72 = 28' }
+          ],
+          finalAnswer: '28',
+          mistake: {
+            wrongText: '(100 − 24) × 3 = 76 × 3 = 228',
+            why: 'หลังเปิดวงเล็บแล้ว ยังต้องคูณ 24 × 3 ก่อนนำไปลบออกจาก 100 (คำตอบที่ถูกคือ 28)'
+          }
+        },
+        {
+          id: 'e6',
+          type: 'paren',
+          label: '(72 − 24) ÷ 6 + 15 × 2',
+          steps: [
+            { before: '', target: '(72 − 24)', after: ' ÷ 6 + 15 × 2', tier: 1, result: '48', rule: 'ทำในวงเล็บ (72 − 24) ก่อนเสมอ', latex: '72 - 24 = 48' },
+            { before: '', target: '48 ÷ 6', after: ' + 15 × 2', tier: 2, result: '8', rule: 'ทำหารและคูณจากซ้ายไปขวา เริ่มที่ 48 ÷ 6', latex: '48 \\div 6 = 8' },
+            { before: '8 + ', target: '15 × 2', after: '', tier: 2, result: '30', rule: 'ทำคูณ (15 × 2) ก่อนบวก', latex: '15 \\times 2 = 30' },
+            { before: '', target: '8 + 30', after: '', tier: 3, result: '38', rule: 'บวกผลลัพธ์ทั้งหมดเข้าด้วยกัน', latex: '8 + 30 = 38' }
+          ],
+          finalAnswer: '38',
+          mistake: {
+            wrongText: '(8 + 15) × 2 = 23 × 2 = 46',
+            why: 'ห้ามนำ 8 ไปบวกกับ 15 ก่อนคูณ 2 เพราะการคูณต้องทำก่อนการบวก (คำตอบที่ถูกคือ 38)'
+          }
+        }
+      ];
+
+      const AVG_PRESETS = [
+        {
+          name: '📚 หนังสือ (4 วัน)',
+          unit: 'เล่ม',
+          labels: ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสฯ'],
+          values: [4, 8, 6, 10],
+          max: 16,
+          step: 1
+        },
+        {
+          name: '🥭 มะม่วง (5 ตะกร้า)',
+          unit: 'ผล',
+          labels: ['ใบ 1', 'ใบ 2', 'ใบ 3', 'ใบ 4', 'ใบ 5'],
+          values: [12, 8, 15, 5, 10],
+          max: 20,
+          step: 1
+        },
+        {
+          name: '⭐ คะแนน (4 คน)',
+          unit: 'คะแนน',
+          labels: ['ต้น', 'ฟ้า', 'ปอนด์', 'มิ้นท์'],
+          values: [15, 20, 17, 20],
+          max: 25,
+          step: 1
+        },
+        {
+          name: '💰 เงินออม (5 วัน)',
+          unit: 'บาท',
+          labels: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'],
+          values: [20, 35, 15, 30, 25],
+          max: 45,
+          step: 5
+        }
+      ];
+
+      const WORD_PROBLEMS = [
+        {
+          id: 'wp1',
+          label: '🍪 ร้านขนมคุณยาย',
+          story: 'คุณยายทำคุกกี้ <strong>4 ถาด</strong> ถาดละ <strong>18 ชิ้น</strong> นำมาแบ่งใส่กล่อง กล่องละ <strong>6 ชิ้น</strong> จะได้ทั้งหมดกี่กล่อง?',
+          choices: [
+            '(4 × 18) ÷ 6 = □',
+            '4 + 18 ÷ 6 = □',
+            '(4 + 18) × 6 = □',
+            '18 − 4 × 6 = □'
+          ],
+          correct: 0,
+          steps: [
+            { text: 'ขั้นที่ 1 หาจำนวนคุกกี้ทั้งหมด:', latex: '4 \\times 18 = 72\\text{ ชิ้น}' },
+            { text: 'ขั้นที่ 2 แบ่งใส่กล่อง กล่องละ 6 ชิ้น:', latex: '72 \\div 6 = 12\\text{ กล่อง}' }
+          ]
+        },
+        {
+          id: 'wp2',
+          label: '📓 ซื้ออุปกรณ์เรียน',
+          story: 'มีนมีเงิน <strong>200 บาท</strong> ซื้อสมุด <strong>3 เล่ม</strong> ราคาเล่มละ <strong>25 บาท</strong> มีนจะเหลือเงินกี่บาท?',
+          choices: [
+            '(200 − 3) × 25 = □',
+            '200 − (3 × 25) = □',
+            '200 + (3 × 25) = □',
+            '(200 ÷ 25) − 3 = □'
+          ],
+          correct: 1,
+          steps: [
+            { text: 'ขั้นที่ 1 หาเงินค่าสมุด 3 เล่ม:', latex: '3 \\times 25 = 75\\text{ บาท}' },
+            { text: 'ขั้นที่ 2 นำเงินที่มีลบด้วยค่าสมุด:', latex: '200 - 75 = 125\\text{ บาท}' }
+          ]
+        },
+        {
+          id: 'wp3',
+          label: '🍊 แจกส้มให้เพื่อน',
+          story: 'ครูซื้อส้มมา <strong>2 ถุง</strong> ถุงละ <strong>24 ผล</strong> และซื้อเพิ่มอีก <strong>12 ผล</strong> นำมาแจกนักเรียน <strong>6 คน</strong> คนละเท่าๆ กัน จะได้คนละกี่ผล?',
+          choices: [
+            '(2 × 24 − 12) ÷ 6 = □',
+            '2 × 24 + 12 ÷ 6 = □',
+            '(2 × 24 + 12) ÷ 6 = □',
+            '(2 + 24 + 12) ÷ 6 = □'
+          ],
+          correct: 2,
+          steps: [
+            { text: 'ขั้นที่ 1 หาจำนวนส้มทั้งหมด:', latex: '2 \\times 24 = 48 \\Rightarrow 48 + 12 = 60\\text{ ผล}' },
+            { text: 'ขั้นที่ 2 แบ่งให้ 6 คน คนละเท่าๆ กัน:', latex: '60 \\div 6 = 10\\text{ ผล}' }
+          ]
+        }
+      ];
+
+      const QUEST_QUESTIONS = [
+        {
+          id: 'q1',
+          badge: 'ข้อ 1 · ไม่มีวงเล็บ',
+          stem: 'จงหาผลลัพธ์ของประโยคสัญลักษณ์ต่อไปนี้',
+          boxLatex: '45 + 12 \\times 3 = \\square',
+          options: ['81', '171', '69', '91'],
+          correct: 0,
+          explainTitle: 'ต้องทำคูณ (×) ก่อนบวก (+)',
+          explainLatex: '\\begin{aligned} 45 + 12 \\times 3 &= 45 + 36 \\\\ &= 81 \\end{aligned}',
+          explainNote: 'ข้อควรระวัง: ถ้าเผลอบวก 45 + 12 = 57 ก่อน แล้วคูณ 3 จะได้ 171 ซึ่งเป็นคำตอบลวง!'
+        },
+        {
+          id: 'q2',
+          badge: 'ข้อ 2 · มีวงเล็บ',
+          stem: 'จงหาผลลัพธ์ของประโยคสัญลักษณ์ต่อไปนี้',
+          boxLatex: '(84 - 36) \\div 6 + 9 = \\square',
+          options: ['13', '17', '21', '87'],
+          correct: 1,
+          explainTitle: 'เริ่มจากวงเล็บ → หาร → บวก',
+          explainLatex: '\\begin{aligned} (84 - 36) \\div 6 + 9 &= 48 \\div 6 + 9 \\\\ &= 8 + 9 \\\\ &= 17 \\end{aligned}',
+          explainNote: 'ทำในวงเล็บได้ 48 จากนั้นหารด้วย 6 ได้ 8 และบวก 9 ได้ 17'
+        },
+        {
+          id: 'q3',
+          badge: 'ข้อ 3 · หาค่าเฉลี่ย',
+          stem: 'น้ำตาลออมเงิน 4 วัน ได้ดังนี้ 15 บาท, 25 บาท, 20 บาท และ 32 บาท เฉลี่ยแล้วน้ำตาลออมเงินได้วันละกี่บาท?',
+          boxLatex: '15,\\; 25,\\; 20,\\; 32',
+          options: ['20 บาท', '23 บาท', '24 บาท', '92 บาท'],
+          correct: 1,
+          explainTitle: 'ใช้สูตร ค่าเฉลี่ย = ผลรวม ÷ จำนวนข้อมูล',
+          explainLatex: '\\text{ค่าเฉลี่ย} = \\frac{15 + 25 + 20 + 32}{4} = \\frac{92}{4} = 23\\text{ บาท}',
+          explainNote: '92 คือผลรวมทั้งหมด อย่าลืมหารด้วย 4 วัน เพื่อหาค่าเฉลี่ยต่อวัน'
+        },
+        {
+          id: 'q4',
+          badge: 'ข้อ 4 · โจทย์ปัญหา 2 ขั้นตอน',
+          stem: 'ฟาร์มแห่งหนึ่งเก็บไข่ไก่ได้ 180 ฟอง นำไปขาย 60 ฟอง ที่เหลือจัดใส่แผง แผงละ 12 ฟอง จะได้ทั้งหมดกี่แผง?',
+          boxLatex: '(180 - 60) \\div 12 = \\square',
+          options: ['10 แผง', '12 แผง', '15 แผง', '175 แผง'],
+          correct: 0,
+          explainTitle: 'ลบหาไข่ที่เหลือก่อน แล้วค่อยแบ่งใส่แผง',
+          explainLatex: '\\begin{aligned} (180 - 60) \\div 12 &= 120 \\div 12 \\\\ &= 10\\text{ แผง} \\end{aligned}',
+          explainNote: 'ขั้นที่ 1 เหลือไข่ 120 ฟอง ขั้นที่ 2 จัดใส่แผงละ 12 ฟอง ได้ 10 แผง'
+        },
+        {
+          id: 'q5',
+          badge: 'ข้อ 5 · จับผิดการคำนวณ',
+          stem: 'กานต์แก้โจทย์ 120 − 20 × 4 โดยทำขั้นที่ 1 คือ 120 − 20 = 100 แล้วขั้นที่ 2 คือ 100 × 4 = 400 กานต์ทำผิดอย่างไร และคำตอบที่ถูกคือเท่าไร?',
+          boxLatex: '120 - 20 \\times 4 = \\text{?}',
+          options: [
+            'กานต์ทำถูกแล้ว คำตอบคือ 400',
+            'ผิดที่ขั้นที่ 1 ต้องคูณก่อนลบ คำตอบที่ถูกคือ 40',
+            'ผิดที่ขั้นที่ 2 คำตอบที่ถูกคือ 104',
+            'ผิดที่ขั้นที่ 1 ต้องบวกก่อน คำตอบที่ถูกคือ 200'
+          ],
+          correct: 1,
+          explainTitle: 'ลำดับการคำนวณ: คูณ (×) มาก่อน ลบ (−)',
+          explainLatex: '\\begin{aligned} 120 - 20 \\times 4 &= 120 - 80 \\\\ &= 40 \\end{aligned}',
+          explainNote: 'กานต์ทำจากซ้ายไปขวาก่อนโดยไม่ดูลำดับการคำนวณ ต้องคูณ 20 × 4 = 80 ก่อนแล้วค่อยลบออกจาก 120'
+        }
+      ];
+
+      /* ================= HELPERS ================= */
+      function renderLatex(tex, displayMode) {
+        if (window.katex && typeof window.katex.renderToString === 'function') {
+          try {
+            return window.katex.renderToString(tex, {
+              displayMode: Boolean(displayMode),
+              throwOnError: false,
+              strict: false
+            });
+          } catch (e) { /* fallback below */ }
+        }
+        return '<span>' + tex + '</span>';
+      }
+
+      function toast(msg) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2100);
+      }
+
+      function addXP(amount, reason) {
+        state.xp += amount;
+        updateHUD(true, false);
+        saveState();
+        toast('+' + amount + ' XP' + (reason ? ' · ' + reason : ''));
+      }
+
+      function updateStreak(isCorrect) {
+        if (isCorrect) {
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          updateHUD(false, true);
+        } else {
+          state.streak = 0;
+          updateHUD(false, false);
+        }
+        saveState();
+      }
+
+      function updateHUD(popXp, popStreak) {
+        document.getElementById('xpVal').textContent = String(state.xp);
+        document.getElementById('streakVal').textContent = String(state.streak);
+        if (popXp) {
+          const c = document.getElementById('xpChip');
+          c.classList.remove('pop');
+          void c.offsetWidth;
+          c.classList.add('pop');
+          setTimeout(() => c.classList.remove('pop'), 260);
+        }
+        if (popStreak) {
+          const c = document.getElementById('streakChip');
+          c.classList.remove('pop');
+          void c.offsetWidth;
+          c.classList.add('pop');
+          setTimeout(() => c.classList.remove('pop'), 260);
+        }
+      }
+
+      function formatAvg(num) {
+        if (Number.isInteger(num)) return String(num);
+        return num.toFixed(2).replace(/\.?0+$/, '');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ================= THEME / FONT / FULLSCREEN ================= */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('themeBtn');
+        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        btn.title = theme === 'dark' ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด';
+      }
+
+      function applyFontScale() {
+        const scale = FONT_SCALES[state.fontScaleIdx] || 1;
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        const btn = document.getElementById('fontBtn');
+        btn.textContent = state.fontScaleIdx === 0 ? 'A+' : state.fontScaleIdx === 1 ? 'A++' : 'A';
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        saveState();
+      });
+
+      document.getElementById('fontBtn').addEventListener('click', () => {
+        state.fontScaleIdx = (state.fontScaleIdx + 1) % FONT_SCALES.length;
+        applyFontScale();
+        saveState();
+        toast('ปรับขนาดตัวอักษร ' + Math.round(FONT_SCALES[state.fontScaleIdx] * 100) + '%');
+      });
+
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(() => toast('เบราว์เซอร์ไม่รองรับโหมดเต็มหน้าจอ'));
+            }
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (e) {
+          toast('เบราว์เซอร์ไม่รองรับโหมดเต็มหน้าจอ');
+        }
+      });
+
+      /* ================= TOUCH-SAFE PEN OVERLAY ================= */
+      const penCanvas = document.getElementById('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+      const penDock = document.getElementById('penDock');
+      const penBtn = document.getElementById('penBtn');
+      let penOpen = false;
+      let penColor = '#F43F5E';
+      let isDrawing = false;
+      let lastX = 0, lastY = 0;
+
+      function resizePenCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCanvas.style.width = window.innerWidth + 'px';
+        penCanvas.style.height = window.innerHeight + 'px';
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+      }
+      window.addEventListener('resize', resizePenCanvas);
+      resizePenCanvas();
+
+      function togglePen(force) {
+        penOpen = typeof force === 'boolean' ? force : !penOpen;
+        penCanvas.classList.toggle('active', penOpen);
+        penDock.classList.toggle('open', penOpen);
+        penBtn.classList.toggle('active-toggle', penOpen);
+      }
+
+      penBtn.addEventListener('click', () => togglePen());
+      document.getElementById('penDoneBtn').addEventListener('click', () => togglePen(false));
+      document.getElementById('penClearBtn').addEventListener('click', () => {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      });
+
+      document.querySelectorAll('.swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+          sw.classList.add('active');
+          penColor = sw.getAttribute('data-color');
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', e => {
+        if (!penOpen) return;
+        isDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(lastX, lastY);
+        penCtx.lineTo(lastX + 0.1, lastY + 0.1);
+        penCtx.stroke();
+      });
+      penCanvas.addEventListener('pointermove', e => {
+        if (!isDrawing || !penOpen) return;
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(lastX, lastY);
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      function endDraw() { isDrawing = false; }
+      penCanvas.addEventListener('pointerup', endDraw);
+      penCanvas.addEventListener('pointercancel', endDraw);
+
+      /* ================= STEP NAVIGATION ================= */
+      function goToStep(stepNum) {
+        state.currentStep = stepNum;
+        document.querySelectorAll('.step-tab').forEach(tab => {
+          const s = Number(tab.getAttribute('data-step'));
+          tab.classList.toggle('active', s === stepNum);
+          if (s === 1 && state.completedExprs.size > 0 && s !== stepNum) tab.classList.add('done');
+          if (s === 2 && state.equalizedOnce && s !== stepNum) tab.classList.add('done');
+          if (s === 3 && state.qFinished && s !== stepNum) tab.classList.add('done');
+        });
+        document.querySelectorAll('.step-panel').forEach((p, idx) => {
+          p.classList.toggle('active', idx + 1 === stepNum);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        tab.addEventListener('click', () => goToStep(Number(tab.getAttribute('data-step'))));
+      });
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.getAttribute('data-goto'))));
+      });
+
+      /* ================= STEP 1: ORDER OF OPERATIONS ================= */
+      function getFilteredExpressions() {
+        if (state.exprFilter === 'all') return EXPRESSIONS;
+        return EXPRESSIONS.filter(e => e.type === state.exprFilter);
+      }
+
+      function getCurrentExpr() {
+        return EXPRESSIONS.find(e => e.id === state.exprId) || EXPRESSIONS[0];
+      }
+
+      function renderExprSelector() {
+        const box = document.getElementById('exprSelector');
+        const list = getFilteredExpressions();
+        box.innerHTML = list.map(item => {
+          const doneMark = state.completedExprs.has(item.id) ? ' ✓' : '';
+          return '<button type="button" class="expr-chip' + (item.id === state.exprId ? ' active' : '') +
+            '" data-expr="' + item.id + '">' + escapeHtml(item.label) + doneMark + '</button>';
+        }).join('');
+        box.querySelectorAll('.expr-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.exprId = btn.getAttribute('data-expr');
+            state.exprStepIdx = 0;
+            state.mistakeOpen = false;
+            renderStep1();
+          });
+        });
+      }
+
+      function highlightPyramid(tier) {
+        document.querySelectorAll('#rulePyramid .tier').forEach(el => {
+          const t = Number(el.getAttribute('data-tier'));
+          if (!tier) {
+            el.classList.remove('is-highlighted', 'is-dimmed');
+          } else {
+            el.classList.toggle('is-highlighted', t === tier);
+            el.classList.toggle('is-dimmed', t !== tier);
+          }
+        });
+      }
+
+      function renderStep1() {
+        renderExprSelector();
+        const expr = getCurrentExpr();
+        const board = document.getElementById('traceBoard');
+        const totalSteps = expr.steps.length;
+        const lines = [];
+
+        // Initial lines up to current step index
+        for (let i = 0; i <= Math.min(state.exprStepIdx, totalSteps - 1); i++) {
+          const st = expr.steps[i];
+          const isCurrent = (i === state.exprStepIdx && state.exprStepIdx < totalSteps);
+          const tag = i === 0 ? 'โจทย์' : 'ขั้น ' + i;
+          const exprHtml = isCurrent
+            ? escapeHtml(st.before) + '<span class="sub-highlight">' + escapeHtml(st.target) + '</span>' + escapeHtml(st.after)
+            : escapeHtml(st.before) + escapeHtml(st.target) + escapeHtml(st.after);
+          lines.push(
+            '<div class="trace-line">' +
+              '<span class="line-tag">' + tag + '</span>' +
+              '<span class="expr-text">' + exprHtml + '</span>' +
+            '</div>'
+          );
+        }
+
+        // If all steps completed, append final answer line
+        const isFinal = state.exprStepIdx >= totalSteps;
+        if (isFinal) {
+          lines.push(
+            '<div class="trace-line is-final">' +
+              '<span class="line-tag">คำตอบ</span>' +
+              '<span class="expr-text"><span class="sub-result">' + escapeHtml(expr.finalAnswer) + '</span></span>' +
+            '</div>'
+          );
+        }
+
+        board.innerHTML = lines.join('');
+
+        // Explanation Box & Pyramid highlight
+        const explainBox = document.getElementById('stepExplainBox');
+        const explainText = document.getElementById('stepExplainText');
+        const progressBadge = document.getElementById('stepProgressBadge');
+        const nextBtn = document.getElementById('nextStepBtn');
+
+        if (!isFinal) {
+          const curStep = expr.steps[state.exprStepIdx];
+          highlightPyramid(curStep.tier);
+          explainBox.classList.remove('is-final');
+          explainText.innerHTML = '<strong>ชั้นที่ ' + curStep.tier + ':</strong> ' + escapeHtml(curStep.rule) +
+            '<div style="margin-top:0.25rem;">เตรียมคำนวณ: ' + renderLatex(curStep.latex, false) + '</div>';
+          progressBadge.textContent = 'ขั้นที่ ' + (state.exprStepIdx + 1) + ' / ' + totalSteps;
+          nextBtn.disabled = false;
+          nextBtn.textContent = state.exprStepIdx === totalSteps - 1 ? 'ดูคำตอบสุดท้าย (Space) →' : 'ขั้นต่อไป (Space) →';
+        } else {
+          highlightPyramid(null);
+          explainBox.classList.add('is-final');
+          explainText.innerHTML = '🎉 <strong>เยี่ยมมาก!</strong> แก้โจทย์ ' + escapeHtml(expr.label) + ' เสร็จแล้ว ได้คำตอบคือ <strong>' + escapeHtml(expr.finalAnswer) + '</strong>';
+          progressBadge.textContent = 'สำเร็จครบทุกขั้น ✓';
+          nextBtn.disabled = true;
+          nextBtn.textContent = 'ครบทุกขั้นแล้ว ✓';
+        }
+
+        // Mistake drawer
+        const drawer = document.getElementById('mistakeDrawer');
+        drawer.classList.toggle('open', state.mistakeOpen);
+        drawer.innerHTML = '<strong>⚠️ ตัวอย่างการทำผิดลำดับ:</strong> ' +
+          '<div style="font-weight:700;margin:0.25rem 0;">' + escapeHtml(expr.mistake.wrongText) + '</div>' +
+          '<div style="font-size:0.88rem;">' + escapeHtml(expr.mistake.why) + '</div>';
+      }
+
+      function advanceExprStep() {
+        const expr = getCurrentExpr();
+        if (state.exprStepIdx < expr.steps.length) {
+          state.exprStepIdx += 1;
+          if (state.exprStepIdx === expr.steps.length && !state.completedExprs.has(expr.id)) {
+            state.completedExprs.add(expr.id);
+            addXP(10, 'แก้โจทย์ ' + expr.label);
+            updateStreak(true);
+          }
+          renderStep1();
+        }
+      }
+
+      function resetExprStep() {
+        state.exprStepIdx = 0;
+        renderStep1();
+      }
+
+      document.querySelectorAll('#panelStep1 .pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('#panelStep1 .pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          state.exprFilter = pill.getAttribute('data-filter');
+          const list = getFilteredExpressions();
+          if (!list.some(e => e.id === state.exprId)) {
+            state.exprId = list[0].id;
+          }
+          state.exprStepIdx = 0;
+          state.mistakeOpen = false;
+          renderStep1();
+        });
+      });
+
+      document.getElementById('nextStepBtn').addEventListener('click', advanceExprStep);
+      document.getElementById('resetExprBtn').addEventListener('click', resetExprStep);
+      document.getElementById('compareMistakeBtn').addEventListener('click', () => {
+        state.mistakeOpen = !state.mistakeOpen;
+        renderStep1();
+      });
+      document.getElementById('randomExprBtn').addEventListener('click', () => {
+        const list = getFilteredExpressions();
+        const others = list.filter(e => e.id !== state.exprId);
+        const pick = (others.length ? others : list)[Math.floor(Math.random() * (others.length || list.length))];
+        state.exprId = pick.id;
+        state.exprStepIdx = 0;
+        state.mistakeOpen = false;
+        renderStep1();
+      });
+
+      /* ================= STEP 2: AVERAGE LAB ================= */
+      function initAvgPreset(idx) {
+        state.avgPresetIdx = idx;
+        state.avgValues = AVG_PRESETS[idx].values.slice();
+        state.avgEqualized = false;
+        renderAvgLab();
+      }
+
+      function renderAvgLab() {
+        const preset = AVG_PRESETS[state.avgPresetIdx];
+        // Presets
+        const presetRow = document.getElementById('avgPresets');
+        presetRow.innerHTML = AVG_PRESETS.map((p, i) =>
+          '<button type="button" class="pill' + (i === state.avgPresetIdx ? ' active' : '') +
+          '" data-avg-preset="' + i + '">' + escapeHtml(p.name) + '</button>'
+        ).join('');
+        presetRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => initAvgPreset(Number(btn.getAttribute('data-avg-preset'))));
+        });
+
+        const vals = state.avgValues;
+        const count = vals.length;
+        const sum = vals.reduce((a, b) => a + b, 0);
+        const avg = count > 0 ? sum / count : 0;
+        const displayMax = Math.max(preset.max, Math.ceil(Math.max(...vals, avg) * 1.15));
+
+        // SVG geometry
+        const svg = document.getElementById('avgSvg');
+        const W = 600, H = 285;
+        const padL = 48, padR = 24, padT = 34, padB = 46;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const baseY = padT + plotH;
+
+        const avgY = baseY - (avg / displayMax) * plotH;
+        const slotW = plotW / count;
+        const barW = Math.min(72, slotW * 0.62);
+
+        let parts = [];
+
+        // Grid lines (4 steps)
+        for (let g = 0; g <= 4; g++) {
+          const valTick = Math.round((displayMax / 4) * g);
+          const gy = baseY - (valTick / displayMax) * plotH;
+          parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--border)" stroke-width="1.2" />');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="12" fill="var(--text-muted)" font-weight="600">' + valTick + '</text>');
+        }
+
+        // Baseline
+        parts.push('<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="var(--border-strong)" stroke-width="2" />');
+
+        // Bars
+        const palette = ['#4F46E5', '#0D9488', '#F59E0B', '#F43F5E', '#6366F1'];
+        for (let i = 0; i < count; i++) {
+          const shownVal = state.avgEqualized ? avg : vals[i];
+          const barH = Math.max(2, (shownVal / displayMax) * plotH);
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const y = baseY - barH;
+          const fill = state.avgEqualized ? '#10B981' : palette[i % palette.length];
+          const labelVal = formatAvg(shownVal);
+
+          // Ghost outline showing original bar when equalized
+          if (state.avgEqualized) {
+            const origH = Math.max(2, (vals[i] / displayMax) * plotH);
+            const origY = baseY - origH;
+            parts.push('<rect x="' + x + '" y="' + origY + '" width="' + barW + '" height="' + origH + '" rx="8" fill="none" stroke="var(--border-strong)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.7" />');
+          }
+
+          parts.push('<rect class="avg-bar-rect" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="10" fill="' + fill + '" />');
+          parts.push('<text class="avg-bar-label" x="' + (x + barW / 2) + '" y="' + (y - 9) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">' + labelVal + '</text>');
+          parts.push('<text x="' + (x + barW / 2) + '" y="' + (baseY + 24) + '" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">' + escapeHtml(preset.labels[i]) + '</text>');
+        }
+
+        // Average dashed line
+        parts.push('<line x1="' + (padL - 4) + '" y1="' + avgY + '" x2="' + (W - padR) + '" y2="' + avgY + '" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="8 5" />');
+        parts.push('<rect x="' + (W - padR - 118) + '" y="' + Math.max(4, avgY - 26) + '" width="116" height="22" rx="11" fill="#F43F5E" />');
+        parts.push('<text x="' + (W - padR - 60) + '" y="' + Math.max(19, avgY - 11) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">เฉลี่ย = ' + formatAvg(avg) + '</text>');
+
+        svg.innerHTML = parts.join('');
+
+        // Bar Controls
+        const ctrlBox = document.getElementById('barControls');
+        ctrlBox.innerHTML = vals.map((v, i) =>
+          '<div class="bar-ctrl-item">' +
+            '<div class="bc-name">' + escapeHtml(preset.labels[i]) + '</div>' +
+            '<div class="bar-ctrl-row">' +
+              '<button type="button" class="mini-btn" data-bar-dec="' + i + '" aria-label="ลดค่า">−</button>' +
+              '<strong>' + v + '</strong>' +
+              '<button type="button" class="mini-btn" data-bar-inc="' + i + '" aria-label="เพิ่มค่า">+</button>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+
+        ctrlBox.querySelectorAll('[data-bar-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-bar-dec'));
+            state.avgValues[idx] = Math.max(0, state.avgValues[idx] - preset.step);
+            state.avgEqualized = false;
+            renderAvgLab();
+          });
+        });
+        ctrlBox.querySelectorAll('[data-bar-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-bar-inc'));
+            state.avgValues[idx] = Math.min(preset.max + 15, state.avgValues[idx] + preset.step);
+            state.avgEqualized = false;
+            renderAvgLab();
+          });
+        });
+
+        // Formula box with KaTeX
+        const sumLatex = vals.join(' + ');
+        const avgStr = formatAvg(avg);
+        document.getElementById('avgFormulaBox').innerHTML =
+          '<div style="font-size:0.86rem;font-weight:700;color:var(--teal-dark);">' +
+            (state.avgEqualized ? '✨ เกลี่ยเท่ากันแล้ว! ทุกแท่งสูงเท่ากับ ' + avgStr + ' ' + escapeHtml(preset.unit) : 'สูตรการหาค่าเฉลี่ย') +
+          '</div>' +
+          renderLatex('\\text{ค่าเฉลี่ย} = \\frac{\\text{ผลรวมของข้อมูล}}{\\text{จำนวนข้อมูล}} = \\frac{' + sumLatex + '}{' + count + '} = \\frac{' + sum + '}{' + count + '} = ' + avgStr, true);
+
+        document.getElementById('equalizeBtn').textContent = state.avgEqualized ? '✅ เกลี่ยเรียบร้อยแล้ว' : '⚖️ เกลี่ยให้เท่ากัน!';
+      }
+
+      document.getElementById('equalizeBtn').addEventListener('click', () => {
+        state.avgEqualized = true;
+        if (!state.equalizedOnce) {
+          state.equalizedOnce = true;
+          addXP(10, 'ทดลองเกลี่ยค่าเฉลี่ย');
+          updateStreak(true);
+        }
+        renderAvgLab();
+      });
+
+      document.getElementById('restoreAvgBtn').addEventListener('click', () => {
+        state.avgEqualized = false;
+        renderAvgLab();
+      });
+
+      /* ================= STEP 2: 2-STEP WORD PROBLEMS ================= */
+      function renderWordProblem() {
+        const wpSel = document.getElementById('wpSelector');
+        wpSel.innerHTML = WORD_PROBLEMS.map((w, i) => {
+          const done = state.solvedWp.has(w.id) ? ' ✓' : '';
+          return '<button type="button" class="pill' + (i === state.wpIdx ? ' active' : '') +
+            '" data-wp="' + i + '">' + escapeHtml(w.label) + done + '</button>';
+        }).join('');
+        wpSel.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.wpIdx = Number(btn.getAttribute('data-wp'));
+            state.wpAnswered = false;
+            state.wpPickedIdx = null;
+            renderWordProblem();
+          });
+        });
+
+        const wp = WORD_PROBLEMS[state.wpIdx];
+        document.getElementById('wpStory').innerHTML = wp.story;
+
+        const choicesBox = document.getElementById('wpChoices');
+        choicesBox.innerHTML = wp.choices.map((ch, i) => {
+          let cls = 'choice-btn';
+          let icon = '';
+          if (state.wpAnswered) {
+            if (i === wp.correct) { cls += ' correct'; icon = '✅'; }
+            else if (i === state.wpPickedIdx) { cls += ' wrong'; icon = '❌'; }
+          }
+          return '<button type="button" class="' + cls + '" data-wp-choice="' + i + '"' +
+            (state.wpAnswered && i !== wp.correct ? '' : '') +
+            '><span>' + escapeHtml(ch) + '</span><span>' + icon + '</span></button>';
+        }).join('');
+
+        choicesBox.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.wpAnswered && state.wpPickedIdx === wp.correct) return;
+            const picked = Number(btn.getAttribute('data-wp-choice'));
+            state.wpPickedIdx = picked;
+            state.wpAnswered = true;
+            if (picked === wp.correct) {
+              if (!state.solvedWp.has(wp.id)) {
+                state.solvedWp.add(wp.id);
+                addXP(15, 'แก้โจทย์ปัญหา 2 ขั้นตอน');
+              }
+              updateStreak(true);
+            } else {
+              updateStreak(false);
+              toast('ลองอ่านโจทย์และเลือกอีกครั้งนะ!');
+            }
+            renderWordProblem();
+          });
+        });
+
+        const stepsBox = document.getElementById('wpSteps');
+        if (state.wpAnswered && state.wpPickedIdx === wp.correct) {
+          stepsBox.innerHTML = wp.steps.map(st =>
+            '<div class="wp-step-card"><strong>' + escapeHtml(st.text) + '</strong><div style="margin-top:0.2rem;">' + renderLatex(st.latex, false) + '</div></div>'
+          ).join('');
+        } else if (state.wpAnswered && state.wpPickedIdx !== wp.correct) {
+          stepsBox.innerHTML = '<div class="wp-step-card" style="background:var(--coral-soft);border-left-color:var(--coral);">ยังไม่ถูกนะ ลองสังเกตว่าข้อมูลไหนต้องนำมาคิดเป็น <strong>ขั้นตอนที่ 1</strong> ก่อน</div>';
+        } else {
+          stepsBox.innerHTML = '';
+        }
+      }
+
+      document.getElementById('nextWpBtn').addEventListener('click', () => {
+        state.wpIdx = (state.wpIdx + 1) % WORD_PROBLEMS.length;
+        state.wpAnswered = false;
+        state.wpPickedIdx = null;
+        renderWordProblem();
+      });
+
+      /* ================= STEP 3: 5-QUESTION MISSION ================= */
+      function renderQuest() {
+        const counter = document.getElementById('questCounter');
+        const dots = document.getElementById('questDots');
+        const body = document.getElementById('questBody');
+
+        dots.innerHTML = QUEST_QUESTIONS.map((_, i) => {
+          const ans = state.qAnswers[i];
+          let cls = 'q-dot';
+          if (!state.qFinished && i === state.qIdx) cls += ' current';
+          else if (ans !== null) cls += (ans === QUEST_QUESTIONS[i].correct ? ' right' : ' wrong');
+          return '<span class="' + cls + '"></span>';
+        }).join('');
+
+        if (state.qFinished) {
+          const score = state.qAnswers.reduce((acc, a, i) => acc + (a === QUEST_QUESTIONS[i].correct ? 1 : 0), 0);
+          const stars = score === 5 ? '⭐⭐⭐' : score >= 3 ? '⭐⭐' : '⭐';
+          const msg = score === 5
+            ? 'สุดยอดนักสำรวจ! ผ่านภารกิจครบทั้ง 5 ข้อแบบไร้ที่ติ!'
+            : score >= 3
+              ? 'เก่งมาก! ทบทวนข้อที่พลาดอีกนิดก็จะสมบูรณ์แบบแล้ว'
+              : 'เริ่มต้นได้ดี! ลองกลับไปดูพีระมิดลำดับการคำนวณแล้วกลับมาลองใหม่อีกครั้งนะ';
+          counter.textContent = 'สรุปผลภารกิจ';
+          body.innerHTML =
+            '<div class="summary-card">' +
+              '<div class="summary-stars">' + stars + '</div>' +
+              '<h2 style="margin:0 0 0.35rem;font-size:1.55rem;">จบภารกิจบทที่ 4 แล้ว!</h2>' +
+              '<p style="margin:0;color:var(--text-secondary);">' + escapeHtml(msg) + '</p>' +
+              '<div class="summary-stats">' +
+                '<div class="stat-tile"><strong>' + score + ' / 5</strong><span>ตอบถูก</span></div>' +
+                '<div class="stat-tile"><strong>' + state.xp + '</strong><span>⚡ XP รวม</span></div>' +
+                '<div class="stat-tile"><strong>' + state.bestStreak + '</strong><span>🔥 สถิติต่อเนื่อง</span></div>' +
+              '</div>' +
+              '<div class="action-bar" style="justify-content:center;">' +
+                '<button type="button" class="btn btn-primary btn-lg" id="replayQuestBtn">↺ เล่นภารกิจอีกครั้ง (R)</button>' +
+                '<button type="button" class="btn btn-lg" id="reviewStep1Btn">กลับไปทบทวนกฎลำดับ</button>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('replayQuestBtn').addEventListener('click', restartQuest);
+          document.getElementById('reviewStep1Btn').addEventListener('click', () => goToStep(1));
+          return;
+        }
+
+        const q = QUEST_QUESTIONS[state.qIdx];
+        const picked = state.qAnswers[state.qIdx];
+        const isAnswered = picked !== null;
+        counter.textContent = 'ข้อที่ ' + (state.qIdx + 1) + ' / ' + QUEST_QUESTIONS.length;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = 'choice-btn';
+          let icon = '';
+          if (isAnswered) {
+            if (idx === q.correct) { cls += ' correct'; icon = '✅'; }
+            else if (idx === picked) { cls += ' wrong'; icon = '❌'; }
+          }
+          return '<button type="button" class="' + cls + '" data-q-opt="' + idx + '"' +
+            (isAnswered ? ' disabled' : '') + '>' +
+            '<span><strong>' + ['ก', 'ข', 'ค', 'ง'][idx] + '.</strong> ' + escapeHtml(opt) + '</span>' +
+            '<span>' + icon + '</span></button>';
+        }).join('');
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+          const isRight = picked === q.correct;
+          feedbackHtml =
+            '<div class="q-feedback ' + (isRight ? 'right' : 'wrong') + '">' +
+              '<h4>' + (isRight ? '🎉 ตอบถูกต้อง! ' : '💡 ยังไม่ถูกนะ มาดูเฉลยกัน: ') + escapeHtml(q.explainTitle) + '</h4>' +
+              '<div style="overflow-x:auto;">' + renderLatex(q.explainLatex, true) + '</div>' +
+              '<div style="font-size:0.88rem;margin-top:0.35rem;">' + escapeHtml(q.explainNote) + '</div>' +
+              '<div class="action-bar" style="margin-top:0.85rem;">' +
+                '<button type="button" class="btn btn-primary" id="nextQuestionBtn">' +
+                  (state.qIdx === QUEST_QUESTIONS.length - 1 ? 'ดูสรุปผลภารกิจ (Space) →' : 'ข้อถัดไป (Space) →') +
+                '</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        body.innerHTML =
+          '<span class="q-badge">' + escapeHtml(q.badge) + '</span>' +
+          '<p class="q-stem">' + escapeHtml(q.stem) + '</p>' +
+          '<div class="q-work-box">' + renderLatex(q.boxLatex, true) + '</div>' +
+          '<div class="q-options">' + optsHtml + '</div>' +
+          feedbackHtml;
+
+        if (!isAnswered) {
+          body.querySelectorAll('[data-q-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-q-opt'));
+              state.qAnswers[state.qIdx] = idx;
+              if (idx === q.correct) {
+                updateStreak(true);
+                addXP(20, 'ตอบถูกข้อ ' + (state.qIdx + 1));
+              } else {
+                updateStreak(false);
+              }
+              renderQuest();
+            });
+          });
+        } else {
+          document.getElementById('nextQuestionBtn').addEventListener('click', advanceQuestion);
+        }
+      }
+
+      function advanceQuestion() {
+        if (state.qIdx < QUEST_QUESTIONS.length - 1) {
+          state.qIdx += 1;
+        } else {
+          state.qFinished = true;
+          document.getElementById('tabStep3').classList.add('done');
+        }
+        renderQuest();
+      }
+
+      function restartQuest() {
+        state.qIdx = 0;
+        state.qAnswers = [null, null, null, null, null];
+        state.qFinished = false;
+        renderQuest();
+        toast('เริ่มภารกิจ 5 ข้อใหม่แล้ว!');
+      }
+
+      document.getElementById('restartQuestTopBtn').addEventListener('click', restartQuest);
+
+      /* ================= KEYBOARD SHORTCUTS (Space / R) ================= */
+      document.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+
+        if (e.code === 'Space') {
+          if (state.currentStep === 1) {
+            e.preventDefault();
+            advanceExprStep();
+          } else if (state.currentStep === 2) {
+            e.preventDefault();
+            state.avgEqualized = true;
+            renderAvgLab();
+          } else if (state.currentStep === 3 && !state.qFinished && state.qAnswers[state.qIdx] !== null) {
+            e.preventDefault();
+            advanceQuestion();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.currentStep === 1) {
+            resetExprStep();
+            toast('เริ่มโจทย์ใหม่แล้ว');
+          } else if (state.currentStep === 2) {
+            state.avgEqualized = false;
+            renderAvgLab();
+            toast('คืนค่าแท่งกราฟเดิมแล้ว');
+          } else if (state.currentStep === 3) {
+            restartQuest();
+          }
+        }
+      });
+
+      /* ================= INITIALIZE ================= */
+      function initApp() {
+        if (saved && (saved.theme === 'dark' || saved.theme === 'light')) {
+          applyTheme(saved.theme);
+        } else {
+          applyTheme('light');
+        }
+        applyFontScale();
+        updateHUD(false, false);
+
+        renderStep1();
+        initAvgPreset(0);
+        renderWordProblem();
+        renderQuest();
+
+        // Re-render KaTeX once deferred script finishes loading
+        window.addEventListener('load', () => {
+          renderStep1();
+          renderAvgLab();
+          renderWordProblem();
+          renderQuest();
+        });
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>

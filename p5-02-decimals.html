@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>ป.5 บทที่ 2: ทศนิยม | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-grad-a: #EEF2FF;
+      --bg-grad-b: #ECFDF5;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --surface-alt: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --radius: 1.25rem;
+      --radius-sm: 0.875rem;
+      --shadow-card: 0 4px 0 rgba(15, 23, 42, 0.06), 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 3px 0 rgba(15, 23, 42, 0.12);
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-grad-a: #1E1B4B;
+      --bg-grad-b: #064E3B;
+      --surface: #131C31;
+      --surface-soft: #1A2540;
+      --surface-alt: #243049;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #28354E;
+      --border-strong: #3B4C6B;
+      --indigo: #6366F1;
+      --indigo-dark: #4F46E5;
+      --indigo-soft: rgba(99, 102, 241, 0.18);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.18);
+      --amber: #FBBF24;
+      --amber-dark: #FCD34D;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --coral: #FB7185;
+      --coral-soft: rgba(244, 63, 94, 0.18);
+      --emerald: #34D399;
+      --emerald-dark: #6EE7B7;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --shadow-card: 0 4px 0 rgba(0, 0, 0, 0.35), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, var(--bg-grad-a) 0%, transparent 42%),
+        radial-gradient(circle at 100% 10%, var(--bg-grad-b) 0%, transparent 38%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1rem 3.5rem;
+    }
+
+    /* Classroom Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 0.6rem;
+      z-index: 40;
+      margin-bottom: 1.15rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.48rem 0.85rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 transparent;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(49, 46, 129, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: var(--indigo-dark);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: #0F766E;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(15, 118, 110, 0.45);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .btn-active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-amber-active {
+      background: var(--amber);
+      border-color: #D97706;
+      color: #0F172A;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-xp {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .hud-streak {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .hud-pop {
+      transform: scale(1.18);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 6px 0 rgba(49, 46, 129, 0.35), 0 18px 34px -16px rgba(79, 70, 229, 0.55);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -70px;
+      top: -90px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0.35rem 0 0;
+      font-size: 0.96rem;
+      opacity: 0.92;
+      max-width: 650px;
+    }
+
+    .hero-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      z-index: 1;
+    }
+
+    .kbd-hint {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 0.65rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    kbd {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-radius: 0.35rem;
+      padding: 0.05rem 0.4rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25);
+    }
+
+    /* Step Navigation Tabs */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-2px);
+    }
+
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .step-num {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 0.8rem;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .step-tab[data-step="2"].active .step-num {
+      background: var(--teal);
+    }
+
+    .step-tab[data-step="3"].active .step-num {
+      background: var(--amber);
+      color: #0F172A;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .step-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.1rem;
+    }
+
+    /* Views & Cards */
+    .step-panel { display: none; animation: fadeUp 0.25s ease; }
+    .step-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .icon-badge {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.75rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ib-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .ib-teal { background: var(--teal-soft); color: var(--teal); }
+    .ib-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .ib-coral { background: var(--coral-soft); color: var(--coral); }
+    .ib-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-header p {
+      margin: 0.1rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Tabs */
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 0.25rem;
+      border-radius: 0.8rem;
+      border: 1px solid var(--border);
+      gap: 0.2rem;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Preset Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .chip-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 0.15rem;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    /* Converter Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .control-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .frac-builder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .frac-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .frac-line {
+      width: 112px;
+      height: 4px;
+      background: var(--indigo);
+      border-radius: 999px;
+    }
+
+    .num-input, .select-input {
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 0.75rem;
+      padding: 0.4rem 0.65rem;
+      width: 112px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .num-input:focus, .select-input:focus {
+      border-color: var(--indigo);
+    }
+
+    .dec-input-lg {
+      width: 190px;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+    }
+
+    .eq-arrow {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .result-banner {
+      background: var(--indigo-soft);
+      border: 2px solid rgba(79, 70, 229, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      text-align: center;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .result-banner.teal {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.3);
+    }
+
+    .result-banner.emerald {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .math-display {
+      font-size: 1.25rem;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .step-explain {
+      margin-top: 0.8rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    .place-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .place-table th, .place-table td {
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .place-table th:last-child, .place-table td:last-child { border-right: none; }
+
+    .place-table th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .place-table td {
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .pv-dot {
+      color: var(--coral);
+      font-size: 1.5rem;
+    }
+
+    /* Visual Grid Box */
+    .visual-stage {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .visual-caption {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Rounding Slider */
+    .slider-wrap {
+      margin: 0.85rem 0 0.5rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--indigo);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .round-rule-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.85rem;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .round-rule-box.up {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+    }
+
+    .round-rule-box.down {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: var(--amber-soft);
+    }
+
+    /* Decimal Shifter Stage */
+    .shifter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(66px, 1fr));
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .op-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.58rem 0.35rem;
+      border-radius: 0.8rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .op-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .op-btn.mul.active { background: var(--teal); border-color: #0F766E; color: #FFFFFF; }
+    .op-btn.div.active { background: var(--coral); border-color: #BE123C; color: #FFFFFF; }
+
+    .shifter-stage {
+      background: linear-gradient(180deg, var(--surface-soft) 0%, var(--surface) 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem 1.25rem;
+      text-align: center;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .tile-row {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.35rem;
+      position: relative;
+      padding: 2.2rem 0.6rem 0.6rem;
+      min-height: 112px;
+    }
+
+    .digit-tile {
+      width: 3.1rem;
+      height: 3.7rem;
+      border-radius: 0.85rem;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .digit-tile.is-pad {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-dark);
+      animation: popTile 0.4s ease;
+    }
+
+    .dot-slot {
+      width: 0.9rem;
+      height: 3.7rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .dot-ball {
+      width: 0.82rem;
+      height: 0.82rem;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px var(--coral-soft);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+    }
+
+    .dot-ball.ghost {
+      background: transparent;
+      border: 2px dashed var(--border-strong);
+      box-shadow: none;
+      opacity: 0.55;
+    }
+
+    @keyframes popTile {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .shift-arrow-pill {
+      position: absolute;
+      top: 0.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+    }
+
+    .shift-arrow-pill.is-div {
+      background: var(--coral);
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
+    }
+
+    /* Metric Converter */
+    .unit-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .unit-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .unit-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--indigo);
+      line-height: 1.2;
+    }
+
+    .unit-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .unit-arrow-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-dot.current {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .q-dot.correct {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .q-dot.wrong {
+      border-color: var(--coral);
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .quiz-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 1.1rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .choice-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.06);
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-letter {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.6rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      border: 2px solid var(--border);
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; animation: fadeUp 0.2s ease; }
+    .quiz-feedback.ok { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.45); }
+    .quiz-feedback.bad { background: var(--coral-soft); border-color: rgba(244, 63, 94, 0.4); }
+
+    .summary-card {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      background: linear-gradient(135deg, var(--indigo-soft), var(--emerald-soft));
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .summary-score {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+      line-height: 1.1;
+      margin: 0.4rem 0;
+    }
+
+    /* Footer nav */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    }
+
+    .pen-bar.show { display: flex; }
+
+    .swatch {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 0.65rem 1rem;
+      border-radius: 0.8rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .step-nav { grid-template-columns: 1fr; }
+      .op-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .choice-grid { grid-template-columns: 1fr; }
+      .unit-flow { grid-template-columns: 1fr; }
+      .unit-arrow-mid { justify-self: center; }
+      .digit-tile { width: 2.55rem; height: 3.2rem; font-size: 1.45rem; }
+      .toolbar { padding: 0.55rem 0.65rem; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p5">‹ กลับคลังสื่อ</a>
+    <span>ป.5 · บท 2</span>
+    <a href="missions.html?activity=502">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+
+  <div class="pen-bar" id="penBar" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch active" data-color="#4F46E5" style="background:#4F46E5" aria-label="สีคราม"></button>
+    <button type="button" class="swatch" data-color="#F43F5E" style="background:#F43F5E" aria-label="สีแดงคอรัล"></button>
+    <button type="button" class="swatch" data-color="#0D9488" style="background:#0D9488" aria-label="สีเขียวอมฟ้า"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B" aria-label="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn" id="btnEraser" aria-label="ยางลบ">🧹 ลบเส้น</button>
+    <button type="button" class="btn" id="btnClearPen" aria-label="ล้างกระดาน">🗑️ ล้างทั้งหมด</button>
+    <button type="button" class="btn btn-primary" id="btnClosePen">เสร็จสิ้น</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Classroom-First Toolbar -->
+    <header class="toolbar">
+      <div class="toolbar-left">
+
+        <span class="hud-pill hud-xp" id="hudXp" title="คะแนนประสบการณ์">⚡ <span id="xpVal">0</span> XP</span>
+        <span class="hud-pill hud-streak" id="hudStreak" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakVal">0</span></span>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="btn" id="btnFont" title="ปรับขนาดตัวอักษรสำหรับหน้าห้องเรียน">A+</button>
+        <button type="button" class="btn" id="btnTheme" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button type="button" class="btn" id="btnPen" title="เปิด/ปิดปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn" id="btnFullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🧭 KRU DO MATH · Explorer Quest Edition · ป.5 เล่ม 1</div>
+        <h1>บทที่ 2: ทศนิยม</h1>
+        <p>สำรวจความเชื่อมโยงเศษส่วน ↔ ทศนิยม ค่าประมาณบนเส้นจำนวน การเลื่อนจุดคูณ-หารด้วย 10, 100, 1,000 และการเปลี่ยนหน่วยวัดตามหลักสูตร สสวท. พ.ศ. 2560</p>
+      </div>
+      <div class="hero-shortcuts">
+        <span class="kbd-hint"><kbd>Space</kbd> ขั้นถัดไป</span>
+        <span class="kbd-hint"><kbd>R</kbd> รีเซ็ตขั้นนี้</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Flow Nav -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span>
+          <span class="step-title">เศษส่วน ↔ ทศนิยม &amp; ค่าประมาณ</span>
+          <span class="step-sub">แปลงตัวส่วน 10/100/1,000 &amp; เส้นจำนวน</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span>
+          <span class="step-title">คูณ-หาร &amp; เลื่อนจุดทศนิยม</span>
+          <span class="step-sub">×/÷ 10, 100, 1,000 &amp; แปลงหน่วยวัด</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span>
+          <span class="step-title">ภารกิจ 5 ข้อ</span>
+          <span class="step-sub">ท้าทายเก็บ XP &amp; Streak</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step-panel active" id="panelStep1">
+      <!-- 1A: Fraction <-> Decimal Converter -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="icon-badge ib-indigo">⇄</span>
+            <div>
+              <h2>เครื่องแปลงเศษส่วน ↔ ทศนิยม</h2>
+              <p>รองรับตัวส่วน 10, 100, 1,000 และตัวประกอบของ 10, 100, 1,000 (เช่น 2, 4, 5, 8, 20, 25, 40, 50, 125, 200, 250, 500)</p>
+            </div>
+          </div>
+          <div class="seg-group" role="tablist">
+            <button type="button" class="seg-btn active" id="modeF2D">เศษส่วน → ทศนิยม</button>
+            <button type="button" class="seg-btn" id="modeD2F">ทศนิยม → เศษส่วน</button>
+          </div>
+        </div>
+
+        <div id="f2dWrap">
+          <div class="chip-row">
+            <span class="chip-label">ตัวอย่างน่าลอง:</span>
+            <button type="button" class="chip f2d-preset" data-num="3" data-den="4">3/4</button>
+            <button type="button" class="chip f2d-preset" data-num="2" data-den="5">2/5</button>
+            <button type="button" class="chip f2d-preset" data-num="3" data-den="8">3/8</button>
+            <button type="button" class="chip f2d-preset" data-num="7" data-den="20">7/20</button>
+            <button type="button" class="chip f2d-preset" data-num="11" data-den="25">11/25</button>
+            <button type="button" class="chip f2d-preset" data-num="5" data-den="8">5/8</button>
+            <button type="button" class="chip f2d-preset" data-num="9" data-den="1000">9/1,000</button>
+            <button type="button" class="chip f2d-preset" data-num="7" data-den="4">7/4 (เกิน)</button>
+          </div>
+
+          <div class="two-col">
+            <div class="control-box">
+              <div class="frac-builder">
+                <div class="frac-stack">
+                  <label for="fracNum" style="font-size:0.8rem;font-weight:700;color:var(--text-muted)">ตัวเศษ</label>
+                  <input type="number" id="fracNum" class="num-input" value="3" min="0" max="9999" step="1" />
+                  <div class="frac-line"></div>
+                  <select id="fracDen" class="select-input" aria-label="ตัวส่วน">
+                    <option value="2">2</option>
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="8">8</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="125">125</option>
+                    <option value="200">200</option>
+                    <option value="250">250</option>
+                    <option value="500">500</option>
+                    <option value="1000">1000</option>
+                  </select>
+                  <label for="fracDen" style="font-size:0.8rem;font-weight:700;color:var(--text-muted)">ตัวส่วน</label>
+                </div>
+                <span class="eq-arrow">=</span>
+                <div class="result-banner" style="min-width:170px;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--indigo)">ผลลัพธ์ทศนิยม</div>
+                  <div id="f2dResult" style="font-size:1.85rem;font-weight:700;color:var(--text)">0.75</div>
+                </div>
+              </div>
+
+              <div class="step-explain" id="f2dSteps"></div>
+            </div>
+
+            <div class="visual-stage">
+              <div id="f2dVisual"></div>
+              <div class="visual-caption" id="f2dCaption">แผนภาพตาราง 100 ช่อง แสดงค่า 75 ใน 100 ส่วน</div>
+              <table class="place-table" aria-label="ตารางค่าประจำหลักทศนิยม">
+                <thead>
+                  <tr>
+                    <th>จำนวนนับ</th>
+                    <th>จุด</th>
+                    <th>ส่วนสิบ (0.1)</th>
+                    <th>ส่วนร้อย (0.01)</th>
+                    <th>ส่วนพัน (0.001)</th>
+                  </tr>
+                </thead>
+                <tbody id="f2dPlaceBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="d2fWrap" style="display:none;">
+          <div class="chip-row">
+            <span class="chip-label">ตัวอย่างทศนิยม:</span>
+            <button type="button" class="chip d2f-preset" data-dec="0.75">0.75</button>
+            <button type="button" class="chip d2f-preset" data-dec="0.4">0.4</button>
+            <button type="button" class="chip d2f-preset" data-dec="0.375">0.375</button>
+            <button type="button" class="chip d2f-preset" data-dec="1.25">1.25</button>
+            <button type="button" class="chip d2f-preset" data-dec="2.08">2.08</button>
+            <button type="button" class="chip d2f-preset" data-dec="0.625">0.625</button>
+          </div>
+          <div class="two-col">
+            <div class="control-box">
+              <div class="frac-builder">
+                <div>
+                  <label for="decToFracInput" style="display:block;font-size:0.8rem;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:0.3rem;">กรอกทศนิยม (ไม่เกิน 3 ตำแหน่ง)</label>
+                  <input type="text" id="decToFracInput" class="num-input dec-input-lg" value="0.75" inputmode="decimal" />
+                </div>
+                <span class="eq-arrow">=</span>
+                <div class="result-banner teal" style="min-width:170px;">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--teal)">เศษส่วนอย่างต่ำ</div>
+                  <div id="d2fResult" class="math-display"></div>
+                </div>
+              </div>
+              <div class="step-explain" id="d2fSteps"></div>
+            </div>
+            <div class="visual-stage">
+              <div id="d2fVisual"></div>
+              <div class="visual-caption" id="d2fCaption">ทศนิยม 2 ตำแหน่ง จึงมีตัวส่วนเป็น 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Rounding Decimal Number Line -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="icon-badge ib-amber">≈</span>
+            <div>
+              <h2>เส้นจำนวนค่าประมาณทศนิยม</h2>
+              <p>เลื่อนจุดบนเส้นจำนวนเพื่อดูว่าใกล้ค่าใดมากกว่า ตามหลักการปัดเศษ 0–4 ปัดลง, 5–9 ปัดขึ้น</p>
+            </div>
+          </div>
+          <div class="seg-group" role="tablist">
+            <button type="button" class="seg-btn round-mode active" data-places="0">จำนวนเต็ม</button>
+            <button type="button" class="seg-btn round-mode" data-places="1">ทศนิยม 1 ตำแหน่ง</button>
+            <button type="button" class="seg-btn round-mode" data-places="2">ทศนิยม 2 ตำแหน่ง</button>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip-label">ตัวอย่าง:</span>
+          <button type="button" class="chip round-preset" data-val="3.47">3.47</button>
+          <button type="button" class="chip round-preset" data-val="5.85">5.85</button>
+          <button type="button" class="chip round-preset" data-val="2.345">2.345</button>
+          <button type="button" class="chip round-preset" data-val="12.648">12.648</button>
+          <button type="button" class="chip round-preset" data-val="7.962">7.962</button>
+        </div>
+
+        <div class="control-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <label for="roundInput" style="font-weight:700;">ค่าทศนิยม:</label>
+              <input type="number" id="roundInput" class="num-input" value="3.47" step="0.001" min="0" max="99.999" style="width:135px;" />
+            </div>
+            <div class="result-banner emerald" style="min-width:210px;padding:0.55rem 1rem;min-height:auto;">
+              <div id="roundResult" class="math-display" style="font-weight:700;"></div>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <input type="range" id="roundSlider" min="3" max="4" step="0.01" value="3.47" aria-label="เลื่อนค่าทศนิยมบนเส้นจำนวน" />
+          </div>
+
+          <div id="roundSvgWrap" style="width:100%;overflow-x:auto;"></div>
+
+          <div class="round-rule-box" id="roundRuleBox"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span style="font-size:0.9rem;color:var(--text-muted)">เคล็ดลับ: กด <kbd>Space</kbd> เพื่อไปยังขั้นที่ 2 ได้ทันที</span>
+        <button type="button" class="btn btn-primary" id="btnToStep2">ไปขั้นที่ 2: คูณ-หาร &amp; เลื่อนจุด &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-panel" id="panelStep2">
+      <!-- 2A: Animated Decimal Point Shifter -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="icon-badge ib-teal">⇢</span>
+            <div>
+              <h2>เครื่องเลื่อนจุดทศนิยม (× / ÷ 10, 100, 1,000)</h2>
+              <p>สังเกตการเลื่อนจุดและเลขศูนย์ที่เติมอัตโนมัติ: คูณเลื่อนขวา (ค่ามากขึ้น) · หารเลื่อนซ้าย (ค่าน้อยลง)</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-teal" id="btnReplayShift">▶ เล่นแอนิเมชัน</button>
+            <button type="button" class="btn" id="btnRandomShift">🎲 สุ่มโจทย์</button>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip-label">ตัวอย่าง:</span>
+          <button type="button" class="chip shift-preset" data-val="4.25">4.25</button>
+          <button type="button" class="chip shift-preset" data-val="0.68">0.68</button>
+          <button type="button" class="chip shift-preset" data-val="12.5">12.5</button>
+          <button type="button" class="chip shift-preset" data-val="3.074">3.074</button>
+          <button type="button" class="chip shift-preset" data-val="85.2">85.2</button>
+        </div>
+
+        <div class="shifter-controls">
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <label for="shiftInput" style="font-weight:700;">จำนวนตั้งต้น:</label>
+            <input type="text" id="shiftInput" class="num-input dec-input-lg" value="4.25" inputmode="decimal" style="width:155px;font-size:1.3rem;" />
+          </div>
+          <div class="op-grid" style="max-width:560px;">
+            <button type="button" class="op-btn mul" data-op="mul" data-pow="1">× 10</button>
+            <button type="button" class="op-btn mul active" data-op="mul" data-pow="2">× 100</button>
+            <button type="button" class="op-btn mul" data-op="mul" data-pow="3">× 1,000</button>
+            <button type="button" class="op-btn div" data-op="div" data-pow="1">÷ 10</button>
+            <button type="button" class="op-btn div" data-op="div" data-pow="2">÷ 100</button>
+            <button type="button" class="op-btn div" data-op="div" data-pow="3">÷ 1,000</button>
+          </div>
+        </div>
+
+        <div class="shifter-stage">
+          <div class="tile-row" id="shifterTiles"></div>
+          <div id="shiftEquation" class="math-display" style="margin-top:0.5rem;"></div>
+          <div id="shiftExplain" style="font-size:0.94rem;color:var(--text-muted);margin-top:0.35rem;"></div>
+        </div>
+      </div>
+
+      <!-- 2B: Metric Unit Converter -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="icon-badge ib-indigo">📏</span>
+            <div>
+              <h2>แปลงหน่วยวัดด้วยทศนิยม</h2>
+              <p>นำความรู้เรื่อง ×/÷ 10, 100, 1,000 มาใช้แปลงหน่วยความยาว น้ำหนัก และปริมาตรในชีวิตจริง</p>
+            </div>
+          </div>
+          <div class="seg-group" role="tablist">
+            <button type="button" class="seg-btn unit-cat active" data-cat="length">ความยาว</button>
+            <button type="button" class="seg-btn unit-cat" data-cat="weight">น้ำหนัก</button>
+            <button type="button" class="seg-btn unit-cat" data-cat="volume">ปริมาตร</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="unitPairChips"></div>
+
+        <div class="control-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <label for="unitValInput" style="font-weight:700;">ป้อนค่าที่ต้องการแปลง:</label>
+              <input type="number" id="unitValInput" class="num-input" value="1.45" step="0.01" min="0" style="width:140px;" />
+              <span id="unitFromLabel" style="font-weight:700;color:var(--indigo);">เมตร (ม.)</span>
+            </div>
+            <div class="chip-row" style="margin:0;" id="unitExampleChips"></div>
+          </div>
+
+          <div class="unit-flow">
+            <div class="unit-card">
+              <div class="unit-value" id="unitLeftVal">1.45</div>
+              <div class="unit-name" id="unitLeftName">เมตร (ม.)</div>
+            </div>
+            <div class="unit-arrow-mid" id="unitMidRule">× 100 &rarr;</div>
+            <div class="unit-card" style="border-color:var(--teal);background:var(--teal-soft);">
+              <div class="unit-value" id="unitRightVal" style="color:var(--teal);">145</div>
+              <div class="unit-name" id="unitRightName">เซนติเมตร (ซม.)</div>
+            </div>
+          </div>
+
+          <div class="step-explain" id="unitSteps"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" id="btnBackToStep1">&larr; กลับขั้นที่ 1</button>
+        <button type="button" class="btn btn-primary" id="btnToStep3">ไปขั้นที่ 3: เริ่มภารกิจ 5 ข้อ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-panel" id="panelStep3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="icon-badge ib-amber">🏆</span>
+            <div>
+              <h2>ภารกิจนักสำรวจทศนิยม 5 ข้อ</h2>
+              <p>ตอบถูก +20 XP (ตอบถูกต่อเนื่องรับโบนัส +5 XP) พร้อมเฉลยทีละขั้นตอนด้วย KaTeX</p>
+            </div>
+          </div>
+          <button type="button" class="btn" id="btnNewQuest">🔄 สุ่มโจทย์ชุดใหม่</button>
+        </div>
+
+        <div class="quiz-progress" id="quizDots"></div>
+
+        <div id="quizBody">
+          <div class="quiz-tag" id="quizTag">ข้อที่ 1/5</div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="choice-grid" id="quizChoices"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="step-footer" style="margin-top:1.15rem;">
+            <span id="quizHint" style="font-size:0.88rem;color:var(--text-muted)">เลือกคำตอบที่ถูกต้องเพื่อรับ XP</span>
+            <button type="button" class="btn btn-primary" id="btnNextQ" style="display:none;">ข้อถัดไป &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quizSummary" style="display:none;"></div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" id="btnBackToStep2">&larr; กลับขั้นที่ 2</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Safe Storage ---------- */
+      function readStore(key, fallback) {
+        try {
+          const v = window.localStorage.getItem(key);
+          return v === null ? fallback : v;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeStore(key, val) {
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (e) {}
+      }
+
+      /* ---------- App State ---------- */
+      const state = {
+        step: 1,
+        xp: parseInt(readStore('kdm_p5_02_xp', '0'), 10) || 0,
+        streak: parseInt(readStore('kdm_p5_02_streak', '0'), 10) || 0,
+        fontIdx: 0,
+        theme: readStore('kdm_p5_02_theme', 'light'),
+        fMode: 'f2d',
+        roundPlaces: 0,
+        shiftOp: 'mul',
+        shiftPow: 2,
+        unitCat: 'length',
+        unitPairIdx: 0,
+        quizSet: [],
+        quizIdx: 0,
+        quizAnswers: [],
+        audioCtx: null
+      };
+
+      const fontScales = [1, 1.12, 1.24];
+      const fontLabels = ['A+', 'A++', 'A'];
+
+      /* ---------- DOM Helper ---------- */
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function renderTex(el, tex, displayMode) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(tex, el, { displayMode: !!displayMode, throwOnError: false });
+            return;
+          } catch (e) {}
+        }
+        el.textContent = tex;
+      }
+
+      function renderAutoMath(el) {
+        if (!el || typeof window.renderMathInElement !== 'function') return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+
+      function playChime(ok) {
+        try {
+          if (!state.audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            state.audioCtx = new Ctx();
+          }
+          const ctx = state.audioCtx;
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = ok ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(ok ? 523.25 : 220, now);
+          if (ok) osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          else osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+
+      function updateHUD(pop) {
+        $('xpVal').textContent = state.xp.toLocaleString('en-US');
+        $('streakVal').textContent = state.streak;
+        writeStore('kdm_p5_02_xp', state.xp);
+        writeStore('kdm_p5_02_streak', state.streak);
+        if (pop) {
+          $('hudXp').classList.add('hud-pop');
+          $('hudStreak').classList.add('hud-pop');
+          setTimeout(() => {
+            $('hudXp').classList.remove('hud-pop');
+            $('hudStreak').classList.remove('hud-pop');
+          }, 260);
+        }
+      }
+
+      function addXP(pts, incStreak) {
+        state.xp += pts;
+        if (incStreak) state.streak += 1;
+        updateHUD(true);
+      }
+
+      /* ---------- Theme, Font, Fullscreen ---------- */
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        $('btnTheme').textContent = theme === 'dark' ? '☀️ สว่าง' : '🌙 มืด';
+        writeStore('kdm_p5_02_theme', theme);
+      }
+
+      $('btnTheme').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      $('btnFont').addEventListener('click', () => {
+        state.fontIdx = (state.fontIdx + 1) % fontScales.length;
+        document.documentElement.style.setProperty('--font-scale', fontScales[state.fontIdx]);
+        $('btnFont').textContent = fontLabels[state.fontIdx];
+        showToast('ขนาดตัวอักษร: ' + Math.round(fontScales[state.fontIdx] * 100) + '%');
+      });
+
+      $('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast('ไม่สามารถเปิดเต็มหน้าจอได้ในหน้าต่างนี้');
+            });
+          }
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      /* ---------- Touch-Safe Pen Overlay ---------- */
+      const penCanvas = $('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+      let penOn = false;
+      let drawing = false;
+      let penColor = '#4F46E5';
+      let isEraser = false;
+
+      function resizePen() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCanvas.style.width = window.innerWidth + 'px';
+        penCanvas.style.height = window.innerHeight + 'px';
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizePen();
+      window.addEventListener('resize', resizePen);
+
+      function togglePen(force) {
+        penOn = typeof force === 'boolean' ? force : !penOn;
+        penCanvas.classList.toggle('active', penOn);
+        $('penBar').classList.toggle('show', penOn);
+        $('btnPen').classList.toggle('btn-amber-active', penOn);
+      }
+
+      $('btnPen').addEventListener('click', () => togglePen());
+      $('btnClosePen').addEventListener('click', () => togglePen(false));
+      $('btnClearPen').addEventListener('click', () => {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('ล้างเส้นเขียนบนกระดานแล้ว');
+      });
+      $('btnEraser').addEventListener('click', () => {
+        isEraser = !isEraser;
+        $('btnEraser').classList.toggle('btn-active', isEraser);
+      });
+      document.querySelectorAll('.swatch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          isEraser = false;
+          $('btnEraser').classList.remove('btn-active');
+          penColor = sw.dataset.color;
+          document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === sw));
+        });
+      });
+
+      function getPt(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', (e) => {
+        if (!penOn) return;
+        drawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        const p = getPt(e);
+        penCtx.beginPath();
+        penCtx.moveTo(p.x, p.y);
+      });
+      penCanvas.addEventListener('pointermove', (e) => {
+        if (!penOn || !drawing) return;
+        const p = getPt(e);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        if (isEraser) {
+          penCtx.globalCompositeOperation = 'destination-out';
+          penCtx.lineWidth = 22;
+        } else {
+          penCtx.globalCompositeOperation = 'source-over';
+          penCtx.strokeStyle = penColor;
+          penCtx.lineWidth = 4;
+        }
+        penCtx.lineTo(p.x, p.y);
+        penCtx.stroke();
+      });
+      const endDraw = () => { drawing = false; };
+      penCanvas.addEventListener('pointerup', endDraw);
+      penCanvas.addEventListener('pointercancel', endDraw);
+
+      /* ---------- Step Navigation ---------- */
+      function goStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-tab').forEach((tab) => {
+          tab.classList.toggle('active', Number(tab.dataset.step) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+          panel.classList.toggle('active', idx + 1 === stepNum);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (stepNum === 1) {
+          updateF2D();
+          updateD2F();
+          updateRounding();
+        } else if (stepNum === 2) {
+          updateShifter(false);
+          updateUnitConverter();
+        } else if (stepNum === 3) {
+          renderQuiz();
+        }
+      }
+
+      document.querySelectorAll('.step-tab').forEach((tab) => {
+        tab.addEventListener('click', () => goStep(Number(tab.dataset.step)));
+      });
+      $('btnToStep2').addEventListener('click', () => goStep(2));
+      $('btnBackToStep1').addEventListener('click', () => goStep(1));
+      $('btnToStep3').addEventListener('click', () => goStep(3));
+      $('btnBackToStep2').addEventListener('click', () => goStep(2));
+
+      /* ---------- Helpers: Math ---------- */
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      function targetDenom(den) {
+        if (10 % den === 0) return 10;
+        if (100 % den === 0) return 100;
+        return 1000;
+      }
+
+      function formatExactDecimal(intVal, places) {
+        const s = String(Math.abs(intVal)).padStart(places + 1, '0');
+        const whole = s.slice(0, s.length - places);
+        const frac = s.slice(s.length - places);
+        return places === 0 ? whole : whole + '.' + frac;
+      }
+
+      function cleanDecimalString(str) {
+        if (!str.includes('.')) return str;
+        return str.replace(/\.?0+$/, '') || '0';
+      }
+
+      function renderGridSVG(num, den, target) {
+        if (target === 10) {
+          const filled = Math.min(num, 10);
+          let rects = '';
+          for (let i = 0; i < 10; i++) {
+            const fill = i < filled ? '#4F46E5' : 'var(--surface)';
+            rects += `<rect x="${12 + i * 26}" y="16" width="24" height="58" rx="4" fill="${fill}" stroke="#94A3B8" stroke-width="1.5"/>`;
+          }
+          return `<svg viewBox="0 0 284 90" width="284" height="90" aria-label="แผนภาพ 10 ส่วน">${rects}</svg>`;
+        }
+        if (target === 100) {
+          const filled = Math.min(num, 100);
+          let rects = '';
+          for (let r = 0; r < 10; r++) {
+            for (let c = 0; c < 10; c++) {
+              const idx = r * 10 + c;
+              const fill = idx < filled ? '#0D9488' : 'var(--surface)';
+              rects += `<rect x="${10 + c * 18}" y="${10 + r * 18}" width="16.5" height="16.5" rx="2.5" fill="${fill}" stroke="#94A3B8" stroke-width="0.9"/>`;
+            }
+          }
+          return `<svg viewBox="0 0 200 200" width="184" height="184" aria-label="แผนภาพตาราง 100 ช่อง">${rects}</svg>`;
+        }
+        // target 1000: progress bar representing fraction of 1000
+        const pct = Math.min(100, (num / 1000) * 100);
+        return `
+          <svg viewBox="0 0 300 84" width="300" height="84" aria-label="แถบแสดงส่วนใน 1,000 ส่วน">
+            <rect x="12" y="24" width="276" height="32" rx="10" fill="var(--surface)" stroke="#94A3B8" stroke-width="1.8"/>
+            <rect x="12" y="24" width="${Math.max(0, (276 * pct) / 100)}" height="32" rx="10" fill="#F59E0B"/>
+            <text x="150" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${num.toLocaleString('en-US')} / 1,000 ส่วน</text>
+          </svg>`;
+      }
+
+      /* ---------- STEP 1A: Fraction <-> Decimal ---------- */
+      $('modeF2D').addEventListener('click', () => {
+        state.fMode = 'f2d';
+        $('modeF2D').classList.add('active');
+        $('modeD2F').classList.remove('active');
+        $('f2dWrap').style.display = 'block';
+        $('d2fWrap').style.display = 'none';
+        updateF2D();
+      });
+      $('modeD2F').addEventListener('click', () => {
+        state.fMode = 'd2f';
+        $('modeD2F').classList.add('active');
+        $('modeF2D').classList.remove('active');
+        $('f2dWrap').style.display = 'none';
+        $('d2fWrap').style.display = 'block';
+        updateD2F();
+      });
+
+      function updateF2D() {
+        let num = parseInt($('fracNum').value, 10);
+        if (isNaN(num) || num < 0) num = 0;
+        if (num > 9999) num = 9999;
+        const den = parseInt($('fracDen').value, 10) || 10;
+        const target = targetDenom(den);
+        const mult = target / den;
+        const newNum = num * mult;
+        const places = target === 10 ? 1 : target === 100 ? 2 : 3;
+        const decStr = formatExactDecimal(newNum, places);
+        $('f2dResult').textContent = decStr;
+
+        const tex = mult === 1
+          ? `\\frac{${num}}{${den}} = ${decStr}`
+          : `\\frac{${num}}{${den}} = \\frac{${num} \\times ${mult}}{${den} \\times ${mult}} = \\frac{${newNum}}{${target.toLocaleString('en-US')}} = ${decStr}`;
+        $('f2dSteps').innerHTML = `
+          <div style="font-weight:700;color:var(--teal);margin-bottom:0.35rem;">
+            ${mult === 1 ? `ตัวส่วนเป็น ${target.toLocaleString('en-US')} อยู่แล้ว อ่านเป็นทศนิยม ${places} ตำแหน่งได้ทันที` : `ทำตัวส่วน ${den} ให้เป็น ${target.toLocaleString('en-US')} โดยคูณทั้งตัวเศษและตัวส่วนด้วย ${mult}`}
+          </div>
+          <div class="math-display" id="f2dTexLine"></div>
+        `;
+        renderTex($('f2dTexLine'), tex, true);
+
+        const rem = newNum % target;
+        const whole = Math.floor(newNum / target);
+        $('f2dVisual').innerHTML = renderGridSVG(whole > 0 && rem === 0 ? target : (whole > 0 ? rem : newNum), den, target);
+        $('f2dCaption').textContent = whole > 0 && rem > 0
+          ? `มี ${whole} เต็ม กับอีก ${rem.toLocaleString('en-US')} ใน ${target.toLocaleString('en-US')} ส่วน`
+          : `แสดงค่า ${newNum.toLocaleString('en-US')} ใน ${target.toLocaleString('en-US')} ส่วน (ทศนิยม ${places} ตำแหน่ง)`;
+
+        const parts = decStr.split('.');
+        const w = parts[0] || '0';
+        const f = parts[1] || '';
+        $('f2dPlaceBody').innerHTML = `
+          <tr>
+            <td>${w}</td>
+            <td class="pv-dot">.</td>
+            <td>${f[0] !== undefined ? f[0] : '0'}</td>
+            <td>${f[1] !== undefined ? f[1] : '-'}</td>
+            <td>${f[2] !== undefined ? f[2] : '-'}</td>
+          </tr>
+        `;
+      }
+
+      $('fracNum').addEventListener('input', updateF2D);
+      $('fracDen').addEventListener('change', updateF2D);
+      document.querySelectorAll('.f2d-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('fracNum').value = btn.dataset.num;
+          $('fracDen').value = btn.dataset.den;
+          updateF2D();
+        });
+      });
+
+      function updateD2F() {
+        let raw = $('decToFracInput').value.trim().replace(/[^0-9.]/g, '');
+        if (!raw || raw === '.') raw = '0';
+        const dotParts = raw.split('.');
+        if (dotParts.length > 2) raw = dotParts[0] + '.' + dotParts.slice(1).join('');
+        let [wStr, fStr = ''] = raw.split('.');
+        if (fStr.length > 3) fStr = fStr.slice(0, 3);
+        const places = fStr.length;
+        const den = Math.pow(10, places);
+        const num = parseInt((wStr || '0') + fStr, 10) || 0;
+        const g = gcd(num, den);
+        const sNum = num / g;
+        const sDen = den / g;
+
+        renderTex($('d2fResult'), sDen === 1 ? `${sNum}` : `\\frac{${sNum}}{${sDen}}`, false);
+
+        const tex = places === 0
+          ? `${num} = \\frac{${num}}{1}`
+          : g === 1
+            ? `${wStr || '0'}.${fStr} = \\frac{${num}}{${den}}`
+            : `${wStr || '0'}.${fStr} = \\frac{${num}}{${den}} = \\frac{${num} \\div ${g}}{${den} \\div ${g}} = \\frac{${sNum}}{${sDen}}`;
+
+        $('d2fSteps').innerHTML = `
+          <div style="font-weight:700;color:var(--indigo);margin-bottom:0.35rem;">
+            ${places === 0 ? 'เป็นจำนวนนับ (ไม่มีทศนิยม)' : `ทศนิยม ${places} ตำแหน่ง เขียนตัวส่วนเป็น ${den.toLocaleString('en-US')}${g > 1 ? ` แล้วทอนให้เป็นเศษส่วนอย่างต่ำด้วย ${g}` : ''}`}
+          </div>
+          <div class="math-display" id="d2fTexLine"></div>
+        `;
+        renderTex($('d2fTexLine'), tex, true);
+
+        const target = places === 0 ? 10 : den;
+        const visNum = places === 0 ? 0 : (num % den);
+        $('d2fVisual').innerHTML = renderGridSVG(visNum === 0 && num > 0 ? target : visNum, target, target);
+        $('d2fCaption').textContent = places === 0
+          ? 'จำนวนนับเต็มหน่วย'
+          : `ส่วนทศนิยมมีค่า ${visNum.toLocaleString('en-US')} ใน ${den.toLocaleString('en-US')} ส่วน`;
+      }
+
+      $('decToFracInput').addEventListener('input', updateD2F);
+      document.querySelectorAll('.d2f-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('decToFracInput').value = btn.dataset.dec;
+          updateD2F();
+        });
+      });
+
+      /* ---------- STEP 1B: Rounding Decimal Number Line ---------- */
+      function roundDecimal(val, places) {
+        const factor = Math.pow(10, places);
+        // Add tiny epsilon to handle floating-point representation like 2.345 * 100
+        return Math.floor(val * factor + 0.5 + 1e-9) / factor;
+      }
+
+      function updateRounding() {
+        let val = parseFloat($('roundInput').value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > 99.999) val = 99.999;
+
+        const places = state.roundPlaces;
+        const factor = Math.pow(10, places);
+        const lowInt = Math.floor(val * factor + 1e-9);
+        const low = lowInt / factor;
+        const up = (lowInt + 1) / factor;
+        const mid = (low + up) / 2;
+        const rounded = roundDecimal(val, places);
+        const isUp = (val * factor - lowInt) + 1e-9 >= 0.5;
+
+        // Next digit to inspect
+        const nextFactor = Math.pow(10, places + 1);
+        const nextDigit = Math.floor(val * nextFactor + 1e-9) % 10;
+
+        // Sync slider bounds around [low, up]
+        const slider = $('roundSlider');
+        const stepSize = places === 0 ? 0.01 : places === 1 ? 0.001 : 0.001;
+        slider.min = low.toFixed(places);
+        slider.max = up.toFixed(places);
+        slider.step = stepSize;
+        slider.value = val;
+
+        const roundedStr = places === 0 ? String(Math.round(rounded)) : rounded.toFixed(places);
+        const placeLabel = places === 0 ? 'จำนวนเต็ม' : `ทศนิยม ${places} ตำแหน่ง`;
+        renderTex($('roundResult'), `${cleanDecimalString(val.toFixed(3))} \\approx ${roundedStr}`, false);
+
+        // SVG Number Line
+        const xMin = 48;
+        const xMax = 652;
+        const span = xMax - xMin;
+        const t = Math.max(0, Math.min(1, (val - low) / (up - low || 1)));
+        const px = xMin + t * span;
+        const pxTarget = isUp ? xMax : xMin;
+        const midX = xMin + span / 2;
+        const ctrlX = (px + pxTarget) / 2;
+
+        let ticks = '';
+        for (let i = 0; i <= 10; i++) {
+          const tx = xMin + (i / 10) * span;
+          const tv = (low + (i / 10) * (up - low)).toFixed(places + 1);
+          const isMajor = i === 0 || i === 5 || i === 10;
+          ticks += `<line x1="${tx}" y1="${isMajor ? 66 : 74}" x2="${tx}" y2="${isMajor ? 96 : 88}" stroke="${i === 5 ? '#F59E0B' : '#94A3B8'}" stroke-width="${isMajor ? 3 : 1.5}"/>`;
+          if (i % 2 === 0 || i === 5) {
+            ticks += `<text x="${tx}" y="116" text-anchor="middle" font-size="${isMajor ? 14 : 11}" font-weight="${isMajor ? 700 : 600}" fill="${i === 5 ? '#D97706' : 'currentColor'}">${i === 0 ? low.toFixed(places) : i === 10 ? up.toFixed(places) : tv}</text>`;
+          }
+        }
+
+        const arcColor = isUp ? '#10B981' : '#F59E0B';
+        const svg = `
+          <svg viewBox="0 0 700 142" width="100%" style="max-width:720px;display:block;margin:0.4rem auto;" aria-label="เส้นจำนวนค่าประมาณทศนิยม">
+            <rect x="${midX}" y="66" width="${span / 2}" height="30" rx="6" fill="rgba(16,185,129,0.12)" />
+            <rect x="${xMin}" y="66" width="${span / 2}" height="30" rx="6" fill="rgba(245,158,11,0.12)" />
+            <line x1="${xMin}" y1="81" x2="${xMax}" y2="81" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+            ${ticks}
+            <path d="M ${px} 64 Q ${ctrlX} 16 ${pxTarget} 64" fill="none" stroke="${arcColor}" stroke-width="3.5" stroke-dasharray="6 4"/>
+            <circle cx="${pxTarget}" cy="81" r="10" fill="${arcColor}" opacity="0.28"/>
+            <circle cx="${pxTarget}" cy="81" r="5.5" fill="${arcColor}"/>
+            <circle cx="${px}" cy="81" r="11" fill="#4F46E5" stroke="#FFFFFF" stroke-width="3"/>
+            <rect x="${Math.max(8, Math.min(600, px - 42))}" y="12" width="84" height="28" rx="8" fill="#4F46E5"/>
+            <text x="${Math.max(50, Math.min(642, px))}" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">${cleanDecimalString(val.toFixed(3))}</text>
+            <text x="${xMin + span / 4}" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">0–4 ปัดลง</text>
+            <text x="${xMin + (span * 3) / 4}" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">5–9 ปัดขึ้น</text>
+          </svg>
+        `;
+        $('roundSvgWrap').innerHTML = svg;
+
+        const ruleBox = $('roundRuleBox');
+        ruleBox.className = 'round-rule-box ' + (isUp ? 'up' : 'down');
+        const nextPlaceName = places === 0 ? 'หลักส่วนสิบ' : places === 1 ? 'หลักส่วนร้อย' : 'หลักส่วนพัน';
+        ruleBox.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:0.98rem;">
+              ประมาณเป็น${placeLabel}: ดูเลขโดดใน${nextPlaceName} → เลข <strong>${nextDigit}</strong>
+            </div>
+            <div style="font-size:0.9rem;color:var(--text-muted)">
+              ${isUp ? `เนื่องจาก ${nextDigit} ≥ 5 (อยู่ฝั่งขวาหรือจุดกึ่งกลาง ${cleanDecimalString(mid.toFixed(places + 1))}) จึง<strong>ปัดขึ้น</strong> เป็น <strong>${roundedStr}</strong>` : `เนื่องจาก ${nextDigit} < 5 (อยู่ฝั่งซ้ายของ ${cleanDecimalString(mid.toFixed(places + 1))}) จึง<strong>ปัดลง</strong> เป็น <strong>${roundedStr}</strong>`}
+            </div>
+          </div>
+          <span style="font-weight:700;font-size:0.95rem;padding:0.3rem 0.75rem;border-radius:999px;background:var(--surface);">
+            ${isUp ? '⬆️ ปัดขึ้น' : '⬇️ ปัดลง'}
+          </span>
+        `;
+      }
+
+      document.querySelectorAll('.round-mode').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.roundPlaces = Number(btn.dataset.places);
+          document.querySelectorAll('.round-mode').forEach((b) => b.classList.toggle('active', b === btn));
+          updateRounding();
+        });
+      });
+      $('roundInput').addEventListener('input', updateRounding);
+      $('roundSlider').addEventListener('input', () => {
+        $('roundInput').value = $('roundSlider').value;
+        updateRounding();
+      });
+      document.querySelectorAll('.round-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('roundInput').value = btn.dataset.val;
+          updateRounding();
+        });
+      });
+
+      /* ---------- STEP 2A: Decimal Point Shifter ---------- */
+      function computeShift(rawStr, op, pow) {
+        let s = rawStr.trim().replace(/[^0-9.]/g, '');
+        if (!s || s === '.') s = '0';
+        const parts = s.split('.');
+        if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+        let [w, f = ''] = s.split('.');
+        if (!w) w = '0';
+        const digits = (w + f).split('');
+        const dotIdx = w.length; // index between digits where dot sits
+        const delta = op === 'mul' ? pow : -pow;
+        let newDot = dotIdx + delta;
+        const padLeft = [];
+        const padRight = [];
+
+        let finalDigits = digits.slice();
+        if (newDot <= 0) {
+          const need = 1 - newDot;
+          for (let i = 0; i < need; i++) {
+            finalDigits.unshift('0');
+            padLeft.push(i);
+          }
+          newDot = 1;
+        } else if (newDot > finalDigits.length) {
+          const need = newDot - finalDigits.length;
+          for (let i = 0; i < need; i++) {
+            finalDigits.push('0');
+            padRight.push(finalDigits.length - 1);
+          }
+        }
+        const padSet = new Set([...padLeft, ...padRight]);
+        // Normalize result string (clean leading/trailing redundant zeros)
+        const rawOut = finalDigits.slice(0, newDot).join('') + (newDot < finalDigits.length ? '.' + finalDigits.slice(newDot).join('') : '');
+        const cleanOut = cleanDecimalString(rawOut).replace(/^0+(?=\d)/, '') || '0';
+        return {
+          original: w + (f ? '.' + f : ''),
+          finalDigits,
+          oldDot: dotIdx + padLeft.length,
+          newDot,
+          padSet,
+          result: cleanOut
+        };
+      }
+
+      let shiftTimer = null;
+      function updateShifter(animate) {
+        clearTimeout(shiftTimer);
+        const factor = Math.pow(10, state.shiftPow);
+        const isMul = state.shiftOp === 'mul';
+        const info = computeShift($('shiftInput').value, state.shiftOp, state.shiftPow);
+        const container = $('shifterTiles');
+
+        let html = `<div class="shift-arrow-pill ${isMul ? '' : 'is-div'}">${isMul ? 'คูณ ' + factor.toLocaleString('en-US') + ' → เลื่อนจุดไปขวา ' + state.shiftPow + ' ตำแหน่ง' : 'หาร ' + factor.toLocaleString('en-US') + ' ← เลื่อนจุดไปซ้าย ' + state.shiftPow + ' ตำแหน่ง'}</div>`;
+        for (let i = 0; i <= info.finalDigits.length; i++) {
+          if (i === info.oldDot || i === info.newDot) {
+            const isTarget = i === info.newDot;
+            const isOld = i === info.oldDot;
+            if (isTarget && isOld) {
+              html += `<div class="dot-slot"><div class="dot-ball"></div></div>`;
+            } else if (isOld) {
+              html += `<div class="dot-slot"><div class="dot-ball ${animate ? '' : 'ghost'}" id="oldDotBall"></div></div>`;
+            } else {
+              html += `<div class="dot-slot"><div class="dot-ball ${animate ? 'ghost' : ''}" id="newDotBall"></div></div>`;
+            }
+          }
+          if (i < info.finalDigits.length) {
+            const isPad = info.padSet.has(i);
+            html += `<div class="digit-tile ${isPad ? 'is-pad' : ''}">${info.finalDigits[i]}</div>`;
+          }
+        }
+        container.innerHTML = html;
+
+        if (animate) {
+          shiftTimer = setTimeout(() => {
+            const oldB = $('oldDotBall');
+            const newB = $('newDotBall');
+            if (oldB) oldB.classList.add('ghost');
+            if (newB) newB.classList.remove('ghost');
+          }, 380);
+        }
+
+        const opSym = isMul ? '\\times' : '\\div';
+        renderTex($('shiftEquation'), `${info.original} ${opSym} ${factor.toLocaleString('en-US')} = \\mathbf{${info.result}}`, true);
+        $('shiftExplain').textContent = info.padSet.size > 0
+          ? `ช่องสีเหลืองคือเลข 0 ที่เติมเพิ่มอัตโนมัติ เพื่อให้เลื่อนจุดได้ครบ ${state.shiftPow} ตำแหน่ง`
+          : `เลื่อนจุดทศนิยม${isMul ? 'ไปทางขวา' : 'ไปทางซ้าย'} ${state.shiftPow} ตำแหน่ง ค่าที่ได้คือ ${info.result}`;
+      }
+
+      $('shiftInput').addEventListener('input', () => updateShifter(false));
+      document.querySelectorAll('.op-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.shiftOp = btn.dataset.op;
+          state.shiftPow = Number(btn.dataset.pow);
+          document.querySelectorAll('.op-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          updateShifter(true);
+        });
+      });
+      document.querySelectorAll('.shift-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('shiftInput').value = btn.dataset.val;
+          updateShifter(true);
+        });
+      });
+      $('btnReplayShift').addEventListener('click', () => updateShifter(true));
+      $('btnRandomShift').addEventListener('click', () => {
+        const samples = ['0.75', '3.4', '12.56', '0.09', '8.25', '45.6', '2.135', '9.8'];
+        $('shiftInput').value = samples[Math.floor(Math.random() * samples.length)];
+        const ops = [
+          ['mul', 1], ['mul', 2], ['mul', 3],
+          ['div', 1], ['div', 2], ['div', 3]
+        ];
+        const pick = ops[Math.floor(Math.random() * ops.length)];
+        state.shiftOp = pick[0];
+        state.shiftPow = pick[1];
+        document.querySelectorAll('.op-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.op === pick[0] && Number(b.dataset.pow) === pick[1]);
+        });
+        updateShifter(true);
+        addXP(5, false);
+        showToast('สุ่มโจทย์เลื่อนจุดใหม่แล้ว! +5 XP');
+      });
+
+      /* ---------- STEP 2B: Metric Unit Converter ---------- */
+      const unitData = {
+        length: {
+          pairs: [
+            { label: 'ม. → ซม.', from: 'เมตร (ม.)', to: 'เซนติเมตร (ซม.)', factor: 100, op: 'mul', examples: [1.45, 2.3, 0.75] },
+            { label: 'ซม. → ม.', from: 'เซนติเมตร (ซม.)', to: 'เมตร (ม.)', factor: 100, op: 'div', examples: [145, 320, 85] },
+            { label: 'กม. → ม.', from: 'กิโลเมตร (กม.)', to: 'เมตร (ม.)', factor: 1000, op: 'mul', examples: [2.5, 0.85, 5.25] },
+            { label: 'ม. → กม.', from: 'เมตร (ม.)', to: 'กิโลเมตร (กม.)', factor: 1000, op: 'div', examples: [1500, 750, 3200] },
+            { label: 'ซม. → มม.', from: 'เซนติเมตร (ซม.)', to: 'มิลลิเมตร (มม.)', factor: 10, op: 'mul', examples: [3.6, 12.4, 0.8] }
+          ]
+        },
+        weight: {
+          pairs: [
+            { label: 'กก. → ก.', from: 'กิโลกรัม (กก.)', to: 'กรัม (ก.)', factor: 1000, op: 'mul', examples: [2.35, 0.5, 1.75] },
+            { label: 'ก. → กก.', from: 'กรัม (ก.)', to: 'กิโลกรัม (กก.)', factor: 1000, op: 'div', examples: [450, 2500, 1200] },
+            { label: 'ตัน → กก.', from: 'ตัน', to: 'กิโลกรัม (กก.)', factor: 1000, op: 'mul', examples: [1.5, 3.25, 0.8] },
+            { label: 'กก. → ตัน', from: 'กิโลกรัม (กก.)', to: 'ตัน', factor: 1000, op: 'div', examples: [1800, 500, 3450] }
+          ]
+        },
+        volume: {
+          pairs: [
+            { label: 'ล. → มล.', from: 'ลิตร (ล.)', to: 'มิลลิลิตร (มล.)', factor: 1000, op: 'mul', examples: [1.5, 0.35, 2.25] },
+            { label: 'มล. → ล.', from: 'มิลลิลิตร (มล.)', to: 'ลิตร (ล.)', factor: 1000, op: 'div', examples: [500, 1250, 750] }
+          ]
+        }
+      };
+
+      function renderUnitPairs() {
+        const cat = unitData[state.unitCat];
+        if (state.unitPairIdx >= cat.pairs.length) state.unitPairIdx = 0;
+        const pair = cat.pairs[state.unitPairIdx];
+        $('unitPairChips').innerHTML = '<span class="chip-label">คู่หน่วย:</span>' + cat.pairs.map((p, idx) =>
+          `<button type="button" class="chip unit-pair-btn ${idx === state.unitPairIdx ? 'btn-active' : ''}" data-idx="${idx}">${p.label}</button>`
+        ).join('');
+        $('unitExampleChips').innerHTML = pair.examples.map((ex) =>
+          `<button type="button" class="chip unit-ex-btn" data-val="${ex}">${ex}</button>`
+        ).join('');
+
+        document.querySelectorAll('.unit-pair-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.unitPairIdx = Number(btn.dataset.idx);
+            const nextPair = unitData[state.unitCat].pairs[state.unitPairIdx];
+            $('unitValInput').value = nextPair.examples[0];
+            renderUnitPairs();
+            updateUnitConverter();
+          });
+        });
+        document.querySelectorAll('.unit-ex-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('unitValInput').value = btn.dataset.val;
+            updateUnitConverter();
+          });
+        });
+      }
+
+      function updateUnitConverter() {
+        const pair = unitData[state.unitCat].pairs[state.unitPairIdx] || unitData[state.unitCat].pairs[0];
+        let val = parseFloat($('unitValInput').value);
+        if (isNaN(val) || val < 0) val = 0;
+        const res = pair.op === 'mul' ? val * pair.factor : val / pair.factor;
+        const resClean = cleanDecimalString(res.toFixed(4));
+        const valClean = cleanDecimalString(val.toFixed(4));
+
+        $('unitFromLabel').textContent = pair.from;
+        $('unitLeftVal').textContent = valClean;
+        $('unitLeftName').textContent = pair.from;
+        $('unitRightVal').textContent = resClean;
+        $('unitRightName').textContent = pair.to;
+        $('unitMidRule').textContent = `${pair.op === 'mul' ? '×' : '÷'} ${pair.factor.toLocaleString('en-US')} →`;
+
+        const sym = pair.op === 'mul' ? '\\times' : '\\div';
+        const stepCount = pair.factor === 10 ? 1 : pair.factor === 100 ? 2 : 3;
+        $('unitSteps').innerHTML = `
+          <div style="font-weight:700;color:var(--indigo);margin-bottom:0.25rem;">
+            ${pair.op === 'mul' ? `หน่วยใหญ่ → หน่วยเล็ก ให้คูณด้วย ${pair.factor.toLocaleString('en-US')} (เลื่อนจุดขวา ${stepCount} ตำแหน่ง)` : `หน่วยเล็ก → หน่วยใหญ่ ให้หารด้วย ${pair.factor.toLocaleString('en-US')} (เลื่อนจุดซ้าย ${stepCount} ตำแหน่ง)`}
+          </div>
+          <div class="math-display" id="unitTexLine"></div>
+        `;
+        renderTex($('unitTexLine'), `${valClean} ${sym} ${pair.factor.toLocaleString('en-US')} = ${resClean}`, true);
+      }
+
+      document.querySelectorAll('.unit-cat').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.unitCat = btn.dataset.cat;
+          state.unitPairIdx = 0;
+          document.querySelectorAll('.unit-cat').forEach((b) => b.classList.toggle('active', b === btn));
+          $('unitValInput').value = unitData[state.unitCat].pairs[0].examples[0];
+          renderUnitPairs();
+          updateUnitConverter();
+        });
+      });
+      $('unitValInput').addEventListener('input', updateUnitConverter);
+
+      /* ---------- STEP 3: 5-Question Explorer Quest ---------- */
+      const questionBank = {
+        q1: [
+          {
+            tag: 'ข้อ 1/5 · เศษส่วน ↔ ทศนิยม',
+            q: 'เขียน $\\dfrac{3}{4}$ ให้อยู่ในรูปทศนิยมได้เท่าไร?',
+            choices: ['$0.34$', '$0.75$', '$0.25$', '$0.8$'],
+            ans: 1,
+            explain: 'ทำตัวส่วน $4$ ให้เป็น $100$ โดยคูณด้วย $25$ ทั้งบนและล่าง: $$\\frac{3}{4} = \\frac{3 \\times 25}{4 \\times 25} = \\frac{75}{100} = 0.75$$'
+          },
+          {
+            tag: 'ข้อ 1/5 · เศษส่วน ↔ ทศนิยม',
+            q: 'เขียน $\\dfrac{7}{8}$ ให้อยู่ในรูปทศนิยมได้เท่าไร?',
+            choices: ['$0.78$', '$0.625$', '$0.875$', '$0.85$'],
+            ans: 2,
+            explain: 'ทำตัวส่วน $8$ ให้เป็น $1,000$ โดยคูณด้วย $125$: $$\\frac{7}{8} = \\frac{7 \\times 125}{8 \\times 125} = \\frac{875}{1,000} = 0.875$$'
+          },
+          {
+            tag: 'ข้อ 1/5 · เศษส่วน ↔ ทศนิยม',
+            q: 'เขียน $\\dfrac{9}{20}$ ให้อยู่ในรูปทศนิยมได้เท่าไร?',
+            choices: ['$0.45$', '$0.92$', '$0.18$', '$0.045$'],
+            ans: 0,
+            explain: 'ทำตัวส่วน $20$ ให้เป็น $100$ โดยคูณด้วย $5$: $$\\frac{9}{20} = \\frac{9 \\times 5}{20 \\times 5} = \\frac{45}{100} = 0.45$$'
+          }
+        ],
+        q2: [
+          {
+            tag: 'ข้อ 2/5 · ค่าประมาณทศนิยม',
+            q: 'ค่าประมาณเป็นทศนิยม 1 ตำแหน่งของ $6.38$ คือข้อใด?',
+            choices: ['$6.3$', '$6.4$', '$6.0$', '$7.0$'],
+            ans: 1,
+            explain: 'ดูเลขโดดในหลักส่วนร้อยคือ $8$ ซึ่ง $8 \\ge 5$ จึงปัดขึ้น: $$6.38 \\approx 6.4$$'
+          },
+          {
+            tag: 'ข้อ 2/5 · ค่าประมาณทศนิยม',
+            q: 'ค่าประมาณเป็นทศนิยม 2 ตำแหน่งของ $4.723$ คือข้อใด?',
+            choices: ['$4.70$', '$4.73$', '$4.72$', '$4.80$'],
+            ans: 2,
+            explain: 'ดูเลขโดดในหลักส่วนพันคือ $3$ ซึ่ง $3 < 5$ จึงปัดลง: $$4.723 \\approx 4.72$$'
+          },
+          {
+            tag: 'ข้อ 2/5 · ค่าประมาณทศนิยม',
+            q: 'ค่าประมาณเป็นจำนวนเต็มของ $12.54$ คือข้อใด?',
+            choices: ['$12$', '$12.5$', '$13$', '$14$'],
+            ans: 2,
+            explain: 'ดูเลขโดดในหลักส่วนสิบคือ $5$ ซึ่ง $5 \\ge 5$ จึงปัดขึ้น: $$12.54 \\approx 13$$'
+          }
+        ],
+        q3: [
+          {
+            tag: 'ข้อ 3/5 · เลื่อนจุด (×/÷ 10, 100, 1,000)',
+            q: 'ผลคูณของ $3.45 \\times 100$ เท่ากับข้อใด?',
+            choices: ['$34.5$', '$345$', '$3,450$', '$0.0345$'],
+            ans: 1,
+            explain: 'คูณด้วย $100$ เลื่อนจุดทศนิยมไปทางขวา $2$ ตำแหน่ง: $$3.45 \\times 100 = 345$$'
+          },
+          {
+            tag: 'ข้อ 3/5 · เลื่อนจุด (×/÷ 10, 100, 1,000)',
+            q: 'ผลหารของ $18.6 \\div 100$ เท่ากับข้อใด?',
+            choices: ['$1.86$', '$0.186$', '$1,860$', '$0.0186$'],
+            ans: 1,
+            explain: 'หารด้วย $100$ เลื่อนจุดทศนิยมไปทางซ้าย $2$ ตำแหน่ง: $$18.6 \\div 100 = 0.186$$'
+          },
+          {
+            tag: 'ข้อ 3/5 · เลื่อนจุด (×/÷ 10, 100, 1,000)',
+            q: 'ผลคูณของ $0.82 \\times 1,000$ เท่ากับข้อใด?',
+            choices: ['$8.2$', '$82$', '$820$', '$8,200$'],
+            ans: 2,
+            explain: 'คูณด้วย $1,000$ เลื่อนจุดทศนิยมไปทางขวา $3$ ตำแหน่ง (เติม $0$ ต่อท้าย 1 ตัว): $$0.82 \\times 1,000 = 820$$'
+          }
+        ],
+        q4: [
+          {
+            tag: 'ข้อ 4/5 · ทศนิยม ×/÷ จำนวนนับ',
+            q: 'หาผลคูณ: $2.35 \\times 4$ เท่ากับเท่าไร?',
+            choices: ['$8.4$', '$9.4$', '$9.2$', '$10.4$'],
+            ans: 1,
+            explain: 'คูณเหมือนจำนวนนับ $235 \\times 4 = 940$ แล้วใส่ทศนิยม 2 ตำแหน่ง: $$2.35 \\times 4 = 9.40 = 9.4$$'
+          },
+          {
+            tag: 'ข้อ 4/5 · ทศนิยม ×/÷ จำนวนนับ',
+            q: 'หาผลหาร: $6.48 \\div 4$ เท่ากับเท่าไร?',
+            choices: ['$1.62$', '$1.42$', '$1.52$', '$2.12$'],
+            ans: 0,
+            explain: 'ตั้งหารทีละหลัก: $6 \\div 4 = 1$ เศษ $2$ ดึง $4$ ได้ $24 \\div 4 = 6$ และ $8 \\div 4 = 2$ ดังนั้น $$6.48 \\div 4 = 1.62$$'
+          },
+          {
+            tag: 'ข้อ 4/5 · ทศนิยม ×/÷ จำนวนนับ',
+            q: 'หาผลคูณ: $1.25 \\times 6$ เท่ากับเท่าไร?',
+            choices: ['$6.5$', '$7.25$', '$7.5$', '$8.5$'],
+            ans: 2,
+            explain: 'คูณเหมือนจำนวนนับ $125 \\times 6 = 750$ แล้วใส่ทศนิยม 2 ตำแหน่ง: $$1.25 \\times 6 = 7.50 = 7.5$$'
+          }
+        ],
+        q5: [
+          {
+            tag: 'ข้อ 5/5 · โจทย์ปัญหาหน่วยวัด',
+            q: 'ขวดน้ำใบหนึ่งมีความจุ $1.75$ ลิตร คิดเป็นกี่มิลลิลิตร?',
+            choices: ['$175$ มล.', '$1,750$ มล.', '$17,500$ มล.', '$17.5$ มล.'],
+            ans: 1,
+            explain: 'เนื่องจาก $1$ ลิตร $= 1,000$ มิลลิลิตร จึงนำมาคูณ $1,000$: $$1.75 \\times 1,000 = 1,750\\text{ มล.}$$'
+          },
+          {
+            tag: 'ข้อ 5/5 · โจทย์ปัญหาหน่วยวัด',
+            q: 'ต้นกล้าวิ่งระยะทาง $2,450$ เมตร คิดเป็นกี่กิโลเมตร?',
+            choices: ['$24.5$ กม.', '$2.45$ กม.', '$0.245$ กม.', '$245$ กม.'],
+            ans: 1,
+            explain: 'เนื่องจาก $1,000$ เมตร $= 1$ กิโลเมตร จึงนำมาหาร $1,000$: $$2,450 \\div 1,000 = 2.45\\text{ กม.}$$'
+          },
+          {
+            tag: 'ข้อ 5/5 · โจทย์ปัญหาหน่วยวัด',
+            q: 'แตงโมหนัก $2.3$ กิโลกรัม มะม่วงหนัก $850$ กรัม ผลไม้ทั้งสองหนักรวมกันกี่กิโลกรัม?',
+            choices: ['$3.15$ กก.', '$3.05$ กก.', '$10.8$ กก.', '$2.85$ กก.'],
+            ans: 0,
+            explain: 'แปลง $850$ กรัม เป็นกิโลกรัมได้ $850 \\div 1,000 = 0.85$ กก. แล้วนำมารวมกัน: $$2.3 + 0.85 = 3.15\\text{ กก.}$$'
+          }
+        ]
+      };
+
+      function buildQuizSet() {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        state.quizSet = [pick(questionBank.q1), pick(questionBank.q2), pick(questionBank.q3), pick(questionBank.q4), pick(questionBank.q5)];
+        state.quizIdx = 0;
+        state.quizAnswers = new Array(5).fill(null);
+      }
+
+      function renderQuizDots() {
+        $('quizDots').innerHTML = state.quizSet.map((_, idx) => {
+          const a = state.quizAnswers[idx];
+          let cls = 'q-dot';
+          if (idx === state.quizIdx && $('quizSummary').style.display === 'none') cls += ' current';
+          else if (a !== null) cls += a === state.quizSet[idx].ans ? ' correct' : ' wrong';
+          return `<button type="button" class="${cls}" data-q="${idx}" aria-label="ข้อที่ ${idx + 1}">${idx + 1}</button>`;
+        }).join('');
+        document.querySelectorAll('.q-dot').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if ($('quizSummary').style.display !== 'none') return;
+            state.quizIdx = Number(btn.dataset.q);
+            renderQuiz();
+          });
+        });
+      }
+
+      function renderQuiz() {
+        if (!state.quizSet.length) buildQuizSet();
+        const allDone = state.quizAnswers.every((a) => a !== null);
+        if (allDone && state.quizIdx >= 5) {
+          showQuizSummary();
+          return;
+        }
+        $('quizBody').style.display = 'block';
+        $('quizSummary').style.display = 'none';
+        const q = state.quizSet[state.quizIdx];
+        const answered = state.quizAnswers[state.quizIdx];
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+
+        $('quizTag').textContent = q.tag;
+        $('quizQuestion').innerHTML = q.q;
+        $('quizChoices').innerHTML = q.choices.map((ch, idx) => {
+          let cls = 'choice-btn';
+          if (answered !== null) {
+            if (idx === q.ans) cls += ' is-correct';
+            else if (idx === answered) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" data-choice="${idx}" ${answered !== null ? 'disabled' : ''}>
+            <span class="choice-letter">${letters[idx]}</span>
+            <span>${ch}</span>
+          </button>`;
+        }).join('');
+
+        renderAutoMath($('quizQuestion'));
+        renderAutoMath($('quizChoices'));
+
+        const fb = $('quizFeedback');
+        if (answered !== null) {
+          const ok = answered === q.ans;
+          fb.className = 'quiz-feedback show ' + (ok ? 'ok' : 'bad');
+          fb.innerHTML = `<div style="font-weight:700;font-size:1.02rem;margin-bottom:0.35rem;">${ok ? '🎉 ยอดเยี่ยม! ตอบถูกต้อง' : '💡 ยังไม่ถูก ลองดูวิธีคิดกันนะ'}</div><div>${q.explain}</div>`;
+          renderAutoMath(fb);
+          $('btnNextQ').style.display = 'inline-flex';
+          $('btnNextQ').textContent = state.quizIdx === 4 ? 'ดูสรุปคะแนน 🏁' : 'ข้อถัดไป →';
+          $('quizHint').textContent = ok ? 'เก่งมาก! กดไปข้อถัดไปได้เลย' : 'เข้าใจแล้วลุยข้อต่อไปกัน';
+        } else {
+          fb.className = 'quiz-feedback';
+          fb.innerHTML = '';
+          $('btnNextQ').style.display = 'none';
+          $('quizHint').textContent = 'เลือกคำตอบที่ถูกต้องเพื่อรับ +20 XP';
+        }
+
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => answerQuiz(Number(btn.dataset.choice)));
+        });
+        renderQuizDots();
+      }
+
+      function answerQuiz(idx) {
+        if (state.quizAnswers[state.quizIdx] !== null) return;
+        const q = state.quizSet[state.quizIdx];
+        state.quizAnswers[state.quizIdx] = idx;
+        const ok = idx === q.ans;
+        playChime(ok);
+        if (ok) {
+          const bonus = state.streak > 0 ? 5 : 0;
+          addXP(20 + bonus, true);
+          showToast(`ถูกต้อง! +${20 + bonus} XP`);
+        } else {
+          state.streak = 0;
+          updateHUD(false);
+          showToast('ลองดูเฉลยวิธีคิดนะ');
+        }
+        renderQuiz();
+      }
+
+      function showQuizSummary() {
+        const score = state.quizAnswers.reduce((sum, a, i) => sum + (a === state.quizSet[i].ans ? 1 : 0), 0);
+        const stars = score === 5 ? '⭐⭐⭐' : score >= 3 ? '⭐⭐' : '⭐';
+        $('quizBody').style.display = 'none';
+        $('quizSummary').style.display = 'block';
+        $('quizSummary').innerHTML = `
+          <div class="summary-card">
+            <div style="font-size:2.2rem;">${stars}</div>
+            <h3 style="margin:0.35rem 0 0;font-size:1.35rem;">สรุปภารกิจบทที่ 2: ทศนิยม</h3>
+            <div class="summary-score">${score} / 5</div>
+            <p style="margin:0.25rem 0 1.25rem;color:var(--text-muted);font-weight:600;">
+              ${score === 5 ? 'สุดยอดนักสำรวจทศนิยม! ตอบถูกครบทุกข้อ' : score >= 3 ? 'ทำได้ดีมาก! ฝึกอีกนิดก็เต็ม 5 แน่นอน' : 'เริ่มต้นได้ดี ลองกลับไปทบทวนแล้วมาลุยใหม่กัน'}
+            </p>
+            <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnRetryQuest">🔄 ทำภารกิจชุดใหม่</button>
+              <button type="button" class="btn" id="btnReviewStep1">📚 ทบทวนขั้นที่ 1</button>
+            </div>
+          </div>
+        `;
+        $('btnRetryQuest').addEventListener('click', () => {
+          buildQuizSet();
+          renderQuiz();
+        });
+        $('btnReviewStep1').addEventListener('click', () => goStep(1));
+        renderQuizDots();
+      }
+
+      $('btnNextQ').addEventListener('click', () => {
+        if (state.quizIdx < 4) {
+          state.quizIdx += 1;
+          renderQuiz();
+        } else {
+          state.quizIdx = 5;
+          showQuizSummary();
+        }
+      });
+
+      $('btnNewQuest').addEventListener('click', () => {
+        buildQuizSet();
+        renderQuiz();
+        showToast('สุ่มโจทย์ภารกิจชุดใหม่ 5 ข้อแล้ว!');
+      });
+
+      /* ---------- Keyboard Shortcuts (Space / R) ---------- */
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          const nextStep = state.step < 3 ? state.step + 1 : 1;
+          goStep(nextStep);
+          showToast(`สลับไปยังขั้นที่ ${nextStep}`);
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            $('fracNum').value = '3';
+            $('fracDen').value = '4';
+            $('decToFracInput').value = '0.75';
+            $('roundInput').value = '3.47';
+            updateF2D();
+            updateD2F();
+            updateRounding();
+            showToast('รีเซ็ตขั้นที่ 1 แล้ว');
+          } else if (state.step === 2) {
+            $('shiftInput').value = '4.25';
+            state.shiftOp = 'mul';
+            state.shiftPow = 2;
+            document.querySelectorAll('.op-btn').forEach((b) => b.classList.toggle('active', b.dataset.op === 'mul' && b.dataset.pow === '2'));
+            updateShifter(true);
+            state.unitCat = 'length';
+            state.unitPairIdx = 0;
+            $('unitValInput').value = '1.45';
+            document.querySelectorAll('.unit-cat').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'length'));
+            renderUnitPairs();
+            updateUnitConverter();
+            showToast('รีเซ็ตขั้นที่ 2 แล้ว');
+          } else {
+            buildQuizSet();
+            renderQuiz();
+            showToast('เริ่มภารกิจใหม่แล้ว');
+          }
+        }
+      });
+
+      /* ---------- Init ---------- */
+      applyTheme(state.theme);
+      updateHUD(false);
+      updateF2D();
+      updateD2F();
+      updateRounding();
+      updateShifter(false);
+      renderUnitPairs();
+      updateUnitConverter();
+      buildQuizSet();
+
+      // Re-render KaTeX once deferred script finishes loading
+      window.addEventListener('load', () => {
+        updateF2D();
+        updateD2F();
+        updateRounding();
+        updateShifter(false);
+        updateUnitConverter();
+        if (state.step === 3) renderQuiz();
+      });
+    })();
+  </script>
+</body>
+</html>

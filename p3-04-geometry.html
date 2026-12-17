@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>ป.3 บทที่ 4: รูปเรขาคณิต | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --bg-dots: #F2E8D5;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF7E8;
+      --surface-muted: #F7F3EA;
+      --text: #2D2A32;
+      --text-soft: #665E70;
+      --border: #EFE4CE;
+      --primary: #FF7A90;
+      --primary-dark: #E85B74;
+      --primary-soft: #FFE8EC;
+      --sky: #4DA8DA;
+      --sky-soft: #E5F4FC;
+      --mint: #38B894;
+      --mint-soft: #E2F8F1;
+      --sunny: #FFB830;
+      --sunny-soft: #FFF4D4;
+      --lavender: #8E7CFA;
+      --lavender-soft: #EFEBFF;
+      --coral: #FF6B6B;
+      --coral-soft: #FFE7E7;
+      --axis-color: #E84A7F;
+      --axis-fake: #E07A22;
+      --shadow-sm: 0 4px 12px rgba(74, 58, 36, 0.06);
+      --shadow-md: 0 10px 28px rgba(74, 58, 36, 0.09);
+      --shadow-btn: 0 4px 0 rgba(74, 58, 36, 0.12);
+      --radius: 1.5rem;
+      --radius-pill: 999px;
+      --base-font: 17px;
+      --toolbar-bg: rgba(255, 253, 247, 0.92);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1F1D2B;
+      --bg-dots: #2D2A3D;
+      --surface: #2B283C;
+      --surface-soft: #353149;
+      --surface-muted: #242133;
+      --text: #F8F4FF;
+      --text-soft: #C7BFE0;
+      --border: #433E5B;
+      --primary: #FF8FA3;
+      --primary-dark: #FF6E88;
+      --primary-soft: #4A2C3B;
+      --sky: #6AC1F0;
+      --sky-soft: #223B4F;
+      --mint: #52D1AC;
+      --mint-soft: #1F423B;
+      --sunny: #FFD060;
+      --sunny-soft: #4A3B1E;
+      --lavender: #A798FF;
+      --lavender-soft: #352F58;
+      --coral: #FF8484;
+      --coral-soft: #4B2A30;
+      --axis-color: #FF7DA8;
+      --axis-fake: #FFB259;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-btn: 0 4px 0 rgba(0, 0, 0, 0.35);
+      --toolbar-bg: rgba(31, 29, 43, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+
+    html.font-lg {
+      font-size: 20px;
+    }
+
+    html.font-xl {
+      font-size: 22px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dots) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.55rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--sunny-soft);
+      border: 2px solid var(--sunny);
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 46px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-sky {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: var(--text);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      border-color: #279A79;
+      color: #FFFFFF;
+    }
+
+    .btn-sunny {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      color: var(--text);
+    }
+
+    .btn-lavender {
+      background: var(--lavender-soft);
+      border-color: var(--lavender);
+      color: var(--text);
+    }
+
+    .btn-coral {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--text);
+    }
+
+    .btn.is-active {
+      background: var(--lavender);
+      border-color: #6B57EA;
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    /* Main Container */
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 2.8rem;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--sunny-soft) 50%, var(--sky-soft) 100%);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0.3rem 0 0;
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-emojis {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      display: flex;
+      gap: 0.4rem;
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* 3-Step Teaching Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 58px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius);
+      border: 3px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+      text-align: center;
+    }
+
+    .step-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+    }
+
+    .step-tab.active {
+      background: var(--lavender);
+      border-color: #6B57EA;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(142, 124, 250, 0.32);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sunny);
+      color: #2D2A32;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: #FFFFFF;
+      color: #6B57EA;
+    }
+
+    /* Section Panels */
+    .step-panel {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .shortcut-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.4rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Step 1: Symmetry Explorer */
+    .shape-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .shape-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 46px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .shape-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .shape-chip.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(255, 122, 144, 0.35);
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 0.85fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .stage-box {
+      position: relative;
+      background: var(--surface-soft);
+      border: 3px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .stage-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .fold-status-badge {
+      margin-top: 0.65rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      text-align: center;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .fold-status-badge.ok {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .fold-status-badge.no {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stat-banner {
+      background: var(--sky-soft);
+      border: 2.5px solid var(--sky);
+      border-radius: 1.2rem;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tip-box {
+      background: var(--sunny-soft);
+      border: 2px solid var(--sunny);
+      border-radius: 1.15rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    .axis-controls-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .axis-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Step 2: Dot-Grid Symmetry Studio */
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .palette-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .swatch-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+      box-shadow: 0 0 0 3px var(--sunny);
+    }
+
+    .studio-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.2fr) minmax(240px, 0.8fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .grid-wrap {
+      position: relative;
+      background: var(--surface-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mirror-grid-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 10 / 8;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      height: 100%;
+      gap: 4px;
+      background: var(--border);
+      padding: 5px;
+      border-radius: 1rem;
+      position: relative;
+    }
+
+    .grid-axis-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 50%;
+      width: 0;
+      border-left: 4px dashed var(--axis-color);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .grid-axis-tag {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--axis-color);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .grid-cell {
+      border-radius: 0.45rem;
+      background: var(--surface);
+      border: 1.5px solid rgba(120, 100, 80, 0.14);
+      position: relative;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .grid-cell::after {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(120, 100, 80, 0.22);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .grid-cell.filled::after {
+      display: none;
+    }
+
+    .grid-cell.left-side {
+      cursor: pointer;
+    }
+
+    .grid-cell.left-side:hover {
+      border-color: var(--primary);
+      transform: scale(0.95);
+    }
+
+    .grid-cell.right-side {
+      background: var(--surface-muted);
+      cursor: default;
+    }
+
+    .grid-cell.right-side.filled {
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .grid-half-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      max-width: 440px;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-soft);
+    }
+
+    .grid-fold-overlay {
+      position: absolute;
+      inset: 5px;
+      width: calc(50% - 5px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 4px;
+      transform-origin: right center;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      border-radius: 0.75rem 0 0 0.75rem;
+    }
+
+    .grid-fold-overlay.folding {
+      opacity: 0.9;
+      transition: transform 0.75s cubic-bezier(0.35, 0.05, 0.25, 1), opacity 0.2s ease;
+      transform: scaleX(-1);
+    }
+
+    .grid-fold-cell {
+      border-radius: 0.45rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 16px;
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--sunny), var(--mint));
+      border-radius: var(--radius-pill);
+      width: 20%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .quiz-q-title {
+      margin: 0 0 0.8rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .quiz-visual-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0.6rem 0 1rem;
+    }
+
+    .quiz-visual-box {
+      background: var(--surface);
+      border: 2.5px dashed var(--border);
+      border-radius: 1.25rem;
+      padding: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 210px;
+      height: 210px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .quiz-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 62px;
+      padding: 0.75rem 1rem;
+      border-radius: 1.2rem;
+      border: 3px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .quiz-opt-svg {
+      width: 110px;
+      height: 110px;
+      display: block;
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 1.2rem;
+      border: 2.5px solid var(--border);
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+
+    .quiz-feedback.no {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      background: linear-gradient(135deg, var(--sunny-soft), var(--primary-soft), var(--mint-soft));
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .stars-display {
+      font-size: 2.5rem;
+      letter-spacing: 0.2rem;
+      margin: 0.5rem 0;
+    }
+
+    /* Footer nav inside card */
+    .step-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    /* Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      touch-action: none;
+      pointer-events: none;
+      cursor: crosshair;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      box-shadow: var(--shadow-md);
+      max-width: calc(100vw - 1.5rem);
+    }
+
+    .pen-bar.active {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .pen-color.active {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .explorer-grid,
+      .studio-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .toolbar-inner {
+        justify-content: center;
+      }
+      .btn {
+        padding: 0.45rem 0.78rem;
+        font-size: 0.85rem;
+      }
+      .card {
+        padding: 0.95rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p3">‹ กลับคลังสื่อ</a>
+    <span>ป.3 · บท 4</span>
+    <a href="missions.html?activity=304">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+
+        <span class="brand-badge">🎨 KRU DO MATH</span>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-sm" id="fontBtn" aria-label="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" aria-label="สลับโหมดมืดหรือสว่าง">🌙 โหมดมืด</button>
+        <button type="button" class="btn btn-sm btn-sky" id="penBtn" aria-label="เปิดหรือปิดปากกาเขียนกระดาน">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="fsBtn" aria-label="เปิดหรือปิดเต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Hero -->
+    <section class="hero-card">
+      <div>
+        <div class="hero-tag">📘 คณิตศาสตร์ ป.3 เล่ม 1 • สสวท. พ.ศ. 2560</div>
+        <h1 class="hero-title">บทที่ 4: รูปเรขาคณิต &amp; แกนสมมาตร</h1>
+        <p class="hero-sub">มาเรียนรู้เรื่องรูปที่มีแกนสมมาตร ลองพับกระดาษ วาดภาพสะท้อนบนตารางจุด และทำภารกิจสนุกๆ กันเลย!</p>
+      </div>
+      <div class="hero-emojis" aria-hidden="true">
+        <span>🦋</span><span>🔷</span><span>🎨</span><span>⭐</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow Navigation -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span>🦋 รูปที่มีแกนสมมาตร</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2">
+        <span class="step-num">2</span>
+        <span>🎨 วาดบนตารางจุด</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3">
+        <span class="step-num">3</span>
+        <span>⭐ ทดสอบความเข้าใจ</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Interactive Symmetry Explorer -->
+    <section id="step1" class="step-panel active" aria-labelledby="step1Title">
+      <div class="card">
+        <div class="section-head">
+          <h2 id="step1Title" class="section-title">🦋 ขั้นที่ 1: สำรวจรูปที่มีแกนสมมาตร</h2>
+          <span class="shortcut-pill"><kbd>Space</kbd> พับกระดาษ &nbsp;•&nbsp; <kbd>R</kbd> รีเซ็ต</span>
+        </div>
+
+        <div class="shape-gallery" id="shapeGallery" role="tablist" aria-label="เลือกรูปเรขาคณิต"></div>
+
+        <div class="explorer-grid">
+          <div class="stage-box">
+            <svg id="explorerSvg" class="stage-svg" viewBox="0 0 320 320" role="img" aria-label="ภาพรูปเรขาคณิตและแกนสมมาตร"></svg>
+            <div id="foldStatusBadge" class="fold-status-badge">👆 กดปุ่ม "พับกระดาษดูเลย!" เพื่อเช็กว่าสองข้างทับกันสนิทไหม</div>
+          </div>
+
+          <div class="info-panel">
+            <div class="stat-banner">
+              <div>
+                <div class="stat-label">รูปที่เลือก</div>
+                <div id="shapeNameDisplay" class="stat-value">❤️ หัวใจ</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="stat-label">จำนวนแกนสมมาตร</div>
+                <div id="axesCountDisplay" class="stat-value">1 แกน</div>
+              </div>
+            </div>
+
+            <div class="tip-box" id="shapeTipBox"></div>
+
+            <div>
+              <div class="axis-controls-label">แตะเพื่อเลือกแสดงเส้นประแกนสมมาตรทีละเส้น</div>
+              <div class="axis-btn-row" id="axisButtons"></div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="foldBtn">📄 พับกระดาษดูเลย!</button>
+              <button type="button" class="btn btn-mint" id="showAllAxesBtn">✨ แสดงทุกแกน</button>
+              <button type="button" class="btn btn-sunny" id="hideAxesBtn">🙈 ซ่อนแกน</button>
+            </div>
+
+            <div class="action-row" id="extraTestRow" style="display:none;">
+              <button type="button" class="btn btn-coral" id="fakeDiagBtn">🔍 ลองพับแนวทแยง (หลอกตา!)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <span style="color:var(--text-soft); font-size:0.9rem;">💡 จำง่ายๆ: พับตามรอยประแล้ว <strong>ทับกันสนิทพอดี</strong> = แกนสมมาตร!</span>
+          <button type="button" class="btn btn-lavender" data-goto-step="2">ไปขั้นที่ 2: วาดบนตารางจุด &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Dot-Grid Symmetry Studio -->
+    <section id="step2" class="step-panel" aria-labelledby="step2Title">
+      <div class="card">
+        <div class="section-head">
+          <h2 id="step2Title" class="section-title">🎨 ขั้นที่ 2: จำแนกและวาดบนตารางจุดสมมาตร</h2>
+          <span class="shortcut-pill"><kbd>Space</kbd> พับครึ่งตรวจดู &nbsp;•&nbsp; <kbd>R</kbd> ล้างตาราง</span>
+        </div>
+
+        <div class="studio-toolbar">
+          <div class="palette-row" id="colorPalette" aria-label="เลือกสีระบาย"></div>
+          <div class="action-row" style="margin-top:0;">
+            <button type="button" class="btn btn-sky" data-preset="butterfly">🦋 ผีเสื้อ</button>
+            <button type="button" class="btn btn-sunny" data-preset="house">🏠 บ้าน</button>
+            <button type="button" class="btn btn-mint" data-preset="tree">🌳 ต้นไม้</button>
+            <button type="button" class="btn btn-coral" id="clearGridBtn">🧹 ล้าง</button>
+          </div>
+        </div>
+
+        <div class="studio-layout">
+          <div class="grid-wrap">
+            <div class="mirror-grid-stage">
+              <div class="grid-axis-tag">แกนสมมาตร</div>
+              <div class="grid-axis-line"></div>
+              <div id="mirrorGrid" class="mirror-grid" role="grid" aria-label="ตารางจุดวาดภาพสมมาตร"></div>
+              <div id="gridFoldOverlay" class="grid-fold-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="grid-half-labels">
+              <span>👈 แตะหรือลากวาดฝั่งซ้าย</span>
+              <span>ฝั่งขวาสะท้อนอัตโนมัติ ✨</span>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <div class="stat-banner" style="background:var(--lavender-soft); border-color:var(--lavender);">
+              <div>
+                <div class="stat-label">จำนวนช่องที่ระบายทั้งหมด</div>
+                <div id="gridCountDisplay" class="stat-value">0 ช่อง</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="stat-label">ซ้าย / ขวา</div>
+                <div id="gridSplitDisplay" class="stat-value" style="font-size:1.25rem;">0 / 0</div>
+              </div>
+            </div>
+
+            <div class="tip-box">
+              <strong>วิธีเล่น:</strong> แตะหรือลากนิ้วลงบนช่อง <strong>ฝั่งซ้าย</strong> ของเส้นประ ระบบจะสร้างช่องสะท้อนที่ <strong>ระยะห่างเท่ากัน</strong> ทางฝั่งขวาให้อัตโนมัติ! ลองกดรูปตัวอย่างด้านบนแล้วพับครึ่งตรวจดูสิ 😊
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="gridFoldBtn">📄 พับครึ่งตรวจดู!</button>
+              <button type="button" class="btn btn-sunny" id="gridRandomBtn">🎲 สุ่มลายน่ารัก</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="btn" data-goto-step="1">&larr; กลับขั้นที่ 1</button>
+          <button type="button" class="btn btn-lavender" data-goto-step="3">ไปขั้นที่ 3: ทดสอบความเข้าใจ &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Quiz -->
+    <section id="step3" class="step-panel" aria-labelledby="step3Title">
+      <div class="card">
+        <div class="section-head">
+          <h2 id="step3Title" class="section-title">⭐ ขั้นที่ 3: ทดสอบความเข้าใจ (5 ข้อ)</h2>
+          <span class="shortcut-pill"><kbd>Space</kbd> ข้อถัดไป &nbsp;•&nbsp; <kbd>R</kbd> ทำใหม่</span>
+        </div>
+
+        <div id="quizBody">
+          <div class="quiz-progress">
+            <strong id="quizStepText">ข้อที่ 1 / 5</strong>
+            <div class="progress-track">
+              <div id="quizProgressFill" class="progress-fill"></div>
+            </div>
+            <strong id="quizScoreText">คะแนน: 0 ⭐</strong>
+          </div>
+
+          <div class="quiz-card">
+            <h3 id="quizQuestionText" class="quiz-q-title"></h3>
+            <div id="quizVisualWrap" class="quiz-visual-wrap" style="display:none;">
+              <div id="quizVisualBox" class="quiz-visual-box"></div>
+            </div>
+            <div id="quizOptions" class="quiz-options"></div>
+            <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+            <div class="action-row" style="margin-top:1rem; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="quizNextBtn" style="display:none;">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizSummary" class="quiz-summary" style="display:none;">
+          <h3 style="margin:0; font-size:1.5rem;">🎉 เก่งมากเลย! ทำครบ 5 ข้อแล้ว</h3>
+          <div id="summaryStars" class="stars-display"></div>
+          <p id="summaryScoreText" style="font-size:1.25rem; font-weight:800; margin:0.35rem 0;"></p>
+          <p id="summaryEncourageText" style="font-size:1rem; color:var(--text-soft); margin:0 0 1.1rem;"></p>
+          <button type="button" class="btn btn-primary" id="quizRestartBtn">🔄 ทำใหม่อีกครั้ง</button>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="btn" data-goto-step="2">&larr; กลับขั้นที่ 2</button>
+          <button type="button" class="btn btn-mint" data-goto-step="1">🏠 กลับไปสำรวจรูปอีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-safe Pen Overlay -->
+  <canvas id="penCanvas" aria-hidden="true"></canvas>
+  <div id="penBar" class="pen-bar" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <button type="button" class="pen-color active" data-pen-color="#E84A7F" style="background:#E84A7F;" aria-label="สีชมพู"></button>
+    <button type="button" class="pen-color" data-pen-color="#2D7DD2" style="background:#2D7DD2;" aria-label="สีฟ้า"></button>
+    <button type="button" class="pen-color" data-pen-color="#2A9D8F" style="background:#2A9D8F;" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-color" data-pen-color="#2D2A32" style="background:#2D2A32;" aria-label="สีดำ"></button>
+    <button type="button" class="btn btn-sm" id="penEraserBtn">🧽 ยางลบ</button>
+    <button type="button" class="btn btn-sm btn-coral" id="penClearBtn">🗑️ ล้างเส้น</button>
+    <button type="button" class="btn btn-sm btn-primary" id="penCloseBtn">✓ เสร็จสิ้น</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe storage helpers ----------
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v === null ? fallback : v;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore sandbox restrictions
+        }
+      }
+
+      // ---------- Toast ----------
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2000);
+      }
+
+      // ---------- KaTeX render helper ----------
+      function renderMath(target) {
+        if (window.renderMathInElement && target) {
+          try {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // ignore
+          }
+        }
+      }
+
+      // ---------- Classroom-First Toolbar ----------
+      var fontLevel = 0; // 0: normal, 1: lg, 2: xl
+      var fontBtn = document.getElementById('fontBtn');
+      fontBtn.addEventListener('click', function () {
+        fontLevel = (fontLevel + 1) % 3;
+        document.documentElement.classList.remove('font-lg', 'font-xl');
+        if (fontLevel === 1) {
+          document.documentElement.classList.add('font-lg');
+          fontBtn.textContent = 'A++';
+          showToast('ขยายตัวอักษร: ใหญ่');
+        } else if (fontLevel === 2) {
+          document.documentElement.classList.add('font-xl');
+          fontBtn.textContent = 'A-';
+          showToast('ขยายตัวอักษร: ใหญ่มาก');
+        } else {
+          fontBtn.textContent = 'A+';
+          showToast('ขนาดตัวอักษร: ปกติ');
+        }
+      });
+
+      var themeBtn = document.getElementById('themeBtn');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        safeSet('kdm_p3_geo_theme', t);
+      }
+      var savedTheme = safeGet('kdm_p3_geo_theme', 'light');
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      var fsBtn = document.getElementById('fsBtn');
+      fsBtn.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {
+              showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจอ');
+            });
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจอ');
+        }
+      });
+      document.addEventListener('fullscreenchange', function () {
+        fsBtn.textContent = document.fullscreenElement ? '↙ ออกเต็มจอ' : '⛶ เต็มจอ';
+      });
+
+      // ---------- Touch-safe Pen Overlay ----------
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penBar = document.getElementById('penBar');
+      var penBtn = document.getElementById('penBtn');
+      var penActive = false;
+      var penDrawing = false;
+      var penColor = '#E84A7F';
+      var penErasing = false;
+      var lastX = 0;
+      var lastY = 0;
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        penCanvas.width = Math.floor(w * dpr);
+        penCanvas.height = Math.floor(h * dpr);
+        penCanvas.style.width = w + 'px';
+        penCanvas.style.height = h + 'px';
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        penCanvas.classList.toggle('active', penActive);
+        penBar.classList.toggle('active', penActive);
+        penBtn.classList.toggle('is-active', penActive);
+        if (penActive) {
+          showToast('เปิดโหมดปากกาแล้ว เขียนบนจอได้เลย! ✏️');
+        }
+      }
+
+      penBtn.addEventListener('click', function () { togglePen(); });
+      document.getElementById('penCloseBtn').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('penClearBtn').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('ล้างเส้นปากกาแล้ว');
+      });
+
+      var penEraserBtn = document.getElementById('penEraserBtn');
+      penEraserBtn.addEventListener('click', function () {
+        penErasing = !penErasing;
+        penEraserBtn.classList.toggle('is-active', penErasing);
+      });
+
+      document.querySelectorAll('.pen-color').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          penColor = btn.getAttribute('data-pen-color');
+          penErasing = false;
+          penEraserBtn.classList.remove('is-active');
+          document.querySelectorAll('.pen-color').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      function getPenPoint(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        e.preventDefault();
+        penDrawing = true;
+        var pt = getPenPoint(e);
+        lastX = pt.x;
+        lastY = pt.y;
+        try { penCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !penDrawing) return;
+        e.preventDefault();
+        var pt = getPenPoint(e);
+        penCtx.save();
+        if (penErasing) {
+          penCtx.globalCompositeOperation = 'destination-out';
+          penCtx.lineWidth = 28;
+        } else {
+          penCtx.globalCompositeOperation = 'source-over';
+          penCtx.strokeStyle = penColor;
+          penCtx.lineWidth = 4.5;
+        }
+        penCtx.beginPath();
+        penCtx.moveTo(lastX, lastY);
+        penCtx.lineTo(pt.x, pt.y);
+        penCtx.stroke();
+        penCtx.restore();
+        lastX = pt.x;
+        lastY = pt.y;
+      });
+
+      function stopPenDrawing(e) {
+        penDrawing = false;
+        if (e && e.pointerId !== undefined) {
+          try { penCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+      penCanvas.addEventListener('pointerup', stopPenDrawing);
+      penCanvas.addEventListener('pointercancel', stopPenDrawing);
+
+      // ---------- 3-Step Navigation ----------
+      var currentStep = 1;
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        document.querySelectorAll('.step-tab').forEach(function (tab) {
+          tab.classList.toggle('active', Number(tab.getAttribute('data-step')) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach(function (panel, idx) {
+          panel.classList.toggle('active', idx + 1 === stepNum);
+        });
+        renderMath(document.getElementById('step' + stepNum));
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goToStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+      document.querySelectorAll('[data-goto-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.getAttribute('data-goto-step')));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // ---------- STEP 1: Interactive Symmetry Explorer ----------
+      function regularPolygonPoints(cx, cy, r, sides, startDeg) {
+        var pts = [];
+        for (var i = 0; i < sides; i++) {
+          var rad = ((startDeg + (360 / sides) * i) * Math.PI) / 180;
+          pts.push((cx + r * Math.cos(rad)).toFixed(1) + ',' + (cy + r * Math.sin(rad)).toFixed(1));
+        }
+        return pts.join(' ');
+      }
+
+      function starPoints(cx, cy, outerR, innerR, points, startDeg) {
+        var pts = [];
+        for (var i = 0; i < points * 2; i++) {
+          var r = i % 2 === 0 ? outerR : innerR;
+          var rad = ((startDeg + (180 / points) * i) * Math.PI) / 180;
+          pts.push((cx + r * Math.cos(rad)).toFixed(1) + ',' + (cy + r * Math.sin(rad)).toFixed(1));
+        }
+        return pts.join(' ');
+      }
+
+      // Angles in SVG space where 0° is horizontal right, 90° is vertical down.
+      // For the fold animation we rotate the shape so the chosen axis becomes vertical (90°).
+      var SHAPES = [
+        {
+          id: 'heart',
+          emoji: '❤️',
+          name: 'หัวใจ',
+          axesText: '1 แกน',
+          axes: [{ angle: 90, label: 'แนวตั้ง' }],
+          isSymmetric: true,
+          tip: 'รูปหัวใจพับครึ่งตาม <strong>แนวตั้ง</strong> แล้วฝั่งซ้ายกับฝั่งขวาจะทับกันสนิทพอดีเลย! พับแนวนอนไม่ได้นะเพราะด้านบนโค้ง ด้านล่างแหลม',
+          markup:
+            '<path d="M160 256 C160 256 58 190 58 118 C58 76 92 48 126 48 C144 48 155 60 160 74 C165 60 176 48 194 48 C228 48 262 76 262 118 C262 190 160 256 160 256 Z" fill="#FF8FA3" stroke="#C94563" stroke-width="5" stroke-linejoin="round"/>' +
+            '<circle cx="104" cy="118" r="10" fill="#FFD6DF" opacity="0.9"/>' +
+            '<circle cx="216" cy="118" r="10" fill="#FFD6DF" opacity="0.9"/>' +
+            '<circle cx="136" cy="134" r="5" fill="#2D2A32"/>' +
+            '<circle cx="184" cy="134" r="5" fill="#2D2A32"/>' +
+            '<path d="M148 154 Q160 166 172 154" fill="none" stroke="#2D2A32" stroke-width="4" stroke-linecap="round"/>'
+        },
+        {
+          id: 'butterfly',
+          emoji: '🦋',
+          name: 'ผีเสื้อ',
+          axesText: '1 แกน',
+          axes: [{ angle: 90, label: 'แนวตั้ง' }],
+          isSymmetric: true,
+          tip: 'ปีกผีเสื้อทั้งสองข้างมีขนาดและลวดลายเหมือนกันเป๊ะ! จึงมีแกนสมมาตร <strong>1 แกน</strong> ในแนวตั้งผ่านลำตัวพอดี',
+          markup:
+            '<path d="M160 120 Q138 66 122 58" fill="none" stroke="#5E4B56" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M160 120 Q182 66 198 58" fill="none" stroke="#5E4B56" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="120" cy="57" r="6" fill="#FFB830" stroke="#5E4B56" stroke-width="2.5"/>' +
+            '<circle cx="200" cy="57" r="6" fill="#FFB830" stroke="#5E4B56" stroke-width="2.5"/>' +
+            '<path d="M154 146 C112 72 44 82 52 140 C58 176 112 174 152 162 Z" fill="#7AD3F6" stroke="#2A7EA6" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<path d="M166 146 C208 72 276 82 268 140 C262 176 208 174 168 162 Z" fill="#7AD3F6" stroke="#2A7EA6" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<path d="M154 168 C94 176 74 226 110 242 C136 254 152 224 156 196 Z" fill="#B5A4FF" stroke="#6B57EA" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<path d="M166 168 C226 176 246 226 210 242 C184 254 168 224 164 196 Z" fill="#B5A4FF" stroke="#6B57EA" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<circle cx="96" cy="130" r="14" fill="#FFE680" stroke="#E09F1F" stroke-width="2.5"/>' +
+            '<circle cx="224" cy="130" r="14" fill="#FFE680" stroke="#E09F1F" stroke-width="2.5"/>' +
+            '<circle cx="118" cy="212" r="9" fill="#FF9EB5" stroke="#D14F70" stroke-width="2"/>' +
+            '<circle cx="202" cy="212" r="9" fill="#FF9EB5" stroke="#D14F70" stroke-width="2"/>' +
+            '<rect x="148" y="114" width="24" height="106" rx="12" fill="#FFD166" stroke="#8C6239" stroke-width="4"/>' +
+            '<circle cx="160" cy="108" r="14" fill="#FFD166" stroke="#8C6239" stroke-width="4"/>'
+        },
+        {
+          id: 'star',
+          emoji: '⭐',
+          name: 'ดาว 5 แฉก',
+          axesText: '5 แกน',
+          axes: [
+            { angle: 90, label: 'แกนที่ 1' },
+            { angle: 162, label: 'แกนที่ 2' },
+            { angle: 54, label: 'แกนที่ 3' },
+            { angle: 126, label: 'แกนที่ 4' },
+            { angle: 18, label: 'แกนที่ 5' }
+          ],
+          isSymmetric: true,
+          tip: 'รูปดาว 5 แฉกมี <strong>5 แกนสมมาตร</strong> แต่ละแกนจะลากผ่านยอดแฉกของดาวไปยังร่องเว้าด้านตรงข้ามพอดี ลองกดดูทีละแกนได้เลย!',
+          markup:
+            '<polygon points="' + starPoints(160, 160, 112, 48, 5, -90) + '" fill="#FFD166" stroke="#C98A0E" stroke-width="5" stroke-linejoin="round"/>' +
+            '<circle cx="160" cy="160" r="7" fill="#FFF7D1" stroke="#C98A0E" stroke-width="2.5"/>'
+        },
+        {
+          id: 'isosceles',
+          emoji: '🔺',
+          name: 'สามเหลี่ยมหน้าจั่ว',
+          axesText: '1 แกน',
+          axes: [{ angle: 90, label: 'แนวตั้ง' }],
+          isSymmetric: true,
+          tip: 'สามเหลี่ยมหน้าจั่วมีด้านยาวเท่ากัน 2 ด้าน จึงพับครึ่งตาม <strong>แนวตั้ง</strong> ผ่านจุดยอดบนได้ <strong>1 แกน</strong> พอดี!',
+          markup:
+            '<polygon points="160,50 64,248 256,248" fill="#6ED6B5" stroke="#238266" stroke-width="5" stroke-linejoin="round"/>' +
+            '<line x1="101" y1="145" x2="121" y2="155" stroke="#185C48" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="219" y1="145" x2="199" y2="155" stroke="#185C48" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="160" cy="186" r="6" fill="#FFFFFF" opacity="0.7"/>'
+        },
+        {
+          id: 'square',
+          emoji: '🟦',
+          name: 'สี่เหลี่ยมจัตุรัส',
+          axesText: '4 แกน',
+          axes: [
+            { angle: 90, label: 'แนวตั้ง' },
+            { angle: 0, label: 'แนวนอน' },
+            { angle: 45, label: 'ทแยงซ้าย-ขวา' },
+            { angle: 135, label: 'ทแยงขวา-ซ้าย' }
+          ],
+          isSymmetric: true,
+          tip: 'สี่เหลี่ยมจัตุรัสมีด้านยาวเท่ากันทั้ง 4 ด้าน และมุมทุกมุมเป็นมุมฉาก จึงพับทับกันสนิทได้ถึง <strong>4 แกน</strong> (แนวตั้ง แนวนอน และแนวทแยงมุม 2 เส้น)',
+          markup:
+            '<rect x="74" y="74" width="172" height="172" fill="#7AC5F6" stroke="#256CA1" stroke-width="5"/>' +
+            '<rect x="74" y="74" width="18" height="18" fill="none" stroke="#256CA1" stroke-width="3"/>' +
+            '<rect x="228" y="74" width="18" height="18" fill="none" stroke="#256CA1" stroke-width="3"/>' +
+            '<rect x="74" y="228" width="18" height="18" fill="none" stroke="#256CA1" stroke-width="3"/>' +
+            '<rect x="228" y="228" width="18" height="18" fill="none" stroke="#256CA1" stroke-width="3"/>'
+        },
+        {
+          id: 'rectangle',
+          emoji: '▭',
+          name: 'สี่เหลี่ยมผืนผ้า',
+          axesText: '2 แกน',
+          axes: [
+            { angle: 90, label: 'แนวตั้ง' },
+            { angle: 0, label: 'แนวนอน' }
+          ],
+          fakeAxis: { angle: Math.round((Math.atan2(132, 224) * 180) / Math.PI * 100) / 100, label: 'แนวทแยง (ไม่ใช่แกนสมมาตร!)' },
+          isSymmetric: true,
+          tip: 'ระวังโดนหลอกนะ! สี่เหลี่ยมผืนผ้ามีแกนสมมาตรแค่ <strong>2 แกน</strong> คือแนวตั้งกับแนวนอนเท่านั้น ลองกดปุ่ม <strong>"ลองพับแนวทแยง"</strong> ดูสิว่ามันไม่ทับกัน!',
+          markup:
+            '<rect x="48" y="94" width="224" height="132" fill="#FFB3C1" stroke="#BF4360" stroke-width="5"/>' +
+            '<rect x="48" y="94" width="16" height="16" fill="none" stroke="#BF4360" stroke-width="3"/>' +
+            '<rect x="256" y="94" width="16" height="16" fill="none" stroke="#BF4360" stroke-width="3"/>' +
+            '<rect x="48" y="210" width="16" height="16" fill="none" stroke="#BF4360" stroke-width="3"/>' +
+            '<rect x="256" y="210" width="16" height="16" fill="none" stroke="#BF4360" stroke-width="3"/>'
+        },
+        {
+          id: 'circle',
+          emoji: '🟡',
+          name: 'วงกลม',
+          axesText: 'นับไม่ถ้วน ($\\infty$)',
+          axes: [
+            { angle: 90, label: 'แนวตั้ง' },
+            { angle: 0, label: 'แนวนอน' },
+            { angle: 45, label: 'เฉียง 45°' },
+            { angle: 135, label: 'เฉียง 135°' }
+          ],
+          extraSampleAngles: [15, 30, 60, 75, 105, 120, 150, 165],
+          isSymmetric: true,
+          tip: 'สุดยอดไปเลย! วงกลมสามารถพับครึ่งผ่าน <strong>จุดศูนย์กลาง</strong> ได้ทุกทิศทาง จึงมีแกนสมมาตร <strong>นับไม่ถ้วน ($\\infty$)</strong> แกน!',
+          markup:
+            '<circle cx="160" cy="160" r="104" fill="#FFE082" stroke="#C78A14" stroke-width="5"/>' +
+            '<circle cx="160" cy="160" r="7" fill="#C78A14"/>'
+        },
+        {
+          id: 'hexagon',
+          emoji: '⬡',
+          name: 'หกเหลี่ยม',
+          axesText: '6 แกน',
+          axes: [
+            { angle: 90, label: 'กลางด้าน 1' },
+            { angle: 30, label: 'กลางด้าน 2' },
+            { angle: 150, label: 'กลางด้าน 3' },
+            { angle: 0, label: 'ผ่านมุม 1' },
+            { angle: 60, label: 'ผ่านมุม 2' },
+            { angle: 120, label: 'ผ่านมุม 3' }
+          ],
+          isSymmetric: true,
+          tip: 'รูปหกเหลี่ยมด้านเท่ามุมเท่ามีแกนสมมาตรถึง <strong>6 แกน</strong>! แบ่งเป็นเส้นผ่านจุดยอดตรงข้าม 3 เส้น และเส้นผ่านกึ่งกลางด้านตรงข้าม 3 เส้น',
+          markup:
+            '<polygon points="' + regularPolygonPoints(160, 160, 108, 6, 0) + '" fill="#C7BAFF" stroke="#5E48C9" stroke-width="5" stroke-linejoin="round"/>' +
+            '<circle cx="160" cy="160" r="6" fill="#FFFFFF" opacity="0.8"/>'
+        },
+        {
+          id: 'asymmetric',
+          emoji: '🚩',
+          name: 'รูปไม่สมมาตร',
+          axesText: '0 แกน',
+          axes: [],
+          fakeAxis: { angle: 90, label: 'ลองพับแนวตั้ง' },
+          isSymmetric: false,
+          tip: 'รูปนี้ <strong>ไม่มีแกนสมมาตร (0 แกน)</strong> เพราะไม่ว่าจะพับแนวไหน สองข้างก็ไม่สามารถทับกันสนิทได้เลย ลองกดพับดูได้เลย!',
+          markup:
+            '<path d="M84 248 L84 68 L234 94 L196 154 L252 214 L144 214 L126 248 Z" fill="#FFAB76" stroke="#B8531E" stroke-width="5" stroke-linejoin="round"/>' +
+            '<circle cx="136" cy="134" r="10" fill="#FFF0E0" stroke="#B8531E" stroke-width="3"/>'
+        }
+      ];
+
+      var selectedShapeId = 'heart';
+      var showAllAxes = false;
+      var activeAxisIdx = 0;
+      var usingFakeAxis = false;
+      var foldAnimId = null;
+      var isFolded = false;
+
+      var shapeGallery = document.getElementById('shapeGallery');
+      var explorerSvg = document.getElementById('explorerSvg');
+      var shapeNameDisplay = document.getElementById('shapeNameDisplay');
+      var axesCountDisplay = document.getElementById('axesCountDisplay');
+      var shapeTipBox = document.getElementById('shapeTipBox');
+      var axisButtons = document.getElementById('axisButtons');
+      var foldStatusBadge = document.getElementById('foldStatusBadge');
+      var extraTestRow = document.getElementById('extraTestRow');
+
+      function getCurrentShape() {
+        return SHAPES.find(function (s) { return s.id === selectedShapeId; }) || SHAPES[0];
+      }
+
+      function buildShapeGallery() {
+        shapeGallery.innerHTML = '';
+        SHAPES.forEach(function (s) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'shape-chip' + (s.id === selectedShapeId ? ' active' : '');
+          btn.textContent = s.emoji + ' ' + s.name;
+          btn.addEventListener('click', function () {
+            selectShape(s.id);
+          });
+          shapeGallery.appendChild(btn);
+        });
+      }
+
+      function axisLineEndpoints(angleDeg, len) {
+        var rad = (angleDeg * Math.PI) / 180;
+        var dx = Math.cos(rad) * len;
+        var dy = Math.sin(rad) * len;
+        return {
+          x1: (160 - dx).toFixed(1),
+          y1: (160 - dy).toFixed(1),
+          x2: (160 + dx).toFixed(1),
+          y2: (160 + dy).toFixed(1)
+        };
+      }
+
+      function renderExplorer(foldProgress) {
+        var shape = getCurrentShape();
+        var t = typeof foldProgress === 'number' ? foldProgress : 0; // 0 open, 1 folded
+        var scaleX = 1 - 2 * t; // 1 -> -1
+
+        var currentAxis = null;
+        var isFake = false;
+        if (usingFakeAxis && shape.fakeAxis) {
+          currentAxis = shape.fakeAxis;
+          isFake = true;
+        } else if (shape.axes.length > 0) {
+          currentAxis = shape.axes[Math.min(activeAxisIdx, shape.axes.length - 1)];
+        }
+
+        var defs = '';
+        var shapeLayer = '';
+        var axisLayer = '';
+
+        if (currentAxis && t > 0.001) {
+          // Rotate shape so currentAxis aligns vertically (90 deg)
+          var rot = 90 - currentAxis.angle;
+          defs =
+            '<defs>' +
+            '<clipPath id="leftHalfClip"><rect x="-200" y="-200" width="360" height="720"/></clipPath>' +
+            '<clipPath id="rightHalfClip"><rect x="160" y="-200" width="360" height="720"/></clipPath>' +
+            '</defs>';
+
+          // Base stationary right half + ghost of left half
+          shapeLayer +=
+            '<g transform="rotate(' + rot + ' 160 160)">' +
+              '<g opacity="0.24" clip-path="url(#leftHalfClip)" transform="rotate(' + (-rot) + ' 160 160)">' +
+                shape.markup +
+              '</g>' +
+              '<g clip-path="url(#rightHalfClip)">' +
+                '<g transform="rotate(' + (-rot) + ' 160 160)">' + shape.markup + '</g>' +
+              '</g>' +
+              '<g transform="translate(160 0) scale(' + scaleX.toFixed(4) + ' 1) translate(-160 0)">' +
+                '<g clip-path="url(#leftHalfClip)" opacity="' + (isFake ? '0.82' : '0.92') + '">' +
+                  '<g transform="rotate(' + (-rot) + ' 160 160)">' + shape.markup + '</g>' +
+                '</g>' +
+              '</g>' +
+            '</g>';
+        } else {
+          shapeLayer = shape.markup;
+        }
+
+        // Draw axis lines
+        if (showAllAxes && !usingFakeAxis) {
+          if (shape.extraSampleAngles) {
+            shape.extraSampleAngles.forEach(function (ang) {
+              var ep = axisLineEndpoints(ang, 140);
+              axisLayer += '<line x1="' + ep.x1 + '" y1="' + ep.y1 + '" x2="' + ep.x2 + '" y2="' + ep.y2 + '" stroke="var(--axis-color)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.55"/>';
+            });
+          }
+          shape.axes.forEach(function (ax, idx) {
+            var ep = axisLineEndpoints(ax.angle, 142);
+            var active = idx === activeAxisIdx;
+            axisLayer += '<line x1="' + ep.x1 + '" y1="' + ep.y1 + '" x2="' + ep.x2 + '" y2="' + ep.y2 + '" stroke="var(--axis-color)" stroke-width="' + (active ? '5' : '3.5') + '" stroke-dasharray="10 7" stroke-linecap="round"/>';
+          });
+        } else if (currentAxis) {
+          var epCur = axisLineEndpoints(currentAxis.angle, 144);
+          axisLayer += '<line x1="' + epCur.x1 + '" y1="' + epCur.y1 + '" x2="' + epCur.x2 + '" y2="' + epCur.y2 + '" stroke="' + (isFake ? 'var(--axis-fake)' : 'var(--axis-color)') + '" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>';
+          axisLayer += '<circle cx="' + epCur.x1 + '" cy="' + epCur.y1 + '" r="6" fill="' + (isFake ? 'var(--axis-fake)' : 'var(--axis-color)') + '"/>';
+          axisLayer += '<circle cx="' + epCur.x2 + '" cy="' + epCur.y2 + '" r="6" fill="' + (isFake ? 'var(--axis-fake)' : 'var(--axis-color)') + '"/>';
+        }
+
+        explorerSvg.innerHTML = defs + shapeLayer + axisLayer;
+      }
+
+      function updateExplorerUI() {
+        var shape = getCurrentShape();
+        document.querySelectorAll('.shape-chip').forEach(function (chip) {
+          chip.classList.toggle('active', chip.textContent.indexOf(shape.name) !== -1);
+        });
+        shapeNameDisplay.textContent = shape.emoji + ' ' + shape.name;
+        axesCountDisplay.innerHTML = shape.axesText;
+        shapeTipBox.innerHTML = shape.tip;
+
+        axisButtons.innerHTML = '';
+        if (shape.axes.length === 0) {
+          var noneSpan = document.createElement('span');
+          noneSpan.style.fontSize = '0.92rem';
+          noneSpan.style.color = 'var(--text-soft)';
+          noneSpan.textContent = 'รูปนี้ไม่มีแกนสมมาตร (0 เส้น) ลองกดพับทดสอบดูได้นะ!';
+          axisButtons.appendChild(noneSpan);
+        } else {
+          shape.axes.forEach(function (ax, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-sm' + (!showAllAxes && !usingFakeAxis && idx === activeAxisIdx ? ' is-active' : '');
+            b.textContent = ax.label;
+            b.addEventListener('click', function () {
+              showAllAxes = false;
+              usingFakeAxis = false;
+              activeAxisIdx = idx;
+              cancelFold();
+              updateExplorerUI();
+              renderExplorer(0);
+            });
+            axisButtons.appendChild(b);
+          });
+        }
+
+        extraTestRow.style.display = shape.id === 'rectangle' ? 'flex' : 'none';
+        renderMath(shapeNameDisplay.parentElement.parentElement);
+        renderMath(shapeTipBox);
+      }
+
+      function cancelFold() {
+        if (foldAnimId) {
+          cancelAnimationFrame(foldAnimId);
+          foldAnimId = null;
+        }
+        isFolded = false;
+        foldStatusBadge.className = 'fold-status-badge';
+        foldStatusBadge.textContent = '👆 กดปุ่ม "พับกระดาษดูเลย!" เพื่อเช็กว่าสองข้างทับกันสนิทไหม';
+      }
+
+      function animateFold(targetFolded) {
+        var shape = getCurrentShape();
+        if (!usingFakeAxis && shape.axes.length === 0 && shape.fakeAxis) {
+          usingFakeAxis = true;
+        }
+        if (foldAnimId) cancelAnimationFrame(foldAnimId);
+
+        var start = targetFolded ? 0 : 1;
+        var end = targetFolded ? 1 : 0;
+        var startTime = performance.now();
+        var duration = 680;
+        isFolded = targetFolded;
+
+        var isFake = usingFakeAxis || !shape.isSymmetric;
+        function tick(now) {
+          var p = Math.min(1, (now - startTime) / duration);
+          // ease in-out cubic
+          var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          var val = start + (end - start) * ease;
+          renderExplorer(val);
+          if (p < 1) {
+            foldAnimId = requestAnimationFrame(tick);
+          } else {
+            foldAnimId = null;
+            if (targetFolded) {
+              if (isFake) {
+                foldStatusBadge.className = 'fold-status-badge no';
+                foldStatusBadge.textContent = '❌ ไม่ทับกันสนิท! เส้นนี้ไม่ใช่แกนสมมาตร';
+              } else {
+                foldStatusBadge.className = 'fold-status-badge ok';
+                foldStatusBadge.textContent = '✅ เย้! ทับกันสนิทพอดี เป็นแกนสมมาตร!';
+              }
+            } else {
+              foldStatusBadge.className = 'fold-status-badge';
+              foldStatusBadge.textContent = 'คลี่กระดาษออกแล้ว ลองเลือกแกนอื่นดูสิ!';
+            }
+          }
+        }
+        foldAnimId = requestAnimationFrame(tick);
+      }
+
+      function selectShape(id) {
+        selectedShapeId = id;
+        activeAxisIdx = 0;
+        showAllAxes = false;
+        usingFakeAxis = false;
+        cancelFold();
+        updateExplorerUI();
+        renderExplorer(0);
+      }
+
+      document.getElementById('foldBtn').addEventListener('click', function () {
+        animateFold(!isFolded);
+      });
+      document.getElementById('showAllAxesBtn').addEventListener('click', function () {
+        var shape = getCurrentShape();
+        if (shape.axes.length === 0) {
+          showToast('รูปนี้ไม่มีแกนสมมาตรเลย (0 แกน)');
+          return;
+        }
+        usingFakeAxis = false;
+        showAllAxes = true;
+        cancelFold();
+        updateExplorerUI();
+        renderExplorer(0);
+      });
+      document.getElementById('hideAxesBtn').addEventListener('click', function () {
+        showAllAxes = false;
+        usingFakeAxis = false;
+        cancelFold();
+        explorerSvg.innerHTML = getCurrentShape().markup;
+        foldStatusBadge.textContent = 'ซ่อนเส้นแกนสมมาตรแล้ว ลองทายดูสิว่ามีกี่แกน!';
+      });
+      document.getElementById('fakeDiagBtn').addEventListener('click', function () {
+        showAllAxes = false;
+        usingFakeAxis = true;
+        animateFold(true);
+        updateExplorerUI();
+      });
+
+      buildShapeGallery();
+      updateExplorerUI();
+      renderExplorer(0);
+
+      // ---------- STEP 2: Dot-Grid Symmetry Studio ----------
+      var GRID_ROWS = 8;
+      var GRID_COLS = 10;
+      var HALF_COLS = 5;
+      var gridState = []; // 8 x 5 colors (or null)
+      for (var r0 = 0; r0 < GRID_ROWS; r0++) {
+        gridState.push([null, null, null, null, null]);
+      }
+
+      var COLORS = [
+        { hex: '#FF7A90', label: 'ชมพู' },
+        { hex: '#FFB830', label: 'เหลือง' },
+        { hex: '#38B894', label: 'เขียว' },
+        { hex: '#4DA8DA', label: 'ฟ้า' },
+        { hex: '#8E7CFA', label: 'ม่วง' },
+        { hex: '#9C6644', label: 'น้ำตาล' },
+        { hex: null, label: 'ยางลบ', icon: '🧽' }
+      ];
+      var activeBrushColor = '#FF7A90';
+      var gridPainting = false;
+      var gridPaintVal = '#FF7A90';
+
+      var colorPaletteEl = document.getElementById('colorPalette');
+      COLORS.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch-btn' + (i === 0 ? ' active' : '');
+        b.title = c.label;
+        b.setAttribute('aria-label', c.label);
+        if (c.hex) {
+          b.style.background = c.hex;
+        } else {
+          b.style.background = 'var(--surface)';
+          b.textContent = c.icon;
+        }
+        b.addEventListener('click', function () {
+          activeBrushColor = c.hex;
+          document.querySelectorAll('.swatch-btn').forEach(function (sw) { sw.classList.remove('active'); });
+          b.classList.add('active');
+        });
+        colorPaletteEl.appendChild(b);
+      });
+
+      var PRESETS = {
+        butterfly: [
+          [0, 3, '#FFB830'],
+          [1, 1, '#4DA8DA'], [1, 2, '#4DA8DA'], [1, 4, '#9C6644'],
+          [2, 0, '#4DA8DA'], [2, 1, '#FFB830'], [2, 2, '#4DA8DA'], [2, 3, '#4DA8DA'], [2, 4, '#9C6644'],
+          [3, 0, '#4DA8DA'], [3, 1, '#4DA8DA'], [3, 2, '#4DA8DA'], [3, 3, '#4DA8DA'], [3, 4, '#9C6644'],
+          [4, 2, '#8E7CFA'], [4, 3, '#8E7CFA'], [4, 4, '#9C6644'],
+          [5, 1, '#8E7CFA'], [5, 2, '#FF7A90'], [5, 3, '#8E7CFA'], [5, 4, '#9C6644'],
+          [6, 1, '#8E7CFA'], [6, 2, '#8E7CFA'], [6, 3, '#8E7CFA'], [6, 4, '#9C6644']
+        ],
+        house: [
+          [0, 4, '#FF7A90'],
+          [1, 3, '#FF7A90'], [1, 4, '#FF7A90'],
+          [2, 2, '#FF7A90'], [2, 3, '#FF7A90'], [2, 4, '#FF7A90'],
+          [3, 1, '#FF7A90'], [3, 2, '#FF7A90'], [3, 3, '#FF7A90'], [3, 4, '#FF7A90'],
+          [4, 2, '#FFB830'], [4, 3, '#4DA8DA'], [4, 4, '#FFB830'],
+          [5, 2, '#FFB830'], [5, 3, '#FFB830'], [5, 4, '#9C6644'],
+          [6, 2, '#FFB830'], [6, 3, '#FFB830'], [6, 4, '#9C6644'],
+          [7, 1, '#38B894'], [7, 2, '#38B894'], [7, 3, '#38B894'], [7, 4, '#38B894']
+        ],
+        tree: [
+          [0, 4, '#38B894'],
+          [1, 3, '#38B894'], [1, 4, '#38B894'],
+          [2, 2, '#38B894'], [2, 3, '#FF7A90'], [2, 4, '#38B894'],
+          [3, 1, '#38B894'], [3, 2, '#38B894'], [3, 3, '#38B894'], [3, 4, '#38B894'],
+          [4, 2, '#38B894'], [4, 3, '#38B894'], [4, 4, '#FFB830'],
+          [5, 4, '#9C6644'],
+          [6, 4, '#9C6644'],
+          [7, 3, '#9C6644'], [7, 4, '#9C6644']
+        ]
+      };
+
+      var mirrorGridEl = document.getElementById('mirrorGrid');
+      var gridFoldOverlay = document.getElementById('gridFoldOverlay');
+      var gridCountDisplay = document.getElementById('gridCountDisplay');
+      var gridSplitDisplay = document.getElementById('gridSplitDisplay');
+
+      function buildMirrorGridDOM() {
+        mirrorGridEl.innerHTML = '';
+        for (var r = 0; r < GRID_ROWS; r++) {
+          for (var c = 0; c < GRID_COLS; c++) {
+            var cell = document.createElement('div');
+            var isLeft = c < HALF_COLS;
+            cell.className = 'grid-cell ' + (isLeft ? 'left-side' : 'right-side');
+            cell.setAttribute('role', 'gridcell');
+            cell.dataset.r = String(r);
+            cell.dataset.c = String(c);
+            if (isLeft) {
+              (function (row, col) {
+                cell.addEventListener('pointerdown', function (e) {
+                  e.preventDefault();
+                  gridPainting = true;
+                  var existing = gridState[row][col];
+                  gridPaintVal = activeBrushColor === null ? null : (existing === activeBrushColor ? null : activeBrushColor);
+                  gridState[row][col] = gridPaintVal;
+                  renderMirrorGrid();
+                });
+                cell.addEventListener('pointerenter', function () {
+                  if (!gridPainting) return;
+                  if (gridState[row][col] !== gridPaintVal) {
+                    gridState[row][col] = gridPaintVal;
+                    renderMirrorGrid();
+                  }
+                });
+              })(r, c);
+            }
+            mirrorGridEl.appendChild(cell);
+          }
+        }
+      }
+
+      window.addEventListener('pointerup', function () { gridPainting = false; });
+      window.addEventListener('pointercancel', function () { gridPainting = false; });
+
+      function renderMirrorGrid() {
+        var leftCount = 0;
+        var cells = mirrorGridEl.children;
+        for (var r = 0; r < GRID_ROWS; r++) {
+          for (var c = 0; c < HALF_COLS; c++) {
+            var colVal = gridState[r][c];
+            if (colVal) leftCount++;
+            var leftCell = cells[r * GRID_COLS + c];
+            var mirrorCol = GRID_COLS - 1 - c;
+            var rightCell = cells[r * GRID_COLS + mirrorCol];
+            if (colVal) {
+              leftCell.style.background = colVal;
+              leftCell.classList.add('filled');
+              rightCell.style.background = colVal;
+              rightCell.classList.add('filled');
+            } else {
+              leftCell.style.background = '';
+              leftCell.classList.remove('filled');
+              rightCell.style.background = '';
+              rightCell.classList.remove('filled');
+            }
+          }
+        }
+        gridCountDisplay.textContent = (leftCount * 2) + ' ช่อง';
+        gridSplitDisplay.textContent = leftCount + ' / ' + leftCount;
+      }
+
+      function clearGrid() {
+        for (var r = 0; r < GRID_ROWS; r++) {
+          for (var c = 0; c < HALF_COLS; c++) {
+            gridState[r][c] = null;
+          }
+        }
+        renderMirrorGrid();
+      }
+
+      function loadPreset(name) {
+        clearGrid();
+        var list = PRESETS[name] || [];
+        list.forEach(function (item) {
+          gridState[item[0]][item[1]] = item[2];
+        });
+        renderMirrorGrid();
+        var labels = { butterfly: 'ผีเสื้อ 🦋', house: 'บ้าน 🏠', tree: 'ต้นไม้ 🌳' };
+        showToast('โหลดลาย' + (labels[name] || '') + 'แล้ว!');
+      }
+
+      var foldTimer = null;
+      function triggerGridFold() {
+        gridFoldOverlay.innerHTML = '';
+        var any = false;
+        for (var r = 0; r < GRID_ROWS; r++) {
+          for (var c = 0; c < HALF_COLS; c++) {
+            var d = document.createElement('div');
+            d.className = 'grid-fold-cell';
+            if (gridState[r][c]) {
+              d.style.background = gridState[r][c];
+              any = true;
+            }
+            gridFoldOverlay.appendChild(d);
+          }
+        }
+        if (!any) {
+          showToast('ลองแตะระบายสีฝั่งซ้ายก่อนพับนะ 🎨');
+          return;
+        }
+        gridFoldOverlay.classList.remove('folding');
+        void gridFoldOverlay.offsetWidth;
+        gridFoldOverlay.classList.add('folding');
+        showToast('พับครึ่งแล้ว! ทับกันสนิททุกช่องเลย ✨');
+        if (foldTimer) clearTimeout(foldTimer);
+        foldTimer = setTimeout(function () {
+          gridFoldOverlay.classList.remove('folding');
+        }, 1250);
+      }
+
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadPreset(btn.getAttribute('data-preset'));
+        });
+      });
+      document.getElementById('clearGridBtn').addEventListener('click', function () {
+        clearGrid();
+        showToast('ล้างตารางเรียบร้อยแล้ว');
+      });
+      document.getElementById('gridFoldBtn').addEventListener('click', triggerGridFold);
+      document.getElementById('gridRandomBtn').addEventListener('click', function () {
+        clearGrid();
+        var palette = ['#FF7A90', '#FFB830', '#38B894', '#4DA8DA', '#8E7CFA'];
+        var pickColor = palette[Math.floor(Math.random() * palette.length)];
+        var accent = palette[(palette.indexOf(pickColor) + 2) % palette.length];
+        for (var r = 1; r < GRID_ROWS - 1; r++) {
+          for (var c = 1; c < HALF_COLS; c++) {
+            if (Math.random() > 0.45) {
+              gridState[r][c] = Math.random() > 0.7 ? accent : pickColor;
+            }
+          }
+        }
+        renderMirrorGrid();
+        showToast('สุ่มลายสมมาตรใหม่แล้ว! 🎲');
+      });
+
+      buildMirrorGridDOM();
+      loadPreset('butterfly');
+
+      // ---------- STEP 3: 5-Question Interactive Quiz ----------
+      var QUIZ_DATA = [
+        {
+          question: '1. รูปใดต่อไปนี้เป็น "รูปที่มีแกนสมมาตร"?',
+          visualSvg: null,
+          options: [
+            {
+              label: 'ก. รูปผีเสื้อ',
+              svg: '<svg class="quiz-opt-svg" viewBox="0 0 120 120"><path d="M58 55 C38 25 14 30 18 56 C22 72 42 70 58 64 Z" fill="#7AD3F6" stroke="#2A7EA6" stroke-width="3"/><path d="M62 55 C82 25 106 30 102 56 C98 72 78 70 62 64 Z" fill="#7AD3F6" stroke="#2A7EA6" stroke-width="3"/><path d="M58 66 C34 72 28 94 44 98 C54 100 58 88 58 76 Z" fill="#B5A4FF" stroke="#6B57EA" stroke-width="3"/><path d="M62 66 C86 72 92 94 76 98 C66 100 62 88 62 76 Z" fill="#B5A4FF" stroke="#6B57EA" stroke-width="3"/><rect x="55" y="42" width="10" height="44" rx="5" fill="#FFD166" stroke="#8C6239" stroke-width="2.5"/></svg>'
+            },
+            {
+              label: 'ข. รูปธงเบี้ยว',
+              svg: '<svg class="quiz-opt-svg" viewBox="0 0 120 120"><path d="M26 98 L26 22 L94 34 L76 60 L100 84 L48 84 L40 98 Z" fill="#FFAB76" stroke="#B8531E" stroke-width="3" stroke-linejoin="round"/></svg>'
+            },
+            {
+              label: 'ค. รูปตัว L ไม่เท่า',
+              svg: '<svg class="quiz-opt-svg" viewBox="0 0 120 120"><path d="M28 24 L54 24 L54 74 L94 74 L94 96 L28 96 Z" fill="#FFB3C1" stroke="#BF4360" stroke-width="3" stroke-linejoin="round"/></svg>'
+            },
+            {
+              label: 'ง. รูปสายฟ้า',
+              svg: '<svg class="quiz-opt-svg" viewBox="0 0 120 120"><polygon points="68,16 32,64 58,64 48,104 88,52 62,52" fill="#FFE082" stroke="#C78A14" stroke-width="3" stroke-linejoin="round"/></svg>'
+            }
+          ],
+          correct: 0,
+          explainOk: 'เก่งมากเลย! 🌟 รูปผีเสื้อมีปีกซ้ายและขวาเหมือนกันเป๊ะ พับครึ่งแนวตั้งแล้วทับกันสนิท!',
+          explainNo: 'ไม่เป็นไรนะ ลองสังเกตรูปผีเสื้อดูสิ ปีกซ้ายกับขวาเหมือนกันเป๊ะ ส่วนรูปอื่นพับแนวไหนก็ยังไม่ทับกันสนิทจ้า 💪'
+        },
+        {
+          question: '2. รูปสี่เหลี่ยมผืนผ้า มีแกนสมมาตรกี่แกน?',
+          visualSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><rect x="24" y="58" width="172" height="104" fill="#FFB3C1" stroke="#BF4360" stroke-width="4.5"/></svg>',
+          revealSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><rect x="24" y="58" width="172" height="104" fill="#FFB3C1" stroke="#BF4360" stroke-width="4.5"/><line x1="110" y1="30" x2="110" y2="190" stroke="#E84A7F" stroke-width="4.5" stroke-dasharray="9 6"/><line x1="10" y1="110" x2="210" y2="110" stroke="#E84A7F" stroke-width="4.5" stroke-dasharray="9 6"/></svg>',
+          options: [
+            { label: '0 แกน' },
+            { label: '1 แกน' },
+            { label: '2 แกน' },
+            { label: '4 แกน' }
+          ],
+          correct: 2,
+          explainOk: 'เยี่ยมสุดๆ! 🎉 สี่เหลี่ยมผืนผ้ามีแกนสมมาตร 2 แกน คือแนวตั้งกับแนวนอน (แนวทแยงพับไม่ทับกันนะ)',
+          explainNo: 'เกือบถูกแล้ว! คำตอบที่ถูกคือ 2 แกน (แนวตั้ง 1 แกน และแนวนอน 1 แกน) แนวทแยงมุมพับแล้วไม่ทับกันสนิทนะ 😊'
+        },
+        {
+          question: '3. รูปสี่เหลี่ยมจัตุรัส มีแกนสมมาตรกี่แกน?',
+          visualSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><rect x="44" y="44" width="132" height="132" fill="#7AC5F6" stroke="#256CA1" stroke-width="4.5"/></svg>',
+          revealSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><rect x="44" y="44" width="132" height="132" fill="#7AC5F6" stroke="#256CA1" stroke-width="4.5"/><line x1="110" y1="22" x2="110" y2="198" stroke="#E84A7F" stroke-width="4" stroke-dasharray="8 6"/><line x1="22" y1="110" x2="198" y2="110" stroke="#E84A7F" stroke-width="4" stroke-dasharray="8 6"/><line x1="28" y1="28" x2="192" y2="192" stroke="#E84A7F" stroke-width="4" stroke-dasharray="8 6"/><line x1="192" y1="28" x2="28" y2="192" stroke="#E84A7F" stroke-width="4" stroke-dasharray="8 6"/></svg>',
+          options: [
+            { label: '1 แกน' },
+            { label: '2 แกน' },
+            { label: '4 แกน' },
+            { label: '6 แกน' }
+          ],
+          correct: 2,
+          explainOk: 'สุดยอดไปเลย! 🌟 สี่เหลี่ยมจัตุรัสพับได้ 4 แกน ทั้งแนวตั้ง แนวนอน และแนวทแยงมุม 2 เส้น!',
+          explainNo: 'ไม่เป็นไรนะ ลองนับเส้นประที่เพิ่มขึ้นมาสิ: แนวตั้ง 1 แนวนอน 1 และแนวทแยงมุมอีก 2 รวมเป็น 4 แกน!'
+        },
+        {
+          question: '4. รูปวงกลม มีแกนสมมาตรกี่แกน?',
+          visualSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><circle cx="110" cy="110" r="76" fill="#FFE082" stroke="#C78A14" stroke-width="4.5"/><circle cx="110" cy="110" r="5" fill="#C78A14"/></svg>',
+          revealSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><circle cx="110" cy="110" r="76" fill="#FFE082" stroke="#C78A14" stroke-width="4.5"/><line x1="110" y1="20" x2="110" y2="200" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/><line x1="20" y1="110" x2="200" y2="110" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/><line x1="46" y1="46" x2="174" y2="174" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/><line x1="174" y1="46" x2="46" y2="174" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/><line x1="65" y1="32" x2="155" y2="188" stroke="#E84A7F" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/><line x1="155" y1="32" x2="65" y2="188" stroke="#E84A7F" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/><line x1="32" y1="65" x2="188" y2="155" stroke="#E84A7F" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/><line x1="188" y1="65" x2="32" y2="155" stroke="#E84A7F" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/></svg>',
+          options: [
+            { label: '2 แกน' },
+            { label: '4 แกน' },
+            { label: '8 แกน' },
+            { label: 'นับไม่ถ้วน ($\\infty$)' }
+          ],
+          correct: 3,
+          explainOk: 'ปรบมือให้เลย! 👏 วงกลมพับครึ่งผ่านจุดศูนย์กลางได้ทุกมุม จึงมีแกนสมมาตรนับไม่ถ้วน ($\\infty$)!',
+          explainNo: 'สู้ๆ นะ! วงกลมพับครึ่งผ่านจุดศูนย์กลางได้ไม่จำกัดทิศทาง จึงตอบว่า "นับไม่ถ้วน ($\\infty$)" จ้า!'
+        },
+        {
+          question: '5. รูปหกเหลี่ยมด้านเท่ามุมเท่า มีแกนสมมาตรกี่แกน?',
+          visualSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><polygon points="' + regularPolygonPoints(110, 110, 78, 6, 0) + '" fill="#C7BAFF" stroke="#5E48C9" stroke-width="4.5" stroke-linejoin="round"/></svg>',
+          revealSvg: '<svg viewBox="0 0 220 220" width="185" height="185"><polygon points="' + regularPolygonPoints(110, 110, 78, 6, 0) + '" fill="#C7BAFF" stroke="#5E48C9" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<line x1="110" y1="20" x2="110" y2="200" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '<line x1="20" y1="110" x2="200" y2="110" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '<line x1="65" y1="32" x2="155" y2="188" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '<line x1="155" y1="32" x2="65" y2="188" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '<line x1="32" y1="65" x2="188" y2="155" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '<line x1="188" y1="65" x2="32" y2="155" stroke="#E84A7F" stroke-width="3.2" stroke-dasharray="7 5"/>' +
+            '</svg>',
+          options: [
+            { label: '3 แกน' },
+            { label: '4 แกน' },
+            { label: '6 แกน' },
+            { label: '8 แกน' }
+          ],
+          correct: 2,
+          explainOk: 'อัจฉริยะตัวน้อย! ⭐ รูปหกเหลี่ยมด้านเท่ามุมเท่ามี 6 แกน (ผ่านมุม 3 เส้น + ผ่านกลางด้าน 3 เส้น)',
+          explainNo: 'จำเทคนิคง่ายๆ นะ: รูปหลายเหลี่ยมด้านเท่ามุมเท่าจะมีแกนสมมาตรเท่ากับจำนวนด้าน หกเหลี่ยมจึงมี 6 แกนจ้า!'
+        }
+      ];
+
+      var quizIndex = 0;
+      var quizScore = 0;
+      var quizAnswered = false;
+
+      var quizBody = document.getElementById('quizBody');
+      var quizSummary = document.getElementById('quizSummary');
+      var quizStepText = document.getElementById('quizStepText');
+      var quizProgressFill = document.getElementById('quizProgressFill');
+      var quizScoreText = document.getElementById('quizScoreText');
+      var quizQuestionText = document.getElementById('quizQuestionText');
+      var quizVisualWrap = document.getElementById('quizVisualWrap');
+      var quizVisualBox = document.getElementById('quizVisualBox');
+      var quizOptions = document.getElementById('quizOptions');
+      var quizFeedback = document.getElementById('quizFeedback');
+      var quizNextBtn = document.getElementById('quizNextBtn');
+
+      function renderQuizQuestion() {
+        var q = QUIZ_DATA[quizIndex];
+        quizAnswered = false;
+        quizBody.style.display = 'block';
+        quizSummary.style.display = 'none';
+        quizStepText.textContent = 'ข้อที่ ' + (quizIndex + 1) + ' / ' + QUIZ_DATA.length;
+        quizProgressFill.style.width = (((quizIndex + 1) / QUIZ_DATA.length) * 100) + '%';
+        quizScoreText.textContent = 'คะแนน: ' + quizScore + ' ⭐';
+        quizQuestionText.innerHTML = q.question;
+
+        if (q.visualSvg) {
+          quizVisualWrap.style.display = 'flex';
+          quizVisualBox.innerHTML = q.visualSvg;
+        } else {
+          quizVisualWrap.style.display = 'none';
+          quizVisualBox.innerHTML = '';
+        }
+
+        quizOptions.innerHTML = '';
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = (opt.svg ? opt.svg : '') + '<span>' + opt.label + '</span>';
+          btn.addEventListener('click', function () {
+            handleQuizAnswer(idx);
+          });
+          quizOptions.appendChild(btn);
+        });
+
+        quizFeedback.className = 'quiz-feedback';
+        quizFeedback.innerHTML = '';
+        quizNextBtn.style.display = 'none';
+        renderMath(quizBody);
+      }
+
+      function handleQuizAnswer(selectedIdx) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        var q = QUIZ_DATA[quizIndex];
+        var buttons = quizOptions.querySelectorAll('.quiz-opt');
+        var isRight = selectedIdx === q.correct;
+
+        if (isRight) {
+          quizScore++;
+          quizScoreText.textContent = 'คะแนน: ' + quizScore + ' ⭐';
+        }
+
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.correct) btn.classList.add('correct');
+          else if (idx === selectedIdx && !isRight) btn.classList.add('wrong');
+        });
+
+        if (q.revealSvg) {
+          quizVisualBox.innerHTML = q.revealSvg;
+        }
+
+        quizFeedback.className = 'quiz-feedback show ' + (isRight ? 'ok' : 'no');
+        quizFeedback.innerHTML = isRight ? q.explainOk : q.explainNo;
+        quizNextBtn.style.display = 'inline-flex';
+        quizNextBtn.textContent = quizIndex === QUIZ_DATA.length - 1 ? 'ดูสรุปคะแนน 🏆' : 'ข้อถัดไป →';
+        renderMath(quizFeedback);
+      }
+
+      function nextQuizStep() {
+        if (!quizAnswered) return;
+        if (quizIndex < QUIZ_DATA.length - 1) {
+          quizIndex++;
+          renderQuizQuestion();
+        } else {
+          showQuizSummary();
+        }
+      }
+
+      function showQuizSummary() {
+        quizBody.style.display = 'none';
+        quizSummary.style.display = 'block';
+        var stars = '';
+        for (var i = 0; i < 5; i++) {
+          stars += i < quizScore ? '⭐' : '☆';
+        }
+        document.getElementById('summaryStars').textContent = stars;
+        document.getElementById('summaryScoreText').textContent = 'ได้คะแนน ' + quizScore + ' / ' + QUIZ_DATA.length + ' คะแนน';
+        var msg = 'เยี่ยมมากเลย! ลองกลับไปเล่นพับกระดาษและวาดรูปเพิ่มเพื่อความแม่นยำนะ 😊';
+        if (quizScore === 5) msg = 'สุดยอดอัจฉริยะแกนสมมาตร! ตอบถูกครบทั้ง 5 ข้อเลย 🎉';
+        else if (quizScore >= 3) msg = 'เก่งมากเลย! เข้าใจเรื่องแกนสมมาตรได้ดีมากแล้ว 👏';
+        document.getElementById('summaryEncourageText').textContent = msg;
+      }
+
+      function restartQuiz() {
+        quizIndex = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      }
+
+      quizNextBtn.addEventListener('click', nextQuizStep);
+      document.getElementById('quizRestartBtn').addEventListener('click', restartQuiz);
+      renderQuizQuestion();
+
+      // ---------- Global Keyboard Shortcuts: Space / R ----------
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') {
+          if (tag === 'button') return; // let focused button handle its own Space click
+          e.preventDefault();
+          if (currentStep === 1) {
+            animateFold(!isFolded);
+          } else if (currentStep === 2) {
+            triggerGridFold();
+          } else if (currentStep === 3) {
+            if (quizSummary.style.display === 'block') {
+              restartQuiz();
+            } else if (quizAnswered) {
+              nextQuizStep();
+            }
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (currentStep === 1) {
+            showAllAxes = false;
+            usingFakeAxis = false;
+            activeAxisIdx = 0;
+            cancelFold();
+            updateExplorerUI();
+            renderExplorer(0);
+            showToast('รีเซ็ตรูปเรียบร้อยแล้ว');
+          } else if (currentStep === 2) {
+            clearGrid();
+            showToast('ล้างตารางเรียบร้อยแล้ว');
+          } else if (currentStep === 3) {
+            restartQuiz();
+            showToast('เริ่มทำแบบทดสอบใหม่แล้ว');
+          }
+        }
+      });
+
+      // Ensure KaTeX runs after deferred scripts load
+      window.addEventListener('load', function () {
+        renderMath(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

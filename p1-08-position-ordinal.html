@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.1 บทที่ 8: การบอกตำแหน่งและอันดับที่ | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #E2E8F0;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --pos: #10B981;
+      --pos-soft: rgba(16, 185, 129, 0.14);
+      --neg: #EF4444;
+      --neg-soft: rgba(239, 68, 68, 0.13);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #8B5CF6;
+      --purple-soft: rgba(139, 92, 246, 0.14);
+      --coral: #F97316;
+      --coral-soft: rgba(249, 115, 22, 0.14);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-size-base: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-card: #1E293B;
+      --bg-subtle: #0F172A;
+      --bg-hover: #334155;
+      --border: #334155;
+      --border-strong: #475569;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-soft: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --pos: #34D399;
+      --pos-soft: rgba(52, 211, 153, 0.18);
+      --neg: #F87171;
+      --neg-soft: rgba(248, 113, 113, 0.18);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --coral: #FB923C;
+      --coral-soft: rgba(251, 146, 60, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.40);
+    }
+
+    html[data-large-font="true"] {
+      --font-size-base: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Classroom-First Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.65rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, transform 0.1s ease;
+      min-height: 40px;
+    }
+
+    .btn-back:hover {
+      background: var(--bg-hover);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* Stepper Navigation */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      min-height: 60px;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text-main);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .step-label-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .step-label-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      display: block;
+    }
+
+    /* Panels & Cards */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-success {
+      background: var(--pos);
+      color: #FFFFFF;
+    }
+
+    /* Step 1: Position Words & Classroom Scene */
+    .pos-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pos-chip {
+      padding: 0.5rem 0.95rem;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pos-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .pos-chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .scene-svg-wrap {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      overflow: hidden;
+    }
+
+    .scene-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .scene-obj {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .scene-obj:hover {
+      filter: brightness(1.06);
+    }
+
+    .scene-obj.dimmed {
+      opacity: 0.42;
+    }
+
+    .scene-obj.highlighted .highlight-ring {
+      opacity: 1;
+      animation: pulseRing 1.3s ease-in-out infinite;
+    }
+
+    .scene-obj.ref-highlighted .ref-ring {
+      opacity: 1;
+    }
+
+    .highlight-ring {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .ref-ring {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { stroke-width: 4; opacity: 0.95; }
+      50% { stroke-width: 7; opacity: 0.55; }
+    }
+
+    .explain-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .explain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: fit-content;
+    }
+
+    .explain-heading {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .explain-text {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .teacher-tip {
+      background: var(--bg-card);
+      border-left: 4px solid var(--pos);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Step 2: Ordinal Numbers */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 0.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 0.45rem 0.95rem;
+      min-height: 40px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .direction-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .dir-btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .dir-btn {
+      padding: 0.5rem 1rem;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dir-btn.active {
+      background: var(--pos);
+      border-color: var(--pos);
+      color: #FFFFFF;
+    }
+
+    .race-track {
+      position: relative;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .finish-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .race-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .race-lane {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      position: relative;
+      min-height: 62px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .race-lane:hover {
+      border-color: var(--primary);
+    }
+
+    .race-lane.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lane-track-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      position: relative;
+      margin: 0 1rem;
+    }
+
+    .runner-token {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ordinal-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .ord-1 { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; }
+    .ord-2 { background: #E2E8F0; color: #334155; border: 1px solid #94A3B8; }
+    .ord-3 { background: #FFEDD5; color: #C2410C; border: 1px solid #FB923C; }
+    .ord-other { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border-strong); }
+
+    /* Queue Lineup */
+    .queue-stage {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(95px, 1fr));
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .queue-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .queue-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .queue-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .queue-avatar {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .queue-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .ordinal-spotlight {
+      background: var(--bg-subtle);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 12px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--pos);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-visual {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      min-height: 110px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-opt {
+      padding: 0.85rem 1rem;
+      min-height: 52px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--pos);
+      background: var(--pos-soft);
+      color: var(--text-main);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--neg);
+      background: var(--neg-soft);
+      color: var(--text-main);
+    }
+
+    .quiz-feedback {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--pos-soft);
+      border: 1px solid var(--pos);
+    }
+
+    .quiz-feedback.err {
+      background: var(--neg-soft);
+      border: 1px solid var(--neg);
+    }
+
+    /* Footer Navigation & Shortcuts */
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .shortcut-hint {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    /* Pen Annotation Overlay */
+    #pen-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #pen-canvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pen-palette.active {
+      display: flex;
+    }
+
+    .pen-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px var(--border-strong);
+      cursor: pointer;
+    }
+
+    .pen-swatch.active {
+      box-shadow: 0 0 0 3px var(--primary);
+      transform: scale(1.1);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .scene-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 8</span>
+    <a href="missions.html?activity=108">★ เก็บดาว</a>
+  </nav>
+  <canvas id="pen-canvas" aria-hidden="true"></canvas>
+  <div id="pen-palette" class="pen-palette" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="pen-swatch active" data-color="#2563EB" style="background:#2563EB" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-swatch" data-color="#EF4444" style="background:#EF4444" aria-label="สีแดง"></button>
+    <button type="button" class="pen-swatch" data-color="#10B981" style="background:#10B981" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-swatch" data-color="#F59E0B" style="background:#F59E0B" aria-label="สีส้ม"></button>
+    <button type="button" id="pen-eraser-btn" class="tool-btn btn-sm">ยางลบ</button>
+    <button type="button" id="pen-clear-btn" class="tool-btn btn-sm">ล้างจอ</button>
+    <button type="button" id="pen-close-btn" class="btn btn-primary btn-sm">ปิดปากกา</button>
+  </div>
+
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+
+        <div class="brand-title-wrap">
+          <span class="brand-badge">KRU DO MATH • ป.1 เล่ม 2</span>
+          <h1 class="app-title">บทที่ 8: การบอกตำแหน่งและอันดับที่</h1>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" id="btn-font" class="tool-btn" title="ขยายตัวอักษรสำหรับจอห้องเรียน">A+</button>
+        <button type="button" id="btn-theme" class="tool-btn" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" id="btn-pen" class="tool-btn" title="วาดเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="btn-fullscreen" class="tool-btn" title="เต็มหน้าจอ" aria-label="เต็มหน้าจอ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span>
+          <span class="step-label-title">บอกตำแหน่ง</span>
+          <span class="step-label-sub">ซ้าย ขวา บน ล่าง หน้า หลัง ใน นอก ระหว่าง</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2">
+        <span class="step-num">2</span>
+        <span>
+          <span class="step-label-title">อันดับที่</span>
+          <span class="step-label-sub">ที่ 1, ที่ 2, ที่ 3 ... นับจากซ้าย/ขวา/เส้นชัย</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3">
+        <span class="step-num">3</span>
+        <span>
+          <span class="step-label-title">ทดสอบความเข้าใจ</span>
+          <span class="step-label-sub">แบบฝึกหัดโต้ตอบ 5 ข้อ พร้อมเฉลยทันที</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: บอกตำแหน่ง -->
+    <section id="step-1" class="step-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏫 สำรวจห้องเรียนหรรษา: คำบอกตำแหน่ง</h2>
+          <button type="button" id="btn-toggle-labels" class="btn btn-outline btn-sm">🏷️ ซ่อนป้ายชื่อ (โหมดถาม-ตอบ)</button>
+        </div>
+
+        <div id="pos-chips" class="pos-chips" role="group" aria-label="เลือกคำบอกตำแหน่ง">
+          <button type="button" class="pos-chip active" data-pos="ซ้าย">⬅️ ซ้าย</button>
+          <button type="button" class="pos-chip" data-pos="ขวา">➡️ ขวา</button>
+          <button type="button" class="pos-chip" data-pos="บน">⬆️ บน</button>
+          <button type="button" class="pos-chip" data-pos="ล่าง">⬇️ ล่าง</button>
+          <button type="button" class="pos-chip" data-pos="หน้า">👇 หน้า</button>
+          <button type="button" class="pos-chip" data-pos="หลัง">👆 หลัง</button>
+          <button type="button" class="pos-chip" data-pos="ข้างใน">📥 ข้างใน</button>
+          <button type="button" class="pos-chip" data-pos="ข้างนอก">📤 ข้างนอก</button>
+          <button type="button" class="pos-chip" data-pos="ระหว่าง">↔️ ระหว่าง</button>
+        </div>
+
+        <div class="scene-grid">
+          <div class="scene-svg-wrap">
+            <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพจำลองห้องเรียนและชั้นวางของสำหรับเรียนรู้ตำแหน่ง">
+              <!-- Room Background -->
+              <rect x="0" y="0" width="760" height="310" fill="#EFF6FF"/>
+              <rect x="0" y="310" width="760" height="130" fill="#FDE68A"/>
+              <line x1="0" y1="310" x2="760" y2="310" stroke="#D97706" stroke-width="3"/>
+
+              <!-- Shelf Frame (Left Half) -->
+              <rect x="35" y="45" width="340" height="215" rx="14" fill="#B45309"/>
+              <rect x="48" y="58" width="314" height="82" rx="6" fill="#FEF3C7"/>
+              <rect x="48" y="152" width="314" height="94" rx="6" fill="#FEF3C7"/>
+
+              <!-- Ball (ซ้าย / บน) -->
+              <g class="scene-obj" data-obj="ball">
+                <circle class="highlight-ring" cx="105" cy="100" r="34" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <circle class="ref-ring" cx="105" cy="100" r="34" fill="none" stroke="#10B981" stroke-width="4"/>
+                <text x="105" y="106" text-anchor="middle" font-size="40">⚽</text>
+                <text class="svg-label" x="105" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">ลูกบอล</text>
+              </g>
+
+              <!-- Teddy Bear (ระหว่าง) -->
+              <g class="scene-obj" data-obj="bear">
+                <circle class="highlight-ring" cx="205" cy="100" r="34" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <circle class="ref-ring" cx="205" cy="100" r="34" fill="none" stroke="#10B981" stroke-width="4"/>
+                <text x="205" y="106" text-anchor="middle" font-size="40">🧸</text>
+                <text class="svg-label" x="205" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">ตุ๊กตาหมี</text>
+              </g>
+
+              <!-- Books (ขวา) -->
+              <g class="scene-obj" data-obj="book">
+                <circle class="highlight-ring" cx="305" cy="100" r="34" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <circle class="ref-ring" cx="305" cy="100" r="34" fill="none" stroke="#10B981" stroke-width="4"/>
+                <text x="305" y="106" text-anchor="middle" font-size="40">📚</text>
+                <text class="svg-label" x="305" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">หนังสือ</text>
+              </g>
+
+              <!-- Clock on Top of Shelf (บน) -->
+              <g class="scene-obj" data-obj="clock">
+                <circle class="highlight-ring" cx="205" cy="28" r="24" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <circle class="ref-ring" cx="205" cy="28" r="24" fill="none" stroke="#10B981" stroke-width="4"/>
+                <text x="205" y="38" text-anchor="middle" font-size="32">⏰</text>
+                <text class="svg-label" x="255" y="34" text-anchor="start" font-size="13" font-weight="700" fill="#1E293B">นาฬิกา</text>
+              </g>
+
+              <!-- Pencil Box Under Shelf (ล่าง) -->
+              <g class="scene-obj" data-obj="shoes">
+                <rect class="highlight-ring" x="155" y="272" width="100" height="44" rx="12" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <text x="205" y="303" text-anchor="middle" font-size="34">👟</text>
+                <text class="svg-label" x="205" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">รองเท้า (ข้างล่าง)</text>
+              </g>
+
+              <!-- Basket with Apple Inside & Orange Outside (Lower Shelf) -->
+              <g>
+                <rect x="82" y="182" width="110" height="52" rx="12" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                <text class="svg-label" x="137" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#78350F">ตะกร้า</text>
+              </g>
+              <g class="scene-obj" data-obj="apple">
+                <circle class="highlight-ring" cx="137" cy="196" r="26" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <text x="137" y="206" text-anchor="middle" font-size="34">🍎</text>
+                <text class="svg-label" x="137" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">แอปเปิล (ข้างใน)</text>
+              </g>
+              <g class="scene-obj" data-obj="orange">
+                <circle class="highlight-ring" cx="265" cy="206" r="28" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <text x="265" y="216" text-anchor="middle" font-size="36">🍊</text>
+                <text class="svg-label" x="265" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">ส้ม (ข้างนอก)</text>
+              </g>
+
+              <!-- Right Half: Desk with Cat (หน้า) & Bag (หลัง) -->
+              <!-- Backpack (ข้างหลังโต๊ะ) -->
+              <g class="scene-obj" data-obj="bag">
+                <circle class="highlight-ring" cx="590" cy="215" r="36" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <text x="590" y="228" text-anchor="middle" font-size="46">🎒</text>
+                <text class="svg-label" x="590" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">กระเป๋า (ข้างหลัง)</text>
+              </g>
+
+              <!-- Desk -->
+              <g class="scene-obj" data-obj="desk">
+                <rect class="ref-ring" x="470" y="220" width="210" height="90" rx="10" fill="none" stroke="#10B981" stroke-width="4"/>
+                <rect x="475" y="225" width="200" height="22" rx="6" fill="#92400E"/>
+                <rect x="492" y="247" width="14" height="65" fill="#78350F"/>
+                <rect x="644" y="247" width="14" height="65" fill="#78350F"/>
+                <text class="svg-label" x="575" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#78350F">โต๊ะเรียน</text>
+              </g>
+
+              <!-- Cat (ข้างหน้าโต๊ะ) -->
+              <g class="scene-obj" data-obj="cat">
+                <circle class="highlight-ring" cx="545" cy="340" r="36" fill="none" stroke="#2563EB" stroke-dasharray="6 4"/>
+                <text x="545" y="352" text-anchor="middle" font-size="46">🐱</text>
+                <text class="svg-label" x="545" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">น้องแมว (ข้างหน้า)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="explain-box" aria-live="polite">
+            <span class="explain-badge" id="pos-badge">คำบอกตำแหน่ง: ซ้าย</span>
+            <h3 class="explain-heading" id="pos-heading">ลูกบอลอยู่ทางซ้าย</h3>
+            <p class="explain-text" id="pos-desc">ลูกบอล ⚽ อยู่ทาง <strong>ซ้าย</strong> ของตุ๊กตาหมี 🧸 บนชั้นวางของชั้นบน</p>
+            <div class="teacher-tip" id="pos-tip">
+              💡 <strong>ชวนเด็กสังเกต:</strong> ลองถามนักเรียนว่า "จากตุ๊กตาหมี หันหน้าเข้าหาชั้นวาง ทางซ้ายมือคือของชิ้นไหน?"
+            </div>
+            <div style="font-size:0.88rem;color:var(--text-soft);">
+              👆 คลิกที่สิ่งของในภาพ หรือกดเลือกคำบอกตำแหน่งด้านบนได้เลย
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="shortcut-hint"><span class="kbd">Space</span> ขั้นถัดไป &nbsp;•&nbsp; <span class="kbd">R</span> รีเซ็ต</span>
+          <button type="button" id="btn-to-step2" class="btn btn-primary">ไปขั้นที่ 2: อันดับที่ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: อันดับที่ -->
+    <section id="step-2" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏁 อันดับที่ (Ordinal Numbers)</h2>
+          <div class="mode-switch" role="tablist" aria-label="เลือกกิจกรรมอันดับที่">
+            <button type="button" class="mode-btn active" data-ord-mode="race">🐾 แข่งวิ่งสัตว์น่ารัก</button>
+            <button type="button" class="mode-btn" data-ord-mode="queue">🎒 เข้าแถวหน้าเสาธง</button>
+          </div>
+        </div>
+
+        <div class="direction-bar">
+          <div>
+            <strong>ทิศทางการนับ:</strong>
+            <span id="dir-summary-label" style="color:var(--primary);font-weight:700;">นับจากเส้นชัย (ขวาไปซ้าย ⬅️)</span>
+          </div>
+          <div class="dir-btn-group">
+            <button type="button" class="dir-btn active" data-dir="right">นับจากขวา / เส้นชัย ⬅️</button>
+            <button type="button" class="dir-btn" data-dir="left">นับจากซ้าย ➡️</button>
+            <button type="button" id="btn-shuffle-ord" class="btn btn-outline btn-sm">🎲 สุ่มลำดับใหม่</button>
+          </div>
+        </div>
+
+        <!-- Race Track View -->
+        <div id="race-view">
+          <div class="race-track">
+            <div class="finish-banner">
+              <span>🚦 จุดเริ่มต้น (ซ้าย)</span>
+              <span style="color:var(--neg);">🏁 เส้นชัย (ขวา)</span>
+            </div>
+            <div id="race-lanes" class="race-lanes"></div>
+          </div>
+        </div>
+
+        <!-- Queue View -->
+        <div id="queue-view" style="display:none;">
+          <div id="queue-stage" class="queue-stage"></div>
+        </div>
+
+        <div class="ordinal-spotlight" id="ord-spotlight" aria-live="polite">
+          <div>
+            <div style="font-weight:700;font-size:1.1rem;" id="ord-spot-title">คลิกที่ตัวละครเพื่อดูอันดับที่</div>
+            <div style="color:var(--text-muted);" id="ord-spot-desc">การนับจากซ้ายหรือนับจากขวา อาจทำให้อันดับที่ของสิ่งเดียวกันเปลี่ยนไป!</div>
+          </div>
+          <div id="ord-katex-box" style="font-weight:700;"></div>
+        </div>
+
+        <div class="step-footer">
+          <span class="shortcut-hint"><span class="kbd">Space</span> ขั้นถัดไป &nbsp;•&nbsp; <span class="kbd">R</span> สุ่มลำดับใหม่</span>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="btn-back-step1" class="btn btn-outline">← กลับขั้นที่ 1</button>
+            <button type="button" id="btn-to-step3" class="btn btn-primary">ไปขั้นที่ 3: ทดสอบความเข้าใจ →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ทดสอบความเข้าใจ -->
+    <section id="step-3" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 ทดสอบความเข้าใจ (5 ข้อ)</h2>
+          <span id="quiz-score-badge" class="brand-badge">คะแนน: 0 / 5</span>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <span id="quiz-q-counter" style="font-weight:700;">ข้อที่ 1 จาก 5</span>
+          <div class="progress-track">
+            <div id="quiz-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="quiz-active-area">
+          <div id="quiz-visual" class="quiz-visual"></div>
+          <h3 id="quiz-question" style="margin:0 0 1rem;font-size:1.2rem;"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" id="btn-quiz-next" class="btn btn-primary" style="display:none;">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <div id="quiz-done-area" style="display:none;text-align:center;padding:1.5rem 0.5rem;">
+          <div style="font-size:3.2rem;margin-bottom:0.5rem;" id="quiz-trophy">🏆</div>
+          <h3 style="margin:0 0 0.5rem;font-size:1.45rem;" id="quiz-done-title">เก่งมาก! ทำครบทั้ง 5 ข้อแล้ว</h3>
+          <p style="margin:0 0 1.25rem;font-size:1.1rem;color:var(--text-muted);" id="quiz-done-sub"></p>
+          <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" id="btn-quiz-retry" class="btn btn-primary">🔄 ทำแบบทดสอบอีกครั้ง</button>
+            <button type="button" id="btn-quiz-review" class="btn btn-outline">🏫 กลับไปทบทวนบทเรียน</button>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="shortcut-hint"><span class="kbd">Space</span> ข้อถัดไป &nbsp;•&nbsp; <span class="kbd">R</span> เริ่มใหม่</span>
+          <button type="button" id="btn-back-step2" class="btn btn-outline">← กลับขั้นที่ 2</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage helpers
+      function safeGet(key, fallback) {
+        try {
+          var val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // Toast helper
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      // Theme & Large Font
+      var htmlEl = document.documentElement;
+      var btnTheme = document.getElementById('btn-theme');
+      var btnFont = document.getElementById('btn-font');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        btnTheme.textContent = theme === 'dark' ? '☀️' : '🌙';
+        safeSet('krudomath_theme', theme);
+      }
+
+      applyTheme(safeGet('krudomath_theme', 'light'));
+
+      btnTheme.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'เปลี่ยนเป็นโหมดกลางคืน' : 'เปลี่ยนเป็นโหมดสว่าง');
+      });
+
+      btnFont.addEventListener('click', function () {
+        var isLarge = htmlEl.getAttribute('data-large-font') === 'true';
+        htmlEl.setAttribute('data-large-font', isLarge ? 'false' : 'true');
+        btnFont.classList.toggle('active', !isLarge);
+        showToast(!isLarge ? 'เปิดโหมดตัวอักษรใหญ่ (A+)' : 'กลับสู่ขนาดตัวอักษรปกติ');
+      });
+
+      // Fullscreen
+      document.getElementById('btn-fullscreen').addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          } else {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (e) {}
+      });
+
+      // Pen Annotation Overlay (Touch-safe)
+      var penCanvas = document.getElementById('pen-canvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penPalette = document.getElementById('pen-palette');
+      var btnPen = document.getElementById('btn-pen');
+      var penActive = false;
+      var penColor = '#2563EB';
+      var penEraser = false;
+      var drawing = false;
+      var lastPt = null;
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var imgData = null;
+        if (penCanvas.width > 0 && penCanvas.height > 0) {
+          try { imgData = penCtx.getImageData(0, 0, penCanvas.width, penCanvas.height); } catch (e) {}
+        }
+        penCanvas.width = w * dpr;
+        penCanvas.height = h * dpr;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (imgData) {
+          try { penCtx.putImageData(imgData, 0, 0); } catch (e) {}
+        }
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        penCanvas.classList.toggle('active', penActive);
+        penPalette.classList.toggle('active', penActive);
+        btnPen.classList.toggle('active', penActive);
+        if (penActive) showToast('เปิดปากกาวาดบนหน้าจอแล้ว');
+      }
+
+      btnPen.addEventListener('click', function () { togglePen(); });
+      document.getElementById('pen-close-btn').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('pen-clear-btn').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('ล้างเส้นปากกาแล้ว');
+      });
+      document.getElementById('pen-eraser-btn').addEventListener('click', function () {
+        penEraser = !penEraser;
+        document.getElementById('pen-eraser-btn').classList.toggle('active', penEraser);
+      });
+
+      document.querySelectorAll('.pen-swatch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          penColor = sw.getAttribute('data-color');
+          penEraser = false;
+          document.getElementById('pen-eraser-btn').classList.remove('active');
+          document.querySelectorAll('.pen-swatch').forEach(function (s) { s.classList.remove('active'); });
+          sw.classList.add('active');
+        });
+      });
+
+      function getPointerPos(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        drawing = true;
+        lastPt = getPointerPos(e);
+        penCanvas.setPointerCapture(e.pointerId);
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !drawing || !lastPt) return;
+        var pt = getPointerPos(e);
+        penCtx.save();
+        if (penEraser) {
+          penCtx.globalCompositeOperation = 'destination-out';
+          penCtx.lineWidth = 22;
+        } else {
+          penCtx.globalCompositeOperation = 'source-over';
+          penCtx.strokeStyle = penColor;
+          penCtx.lineWidth = 4;
+        }
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.beginPath();
+        penCtx.moveTo(lastPt.x, lastPt.y);
+        penCtx.lineTo(pt.x, pt.y);
+        penCtx.stroke();
+        penCtx.restore();
+        lastPt = pt;
+      });
+
+      penCanvas.addEventListener('pointerup', function () { drawing = false; lastPt = null; });
+      penCanvas.addEventListener('pointercancel', function () { drawing = false; lastPt = null; });
+
+      // Stepper State
+      var currentStep = 1;
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        document.querySelectorAll('.step-tab').forEach(function (tab) {
+          tab.classList.toggle('active', Number(tab.getAttribute('data-step')) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'step-' + stepNum);
+        });
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goToStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+      document.getElementById('btn-to-step2').addEventListener('click', function () { goToStep(2); });
+      document.getElementById('btn-back-step1').addEventListener('click', function () { goToStep(1); });
+      document.getElementById('btn-to-step3').addEventListener('click', function () { goToStep(3); });
+      document.getElementById('btn-back-step2').addEventListener('click', function () { goToStep(2); });
+
+      // =========================================================
+      // STEP 1: Position Words & Classroom Scene
+      // =========================================================
+      var POSITION_DATA = {
+        'ซ้าย': {
+          targets: ['ball'],
+          refs: ['bear'],
+          heading: 'ลูกบอลอยู่ทางซ้าย',
+          desc: 'ลูกบอล ⚽ อยู่ทาง <strong>ซ้าย</strong> ของตุ๊กตาหมี 🧸 บนชั้นวางของชั้นบน',
+          tip: '💡 ชวนเด็กสังเกต: เมื่อมองตรงไปที่ชั้นวางของ ฝั่งซ้ายมือของเราคือลูกบอล ⚽'
+        },
+        'ขวา': {
+          targets: ['book'],
+          refs: ['bear'],
+          heading: 'หนังสืออยู่ทางขวา',
+          desc: 'หนังสือ 📚 อยู่ทาง <strong>ขวา</strong> ของตุ๊กตาหมี 🧸 บนชั้นวางของชั้นบน',
+          tip: '💡 ชวนเด็กสังเกต: ยกมือขวาขึ้น แล้วชี้ไปที่ฝั่งขวาของชั้นวางของ จะเจอหนังสือ 📚'
+        },
+        'บน': {
+          targets: ['clock'],
+          refs: [],
+          heading: 'นาฬิกาอยู่ข้างบน',
+          desc: 'นาฬิกา ⏰ อยู่ <strong>ข้างบน</strong> สุดของชั้นวางของ',
+          tip: '💡 ชวนเด็กสังเกต: มองขึ้นด้านบนของชั้นวาง จะเห็นนาฬิกา ⏰ วางอยู่บนหลังคาชั้น'
+        },
+        'ล่าง': {
+          targets: ['shoes'],
+          refs: [],
+          heading: 'รองเท้าอยู่ข้างล่าง',
+          desc: 'รองเท้า 👟 วางอยู่ <strong>ข้างล่าง</strong> ใต้ชั้นวางของ',
+          tip: '💡 ชวนเด็กสังเกต: มองลงมาที่พื้นใต้ชั้นวางของ จะเห็นรองเท้า 👟 วางอยู่ข้างล่าง'
+        },
+        'หน้า': {
+          targets: ['cat'],
+          refs: ['desk'],
+          heading: 'น้องแมวอยู่ข้างหน้า',
+          desc: 'น้องแมว 🐱 นั่งอยู่ <strong>ข้างหน้า</strong> โต๊ะเรียน',
+          tip: '💡 ชวนเด็กสังเกต: น้องแมวอยู่ด้านหน้าที่เรามองเห็นเต็มตัวหน้าโต๊ะเรียน'
+        },
+        'หลัง': {
+          targets: ['bag'],
+          refs: ['desk'],
+          heading: 'กระเป๋าอยู่ข้างหลัง',
+          desc: 'กระเป๋า 🎒 วางอยู่ <strong>ข้างหลัง</strong> โต๊ะเรียน',
+          tip: '💡 ชวนเด็กสังเกต: กระเป๋าถูกโต๊ะเรียนบังอยู่บางส่วน แปลว่าอยู่ข้างหลังโต๊ะ'
+        },
+        'ข้างใน': {
+          targets: ['apple'],
+          refs: [],
+          heading: 'แอปเปิลอยู่ข้างในตะกร้า',
+          desc: 'แอปเปิล 🍎 วางอยู่ <strong>ข้างใน</strong> ตะกร้าสีส้ม',
+          tip: '💡 ชวนเด็กสังเกต: อะไรอยู่ในขอบเขตของตะกร้าบ้าง? คำตอบคือ แอปเปิล 🍎'
+        },
+        'ข้างนอก': {
+          targets: ['orange'],
+          refs: [],
+          heading: 'ส้มอยู่ข้างนอกตะกร้า',
+          desc: 'ส้ม 🍊 วางอยู่ <strong>ข้างนอก</strong> ตะกร้าสีส้ม',
+          tip: '💡 ชวนเด็กสังเกต: ส้มวางแยกออกมาข้าง ๆ ไม่ได้อยู่ในตะกร้า จึงเรียกว่าอยู่ข้างนอก'
+        },
+        'ระหว่าง': {
+          targets: ['bear'],
+          refs: ['ball', 'book'],
+          heading: 'ตุ๊กตาหมีอยู่ระหว่างกลาง',
+          desc: 'ตุ๊กตาหมี 🧸 อยู่ <strong>ระหว่าง</strong> ลูกบอล ⚽ กับ หนังสือ 📚',
+          tip: '💡 ชวนเด็กสังเกต: คำว่า "ระหว่าง" ต้องมีของขนาบทั้ง 2 ข้าง (ซ้ายและขวา)'
+        }
+      };
+
+      var OBJ_TO_POS = {
+        ball: 'ซ้าย',
+        bear: 'ระหว่าง',
+        book: 'ขวา',
+        clock: 'บน',
+        shoes: 'ล่าง',
+        cat: 'หน้า',
+        bag: 'หลัง',
+        desk: 'หน้า',
+        apple: 'ข้างใน',
+        orange: 'ข้างนอก'
+      };
+
+      var labelsVisible = true;
+      var activePos = 'ซ้าย';
+
+      function selectPosition(posKey) {
+        activePos = posKey;
+        var data = POSITION_DATA[posKey];
+        if (!data) return;
+
+        document.querySelectorAll('.pos-chip').forEach(function (chip) {
+          chip.classList.toggle('active', chip.getAttribute('data-pos') === posKey);
+        });
+
+        document.getElementById('pos-badge').textContent = 'คำบอกตำแหน่ง: ' + posKey;
+        document.getElementById('pos-heading').textContent = data.heading;
+        document.getElementById('pos-desc').innerHTML = data.desc;
+        document.getElementById('pos-tip').innerHTML = data.tip;
+
+        document.querySelectorAll('.scene-obj').forEach(function (el) {
+          var id = el.getAttribute('data-obj');
+          var isTarget = data.targets.indexOf(id) !== -1;
+          var isRef = data.refs.indexOf(id) !== -1;
+          el.classList.toggle('highlighted', isTarget);
+          el.classList.toggle('ref-highlighted', isRef);
+          el.classList.toggle('dimmed', !isTarget && !isRef);
+        });
+      }
+
+      document.querySelectorAll('.pos-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectPosition(chip.getAttribute('data-pos'));
+        });
+      });
+
+      document.querySelectorAll('.scene-obj').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var objId = el.getAttribute('data-obj');
+          var mapped = OBJ_TO_POS[objId] || 'ซ้าย';
+          selectPosition(mapped);
+        });
+      });
+
+      document.getElementById('btn-toggle-labels').addEventListener('click', function () {
+        labelsVisible = !labelsVisible;
+        document.querySelectorAll('.svg-label').forEach(function (lbl) {
+          lbl.style.display = labelsVisible ? 'block' : 'none';
+        });
+        this.textContent = labelsVisible ? '🏷️ ซ่อนป้ายชื่อ (โหมดถาม-ตอบ)' : '🏷️ แสดงป้ายชื่อ';
+      });
+
+      selectPosition('ซ้าย');
+
+      // =========================================================
+      // STEP 2: Ordinal Numbers (Animal Race & Queue Lineup)
+      // =========================================================
+      var ordMode = 'race'; // 'race' | 'queue'
+      var countDir = 'right'; // 'right' (from finish line / right) | 'left' (from left)
+      var selectedRunnerId = 'rabbit';
+
+      var RACE_ANIMALS = [
+        { id: 'rabbit', name: 'กระต่าย', emoji: '🐇', posPct: 86 },
+        { id: 'dog', name: 'สุนัข', emoji: '🐶', posPct: 70 },
+        { id: 'cat', name: 'แมว', emoji: '🐱', posPct: 54 },
+        { id: 'duck', name: 'เป็ด', emoji: '🦆', posPct: 38 },
+        { id: 'turtle', name: 'เต่า', emoji: '🐢', posPct: 22 }
+      ];
+
+      var QUEUE_KIDS = [
+        { id: 'k1', name: 'ต้นกล้า', emoji: '👦' },
+        { id: 'k2', name: 'มะลิ', emoji: '👧' },
+        { id: 'k3', name: 'ปันปัน', emoji: '🧒' },
+        { id: 'k4', name: 'น้ำใส', emoji: '👧🏽' },
+        { id: 'k5', name: 'ภูผา', emoji: '👦🏽' }
+      ];
+
+      function getOrdClass(rank) {
+        if (rank === 1) return 'ord-1';
+        if (rank === 2) return 'ord-2';
+        if (rank === 3) return 'ord-3';
+        return 'ord-other';
+      }
+
+      function renderOrdinalStage() {
+        var dirText = countDir === 'right'
+          ? (ordMode === 'race' ? 'นับจากเส้นชัย (ขวาไปซ้าย ⬅️)' : 'นับจากขวาไปซ้าย ⬅️')
+          : 'นับจากซ้ายไปขวา ➡️';
+        document.getElementById('dir-summary-label').textContent = dirText;
+
+        if (ordMode === 'race') {
+          document.getElementById('race-view').style.display = 'block';
+          document.getElementById('queue-view').style.display = 'none';
+
+          var sorted = RACE_ANIMALS.slice().sort(function (a, b) {
+            return countDir === 'right' ? b.posPct - a.posPct : a.posPct - b.posPct;
+          });
+          var rankMap = {};
+          sorted.forEach(function (item, idx) {
+            rankMap[item.id] = idx + 1;
+          });
+
+          var lanesEl = document.getElementById('race-lanes');
+          lanesEl.innerHTML = '';
+          RACE_ANIMALS.forEach(function (animal) {
+            var rank = rankMap[animal.id];
+            var lane = document.createElement('div');
+            lane.className = 'race-lane' + (selectedRunnerId === animal.id ? ' selected' : '');
+            lane.innerHTML =
+              '<span style="font-weight:700;min-width:74px;">' + animal.name + '</span>' +
+              '<div class="lane-track-bar">' +
+                '<div class="runner-token" style="left:' + animal.posPct + '%;">' +
+                  '<span style="font-size:1.45rem;">' + animal.emoji + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<span class="ordinal-pill ' + getOrdClass(rank) + '">ที่ ' + rank + '</span>';
+            lane.addEventListener('click', function () {
+              selectedRunnerId = animal.id;
+              renderOrdinalStage();
+            });
+            lanesEl.appendChild(lane);
+          });
+
+          var sel = RACE_ANIMALS.find(function (a) { return a.id === selectedRunnerId; }) || RACE_ANIMALS[0];
+          var selRank = rankMap[sel.id];
+          updateSpotlight(sel.emoji + ' ' + sel.name, selRank, dirText);
+        } else {
+          document.getElementById('race-view').style.display = 'none';
+          document.getElementById('queue-view').style.display = 'block';
+
+          var stageEl = document.getElementById('queue-stage');
+          stageEl.innerHTML = '';
+          var total = QUEUE_KIDS.length;
+          QUEUE_KIDS.forEach(function (kid, idx) {
+            var rank = countDir === 'left' ? idx + 1 : total - idx;
+            var card = document.createElement('div');
+            card.className = 'queue-card' + (selectedRunnerId === kid.id ? ' selected' : '');
+            card.innerHTML =
+              '<span class="ordinal-pill ' + getOrdClass(rank) + '">ที่ ' + rank + '</span>' +
+              '<div class="queue-avatar">' + kid.emoji + '</div>' +
+              '<div class="queue-name">' + kid.name + '</div>';
+            card.addEventListener('click', function () {
+              selectedRunnerId = kid.id;
+              renderOrdinalStage();
+            });
+            stageEl.appendChild(card);
+          });
+
+          var selIdx = QUEUE_KIDS.findIndex(function (k) { return k.id === selectedRunnerId; });
+          if (selIdx === -1) selIdx = 0;
+          var selKid = QUEUE_KIDS[selIdx];
+          var kidRank = countDir === 'left' ? selIdx + 1 : total - selIdx;
+          updateSpotlight(selKid.emoji + ' ' + selKid.name, kidRank, dirText);
+        }
+      }
+
+      function updateSpotlight(label, rank, dirText) {
+        document.getElementById('ord-spot-title').textContent = label + ' อยู่ลำดับที่ ' + rank;
+        document.getElementById('ord-spot-desc').textContent = 'เมื่อ' + dirText + ' จะนับได้เป็นอันดับที่ ' + rank;
+        var katexBox = document.getElementById('ord-katex-box');
+        if (window.katex) {
+          try {
+            window.katex.render('\\text{อันดับที่ } ' + rank, katexBox, { throwOnError: false });
+          } catch (e) {
+            katexBox.textContent = 'อันดับที่ ' + rank;
+          }
+        } else {
+          katexBox.textContent = 'อันดับที่ ' + rank;
+        }
+      }
+
+      function shuffleOrdinals() {
+        if (ordMode === 'race') {
+          var spots = [88, 71, 55, 38, 20];
+          for (var i = spots.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = spots[i];
+            spots[i] = spots[j];
+            spots[j] = tmp;
+          }
+          RACE_ANIMALS.forEach(function (a, idx) { a.posPct = spots[idx]; });
+        } else {
+          for (var k = QUEUE_KIDS.length - 1; k > 0; k--) {
+            var r = Math.floor(Math.random() * (k + 1));
+            var t = QUEUE_KIDS[k];
+            QUEUE_KIDS[k] = QUEUE_KIDS[r];
+            QUEUE_KIDS[r] = t;
+          }
+        }
+        renderOrdinalStage();
+        showToast('สุ่มลำดับใหม่แล้ว!');
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ordMode = btn.getAttribute('data-ord-mode');
+          document.querySelectorAll('.mode-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          selectedRunnerId = ordMode === 'race' ? RACE_ANIMALS[0].id : QUEUE_KIDS[0].id;
+          renderOrdinalStage();
+        });
+      });
+
+      document.querySelectorAll('.dir-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          countDir = btn.getAttribute('data-dir');
+          document.querySelectorAll('.dir-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderOrdinalStage();
+        });
+      });
+
+      document.getElementById('btn-shuffle-ord').addEventListener('click', shuffleOrdinals);
+      renderOrdinalStage();
+
+      // =========================================================
+      // STEP 3: 5-Question Interactive Quiz
+      // =========================================================
+      var QUIZ_QUESTIONS = [
+        {
+          visual: '<div style="font-size:2.4rem;display:flex;gap:1.5rem;align-items:center;"><span>⚽</span><span>🧸</span><span>📚</span></div>',
+          q: 'จากภาพ สิ่งของใดอยู่ "ระหว่าง" ลูกบอลกับหนังสือ?',
+          options: ['ลูกบอล', 'ตุ๊กตาหมี', 'หนังสือ', 'ไม่มีคำตอบ'],
+          answer: 1,
+          explain: 'ตุ๊กตาหมี 🧸 อยู่ตรงกลางระหว่างลูกบอล ⚽ (ซ้าย) กับหนังสือ 📚 (ขวา)'
+        },
+        {
+          visual: '<div style="text-align:center;"><div style="font-size:2rem;border:3px solid #F59E0B;border-radius:12px;padding:0.4rem 1rem;display:inline-block;">🍎</div> <span style="font-size:2rem;margin-left:1rem;">🍊</span><div style="font-size:0.9rem;color:var(--text-soft);margin-top:0.3rem;">(ตะกร้า) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (วางข้างๆ)</div></div>',
+          q: 'แอปเปิล 🍎 อยู่ตำแหน่งใดของตะกร้า?',
+          options: ['ข้างนอกตะกร้า', 'ข้างในตะกร้า', 'ข้างล่างตะกร้า', 'ข้างหลังตะกร้า'],
+          answer: 1,
+          explain: 'แอปเปิล 🍎 อยู่ในกรอบตะกร้า จึงเรียกว่าอยู่ "ข้างใน" ตะกร้า'
+        },
+        {
+          visual: '<div style="font-size:2.2rem;display:flex;gap:1rem;align-items:center;"><span>🚦</span><span>🐢</span><span>🦆</span><span>🐱</span><span>🐇</span><span>🏁</span></div>',
+          q: 'ในการแข่งวิ่ง เมื่อนับจาก "เส้นชัย (🏁)" สัตว์ใดเข้าเส้นชัยเป็นอันดับที่ 1?',
+          options: ['เต่า 🐢', 'เป็ด 🦆', 'แมว 🐱', 'กระต่าย 🐇'],
+          answer: 3,
+          explain: 'กระต่าย 🐇 อยู่ใกล้เส้นชัย 🏁 มากที่สุด จึงเป็นอันดับที่ 1'
+        },
+        {
+          visual: '<div style="font-size:2.2rem;display:flex;gap:1.2rem;align-items:center;"><span>👦</span><span>👧</span><span>🧒</span><span>👧🏽</span></div><div style="width:100%;text-align:center;font-size:0.9rem;color:var(--text-soft);">ต้นกล้า &nbsp;&nbsp; มะลิ &nbsp;&nbsp; ปันปัน &nbsp;&nbsp; น้ำใส</div>',
+          q: 'ถ้านับจาก "ซ้ายไปขวา" น้องปันปัน 🧒 ยืนอยู่เป็นอันดับที่เท่าไร?',
+          options: ['อันดับที่ 1', 'อันดับที่ 2', 'อันดับที่ 3', 'อันดับที่ 4'],
+          answer: 2,
+          explain: 'นับจากซ้าย: 1. ต้นกล้า, 2. มะลิ, 3. ปันปัน → ปันปันอยู่ "อันดับที่ 3"'
+        },
+        {
+          visual: '<div style="font-size:2.2rem;display:flex;gap:1.2rem;align-items:center;"><span>👦</span><span>👧</span><span>🧒</span><span>👧🏽</span></div><div style="width:100%;text-align:center;font-size:0.9rem;color:var(--text-soft);">ต้นกล้า &nbsp;&nbsp; มะลิ &nbsp;&nbsp; ปันปัน &nbsp;&nbsp; น้ำใส</div>',
+          q: 'จากแถวเดิม ถ้านับจาก "ขวาไปซ้าย" น้องมะลิ 👧 จะอยู่เป็นอันดับที่เท่าไร?',
+          options: ['อันดับที่ 1', 'อันดับที่ 2', 'อันดับที่ 3', 'อันดับที่ 4'],
+          answer: 2,
+          explain: 'นับจากขวา: 1. น้ำใส, 2. ปันปัน, 3. มะลิ → มะลิอยู่ "อันดับที่ 3"'
+        }
+      ];
+
+      var quizIdx = 0;
+      var quizScore = 0;
+      var quizAnswered = false;
+
+      function renderQuizQuestion() {
+        var activeArea = document.getElementById('quiz-active-area');
+        var doneArea = document.getElementById('quiz-done-area');
+
+        if (quizIdx >= QUIZ_QUESTIONS.length) {
+          activeArea.style.display = 'none';
+          doneArea.style.display = 'block';
+          document.getElementById('quiz-progress-fill').style.width = '100%';
+          document.getElementById('quiz-q-counter').textContent = 'เสร็จสิ้น 5 / 5 ข้อ';
+          document.getElementById('quiz-trophy').textContent = quizScore >= 4 ? '🏆' : '🌟';
+          document.getElementById('quiz-done-title').textContent =
+            quizScore === 5 ? 'สุดยอด! ได้คะแนนเต็ม 5/5 เลย' : 'เก่งมาก! ทำครบทั้ง 5 ข้อแล้ว';
+          document.getElementById('quiz-done-sub').textContent =
+            'นักเรียนได้คะแนน ' + quizScore + ' เต็ม 5 คะแนน';
+          return;
+        }
+
+        activeArea.style.display = 'block';
+        doneArea.style.display = 'none';
+        quizAnswered = false;
+
+        var item = QUIZ_QUESTIONS[quizIdx];
+        document.getElementById('quiz-q-counter').textContent = 'ข้อที่ ' + (quizIdx + 1) + ' จาก ' + QUIZ_QUESTIONS.length;
+        document.getElementById('quiz-progress-fill').style.width = ((quizIdx / QUIZ_QUESTIONS.length) * 100) + '%';
+        document.getElementById('quiz-score-badge').textContent = 'คะแนน: ' + quizScore + ' / 5';
+        document.getElementById('quiz-visual').innerHTML = item.visual;
+        document.getElementById('quiz-question').textContent = (quizIdx + 1) + '. ' + item.q;
+
+        var fb = document.getElementById('quiz-feedback');
+        fb.className = 'quiz-feedback';
+        fb.textContent = '';
+        document.getElementById('btn-quiz-next').style.display = 'none';
+
+        var optsEl = document.getElementById('quiz-options');
+        optsEl.innerHTML = '';
+        var letters = ['ก.', 'ข.', 'ค.', 'ง.'];
+        item.options.forEach(function (optText, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = '<span style="color:var(--primary);font-weight:700;">' + letters[idx] + '</span><span>' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            var allBtns = optsEl.querySelectorAll('.quiz-opt');
+            allBtns.forEach(function (b, bIdx) {
+              b.disabled = true;
+              if (bIdx === item.answer) b.classList.add('correct');
+              else if (bIdx === idx) b.classList.add('wrong');
+            });
+
+            if (idx === item.answer) {
+              quizScore++;
+              fb.className = 'quiz-feedback show ok';
+              fb.textContent = '✅ ถูกต้อง! ' + item.explain;
+            } else {
+              fb.className = 'quiz-feedback show err';
+              fb.textContent = '❌ ลองดูใหม่นะ: ' + item.explain;
+            }
+            document.getElementById('quiz-score-badge').textContent = 'คะแนน: ' + quizScore + ' / 5';
+            var nextBtn = document.getElementById('btn-quiz-next');
+            nextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1 ? 'ดูสรุปคะแนน →' : 'ข้อถัดไป →';
+            nextBtn.style.display = 'inline-flex';
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function resetQuiz() {
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      }
+
+      document.getElementById('btn-quiz-next').addEventListener('click', function () {
+        quizIdx++;
+        renderQuizQuestion();
+      });
+      document.getElementById('btn-quiz-retry').addEventListener('click', resetQuiz);
+      document.getElementById('btn-quiz-review').addEventListener('click', function () { goToStep(1); });
+
+      renderQuizQuestion();
+
+      // =========================================================
+      // Keyboard Shortcuts: Space (Next) & R (Reset)
+      // =========================================================
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (currentStep === 1) {
+            goToStep(2);
+          } else if (currentStep === 2) {
+            goToStep(3);
+          } else if (currentStep === 3) {
+            if (quizIdx < QUIZ_QUESTIONS.length && quizAnswered) {
+              quizIdx++;
+              renderQuizQuestion();
+            }
+          }
+        } else if (e.code === 'KeyR') {
+          if (currentStep === 1) {
+            selectPosition('ซ้าย');
+            showToast('รีเซ็ตขั้นที่ 1 แล้ว');
+          } else if (currentStep === 2) {
+            shuffleOrdinals();
+          } else if (currentStep === 3) {
+            resetQuiz();
+            showToast('เริ่มทำแบบทดสอบใหม่แล้ว');
+          }
+        }
+      });
+
+      // Render KaTeX if available
+      if (window.renderMathInElement) {
+        try {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

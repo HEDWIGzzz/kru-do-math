@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.6 บทที่ 2: เศษส่วน | KRU DO MATH</title>
+
+  <!-- Google Fonts -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2FA;
+      --surface-soft: #F8FAFE;
+      --text: #182033;
+      --text-muted: #52607A;
+      --border: #DCE4F2;
+      --border-strong: #C3D0E8;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+
+      --shadow-card: 0 4px 0 rgba(24, 32, 51, 0.08);
+      --shadow-btn: 0 3px 0 rgba(24, 32, 51, 0.14);
+      --radius-card: 1.25rem;
+      --radius-md: 0.9rem;
+      --radius-pill: 999px;
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-alt: #273449;
+      --surface-soft: #172133;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --indigo: #818CF8;
+      --indigo-dark: #4F46E5;
+      --indigo-soft: rgba(79, 70, 229, 0.2);
+
+      --teal: #2DD4BF;
+      --teal-dark: #0D9488;
+      --teal-soft: rgba(13, 148, 136, 0.22);
+
+      --amber: #FBBF24;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+
+      --coral: #FB7185;
+      --coral-dark: #E11D48;
+      --coral-soft: rgba(244, 63, 94, 0.2);
+
+      --emerald: #34D399;
+      --emerald-dark: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.2);
+
+      --shadow-card: 0 4px 0 rgba(2, 6, 23, 0.55);
+      --shadow-btn: 0 3px 0 rgba(2, 6, 23, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.08), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.08), transparent 26%);
+    }
+
+    /* Sticky Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .toolbar-left,
+    .toolbar-right,
+    .hud-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: 1.5px solid color-mix(in srgb, var(--indigo) 25%, transparent);
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--indigo);
+      background: var(--surface-soft);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(24, 32, 51, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      border-color: var(--indigo-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+      border-color: var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #182033;
+      box-shadow: 0 3px 0 var(--amber-dark);
+    }
+
+    .btn-amber:hover {
+      background: #F59E0B;
+      filter: brightness(1.03);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    .btn-coral:hover {
+      background: #E11D48;
+      border-color: var(--coral-dark);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+
+    .btn-sm {
+      padding: 0.34rem 0.65rem;
+      font-size: 0.82rem;
+      border-radius: 0.65rem;
+    }
+
+    .btn.active-tool {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    /* HUD Pills */
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid transparent;
+    }
+
+    .hud-xp {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+
+    .hud-streak {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border-color: color-mix(in srgb, var(--coral) 35%, transparent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3.5rem;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-card);
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 5px 0 rgba(49, 46, 129, 0.38);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0.35rem 0 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    .hero-shortcuts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.95rem;
+      font-size: 0.82rem;
+      z-index: 1;
+    }
+
+    .kbd {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.92);
+      color: #182033;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.35rem;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* 3-Step Tabs */
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--indigo-dark);
+    }
+
+    .step-tab.active .step-sub {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .step-num {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.75rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .step-tab[data-step="2"] .step-num {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .step-tab[data-step="3"] .step-num {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Section Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .badge-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+    /* Preset Chips */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 0.2rem;
+    }
+
+    /* Fraction Inputs Grid (Lab 1) */
+    .fraction-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .frac-input-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      position: relative;
+    }
+
+    .frac-input-card.color-0 { border-top: 5px solid #4F46E5; }
+    .frac-input-card.color-1 { border-top: 5px solid #0D9488; }
+    .frac-input-card.color-2 { border-top: 5px solid #F59E0B; }
+
+    .frac-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .mixed-editor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.22rem;
+    }
+
+    .field-stack label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .num-input {
+      width: 68px;
+      padding: 0.42rem 0.35rem;
+      border-radius: 0.65rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
+
+    .frac-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .frac-line {
+      width: 72px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+
+    /* Fraction Bar Visualizer */
+    .bars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bar-row {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bar-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .bar-track-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .unit-bar {
+      position: relative;
+      width: min(210px, 100%);
+      height: 36px;
+      border-radius: 0.55rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .unit-bar.small {
+      height: 28px;
+    }
+
+    .unit-segment {
+      height: 100%;
+      flex: 1;
+      border-right: 1px solid rgba(255, 255, 255, 0.55);
+      transition: background-color 0.2s ease;
+    }
+
+    .unit-segment:last-child {
+      border-right: none;
+    }
+
+    .unit-segment.empty {
+      background: var(--surface-alt);
+      border-right: 1px dashed var(--border-strong);
+    }
+
+    .unit-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lcm-box {
+      background: var(--indigo-soft);
+      border: 2px solid color-mix(in srgb, var(--indigo) 30%, transparent);
+      border-radius: 1rem;
+      padding: 1rem 1.15rem;
+      margin-top: 0.75rem;
+    }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .conv-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 0.8rem 0.95rem;
+      text-align: center;
+      font-size: 1.02rem;
+    }
+
+    .order-banner {
+      background: var(--emerald-soft);
+      border: 2px solid color-mix(in srgb, var(--emerald) 40%, transparent);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .order-banner .katex-display {
+      margin: 0.25rem 0;
+    }
+
+    /* Lab 2: Mixed Operations Solver */
+    .expr-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: stretch;
+      margin-bottom: 0.75rem;
+    }
+
+    .expr-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.9rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .expr-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--surface);
+    }
+
+    .keypad {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .key-btn {
+      min-width: 2.35rem;
+      height: 2.2rem;
+      border-radius: 0.6rem;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.55rem;
+    }
+
+    .key-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .key-btn.op {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: color-mix(in srgb, var(--indigo) 30%, transparent);
+    }
+
+    .order-rule-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.9rem;
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+    }
+
+    .step-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .solve-step {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--teal);
+      border-radius: 0.95rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .solve-step.paren { border-left-color: var(--indigo); }
+    .solve-step.muldiv { border-left-color: var(--amber); }
+    .solve-step.addsub { border-left-color: var(--coral); }
+    .solve-step.final {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .solve-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .solve-expr {
+      font-size: 1.08rem;
+      overflow-x: auto;
+      padding: 0.2rem 0;
+    }
+
+    .solve-detail {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .error-box {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border: 2px solid color-mix(in srgb, var(--coral) 45%, transparent);
+      border-radius: 0.9rem;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Word Problem Reveal Card */
+    .wp-question {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      padding: 1rem 1.15rem;
+      background: var(--amber-soft);
+      border: 2px solid color-mix(in srgb, var(--amber) 45%, transparent);
+      border-radius: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .wp-solution {
+      display: none;
+      margin-top: 0.85rem;
+      border-top: 2px dashed var(--border-strong);
+      padding-top: 0.9rem;
+    }
+
+    .wp-solution.revealed {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .wp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .wp-info {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .wp-info strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--indigo);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Lab 3: Quiz */
+    .quiz-progress-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-dot {
+      flex: 1;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      transition: background-color 0.2s ease;
+    }
+
+    .q-dot.current {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+    }
+
+    .q-dot.correct {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+    }
+
+    .q-dot.wrong {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+    }
+
+    .quiz-q-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0.5rem 0 1rem;
+      line-height: 1.6;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-opt {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 3px 0 rgba(24, 32, 51, 0.08);
+      transition: border-color 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+    }
+
+    .opt-letter {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 0.55rem;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      border-radius: 1rem;
+      padding: 1rem 1.15rem;
+      border: 2px solid transparent;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .quiz-feedback.bad {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.85rem;
+      max-width: 620px;
+      margin: 1.25rem auto;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.9rem;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    /* Touch-safe Drawing Overlay */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #drawCanvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-dock {
+      position: fixed;
+      bottom: 1.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.42rem 0.8rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: nowrap;
+    }
+
+    .pen-dock.visible {
+      display: flex;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--border-strong);
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 2.5px var(--indigo);
+      transform: scale(1.1);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1.25rem;
+      z-index: 120;
+      background: #182033;
+      color: #FFFFFF;
+      padding: 0.65rem 1rem;
+      border-radius: 0.9rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .step-tabs {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 1.2rem;
+      }
+      .hero-shortcuts {
+        display: none;
+      }
+      .toolbar-inner {
+        justify-content: center;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p6">‹ กลับคลังสื่อ</a>
+    <span>ป.6 · บท 2</span>
+    <a href="missions.html?activity=602">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+
+        <span class="brand-badge">🧭 Explorer Quest</span>
+      </div>
+
+      <div class="hud-group" aria-label="Gamification HUD">
+        <span class="hud-pill hud-xp" id="hudXp">⚡ 0 XP</span>
+        <span class="hud-pill hud-streak" id="hudStreak">🔥 0 Streak</span>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-sm" id="btnFontScale" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="btnTheme" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" class="btn btn-sm" id="btnPen" title="เปิด/ปิดปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="btnFullscreen" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-tag">📚 คณิตศาสตร์ ป.6 เล่ม 1 • สสวท. (พ.ศ. 2560)</div>
+        <h1>บทที่ 2: เศษส่วน</h1>
+        <p>ผจญภัยเรียนรู้การเปรียบเทียบด้วย ค.ร.น. การบวก ลบ คูณ หารระคน และโจทย์ปัญหาหลายขั้นตอน พร้อมภารกิจสะสม XP</p>
+      </div>
+      <div class="hero-shortcuts">
+        <div><span class="kbd">Space</span> ซ่อน/เฉลยโจทย์ปัญหา</div>
+        <div><span class="kbd">R</span> ล้างกระดานเขียน / รีเซ็ตข้อ</div>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow Tabs -->
+    <nav class="step-tabs" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">ห้องทดลอง ค.ร.น.</div>
+          <div class="step-sub">เปรียบเทียบ &amp; เรียงลำดับเศษส่วน</div>
+        </div>
+      </button>
+
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">ห้องทดลองระคน</div>
+          <div class="step-sub">บวก ลบ คูณ หาร &amp; โจทย์ปัญหา</div>
+        </div>
+      </button>
+
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">ภารกิจทดสอบ</div>
+          <div class="step-sub">5 ข้อท้าทายรับ XP &amp; Streak</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1: LCM COMPARE & ORDER LAB ==================== -->
+    <section class="step-panel active" id="panelStep1">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧪 ห้องทดลองเปรียบเทียบและเรียงลำดับด้วย ค.ร.น.</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnToggleCount">จำนวน 3 ค่า</button>
+            <button type="button" class="btn btn-sm btn-amber" id="btnRandomLcm">🎲 สุ่มโจทย์</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnComputeLcm">🔍 คำนวณ &amp; เรียงลำดับ</button>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">โจทย์ตัวอย่าง:</span>
+          <button type="button" class="btn btn-sm lcm-preset" data-preset="0">$\frac{2}{3},\ \frac{5}{6},\ \frac{7}{9}$</button>
+          <button type="button" class="btn btn-sm lcm-preset" data-preset="1">$1\frac{1}{4},\ 1\frac{3}{8},\ 1\frac{1}{2}$</button>
+          <button type="button" class="btn btn-sm lcm-preset" data-preset="2">$\frac{3}{4},\ \frac{5}{8},\ \frac{7}{12}$</button>
+          <button type="button" class="btn btn-sm lcm-preset" data-preset="3">$2\frac{1}{3},\ \frac{11}{5}$</button>
+        </div>
+
+        <div class="fraction-inputs-grid" id="lcmInputsGrid"></div>
+        <div id="lcmError" class="error-box" style="display:none; margin-bottom:0.85rem;"></div>
+
+        <div class="bars-container" id="lcmBars"></div>
+
+        <div id="lcmExplanation"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: MIXED OPERATIONS LAB ==================== -->
+    <section class="step-panel" id="panelStep2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚙️ ห้องทดลองบวก ลบ คูณ หารระคน</h2>
+          <button type="button" class="btn btn-teal btn-sm" id="btnSolveExpr">▶ แสดงวิธีทำทีละขั้น</button>
+        </div>
+
+        <div class="order-rule-strip">
+          <span>ลำดับการคำนวณ:</span>
+          <span class="badge badge-indigo">1. วงเล็บ ( )</span>
+          <span>&rarr;</span>
+          <span class="badge badge-amber">2. คูณ / หาร (ซ้ายไปขวา)</span>
+          <span>&rarr;</span>
+          <span class="badge badge-coral">3. บวก / ลบ (ซ้ายไปขวา)</span>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">โจทย์ตัวอย่าง:</span>
+          <button type="button" class="btn btn-sm expr-preset" data-expr="1/2 + 2/3 × 3/4">ไม่มีวงเล็บ (+ ×)</button>
+          <button type="button" class="btn btn-sm expr-preset" data-expr="(1/2 + 1/3) ÷ 5/6">มีวงเล็บ (+ ÷)</button>
+          <button type="button" class="btn btn-sm expr-preset" data-expr="2 1/2 - 3/4 ÷ 1/2">จำนวนคละ (- ÷)</button>
+          <button type="button" class="btn btn-sm expr-preset" data-expr="(3 1/4 - 1 1/2) × 4/7">จำนวนคละในวงเล็บ</button>
+        </div>
+
+        <div class="expr-input-row">
+          <input type="text" id="exprInput" class="expr-input" value="1/2 + 2/3 × 3/4" aria-label="นิพจน์เศษส่วนระคน" placeholder="เช่น 2 1/2 + (3/4 ÷ 1/2)">
+          <button type="button" class="btn btn-sm" id="btnClearExpr">ล้าง</button>
+        </div>
+
+        <div class="keypad" aria-label="แป้นกดสัญลักษณ์">
+          <button type="button" class="key-btn op" data-ins=" + ">+</button>
+          <button type="button" class="key-btn op" data-ins=" - ">−</button>
+          <button type="button" class="key-btn op" data-ins=" × ">×</button>
+          <button type="button" class="key-btn op" data-ins=" ÷ ">÷</button>
+          <button type="button" class="key-btn op" data-ins="(">(</button>
+          <button type="button" class="key-btn op" data-ins=")">)</button>
+          <button type="button" class="key-btn" data-ins="/">/</button>
+          <button type="button" class="key-btn" data-ins=" ">เว้นวรรค</button>
+          <button type="button" class="key-btn" data-ins="1/2">$\frac{1}{2}$</button>
+          <button type="button" class="key-btn" data-ins="3/4">$\frac{3}{4}$</button>
+          <button type="button" class="key-btn" data-ins="2 1/3">$2\frac{1}{3}$</button>
+        </div>
+
+        <div id="exprError" class="error-box" style="display:none; margin-bottom:0.85rem;"></div>
+        <div id="exprSteps" class="step-timeline"></div>
+      </div>
+
+      <!-- Multi-step Word Problem Reveal/Hide -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📖 โจทย์ปัญหาหลายขั้นตอน</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnPrevWp">◀ ก่อนหน้า</button>
+            <button type="button" class="btn btn-sm" id="btnNextWp">ถัดไป ▶</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnRevealWp">👁️ แสดงเฉลย (Space)</button>
+          </div>
+        </div>
+
+        <div id="wpCounter" class="badge badge-amber" style="margin-bottom:0.65rem;">ข้อที่ 1 / 3</div>
+        <div class="wp-question" id="wpQuestion"></div>
+        <div class="wp-solution" id="wpSolution"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: EXPLORER QUEST QUIZ ==================== -->
+    <section class="step-panel" id="panelStep3">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ภารกิจทดสอบ Explorer Quest (5 ข้อ)</h2>
+          <button type="button" class="btn btn-sm" id="btnRestartQuiz">🔄 เริ่มใหม่ (R)</button>
+        </div>
+
+        <div class="quiz-progress-bar" id="quizProgress"></div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">KRU DO MATH • สื่อการสอนคณิตศาสตร์ ป.6 เล่ม 1 บทที่ 2: เศษส่วน (สสวท. พ.ศ. 2560)</div>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <canvas id="drawCanvas"></canvas>
+  <div class="pen-dock" id="penDock" role="toolbar" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch active" data-color="#F43F5E" style="background:#F43F5E;" title="สีแดงคอรัล"></button>
+    <button type="button" class="swatch" data-color="#4F46E5" style="background:#4F46E5;" title="สีน้ำเงินคราม"></button>
+    <button type="button" class="swatch" data-color="#0D9488" style="background:#0D9488;" title="สีเขียวหัวเป็ด"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn btn-sm" id="btnPenErase">🧹 ลบหมึก</button>
+    <button type="button" class="btn btn-sm btn-coral" id="btnPenClose">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------- Safe Storage & State -------------------- */
+      const STORAGE_KEY = "krudomath_p6_02_fractions_v1";
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function safeWriteStorage(obj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (err) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      const saved = safeReadStorage();
+
+      const state = {
+        xp: Number.isFinite(saved.xp) ? saved.xp : 0,
+        streak: Number.isFinite(saved.streak) ? saved.streak : 0,
+        theme: saved.theme === "dark" ? "dark" : "light",
+        fontScaleIndex: Number.isInteger(saved.fontScaleIndex) ? saved.fontScaleIndex : 0,
+        activeStep: 1,
+        lcmCount: 3,
+        lcmItems: [
+          { w: 0, n: 2, d: 3 },
+          { w: 0, n: 5, d: 6 },
+          { w: 0, n: 7, d: 9 }
+        ],
+        lcmAwardedSignature: "",
+        wpIndex: 0,
+        wpRevealed: false,
+        quizIndex: 0,
+        quizAnswered: false,
+        quizCorrectCount: 0,
+        quizBestStreak: 0,
+        quizResults: [null, null, null, null, null],
+        quizFinished: false,
+        penActive: false,
+        penColor: "#F43F5E"
+      };
+
+      const FONT_SCALES = [1, 1.12, 1.24];
+      const ITEM_COLORS = ["#4F46E5", "#0D9488", "#F59E0B"];
+
+      function persistState() {
+        safeWriteStorage({
+          xp: state.xp,
+          streak: state.streak,
+          theme: state.theme,
+          fontScaleIndex: state.fontScaleIndex
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function updateHud() {
+        const xpEl = document.getElementById("hudXp");
+        const stEl = document.getElementById("hudStreak");
+        if (xpEl) xpEl.textContent = "⚡ " + state.xp + " XP";
+        if (stEl) stEl.textContent = "🔥 " + state.streak + " Streak";
+      }
+
+      function addXp(amount, label) {
+        state.xp += amount;
+        persistState();
+        updateHud();
+        if (label) showToast("+" + amount + " XP • " + label);
+      }
+
+      /* -------------------- Math / Fraction Engine -------------------- */
+      function gcd(a, b) {
+        let x = Math.abs(Math.trunc(a));
+        let y = Math.abs(Math.trunc(b));
+        while (y !== 0) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x || 1;
+      }
+
+      function lcmTwo(a, b) {
+        const x = Math.abs(Math.trunc(a));
+        const y = Math.abs(Math.trunc(b));
+        if (x === 0 || y === 0) return 0;
+        return (x / gcd(x, y)) * y;
+      }
+
+      function lcmList(arr) {
+        return arr.reduce((acc, v) => lcmTwo(acc, v), 1);
+      }
+
+      function makeFrac(num, den) {
+        if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) {
+          throw new Error("ตัวส่วนต้องไม่เป็นศูนย์");
+        }
+        let n = Math.trunc(num);
+        let d = Math.trunc(den);
+        if (d < 0) {
+          n = -n;
+          d = -d;
+        }
+        const g = gcd(n, d);
+        return { n: n / g, d: d / g };
+      }
+
+      function fracToLatex(f, preferMixed) {
+        if (f.n === 0) return "0";
+        const neg = f.n < 0 ? "-" : "";
+        const absN = Math.abs(f.n);
+        if (f.d === 1) return neg + absN;
+        if (preferMixed && absN > f.d) {
+          const q = Math.floor(absN / f.d);
+          const r = absN % f.d;
+          return r === 0 ? neg + q : neg + q + "\\frac{" + r + "}{" + f.d + "}";
+        }
+        return neg + "\\frac{" + absN + "}{" + f.d + "}";
+      }
+
+      function fracRawLatex(n, d) {
+        if (d === 1) return String(n);
+        return "\\frac{" + n + "}{" + d + "}";
+      }
+
+      function primeFactorize(num) {
+        let n = Math.trunc(num);
+        const factors = {};
+        let p = 2;
+        while (p * p <= n) {
+          while (n % p === 0) {
+            factors[p] = (factors[p] || 0) + 1;
+            n = n / p;
+          }
+          p = p === 2 ? 3 : p + 2;
+        }
+        if (n > 1) factors[n] = (factors[n] || 0) + 1;
+        return factors;
+      }
+
+      function factorObjToLatex(obj) {
+        const keys = Object.keys(obj).map(Number).sort((a, b) => a - b);
+        if (keys.length === 0) return "1";
+        return keys.map(k => (obj[k] > 1 ? k + "^{" + obj[k] + "}" : String(k))).join(" \\times ");
+      }
+
+      /* -------------------- KaTeX Renderer Helper -------------------- */
+      function renderMathIn(el) {
+        if (!el || typeof window.renderMathInElement !== "function") return;
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      /* -------------------- Theme, Font Scale & Fullscreen -------------------- */
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const btn = document.getElementById("btnTheme");
+        if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      }
+
+      function applyFontScale() {
+        const scale = FONT_SCALES[state.fontScaleIndex] || 1;
+        document.documentElement.style.setProperty("--font-scale", String(scale));
+        const btn = document.getElementById("btnFontScale");
+        if (btn) btn.textContent = scale === 1 ? "A+" : (scale === 1.12 ? "A++" : "A");
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        persistState();
+        applyTheme();
+      });
+
+      document.getElementById("btnFontScale").addEventListener("click", () => {
+        state.fontScaleIndex = (state.fontScaleIndex + 1) % FONT_SCALES.length;
+        persistState();
+        applyFontScale();
+        showToast("ขนาดตัวอักษร: " + Math.round(FONT_SCALES[state.fontScaleIndex] * 100) + "%");
+      });
+
+      document.getElementById("btnFullscreen").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast("เบราว์เซอร์ไม่รองรับโหมดเต็มจอในหน้านี้");
+            });
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      /* -------------------- Tabs -------------------- */
+      function setActiveStep(step) {
+        state.activeStep = step;
+        document.querySelectorAll(".step-tab").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.step) === step);
+        });
+        document.querySelectorAll(".step-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === "panelStep" + step);
+        });
+        renderMathIn(document.getElementById("panelStep" + step));
+      }
+
+      document.querySelectorAll(".step-tab").forEach(btn => {
+        btn.addEventListener("click", () => setActiveStep(Number(btn.dataset.step)));
+      });
+
+      /* -------------------- STEP 1: LCM COMPARE & ORDER LAB -------------------- */
+      const LCM_PRESETS = [
+        [{ w: 0, n: 2, d: 3 }, { w: 0, n: 5, d: 6 }, { w: 0, n: 7, d: 9 }],
+        [{ w: 1, n: 1, d: 4 }, { w: 1, n: 3, d: 8 }, { w: 1, n: 1, d: 2 }],
+        [{ w: 0, n: 3, d: 4 }, { w: 0, n: 5, d: 8 }, { w: 0, n: 7, d: 12 }],
+        [{ w: 2, n: 1, d: 3 }, { w: 0, n: 11, d: 5 }]
+      ];
+
+      function renderLcmInputs() {
+        const grid = document.getElementById("lcmInputsGrid");
+        const countBtn = document.getElementById("btnToggleCount");
+        countBtn.textContent = "จำนวน " + state.lcmCount + " ค่า";
+
+        let html = "";
+        for (let i = 0; i < state.lcmCount; i++) {
+          const item = state.lcmItems[i] || { w: 0, n: 1, d: 2 };
+          html += `
+            <div class="frac-input-card color-${i}">
+              <div class="frac-card-head">
+                <span style="color:${ITEM_COLORS[i]}">● ค่าที่ ${i + 1}</span>
+                <span class="badge" style="background:${ITEM_COLORS[i]}1F;color:${ITEM_COLORS[i]}">${item.w > 0 ? "จำนวนคละ" : "เศษส่วน"}</span>
+              </div>
+              <div class="mixed-editor">
+                <div class="field-stack">
+                  <label for="lcmW${i}">จำนวนเต็ม</label>
+                  <input type="number" min="0" max="10" step="1" class="num-input lcm-in" data-idx="${i}" data-part="w" id="lcmW${i}" value="${item.w}">
+                </div>
+                <div class="frac-stack">
+                  <input type="number" min="0" max="99" step="1" class="num-input lcm-in" data-idx="${i}" data-part="n" id="lcmN${i}" value="${item.n}" aria-label="ตัวเศษค่าที่ ${i + 1}">
+                  <div class="frac-line"></div>
+                  <input type="number" min="1" max="50" step="1" class="num-input lcm-in" data-idx="${i}" data-part="d" id="lcmD${i}" value="${item.d}" aria-label="ตัวส่วนค่าที่ ${i + 1}">
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll(".lcm-in").forEach(input => {
+          input.addEventListener("input", () => {
+            const idx = Number(input.dataset.idx);
+            const part = input.dataset.part;
+            const val = Number(input.value);
+            if (!state.lcmItems[idx]) state.lcmItems[idx] = { w: 0, n: 1, d: 2 };
+            state.lcmItems[idx][part] = Number.isFinite(val) ? Math.trunc(val) : 0;
+            renderLcmLab(false);
+          });
+        });
+      }
+
+      function buildFractionBarHtml(totalNum, den, color, maxUnits) {
+        const value = totalNum / den;
+        const unitsNeeded = Math.max(1, Math.min(maxUnits, Math.ceil(value)));
+        let remaining = totalNum;
+        let unitsHtml = "";
+
+        for (let u = 0; u < unitsNeeded; u++) {
+          const fillParts = Math.max(0, Math.min(den, remaining));
+          remaining -= fillParts;
+          let segs = "";
+          if (den <= 18) {
+            for (let s = 0; s < den; s++) {
+              const filled = s < fillParts;
+              segs += `<div class="unit-segment ${filled ? "" : "empty"}" style="${filled ? "background:" + color + ";" : ""}"></div>`;
+            }
+          } else {
+            const pct = (fillParts / den) * 100;
+            segs = `<div style="width:${pct}%;height:100%;background:${color};"></div><div style="flex:1;background:var(--surface-alt);"></div>`;
+          }
+          unitsHtml += `<div class="unit-bar">${segs}</div>`;
+        }
+
+        if (value > maxUnits) {
+          unitsHtml += `<span class="unit-label">... (ค่ามากกว่า ${maxUnits} หน่วย)</span>`;
+        }
+        return unitsHtml;
+      }
+
+      function renderLcmLab(awardXp) {
+        const errBox = document.getElementById("lcmError");
+        const barsEl = document.getElementById("lcmBars");
+        const expEl = document.getElementById("lcmExplanation");
+
+        const active = state.lcmItems.slice(0, state.lcmCount);
+        const parsed = [];
+
+        for (let i = 0; i < active.length; i++) {
+          const it = active[i];
+          if (it.w < 0 || it.n < 0 || it.d <= 0) {
+            errBox.style.display = "block";
+            errBox.textContent = "กรุณากรอกจำนวนเต็มและตัวเศษ ≥ 0 และตัวส่วนต้องมากกว่า 0";
+            barsEl.innerHTML = "";
+            expEl.innerHTML = "";
+            return;
+          }
+          const impNum = it.w * it.d + it.n;
+          parsed.push({
+            idx: i,
+            w: it.w,
+            n: it.n,
+            d: it.d,
+            impNum,
+            color: ITEM_COLORS[i],
+            origLatex: it.w > 0 ? (it.n === 0 ? String(it.w) : it.w + "\\frac{" + it.n + "}{" + it.d + "}") : fracRawLatex(it.n, it.d),
+            impLatex: fracRawLatex(impNum, it.d),
+            decimal: impNum / it.d
+          });
+        }
+
+        errBox.style.display = "none";
+
+        const maxVal = Math.max(...parsed.map(p => p.decimal), 1);
+        const maxUnits = Math.min(4, Math.max(1, Math.ceil(maxVal)));
+
+        barsEl.innerHTML = parsed.map(p => `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <div class="bar-title" style="color:${p.color};">
+                <span>ค่าที่ ${p.idx + 1}:</span>
+                <span style="color:var(--text);">$${p.origLatex}${p.w > 0 ? " = " + p.impLatex : ""}$</span>
+              </div>
+              <span class="badge" style="background:${p.color}1F;color:${p.color}">≈ ${p.decimal.toFixed(3)}</span>
+            </div>
+            <div class="bar-track-wrap">
+              ${buildFractionBarHtml(p.impNum, p.d, p.color, maxUnits)}
+            </div>
+          </div>
+        `).join("");
+
+        const dens = parsed.map(p => p.d);
+        const commonDen = lcmList(dens);
+
+        const uniqueDens = [...new Set(dens)];
+        const factorLines = uniqueDens.map(d => {
+          const f = primeFactorize(d);
+          return `$${d} = ${factorObjToLatex(f)}$`;
+        }).join(" &nbsp;&nbsp;|&nbsp;&nbsp; ");
+
+        const lcmFactorLatex = factorObjToLatex(primeFactorize(commonDen));
+
+        const converted = parsed.map(p => {
+          const mult = commonDen / p.d;
+          const newNum = p.impNum * mult;
+          return { ...p, mult, newNum };
+        });
+
+        const sorted = [...converted].sort((a, b) => a.newNum - b.newNum);
+        const sortedLatexParts = [];
+        for (let i = 0; i < sorted.length; i++) {
+          if (i > 0) {
+            sortedLatexParts.push(sorted[i].newNum === sorted[i - 1].newNum ? "=" : "<");
+          }
+          sortedLatexParts.push(sorted[i].origLatex);
+        }
+
+        const sortedCommonParts = [];
+        for (let i = 0; i < sorted.length; i++) {
+          if (i > 0) {
+            sortedCommonParts.push(sorted[i].newNum === sorted[i - 1].newNum ? "=" : "<");
+          }
+          sortedCommonParts.push("\\frac{" + sorted[i].newNum + "}{" + commonDen + "}");
+        }
+
+        expEl.innerHTML = `
+          <div class="lcm-box">
+            <div style="font-weight:700; color:var(--indigo); margin-bottom:0.35rem;">ขั้นที่ 1: หา ค.ร.น. ของตัวส่วน (${dens.join(", ")})</div>
+            <div style="font-size:0.95rem; margin-bottom:0.3rem;">แยกตัวประกอบ: ${factorLines}</div>
+            <div style="font-size:1.05rem; font-weight:700;">ค.ร.น. ของ ${dens.join(", ")} คือ $${lcmFactorLatex} = ${commonDen}$</div>
+          </div>
+
+          <div style="font-weight:700; margin-top:0.95rem;">ขั้นที่ 2: แปลงให้ตัวส่วนเท่ากับ ${commonDen}</div>
+          <div class="conv-grid">
+            ${converted.map(c => `
+              <div class="conv-card" style="border-top:4px solid ${c.color};">
+                <div style="font-size:0.8rem;font-weight:700;color:${c.color};margin-bottom:0.25rem;">ค่าที่ ${c.idx + 1}</div>
+                <div>$${c.impLatex} = \\frac{${c.impNum} \\times ${c.mult}}{${c.d} \\times ${c.mult}} = \\frac{${c.newNum}}{${commonDen}}$</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="order-banner">
+            <div style="font-weight:700; color:var(--emerald-dark);">ขั้นที่ 3: เรียงลำดับจากน้อยไปมาก</div>
+            <div>$$${sortedCommonParts.join(" \\; ")}$$</div>
+            <div style="font-size:1.15rem; font-weight:700;">ดังนั้นเรียงลำดับได้: $${sortedLatexParts.join(" \\; ")}$</div>
+          </div>
+        `;
+
+        renderMathIn(barsEl);
+        renderMathIn(expEl);
+
+        if (awardXp) {
+          const sig = parsed.map(p => p.w + ":" + p.n + ":" + p.d).join("|");
+          if (sig !== state.lcmAwardedSignature) {
+            state.lcmAwardedSignature = sig;
+            addXp(10, "สำรวจ ค.ร.น. สำเร็จ");
+          } else {
+            showToast("คำนวณและเรียงลำดับเรียบร้อย!");
+          }
+        }
+      }
+
+      document.getElementById("btnToggleCount").addEventListener("click", () => {
+        state.lcmCount = state.lcmCount === 3 ? 2 : 3;
+        renderLcmInputs();
+        renderLcmLab(false);
+      });
+
+      document.getElementById("btnComputeLcm").addEventListener("click", () => {
+        renderLcmLab(true);
+      });
+
+      document.getElementById("btnRandomLcm").addEventListener("click", () => {
+        const densPool = [2, 3, 4, 5, 6, 8, 9, 10, 12];
+        const useMixed = Math.random() > 0.45;
+        for (let i = 0; i < state.lcmCount; i++) {
+          const d = densPool[Math.floor(Math.random() * densPool.length)];
+          const n = 1 + Math.floor(Math.random() * (d - 1));
+          const w = useMixed ? Math.floor(Math.random() * 2) + 1 : 0;
+          state.lcmItems[i] = { w, n, d };
+        }
+        renderLcmInputs();
+        renderLcmLab(true);
+      });
+
+      document.querySelectorAll(".lcm-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const preset = LCM_PRESETS[Number(btn.dataset.preset)];
+          state.lcmCount = preset.length;
+          state.lcmItems = preset.map(x => ({ ...x }));
+          if (state.lcmItems.length < 3) state.lcmItems.push({ w: 0, n: 1, d: 2 });
+          renderLcmInputs();
+          renderLcmLab(true);
+        });
+      });
+
+      /* -------------------- STEP 2: MIXED OPERATIONS SOLVER -------------------- */
+      function tokenizeExpression(raw) {
+        const s = raw
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/:/g, "/")
+          .replace(/−/g, "-")
+          .replace(/–/g, "-");
+
+        // Distinguish fraction slash (no spaces around digits) vs division operator:
+        // Actually in our keypad & presets we use " ÷ " for division and "/" for fraction!
+        // Let's preserve "÷" distinctly before replacing!
+        const norm = raw
+          .replace(/×/g, "*")
+          .replace(/:/g, "÷")
+          .replace(/−/g, "-")
+          .replace(/–/g, "-")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        const tokens = [];
+        let i = 0;
+
+        while (i < norm.length) {
+          const ch = norm[i];
+          if (ch === " ") {
+            i++;
+            continue;
+          }
+          if (ch === "(" || ch === ")") {
+            tokens.push({ type: ch });
+            i++;
+            continue;
+          }
+          if (ch === "+" || ch === "-" || ch === "*" || ch === "÷") {
+            tokens.push({ type: "op", value: ch });
+            i++;
+            continue;
+          }
+          if (/\d/.test(ch)) {
+            // Check mixed number: "w n/d"
+            const rest = norm.slice(i);
+            const mixedMatch = rest.match(/^(\d+)\s+(\d+)\/(\d+)/);
+            if (mixedMatch) {
+              const w = Number(mixedMatch[1]);
+              const n = Number(mixedMatch[2]);
+              const d = Number(mixedMatch[3]);
+              if (d === 0) throw new Error("ตัวส่วนต้องไม่เป็นศูนย์");
+              tokens.push({
+                type: "num",
+                frac: makeFrac(w * d + n, d),
+                origLatex: w + "\\frac{" + n + "}{" + d + "}"
+              });
+              i += mixedMatch[0].length;
+              continue;
+            }
+            // Check simple fraction: "n/d"
+            const fracMatch = rest.match(/^(\d+)\/(\d+)/);
+            if (fracMatch) {
+              const n = Number(fracMatch[1]);
+              const d = Number(fracMatch[2]);
+              if (d === 0) throw new Error("ตัวส่วนต้องไม่เป็นศูนย์");
+              tokens.push({
+                type: "num",
+                frac: makeFrac(n, d),
+                origLatex: fracRawLatex(n, d)
+              });
+              i += fracMatch[0].length;
+              continue;
+            }
+            // Plain integer
+            const intMatch = rest.match(/^\d+/);
+            if (intMatch) {
+              const w = Number(intMatch[0]);
+              tokens.push({
+                type: "num",
+                frac: makeFrac(w, 1),
+                origLatex: String(w)
+              });
+              i += intMatch[0].length;
+              continue;
+            }
+          }
+          throw new Error("พบสัญลักษณ์ที่ไม่รองรับ: \"" + ch + "\" (ใช้ + , - , × , ÷ และ / สำหรับเศษส่วน)");
+        }
+
+        if (tokens.length === 0) throw new Error("กรุณาใส่นิพจน์ที่ต้องการคำนวณ");
+        return tokens;
+      }
+
+      function opSymbolLatex(op) {
+        if (op === "*") return "\\times";
+        if (op === "÷") return "\\div";
+        if (op === "-") return "-";
+        return "+";
+      }
+
+      function tokensToLatex(tokens, highlightStart, highlightEnd, color) {
+        return tokens.map((t, idx) => {
+          let chunk = "";
+          if (t.type === "(") chunk = "\\left(";
+          else if (t.type === ")") chunk = "\\right)";
+          else if (t.type === "op") chunk = opSymbolLatex(t.value);
+          else chunk = t.displayLatex || fracToLatex(t.frac, false);
+
+          if (highlightStart !== undefined && idx >= highlightStart && idx <= highlightEnd) {
+            return "\\textcolor{" + color + "}{" + chunk + "}";
+          }
+          return chunk;
+        }).join(" ");
+      }
+
+      function computeBinaryFrac(a, b, op) {
+        if (op === "+") {
+          const common = lcmTwo(a.d, b.d);
+          const na = a.n * (common / a.d);
+          const nb = b.n * (common / b.d);
+          const res = makeFrac(na + nb, common);
+          const detail =
+            "หา ค.ร.น. ของ " + a.d + " และ " + b.d + " ได้ " + common + ": $" +
+            fracToLatex(a, false) + " + " + fracToLatex(b, false) + " = " +
+            fracRawLatex(na, common) + " + " + fracRawLatex(nb, common) + " = " +
+            fracRawLatex(na + nb, common) +
+            (na + nb !== res.n || common !== res.d ? " = " + fracToLatex(res, false) : "") + "$";
+          return { res, detail };
+        }
+        if (op === "-") {
+          const common = lcmTwo(a.d, b.d);
+          const na = a.n * (common / a.d);
+          const nb = b.n * (common / b.d);
+          const res = makeFrac(na - nb, common);
+          const detail =
+            "หา ค.ร.น. ของ " + a.d + " และ " + b.d + " ได้ " + common + ": $" +
+            fracToLatex(a, false) + " - " + fracToLatex(b, false) + " = " +
+            fracRawLatex(na, common) + " - " + fracRawLatex(nb, common) + " = " +
+            fracRawLatex(na - nb, common) +
+            (na - nb !== res.n || common !== res.d ? " = " + fracToLatex(res, false) : "") + "$";
+          return { res, detail };
+        }
+        if (op === "*") {
+          const rawN = a.n * b.n;
+          const rawD = a.d * b.d;
+          const res = makeFrac(rawN, rawD);
+          const detail =
+            "คูณเศษกับเศษ และส่วนกับส่วน: $" +
+            fracToLatex(a, false) + " \\times " + fracToLatex(b, false) + " = " +
+            "\\frac{" + a.n + " \\times " + b.n + "}{" + a.d + " \\times " + b.d + "} = " +
+            fracRawLatex(rawN, rawD) +
+            (rawN !== res.n || rawD !== res.d ? " = " + fracToLatex(res, false) : "") + "$";
+          return { res, detail };
+        }
+        if (op === "÷") {
+          if (b.n === 0) throw new Error("ไม่สามารถหารด้วยศูนย์ได้");
+          const inv = makeFrac(b.d, b.n);
+          const rawN = a.n * inv.n;
+          const rawD = a.d * inv.d;
+          const res = makeFrac(rawN, rawD);
+          const detail =
+            "เปลี่ยนหารเป็นคูณด้วยส่วนกลับ: $" +
+            fracToLatex(a, false) + " \\div " + fracToLatex(b, false) + " = " +
+            fracToLatex(a, false) + " \\times " + fracToLatex(inv, false) + " = " +
+            fracRawLatex(rawN, rawD) +
+            (rawN !== res.n || rawD !== res.d ? " = " + fracToLatex(res, false) : "") + "$";
+          return { res, detail };
+        }
+        throw new Error("ไม่รองรับตัวดำเนินการ: " + op);
+      }
+
+      function solveExpressionSteps(raw) {
+        const initTokens = tokenizeExpression(raw);
+        const steps = [];
+
+        // Step 0: convert any mixed numbers to improper fractions
+        const hasMixed = initTokens.some(t => t.type === "num" && t.origLatex.includes("\\frac") && /^[1-9]/.test(t.origLatex));
+        let tokens = initTokens.map(t => {
+          if (t.type === "num") {
+            return { type: "num", frac: { ...t.frac }, displayLatex: t.origLatex };
+          }
+          return { ...t };
+        });
+
+        // Validate balanced parentheses
+        let depth = 0;
+        for (const t of tokens) {
+          if (t.type === "(") depth++;
+          if (t.type === ")") depth--;
+          if (depth < 0) throw new Error("วงเล็บปิดเกินหรือผิดตำแหน่ง");
+        }
+        if (depth !== 0) throw new Error("วงเล็บเปิด-ปิดไม่ครบคู่");
+
+        const originalExprLatex = tokensToLatex(tokens);
+
+        if (hasMixed) {
+          const before = tokensToLatex(tokens);
+          tokens = tokens.map(t => t.type === "num" ? { ...t, displayLatex: fracToLatex(t.frac, false) } : t);
+          steps.push({
+            kind: "paren",
+            title: "เปลี่ยนจำนวนคละเป็นเศษเกิน",
+            exprLatex: before + " = " + tokensToLatex(tokens),
+            detail: "แปลงจำนวนคละทุกตัวให้อยู่ในรูปเศษเกินก่อนเริ่มคำนวณ"
+          });
+        } else {
+          tokens = tokens.map(t => t.type === "num" ? { ...t, displayLatex: fracToLatex(t.frac, false) } : t);
+        }
+
+        let guard = 0;
+        while (tokens.length > 1) {
+          guard++;
+          if (guard > 40) throw new Error("นิพจน์ซับซ้อนเกินไป");
+
+          // Find deepest parenthesis slice
+          let openIdx = -1;
+          let closeIdx = -1;
+          for (let i = 0; i < tokens.length; i++) {
+            if (tokens[i].type === "(") {
+              openIdx = i;
+            } else if (tokens[i].type === ")" && openIdx !== -1) {
+              closeIdx = i;
+              break;
+            }
+          }
+
+          const inParen = openIdx !== -1 && closeIdx !== -1;
+          const start = inParen ? openIdx + 1 : 0;
+          const end = inParen ? closeIdx - 1 : tokens.length - 1;
+
+          // Unwrap single-number parentheses
+          if (inParen && end === start && tokens[start].type === "num") {
+            tokens.splice(closeIdx, 1);
+            tokens.splice(openIdx, 1);
+            continue;
+          }
+
+          // Pick operator inside [start, end]: * or ÷ first, then + or -
+          let opIdx = -1;
+          for (let i = start; i <= end; i++) {
+            if (tokens[i].type === "op" && (tokens[i].value === "*" || tokens[i].value === "÷")) {
+              opIdx = i;
+              break;
+            }
+          }
+          let isMulDiv = opIdx !== -1;
+          if (!isMulDiv) {
+            for (let i = start; i <= end; i++) {
+              if (tokens[i].type === "op" && (tokens[i].value === "+" || tokens[i].value === "-")) {
+                opIdx = i;
+                break;
+              }
+            }
+          }
+
+          if (opIdx === -1 || opIdx <= start || opIdx >= end ||
+              tokens[opIdx - 1].type !== "num" || tokens[opIdx + 1].type !== "num") {
+            throw new Error("รูปแบบนิพจน์ไม่ถูกต้อง เช่น ลืมใส่ตัวเลขระหว่างเครื่องหมาย");
+          }
+
+          const left = tokens[opIdx - 1].frac;
+          const op = tokens[opIdx].value;
+          const right = tokens[opIdx + 1].frac;
+
+          const { res, detail } = computeBinaryFrac(left, right, op);
+          const beforeHighlighted = tokensToLatex(tokens, opIdx - 1, opIdx + 1, "#4F46E5");
+
+          const newToken = { type: "num", frac: res, displayLatex: fracToLatex(res, false) };
+          tokens.splice(opIdx - 1, 3, newToken);
+
+          // If that closed a parenthesis down to a single token, note it and unwrap right away
+          if (inParen && closeIdx - openIdx === 4) {
+            tokens.splice(openIdx + 2, 1);
+            tokens.splice(openIdx, 1);
+          }
+
+          const afterExpr = tokensToLatex(tokens);
+          const ruleLabel = inParen
+            ? "ทำในวงเล็บก่อน (" + (isMulDiv ? "คูณ/หาร" : "บวก/ลบ") + ")"
+            : (isMulDiv ? "คูณ/หาร ก่อนบวก/ลบ (ซ้ายไปขวา)" : "บวก/ลบ (ซ้ายไปขวา)");
+
+          steps.push({
+            kind: inParen ? "paren" : (isMulDiv ? "muldiv" : "addsub"),
+            title: ruleLabel,
+            exprLatex: beforeHighlighted + " = " + afterExpr,
+            detail
+          });
+        }
+
+        const finalFrac = tokens[0].frac;
+        const lowestLatex = fracToLatex(finalFrac, false);
+        const mixedLatex = fracToLatex(finalFrac, true);
+
+        return {
+          originalExprLatex,
+          steps,
+          finalFrac,
+          lowestLatex,
+          mixedLatex
+        };
+      }
+
+      function renderSolver(awardXp) {
+        const input = document.getElementById("exprInput");
+        const errBox = document.getElementById("exprError");
+        const stepsBox = document.getElementById("exprSteps");
+
+        try {
+          const result = solveExpressionSteps(input.value);
+          errBox.style.display = "none";
+
+          let html = `
+            <div class="solve-step">
+              <div class="solve-step-head">
+                <span class="badge badge-teal">โจทย์เริ่มต้น</span>
+              </div>
+              <div class="solve-expr">$$${result.originalExprLatex}$$</div>
+            </div>
+          `;
+
+          result.steps.forEach((st, i) => {
+            html += `
+              <div class="solve-step ${st.kind}">
+                <div class="solve-step-head">
+                  <span class="badge ${st.kind === "paren" ? "badge-indigo" : (st.kind === "muldiv" ? "badge-amber" : "badge-coral")}">ขั้นที่ ${i + 1}: ${st.title}</span>
+                </div>
+                <div class="solve-expr">$${st.exprLatex}$</div>
+                <div class="solve-detail">${st.detail}</div>
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="solve-step final">
+              <div class="solve-step-head">
+                <span class="badge badge-emerald">✅ คำตอบรูปอย่างง่าย</span>
+              </div>
+              <div class="solve-expr" style="font-size:1.22rem; font-weight:700;">
+                $${result.lowestLatex}${result.mixedLatex !== result.lowestLatex ? " = " + result.mixedLatex : ""}$
+              </div>
+              <div class="solve-detail">${result.mixedLatex !== result.lowestLatex ? "เขียนเป็นจำนวนคละได้ $" + result.mixedLatex + "$" : "เป็นเศษส่วนอย่างต่ำหรือจำนวนเต็มแล้ว"}</div>
+            </div>
+          `;
+
+          stepsBox.innerHTML = html;
+          renderMathIn(stepsBox);
+
+          if (awardXp) {
+            addXp(10, "ถอดรหัสโจทย์ระคนสำเร็จ");
+          }
+        } catch (err) {
+          errBox.style.display = "block";
+          errBox.textContent = err.message || "ไม่สามารถคำนวณนิพจน์นี้ได้";
+          stepsBox.innerHTML = "";
+        }
+      }
+
+      document.getElementById("btnSolveExpr").addEventListener("click", () => renderSolver(true));
+      document.getElementById("btnClearExpr").addEventListener("click", () => {
+        const input = document.getElementById("exprInput");
+        input.value = "";
+        input.focus();
+      });
+
+      document.querySelectorAll(".expr-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("exprInput").value = btn.dataset.expr;
+          renderSolver(true);
+        });
+      });
+
+      document.querySelectorAll(".key-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById("exprInput");
+          const ins = btn.dataset.ins;
+          const start = input.selectionStart ?? input.value.length;
+          const end = input.selectionEnd ?? input.value.length;
+          input.value = input.value.slice(0, start) + ins + input.value.slice(end);
+          input.focus();
+          const pos = start + ins.length;
+          input.setSelectionRange(pos, pos);
+        });
+      });
+
+      /* -------------------- Multi-Step Word Problems -------------------- */
+      const WORD_PROBLEMS = [
+        {
+          question: "คุณแม่ซื้อส้ม $2\\frac{1}{2}$ กิโลกรัม และเงาะ $1\\frac{3}{4}$ กิโลกรัม นำไปแบ่งใส่ถุง ถุงละ $\\frac{1}{2}$ กิโลกรัม จะแบ่งได้กี่ถุง และเหลือผลไม้เท่าไร?",
+          given: "ส้ม $2\\frac{1}{2}$ กก., เงาะ $1\\frac{3}{4}$ กก., แบ่งถุงละ $\\frac{1}{2}$ กก.",
+          ask: "จำนวนถุงที่แบ่งได้ทั้งหมด (และส่วนที่เหลือ)",
+          equation: "$(2\\frac{1}{2} + 1\\frac{3}{4}) \\div \\frac{1}{2} = \\square$",
+          steps: [
+            "หาน้ำหนักผลไม้ทั้งหมด: $2\\frac{1}{2} + 1\\frac{3}{4} = \\frac{5}{2} + \\frac{7}{4} = \\frac{10}{4} + \\frac{7}{4} = \\frac{17}{4}$ กิโลกรัม",
+            "นำไปแบ่งถุงละ $\\frac{1}{2}$ กก.: $\\frac{17}{4} \\div \\frac{1}{2} = \\frac{17}{4} \\times 2 = \\frac{17}{2} = 8\\frac{1}{2}$ ถุง",
+            "สรุป: แบ่งได้เต็มถุง **8 ถุง** และเหลือผลไม้ $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$ กิโลกรัม"
+          ]
+        },
+        {
+          question: "ถังน้ำใบหนึ่งมีน้ำอยู่ $\\frac{3}{5}$ ของถัง เติมน้ำเพิ่มอีก $\\frac{1}{4}$ ของถัง จากนั้นใช้รดน้ำต้นไม้ไป $\\frac{1}{2}$ ของน้ำที่มีอยู่ตอนหลัง จะเหลือน้ำคิดเป็นเศษส่วนเท่าใดของถัง?",
+          given: "น้ำเดิม $\\frac{3}{5}$ ถัง, เติม $\\frac{1}{4}$ ถัง, ใช้ไป $\\frac{1}{2}$ ของน้ำตอนหลัง",
+          ask: "ปริมาณน้ำที่เหลือเป็นเศษส่วนของถัง",
+          equation: "$(\\frac{3}{5} + \\frac{1}{4}) \\times (1 - \\frac{1}{2}) = \\square$",
+          steps: [
+            "หาน้ำทั้งหมดหลังเติม: $\\frac{3}{5} + \\frac{1}{4} = \\frac{12}{20} + \\frac{5}{20} = \\frac{17}{20}$ ของถัง",
+            "ใช้ไปครึ่งหนึ่ง เหลือ $\\frac{1}{2}$ ของที่มีอยู่: $\\frac{17}{20} \\times \\frac{1}{2} = \\frac{17}{40}$ ของถัง",
+            "สรุป: เหลือน้ำ **$\\frac{17}{40}$ ของถัง**"
+          ]
+        },
+        {
+          question: "เชือกเส้นหนึ่งยาว $4\\frac{1}{2}$ เมตร ตัดแบ่งเป็นเส้นเล็กยาวเส้นละ $\\frac{3}{4}$ เมตร จำนวน 4 เส้น จะเหลือเชือกยาวกี่เมตร?",
+          given: "เชือกยาว $4\\frac{1}{2}$ ม., ตัดเส้นละ $\\frac{3}{4}$ ม. จำนวน 4 เส้น",
+          ask: "ความยาวเชือกที่เหลือ",
+          equation: "$4\\frac{1}{2} - (\\frac{3}{4} \\times 4) = \\square$",
+          steps: [
+            "หาความยาวเชือกที่ตัดไป: $\\frac{3}{4} \\times 4 = 3$ เมตร",
+            "หาความยาวเชือกที่เหลือ: $4\\frac{1}{2} - 3 = 1\\frac{1}{2}$ เมตร",
+            "สรุป: เหลือเชือกยาว **$1\\frac{1}{2}$ เมตร**"
+          ]
+        }
+      ];
+
+      function renderWordProblem() {
+        const wp = WORD_PROBLEMS[state.wpIndex];
+        document.getElementById("wpCounter").textContent = "ข้อที่ " + (state.wpIndex + 1) + " / " + WORD_PROBLEMS.length;
+        document.getElementById("wpQuestion").innerHTML = wp.question;
+
+        const solEl = document.getElementById("wpSolution");
+        solEl.innerHTML = `
+          <div class="wp-grid">
+            <div class="wp-info"><strong>สิ่งที่โจทย์กำหนด</strong>${wp.given}</div>
+            <div class="wp-info"><strong>สิ่งที่โจทย์ถาม</strong>${wp.ask}</div>
+            <div class="wp-info"><strong>ประโยคสัญลักษณ์</strong>${wp.equation}</div>
+          </div>
+          <ol style="margin:0.4rem 0 0; padding-left:1.25rem;">
+            ${wp.steps.map(s => `<li style="margin-bottom:0.35rem;">${s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</li>`).join("")}
+          </ol>
+        `;
+        solEl.classList.toggle("revealed", state.wpRevealed);
+        document.getElementById("btnRevealWp").textContent = state.wpRevealed ? "🙈 ซ่อนเฉลย (Space)" : "👁️ แสดงเฉลย (Space)";
+
+        renderMathIn(document.getElementById("wpQuestion"));
+        renderMathIn(solEl);
+      }
+
+      function toggleWpReveal() {
+        state.wpRevealed = !state.wpRevealed;
+        renderWordProblem();
+      }
+
+      document.getElementById("btnRevealWp").addEventListener("click", toggleWpReveal);
+      document.getElementById("btnPrevWp").addEventListener("click", () => {
+        state.wpIndex = (state.wpIndex - 1 + WORD_PROBLEMS.length) % WORD_PROBLEMS.length;
+        state.wpRevealed = false;
+        renderWordProblem();
+      });
+      document.getElementById("btnNextWp").addEventListener("click", () => {
+        state.wpIndex = (state.wpIndex + 1) % WORD_PROBLEMS.length;
+        state.wpRevealed = false;
+        renderWordProblem();
+      });
+
+      /* -------------------- STEP 3: EXPLORER QUEST QUIZ -------------------- */
+      const QUIZ_QUESTIONS = [
+        {
+          topic: "เปรียบเทียบด้วย ค.ร.น.",
+          prompt: "เมื่อเรียงลำดับเศษส่วน $\\frac{2}{3},\\ \\frac{5}{6},\\ \\frac{7}{9}$ จากน้อยไปมาก ข้อใดถูกต้อง?",
+          options: [
+            "$\\frac{2}{3} < \\frac{7}{9} < \\frac{5}{6}$",
+            "$\\frac{2}{3} < \\frac{5}{6} < \\frac{7}{9}$",
+            "$\\frac{7}{9} < \\frac{2}{3} < \\frac{5}{6}$",
+            "$\\frac{5}{6} < \\frac{7}{9} < \\frac{2}{3}$"
+          ],
+          correct: 0,
+          explain: "ค.ร.น. ของ 3, 6 และ 9 คือ **18** แปลงได้เป็น $\\frac{12}{18},\\ \\frac{15}{18},\\ \\frac{14}{18}$ ดังนั้นเรียงจากน้อยไปมากคือ $\\frac{2}{3} < \\frac{7}{9} < \\frac{5}{6}$"
+        },
+        {
+          topic: "บวก ลบ จำนวนคละ",
+          prompt: "ผลลัพธ์ของ $2\\frac{1}{4} - 1\\frac{2}{3}$ เท่ากับข้อใด?",
+          options: [
+            "$\\frac{5}{12}$",
+            "$\\frac{7}{12}$",
+            "$1\\frac{5}{12}$",
+            "$\\frac{11}{12}$"
+          ],
+          correct: 1,
+          explain: "แปลงเป็นเศษเกิน: $\\frac{9}{4} - \\frac{5}{3}$ ค.ร.น. ของ 4 และ 3 คือ 12 ได้ $\\frac{27}{12} - \\frac{20}{12} = \\frac{7}{12}$"
+        },
+        {
+          topic: "ลำดับการคำนวณ (ไม่มีวงเล็บ)",
+          prompt: "ค่าของ $\\frac{1}{2} + \\frac{2}{3} \\times \\frac{3}{4}$ เท่ากับข้อใด?",
+          options: [
+            "$\\frac{7}{8}$",
+            "$1$",
+            "$1\\frac{1}{4}$",
+            "$\\frac{5}{6}$"
+          ],
+          correct: 1,
+          explain: "ไม่มีวงเล็บต้อง **คูณก่อนบวก**: $\\frac{2}{3} \\times \\frac{3}{4} = \\frac{6}{12} = \\frac{1}{2}$ จากนั้น $\\frac{1}{2} + \\frac{1}{2} = 1$"
+        },
+        {
+          topic: "โจทย์ระคน (มีวงเล็บ)",
+          prompt: "ค่าของ $\\left(\\frac{3}{4} + \\frac{1}{2}\\right) \\div \\frac{5}{8}$ เท่ากับข้อใด?",
+          options: [
+            "$1$",
+            "$1\\frac{1}{2}$",
+            "$2$",
+            "$2\\frac{1}{4}$"
+          ],
+          correct: 2,
+          explain: "ทำในวงเล็บก่อน: $\\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4}$ จากนั้นหารด้วย $\\frac{5}{8}$: $\\frac{5}{4} \\times \\frac{8}{5} = \\frac{40}{20} = 2$"
+        },
+        {
+          topic: "โจทย์ปัญหาเศษส่วนหลายขั้นตอน",
+          prompt: "ต้นมีริบบิ้นยาว $3\\frac{1}{2}$ เมตร ใช้ผูกกล่องไป $\\frac{3}{4}$ เมตร ส่วนที่เหลือนำไปตัดเป็นเส้นยาวเส้นละ $\\frac{11}{8}$ เมตร จะได้กี่เส้น?",
+          options: [
+            "$1$ เส้น",
+            "$2$ เส้น",
+            "$3$ เส้น",
+            "$4$ เส้น"
+          ],
+          correct: 1,
+          explain: "ริบบิ้นที่เหลือ: $3\\frac{1}{2} - \\frac{3}{4} = \\frac{14}{4} - \\frac{3}{4} = \\frac{11}{4}$ เมตร นำไปตัดเส้นละ $\\frac{11}{8}$ ม.: $\\frac{11}{4} \\div \\frac{11}{8} = \\frac{11}{4} \\times \\frac{8}{11} = 2$ เส้น"
+        }
+      ];
+
+      function renderQuizProgress() {
+        const bar = document.getElementById("quizProgress");
+        bar.innerHTML = QUIZ_QUESTIONS.map((_, i) => {
+          let cls = "q-dot";
+          if (!state.quizFinished && i === state.quizIndex) cls += " current";
+          else if (state.quizResults[i] === true) cls += " correct";
+          else if (state.quizResults[i] === false) cls += " wrong";
+          return `<div class="${cls}" title="ข้อที่ ${i + 1}"></div>`;
+        }).join("");
+      }
+
+      function renderQuiz() {
+        renderQuizProgress();
+        const body = document.getElementById("quizBody");
+
+        if (state.quizFinished) {
+          const pct = Math.round((state.quizCorrectCount / QUIZ_QUESTIONS.length) * 100);
+          body.innerHTML = `
+            <div class="quiz-summary">
+              <div style="font-size:2.6rem;">${pct >= 80 ? "🏆" : (pct >= 60 ? "🎉" : "💪")}</div>
+              <h3 style="margin:0.35rem 0; font-size:1.45rem;">สรุปภารกิจ Explorer Quest</h3>
+              <p style="color:var(--text-muted); margin:0;">${pct >= 80 ? "ยอดเยี่ยมมาก! พร้อมลุยโจทย์ระดับสูงแล้ว" : "เก่งมาก! ลองทบทวนห้องทดลองแล้วทำภารกิจอีกครั้งได้เลย"}</p>
+              <div class="summary-stats">
+                <div class="stat-box"><div class="stat-val">${state.quizCorrectCount}/${QUIZ_QUESTIONS.length}</div><div>ตอบถูก (${pct}%)</div></div>
+                <div class="stat-box"><div class="stat-val" style="color:var(--amber-dark);">⚡ ${state.xp}</div><div>XP สะสม</div></div>
+                <div class="stat-box"><div class="stat-val" style="color:var(--coral-dark);">🔥 ${state.quizBestStreak}</div><div>Streak สูงสุด</div></div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnQuizPlayAgain">🔄 ทำภารกิจใหม่อีกครั้ง</button>
+            </div>
+          `;
+          document.getElementById("btnQuizPlayAgain").addEventListener("click", restartQuiz);
+          return;
+        }
+
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        const letters = ["ก", "ข", "ค", "ง"];
+
+        body.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem;">
+            <span class="badge badge-indigo">ข้อที่ ${state.quizIndex + 1} / ${QUIZ_QUESTIONS.length}</span>
+            <span class="badge badge-teal">${q.topic}</span>
+          </div>
+          <div class="quiz-q-text">${q.prompt}</div>
+          <div class="quiz-options">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="quiz-opt" data-opt="${idx}">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="quizFeedbackArea"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="btnQuizNext" style="display:none;">
+              ${state.quizIndex < QUIZ_QUESTIONS.length - 1 ? "ข้อถัดไป ▶" : "ดูสรุปผล 🏆"}
+            </button>
+          </div>
+        `;
+
+        body.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => handleQuizAnswer(Number(btn.dataset.opt)));
+        });
+        document.getElementById("btnQuizNext").addEventListener("click", () => {
+          if (state.quizIndex < QUIZ_QUESTIONS.length - 1) {
+            state.quizIndex++;
+            state.quizAnswered = false;
+            renderQuiz();
+          } else {
+            state.quizFinished = true;
+            renderQuiz();
+          }
+        });
+
+        renderMathIn(body);
+      }
+
+      function handleQuizAnswer(selectedIdx) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        const isOk = selectedIdx === q.correct;
+        state.quizResults[state.quizIndex] = isOk;
+
+        if (isOk) {
+          state.quizCorrectCount++;
+          state.streak++;
+          if (state.streak > state.quizBestStreak) state.quizBestStreak = state.streak;
+          addXp(20 + (state.streak > 1 ? 5 : 0), state.streak > 1 ? "ตอบถูก + โบนัส Streak!" : "ตอบถูก!");
+        } else {
+          state.streak = 0;
+          persistState();
+          updateHud();
+        }
+
+        document.querySelectorAll(".quiz-opt").forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.correct) btn.classList.add("correct");
+          else if (idx === selectedIdx && !isOk) btn.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("quizFeedbackArea");
+        fb.innerHTML = `
+          <div class="quiz-feedback ${isOk ? "ok" : "bad"}">
+            <div style="font-weight:700; margin-bottom:0.25rem;">${isOk ? "✅ ถูกต้อง! เก่งมาก" : "❌ ยังไม่ถูกนะ ลองดูเฉลยกัน"}</div>
+            <div>${q.explain.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</div>
+          </div>
+        `;
+        renderMathIn(fb);
+        renderQuizProgress();
+        document.getElementById("btnQuizNext").style.display = "inline-flex";
+      }
+
+      function restartQuiz() {
+        state.quizIndex = 0;
+        state.quizAnswered = false;
+        state.quizCorrectCount = 0;
+        state.quizBestStreak = 0;
+        state.quizResults = QUIZ_QUESTIONS.map(() => null);
+        state.quizFinished = false;
+        renderQuiz();
+      }
+
+      document.getElementById("btnRestartQuiz").addEventListener("click", restartQuiz);
+
+      /* -------------------- Touch-Safe Pen Overlay -------------------- */
+      const canvas = document.getElementById("drawCanvas");
+      const ctx = canvas.getContext("2d");
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+
+      function clearCanvas() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+
+      function togglePen(force) {
+        state.penActive = typeof force === "boolean" ? force : !state.penActive;
+        canvas.classList.toggle("drawing-active", state.penActive);
+        document.getElementById("penDock").classList.toggle("visible", state.penActive);
+        document.getElementById("btnPen").classList.toggle("active-tool", state.penActive);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!state.penActive) return;
+        isDrawing = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing || !state.penActive) return;
+        ctx.strokeStyle = state.penColor;
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(e.clientX, e.clientY);
+        ctx.stroke();
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      function stopDrawing() {
+        isDrawing = false;
+      }
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+
+      document.getElementById("btnPen").addEventListener("click", () => togglePen());
+      document.getElementById("btnPenClose").addEventListener("click", () => togglePen(false));
+      document.getElementById("btnPenErase").addEventListener("click", () => {
+        clearCanvas();
+        showToast("ล้างหมึกบนกระดานแล้ว");
+      });
+
+      document.querySelectorAll(".swatch").forEach(sw => {
+        sw.addEventListener("click", () => {
+          document.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
+          sw.classList.add("active");
+          state.penColor = sw.dataset.color;
+        });
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      /* -------------------- Keyboard Shortcuts (Space / R) -------------------- */
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (state.activeStep === 2) {
+            toggleWpReveal();
+          } else {
+            setActiveStep(2);
+            state.wpRevealed = true;
+            renderWordProblem();
+          }
+        } else if (e.key === "r" || e.key === "R") {
+          if (state.penActive) {
+            clearCanvas();
+            showToast("ล้างหมึกบนกระดานแล้ว");
+          } else if (state.activeStep === 3) {
+            restartQuiz();
+            showToast("เริ่มภารกิจทดสอบใหม่แล้ว");
+          } else if (state.activeStep === 1) {
+            renderLcmLab(false);
+            showToast("รีเซ็ตมุมมอง ค.ร.น. แล้ว");
+          }
+        }
+      });
+
+      /* -------------------- Boot -------------------- */
+      applyTheme();
+      applyFontScale();
+      updateHud();
+      resizeCanvas();
+      renderLcmInputs();
+      renderLcmLab(false);
+      renderSolver(false);
+      renderWordProblem();
+      renderQuiz();
+
+      // Ensure KaTeX renders once deferred scripts finish loading
+      window.addEventListener("load", () => {
+        renderMathIn(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

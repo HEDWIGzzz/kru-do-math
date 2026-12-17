@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.6 บทที่ 8: วงกลม | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F4F7FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2FA;
+      --bg-input: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+      --border: #DCE4F0;
+      --shadow-line: #CBD5E1;
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --radius-card: 1.25rem;
+      --radius-btn: 0.9rem;
+      --shadow-card: 0 4px 0 #CBD5E1;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0B1220;
+      --bg-surface: #162032;
+      --bg-subtle: #1E293B;
+      --bg-input: #0F172A;
+      --text-main: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-soft: #94A3B8;
+      --border: #334155;
+      --shadow-line: #020617;
+      --indigo-soft: rgba(79, 70, 229, 0.22);
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.22);
+      --coral-soft: rgba(244, 63, 94, 0.22);
+      --emerald-soft: rgba(16, 185, 129, 0.22);
+      --shadow-card: 0 4px 0 #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(79, 70, 229, 0.08) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="dark"] body {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1.2px, transparent 1.2px);
+    }
+
+    /* Top Classroom-First Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      box-shadow: 0 3px 0 var(--shadow-line);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.15s ease;
+    }
+
+    .hud-pill.xp {
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      box-shadow: 0 3px 0 #D97706;
+    }
+
+    [data-theme="dark"] .hud-pill.xp {
+      color: #FCD34D;
+    }
+
+    .hud-pill.streak {
+      color: var(--coral-dark);
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      box-shadow: 0 3px 0 #E11D48;
+    }
+
+    [data-theme="dark"] .hud-pill.streak {
+      color: #FDA4AF;
+    }
+
+    .hud-pop {
+      transform: scale(1.16);
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-btn);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 3px 0 var(--shadow-line);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-line);
+    }
+
+    .btn.active,
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal-dark);
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald-dark);
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: var(--amber-dark);
+      box-shadow: 0 3px 0 var(--amber-dark);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral-dark);
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      border-radius: 0.7rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* Hero Strip */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-left h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1.5px solid var(--teal);
+    }
+
+    [data-theme="dark"] .hero-tag {
+      color: #5EEAD4;
+    }
+
+    .hero-left p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .shortcut-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-bottom-width: 3px;
+      border-radius: 0.45rem;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-card);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+    }
+
+    .step-tab:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    .step-num {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 2px solid var(--border);
+    }
+
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 0 var(--indigo);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo-dark);
+    }
+
+    .step-tab[data-step="2"].active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 4px 0 var(--teal);
+    }
+
+    .step-tab[data-step="2"].active .step-num {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+    }
+
+    .step-tab[data-step="3"].active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 4px 0 var(--amber);
+    }
+
+    .step-tab[data-step="3"].active .step-num {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+    }
+
+    .step-meta-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .step-meta-desc {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card System */
+    .card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber); }
+    .badge-coral { background: var(--coral-soft); color: var(--coral-dark); border-color: var(--coral); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald); }
+
+    [data-theme="dark"] .badge-indigo { color: #A5B4FC; }
+    [data-theme="dark"] .badge-teal { color: #5EEAD4; }
+    [data-theme="dark"] .badge-amber { color: #FCD34D; }
+    [data-theme="dark"] .badge-coral { color: #FDA4AF; }
+    [data-theme="dark"] .badge-emerald { color: #6EE7B7; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Interactive SVG Stage */
+    .stage-box {
+      background: var(--bg-input);
+      border: 2px dashed var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Part Selector Pills */
+    .part-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .part-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.9rem;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 3px 0 var(--shadow-line);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .part-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-line);
+    }
+
+    .part-dot {
+      width: 0.95rem;
+      height: 0.95rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .part-btn.active {
+      border-color: var(--active-color, var(--indigo));
+      background: var(--active-bg, var(--indigo-soft));
+      box-shadow: 0 3px 0 var(--active-color, var(--indigo));
+    }
+
+    .part-info-card {
+      margin-top: 0.9rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--indigo);
+      background: var(--indigo-soft);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .part-info-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .part-info-card p {
+      margin: 0 0 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .part-info-formula {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.96rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Clickable SVG Elements */
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+    }
+
+    .svg-part:hover {
+      filter: brightness(1.08);
+    }
+
+    .svg-part.dimmed {
+      opacity: 0.26;
+    }
+
+    .svg-part.focused {
+      opacity: 1;
+    }
+
+    /* Controls & Sliders */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.65rem 0;
+    }
+
+    .slider-group {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--indigo);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+
+    input[type="range"].teal-range::-webkit-slider-thumb { background: var(--teal); }
+    input[type="range"].amber-range::-webkit-slider-thumb { background: var(--amber); }
+    input[type="range"].coral-range::-webkit-slider-thumb { background: var(--coral); }
+    input[type="range"].emerald-range::-webkit-slider-thumb { background: var(--emerald); }
+
+    input[type="number"] {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 5.5rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.7rem;
+      border: 2px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.22rem;
+      gap: 0.22rem;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 0.65rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--indigo);
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    [data-theme="dark"] .seg-btn.active {
+      color: #A5B4FC;
+    }
+
+    /* Metric & Step Formula Cards */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .metric-box {
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.75rem 0.9rem;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-box {
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--bg-input);
+      padding: 0.95rem 1.05rem;
+      overflow-x: auto;
+    }
+
+    .formula-box.teal {
+      border-color: var(--teal);
+      background: color-mix(in srgb, var(--teal-soft) 55%, var(--bg-surface));
+    }
+
+    .formula-box.emerald {
+      border-color: var(--emerald);
+      background: color-mix(in srgb, var(--emerald-soft) 55%, var(--bg-surface));
+    }
+
+    .formula-box h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .step-line {
+      padding: 0.3rem 0;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .step-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tip-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 0.7rem;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress-bar {
+      height: 12px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question-card {
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.9rem;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 4px 0 var(--shadow-line);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .quiz-opt:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      box-shadow: 0 4px 0 var(--emerald);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--coral-dark);
+      background: var(--coral-soft);
+      box-shadow: 0 4px 0 var(--coral);
+    }
+
+    .opt-letter {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.65rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct .opt-letter {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald-dark);
+    }
+
+    .quiz-opt.wrong .opt-letter {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral-dark);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .feedback-explain {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.5rem;
+      font-size: 0.94rem;
+    }
+
+    .summary-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .summary-trophy {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Pen Overlay Canvas */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--indigo);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .pen-palette.show {
+      display: flex;
+    }
+
+    .color-swatch {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      border: 2.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      transform: scale(1.16);
+      border-color: var(--text-main);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 110;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+      border-radius: 0.9rem;
+      box-shadow: 0 4px 0 var(--indigo-dark);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .grid-2,
+      .grid-2-equal {
+        grid-template-columns: 1fr;
+      }
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        justify-content: center;
+      }
+      .hero-left h1 {
+        font-size: 1.28rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p6">‹ กลับคลังสื่อ</a>
+    <span>ป.6 · บท 8</span>
+    <a href="missions.html?activity=608">★ เก็บดาว</a>
+  </nav>
+
+  <!-- Classroom-First Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <span class="brand-badge">🧭 Explorer Quest</span>
+        <div>
+          <div class="brand-title">KRU DO MATH • ป.6 บทที่ 8: วงกลม</div>
+          <div class="brand-sub">หลักสูตร สสวท. พ.ศ. 2560 (ป.6 เล่ม 2)</div>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <div class="hud-pill xp" id="xpPill" title="คะแนนประสบการณ์">⚡ <span id="xpValue">0</span> XP</div>
+        <div class="hud-pill streak" id="streakPill" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakValue">0</span></div>
+        <button type="button" class="btn btn-sm" id="fontBtn" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button type="button" class="btn btn-sm" id="penBtn" title="ปากกาเขียนกระดาน">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="fsBtn" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero-card">
+      <div class="hero-left">
+        <h1>
+          ⭕ ภารกิจสำรวจวงกลมและค่า $\pi$
+          <span class="hero-tag">ป.4–ป.6 • อายุ 10–12 ขวบ</span>
+        </h1>
+        <p>คลิกสำรวจส่วนประกอบของวงกลม คลี่เส้นรอบวงเพื่อค้นพบค่า $\pi$ หั่นพายหาสูตรพื้นที่ และพิชิตภารกิจทดสอบ 5 ข้อ</p>
+      </div>
+      <div class="shortcut-hint">
+        <span>คีย์ลัดหน้าห้อง:</span>
+        <span><kbd>Space</kbd> เล่น/ไปต่อ</span>
+        <span><kbd>R</kbd> รีเซ็ต</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow Stepper -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabBtn1">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-meta-title">ห้องทดลองส่วนประกอบ &amp; ค่า $\pi$</div>
+          <div class="step-meta-desc">คลิก SVG วงกลม + คลี่เส้นรอบวง</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabBtn2">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-meta-title">เครื่องคำนวณรอบรูป &amp; พื้นที่</div>
+          <div class="step-meta-desc">สูตร KaTeX + หั่นพาย + รูปผสม</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabBtn3">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-meta-title">ภารกิจทดสอบ (Quiz)</div>
+          <div class="step-meta-desc">5 ข้อ เก็บ XP &amp; Streak ทันที</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1 ==================== -->
+    <section class="step-panel active" id="step1">
+      <!-- Part A: Interactive Circle Parts -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔍 ห้องทดลองส่วนประกอบของวงกลม</h2>
+          <span class="badge badge-indigo" id="partsProgressBadge">สำรวจแล้ว 0 / 5 ส่วน</span>
+        </div>
+        <div class="grid-2">
+          <div class="stage-box">
+            <svg id="partsSvg" viewBox="0 0 380 340" aria-label="แผนภาพส่วนประกอบของวงกลม">
+              <defs>
+                <radialGradient id="circleFillGrad" cx="45%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#EEF2FF" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.55"/>
+                </radialGradient>
+              </defs>
+              <!-- Subtle grid -->
+              <circle cx="190" cy="170" r="126" fill="url(#circleFillGrad)" />
+
+              <!-- Circumference -->
+              <circle id="svgPartCircumference" class="svg-part" data-part="circumference"
+                cx="190" cy="170" r="126" fill="none" stroke="#4F46E5" stroke-width="8" />
+
+              <!-- Diameter (horizontal) -->
+              <line id="svgPartDiameter" class="svg-part" data-part="diameter"
+                x1="64" y1="170" x2="316" y2="170" stroke="#0D9488" stroke-width="7" stroke-linecap="round" />
+              <circle class="svg-part" data-part="diameter" cx="64" cy="170" r="5" fill="#0D9488"/>
+              <circle class="svg-part" data-part="diameter" cx="316" cy="170" r="5" fill="#0D9488"/>
+
+              <!-- Chord (lower) -->
+              <line id="svgPartChord" class="svg-part" data-part="chord"
+                x1="100" y1="257" x2="280" y2="257" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" />
+              <circle class="svg-part" data-part="chord" cx="100" cy="257" r="5" fill="#F59E0B"/>
+              <circle class="svg-part" data-part="chord" cx="280" cy="257" r="5" fill="#F59E0B"/>
+
+              <!-- Radius (up-right) -->
+              <line id="svgPartRadius" class="svg-part" data-part="radius"
+                x1="190" y1="170" x2="279" y2="81" stroke="#F43F5E" stroke-width="7" stroke-linecap="round" />
+              <circle class="svg-part" data-part="radius" cx="279" cy="81" r="5" fill="#F43F5E"/>
+
+              <!-- Center -->
+              <g id="svgPartCenter" class="svg-part" data-part="center">
+                <circle cx="190" cy="170" r="14" fill="#10B981" fill-opacity="0.24"/>
+                <circle cx="190" cy="170" r="8" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+              </g>
+
+              <!-- Crisp Labels -->
+              <text x="190" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#4F46E5" class="svg-part" data-part="circumference">เส้นรอบวง</text>
+              <text x="255" y="128" font-size="14" font-weight="700" fill="#F43F5E" class="svg-part" data-part="radius">รัศมี (r)</text>
+              <text x="130" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#0D9488" class="svg-part" data-part="diameter">เส้นผ่านศูนย์กลาง (d)</text>
+              <text x="190" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309" class="svg-part" data-part="chord">คอร์ด</text>
+              <text x="190" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#047857" class="svg-part" data-part="center">จุดศูนย์กลาง O</text>
+            </svg>
+            <div style="font-size:0.82rem; color:var(--text-soft); margin-top:0.4rem;">
+              👆 คลิกที่เส้นหรือจุดบนรูปวงกลม หรือกดปุ่มด้านขวาเพื่อสำรวจ
+            </div>
+          </div>
+
+          <div>
+            <div class="part-list" id="partButtons">
+              <button type="button" class="part-btn" data-part="center" style="--active-color:#10B981; --active-bg:var(--emerald-soft);">
+                <span style="display:flex;align-items:center;gap:0.6rem;"><span class="part-dot" style="background:#10B981;"></span>จุดศูนย์กลาง (O)</span>
+                <span class="badge badge-emerald">+5 XP</span>
+              </button>
+              <button type="button" class="part-btn" data-part="radius" style="--active-color:#F43F5E; --active-bg:var(--coral-soft);">
+                <span style="display:flex;align-items:center;gap:0.6rem;"><span class="part-dot" style="background:#F43F5E;"></span>รัศมี ($r$)</span>
+                <span class="badge badge-coral">+5 XP</span>
+              </button>
+              <button type="button" class="part-btn" data-part="diameter" style="--active-color:#0D9488; --active-bg:var(--teal-soft);">
+                <span style="display:flex;align-items:center;gap:0.6rem;"><span class="part-dot" style="background:#0D9488;"></span>เส้นผ่านศูนย์กลาง ($d = 2r$)</span>
+                <span class="badge badge-teal">+5 XP</span>
+              </button>
+              <button type="button" class="part-btn" data-part="chord" style="--active-color:#F59E0B; --active-bg:var(--amber-soft);">
+                <span style="display:flex;align-items:center;gap:0.6rem;"><span class="part-dot" style="background:#F59E0B;"></span>คอร์ด (Chord)</span>
+                <span class="badge badge-amber">+5 XP</span>
+              </button>
+              <button type="button" class="part-btn" data-part="circumference" style="--active-color:#4F46E5; --active-bg:var(--indigo-soft);">
+                <span style="display:flex;align-items:center;gap:0.6rem;"><span class="part-dot" style="background:#4F46E5;"></span>เส้นรอบวง (Circumference)</span>
+                <span class="badge badge-indigo">+5 XP</span>
+              </button>
+            </div>
+
+            <div class="part-info-card" id="partInfoCard">
+              <h3 id="partInfoTitle">เลือกส่วนประกอบของวงกลมเพื่อเริ่มสำรวจ</h3>
+              <p id="partInfoDesc">วงกลมทุกรูปมีจุดศูนย์กลาง รัศมี เส้นผ่านศูนย์กลาง คอร์ด และเส้นรอบวง คลิกสำรวจครบทั้ง 5 ส่วนเพื่อรับ XP โบนัส!</p>
+              <div class="part-info-formula" id="partInfoFormula">ความสัมพันธ์สำคัญ: $d = 2r$ และ $r = \dfrac{d}{2}$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Unroll the Circle (Discovering Pi) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📏 คลี่วงกลมค้นพบค่า $\pi$ (Unroll the Circle)</h2>
+          <span class="badge badge-teal">$\dfrac{C}{d} \approx \pi \approx 3.14$ หรือ $\dfrac{22}{7}$</span>
+        </div>
+
+        <div class="control-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span style="font-weight:700;font-size:0.9rem;">เลือกเส้นผ่านศูนย์กลาง ($d$):</span>
+            <div class="segmented" id="unrollPresetGroup">
+              <button type="button" class="seg-btn active" data-d="7">7 ซม.</button>
+              <button type="button" class="seg-btn" data-d="10">10 ซม.</button>
+              <button type="button" class="seg-btn" data-d="14">14 ซม.</button>
+              <button type="button" class="seg-btn" data-d="20">20 ซม.</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" class="btn btn-teal btn-sm" id="unrollPlayBtn">▶ คลี่อัตโนมัติ (Space)</button>
+            <button type="button" class="btn btn-sm" id="unrollResetBtn">↺ เริ่มใหม่ (R)</button>
+          </div>
+        </div>
+
+        <div class="stage-box" style="margin:0.75rem 0;">
+          <svg id="unrollSvg" viewBox="0 0 760 225" aria-label="การคลี่วงกลมเพื่อเปรียบเทียบความยาวเส้นรอบวงกับเส้นผ่านศูนย์กลาง">
+            <!-- Number line track -->
+            <rect x="60" y="156" width="628" height="8" rx="4" fill="#CBD5E1"/>
+            <!-- d segments ticks -->
+            <g id="unrollTicks"></g>
+            <!-- Unrolled ribbon -->
+            <line id="unrolledRibbon" x1="60" y1="156" x2="60" y2="156" stroke="#4F46E5" stroke-width="9" stroke-linecap="round"/>
+            <!-- Diameter comparison bars -->
+            <g id="unrollMeasureBars"></g>
+            <!-- Rolling Circle Group -->
+            <g id="rollingCircleGroup" transform="translate(60, 102)">
+              <circle cx="0" cy="0" r="54" fill="#EEF2FF" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+              <!-- Remaining arc -->
+              <path id="rollingRemainingArc" d="" fill="none" stroke="#4F46E5" stroke-width="7" stroke-linecap="round"/>
+              <!-- Diameter line inside circle -->
+              <line id="rollingDiameter" x1="-54" y1="0" x2="54" y2="0" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="4.5" fill="#10B981"/>
+              <!-- Marker point at contact -->
+              <circle id="rollingDot" cx="0" cy="54" r="7" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2"/>
+            </g>
+            <!-- Distance badge -->
+            <text id="unrollStatusText" x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#4F46E5">
+              ลากแถบเลื่อนเพื่อคลี่เส้นรอบวงวางบนเส้นจำนวน
+            </text>
+          </svg>
+        </div>
+
+        <div class="control-row">
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>ความคืบหน้าการคลี่เส้นรอบวง</span>
+              <span id="unrollPctLabel">0% (0.00d)</span>
+            </div>
+            <input type="range" id="unrollSlider" min="0" max="100" step="0.5" value="0">
+          </div>
+        </div>
+
+        <div class="metric-strip" id="unrollMetrics">
+          <div class="metric-box">
+            <div class="metric-label">เส้นผ่านศูนย์กลาง ($d$)</div>
+            <div class="metric-value" style="color:var(--teal);" id="unrollDVal">7 ซม.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">ความยาวที่คลี่แล้ว</div>
+            <div class="metric-value" style="color:var(--indigo);" id="unrollLenVal">0.00 ซม.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">เส้นรอบวงเต็ม ($C$)</div>
+            <div class="metric-value" style="color:var(--coral);" id="unrollFullCVal">22.00 ซม.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">อัตราส่วน $\dfrac{C}{d}$</div>
+            <div class="metric-value" style="color:var(--emerald);" id="unrollRatioVal">$\approx 3.14$</div>
+          </div>
+        </div>
+
+        <div class="tip-banner">
+          💡 <strong>ข้อค้นพบสำคัญ:</strong> ไม่ว่าวงกลมจะมีขนาดเล็กหรือใหญ่ เมื่อนำเส้นรอบวงคลี่ออกมา จะยาวเป็น <strong>3 เท่าของเส้นผ่านศูนย์กลาง บวกเพิ่มอีกนิดหน่อย</strong> (ประมาณ $3.14$ หรือ $\frac{22}{7}$) เสมอ! ค่านี้เรียกว่า <strong>พาย ($\pi$)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2 ==================== -->
+    <section class="step-panel" id="step2">
+      <!-- Part A: Calculator + Composite Shapes -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧮 เครื่องคำนวณความยาวรอบรูปและพื้นที่วงกลม</h2>
+          <div class="segmented" id="shapeSelector">
+            <button type="button" class="seg-btn active" data-shape="full">⭕ วงกลม</button>
+            <button type="button" class="seg-btn" data-shape="semi">🌗 ครึ่งวงกลม</button>
+            <button type="button" class="seg-btn" data-shape="ring">🍩 วงแหวน</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <!-- Controls -->
+            <div class="control-row" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-soft);margin-bottom:0.25rem;">เลือกค่าประมาณ $\pi$</div>
+                <div class="segmented" id="piSelector">
+                  <button type="button" class="seg-btn active" data-pi="frac">$\pi \approx \frac{22}{7}$</button>
+                  <button type="button" class="seg-btn" data-pi="dec">$\pi \approx 3.14$</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-soft);margin-bottom:0.25rem;">ป้อนค่าจาก</div>
+                <div class="segmented" id="inputModeSelector">
+                  <button type="button" class="seg-btn active" data-mode="r">รัศมี ($r$)</button>
+                  <button type="button" class="seg-btn" data-mode="d">เส้นผ่านศูนย์กลาง ($d$)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span id="primaryDimLabel">รัศมีวงกลม ($r$)</span>
+                  <span><input type="number" id="primaryDimInput" min="1" max="50" step="1" value="7"> ซม.</span>
+                </div>
+                <input type="range" class="coral-range" id="primaryDimSlider" min="1" max="35" step="1" value="7">
+              </div>
+            </div>
+
+            <div class="control-row" id="innerRadiusRow" style="display:none;">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>รัศมีวงใน ($r_{\text{ใน}}$)</span>
+                  <span><input type="number" id="innerDimInput" min="1" max="34" step="1" value="3"> ซม.</span>
+                </div>
+                <input type="range" class="amber-range" id="innerDimSlider" min="1" max="34" step="1" value="3">
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span style="font-size:0.82rem;font-weight:700;color:var(--text-soft);">ค่าลัด:</span>
+              <button type="button" class="btn btn-sm calc-preset" data-r="7">r = 7</button>
+              <button type="button" class="btn btn-sm calc-preset" data-r="10">r = 10</button>
+              <button type="button" class="btn btn-sm calc-preset" data-r="14">r = 14</button>
+              <button type="button" class="btn btn-sm calc-preset" data-r="21">r = 21</button>
+              <button type="button" class="btn btn-sm calc-preset" data-r="5">r = 5</button>
+            </div>
+
+            <div class="tip-banner" id="piSmartTip">
+              ✨ เคล็ดลับ: $r = 7$ หารด้วย 7 ลงตัว ใช้ $\pi \approx \frac{22}{7}$ จะตัดทอนเลขได้ง่ายมาก!
+            </div>
+
+            <!-- Step-by-step KaTeX boxes -->
+            <div class="grid-2-equal" style="margin-top:0.9rem;">
+              <div class="formula-box teal">
+                <h4>
+                  <span id="perimBoxTitle">ความยาวรอบรูป ($C$)</span>
+                  <span class="badge badge-teal">หน่วย: ซม.</span>
+                </h4>
+                <div id="perimSteps"></div>
+              </div>
+              <div class="formula-box emerald">
+                <h4>
+                  <span id="areaBoxTitle">พื้นที่ ($A$)</span>
+                  <span class="badge badge-emerald">หน่วย: ตร.ซม.</span>
+                </h4>
+                <div id="areaSteps"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Visual Preview -->
+          <div class="stage-box">
+            <svg id="calcSvg" viewBox="0 0 360 320" aria-label="แผนภาพวงกลมคำนวณความยาวรอบรูปและพื้นที่"></svg>
+            <div class="metric-strip" style="width:100%;margin-top:0.65rem;">
+              <div class="metric-box">
+                <div class="metric-label">รัศมี ($r$)</div>
+                <div class="metric-value" style="color:var(--coral);" id="calcSummaryR">7 ซม.</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">เส้นผ่านศูนย์กลาง ($d$)</div>
+                <div class="metric-value" style="color:var(--teal);" id="calcSummaryD">14 ซม.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Area Sector Rearrangement -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🍕 หั่นพายแปลงร่างเป็นสี่เหลี่ยม (ที่มาสูตร $A = \pi r^2$)</h2>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--text-soft);">จำนวนชิ้น:</span>
+            <div class="segmented" id="sliceCountGroup">
+              <button type="button" class="seg-btn" data-n="8">8 ชิ้น</button>
+              <button type="button" class="seg-btn active" data-n="16">16 ชิ้น</button>
+              <button type="button" class="seg-btn" data-n="32">32 ชิ้น</button>
+              <button type="button" class="seg-btn" data-n="64">64 ชิ้น</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <svg id="sectorSvg" viewBox="0 0 740 280" aria-label="การแบ่งวงกลมเป็นชิ้นพายและเรียงเป็นรูปสี่เหลี่ยมด้านขนาน"></svg>
+        </div>
+
+        <div class="control-row">
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>เลื่อนเพื่อเรียงชิ้นพาย: วงกลม $\rightarrow$ สี่เหลี่ยมด้านขนานโดยประมาณ</span>
+              <span id="sectorMorphLabel">0%</span>
+            </div>
+            <input type="range" class="emerald-range" id="sectorMorphSlider" min="0" max="100" step="1" value="0">
+          </div>
+          <button type="button" class="btn btn-emerald btn-sm" id="sectorPlayBtn">▶ แปลงร่าง (Space)</button>
+          <button type="button" class="btn btn-sm" id="sectorResetBtn">↺ รีเซ็ต</button>
+        </div>
+
+        <div class="formula-box emerald" style="margin-top:0.5rem;" id="sectorFormulaExplain">
+          เมื่อตัดวงกลมเป็นชิ้นเท่าๆ กันแล้วนำมาเรียงสลับฟันปลา จะได้รูปใกล้เคียง<strong>สี่เหลี่ยมผืนผ้า</strong>ที่มีความยาวฐาน $\approx \dfrac{1}{2} \times 2\pi r = \pi r$ และความสูง $\approx r$ ดังนั้นพื้นที่วงกลม $= \text{ฐาน} \times \text{สูง} = \pi r \times r = \pi r^2$
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3 ==================== -->
+    <section class="step-panel" id="step3">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ภารกิจทดสอบ (Explorer Quest Quiz)</h2>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span class="badge badge-indigo" id="quizStepBadge">ข้อที่ 1 / 5</span>
+            <button type="button" class="btn btn-sm" id="quizResetTopBtn">↺ เริ่มใหม่ (R)</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div id="quizActiveArea">
+          <div class="quiz-question-card">
+            <span class="badge badge-amber" id="quizTopicBadge">ส่วนประกอบของวงกลม</span>
+            <div class="quiz-q-text" id="quizQuestionText"></div>
+            <div id="quizVisualBox" style="margin:0.75rem 0; display:none; justify-content:center;"></div>
+          </div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="feedback-box" id="quizFeedback">
+            <div class="feedback-title" id="quizFeedbackTitle"></div>
+            <div class="feedback-explain" id="quizFeedbackExplain"></div>
+            <div style="margin-top:0.85rem; display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="quizNextBtn">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizSummaryArea" class="summary-card" style="display:none;">
+          <div class="summary-trophy" id="summaryTrophy">🏅</div>
+          <h2 id="summaryTitle" style="margin:0 0 0.4rem;">ยอดเยี่ยมมาก นักสำรวจวงกลม!</h2>
+          <p id="summarySubtitle" style="margin:0 0 1.25rem; color:var(--text-muted);"></p>
+          <div class="metric-strip" style="max-width:600px; margin:0 auto 1.5rem;">
+            <div class="metric-box">
+              <div class="metric-label">คะแนนที่ได้</div>
+              <div class="metric-value" style="color:var(--emerald);" id="sumScore">0 / 5</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">ความแม่นยำ</div>
+              <div class="metric-value" style="color:var(--indigo);" id="sumAcc">0%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">XP รวมสะสม</div>
+              <div class="metric-value" style="color:var(--amber-dark);" id="sumXp">0 XP</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="quizRetryBtn">🔁 เล่นภารกิจอีกครั้ง</button>
+            <button type="button" class="btn btn-teal" id="backToCalcBtn">🧮 กลับไปทบทวนเครื่องคำนวณ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-safe Pen Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-palette" id="penPalette">
+    <button type="button" class="color-swatch active" data-color="#F43F5E" style="background:#F43F5E;" title="แดง"></button>
+    <button type="button" class="color-swatch" data-color="#4F46E5" style="background:#4F46E5;" title="น้ำเงิน"></button>
+    <button type="button" class="color-swatch" data-color="#0D9488" style="background:#0D9488;" title="เขียวอมฟ้า"></button>
+    <button type="button" class="color-swatch" data-color="#F59E0B" style="background:#F59E0B;" title="เหลืองส้ม"></button>
+    <button type="button" class="color-swatch" data-color="#0F172A" style="background:#0F172A;" title="ดำ"></button>
+    <button type="button" class="btn btn-sm" id="penClearBtn">🗑️ ล้าง</button>
+    <button type="button" class="btn btn-sm btn-coral" id="penCloseBtn">ปิด</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Safe Storage ---------- */
+      const STORE_KEY = 'kdm_p6_08_circles_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveState(patch) {
+        try {
+          const curr = loadState();
+          localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, curr, patch)));
+        } catch (e) {
+          /* ignore sandbox storage restrictions */
+        }
+      }
+
+      /* ---------- Global State ---------- */
+      const saved = loadState();
+      const state = {
+        step: 1,
+        theme: saved.theme === 'dark' ? 'dark' : 'light',
+        fontIdx: typeof saved.fontIdx === 'number' ? saved.fontIdx : 0,
+        xp: typeof saved.xp === 'number' ? saved.xp : 0,
+        streak: typeof saved.streak === 'number' ? saved.streak : 0,
+        exploredParts: Array.isArray(saved.exploredParts) ? saved.exploredParts : [],
+        unrollD: 7,
+        unrollPct: 0,
+        unrollPlaying: false,
+        unrollRaf: null,
+        calcShape: 'full',
+        calcPi: 'frac',
+        calcMode: 'r',
+        calcR: 7,
+        calcInnerR: 3,
+        sectorN: 16,
+        sectorMorph: 0,
+        sectorPlaying: false,
+        sectorRaf: null,
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false,
+        quizFinished: false,
+        penActive: false,
+        penColor: '#F43F5E',
+        penDrawing: false
+      };
+
+      const FONT_SCALES = [1, 1.12, 1.24];
+      const FONT_LABELS = ['A+', 'A++', 'A'];
+
+      /* ---------- Helpers ---------- */
+      function $(id) { return document.getElementById(id); }
+
+      function renderMath(el) {
+        const target = el || document.body;
+        try {
+          if (typeof window.renderMathInElement === 'function') {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        } catch (e) {
+          /* graceful fallback if KaTeX unavailable */
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function addXp(amount, reason) {
+        state.xp += amount;
+        saveState({ xp: state.xp });
+        updateHud(true, false);
+        if (reason) showToast(`+${amount} XP • ${reason}`);
+      }
+
+      function setStreak(val, pop) {
+        state.streak = val;
+        saveState({ streak: state.streak });
+        updateHud(false, !!pop);
+      }
+
+      function updateHud(popXp, popStreak) {
+        $('xpValue').textContent = state.xp;
+        $('streakValue').textContent = state.streak;
+        if (popXp) {
+          const p = $('xpPill');
+          p.classList.remove('hud-pop');
+          void p.offsetWidth;
+          p.classList.add('hud-pop');
+          setTimeout(() => p.classList.remove('hud-pop'), 260);
+        }
+        if (popStreak) {
+          const p = $('streakPill');
+          p.classList.remove('hud-pop');
+          void p.offsetWidth;
+          p.classList.add('hud-pop');
+          setTimeout(() => p.classList.remove('hud-pop'), 260);
+        }
+      }
+
+      function fmtNum(val) {
+        const rounded = Math.round(val * 100) / 100;
+        if (Number.isInteger(rounded)) return rounded.toLocaleString('th-TH');
+        return rounded.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b) { const t = b; b = a % b; a = t; }
+        return a || 1;
+      }
+
+      /* ---------- Theme, Font, Fullscreen ---------- */
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('themeBtn').textContent = state.theme === 'dark' ? '☀️ สว่าง' : '🌙 มืด';
+        saveState({ theme: state.theme });
+      }
+
+      function applyFont() {
+        document.documentElement.style.setProperty('--font-scale', String(FONT_SCALES[state.fontIdx]));
+        $('fontBtn').textContent = FONT_LABELS[state.fontIdx];
+        saveState({ fontIdx: state.fontIdx });
+      }
+
+      $('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
+
+      $('fontBtn').addEventListener('click', () => {
+        state.fontIdx = (state.fontIdx + 1) % FONT_SCALES.length;
+        applyFont();
+      });
+
+      $('fsBtn').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast('เบราว์เซอร์นี้ไม่รองรับโหมดเต็มจอ');
+        }
+      });
+
+      /* ---------- Step Navigation ---------- */
+      function goStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-tab').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+          panel.classList.toggle('active', idx + 1 === stepNum);
+        });
+        if (stepNum === 2) {
+          updateCalculator();
+          drawSectors();
+        }
+        if (stepNum === 3) {
+          renderMath($('step3'));
+        }
+      }
+
+      document.querySelectorAll('.step-tab').forEach(btn => {
+        btn.addEventListener('click', () => goStep(Number(btn.dataset.step)));
+      });
+      $('backToCalcBtn').addEventListener('click', () => goStep(2));
+
+      /* ---------- STEP 1A: Circle Parts Explorer ---------- */
+      const PARTS_DATA = {
+        center: {
+          title: '🟢 จุดศูนย์กลาง (O)',
+          color: '#10B981',
+          bg: 'var(--emerald-soft)',
+          desc: 'จุดที่อยู่ตรงกลางของวงกลม ห่างจากทุกจุดบนเส้นรอบวงเป็นระยะทางเท่ากันเสมอ เรามักตั้งชื่อวงกลมตามชื่อจุดศูนย์กลาง เช่น วงกลม O',
+          formula: 'ระยะจากจุดศูนย์กลาง $O$ ไปยังเส้นรอบวง $= r$ เท่ากันทุกทิศทาง'
+        },
+        radius: {
+          title: '🔴 รัศมี ($r$)',
+          color: '#F43F5E',
+          bg: 'var(--coral-soft)',
+          desc: 'ส่วนของเส้นตรงที่เชื่อมระหว่างจุดศูนย์กลางกับจุดใดจุดหนึ่งบนเส้นรอบวง วงกลมหนึ่งวงมีรัศมีได้มากมายและทุกเส้นยาวเท่ากัน',
+          formula: '$$r = \\frac{d}{2}$$'
+        },
+        diameter: {
+          title: '🟢 เส้นผ่านศูนย์กลาง ($d$)',
+          color: '#0D9488',
+          bg: 'var(--teal-soft)',
+          desc: 'ส่วนของเส้นตรงที่ลากผ่านจุดศูนย์กลางและมีจุดปลายทั้งสองอยู่บนเส้นรอบวง เป็นคอร์ดที่ยาวที่สุดของวงกลม และแบ่งวงกลมออกเป็น 2 ครึ่งเท่ากัน',
+          formula: '$$d = 2r$$ (ยาวเป็น 2 เท่าของรัศมี)'
+        },
+        chord: {
+          title: '🟡 คอร์ด (Chord)',
+          color: '#F59E0B',
+          bg: 'var(--amber-soft)',
+          desc: 'ส่วนของเส้นตรงที่มีจุดปลายทั้งสองอยู่บนเส้นรอบวง (อาจผ่านจุดศูนย์กลางหรือไม่ผ่านก็ได้) ข้อควรจำ: เส้นผ่านศูนย์กลางคือคอร์ดที่ยาวที่สุด!',
+          formula: 'คอร์ดทั่วไปมีความยาว $< d$ ยกเว้นคอร์ดที่ผ่าน $O$ จะยาว $= d$'
+        },
+        circumference: {
+          title: '🟣 เส้นรอบวง (Circumference)',
+          color: '#4F46E5',
+          bg: 'var(--indigo-soft)',
+          desc: 'เส้นโค้งปิดที่เป็นขอบรอบนอกของวงกลม ความยาวของเส้นรอบวงขึ้นอยู่กับขนาดของรัศมีหรือเส้นผ่านศูนย์กลาง',
+          formula: '$$C = \\pi d = 2\\pi r$$'
+        }
+      };
+
+      function selectPart(partKey) {
+        const info = PARTS_DATA[partKey];
+        if (!info) return;
+
+        document.querySelectorAll('#partButtons .part-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.part === partKey);
+        });
+
+        document.querySelectorAll('#partsSvg .svg-part').forEach(el => {
+          const match = el.dataset.part === partKey;
+          el.classList.toggle('dimmed', !match);
+          el.classList.toggle('focused', match);
+        });
+
+        const card = $('partInfoCard');
+        card.style.borderColor = info.color;
+        card.style.background = info.bg;
+        $('partInfoTitle').innerHTML = info.title;
+        $('partInfoDesc').textContent = info.desc;
+        $('partInfoFormula').innerHTML = info.formula;
+        renderMath(card);
+
+        if (!state.exploredParts.includes(partKey)) {
+          state.exploredParts.push(partKey);
+          saveState({ exploredParts: state.exploredParts });
+          $('partsProgressBadge').textContent = `สำรวจแล้ว ${state.exploredParts.length} / 5 ส่วน`;
+          addXp(5, 'ค้นพบส่วนประกอบใหม่');
+          if (state.exploredParts.length === 5) {
+            addXp(15, 'สำรวจครบทั้ง 5 ส่วนแล้ว!');
+          }
+        }
+      }
+
+      document.querySelectorAll('#partButtons .part-btn, #partsSvg .svg-part').forEach(el => {
+        el.addEventListener('click', () => selectPart(el.dataset.part));
+      });
+
+      $('partsProgressBadge').textContent = `สำรวจแล้ว ${state.exploredParts.length} / 5 ส่วน`;
+
+      /* ---------- STEP 1B: Unroll the Circle ---------- */
+      const UNROLL_R = 54;
+      const UNROLL_D_PX = UNROLL_R * 2; // 108 px represents 1d
+      const UNROLL_X0 = 60;
+      const UNROLL_CY = 102;
+      const UNROLL_TOTAL_PX = Math.PI * UNROLL_D_PX; // ~339.29 px
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function initUnrollTicks() {
+        const g = $('unrollTicks');
+        const bars = $('unrollMeasureBars');
+        g.innerHTML = '';
+        bars.innerHTML = '';
+
+        const labels = ['0', '1d', '2d', '3d'];
+        for (let i = 0; i <= 3; i++) {
+          const x = UNROLL_X0 + i * UNROLL_D_PX;
+          const tick = document.createElementNS(SVG_NS, 'line');
+          tick.setAttribute('x1', x); tick.setAttribute('y1', 150);
+          tick.setAttribute('x2', x); tick.setAttribute('y2', 172);
+          tick.setAttribute('stroke', '#64748B');
+          tick.setAttribute('stroke-width', '2.5');
+          g.appendChild(tick);
+
+          const txt = document.createElementNS(SVG_NS, 'text');
+          txt.setAttribute('x', x); txt.setAttribute('y', 190);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('font-size', '13');
+          txt.setAttribute('font-weight', '700');
+          txt.setAttribute('fill', '#64748B');
+          txt.textContent = labels[i];
+          g.appendChild(txt);
+
+          if (i < 3) {
+            const rect = document.createElementNS(SVG_NS, 'rect');
+            rect.setAttribute('x', x + 2);
+            rect.setAttribute('y', 198);
+            rect.setAttribute('width', UNROLL_D_PX - 4);
+            rect.setAttribute('height', 12);
+            rect.setAttribute('rx', 6);
+            rect.setAttribute('fill', i % 2 === 0 ? '#0D9488' : '#14B8A6');
+            rect.setAttribute('opacity', '0.32');
+            bars.appendChild(rect);
+          }
+        }
+        // 3.14d tick
+        const xPi = UNROLL_X0 + UNROLL_TOTAL_PX;
+        const piTick = document.createElementNS(SVG_NS, 'line');
+        piTick.setAttribute('x1', xPi); piTick.setAttribute('y1', 148);
+        piTick.setAttribute('x2', xPi); piTick.setAttribute('y2', 176);
+        piTick.setAttribute('stroke', '#F43F5E');
+        piTick.setAttribute('stroke-width', '3');
+        piTick.setAttribute('stroke-dasharray', '4 2');
+        g.appendChild(piTick);
+
+        const piText = document.createElementNS(SVG_NS, 'text');
+        piText.setAttribute('x', xPi + 4); piText.setAttribute('y', 214);
+        piText.setAttribute('text-anchor', 'start');
+        piText.setAttribute('font-size', '13');
+        piText.setAttribute('font-weight', '700');
+        piText.setAttribute('fill', '#F43F5E');
+        piText.textContent = '≈ 3.14d (πd)';
+        g.appendChild(piText);
+      }
+
+      function describeRemainingArc(t) {
+        if (t >= 0.999) return '';
+        const theta = t * Math.PI * 2;
+        const startAngle = Math.PI / 2 + theta; // clockwise from bottom
+        const endAngle = Math.PI / 2 + Math.PI * 2;
+        const x1 = UNROLL_R * Math.cos(startAngle);
+        const y1 = UNROLL_R * Math.sin(startAngle);
+        const x2 = UNROLL_R * Math.cos(endAngle);
+        const y2 = UNROLL_R * Math.sin(endAngle);
+        const largeArc = (endAngle - startAngle) > Math.PI ? 1 : 0;
+        return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${UNROLL_R} ${UNROLL_R} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      }
+
+      function updateUnrollVisual() {
+        const t = Math.max(0, Math.min(1, state.unrollPct / 100));
+        const distPx = t * UNROLL_TOTAL_PX;
+        const cx = UNROLL_X0 + distPx;
+        const angleRad = t * Math.PI * 2;
+
+        $('rollingCircleGroup').setAttribute('transform', `translate(${cx.toFixed(2)}, ${UNROLL_CY})`);
+        $('unrolledRibbon').setAttribute('x2', cx.toFixed(2));
+        $('rollingRemainingArc').setAttribute('d', describeRemainingArc(t));
+
+        // Rotate diameter line inside rolling circle
+        const dx = UNROLL_R * Math.cos(angleRad);
+        const dy = UNROLL_R * Math.sin(angleRad);
+        $('rollingDiameter').setAttribute('x1', (-dx).toFixed(2));
+        $('rollingDiameter').setAttribute('y1', (-dy).toFixed(2));
+        $('rollingDiameter').setAttribute('x2', dx.toFixed(2));
+        $('rollingDiameter').setAttribute('y2', dy.toFixed(2));
+
+        // Rolling contact dot rotates from bottom (pi/2)
+        const dotAngle = Math.PI / 2 + angleRad;
+        $('rollingDot').setAttribute('cx', (UNROLL_R * Math.cos(dotAngle)).toFixed(2));
+        $('rollingDot').setAttribute('cy', (UNROLL_R * Math.sin(dotAngle)).toFixed(2));
+
+        const piApprox = state.unrollD % 7 === 0 ? 22 / 7 : 3.14;
+        const fullC = state.unrollD * piApprox;
+        const currLen = fullC * t;
+        const ratio = t * Math.PI;
+
+        $('unrollSlider').value = state.unrollPct;
+        $('unrollPctLabel').textContent = `${Math.round(state.unrollPct)}% (${ratio.toFixed(2)}d)`;
+        $('unrollDVal').textContent = `${state.unrollD} ซม.`;
+        $('unrollLenVal').textContent = `${fmtNum(currLen)} ซม.`;
+        $('unrollFullCVal').textContent = `${fmtNum(fullC)} ซม.`;
+
+        if (t >= 0.99) {
+          $('unrollStatusText').textContent = `คลี่ครบ 1 รอบแล้ว! ยาว ≈ 3.14 เท่าของเส้นผ่านศูนย์กลาง (π ≈ 3.14 หรือ 22/7)`;
+          $('unrollRatioVal').textContent = state.unrollD % 7 === 0 ? '22/7 ≈ 3.14' : '≈ 3.14';
+        } else if (t > 0) {
+          $('unrollStatusText').textContent = `กำลังคลี่วงกลม... ระยะทาง = ${ratio.toFixed(2)} × d`;
+          $('unrollRatioVal').textContent = `${ratio.toFixed(2)}`;
+        } else {
+          $('unrollStatusText').textContent = 'ลากแถบเลื่อนเพื่อคลี่เส้นรอบวงวางบนเส้นจำนวน';
+          $('unrollRatioVal').textContent = '≈ 3.14';
+        }
+      }
+
+      function stopUnroll() {
+        state.unrollPlaying = false;
+        if (state.unrollRaf) cancelAnimationFrame(state.unrollRaf);
+        state.unrollRaf = null;
+        $('unrollPlayBtn').textContent = '▶ คลี่อัตโนมัติ (Space)';
+      }
+
+      function toggleUnrollPlay() {
+        if (state.unrollPlaying) {
+          stopUnroll();
+          return;
+        }
+        if (state.unrollPct >= 100) state.unrollPct = 0;
+        state.unrollPlaying = true;
+        $('unrollPlayBtn').textContent = '⏸ หยุดชั่วคราว';
+        let last = performance.now();
+        function tick(now) {
+          if (!state.unrollPlaying) return;
+          const dt = (now - last) / 1000;
+          last = now;
+          state.unrollPct = Math.min(100, state.unrollPct + dt * 36);
+          updateUnrollVisual();
+          if (state.unrollPct >= 100) {
+            stopUnroll();
+            return;
+          }
+          state.unrollRaf = requestAnimationFrame(tick);
+        }
+        state.unrollRaf = requestAnimationFrame(tick);
+      }
+
+      $('unrollSlider').addEventListener('input', (e) => {
+        stopUnroll();
+        state.unrollPct = Number(e.target.value);
+        updateUnrollVisual();
+      });
+
+      $('unrollPlayBtn').addEventListener('click', toggleUnrollPlay);
+      $('unrollResetBtn').addEventListener('click', () => {
+        stopUnroll();
+        state.unrollPct = 0;
+        updateUnrollVisual();
+      });
+
+      document.querySelectorAll('#unrollPresetGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#unrollPresetGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.unrollD = Number(btn.dataset.d);
+          updateUnrollVisual();
+        });
+      });
+
+      /* ---------- STEP 2A: Calculator & Composite Shapes ---------- */
+      function setActiveSeg(groupId, attr, val) {
+        document.querySelectorAll(`#${groupId} .seg-btn`).forEach(b => {
+          b.classList.toggle('active', b.dataset[attr] === String(val));
+        });
+      }
+
+      function updateCalculator() {
+        const r = Math.max(1, Math.min(50, Math.round(state.calcR)));
+        state.calcR = r;
+        const d = r * 2;
+        if (state.calcInnerR >= r) state.calcInnerR = Math.max(1, r - 1);
+        const ri = state.calcInnerR;
+
+        // Sync inputs
+        if (state.calcMode === 'r') {
+          $('primaryDimLabel').innerHTML = state.calcShape === 'ring' ? 'รัศมีวงนอก ($R$)' : 'รัศมีวงกลม ($r$)';
+          $('primaryDimSlider').min = '1';
+          $('primaryDimSlider').max = '35';
+          $('primaryDimSlider').value = Math.min(35, r);
+          $('primaryDimInput').min = '1';
+          $('primaryDimInput').max = '50';
+          $('primaryDimInput').value = r;
+        } else {
+          $('primaryDimLabel').innerHTML = state.calcShape === 'ring' ? 'เส้นผ่านศูนย์กลางวงนอก ($D$)' : 'เส้นผ่านศูนย์กลาง ($d$)';
+          $('primaryDimSlider').min = '2';
+          $('primaryDimSlider').max = '70';
+          $('primaryDimSlider').value = Math.min(70, d);
+          $('primaryDimInput').min = '2';
+          $('primaryDimInput').max = '100';
+          $('primaryDimInput').value = d;
+        }
+
+        $('innerRadiusRow').style.display = state.calcShape === 'ring' ? 'flex' : 'none';
+        $('innerDimSlider').max = Math.max(1, r - 1);
+        $('innerDimSlider').value = ri;
+        $('innerDimInput').max = Math.max(1, r - 1);
+        $('innerDimInput').value = ri;
+
+        $('calcSummaryR').textContent = `${r} ซม.`;
+        $('calcSummaryD').textContent = `${d} ซม.`;
+
+        // Smart pi tip
+        const div7 = r % 7 === 0 || (state.calcShape === 'ring' && (r - ri) % 7 === 0);
+        if (div7) {
+          $('piSmartTip').innerHTML = `✨ เคล็ดลับ: $r = ${r}$ หารด้วย 7 ลงตัว แนะนำให้ใช้ $\\pi \\approx \\frac{22}{7}$ จะตัดทอนเลขได้ง่ายและลงตัว!`;
+        } else {
+          $('piSmartTip').innerHTML = `💡 เคล็ดลับ: $r = ${r}$ หารด้วย 7 ไม่ลงตัว แนะนำให้ใช้ $\\pi \\approx 3.14$ เพื่อคิดเป็นทศนิยมได้สะดวก`;
+        }
+
+        const isFrac = state.calcPi === 'frac';
+        const piVal = isFrac ? 22 / 7 : 3.14;
+        const piTex = isFrac ? '\\frac{22}{7}' : '3.14';
+
+        let perimHtml = '';
+        let areaHtml = '';
+
+        if (state.calcShape === 'full') {
+          $('perimBoxTitle').innerHTML = 'ความยาวรอบรูป ($C$)';
+          $('areaBoxTitle').innerHTML = 'พื้นที่ ($A$)';
+          const cVal = 2 * piVal * r;
+          const aVal = piVal * r * r;
+          perimHtml = `
+            <div class="step-line">$C = 2\\pi r$</div>
+            <div class="step-line">$\\approx 2 \\times ${piTex} \\times ${r}$</div>
+            <div class="step-line"><strong>$\\approx ${fmtNum(cVal)}$ ซม.</strong></div>
+          `;
+          areaHtml = `
+            <div class="step-line">$A = \\pi r^2$</div>
+            <div class="step-line">$\\approx ${piTex} \\times ${r} \\times ${r}$</div>
+            <div class="step-line"><strong>$\\approx ${fmtNum(aVal)}$ ตร.ซม.</strong></div>
+          `;
+        } else if (state.calcShape === 'semi') {
+          $('perimBoxTitle').innerHTML = 'ความยาวรอบรูปครึ่งวงกลม';
+          $('areaBoxTitle').innerHTML = 'พื้นที่ครึ่งวงกลม';
+          const arcVal = piVal * r;
+          const pVal = arcVal + d;
+          const aVal = (piVal * r * r) / 2;
+          perimHtml = `
+            <div class="step-line">$P = \\pi r + 2r$ (โค้ง + เส้นผ่านศูนย์กลาง)</div>
+            <div class="step-line">$\\approx (${piTex} \\times ${r}) + ${d}$</div>
+            <div class="step-line">$\\approx ${fmtNum(arcVal)} + ${d} = $ <strong>${fmtNum(pVal)} ซม.</strong></div>
+          `;
+          areaHtml = `
+            <div class="step-line">$A = \\frac{1}{2}\\pi r^2$</div>
+            <div class="step-line">$\\approx \\frac{1}{2} \\times ${piTex} \\times ${r} \\times ${r}$</div>
+            <div class="step-line"><strong>$\\approx ${fmtNum(aVal)}$ ตร.ซม.</strong></div>
+          `;
+        } else {
+          $('perimBoxTitle').innerHTML = 'ความยาวรอบวงนอก+วงใน';
+          $('areaBoxTitle').innerHTML = 'พื้นที่รูปวงแหวน';
+          const cOut = 2 * piVal * r;
+          const cIn = 2 * piVal * ri;
+          const diffSq = r * r - ri * ri;
+          const aVal = piVal * diffSq;
+          perimHtml = `
+            <div class="step-line">$C_{\\text{นอก}} \\approx 2 \\times ${piTex} \\times ${r} = ${fmtNum(cOut)}$ ซม.</div>
+            <div class="step-line">$C_{\\text{ใน}} \\approx 2 \\times ${piTex} \\times ${ri} = ${fmtNum(cIn)}$ ซม.</div>
+            <div class="step-line"><strong>รวม $\\approx ${fmtNum(cOut + cIn)}$ ซม.</strong></div>
+          `;
+          areaHtml = `
+            <div class="step-line">$A = \\pi(R^2 - r^2)$</div>
+            <div class="step-line">$\\approx ${piTex} \\times (${r}^2 - ${ri}^2)$</div>
+            <div class="step-line">$\\approx ${piTex} \\times ${diffSq} = $ <strong>${fmtNum(aVal)} ตร.ซม.</strong></div>
+          `;
+        }
+
+        $('perimSteps').innerHTML = perimHtml;
+        $('areaSteps').innerHTML = areaHtml;
+        renderMath($('perimSteps'));
+        renderMath($('areaSteps'));
+        renderMath($('piSmartTip'));
+        renderMath($('primaryDimLabel'));
+
+        drawCalcSvg(r, ri);
+      }
+
+      function drawCalcSvg(r, ri) {
+        const svg = $('calcSvg');
+        const cx = 180;
+        const cy = state.calcShape === 'semi' ? 205 : 160;
+        const maxPx = 112;
+        const drawR = Math.max(46, Math.min(maxPx, 46 + (r / 35) * (maxPx - 46)));
+        let inner = '';
+
+        if (state.calcShape === 'full') {
+          inner = `
+            <circle cx="${cx}" cy="${cy}" r="${drawR}" fill="#D1FAE5" fill-opacity="0.72" stroke="#0D9488" stroke-width="5"/>
+            <line x1="${cx - drawR}" y1="${cy}" x2="${cx + drawR}" y2="${cy}" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <line x1="${cx}" y1="${cy}" x2="${cx + drawR}" y2="${cy}" stroke="#F43F5E" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#10B981" stroke="#fff" stroke-width="2"/>
+            <text x="${cx + drawR / 2}" y="${cy - 10}" text-anchor="middle" font-size="14" font-weight="700" fill="#BE123C">r = ${r} ซม.</text>
+            <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">d = ${r * 2} ซม.</text>
+          `;
+        } else if (state.calcShape === 'semi') {
+          inner = `
+            <path d="M ${cx - drawR} ${cy} A ${drawR} ${drawR} 0 0 1 ${cx + drawR} ${cy} Z" fill="#CCFBF1" fill-opacity="0.82" stroke="#0D9488" stroke-width="5"/>
+            <line x1="${cx - drawR}" y1="${cy}" x2="${cx + drawR}" y2="${cy}" stroke="#0F766E" stroke-width="5" stroke-linecap="round"/>
+            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - drawR}" stroke="#F43F5E" stroke-width="4" stroke-dasharray="5 4"/>
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#10B981" stroke="#fff" stroke-width="2"/>
+            <text x="${cx + 10}" y="${cy - drawR / 2}" font-size="14" font-weight="700" fill="#BE123C">r = ${r} ซม.</text>
+            <text x="${cx}" y="${cy + 26}" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">d = ${r * 2} ซม. (อย่าลืมบวก!)</text>
+          `;
+        } else {
+          const drawRi = Math.max(16, drawR * (ri / r));
+          inner = `
+            <circle cx="${cx}" cy="${cy}" r="${drawR}" fill="#D1FAE5" fill-opacity="0.85" stroke="#0D9488" stroke-width="5"/>
+            <circle cx="${cx}" cy="${cy}" r="${drawRi}" fill="var(--bg-input)" stroke="#F59E0B" stroke-width="4.5"/>
+            <line x1="${cx}" y1="${cy}" x2="${cx + drawR}" y2="${cy}" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - drawRi}" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="${cx}" cy="${cy}" r="5" fill="#10B981" stroke="#fff" stroke-width="2"/>
+            <text x="${cx + drawR / 2 + 12}" y="${cy + 20}" text-anchor="middle" font-size="13" font-weight="700" fill="#BE123C">R = ${r}</text>
+            <text x="${cx + 10}" y="${cy - drawRi / 2}" font-size="13" font-weight="700" fill="#B45309">r = ${ri}</text>
+          `;
+        }
+
+        svg.innerHTML = inner;
+      }
+
+      document.querySelectorAll('#shapeSelector .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcShape = btn.dataset.shape;
+          setActiveSeg('shapeSelector', 'shape', state.calcShape);
+          updateCalculator();
+        });
+      });
+
+      document.querySelectorAll('#piSelector .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcPi = btn.dataset.pi;
+          setActiveSeg('piSelector', 'pi', state.calcPi);
+          updateCalculator();
+        });
+      });
+
+      document.querySelectorAll('#inputModeSelector .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcMode = btn.dataset.mode;
+          setActiveSeg('inputModeSelector', 'mode', state.calcMode);
+          updateCalculator();
+        });
+      });
+
+      function handlePrimaryInput(rawVal) {
+        const v = Number(rawVal);
+        if (!Number.isFinite(v) || v <= 0) return;
+        state.calcR = state.calcMode === 'r' ? v : Math.max(1, Math.round(v / 2));
+        updateCalculator();
+      }
+      $('primaryDimSlider').addEventListener('input', e => handlePrimaryInput(e.target.value));
+      $('primaryDimInput').addEventListener('input', e => handlePrimaryInput(e.target.value));
+
+      function handleInnerInput(rawVal) {
+        const v = Number(rawVal);
+        if (!Number.isFinite(v) || v <= 0) return;
+        state.calcInnerR = Math.min(state.calcR - 1, Math.max(1, Math.round(v)));
+        updateCalculator();
+      }
+      $('innerDimSlider').addEventListener('input', e => handleInnerInput(e.target.value));
+      $('innerDimInput').addEventListener('input', e => handleInnerInput(e.target.value));
+
+      document.querySelectorAll('.calc-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcR = Number(btn.dataset.r);
+          state.calcPi = state.calcR % 7 === 0 ? 'frac' : 'dec';
+          setActiveSeg('piSelector', 'pi', state.calcPi);
+          updateCalculator();
+        });
+      });
+
+      /* ---------- STEP 2B: Area Sector Rearrangement ---------- */
+      function drawSectors() {
+        const svg = $('sectorSvg');
+        const n = state.sectorN;
+        const t = Math.max(0, Math.min(1, state.sectorMorph / 100));
+        const R = 92;
+        const dTheta = (2 * Math.PI) / n;
+        const chordHalf = R * Math.sin(dTheta / 2);
+
+        const circleCx = 180;
+        const circleCy = 140;
+        const targetStartX = 370 - (n / 2) * chordHalf;
+        const targetCy = 140;
+
+        let html = '';
+
+        for (let i = 0; i < n; i++) {
+          const isTop = i < n / 2;
+          const color = isTop
+            ? (i % 2 === 0 ? '#4F46E5' : '#6366F1')
+            : (i % 2 === 0 ? '#10B981' : '#0D9488');
+
+          // Initial center angle in circle (apex at origin)
+          const startAngleDeg = (i * 360) / n;
+          const midAngleRad = ((i + 0.5) * dTheta);
+
+          // Target orientation: top half points UP (-90deg), bottom half points DOWN (+90deg)
+          let idxInHalf = isTop ? i : (i - n / 2);
+          let targetX = targetStartX + idxInHalf * (2 * chordHalf) + (isTop ? chordHalf : 2 * chordHalf);
+          let targetY = isTop ? (targetCy + R / 2) : (targetCy - R / 2);
+          let targetAngleDeg = isTop ? -90 : 90;
+
+          // Shortest angular interpolation
+          let midDeg = (midAngleRad * 180) / Math.PI;
+          let diff = targetAngleDeg - midDeg;
+          while (diff > 180) diff -= 360;
+          while (diff < -180) diff += 360;
+
+          const curAngleDeg = midDeg + diff * t;
+          const curX = circleCx + (targetX - circleCx) * t;
+          const curY = circleCy + (targetY - circleCy) * t;
+
+          // Wedge drawn centered along +X axis: from -dTheta/2 to +dTheta/2
+          const a = dTheta / 2;
+          const x1 = R * Math.cos(-a);
+          const y1 = R * Math.sin(-a);
+          const x2 = R * Math.cos(a);
+          const y2 = R * Math.sin(a);
+          const path = `M 0 0 L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+
+          html += `<path d="${path}" fill="${color}" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="${n >= 32 ? 0.8 : 1.5}" transform="translate(${curX.toFixed(2)}, ${curY.toFixed(2)}) rotate(${curAngleDeg.toFixed(2)})"/>`;
+        }
+
+        // Annotate rectangle dimensions when morphing progresses
+        if (t > 0.65) {
+          const op = Math.min(1, (t - 0.65) / 0.35);
+          const width = (n / 2) * (2 * chordHalf);
+          const leftX = targetStartX;
+          const rightX = targetStartX + width;
+          const topY = targetCy - R / 2 - 12;
+          const botY = targetCy + R / 2 + 24;
+
+          html += `
+            <g opacity="${op.toFixed(2)}">
+              <line x1="${leftX}" y1="${topY}" x2="${rightX}" y2="${topY}" stroke="#4F46E5" stroke-width="2.5"/>
+              <text x="${(leftX + rightX) / 2}" y="${topY - 8}" text-anchor="middle" font-size="14" font-weight="700" fill="#4F46E5">ฐาน ≈ πr (ครึ่งหนึ่งของเส้นรอบวง)</text>
+              <line x1="${leftX}" y1="${botY}" x2="${rightX}" y2="${botY}" stroke="#0D9488" stroke-width="2.5"/>
+              <text x="${(leftX + rightX) / 2}" y="${botY + 18}" text-anchor="middle" font-size="14" font-weight="700" fill="#0D9488">ฐาน ≈ πr</text>
+              <line x1="${rightX + 18}" y1="${targetCy - R / 2}" x2="${rightX + 18}" y2="${targetCy + R / 2}" stroke="#F43F5E" stroke-width="2.5"/>
+              <text x="${rightX + 26}" y="${targetCy + 5}" font-size="14" font-weight="700" fill="#F43F5E">สูง ≈ r</text>
+            </g>
+          `;
+        }
+
+        svg.innerHTML = html;
+        $('sectorMorphLabel').textContent = `${Math.round(state.sectorMorph)}%`;
+        $('sectorMorphSlider').value = state.sectorMorph;
+      }
+
+      function stopSectorPlay() {
+        state.sectorPlaying = false;
+        if (state.sectorRaf) cancelAnimationFrame(state.sectorRaf);
+        state.sectorRaf = null;
+        $('sectorPlayBtn').textContent = '▶ แปลงร่าง (Space)';
+      }
+
+      function toggleSectorPlay() {
+        if (state.sectorPlaying) {
+          stopSectorPlay();
+          return;
+        }
+        const goingForward = state.sectorMorph < 98;
+        state.sectorPlaying = true;
+        $('sectorPlayBtn').textContent = '⏸ หยุดชั่วคราว';
+        let last = performance.now();
+        function tick(now) {
+          if (!state.sectorPlaying) return;
+          const dt = (now - last) / 1000;
+          last = now;
+          state.sectorMorph = goingForward
+            ? Math.min(100, state.sectorMorph + dt * 55)
+            : Math.max(0, state.sectorMorph - dt * 55);
+          drawSectors();
+          if ((goingForward && state.sectorMorph >= 100) || (!goingForward && state.sectorMorph <= 0)) {
+            stopSectorPlay();
+            return;
+          }
+          state.sectorRaf = requestAnimationFrame(tick);
+        }
+        state.sectorRaf = requestAnimationFrame(tick);
+      }
+
+      document.querySelectorAll('#sliceCountGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sliceCountGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.sectorN = Number(btn.dataset.n);
+          drawSectors();
+        });
+      });
+
+      $('sectorMorphSlider').addEventListener('input', e => {
+        stopSectorPlay();
+        state.sectorMorph = Number(e.target.value);
+        drawSectors();
+      });
+      $('sectorPlayBtn').addEventListener('click', toggleSectorPlay);
+      $('sectorResetBtn').addEventListener('click', () => {
+        stopSectorPlay();
+        state.sectorMorph = 0;
+        drawSectors();
+      });
+
+      /* ---------- STEP 3: Explorer Quest Quiz ---------- */
+      const QUIZ = [
+        {
+          topic: 'ส่วนประกอบของวงกลม',
+          q: 'จากรูป ส่วนของเส้นตรงสีส้ม (AB) ที่ลากเชื่อมจุดบนเส้นรอบวง 2 จุด โดยไม่ผ่านจุดศูนย์กลาง O เรียกว่าอะไร?',
+          svg: `
+            <svg viewBox="0 0 240 190" style="max-width:240px;">
+              <circle cx="120" cy="95" r="72" fill="#EEF2FF" stroke="#4F46E5" stroke-width="4"/>
+              <line x1="65" y1="141" x2="175" y2="141" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="65" cy="141" r="4.5" fill="#B45309"/>
+              <circle cx="175" cy="141" r="4.5" fill="#B45309"/>
+              <circle cx="120" cy="95" r="5" fill="#10B981"/>
+              <text x="120" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">O</text>
+              <text x="53" y="156" font-size="13" font-weight="700" fill="#B45309">A</text>
+              <text x="179" y="156" font-size="13" font-weight="700" fill="#B45309">B</text>
+            </svg>
+          `,
+          options: ['รัศมี', 'คอร์ด', 'เส้นผ่านศูนย์กลาง', 'เส้นรอบวง'],
+          answer: 1,
+          explain: '<strong>คอร์ด (Chord)</strong> คือส่วนของเส้นตรงที่มีจุดปลายทั้งสองอยู่บนเส้นรอบวง โดยอาจผ่านจุดศูนย์กลางหรือไม่ผ่านก็ได้ (หากผ่านจุดศูนย์กลางจะเรียกว่าเส้นผ่านศูนย์กลาง)'
+        },
+        {
+          topic: 'ความยาวรอบรูปวงกลม',
+          q: 'วงกลมรูปหนึ่งมีเส้นผ่านศูนย์กลาง $d = 14$ เซนติเมตร จะมีความยาวรอบรูปเท่าใด? (กำหนด $\\pi \\approx \\frac{22}{7}$)',
+          svg: '',
+          options: ['22 เซนติเมตร', '44 เซนติเมตร', '88 เซนติเมตร', '154 เซนติเมตร'],
+          answer: 1,
+          explain: 'หาความยาวรอบรูปจากสูตร $C = \\pi d$ (หรือ $r = \\frac{14}{2} = 7$ ซม. แล้วใช้ $C = 2\\pi r$)<br>$C \\approx \\frac{22}{7} \\times 14 = 22 \\times 2 = 44$ เซนติเมตร'
+        },
+        {
+          topic: 'พื้นที่วงกลม',
+          q: 'จานกระเบื้องทรงกลมมีรัศมี $r = 10$ เซนติเมตร จะมีพื้นที่เท่าใด? (กำหนด $\\pi \\approx 3.14$)',
+          svg: '',
+          options: ['31.4 ตร.ซม.', '62.8 ตร.ซม.', '314 ตร.ซม.', '628 ตร.ซม.'],
+          answer: 2,
+          explain: 'สูตรพื้นที่วงกลมคือ $A = \\pi r^2$<br>$A \\approx 3.14 \\times 10 \\times 10 = 3.14 \\times 100 = 314$ ตารางเซนติเมตร'
+        },
+        {
+          topic: 'การเลือกใช้ค่า π',
+          q: 'ถ้าต้องการหาความยาวรอบรูปและพื้นที่ของวงกลมที่มีรัศมี $r = 21$ เซนติเมตร ควรเลือกใช้ค่าประมาณของ $\\pi$ แบบใดจึงจะคำนวณได้สะดวกที่สุด?',
+          svg: '',
+          options: [
+            '$\\pi \\approx \\frac{22}{7}$ เพราะ 7 หาร 21 ลงตัว',
+            '$\\pi \\approx 3.14$ เพราะไม่มีเศษส่วน',
+            '$\\pi \\approx 3.00$ เพราะปัดเป็นจำนวนเต็ม',
+            'ใช้ไม่ได้ทั้งสองแบบ ต้องวัดจากไม้บรรทัดเท่านั้น'
+          ],
+          answer: 0,
+          explain: 'เนื่องจาก $21 \\div 7 = 3$ ลงตัว การเลือกใช้ $\\pi \\approx \\frac{22}{7}$ จะทำให้ตัดทอนได้ง่าย:<br>$C \\approx 2 \\times \\frac{22}{7} \\times 21 = 132$ ซม. และ $A \\approx \\frac{22}{7} \\times 21 \\times 21 = 1,386$ ตร.ซม.'
+        },
+        {
+          topic: 'โจทย์ปัญหาในชีวิตจริง',
+          q: 'ลุงสมชายต้องการทำรั้วรอบแปลงดอกไม้รูปวงกลมที่มีรัศมี $7$ เมตร หากลวดหนามราคาเมตรละ $25$ บาท ต้องเตรียมเงินซื้อลวดหนามกี่บาท? (กำหนด $\\pi \\approx \\frac{22}{7}$)',
+          svg: '',
+          options: ['550 บาท', '1,100 บาท', '1,750 บาท', '3,850 บาท'],
+          answer: 1,
+          explain: 'ขั้นที่ 1 หาความยาวรอบรั้ว (เส้นรอบวง):<br>$C = 2\\pi r \\approx 2 \\times \\frac{22}{7} \\times 7 = 44$ เมตร<br>ขั้นที่ 2 คำนวณค่าลวดหนาม:<br>$44 \\times 25 = 1,100$ บาท'
+        }
+      ];
+
+      function renderQuizQuestion() {
+        const qObj = QUIZ[state.quizIndex];
+        state.quizAnswered = false;
+        $('quizActiveArea').style.display = 'block';
+        $('quizSummaryArea').style.display = 'none';
+        $('quizStepBadge').textContent = `ข้อที่ ${state.quizIndex + 1} / ${QUIZ.length}`;
+        $('quizTopicBadge').textContent = qObj.topic;
+        $('quizQuestionText').innerHTML = qObj.q;
+        $('quizProgressFill').style.width = `${((state.quizIndex + 1) / QUIZ.length) * 100}%`;
+
+        const vBox = $('quizVisualBox');
+        if (qObj.svg) {
+          vBox.style.display = 'flex';
+          vBox.innerHTML = qObj.svg;
+        } else {
+          vBox.style.display = 'none';
+          vBox.innerHTML = '';
+        }
+
+        const optWrap = $('quizOptions');
+        optWrap.innerHTML = '';
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+        qObj.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => handleAnswer(idx));
+          optWrap.appendChild(btn);
+        });
+
+        $('quizFeedback').className = 'feedback-box';
+        $('quizNextBtn').textContent = state.quizIndex === QUIZ.length - 1 ? 'ดูผลภารกิจ 🏆' : 'ข้อถัดไป →';
+        renderMath($('quizActiveArea'));
+      }
+
+      function handleAnswer(selectedIdx) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const qObj = QUIZ[state.quizIndex];
+        const isCorrect = selectedIdx === qObj.answer;
+
+        const buttons = document.querySelectorAll('#quizOptions .quiz-opt');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === qObj.answer) btn.classList.add('correct');
+          else if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+        });
+
+        const fb = $('quizFeedback');
+        fb.classList.add('show', isCorrect ? 'is-correct' : 'is-wrong');
+        if (isCorrect) {
+          state.quizScore += 1;
+          setStreak(state.streak + 1, true);
+          const bonus = state.streak >= 3 ? 10 : 0;
+          addXp(20 + bonus, bonus ? `ตอบถูก! โบนัส Streak +${bonus}` : 'ตอบถูกต้อง!');
+          $('quizFeedbackTitle').textContent = '🎉 ยอดเยี่ยม! ตอบถูกต้อง';
+        } else {
+          setStreak(0, false);
+          $('quizFeedbackTitle').textContent = '💪 เกือบถูกแล้ว มาดูวิธีคิดกัน!';
+        }
+        $('quizFeedbackExplain').innerHTML = qObj.explain;
+        renderMath(fb);
+      }
+
+      function nextQuizStep() {
+        if (state.quizIndex < QUIZ.length - 1) {
+          state.quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          state.quizFinished = true;
+          $('quizActiveArea').style.display = 'none';
+          $('quizSummaryArea').style.display = 'block';
+          const acc = Math.round((state.quizScore / QUIZ.length) * 100);
+          $('sumScore').textContent = `${state.quizScore} / ${QUIZ.length}`;
+          $('sumAcc').textContent = `${acc}%`;
+          $('sumXp').textContent = `${state.xp} XP`;
+          if (state.quizScore === QUIZ.length) {
+            $('summaryTrophy').textContent = '👑';
+            $('summaryTitle').textContent = 'สุดยอดปรมาจารย์วงกลม!';
+            $('summarySubtitle').textContent = 'ตอบถูกครบทุกข้อ เก็บ XP เต็มแม็กซ์ พร้อมลุยบทต่อไปได้เลย!';
+          } else if (state.quizScore >= 3) {
+            $('summaryTrophy').textContent = '🏅';
+            $('summaryTitle').textContent = 'ทำได้ดีมาก นักสำรวจวงกลม!';
+            $('summarySubtitle').textContent = 'เข้าใจเรื่องวงกลมและค่า π ได้ดีแล้ว ลองทบทวนข้อที่พลาดเพื่อคะแนนเต็มร้อย!';
+          } else {
+            $('summaryTrophy').textContent = '🧭';
+            $('summaryTitle').textContent = 'พยายามอีกนิด ทำได้แน่นอน!';
+            $('summarySubtitle').textContent = 'ลองกลับไปเล่นห้องทดลองคลี่วงกลมและเครื่องคำนวณ แล้วกลับมาแก้มืออีกครั้งนะ';
+          }
+        }
+      }
+
+      function resetQuiz() {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = false;
+        state.quizFinished = false;
+        renderQuizQuestion();
+      }
+
+      $('quizNextBtn').addEventListener('click', nextQuizStep);
+      $('quizRetryBtn').addEventListener('click', resetQuiz);
+      $('quizResetTopBtn').addEventListener('click', resetQuiz);
+
+      /* ---------- Touch-Safe Pen Overlay ---------- */
+      const penCanvas = $('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+
+      function resizePenCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        penCanvas.width = w * dpr;
+        penCanvas.height = h * dpr;
+        penCanvas.style.width = `${w}px`;
+        penCanvas.style.height = `${h}px`;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+      }
+
+      function togglePen(forceState) {
+        state.penActive = typeof forceState === 'boolean' ? forceState : !state.penActive;
+        penCanvas.classList.toggle('drawing', state.penActive);
+        $('penPalette').classList.toggle('show', state.penActive);
+        $('penBtn').classList.toggle('active', state.penActive);
+      }
+
+      function clearPen() {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      }
+
+      function getPointerPos(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', (e) => {
+        if (!state.penActive) return;
+        state.penDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        const p = getPointerPos(e);
+        penCtx.beginPath();
+        penCtx.moveTo(p.x, p.y);
+        penCtx.strokeStyle = state.penColor;
+        penCtx.lineWidth = 4;
+      });
+
+      penCanvas.addEventListener('pointermove', (e) => {
+        if (!state.penDrawing || !state.penActive) return;
+        const p = getPointerPos(e);
+        penCtx.lineTo(p.x, p.y);
+        penCtx.stroke();
+      });
+
+      penCanvas.addEventListener('pointerup', () => { state.penDrawing = false; });
+      penCanvas.addEventListener('pointercancel', () => { state.penDrawing = false; });
+
+      $('penBtn').addEventListener('click', () => togglePen());
+      $('penCloseBtn').addEventListener('click', () => togglePen(false));
+      $('penClearBtn').addEventListener('click', clearPen);
+
+      document.querySelectorAll('.color-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+          sw.classList.add('active');
+          state.penColor = sw.dataset.color;
+        });
+      });
+
+      window.addEventListener('resize', resizePenCanvas);
+
+      /* ---------- Keyboard Shortcuts (Space / R) ---------- */
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.step === 1) toggleUnrollPlay();
+          else if (state.step === 2) toggleSectorPlay();
+          else if (state.step === 3 && state.quizAnswered && !state.quizFinished) nextQuizStep();
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            stopUnroll();
+            state.unrollPct = 0;
+            updateUnrollVisual();
+            showToast('รีเซ็ตการคลี่วงกลมแล้ว');
+          } else if (state.step === 2) {
+            stopSectorPlay();
+            state.sectorMorph = 0;
+            state.calcR = 7;
+            state.calcInnerR = 3;
+            updateCalculator();
+            drawSectors();
+            showToast('รีเซ็ตเครื่องคำนวณและชิ้นพายแล้ว');
+          } else if (state.step === 3) {
+            resetQuiz();
+            showToast('เริ่มภารกิจทดสอบใหม่แล้ว');
+          }
+        }
+      });
+
+      /* ---------- Init ---------- */
+      function init() {
+        applyTheme();
+        applyFont();
+        updateHud(false, false);
+        initUnrollTicks();
+        updateUnrollVisual();
+        updateCalculator();
+        drawSectors();
+        renderQuizQuestion();
+        resizePenCanvas();
+
+        // Wait briefly for deferred KaTeX scripts
+        let attempts = 0;
+        const katexTimer = setInterval(() => {
+          attempts += 1;
+          if (typeof window.renderMathInElement === 'function') {
+            renderMath(document.body);
+            clearInterval(katexTimer);
+          } else if (attempts > 25) {
+            clearInterval(katexTimer);
+          }
+        }, 120);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

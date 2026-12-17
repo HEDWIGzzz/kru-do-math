@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.1 บทที่ 6: แผนภูมิรูปภาพ | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe4f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --base-font: 16px;
+      --c1: #ef4444;
+      --c2: #f59e0b;
+      --c3: #10b981;
+      --c4: #3b82f6;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a2642;
+      --border: #283554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    html.large-font {
+      --base-font: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.65rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-tool.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3.5rem;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .step-num {
+      flex: 0 0 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .step-label-wrap {
+      min-width: 0;
+    }
+
+    .step-kicker {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .step-title {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Pills & Buttons */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-action.primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Pictogram Anatomy Banner */
+    .anatomy-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .anatomy-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-part {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .tag-part.p1 { background: var(--primary-soft); color: var(--primary); }
+    .tag-part.p2 { background: var(--accent-soft); color: var(--accent); }
+    .tag-part.p3 { background: var(--warn-soft); color: var(--warn); }
+
+    /* Pictogram Board */
+    .picto-board {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 1rem;
+    }
+
+    .picto-chart-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .picto-chart-title.annotated {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    /* Horizontal Rows */
+    .picto-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .picto-row {
+      display: grid;
+      grid-template-columns: 135px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .picto-row.is-max {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .picto-row.is-min {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .picto-cat {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .picto-cat-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .picto-icons-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      min-height: 2.3rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .picto-item-icon {
+      font-size: 1.55rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.18s ease;
+      user-select: none;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.55); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .empty-track {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .picto-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-step-count {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.12s ease;
+    }
+
+    .btn-step-count:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-step-count:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .count-badge {
+      min-width: 2.1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Vertical Pictogram Columns */
+    .picto-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .picto-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .picto-col.is-max {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .picto-col.is-min {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .picto-col-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.25rem;
+      min-height: 240px;
+      width: 100%;
+      padding: 0.5rem 0.25rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 0.6rem;
+    }
+
+    .picto-col-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .picto-legend {
+      margin-top: 0.85rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      flex-wrap: wrap;
+    }
+
+    .picto-legend.annotated {
+      border-color: var(--warn);
+      box-shadow: 0 0 0 2px var(--warn-soft);
+    }
+
+    /* Summary Cards */
+    .summary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .stat-box {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .stat-box.max {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .stat-box.min {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .stat-box.diff {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .stat-box.total {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .stat-sub {
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+      color: var(--text);
+    }
+
+    /* Step 2: Poll Lab */
+    .poll-setup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .poll-title-input {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .poll-title-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .vote-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .vote-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.9rem 0.65rem;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .vote-big-btn {
+      width: 100%;
+      padding: 0.7rem 0.5rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .vote-big-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: scale(1.02);
+    }
+
+    .vote-big-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .vote-big-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .vote-undo-btn {
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vote-undo-btn:hover:not(:disabled) {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .vote-undo-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .quiz-dot {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .quiz-dot.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .quiz-dot.correct {
+      border-color: var(--success);
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .quiz-dot.wrong {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .quiz-question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1rem 0 0.85rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .quiz-opt-btn {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt-btn.selected-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .quiz-opt-btn.selected-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+    }
+
+    .quiz-feedback.err {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+    }
+
+    /* Shortcut Footer */
+    .shortcut-bar {
+      margin-top: 1.25rem;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    #penCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .pen-palette.open {
+      display: flex;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2.5px var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .vote-buttons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .picto-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .picto-row {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 6</span>
+    <a href="missions.html?activity=106">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header id="back" class="toolbar">
+    <div class="toolbar-inner">
+      <div class="brand-group">
+
+        <div class="brand-title">
+          <span class="brand-badge">KRU DO MATH • PRIMARY EDITION</span>
+          <h1 class="brand-heading">ป.1 เล่ม 1 บทที่ 6: แผนภูมิรูปภาพ</h1>
+        </div>
+      </div>
+
+      <div class="tool-actions">
+        <button type="button" id="btnFont" class="btn-tool" title="ขยายขนาดตัวอักษรหน้าชั้นเรียน">A+</button>
+        <button type="button" id="btnTheme" class="btn-tool" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        <button type="button" id="btnPen" class="btn-tool" title="เปิดปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="btnFullscreen" class="btn-tool" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3-Step Teaching Flow Stepper -->
+    <nav class="stepper" aria-label="ขั้นตอนการสอน">
+      <button type="button" class="step-btn active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 1 • สำรวจความหมาย</span>
+          <span class="step-title">รู้จักแผนภูมิรูปภาพ (1 รูป = 1 หน่วย)</span>
+        </span>
+      </button>
+
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 2 • กิจกรรมห้องเรียน</span>
+          <span class="step-title">ห้องทดลองสร้างแผนภูมิ</span>
+        </span>
+      </button>
+
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 3 • ตรวจสอบความรู้</span>
+          <span class="step-title">ทดสอบความเข้าใจ (5 ข้อ)</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Interactive Pictogram Explorer -->
+    <section id="step-1" class="step-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📊 สำรวจแผนภูมิรูปภาพ (1 รูปแทน 1 หน่วย)</h2>
+          <div class="pill-group" id="themeSelector">
+            <button type="button" class="btn-pill active" data-picto-theme="fruit">🍎 ผลไม้ที่ชอบ</button>
+            <button type="button" class="btn-pill" data-picto-theme="pet">🐶 สัตว์เลี้ยง</button>
+            <button type="button" class="btn-pill" data-picto-theme="color">🎨 สีที่ชอบ</button>
+          </div>
+        </div>
+
+        <div class="anatomy-banner">
+          <div class="anatomy-badges">
+            <span class="tag-part p1">1. ชื่อแผนภูมิ (บอกเรื่องราว)</span>
+            <span class="tag-part p2">2. ตัวแผนภูมิ (รูปภาพเรียงตรงกัน)</span>
+            <span class="tag-part p3">3. ข้อกำหนด (1 รูปแทน 1 หน่วย)</span>
+          </div>
+          <button type="button" id="btnToggleAnatomy" class="btn-action">👁️ เน้นส่วนประกอบ</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="picto-board">
+            <div id="expTitle" class="picto-chart-title"></div>
+            <div id="expRows" class="picto-rows"></div>
+            <div id="expLegend" class="picto-legend"></div>
+          </div>
+
+          <div class="summary-stack">
+            <div class="stat-box max">
+              <div class="stat-label">🏆 มากที่สุด</div>
+              <div id="expMaxVal" class="stat-value">-</div>
+              <div id="expMaxSub" class="stat-sub"></div>
+            </div>
+
+            <div class="stat-box min">
+              <div class="stat-label">🌱 น้อยที่สุด</div>
+              <div id="expMinVal" class="stat-value">-</div>
+              <div id="expMinSub" class="stat-sub"></div>
+            </div>
+
+            <div class="stat-box diff">
+              <div class="stat-label">⚖️ ต่างกันเท่าไร (มากที่สุด − น้อยที่สุด)</div>
+              <div id="expDiffVal" class="stat-value">-</div>
+              <div id="expDiffMath" class="stat-sub"></div>
+            </div>
+
+            <div class="stat-box total">
+              <div class="stat-label">🧮 รวมทั้งหมด</div>
+              <div id="expTotalVal" class="stat-value">-</div>
+              <div id="expTotalMath" class="stat-sub"></div>
+            </div>
+
+            <button type="button" id="btnResetStep1" class="btn-action">↺ รีเซ็ตจำนวนเริ่มต้น</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Live Classroom Poll Lab -->
+    <section id="step-2" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🙋‍♂️ ห้องทดลองสร้างแผนภูมิ (โหวตสดหน้าชั้นเรียน)</h2>
+          <div class="pill-group">
+            <button type="button" id="btnOrientH" class="btn-pill active">↔️ แนวนอน</button>
+            <button type="button" id="btnOrientV" class="btn-pill">↕️ แนวตั้ง</button>
+          </div>
+        </div>
+
+        <div class="poll-setup-bar">
+          <div class="pill-group" id="pollPresetGroup">
+            <button type="button" class="btn-pill active" data-poll-preset="travel">🚌 การเดินทางมาโรงเรียน</button>
+            <button type="button" class="btn-pill" data-poll-preset="icecream">🍦 ไอศกรีมรสโปรด</button>
+            <button type="button" class="btn-pill" data-poll-preset="sport">⚽ กีฬาที่ชอบ</button>
+          </div>
+          <div class="pill-group">
+            <button type="button" id="btnPollSample" class="btn-action">🎲 สุ่มข้อมูลตัวอย่าง</button>
+            <button type="button" id="btnPollClear" class="btn-action">🗑️ ล้างเป็น 0</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label for="pollTitleInput" style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">หัวข้อแผนภูมิ (แก้ไขได้):</label>
+          <input id="pollTitleInput" type="text" class="poll-title-input" value="จำนวนนักเรียนที่เดินทางมาโรงเรียนด้วยวิธีต่าง ๆ" />
+        </div>
+
+        <div id="voteButtonsGrid" class="vote-buttons-grid"></div>
+
+        <div class="grid-2">
+          <div class="picto-board">
+            <div id="pollChartTitle" class="picto-chart-title"></div>
+            <div id="pollChartBody"></div>
+            <div id="pollLegend" class="picto-legend"></div>
+          </div>
+
+          <div class="summary-stack">
+            <div class="stat-box total">
+              <div class="stat-label">👥 จำนวนผู้โหวตทั้งหมด</div>
+              <div id="pollTotalVal" class="stat-value">0 คน</div>
+              <div id="pollTotalMath" class="stat-sub"></div>
+            </div>
+            <div class="stat-box max">
+              <div class="stat-label">🏆 มากที่สุด</div>
+              <div id="pollMaxVal" class="stat-value">-</div>
+            </div>
+            <div class="stat-box min">
+              <div class="stat-label">🌱 น้อยที่สุด</div>
+              <div id="pollMinVal" class="stat-value">-</div>
+            </div>
+            <div class="stat-box diff">
+              <div class="stat-label">⚖️ ผลต่าง (มากที่สุด − น้อยที่สุด)</div>
+              <div id="pollDiffVal" class="stat-value">-</div>
+              <div id="pollDiffMath" class="stat-sub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 5-Question Interactive Quiz -->
+    <section id="step-3" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 ทดสอบความเข้าใจ (5 ข้อ)</h2>
+          <div class="pill-group">
+            <span id="quizScoreBadge" class="tag-part p1" style="font-size:0.95rem; padding:0.4rem 0.85rem;">คะแนน: 0 / 5</span>
+            <button type="button" id="btnResetQuiz" class="btn-action">↺ เริ่มทำใหม่</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress">
+          <div id="quizDots" class="quiz-dots"></div>
+          <div id="quizStepText" style="font-weight:700; color:var(--text-muted);">ข้อที่ 1 จาก 5</div>
+        </div>
+
+        <div id="quizChartBox" class="picto-board"></div>
+
+        <div id="quizQuestionText" class="quiz-question-text"></div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:1rem; gap:0.75rem;">
+          <button type="button" id="btnQuizPrev" class="btn-action">← ข้อก่อนหน้า</button>
+          <button type="button" id="btnQuizNext" class="btn-action primary">ข้อถัดไป →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="shortcut-bar">
+      <span>คีย์ลัดหน้าชั้นเรียน: <kbd>Space</kbd> ขั้นถัดไป &nbsp;•&nbsp; <kbd>R</kbd> รีเซ็ตขั้นปัจจุบัน</span>
+      <span>KRU DO MATH • คณิตศาสตร์ ป.1 เล่ม 1 บทที่ 6</span>
+    </div>
+  </main>
+
+  <!-- Touch-safe Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch-btn active" data-color="#ef4444" style="background:#ef4444;" title="สีแดง"></button>
+    <button type="button" class="swatch-btn" data-color="#2563eb" style="background:#2563eb;" title="สีน้ำเงิน"></button>
+    <button type="button" class="swatch-btn" data-color="#16a34a" style="background:#16a34a;" title="สีเขียว"></button>
+    <button type="button" class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b;" title="สีส้ม"></button>
+    <button type="button" id="btnPenClear" class="btn-tool" style="padding:0.35rem 0.65rem;">🧹 ล้างเส้น</button>
+    <button type="button" id="btnPenClose" class="btn-tool" style="padding:0.35rem 0.65rem;">✕ ปิดปากกา</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe Storage ----------
+      function safeGet(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore in sandboxed iframe
+        }
+      }
+
+      // ---------- KaTeX Render Helper ----------
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === 'function' && el) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // fail safely
+          }
+        }
+      }
+
+      // ---------- State ----------
+      let currentStep = 1;
+      let currentExpTheme = 'fruit';
+      let showAnatomy = false;
+
+      const EXP_THEMES = {
+        fruit: {
+          title: 'จำนวนผลไม้ที่นักเรียนชั้น ป.1 ชอบรับประทาน',
+          unit: 'คน',
+          legendIcon: '🍎',
+          legendText: 'กำหนดให้รูปผลไม้ 1 รูป แทนจำนวนนักเรียน 1 คน',
+          items: [
+            { id: 'apple', name: 'แอปเปิล', icon: '🍎', count: 5, defaultCount: 5 },
+            { id: 'banana', name: 'กล้วย', icon: '🍌', count: 3, defaultCount: 3 },
+            { id: 'orange', name: 'ส้ม', icon: '🍊', count: 6, defaultCount: 6 },
+            { id: 'strawberry', name: 'สตรอว์เบอร์รี', icon: '🍓', count: 2, defaultCount: 2 }
+          ]
+        },
+        pet: {
+          title: 'จำนวนสัตว์เลี้ยงที่นักเรียนเลี้ยงไว้ที่บ้าน',
+          unit: 'ตัว',
+          legendIcon: '🐶',
+          legendText: 'กำหนดให้รูปสัตว์เลี้ยง 1 รูป แทนจำนวนสัตว์ 1 ตัว',
+          items: [
+            { id: 'dog', name: 'สุนัข', icon: '🐶', count: 4, defaultCount: 4 },
+            { id: 'cat', name: 'แมว', icon: '🐱', count: 6, defaultCount: 6 },
+            { id: 'rabbit', name: 'กระต่าย', icon: '🐰', count: 2, defaultCount: 2 },
+            { id: 'fish', name: 'ปลา', icon: '🐟', count: 5, defaultCount: 5 }
+          ]
+        },
+        color: {
+          title: 'จำนวนนักเรียนที่ชอบสีต่าง ๆ',
+          unit: 'คน',
+          legendIcon: '🎨',
+          legendText: 'กำหนดให้รูปวงกลมสี 1 รูป แทนจำนวนนักเรียน 1 คน',
+          items: [
+            { id: 'red', name: 'สีแดง', icon: '🔴', count: 4, defaultCount: 4 },
+            { id: 'blue', name: 'สีฟ้า', icon: '🔵', count: 7, defaultCount: 7 },
+            { id: 'yellow', name: 'สีเหลือง', icon: '🟡', count: 3, defaultCount: 3 },
+            { id: 'green', name: 'สีเขียว', icon: '🟢', count: 5, defaultCount: 5 }
+          ]
+        }
+      };
+
+      const POLL_PRESETS = {
+        travel: {
+          title: 'จำนวนนักเรียนที่เดินทางมาโรงเรียนด้วยวิธีต่าง ๆ',
+          unit: 'คน',
+          legendText: 'กำหนดให้ 1 รูป แทนจำนวนนักเรียน 1 คน',
+          items: [
+            { id: 'walk', name: 'เดินเท้า', icon: '🚶', count: 3 },
+            { id: 'bike', name: 'จักรยาน', icon: '🚲', count: 2 },
+            { id: 'moto', name: 'รถจักรยานยนต์', icon: '🛵', count: 6 },
+            { id: 'bus', name: 'รถรับส่ง/รถยนต์', icon: '🚌', count: 4 }
+          ]
+        },
+        icecream: {
+          title: 'จำนวนนักเรียนที่ชอบไอศกรีมรสต่าง ๆ',
+          unit: 'คน',
+          legendText: 'กำหนดให้ 1 รูป แทนจำนวนนักเรียน 1 คน',
+          items: [
+            { id: 'choco', name: 'ช็อกโกแลต', icon: '🍫', count: 5 },
+            { id: 'straw', name: 'สตรอว์เบอร์รี', icon: '🍓', count: 4 },
+            { id: 'vanilla', name: 'วานิลลา', icon: '🍦', count: 2 },
+            { id: 'melon', name: 'แตงโม', icon: '🍉', count: 3 }
+          ]
+        },
+        sport: {
+          title: 'จำนวนนักเรียนที่ชอบเล่นกีฬาแต่ละชนิด',
+          unit: 'คน',
+          legendText: 'กำหนดให้ 1 รูป แทนจำนวนนักเรียน 1 คน',
+          items: [
+            { id: 'football', name: 'ฟุตบอล', icon: '⚽', count: 6 },
+            { id: 'badminton', name: 'แบดมินตัน', icon: '🏸', count: 4 },
+            { id: 'swim', name: 'ว่ายน้ำ', icon: '🏊', count: 3 },
+            { id: 'run', name: 'วิ่งเล่น', icon: '🏃', count: 5 }
+          ]
+        }
+      };
+
+      let pollPresetKey = 'travel';
+      let pollOrientation = 'horizontal'; // 'horizontal' | 'vertical'
+      let pollItems = JSON.parse(JSON.stringify(POLL_PRESETS.travel.items));
+
+      const QUIZ_QUESTIONS = [
+        {
+          title: 'จำนวนดอกไม้ในสวนของใบบัว',
+          legend: 'กำหนดให้ 🌸 1 รูป แทนจำนวนดอกไม้ 1 ดอก',
+          rows: [
+            { name: 'ดอกกุหลาบ', icon: '🌹', count: 4 },
+            { name: 'ดอกทานตะวัน', icon: '🌻', count: 6 },
+            { name: 'ดอกทิวลิป', icon: '🌷', count: 3 },
+            { name: 'ดอกเดซี่', icon: '🌼', count: 5 }
+          ],
+          question: 'ใบบัวปลูกดอกทานตะวันกี่ดอก?',
+          options: ['4 ดอก', '5 ดอก', '6 ดอก', '7 ดอก'],
+          answerIndex: 2,
+          explain: 'นับรูป 🌻 ในแถวดอกทานตะวันได้ 6 รูป และ 1 รูปแทน 1 ดอก จึงมี $6$ ดอก'
+        },
+        {
+          title: 'จำนวนขนมที่นักเรียนชอบรับประทาน',
+          legend: 'กำหนดให้รูปขนม 1 รูป แทนจำนวนนักเรียน 1 คน',
+          rows: [
+            { name: 'โดนัท', icon: '🍩', count: 5 },
+            { name: 'คัพเค้ก', icon: '🧁', count: 7 },
+            { name: 'คุกกี้', icon: '🍪', count: 2 },
+            { name: 'พุดดิ้ง', icon: '🍮', count: 4 }
+          ],
+          question: 'ขนมชนิดใดที่มีนักเรียนชอบน้อยที่สุด?',
+          options: ['โดนัท', 'คัพเค้ก', 'คุกกี้', 'พุดดิ้ง'],
+          answerIndex: 2,
+          explain: 'คุกกี้มี 🍪 เพียง 2 รูป ($2$ คน) ซึ่งน้อยกว่าขนมชนิดอื่นทั้งหมด'
+        },
+        {
+          title: 'จำนวนสัตว์ในฟาร์มลุงสุข',
+          legend: 'กำหนดให้รูปสัตว์ 1 รูป แทนจำนวนสัตว์ 1 ตัว',
+          rows: [
+            { name: 'วัว', icon: '🐄', count: 3 },
+            { name: 'หมู', icon: '🐷', count: 5 },
+            { name: 'ไก่', icon: '🐔', count: 8 },
+            { name: 'เป็ด', icon: '🦆', count: 4 }
+          ],
+          question: 'ลุงสุขเลี้ยงไก่มากกว่าวัวกี่ตัว?',
+          options: ['3 ตัว', '4 ตัว', '5 ตัว', '6 ตัว'],
+          answerIndex: 2,
+          explain: 'ไก่มี 8 ตัว และวัวมี 3 ตัว ต่างกันอยู่ $8 - 3 = 5$ ตัว'
+        },
+        {
+          title: 'จำนวนดินสอสีของต้นกล้า',
+          legend: 'กำหนดให้ ✏️ 1 รูป แทนจำนวนดินสอ 1 แท่ง',
+          rows: [
+            { name: 'สีแดง', icon: '🖍️', count: 4 },
+            { name: 'สีเขียว', icon: '🖍️', count: 6 },
+            { name: 'สีน้ำเงิน', icon: '🖍️', count: 4 },
+            { name: 'สีเหลือง', icon: '🖍️', count: 2 }
+          ],
+          question: 'สีใดที่มีจำนวนดินสอสีเท่ากัน?',
+          options: ['สีแดง และ สีเขียว', 'สีแดง และ สีน้ำเงิน', 'สีเขียว และ สีเหลือง', 'สีน้ำเงิน และ สีเหลือง'],
+          answerIndex: 1,
+          explain: 'สีแดงมี 4 แท่ง และสีน้ำเงินมี 4 แท่ง เท่ากัน ($4 = 4$)'
+        },
+        {
+          title: 'จำนวนหนังสือที่ห้องสมุดยืมวันนี้',
+          legend: 'กำหนดให้ 📖 1 รูป แทนจำนวนหนังสือ 1 เล่ม',
+          rows: [
+            { name: 'นิทาน', icon: '📕', count: 5 },
+            { name: 'การ์ตูน', icon: '📘', count: 4 },
+            { name: 'ความรู้', icon: '📗', count: 3 },
+            { name: 'ระบายสี', icon: '📒', count: 2 }
+          ],
+          question: 'วันนี้มีการยืมหนังสือรวมทั้งหมดกี่เล่ม?',
+          options: ['12 เล่ม', '13 เล่ม', '14 เล่ม', '15 เล่ม'],
+          answerIndex: 2,
+          explain: 'นำจำนวนทุกประเภทมารวมกัน: $5 + 4 + 3 + 2 = 14$ เล่ม'
+        }
+      ];
+
+      let quizIdx = 0;
+      let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+      // ---------- Toolbar Controls ----------
+      const htmlEl = document.documentElement;
+      const btnFont = document.getElementById('btnFont');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+
+      if (safeGet('kdm_large_font', '0') === '1') {
+        htmlEl.classList.add('large-font');
+        btnFont.classList.add('active');
+      }
+
+      const savedTheme = safeGet('kdm_theme', 'light');
+      htmlEl.setAttribute('data-theme', savedTheme);
+      btnTheme.textContent = savedTheme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+
+      btnFont.addEventListener('click', () => {
+        const isLarge = htmlEl.classList.toggle('large-font');
+        btnFont.classList.toggle('active', isLarge);
+        safeSet('kdm_large_font', isLarge ? '1' : '0');
+      });
+
+      btnTheme.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        btnTheme.textContent = next === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        safeSet('kdm_theme', next);
+      });
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      });
+
+      // ---------- Stepper Navigation ----------
+      function setStep(step) {
+        currentStep = step;
+        document.querySelectorAll('.step-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.step) === step);
+        });
+        document.querySelectorAll('.step-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'step-' + step);
+        });
+      }
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setStep(Number(btn.dataset.step)));
+      });
+
+      // ---------- Step 1: Pictogram Explorer ----------
+      function renderExplorer() {
+        const theme = EXP_THEMES[currentExpTheme];
+        const titleEl = document.getElementById('expTitle');
+        const rowsEl = document.getElementById('expRows');
+        const legendEl = document.getElementById('expLegend');
+
+        titleEl.textContent = theme.title;
+        titleEl.classList.toggle('annotated', showAnatomy);
+        legendEl.innerHTML = '<span>' + theme.legendIcon + '</span><span>' + theme.legendText + '</span>';
+        legendEl.classList.toggle('annotated', showAnatomy);
+
+        const counts = theme.items.map((it) => it.count);
+        const maxVal = Math.max(...counts);
+        const minVal = Math.min(...counts);
+        const totalVal = counts.reduce((a, b) => a + b, 0);
+
+        rowsEl.innerHTML = '';
+        theme.items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'picto-row';
+          if (item.count === maxVal && maxVal !== minVal) row.classList.add('is-max');
+          else if (item.count === minVal && maxVal !== minVal) row.classList.add('is-min');
+
+          let iconsHtml = '';
+          if (item.count === 0) {
+            iconsHtml = '<span class="empty-track">ไม่มีข้อมูล (0)</span>';
+          } else {
+            for (let i = 0; i < item.count; i++) {
+              iconsHtml += '<span class="picto-item-icon">' + item.icon + '</span>';
+            }
+          }
+
+          row.innerHTML =
+            '<div class="picto-cat">' +
+              '<span class="picto-cat-icon">' + item.icon + '</span>' +
+              '<span>' + item.name + '</span>' +
+            '</div>' +
+            '<div class="picto-icons-track">' + iconsHtml + '</div>' +
+            '<div class="picto-controls">' +
+              '<button type="button" class="btn-step-count" data-act="dec" data-id="' + item.id + '" ' + (item.count <= 0 ? 'disabled' : '') + ' aria-label="ลดจำนวน ' + item.name + '">−</button>' +
+              '<span class="count-badge">' + item.count + '</span>' +
+              '<button type="button" class="btn-step-count" data-act="inc" data-id="' + item.id + '" ' + (item.count >= 10 ? 'disabled' : '') + ' aria-label="เพิ่มจำนวน ' + item.name + '">+</button>' +
+            '</div>';
+
+          rowsEl.appendChild(row);
+        });
+
+        const maxItems = theme.items.filter((it) => it.count === maxVal);
+        const minItems = theme.items.filter((it) => it.count === minVal);
+
+        document.getElementById('expMaxVal').textContent =
+          maxItems.map((it) => it.icon + ' ' + it.name).join(', ') + ' (' + maxVal + ' ' + theme.unit + ')';
+        document.getElementById('expMaxSub').textContent =
+          maxItems.length > 1 ? 'มีจำนวนมากที่สุดเท่ากัน ' + maxItems.length + ' รายการ' : 'มีจำนวนรูปภาพเรียงยาวที่สุด';
+
+        document.getElementById('expMinVal').textContent =
+          minItems.map((it) => it.icon + ' ' + it.name).join(', ') + ' (' + minVal + ' ' + theme.unit + ')';
+        document.getElementById('expMinSub').textContent =
+          minItems.length > 1 ? 'มีจำนวนน้อยที่สุดเท่ากัน ' + minItems.length + ' รายการ' : 'มีจำนวนรูปภาพน้อยที่สุด';
+
+        const diff = maxVal - minVal;
+        document.getElementById('expDiffVal').textContent = diff + ' ' + theme.unit;
+        document.getElementById('expDiffMath').innerHTML = '$' + maxVal + ' - ' + minVal + ' = ' + diff + '$ ' + theme.unit;
+
+        document.getElementById('expTotalVal').textContent = totalVal + ' ' + theme.unit;
+        document.getElementById('expTotalMath').innerHTML = '$' + counts.join(' + ') + ' = ' + totalVal + '$ ' + theme.unit;
+
+        renderMath(document.getElementById('step-1'));
+      }
+
+      document.getElementById('expRows').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-step-count');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const act = btn.dataset.act;
+        const item = EXP_THEMES[currentExpTheme].items.find((it) => it.id === id);
+        if (!item) return;
+        if (act === 'inc' && item.count < 10) item.count += 1;
+        if (act === 'dec' && item.count > 0) item.count -= 1;
+        renderExplorer();
+      });
+
+      document.getElementById('themeSelector').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-pill');
+        if (!btn) return;
+        currentExpTheme = btn.dataset.pictoTheme;
+        document.querySelectorAll('#themeSelector .btn-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderExplorer();
+      });
+
+      document.getElementById('btnToggleAnatomy').addEventListener('click', () => {
+        showAnatomy = !showAnatomy;
+        document.getElementById('btnToggleAnatomy').classList.toggle('active', showAnatomy);
+        renderExplorer();
+      });
+
+      function resetStep1() {
+        EXP_THEMES[currentExpTheme].items.forEach((it) => {
+          it.count = it.defaultCount;
+        });
+        renderExplorer();
+      }
+      document.getElementById('btnResetStep1').addEventListener('click', resetStep1);
+
+      // ---------- Step 2: Live Classroom Poll Lab ----------
+      function renderPoll() {
+        const preset = POLL_PRESETS[pollPresetKey];
+        const titleInput = document.getElementById('pollTitleInput');
+        document.getElementById('pollChartTitle').textContent = titleInput.value.trim() || preset.title;
+        document.getElementById('pollLegend').textContent = preset.legendText;
+
+        const voteGrid = document.getElementById('voteButtonsGrid');
+        voteGrid.innerHTML = '';
+        pollItems.forEach((item) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'vote-card-btn';
+          wrap.innerHTML =
+            '<button type="button" class="vote-big-btn" data-vote-inc="' + item.id + '" ' + (item.count >= 12 ? 'disabled' : '') + '>' +
+              '<span style="font-size:1.75rem;line-height:1;">' + item.icon + '</span>' +
+              '<span>+1 ' + item.name + '</span>' +
+            '</button>' +
+            '<div style="display:flex;align-items:center;gap:0.5rem;">' +
+              '<span style="font-weight:700;">' + item.count + ' ' + preset.unit + '</span>' +
+              '<button type="button" class="vote-undo-btn" data-vote-dec="' + item.id + '" ' + (item.count <= 0 ? 'disabled' : '') + '>ลด −1</button>' +
+            '</div>';
+          voteGrid.appendChild(wrap);
+        });
+
+        const counts = pollItems.map((it) => it.count);
+        const total = counts.reduce((a, b) => a + b, 0);
+        const maxVal = Math.max(...counts);
+        const minVal = Math.min(...counts);
+
+        const bodyEl = document.getElementById('pollChartBody');
+        bodyEl.innerHTML = '';
+
+        if (pollOrientation === 'horizontal') {
+          const rowsDiv = document.createElement('div');
+          rowsDiv.className = 'picto-rows';
+          pollItems.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'picto-row';
+            if (total > 0 && item.count === maxVal && maxVal !== minVal) row.classList.add('is-max');
+            else if (total > 0 && item.count === minVal && maxVal !== minVal) row.classList.add('is-min');
+
+            let iconsHtml = '';
+            if (item.count === 0) {
+              iconsHtml = '<span class="empty-track">ยังไม่มีผู้โหวต</span>';
+            } else {
+              for (let i = 0; i < item.count; i++) {
+                iconsHtml += '<span class="picto-item-icon">' + item.icon + '</span>';
+              }
+            }
+            row.innerHTML =
+              '<div class="picto-cat"><span class="picto-cat-icon">' + item.icon + '</span><span>' + item.name + '</span></div>' +
+              '<div class="picto-icons-track">' + iconsHtml + '</div>' +
+              '<div class="count-badge">' + item.count + '</div>';
+            rowsDiv.appendChild(row);
+          });
+          bodyEl.appendChild(rowsDiv);
+        } else {
+          const colsDiv = document.createElement('div');
+          colsDiv.className = 'picto-cols';
+          pollItems.forEach((item) => {
+            const col = document.createElement('div');
+            col.className = 'picto-col';
+            if (total > 0 && item.count === maxVal && maxVal !== minVal) col.classList.add('is-max');
+            else if (total > 0 && item.count === minVal && maxVal !== minVal) col.classList.add('is-min');
+
+            let iconsHtml = '';
+            for (let i = 0; i < item.count; i++) {
+              iconsHtml += '<span class="picto-item-icon">' + item.icon + '</span>';
+            }
+            if (item.count === 0) {
+              iconsHtml = '<span class="empty-track">0</span>';
+            }
+            col.innerHTML =
+              '<div class="picto-col-stack">' + iconsHtml + '</div>' +
+              '<div class="picto-col-label">' + item.icon + ' ' + item.name + '</div>' +
+              '<div class="count-badge">' + item.count + ' ' + preset.unit + '</div>';
+            colsDiv.appendChild(col);
+          });
+          bodyEl.appendChild(colsDiv);
+        }
+
+        document.getElementById('pollTotalVal').textContent = total + ' ' + preset.unit;
+        document.getElementById('pollTotalMath').innerHTML = '$' + counts.join(' + ') + ' = ' + total + '$ ' + preset.unit;
+
+        if (total === 0) {
+          document.getElementById('pollMaxVal').textContent = 'ยังไม่มีข้อมูล';
+          document.getElementById('pollMinVal').textContent = 'ยังไม่มีข้อมูล';
+          document.getElementById('pollDiffVal').textContent = '-';
+          document.getElementById('pollDiffMath').textContent = '';
+        } else {
+          const maxItems = pollItems.filter((it) => it.count === maxVal);
+          const minItems = pollItems.filter((it) => it.count === minVal);
+          const diff = maxVal - minVal;
+          document.getElementById('pollMaxVal').textContent =
+            maxItems.map((it) => it.icon + ' ' + it.name).join(', ') + ' (' + maxVal + ' ' + preset.unit + ')';
+          document.getElementById('pollMinVal').textContent =
+            minItems.map((it) => it.icon + ' ' + it.name).join(', ') + ' (' + minVal + ' ' + preset.unit + ')';
+          document.getElementById('pollDiffVal').textContent = diff + ' ' + preset.unit;
+          document.getElementById('pollDiffMath').innerHTML = '$' + maxVal + ' - ' + minVal + ' = ' + diff + '$ ' + preset.unit;
+        }
+
+        renderMath(document.getElementById('step-2'));
+      }
+
+      document.getElementById('voteButtonsGrid').addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-vote-inc]');
+        if (incBtn) {
+          const item = pollItems.find((it) => it.id === incBtn.dataset.voteInc);
+          if (item && item.count < 12) {
+            item.count += 1;
+            renderPoll();
+          }
+          return;
+        }
+        const decBtn = e.target.closest('[data-vote-dec]');
+        if (decBtn) {
+          const item = pollItems.find((it) => it.id === decBtn.dataset.voteDec);
+          if (item && item.count > 0) {
+            item.count -= 1;
+            renderPoll();
+          }
+        }
+      });
+
+      document.getElementById('pollPresetGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-pill');
+        if (!btn) return;
+        pollPresetKey = btn.dataset.pollPreset;
+        document.querySelectorAll('#pollPresetGroup .btn-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('pollTitleInput').value = POLL_PRESETS[pollPresetKey].title;
+        pollItems = JSON.parse(JSON.stringify(POLL_PRESETS[pollPresetKey].items));
+        renderPoll();
+      });
+
+      document.getElementById('pollTitleInput').addEventListener('input', () => {
+        document.getElementById('pollChartTitle').textContent =
+          document.getElementById('pollTitleInput').value.trim() || POLL_PRESETS[pollPresetKey].title;
+      });
+
+      document.getElementById('btnOrientH').addEventListener('click', () => {
+        pollOrientation = 'horizontal';
+        document.getElementById('btnOrientH').classList.add('active');
+        document.getElementById('btnOrientV').classList.remove('active');
+        renderPoll();
+      });
+
+      document.getElementById('btnOrientV').addEventListener('click', () => {
+        pollOrientation = 'vertical';
+        document.getElementById('btnOrientV').classList.add('active');
+        document.getElementById('btnOrientH').classList.remove('active');
+        renderPoll();
+      });
+
+      document.getElementById('btnPollSample').addEventListener('click', () => {
+        pollItems.forEach((it) => {
+          it.count = Math.floor(Math.random() * 8) + 1;
+        });
+        renderPoll();
+      });
+
+      function resetStep2() {
+        pollItems.forEach((it) => {
+          it.count = 0;
+        });
+        renderPoll();
+      }
+      document.getElementById('btnPollClear').addEventListener('click', resetStep2);
+
+      // ---------- Step 3: 5-Question Quiz ----------
+      function renderQuiz() {
+        const q = QUIZ_QUESTIONS[quizIdx];
+        const score = quizAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_QUESTIONS[i].answerIndex ? 1 : 0), 0);
+        document.getElementById('quizScoreBadge').textContent = 'คะแนน: ' + score + ' / ' + QUIZ_QUESTIONS.length;
+        document.getElementById('quizStepText').textContent = 'ข้อที่ ' + (quizIdx + 1) + ' จาก ' + QUIZ_QUESTIONS.length;
+
+        const dotsEl = document.getElementById('quizDots');
+        dotsEl.innerHTML = '';
+        QUIZ_QUESTIONS.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'quiz-dot';
+          if (i === quizIdx) dot.classList.add('current');
+          if (quizAnswers[i] !== null) {
+            dot.classList.add(quizAnswers[i] === QUIZ_QUESTIONS[i].answerIndex ? 'correct' : 'wrong');
+          }
+          dot.textContent = String(i + 1);
+          dot.addEventListener('click', () => {
+            quizIdx = i;
+            renderQuiz();
+          });
+          dotsEl.appendChild(dot);
+        });
+
+        let rowsHtml = '';
+        q.rows.forEach((r) => {
+          let icons = '';
+          for (let k = 0; k < r.count; k++) {
+            icons += '<span class="picto-item-icon">' + r.icon + '</span>';
+          }
+          rowsHtml +=
+            '<div class="picto-row" style="grid-template-columns:135px 1fr;">' +
+              '<div class="picto-cat"><span class="picto-cat-icon">' + r.icon + '</span><span>' + r.name + '</span></div>' +
+              '<div class="picto-icons-track">' + icons + '</div>' +
+            '</div>';
+        });
+
+        document.getElementById('quizChartBox').innerHTML =
+          '<div class="picto-chart-title">' + q.title + '</div>' +
+          '<div class="picto-rows">' + rowsHtml + '</div>' +
+          '<div class="picto-legend">' + q.legend + '</div>';
+
+        document.getElementById('quizQuestionText').textContent = 'ข้อที่ ' + (quizIdx + 1) + ': ' + q.question;
+
+        const optsEl = document.getElementById('quizOptions');
+        optsEl.innerHTML = '';
+        const labels = ['ก', 'ข', 'ค', 'ง'];
+        const chosen = quizAnswers[quizIdx];
+
+        q.options.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          if (chosen !== null) {
+            if (i === q.answerIndex) btn.classList.add('selected-correct');
+            else if (i === chosen) btn.classList.add('selected-wrong');
+          }
+          btn.innerHTML = '<span class="step-num" style="flex:0 0 1.9rem;height:1.9rem;">' + labels[i] + '</span><span>' + optText + '</span>';
+          btn.addEventListener('click', () => {
+            quizAnswers[quizIdx] = i;
+            renderQuiz();
+          });
+          optsEl.appendChild(btn);
+        });
+
+        const fbEl = document.getElementById('quizFeedback');
+        if (chosen !== null) {
+          const isOk = chosen === q.answerIndex;
+          fbEl.className = 'quiz-feedback show ' + (isOk ? 'ok' : 'err');
+          fbEl.innerHTML = (isOk ? '✅ ถูกต้อง! เก่งมาก: ' : '❌ ยังไม่ถูกนะ ลองดูวิธีคิด: ') + q.explain;
+        } else {
+          fbEl.className = 'quiz-feedback';
+          fbEl.innerHTML = '';
+        }
+
+        document.getElementById('btnQuizPrev').disabled = quizIdx === 0;
+        document.getElementById('btnQuizNext').disabled = quizIdx === QUIZ_QUESTIONS.length - 1;
+
+        renderMath(document.getElementById('step-3'));
+      }
+
+      document.getElementById('btnQuizPrev').addEventListener('click', () => {
+        if (quizIdx > 0) {
+          quizIdx -= 1;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('btnQuizNext').addEventListener('click', () => {
+        if (quizIdx < QUIZ_QUESTIONS.length - 1) {
+          quizIdx += 1;
+          renderQuiz();
+        }
+      });
+
+      function resetStep3() {
+        quizIdx = 0;
+        quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        renderQuiz();
+      }
+      document.getElementById('btnResetQuiz').addEventListener('click', resetStep3);
+
+      // ---------- Keyboard Shortcuts (Space / R) ----------
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          const nextStep = currentStep >= 3 ? 1 : currentStep + 1;
+          setStep(nextStep);
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (currentStep === 1) resetStep1();
+          else if (currentStep === 2) resetStep2();
+          else if (currentStep === 3) resetStep3();
+        }
+      });
+
+      // ---------- Touch-Safe Pen Annotation Overlay ----------
+      const penCanvas = document.getElementById('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+      const btnPen = document.getElementById('btnPen');
+      const penPalette = document.getElementById('penPalette');
+      let penActive = false;
+      let penColor = '#ef4444';
+      let isDrawing = false;
+
+      function resizePenCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+      }
+
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        penCanvas.classList.toggle('drawing-active', penActive);
+        penPalette.classList.toggle('open', penActive);
+        btnPen.classList.toggle('active', penActive);
+      }
+
+      btnPen.addEventListener('click', () => togglePen());
+      document.getElementById('btnPenClose').addEventListener('click', () => togglePen(false));
+      document.getElementById('btnPenClear').addEventListener('click', () => {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      });
+
+      document.querySelectorAll('.swatch-btn').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          penColor = sw.dataset.color;
+          document.querySelectorAll('.swatch-btn').forEach((s) => s.classList.toggle('active', s === sw));
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', (e) => {
+        if (!penActive) return;
+        isDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(e.clientX, e.clientY);
+      });
+
+      penCanvas.addEventListener('pointermove', (e) => {
+        if (!penActive || !isDrawing) return;
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+      });
+
+      penCanvas.addEventListener('pointerup', () => {
+        isDrawing = false;
+      });
+
+      penCanvas.addEventListener('pointercancel', () => {
+        isDrawing = false;
+      });
+
+      // ---------- Init ----------
+      window.addEventListener('DOMContentLoaded', () => {
+        renderExplorer();
+        renderPoll();
+        renderQuiz();
+      });
+      window.addEventListener('load', () => {
+        renderMath(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

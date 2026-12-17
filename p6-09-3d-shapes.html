@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ป.6 บทที่ 9: รูปเรขาคณิตสามมิติ | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* ============================================================
+       KRU DO MATH — Explorer Quest Edition (ป.4–ป.6, อายุ 10–12 ขวบ)
+       ============================================================ */
+    :root {
+      --bg: #F4F7FC;
+      --bg-accent: #EAF0FA;
+      --card: #FFFFFF;
+      --card-muted: #F8FAFF;
+      --border: #DCE4F2;
+      --border-strong: #C3D0E8;
+      --text: #1E293B;
+      --text-muted: #52637D;
+      --shadow-tactile: 0 4px 0 #D5DFEF;
+      --shadow-tactile-lg: 0 6px 0 #CBD7EB;
+      --canvas-bg: #EEF3FC;
+      --canvas-grid: rgba(79, 70, 229, 0.08);
+
+      /* Vibrant Explorer Quest Palette */
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+
+      --radius: 1.25rem;
+      --radius-sm: 0.85rem;
+      --radius-pill: 999px;
+      --font-scale: 1;
+      --font-sans: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --bg-accent: #162038;
+      --card: #1E293B;
+      --card-muted: #243248;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #F1F5F9;
+      --text-muted: #A9B8CF;
+      --shadow-tactile: 0 4px 0 #0A101D;
+      --shadow-tactile-lg: 0 6px 0 #070B14;
+      --canvas-bg: #131E33;
+      --canvas-grid: rgba(129, 140, 248, 0.12);
+
+      --indigo-soft: rgba(79, 70, 229, 0.22);
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.20);
+      --coral-soft: rgba(244, 63, 94, 0.20);
+      --emerald-soft: rgba(16, 185, 129, 0.20);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(13, 148, 136, 0.08), transparent 26%),
+        radial-gradient(circle at 80% 90%, rgba(245, 158, 11, 0.07), transparent 24%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ============================================================
+       Classroom-First Toolbar + Gamification HUD
+       ============================================================ */
+    .topbar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-tactile);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      position: sticky;
+      top: 0.5rem;
+      z-index: 50;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid rgba(79, 70, 229, 0.22);
+    }
+
+    [data-theme="dark"] .brand-pill {
+      color: #A5B4FC;
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card-muted);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      border-color: var(--indigo-dark);
+    }
+
+    .btn-primary:active {
+      box-shadow: 0 1px 0 var(--indigo-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+    }
+
+    .btn-teal:active {
+      box-shadow: 0 1px 0 var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #1E293B;
+      box-shadow: 0 4px 0 var(--amber-dark);
+    }
+
+    .btn-amber:hover {
+      background: #FBBF24;
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+
+    .btn.is-active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.84rem;
+      min-height: 36px;
+    }
+
+    /* Gamification HUD */
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+    }
+
+    .hud-xp {
+      background: var(--amber-soft);
+      color: #92400E;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    [data-theme="dark"] .hud-xp {
+      color: #FCD34D;
+    }
+
+    .hud-streak {
+      background: var(--coral-soft);
+      color: #BE123C;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    [data-theme="dark"] .hud-streak {
+      color: #FDA4AF;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 0 #26217A;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -90px;
+      right: -50px;
+      pointer-events: none;
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.94;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 68ch;
+    }
+
+    .rank-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-radius: 1rem;
+      padding: 0.7rem 1rem;
+      min-width: 210px;
+      z-index: 1;
+      backdrop-filter: blur(4px);
+    }
+
+    .rank-label {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .rank-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0.1rem 0 0.35rem;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #FBBF24, #34D399);
+      transition: width 0.35s ease;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .step-tab {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-tactile);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .step-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo);
+    }
+
+    .step-tab.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      box-shadow: 0 4px 0 var(--indigo);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 0.85rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      background: var(--bg-accent);
+      color: var(--text-muted);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .step-tab.done .step-num {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .step-meta strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+
+    .step-meta span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Panels */
+    .stage-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .stage-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-tactile);
+      padding: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .badge-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+
+    [data-theme="dark"] .badge-indigo { color: #A5B4FC; }
+    [data-theme="dark"] .badge-teal { color: #5EEAD4; }
+    [data-theme="dark"] .badge-amber { color: #FCD34D; }
+    [data-theme="dark"] .badge-coral { color: #FDA4AF; }
+    [data-theme="dark"] .badge-emerald { color: #6EE7B7; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Interactive Selector Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .chip {
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--card-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--indigo);
+    }
+
+    .chip.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    .chip.teal.active {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+
+    .chip.amber.active {
+      background: var(--amber);
+      color: #1E293B;
+      border-color: var(--amber-dark);
+      box-shadow: 0 3px 0 var(--amber-dark);
+    }
+
+    /* Interactive 3D Canvas Box */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background-color: var(--canvas-bg);
+      background-image:
+        linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .canvas-stage:active {
+      cursor: grabbing;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-overlay-top {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      color: #334155;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .canvas-hint {
+      background: rgba(15, 23, 42, 0.82);
+      color: #CBD5E1;
+    }
+
+    /* Control Bars */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .slider-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+    }
+
+    .slider-wrap label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--indigo);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Property Metric Cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-box {
+      border-radius: 1rem;
+      padding: 0.7rem 0.6rem;
+      text-align: center;
+      border: 2px solid var(--border);
+      background: var(--card-muted);
+    }
+
+    .stat-box .val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .stat-box.indigo .val { color: var(--indigo); }
+    .stat-box.teal .val { color: var(--teal); }
+    .stat-box.amber .val { color: var(--amber-dark); }
+    [data-theme="dark"] .stat-box.indigo .val { color: #818CF8; }
+    [data-theme="dark"] .stat-box.teal .val { color: #2DD4BF; }
+    [data-theme="dark"] .stat-box.amber .val { color: #FBBF24; }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.8rem;
+      background: var(--card-muted);
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .info-row span:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .info-row strong {
+      text-align: right;
+    }
+
+    .callout {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.95rem;
+      border-left: 5px solid var(--teal);
+      background: var(--teal-soft);
+      font-size: 0.9rem;
+    }
+
+    .callout.indigo {
+      border-left-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.58rem 0.7rem;
+      border-bottom: 1.5px solid var(--border);
+      text-align: left;
+    }
+
+    .compare-table th {
+      background: var(--card-muted);
+      font-weight: 700;
+    }
+
+    /* Sub-mode switch in Step 2 */
+    .submode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .submode-panel {
+      display: none;
+    }
+
+    .submode-panel.active {
+      display: block;
+    }
+
+    /* Formula Box */
+    .formula-box {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .formula-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .formula-line.a { background: var(--indigo-soft); }
+    .formula-line.b { background: var(--teal-soft); }
+    .formula-line.total {
+      background: var(--emerald-soft);
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      font-weight: 700;
+    }
+
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .dim-card {
+      background: var(--card-muted);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .dim-card label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .q-dot.current { background: var(--indigo); width: 38px; }
+    .q-dot.correct { background: var(--emerald); }
+    .q-dot.wrong { background: var(--coral); }
+
+    .quiz-visual {
+      background: var(--canvas-bg);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 170px;
+      margin: 0.85rem 0;
+    }
+
+    .quiz-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .option-btn {
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--card-muted);
+      box-shadow: 0 4px 0 var(--border);
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: all 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 0.6rem;
+      background: var(--card);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald-dark);
+    }
+
+    .option-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral-dark);
+    }
+
+    .feedback-box {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--emerald-soft); border-color: var(--emerald); }
+    .feedback-box.bad { background: var(--coral-soft); border-color: var(--coral); }
+
+    .summary-card {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .summary-card.show { display: flex; }
+
+    /* Annotation Pen Overlay */
+    #pen-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #pen-canvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--card);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-tactile-lg);
+      padding: 0.45rem 0.75rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pen-palette.open {
+      display: flex;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--border);
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 3px var(--text);
+    }
+
+    /* Toast notification (replaces alert/confirm) */
+    .toast {
+      position: fixed;
+      top: 4.9rem;
+      right: 1rem;
+      z-index: 120;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.65rem 1rem;
+      border-radius: 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Shortcuts bar */
+    .shortcuts-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 0.35rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      border-radius: 0.35rem;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .canvas-stage {
+        height: 310px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 0.65rem 0.65rem 2.5rem;
+      }
+      .hero {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+      }
+      .dim-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        position: static;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p6">‹ กลับคลังสื่อ</a>
+    <span>ป.6 · บท 9</span>
+    <a href="missions.html?activity=609">★ เก็บดาว</a>
+  </nav>
+  <canvas id="pen-canvas"></canvas>
+
+  <div class="pen-palette" id="pen-palette" role="toolbar" aria-label="แถบเครื่องมือปากกาเขียนกระดาน">
+    <button type="button" class="swatch active" data-color="#F43F5E" style="background:#F43F5E" title="สีแดงคอรัล"></button>
+    <button type="button" class="swatch" data-color="#4F46E5" style="background:#4F46E5" title="สีน้ำเงินคราม"></button>
+    <button type="button" class="swatch" data-color="#0D9488" style="background:#0D9488" title="สีเขียวทีล"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn btn-sm" id="pen-eraser-btn">ยางลบ</button>
+    <button type="button" class="btn btn-sm" id="pen-clear-btn">ล้างหมึก</button>
+    <button type="button" class="btn btn-sm btn-coral" id="pen-close-btn">ปิดปากกา</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Classroom-First Toolbar + Gamification HUD -->
+    <header class="topbar">
+      <div class="toolbar-left">
+
+        <span class="brand-pill">🧭 KRU DO MATH · ป.6</span>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="hud-group" aria-label="คะแนนประสบการณ์และสถิติต่อเนื่อง">
+          <span class="hud-pill hud-xp" id="hud-xp">⚡ <span id="xp-val">0</span> XP</span>
+          <span class="hud-pill hud-streak" id="hud-streak">🔥 <span id="streak-val">0</span></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="font-size-btn" title="ปรับขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" class="btn btn-sm" id="pen-toggle-btn" title="เปิดปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="fullscreen-btn" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-title-group">
+        <div class="hero-eyebrow">✨ Explorer Quest Edition · สสวท. พ.ศ. 2560 · ป.6 เล่ม 2 บทที่ 9</div>
+        <h1>รูปเรขาคณิตสามมิติ</h1>
+        <p>สำรวจหน้า ฐาน ขอบ และจุดยอด พับรูปคลี่แบบโต้ตอบ และคำนวณปริมาตรรูปประกอบเหมือนนักสำรวจมิติ 3D</p>
+      </div>
+      <div class="rank-card">
+        <div class="rank-label">ยศนักสำรวจปัจจุบัน</div>
+        <div class="rank-name" id="rank-name">🌱 นักสำรวจฝึกหัด</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="xp-progress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="tab-step-1">
+        <div class="step-num">1</div>
+        <div class="step-meta">
+          <strong>ห้องสำรวจรูปทรง 3 มิติ</strong>
+          <span>ปริซึม พีระมิด ทรงกระบอก กรวย ทรงกลม</span>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tab-step-2">
+        <div class="step-num">2</div>
+        <div class="step-meta">
+          <strong>ห้องทดลองรูปคลี่ &amp; ปริมาตร</strong>
+          <span>พับ-คลี่ 6 รูปทรง + ปริมาตรประกอบ</span>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tab-step-3">
+        <div class="step-num">3</div>
+        <div class="step-meta">
+          <strong>ภารกิจทดสอบ (Quiz)</strong>
+          <span>5 ข้อพิชิต XP &amp; Streak</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ============================================================
+         STEP 1: ห้องสำรวจลักษณะและส่วนประกอบรูปเรขาคณิตสามมิติ
+         ============================================================ -->
+    <main class="stage-panel active" id="panel-step-1">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔭 ห้องสำรวจลักษณะและส่วนประกอบรูปเรขาคณิตสามมิติ</h2>
+          <span class="badge badge-indigo">ลากหมุนดูได้ทุกมุม 360°</span>
+        </div>
+
+        <div class="chip-row" id="shape-chips" role="tablist" aria-label="เลือกรูปเรขาคณิตสามมิติ">
+          <button type="button" class="chip active" data-shape="prism">📦 ปริซึม (Prism)</button>
+          <button type="button" class="chip" data-shape="pyramid">🔺 พีระมิด (Pyramid)</button>
+          <button type="button" class="chip" data-shape="cylinder">🥫 ทรงกระบอก (Cylinder)</button>
+          <button type="button" class="chip" data-shape="cone">🍦 กรวย (Cone)</button>
+          <button type="button" class="chip" data-shape="sphere">⚽ ทรงกลม (Sphere)</button>
+        </div>
+
+        <div class="chip-row" id="subtype-chips" aria-label="เลือกจำนวนเหลี่ยมของฐาน"></div>
+
+        <div class="grid-2">
+          <div>
+            <div class="canvas-stage" id="explore-stage">
+              <canvas id="explore-canvas"></canvas>
+              <div class="canvas-overlay-top">
+                <span class="badge badge-indigo" id="explore-shape-badge">ปริซึมสี่เหลี่ยม</span>
+                <span class="badge badge-amber" id="explore-mode-badge">โหมดทึบแสง</span>
+              </div>
+              <div class="canvas-hint">🖱️ ลากเพื่อหมุน · Space หมุนอัตโนมัติ · R รีเซ็ตมุม</div>
+            </div>
+
+            <div class="control-bar">
+              <button type="button" class="btn btn-sm btn-primary" id="explore-spin-btn">⏸ หยุดหมุน</button>
+              <button type="button" class="btn btn-sm" id="explore-xray-btn">👁 โปร่งแสง</button>
+              <button type="button" class="btn btn-sm" id="explore-highlight-btn">🎨 เน้นฐาน/ข้าง</button>
+              <button type="button" class="btn btn-sm" id="explore-reset-btn">↺ รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none; background:var(--card-muted); border-color:var(--border);">
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:0.65rem;" id="prop-title">ปริซึมสี่เหลี่ยมมุมฉาก</h3>
+
+            <div class="stat-grid">
+              <div class="stat-box indigo">
+                <div class="val" id="prop-faces">6</div>
+                <div class="lbl">หน้าทั้งหมด</div>
+              </div>
+              <div class="stat-box teal">
+                <div class="val" id="prop-edges">12</div>
+                <div class="lbl">ขอบ / สัน</div>
+              </div>
+              <div class="stat-box amber">
+                <div class="val" id="prop-vertices">8</div>
+                <div class="lbl">จุดยอด</div>
+              </div>
+            </div>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span>หน้าตัด / ฐาน</span>
+                <strong id="prop-base">รูปสี่เหลี่ยม 2 หน้า (เท่ากันทุกประการ)</strong>
+              </div>
+              <div class="info-row">
+                <span>หน้าข้าง / ผิวข้าง</span>
+                <strong id="prop-lateral">รูปสี่เหลี่ยมด้านขนาน/ผืนผ้า 4 หน้า</strong>
+              </div>
+              <div class="info-row">
+                <span>ลักษณะสำคัญ</span>
+                <strong id="prop-feature">ฐานขนานกันและเท่ากัน</strong>
+              </div>
+              <div class="info-row">
+                <span>ตัวอย่างในชีวิตจริง</span>
+                <strong id="prop-example">กล่องนม, อิฐ, ตู้เย็น</strong>
+              </div>
+            </div>
+
+            <div class="callout indigo" id="prop-euler">
+              <strong>ความสัมพันธ์ของออยเลอร์ (สำหรับทรงหลายหน้า):</strong><br />
+              $V - E + F = 8 - 12 + 6 = 2$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Comparison Card: Prism vs Pyramid -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⚖️ เทียบให้ชัด: ปริซึม vs พีระมิด (ฐาน $n$ เหลี่ยม)</h3>
+          <span class="badge badge-teal">ออกสอบบ่อย!</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>องค์ประกอบ</th>
+                <th>ปริซึม (ฐาน $n$ เหลี่ยม)</th>
+                <th>พีระมิด (ฐาน $n$ เหลี่ยม)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ฐาน (หน้าตัด)</strong></td>
+                <td>2 หน้า (รูป $n$ เหลี่ยมขนานและเท่ากัน)</td>
+                <td>1 หน้า (รูป $n$ เหลี่ยม)</td>
+              </tr>
+              <tr>
+                <td><strong>หน้าข้าง</strong></td>
+                <td>รูปสี่เหลี่ยมด้านขนาน $n$ หน้า</td>
+                <td>รูปสามเหลี่ยม $n$ หน้า (มารวมที่ยอดแหลม)</td>
+              </tr>
+              <tr>
+                <td><strong>จำนวนหน้าทั้งหมด ($F$)</strong></td>
+                <td>$n + 2$ หน้า</td>
+                <td>$n + 1$ หน้า</td>
+              </tr>
+              <tr>
+                <td><strong>จำนวนขอบ / สัน ($E$)</strong></td>
+                <td>$3n$ เส้น</td>
+                <td>$2n$ เส้น</td>
+              </tr>
+              <tr>
+                <td><strong>จำนวนจุดยอด ($V$)</strong></td>
+                <td>$2n$ จุด</td>
+                <td>$n + 1$ จุด</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         STEP 2: ห้องทดลองรูปคลี่ & ปริมาตรประกอบ
+         ============================================================ -->
+    <section class="stage-panel" id="panel-step-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧪 ห้องทดลองรูปคลี่ (Net Folding) &amp; ปริมาตรประกอบ</h2>
+          <div class="submode-bar">
+            <button type="button" class="btn btn-sm btn-primary" id="submode-net-btn">📐 ห้องทดลองรูปคลี่</button>
+            <button type="button" class="btn btn-sm" id="submode-vol-btn">🧊 ห้องทดลองปริมาตรประกอบ</button>
+          </div>
+        </div>
+
+        <!-- Sub-mode A: Net Folding Explorer -->
+        <div class="submode-panel active" id="submode-net">
+          <div class="chip-row" id="net-chips">
+            <button type="button" class="chip teal active" data-net="cube">🎲 ลูกบาศก์</button>
+            <button type="button" class="chip teal" data-net="rect_prism">📦 ทรงสี่เหลี่ยมมุมฉาก</button>
+            <button type="button" class="chip teal" data-net="tri_prism">⛺ ปริซึมสามเหลี่ยม</button>
+            <button type="button" class="chip teal" data-net="sq_pyramid">🔺 พีระมิดฐานสี่เหลี่ยม</button>
+            <button type="button" class="chip teal" data-net="cylinder">🥫 ทรงกระบอก</button>
+            <button type="button" class="chip teal" data-net="cone">🍦 กรวย</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="canvas-stage" id="net-stage">
+                <canvas id="net-canvas"></canvas>
+                <div class="canvas-overlay-top">
+                  <span class="badge badge-teal" id="net-name-badge">รูปคลี่ลูกบาศก์</span>
+                  <span class="badge badge-indigo" id="net-pct-badge">คลี่ออก 0%</span>
+                </div>
+                <div class="canvas-hint">🖱️ ลากหมุนดูได้ · กด Space พับ/คลี่อัตโนมัติ</div>
+              </div>
+
+              <div class="control-bar">
+                <button type="button" class="btn btn-sm btn-teal" id="net-play-btn">▶ พับอัตโนมัติ</button>
+                <div class="slider-wrap">
+                  <label for="net-slider">พับรูปคลี่</label>
+                  <input type="range" id="net-slider" min="0" max="100" value="35" />
+                  <strong id="net-slider-val" style="min-width:38px;text-align:right;">35%</strong>
+                </div>
+                <button type="button" class="btn btn-sm" id="net-unfold-btn">คลี่สุด</button>
+                <button type="button" class="btn btn-sm" id="net-fold-btn">พับสนิท</button>
+              </div>
+            </div>
+
+            <div class="card" style="box-shadow:none; background:var(--card-muted);">
+              <h3 style="font-size:1.08rem; font-weight:700; margin-bottom:0.65rem;" id="net-info-title">ส่วนประกอบของรูปคลี่ลูกบาศก์</h3>
+              <div class="info-list">
+                <div class="info-row">
+                  <span>จำนวนชิ้นทั้งหมด</span>
+                  <strong id="net-pieces">6 ชิ้น</strong>
+                </div>
+                <div class="info-row">
+                  <span>หน้าตัด / ฐาน</span>
+                  <strong id="net-base-desc">รูปสี่เหลี่ยมจัตุรัส 2 หน้า</strong>
+                </div>
+                <div class="info-row">
+                  <span>หน้าข้าง / ผิวข้าง</span>
+                  <strong id="net-side-desc">รูปสี่เหลี่ยมจัตุรัส 4 หน้า</strong>
+                </div>
+                <div class="info-row">
+                  <span>เคล็ดลับจำง่าย</span>
+                  <strong id="net-tip">ทุกหน้าเป็นสี่เหลี่ยมจัตุรัสเท่ากันทั้ง 6 หน้า</strong>
+                </div>
+              </div>
+              <div class="callout" style="margin-top:0.85rem;">
+                <strong>ภารกิจนักสำรวจ:</strong> ลองเลื่อนแถบจาก <strong>0% (2D)</strong> ไป <strong>100% (3D)</strong> เพื่อดูว่าขอบด้านไหนประกบกับด้านไหน!
+              </div>
+              <button type="button" class="btn btn-amber" style="width:100%; margin-top:0.75rem;" id="net-claim-btn">⚡ สำรวจครบแล้ว รับ +15 XP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Composite Cuboid Volume Lab -->
+        <div class="submode-panel" id="submode-vol">
+          <div class="chip-row" id="vol-presets">
+            <button type="button" class="chip amber active" data-preset="lshape">🧱 รูปตัว L (L-Shape)</button>
+            <button type="button" class="chip amber" data-preset="steps">🪜 รูปขั้นบันได (Stepped Solid)</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="canvas-stage" id="vol-stage">
+                <canvas id="vol-canvas"></canvas>
+                <div class="canvas-overlay-top">
+                  <span class="badge badge-indigo">กล่อง A (สีคราม)</span>
+                  <span class="badge badge-teal">กล่อง B (สีทีล)</span>
+                </div>
+                <div class="canvas-hint">🖱️ ลากเพื่อหมุนดูมุมต่างๆ · กด R รีเซ็ตขนาด</div>
+              </div>
+
+              <div class="control-bar">
+                <button type="button" class="btn btn-sm btn-primary" id="vol-split-btn">✂️ แยกเป็น 2 กล่อง</button>
+                <button type="button" class="btn btn-sm" id="vol-cut-mode-btn">🔄 สลับแนวตัด: แนวนอน</button>
+                <button type="button" class="btn btn-sm" id="vol-reset-btn">↺ รีเซ็ต</button>
+              </div>
+            </div>
+
+            <div class="card" style="box-shadow:none; background:var(--card-muted);">
+              <h3 style="font-size:1.08rem; font-weight:700;">🧮 ปรับขนาดและดูสูตรปริมาตร</h3>
+              <div class="dim-grid">
+                <div class="dim-card">
+                  <label>ความกว้างรวม (ซม.) <span id="vol-w-val">10</span></label>
+                  <input type="range" id="vol-w" min="6" max="16" value="10" />
+                </div>
+                <div class="dim-card">
+                  <label>ความลึก (ซม.) <span id="vol-d-val">5</span></label>
+                  <input type="range" id="vol-d" min="3" max="10" value="5" />
+                </div>
+                <div class="dim-card">
+                  <label>ความสูงฝั่งซ้าย (ซม.) <span id="vol-h1-val">8</span></label>
+                  <input type="range" id="vol-h1" min="5" max="12" value="8" />
+                </div>
+                <div class="dim-card">
+                  <label>ความสูงฝั่งขวา (ซม.) <span id="vol-h2-val">4</span></label>
+                  <input type="range" id="vol-h2" min="2" max="8" value="4" />
+                </div>
+              </div>
+
+              <div class="formula-box" id="vol-formula-box">
+                <div class="formula-line a"><span><strong>กล่อง A</strong></span><span id="vol-eq-a"></span></div>
+                <div class="formula-line b"><span><strong>กล่อง B</strong></span><span id="vol-eq-b"></span></div>
+                <div class="formula-line total"><span><strong>ปริมาตรรวม</strong></span><span id="vol-eq-total"></span></div>
+              </div>
+
+              <div class="callout amber" style="margin-top:0.75rem;">
+                <strong>ข้อสังเกตสำคัญ:</strong> ไม่ว่าจะตัดแนวตั้งหรือแนวนอน ผลรวมปริมาตร $V_A + V_B$ จะได้ค่าเท่ากันเสมอ!
+              </div>
+              <button type="button" class="btn btn-teal" style="width:100%; margin-top:0.7rem;" id="vol-bonus-btn">⚡ ทดลองตัดทั้ง 2 แนว รับ +15 XP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STEP 3: ภารกิจทดสอบ (Explorer Quest Quiz)
+         ============================================================ -->
+    <section class="stage-panel" id="panel-step-3">
+      <div class="card" id="quiz-card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ภารกิจทดสอบ: Explorer Quest (5 ข้อ)</h2>
+          <div class="quiz-progress" id="quiz-dots" aria-label="ความคืบหน้าข้อสอบ"></div>
+        </div>
+
+        <div id="quiz-body">
+          <div class="badge badge-indigo" id="q-category">ข้อที่ 1 / 5</div>
+          <div class="quiz-prompt" id="q-prompt">กำลังโหลดโจทย์...</div>
+          <div class="quiz-visual" id="q-visual"></div>
+          <div class="options-grid" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback"></div>
+          <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+            <button type="button" class="btn btn-primary" id="q-next-btn" style="display:none;">ข้อถัดไป &rarr;</button>
+          </div>
+        </div>
+
+        <div class="summary-card" id="quiz-summary">
+          <div style="font-size:3rem;">🎉</div>
+          <h3 style="font-size:1.5rem; font-weight:700;">ภารกิจสำเร็จ!</h3>
+          <p id="summary-score-text" style="font-size:1.1rem; font-weight:600;"></p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+            <span class="badge badge-amber" id="summary-xp" style="font-size:1rem; padding:0.45rem 0.9rem;">⚡ 0 XP</span>
+            <span class="badge badge-coral" id="summary-streak" style="font-size:1rem; padding:0.45rem 0.9rem;">🔥 Streak 0</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="quiz-restart-btn" style="margin-top:0.5rem;">🔄 ทำภารกิจใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="shortcuts-footer">
+      ปุ่มลัดห้องเรียน: <kbd>Space</kbd> เล่น/หยุดแอนิเมชัน · <kbd>R</kbd> รีเซ็ตมุมมอง/ค่า · รองรับการลากสัมผัสบน iPad และจอทีวี
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         0. Sandbox-safe Storage & Toast Utilities
+         ============================================================ */
+      const STORAGE_KEY = 'krudomath_p6_ch9_state_v1';
+
+      function safeLoad() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* ignore sandbox errors */ }
+        return null;
+      }
+
+      function safeSave(obj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) { /* ignore sandbox errors */ }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function renderMath(target) {
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(target || document.body, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) { /* ignore katex render issues */ }
+        }
+      }
+
+      /* ============================================================
+         1. Global App State & Gamification HUD
+         ============================================================ */
+      const saved = safeLoad() || {};
+      const state = {
+        xp: Number(saved.xp) || 0,
+        streak: Number(saved.streak) || 0,
+        bestStreak: Number(saved.bestStreak) || 0,
+        theme: saved.theme === 'dark' ? 'dark' : 'light',
+        fontScaleIdx: Number(saved.fontScaleIdx) || 0,
+        step: 1,
+        claimedNetXP: Boolean(saved.claimedNetXP),
+        claimedVolXP: Boolean(saved.claimedVolXP),
+        cutTested: new Set(Array.isArray(saved.cutTested) ? saved.cutTested : [])
+      };
+
+      const fontScales = [1, 1.15, 1.3];
+
+      function applyTheme(t) {
+        state.theme = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('theme-toggle-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+        persist();
+        drawExplore();
+        drawNet();
+        drawVol();
+      }
+
+      function applyFontScale() {
+        const s = fontScales[state.fontScaleIdx % fontScales.length];
+        document.documentElement.style.setProperty('--font-scale', String(s));
+        document.getElementById('font-size-btn').textContent = s === 1 ? 'A+' : s === 1.15 ? 'A++' : 'A';
+      }
+
+      function persist() {
+        safeSave({
+          xp: state.xp,
+          streak: state.streak,
+          bestStreak: state.bestStreak,
+          theme: state.theme,
+          fontScaleIdx: state.fontScaleIdx,
+          claimedNetXP: state.claimedNetXP,
+          claimedVolXP: state.claimedVolXP,
+          cutTested: Array.from(state.cutTested)
+        });
+      }
+
+      function updateHUD() {
+        document.getElementById('xp-val').textContent = String(state.xp);
+        document.getElementById('streak-val').textContent = String(state.streak);
+        let rank = '🌱 นักสำรวจฝึกหัด';
+        let pct = Math.min(100, (state.xp / 150) * 100);
+        if (state.xp >= 120) rank = '👑 ปรมาจารย์มิติ 3D';
+        else if (state.xp >= 80) rank = '🚀 นักสำรวจระดับทอง';
+        else if (state.xp >= 40) rank = '🧭 นักสำรวจรูปทรง';
+        document.getElementById('rank-name').textContent = rank;
+        document.getElementById('xp-progress').style.width = Math.max(8, pct) + '%';
+      }
+
+      function addXP(amount, reason) {
+        state.xp += amount;
+        updateHUD();
+        persist();
+        showToast('⚡ +' + amount + ' XP · ' + reason);
+      }
+
+      /* ============================================================
+         2. Toolbar Events & Stepper Navigation
+         ============================================================ */
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('font-size-btn').addEventListener('click', () => {
+        state.fontScaleIdx = (state.fontScaleIdx + 1) % fontScales.length;
+        applyFontScale();
+        persist();
+        showToast('ขนาดตัวอักษร ' + Math.round(fontScales[state.fontScaleIdx] * 100) + '%');
+      });
+
+      document.getElementById('fullscreen-btn').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (e) { /* ignore fullscreen restrictions */ }
+      });
+
+      function goToStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-tab').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
+        });
+        document.querySelectorAll('.stage-panel').forEach((panel, idx) => {
+          panel.classList.toggle('active', idx + 1 === stepNum);
+        });
+        requestAnimationFrame(() => {
+          resizeAllCanvases();
+          drawExplore();
+          drawNet();
+          drawVol();
+        });
+      }
+
+      document.querySelectorAll('.step-tab').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+      });
+
+      /* ============================================================
+         3. Touch-Safe Pen Overlay (touch-action: none)
+         ============================================================ */
+      const penCanvas = document.getElementById('pen-canvas');
+      const penCtx = penCanvas.getContext('2d');
+      const penPalette = document.getElementById('pen-palette');
+      const penToggleBtn = document.getElementById('pen-toggle-btn');
+      let penActive = false;
+      let penDrawing = false;
+      let penColor = '#F43F5E';
+      let penErasing = false;
+      let penLast = null;
+
+      function resizePenCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function togglePen(force) {
+        penActive = typeof force === 'boolean' ? force : !penActive;
+        penCanvas.classList.toggle('drawing-active', penActive);
+        penPalette.classList.toggle('open', penActive);
+        penToggleBtn.classList.toggle('is-active', penActive);
+      }
+
+      penToggleBtn.addEventListener('click', () => togglePen());
+      document.getElementById('pen-close-btn').addEventListener('click', () => togglePen(false));
+      document.getElementById('pen-clear-btn').addEventListener('click', () => {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        showToast('ล้างหมึกบนหน้าจอแล้ว');
+      });
+      document.getElementById('pen-eraser-btn').addEventListener('click', (e) => {
+        penErasing = !penErasing;
+        e.currentTarget.classList.toggle('is-active', penErasing);
+      });
+      document.querySelectorAll('.swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          penErasing = false;
+          document.getElementById('pen-eraser-btn').classList.remove('is-active');
+          penColor = sw.dataset.color;
+          document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+          sw.classList.add('active');
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', (e) => {
+        if (!penActive) return;
+        penDrawing = true;
+        penLast = { x: e.clientX, y: e.clientY };
+        penCanvas.setPointerCapture(e.pointerId);
+      });
+      penCanvas.addEventListener('pointermove', (e) => {
+        if (!penActive || !penDrawing || !penLast) return;
+        penCtx.save();
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        if (penErasing) {
+          penCtx.globalCompositeOperation = 'destination-out';
+          penCtx.lineWidth = 22;
+        } else {
+          penCtx.globalCompositeOperation = 'source-over';
+          penCtx.strokeStyle = penColor;
+          penCtx.lineWidth = 4;
+        }
+        penCtx.beginPath();
+        penCtx.moveTo(penLast.x, penLast.y);
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+        penCtx.restore();
+        penLast = { x: e.clientX, y: e.clientY };
+      });
+      function endPenStroke() { penDrawing = false; penLast = null; }
+      penCanvas.addEventListener('pointerup', endPenStroke);
+      penCanvas.addEventListener('pointercancel', endPenStroke);
+
+      /* ============================================================
+         4. Shared 3D Math Helpers (Pure Canvas 2D Projection)
+         ============================================================ */
+      function rotPoint(p, yaw, pitch) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = p[0] * cy - p[2] * sy;
+        const z1 = p[0] * sy + p[2] * cy;
+        const y2 = p[1] * cp - z1 * sp;
+        const z2 = p[1] * sp + z1 * cp;
+        return [x1, y2, z2];
+      }
+
+      function project(p, cx, cy, scale, dist) {
+        const d = dist || 7.5;
+        const factor = d / Math.max(1.2, d - p[2]);
+        return {
+          x: cx + p[0] * scale * factor,
+          y: cy - p[1] * scale * factor,
+          z: p[2]
+        };
+      }
+
+      function adjustHex(hex, amount) {
+        const num = parseInt(hex.replace('#', ''), 16);
+        let r = Math.max(0, Math.min(255, ((num >> 16) & 255) + amount));
+        let g = Math.max(0, Math.min(255, ((num >> 8) & 255) + amount));
+        let b = Math.max(0, Math.min(255, (num & 255) + amount));
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      function fitCanvas(canvas) {
+        const parent = canvas.parentElement;
+        if (!parent) return { w: 400, h: 320 };
+        const rect = parent.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width));
+        const h = Math.max(220, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h, ctx };
+      }
+
+      function attachOrbit(el, getAngles, setAngles, onDraw) {
+        let dragging = false;
+        let lastX = 0, lastY = 0;
+        el.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          el.setPointerCapture(e.pointerId);
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          const a = getAngles();
+          const ny = a.yaw + dx * 0.011;
+          const np = Math.max(-1.25, Math.min(1.25, a.pitch + dy * 0.011));
+          setAngles(ny, np);
+          onDraw();
+        });
+        const stop = () => { dragging = false; };
+        el.addEventListener('pointerup', stop);
+        el.addEventListener('pointercancel', stop);
+      }
+
+      /* ============================================================
+         5. STEP 1: 3D Shape Explorer
+         ============================================================ */
+      const exploreCanvas = document.getElementById('explore-canvas');
+      const exploreStage = document.getElementById('explore-stage');
+      const explore = {
+        family: 'prism',
+        n: 4,
+        yaw: 0.62,
+        pitch: 0.38,
+        spinning: true,
+        xray: false,
+        highlight: true
+      };
+
+      const shapeInfoMap = {
+        prism: {
+          3: { title: 'ปริซึมสามเหลี่ยม', base: 'รูปสามเหลี่ยม 2 หน้า', lateral: 'รูปสี่เหลี่ยมด้านขนาน 3 หน้า', example: 'เต็นท์แคมป์ปิ้ง, กล่องช็อกโกแลตทอปเบอโรน' },
+          4: { title: 'ปริซึมสี่เหลี่ยมมุมฉาก (ทรงสี่เหลี่ยมมุมฉาก)', base: 'รูปสี่เหลี่ยม 2 หน้า', lateral: 'รูปสี่เหลี่ยมผืนผ้า/จัตุรัส 4 หน้า', example: 'กล่องนม, ตู้เย็น, อิฐก่อสร้าง' },
+          5: { title: 'ปริซึมห้าเหลี่ยม', base: 'รูปห้าเหลี่ยม 2 หน้า', lateral: 'รูปสี่เหลี่ยมด้านขนาน 5 หน้า', example: 'กล่องขนมทรงห้าเหลี่ยม, อาคารห้าเหลี่ยม' },
+          6: { title: 'ปริซึมหกเหลี่ยม', base: 'รูปหกเหลี่ยม 2 หน้า', lateral: 'รูปสี่เหลี่ยมด้านขนาน 6 หน้า', example: 'ดินสอไม้, รังผึ้ง, หัวน็อต' }
+        },
+        pyramid: {
+          3: { title: 'พีระมิดฐานสามเหลี่ยม', base: 'รูปสามเหลี่ยม 1 หน้า', lateral: 'รูปสามเหลี่ยม 3 หน้า', example: 'ขนมเทียน, ลูกเต๋าสี่หน้า' },
+          4: { title: 'พีระมิดฐานสี่เหลี่ยม', base: 'รูปสี่เหลี่ยม 1 หน้า', lateral: 'รูปสามเหลี่ยม 4 หน้า', example: 'พีระมิดกิซา (อียิปต์), หลังคาทรงปิรามิด' },
+          5: { title: 'พีระมิดฐานห้าเหลี่ยม', base: 'รูปห้าเหลี่ยม 1 หน้า', lateral: 'รูปสามเหลี่ยม 5 หน้า', example: 'ยอดหอคอยห้าเหลี่ยม, โคมไฟตกแต่ง' },
+          6: { title: 'พีระมิดฐานหกเหลี่ยม', base: 'รูปหกเหลี่ยม 1 หน้า', lateral: 'รูปสามเหลี่ยม 6 หน้า', example: 'ยอดศาลาหกเหลี่ยม, กล่องของขวัญ' }
+        },
+        cylinder: {
+          title: 'ทรงกระบอก (Cylinder)',
+          faces: '3 (2 ฐาน + 1 ผิวโค้ง)',
+          edges: '2 (ขอบโค้ง)',
+          vertices: '0',
+          base: 'รูปวงกลม 2 หน้า (เท่ากันและขนานกัน)',
+          lateral: 'ผิวโค้งเรียบ (คลี่ออกเป็นรูปสี่เหลี่ยมผืนผ้า)',
+          feature: 'ไม่มีจุดยอด มีหน้าตัดเป็นวงกลมเท่ากันตลอด',
+          example: 'กระป๋องน้ำอัดลม, ถังน้ำ, ท่อน้ำ'
+        },
+        cone: {
+          title: 'กรวย (Cone)',
+          faces: '2 (1 ฐาน + 1 ผิวโค้ง)',
+          edges: '1 (ขอบโค้ง)',
+          vertices: '1 (ยอดแหลม)',
+          base: 'รูปวงกลม 1 หน้า',
+          lateral: 'ผิวโค้งเรียบ (คลี่ออกเป็นส่วนของวงกลม)',
+          feature: 'มีจุดยอดแหลม 1 จุด ตรงข้ามฐานวงกลม',
+          example: 'กรวยไอศกรีม, กรวยจราจร, หมวกปาร์ตี้'
+        },
+        sphere: {
+          title: 'ทรงกลม (Sphere)',
+          faces: '1 (ผิวโค้งรอบตัว)',
+          edges: '0',
+          vertices: '0',
+          base: 'ไม่มีฐาน / หน้าตัดเรียบ',
+          lateral: 'ผิวโค้งสม่ำเสมอทุกทิศทาง',
+          feature: 'ทุกจุดบนผิวห่างจากจุดศูนย์กลางเท่ากัน ($r$)',
+          example: 'ลูกฟุตบอล, โลกจำลอง, ลูกแก้ว'
+        }
+      };
+
+      function buildSubtypeChips() {
+        const container = document.getElementById('subtype-chips');
+        container.innerHTML = '';
+        if (explore.family === 'prism' || explore.family === 'pyramid') {
+          const opts = [
+            { n: 3, label: 'ฐานสามเหลี่ยม' },
+            { n: 4, label: 'ฐานสี่เหลี่ยม' },
+            { n: 5, label: 'ฐานห้าเหลี่ยม' },
+            { n: 6, label: 'ฐานหกเหลี่ยม' }
+          ];
+          opts.forEach(o => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip teal' + (explore.n === o.n ? ' active' : '');
+            b.textContent = o.label;
+            b.addEventListener('click', () => {
+              explore.n = o.n;
+              buildSubtypeChips();
+              updateExploreInfo();
+              drawExplore();
+            });
+            container.appendChild(b);
+          });
+        }
+      }
+
+      function updateExploreInfo() {
+        const fam = explore.family;
+        const n = explore.n;
+        const eulerEl = document.getElementById('prop-euler');
+        if (fam === 'prism') {
+          const info = shapeInfoMap.prism[n];
+          const F = n + 2, E = 3 * n, V = 2 * n;
+          document.getElementById('explore-shape-badge').textContent = info.title;
+          document.getElementById('prop-title').textContent = info.title;
+          document.getElementById('prop-faces').textContent = String(F);
+          document.getElementById('prop-edges').textContent = String(E);
+          document.getElementById('prop-vertices').textContent = String(V);
+          document.getElementById('prop-base').textContent = info.base;
+          document.getElementById('prop-lateral').textContent = info.lateral;
+          document.getElementById('prop-feature').textContent = 'ฐาน 2 หน้าขนานกัน หน้าข้างเป็นสี่เหลี่ยม';
+          document.getElementById('prop-example').textContent = info.example;
+          eulerEl.innerHTML = '<strong>ความสัมพันธ์ของออยเลอร์ (Polyhedron):</strong><br/>$V - E + F = ' + V + ' - ' + E + ' + ' + F + ' = 2$';
+        } else if (fam === 'pyramid') {
+          const info = shapeInfoMap.pyramid[n];
+          const F = n + 1, E = 2 * n, V = n + 1;
+          document.getElementById('explore-shape-badge').textContent = info.title;
+          document.getElementById('prop-title').textContent = info.title;
+          document.getElementById('prop-faces').textContent = String(F);
+          document.getElementById('prop-edges').textContent = String(E);
+          document.getElementById('prop-vertices').textContent = String(V);
+          document.getElementById('prop-base').textContent = info.base;
+          document.getElementById('prop-lateral').textContent = info.lateral;
+          document.getElementById('prop-feature').textContent = 'ฐาน 1 หน้า หน้าข้างเป็นสามเหลี่ยมรวมที่ยอด';
+          document.getElementById('prop-example').textContent = info.example;
+          eulerEl.innerHTML = '<strong>ความสัมพันธ์ของออยเลอร์ (Polyhedron):</strong><br/>$V - E + F = ' + V + ' - ' + E + ' + ' + F + ' = 2$';
+        } else {
+          const info = shapeInfoMap[fam];
+          document.getElementById('explore-shape-badge').textContent = info.title;
+          document.getElementById('prop-title').textContent = info.title;
+          document.getElementById('prop-faces').textContent = info.faces.split(' ')[0];
+          document.getElementById('prop-edges').textContent = info.edges.split(' ')[0];
+          document.getElementById('prop-vertices').textContent = info.vertices.split(' ')[0];
+          document.getElementById('prop-base').textContent = info.base;
+          document.getElementById('prop-lateral').textContent = info.lateral;
+          document.getElementById('prop-feature').textContent = info.feature;
+          document.getElementById('prop-example').textContent = info.example;
+          eulerEl.innerHTML = '<strong>หมายเหตุ:</strong> รูปทรงที่มีผิวโค้งไม่ใช่ทรงหลายหน้า จึงไม่ใช้สูตร $V - E + F = 2$ โดยตรง';
+        }
+        renderMath(document.getElementById('panel-step-1'));
+      }
+
+      function buildSolidMesh() {
+        const faces = [];
+        const fam = explore.family;
+        const n = explore.n;
+        const r = 1.25;
+        const h = 1.05;
+
+        if (fam === 'prism') {
+          const bot = [];
+          const top = [];
+          for (let i = 0; i < n; i++) {
+            const ang = (i * 2 * Math.PI) / n + (n === 4 ? Math.PI / 4 : -Math.PI / 2);
+            bot.push([Math.cos(ang) * r, -h, Math.sin(ang) * r]);
+            top.push([Math.cos(ang) * r, h, Math.sin(ang) * r]);
+          }
+          faces.push({ pts: bot.slice().reverse(), type: 'base', color: '#0D9488' });
+          faces.push({ pts: top, type: 'base', color: '#0D9488' });
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            faces.push({ pts: [bot[i], bot[j], top[j], top[i]], type: 'side', color: '#4F46E5' });
+          }
+        } else if (fam === 'pyramid') {
+          const bot = [];
+          for (let i = 0; i < n; i++) {
+            const ang = (i * 2 * Math.PI) / n + (n === 4 ? Math.PI / 4 : -Math.PI / 2);
+            bot.push([Math.cos(ang) * (r * 1.1), -h * 0.85, Math.sin(ang) * (r * 1.1)]);
+          }
+          const apex = [0, h * 1.25, 0];
+          faces.push({ pts: bot.slice().reverse(), type: 'base', color: '#0D9488' });
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            faces.push({ pts: [bot[i], bot[j], apex], type: 'side', color: '#F59E0B' });
+          }
+        } else if (fam === 'cylinder') {
+          const segs = 28;
+          const bot = [], top = [];
+          for (let i = 0; i < segs; i++) {
+            const ang = (i * 2 * Math.PI) / segs;
+            bot.push([Math.cos(ang) * 1.05, -h, Math.sin(ang) * 1.05]);
+            top.push([Math.cos(ang) * 1.05, h, Math.sin(ang) * 1.05]);
+          }
+          faces.push({ pts: bot.slice().reverse(), type: 'base', color: '#0D9488' });
+          faces.push({ pts: top, type: 'base', color: '#0D9488' });
+          for (let i = 0; i < segs; i++) {
+            const j = (i + 1) % segs;
+            faces.push({ pts: [bot[i], bot[j], top[j], top[i]], type: 'side', color: '#4F46E5', smooth: true });
+          }
+        } else if (fam === 'cone') {
+          const segs = 28;
+          const bot = [];
+          for (let i = 0; i < segs; i++) {
+            const ang = (i * 2 * Math.PI) / segs;
+            bot.push([Math.cos(ang) * 1.15, -h * 0.85, Math.sin(ang) * 1.15]);
+          }
+          const apex = [0, h * 1.28, 0];
+          faces.push({ pts: bot.slice().reverse(), type: 'base', color: '#0D9488' });
+          for (let i = 0; i < segs; i++) {
+            const j = (i + 1) % segs;
+            faces.push({ pts: [bot[i], bot[j], apex], type: 'side', color: '#F43F5E', smooth: true });
+          }
+        }
+        return faces;
+      }
+
+      function drawExplore() {
+        const { w, h, ctx } = fitCanvas(exploreCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 + 8;
+        const scale = Math.min(w, h) * 0.28;
+        const isDark = state.theme === 'dark';
+
+        if (explore.family === 'sphere') {
+          const rad = scale * 1.25;
+          const grad = ctx.createRadialGradient(cx - rad * 0.32, cy - rad * 0.34, rad * 0.12, cx, cy, rad);
+          if (explore.xray) {
+            grad.addColorStop(0, 'rgba(99, 102, 241, 0.28)');
+            grad.addColorStop(1, 'rgba(13, 148, 136, 0.22)');
+          } else {
+            grad.addColorStop(0, '#A5B4FC');
+            grad.addColorStop(0.45, '#4F46E5');
+            grad.addColorStop(1, '#1E1B4B');
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = isDark ? '#CBD5E1' : '#312E81';
+          ctx.stroke();
+
+          // Latitude/longitude wireframe curves
+          ctx.strokeStyle = explore.xray ? 'rgba(13, 148, 136, 0.8)' : 'rgba(255, 255, 255, 0.38)';
+          ctx.lineWidth = 1.6;
+          for (let lat = -1; lat <= 1; lat++) {
+            const ry = rad * 0.25;
+            const yOff = lat * rad * 0.42;
+            const rx = Math.sqrt(Math.max(1, rad * rad - yOff * yOff));
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + yOff, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          const tilt = Math.sin(explore.yaw);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(8, Math.abs(tilt) * rad), rad, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Center dot + radius line
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + rad, cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = isDark ? '#FDE68A' : '#FFFFFF';
+          ctx.font = 'bold 14px "IBM Plex Sans Thai", sans-serif';
+          ctx.fillText('รัศมี r', cx + rad * 0.36, cy - 10);
+          return;
+        }
+
+        const faces = buildSolidMesh();
+        const projectedFaces = faces.map(f => {
+          const rpts = f.pts.map(p => rotPoint(p, explore.yaw, explore.pitch));
+          const ppts = rpts.map(p => project(p, cx, cy, scale, 8));
+          const avgZ = rpts.reduce((s, p) => s + p[2], 0) / rpts.length;
+          // Normal for simple shading
+          const a = rpts[0], b = rpts[1], c = rpts[2];
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          const nx = uy * vz - uz * vy;
+          const ny = uz * vx - ux * vz;
+          const nz = ux * vy - uy * vx;
+          const nlen = Math.hypot(nx, ny, nz) || 1;
+          const light = (nx * 0.3 + ny * 0.65 + nz * 0.7) / nlen;
+          return { ppts, avgZ, light, face: f };
+        });
+
+        projectedFaces.sort((a, b) => a.avgZ - b.avgZ);
+
+        projectedFaces.forEach(item => {
+          const { ppts, light, face } = item;
+          ctx.beginPath();
+          ctx.moveTo(ppts[0].x, ppts[0].y);
+          for (let i = 1; i < ppts.length; i++) ctx.lineTo(ppts[i].x, ppts[i].y);
+          ctx.closePath();
+
+          let baseHex = face.color;
+          if (!explore.highlight && face.type === 'base') baseHex = '#6366F1';
+          const shade = Math.round(light * 38);
+          if (explore.xray) {
+            ctx.fillStyle = face.type === 'base' ? 'rgba(13, 148, 136, 0.25)' : 'rgba(79, 70, 229, 0.16)';
+          } else {
+            ctx.fillStyle = adjustHex(baseHex, shade);
+          }
+          ctx.fill();
+
+          if (!face.smooth || explore.xray) {
+            ctx.lineWidth = face.smooth ? 0.6 : 2.1;
+            ctx.strokeStyle = isDark ? 'rgba(241,245,249,0.75)' : 'rgba(30,41,59,0.78)';
+            ctx.stroke();
+          } else {
+            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = adjustHex(baseHex, shade - 8);
+            ctx.stroke();
+          }
+        });
+      }
+
+      attachOrbit(exploreStage, () => ({ yaw: explore.yaw, pitch: explore.pitch }), (y, p) => {
+        explore.yaw = y; explore.pitch = p;
+      }, drawExplore);
+
+      document.querySelectorAll('#shape-chips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          explore.family = ch.dataset.shape;
+          document.querySelectorAll('#shape-chips .chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+          buildSubtypeChips();
+          updateExploreInfo();
+          drawExplore();
+        });
+      });
+
+      document.getElementById('explore-spin-btn').addEventListener('click', (e) => {
+        explore.spinning = !explore.spinning;
+        e.currentTarget.textContent = explore.spinning ? '⏸ หยุดหมุน' : '▶ หมุนอัตโนมัติ';
+      });
+      document.getElementById('explore-xray-btn').addEventListener('click', (e) => {
+        explore.xray = !explore.xray;
+        e.currentTarget.classList.toggle('is-active', explore.xray);
+        document.getElementById('explore-mode-badge').textContent = explore.xray ? 'โหมดโปร่งแสง' : 'โหมดทึบแสง';
+        drawExplore();
+      });
+      document.getElementById('explore-highlight-btn').addEventListener('click', (e) => {
+        explore.highlight = !explore.highlight;
+        e.currentTarget.classList.toggle('is-active', explore.highlight);
+        drawExplore();
+      });
+      document.getElementById('explore-reset-btn').addEventListener('click', () => {
+        explore.yaw = 0.62;
+        explore.pitch = 0.38;
+        explore.xray = false;
+        explore.highlight = true;
+        document.getElementById('explore-xray-btn').classList.remove('is-active');
+        document.getElementById('explore-mode-badge').textContent = 'โหมดทึบแสง';
+        drawExplore();
+      });
+
+      /* ============================================================
+         6. STEP 2A: Interactive Net Folding Explorer (Real Hinge Math)
+         ============================================================ */
+      const netCanvas = document.getElementById('net-canvas');
+      const netStage = document.getElementById('net-stage');
+      const netState = {
+        type: 'cube',
+        fold: 0.35, // 0 = flat 2D, 1 = folded 3D
+        playing: false,
+        dir: 1,
+        yaw: 0.45,
+        pitch: 0.68
+      };
+
+      const netInfoMap = {
+        cube: {
+          title: 'รูปคลี่ลูกบาศก์',
+          pieces: '6 ชิ้น',
+          base: 'รูปสี่เหลี่ยมจัตุรัส 2 หน้า',
+          side: 'รูปสี่เหลี่ยมจัตุรัส 4 หน้า',
+          tip: 'ทุกหน้าเป็นสี่เหลี่ยมจัตุรัสเท่ากันทั้ง 6 หน้า'
+        },
+        rect_prism: {
+          title: 'รูปคลี่ทรงสี่เหลี่ยมมุมฉาก',
+          pieces: '6 ชิ้น',
+          base: 'รูปสี่เหลี่ยมผืนผ้า 2 หน้า (ขนาดเท่ากัน)',
+          side: 'รูปสี่เหลี่ยมผืนผ้า 4 หน้า (ตรงข้ามเท่ากันเป็นคู่)',
+          tip: 'หน้าตรงข้ามจะมีขนาดเท่ากันเสมอ 3 คู่'
+        },
+        tri_prism: {
+          title: 'รูปคลี่ปริซึมสามเหลี่ยม',
+          pieces: '5 ชิ้น',
+          base: 'รูปสามเหลี่ยม 2 หน้า (ปิดหัว-ท้าย)',
+          side: 'รูปสี่เหลี่ยมผืนผ้า 3 หน้า',
+          tip: 'ความกว้างสี่เหลี่ยมทั้ง 3 แผ่นจะประกบกับด้านทั้ง 3 ของสามเหลี่ยมพอดี'
+        },
+        sq_pyramid: {
+          title: 'รูปคลี่พีระมิดฐานสี่เหลี่ยม',
+          pieces: '5 ชิ้น',
+          base: 'รูปสี่เหลี่ยมจัตุรัส 1 หน้า (ตรงกลาง)',
+          side: 'รูปสามเหลี่ยมหน้าจั่ว 4 หน้า',
+          tip: 'เมื่อพับขึ้นทั้ง 4 ด้าน จุดยอดสามเหลี่ยมจะมาบรรจบกันที่จุดเดียว'
+        },
+        cylinder: {
+          title: 'รูปคลี่ทรงกระบอก',
+          pieces: '3 ชิ้น',
+          base: 'รูปวงกลม 2 หน้า',
+          side: 'รูปสี่เหลี่ยมผืนผ้า 1 หน้า (ม้วนเป็นผิวโค้ง)',
+          tip: 'ความยาวของสี่เหลี่ยมผืนผ้า = เส้นรอบวงของวงกลมฐาน'
+        },
+        cone: {
+          title: 'รูปคลี่กรวย',
+          pieces: '2 ชิ้น',
+          base: 'รูปวงกลม 1 หน้า',
+          side: 'รูปส่วนของวงกลม (เซกเตอร์) 1 หน้า',
+          tip: 'ส่วนโค้งของเซกเตอร์จะโค้งประกบกับเส้นรอบวงฐานพอดี'
+        }
+      };
+
+      function rotAroundAxis(p, pivot, axis, angle) {
+        const x = p[0] - pivot[0], y = p[1] - pivot[1], z = p[2] - pivot[2];
+        const c = Math.cos(angle), s = Math.sin(angle);
+        let rx = x, ry = y, rz = z;
+        if (axis === 'x') {
+          ry = y * c - z * s;
+          rz = y * s + z * c;
+        } else if (axis === 'z') {
+          rx = x * c - y * s;
+          ry = x * s + y * c;
+        } else if (axis === 'y') {
+          rx = x * c + z * s;
+          rz = -x * s + z * c;
+        }
+        return [rx + pivot[0], ry + pivot[1], rz + pivot[2]];
+      }
+
+      function buildNetFaces(type, f) {
+        const faces = [];
+        const a90 = f * (Math.PI / 2);
+
+        if (type === 'cube') {
+          const s = 0.72;
+          // Base at y = 0
+          faces.push({ pts: [[-s,0,-s],[s,0,-s],[s,0,s],[-s,0,s]], color: '#0D9488' });
+          // Back (+z) folds up around z=s (or x axis)
+          const back = [[-s,0,-s],[s,0,-s],[s,0,-3*s],[-s,0,-3*s]].map(p => rotAroundAxis(p, [0,0,-s], 'x', -a90));
+          faces.push({ pts: back, color: '#4F46E5' });
+          // Front
+          const front = [[-s,0,s],[s,0,s],[s,0,3*s],[-s,0,3*s]].map(p => rotAroundAxis(p, [0,0,s], 'x', a90));
+          faces.push({ pts: front, color: '#4F46E5' });
+          // Top attached to front outer edge
+          let top = [[-s,0,3*s],[s,0,3*s],[s,0,5*s],[-s,0,5*s]]
+            .map(p => rotAroundAxis(p, [0,0,3*s], 'x', a90))
+            .map(p => rotAroundAxis(p, [0,0,s], 'x', a90));
+          faces.push({ pts: top, color: '#0D9488' });
+          // Left
+          const left = [[-s,0,-s],[-s,0,s],[-3*s,0,s],[-3*s,0,-s]].map(p => rotAroundAxis(p, [-s,0,0], 'z', -a90));
+          faces.push({ pts: left, color: '#F59E0B' });
+          // Right
+          const right = [[s,0,-s],[s,0,s],[3*s,0,s],[3*s,0,-s]].map(p => rotAroundAxis(p, [s,0,0], 'z', a90));
+          faces.push({ pts: right, color: '#F59E0B' });
+        } else if (type === 'rect_prism') {
+          const sx = 0.95, sz = 0.58, sh = 0.65;
+          faces.push({ pts: [[-sx,0,-sz],[sx,0,-sz],[sx,0,sz],[-sx,0,sz]], color: '#0D9488' });
+          const back = [[-sx,0,-sz],[sx,0,-sz],[sx,0,-sz-2*sh],[-sx,0,-sz-2*sh]].map(p => rotAroundAxis(p, [0,0,-sz], 'x', -a90));
+          faces.push({ pts: back, color: '#4F46E5' });
+          const front = [[-sx,0,sz],[sx,0,sz],[sx,0,sz+2*sh],[-sx,0,sz+2*sh]].map(p => rotAroundAxis(p, [0,0,sz], 'x', a90));
+          faces.push({ pts: front, color: '#4F46E5' });
+          const top = [[-sx,0,sz+2*sh],[sx,0,sz+2*sh],[sx,0,3*sz+2*sh],[-sx,0,3*sz+2*sh]]
+            .map(p => rotAroundAxis(p, [0,0,sz+2*sh], 'x', a90))
+            .map(p => rotAroundAxis(p, [0,0,sz], 'x', a90));
+          faces.push({ pts: top, color: '#0D9488' });
+          const left = [[-sx,0,-sz],[-sx,0,sz],[-sx-2*sh,0,sz],[-sx-2*sh,0,-sz]].map(p => rotAroundAxis(p, [-sx,0,0], 'z', -a90));
+          faces.push({ pts: left, color: '#F59E0B' });
+          const right = [[sx,0,-sz],[sx,0,sz],[sx+2*sh,0,sz],[sx+2*sh,0,-sz]].map(p => rotAroundAxis(p, [sx,0,0], 'z', a90));
+          faces.push({ pts: right, color: '#F59E0B' });
+        } else if (type === 'tri_prism') {
+          const w = 0.68, len = 0.95, triH = w * Math.sqrt(3);
+          const sideFold = f * (2 * Math.PI / 3);
+          faces.push({ pts: [[-w,0,-len],[w,0,-len],[w,0,len],[-w,0,len]], color: '#4F46E5' });
+          const left = [[-w,0,-len],[-w,0,len],[-3*w,0,len],[-3*w,0,-len]].map(p => rotAroundAxis(p, [-w,0,0], 'z', -sideFold));
+          const right = [[w,0,-len],[w,0,len],[3*w,0,len],[3*w,0,-len]].map(p => rotAroundAxis(p, [w,0,0], 'z', sideFold));
+          faces.push({ pts: left, color: '#6366F1' });
+          faces.push({ pts: right, color: '#6366F1' });
+          // Triangle end caps
+          const backCap = [[-w,0,-len],[w,0,-len],[0,0,-len-triH]].map(p => rotAroundAxis(p, [0,0,-len], 'x', -a90));
+          const frontCap = [[-w,0,len],[w,0,len],[0,0,len+triH]].map(p => rotAroundAxis(p, [0,0,len], 'x', a90));
+          faces.push({ pts: backCap, color: '#0D9488' });
+          faces.push({ pts: frontCap, color: '#0D9488' });
+        } else if (type === 'sq_pyramid') {
+          const s = 0.78, hTri = 1.65;
+          const slantAngle = f * (Math.PI - Math.acos(s / hTri));
+          faces.push({ pts: [[-s,0,-s],[s,0,-s],[s,0,s],[-s,0,s]], color: '#0D9488' });
+          const f1 = [[-s,0,-s],[s,0,-s],[0,0,-s-hTri]].map(p => rotAroundAxis(p, [0,0,-s], 'x', -slantAngle));
+          const f2 = [[-s,0,s],[s,0,s],[0,0,s+hTri]].map(p => rotAroundAxis(p, [0,0,s], 'x', slantAngle));
+          const f3 = [[-s,0,-s],[-s,0,s],[-s-hTri,0,0]].map(p => rotAroundAxis(p, [-s,0,0], 'z', -slantAngle));
+          const f4 = [[s,0,-s],[s,0,s],[s+hTri,0,0]].map(p => rotAroundAxis(p, [s,0,0], 'z', slantAngle));
+          faces.push({ pts: f1, color: '#F59E0B' });
+          faces.push({ pts: f2, color: '#F59E0B' });
+          faces.push({ pts: f3, color: '#FBBF24' });
+          faces.push({ pts: f4, color: '#FBBF24' });
+        } else if (type === 'cylinder') {
+          const r = 0.62, cylH = 1.55, segs = 22;
+          const arcLen = 2 * Math.PI * r;
+          const k = Math.max(0.001, f);
+          const wrapAngle = k * 2 * Math.PI;
+          const radCur = arcLen / wrapAngle;
+          const ptsBot = [], ptsTop = [];
+          for (let i = 0; i <= segs; i++) {
+            const t = (i / segs) - 0.5;
+            const ang = t * wrapAngle;
+            const x = Math.sin(ang) * radCur;
+            const z = (1 - Math.cos(ang)) * radCur * k;
+            ptsBot.push([x, -cylH / 2, z - r * f]);
+            ptsTop.push([x, cylH / 2, z - r * f]);
+          }
+          for (let i = 0; i < segs; i++) {
+            faces.push({ pts: [ptsBot[i], ptsBot[i+1], ptsTop[i+1], ptsTop[i]], color: '#4F46E5', smooth: true });
+          }
+          // Top and bottom circles folded from back edge
+          const circleFold = (1 - f) * (Math.PI / 2);
+          const topDisk = [], botDisk = [];
+          for (let i = 0; i < 20; i++) {
+            const ang = (i / 20) * Math.PI * 2;
+            const px = Math.cos(ang) * r;
+            const pz = Math.sin(ang) * r;
+            topDisk.push(rotAroundAxis([px, cylH / 2, pz], [0, cylH / 2, -r * f], 'x', -circleFold));
+            botDisk.push(rotAroundAxis([px, -cylH / 2, pz], [0, -cylH / 2, -r * f], 'x', circleFold));
+          }
+          faces.push({ pts: topDisk, color: '#0D9488' });
+          faces.push({ pts: botDisk, color: '#0D9488' });
+        } else if (type === 'cone') {
+          const r = 0.72, slant = 1.95, segs = 22;
+          const apex = [0, 0.9 * f + 0.1, 0];
+          const baseZ = -0.3;
+          const baseDisk = [];
+          for (let i = 0; i < 22; i++) {
+            const ang = (i / 22) * Math.PI * 2;
+            baseDisk.push([Math.cos(ang) * r, -0.75 * f, Math.sin(ang) * r + baseZ * (1 - f)]);
+          }
+          // Sector wrapping around cone
+          const sectorMax = (2 * Math.PI * r) / slant;
+          const curAngSpan = sectorMax + (2 * Math.PI - sectorMax) * f;
+          const ringPts = [];
+          for (let i = 0; i <= segs; i++) {
+            const u = (i / segs) - 0.5;
+            const ang = u * curAngSpan;
+            const curR = slant * (1 - f) + r * f;
+            const x = Math.sin(ang) * curR;
+            const y = (1 - f) * (apex[1] + 0.15) - f * 0.75;
+            const z = Math.cos(ang) * curR * (0.45 + 0.55 * f) + (1 - f) * 0.55;
+            ringPts.push([x, y, z]);
+          }
+          faces.push({ pts: baseDisk, color: '#0D9488' });
+          for (let i = 0; i < segs; i++) {
+            faces.push({ pts: [ringPts[i], ringPts[i+1], apex], color: '#F43F5E', smooth: true });
+          }
+        }
+        return faces;
+      }
+
+      function drawNet() {
+        const { w, h, ctx } = fitCanvas(netCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 + 12;
+        const scale = Math.min(w, h) * 0.22;
+        const isDark = state.theme === 'dark';
+
+        const faces = buildNetFaces(netState.type, netState.fold);
+        const projFaces = faces.map(face => {
+          const rpts = face.pts.map(p => rotPoint(p, netState.yaw, netState.pitch));
+          const ppts = rpts.map(p => project(p, cx, cy, scale, 9.5));
+          const avgZ = rpts.reduce((s, p) => s + p[2], 0) / rpts.length;
+          return { ppts, avgZ, face };
+        });
+
+        projFaces.sort((a, b) => a.avgZ - b.avgZ);
+
+        projFaces.forEach(({ ppts, face }) => {
+          ctx.beginPath();
+          ctx.moveTo(ppts[0].x, ppts[0].y);
+          for (let i = 1; i < ppts.length; i++) ctx.lineTo(ppts[i].x, ppts[i].y);
+          ctx.closePath();
+          ctx.fillStyle = face.color;
+          ctx.globalAlpha = 0.88;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = face.smooth ? 0.65 : 2;
+          ctx.strokeStyle = isDark ? 'rgba(241,245,249,0.85)' : 'rgba(15,23,42,0.82)';
+          ctx.stroke();
+        });
+      }
+
+      function updateNetInfo() {
+        const info = netInfoMap[netState.type];
+        document.getElementById('net-name-badge').textContent = info.title;
+        document.getElementById('net-info-title').textContent = 'ส่วนประกอบของ' + info.title;
+        document.getElementById('net-pieces').textContent = info.pieces;
+        document.getElementById('net-base-desc').textContent = info.base;
+        document.getElementById('net-side-desc').textContent = info.side;
+        document.getElementById('net-tip').textContent = info.tip;
+      }
+
+      function setNetFold(val) {
+        netState.fold = Math.max(0, Math.min(1, val));
+        const pct = Math.round(netState.fold * 100);
+        document.getElementById('net-slider').value = String(pct);
+        document.getElementById('net-slider-val').textContent = pct + '%';
+        document.getElementById('net-pct-badge').textContent = pct === 0 ? 'คลี่แบน 2D (0%)' : pct === 100 ? 'พับสนิท 3D (100%)' : 'กำลังพับ ' + pct + '%';
+        drawNet();
+      }
+
+      attachOrbit(netStage, () => ({ yaw: netState.yaw, pitch: netState.pitch }), (y, p) => {
+        netState.yaw = y; netState.pitch = p;
+      }, drawNet);
+
+      document.querySelectorAll('#net-chips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          netState.type = ch.dataset.net;
+          document.querySelectorAll('#net-chips .chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+          updateNetInfo();
+          drawNet();
+        });
+      });
+
+      document.getElementById('net-slider').addEventListener('input', (e) => {
+        netState.playing = false;
+        document.getElementById('net-play-btn').textContent = '▶ พับอัตโนมัติ';
+        setNetFold(Number(e.target.value) / 100);
+      });
+
+      document.getElementById('net-play-btn').addEventListener('click', (e) => {
+        netState.playing = !netState.playing;
+        e.currentTarget.textContent = netState.playing ? '⏸ หยุด' : '▶ พับอัตโนมัติ';
+      });
+      document.getElementById('net-unfold-btn').addEventListener('click', () => {
+        netState.playing = false;
+        document.getElementById('net-play-btn').textContent = '▶ พับอัตโนมัติ';
+        setNetFold(0);
+      });
+      document.getElementById('net-fold-btn').addEventListener('click', () => {
+        netState.playing = false;
+        document.getElementById('net-play-btn').textContent = '▶ พับอัตโนมัติ';
+        setNetFold(1);
+      });
+      document.getElementById('net-claim-btn').addEventListener('click', () => {
+        if (!state.claimedNetXP) {
+          state.claimedNetXP = true;
+          addXP(15, 'สำรวจห้องทดลองรูปคลี่สำเร็จ!');
+        } else {
+          showToast('คุณได้รับ XP จากห้องทดลองรูปคลี่แล้ว');
+        }
+      });
+
+      /* ============================================================
+         7. STEP 2B: Composite Cuboid Volume Lab
+         ============================================================ */
+      const volCanvas = document.getElementById('vol-canvas');
+      const volStage = document.getElementById('vol-stage');
+      const volState = {
+        preset: 'lshape',
+        cutMode: 'horizontal', // horizontal | vertical
+        split: false,
+        splitAnim: 0,
+        yaw: 0.58,
+        pitch: 0.36,
+        W: 10,
+        D: 5,
+        H1: 8,
+        H2: 4
+      };
+
+      function getCuboids() {
+        const { W, D, H1, H2, preset, cutMode } = volState;
+        const splitGap = volState.splitAnim * 1.4;
+        if (preset === 'lshape') {
+          const leftW = Math.max(3, Math.floor(W * 0.45));
+          const rightW = W - leftW;
+          if (cutMode === 'horizontal') {
+            // Bottom full slab + top left column
+            return {
+              a: { x0: 0, y0: H2 + splitGap, z0: 0, w: leftW, h: H1 - H2, d: D, label: 'A', color: '#4F46E5' },
+              b: { x0: 0, y0: 0, z0: 0, w: W, h: H2, d: D, label: 'B', color: '#0D9488' }
+            };
+          }
+          // Vertical cut: left tall column + right low block
+          return {
+            a: { x0: 0, y0: 0, z0: 0, w: leftW, h: H1, d: D, label: 'A', color: '#4F46E5' },
+            b: { x0: leftW + splitGap, y0: 0, z0: 0, w: rightW, h: H2, d: D, label: 'B', color: '#0D9488' }
+          };
+        }
+        // Stepped solid (2 wide steps)
+        const s1 = Math.max(3, Math.floor(W * 0.5));
+        const s2 = W - s1;
+        return {
+          a: { x0: 0, y0: 0, z0: 0, w: s1, h: H1, d: D, label: 'A', color: '#4F46E5' },
+          b: { x0: s1 + splitGap, y0: 0, z0: 0, w: s2, h: H2, d: D, label: 'B', color: '#0D9488' }
+        };
+      }
+
+      function drawCuboidFaces(box, cx, cy, scale, offX, offY, offZ, facesOut) {
+        const x0 = (box.x0 - offX), x1 = (box.x0 + box.w - offX);
+        const y0 = (box.y0 - offY), y1 = (box.y0 + box.h - offY);
+        const z0 = (box.z0 - offZ), z1 = (box.z0 + box.d - offZ);
+        const v = [
+          [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+          [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+        ];
+        const defs = [
+          { idx: [0,1,2,3], shade: -15 },
+          { idx: [4,5,6,7], shade: 8 },
+          { idx: [3,2,6,7], shade: 32 },
+          { idx: [0,1,5,4], shade: -28 },
+          { idx: [1,5,6,2], shade: -8 },
+          { idx: [0,4,7,3], shade: -20 }
+        ];
+        defs.forEach(d => {
+          const rpts = d.idx.map(i => rotPoint(v[i], volState.yaw, volState.pitch));
+          const ppts = rpts.map(p => project(p, cx, cy, scale, 34));
+          const avgZ = rpts.reduce((s, p) => s + p[2], 0) / 4;
+          facesOut.push({ ppts, avgZ, color: adjustHex(box.color, d.shade) });
+        });
+      }
+
+      function drawVol() {
+        const { w, h, ctx } = fitCanvas(volCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 + 12;
+        const maxDim = Math.max(volState.W, volState.H1 + volState.splitAnim * 1.4, volState.D) + 2;
+        const scale = Math.min(w, h) * 0.56 / maxDim;
+        const isDark = state.theme === 'dark';
+
+        const { a, b } = getCuboids();
+        const offX = (volState.W + (volState.cutMode === 'vertical' || volState.preset === 'steps' ? volState.splitAnim * 1.4 : 0)) / 2;
+        const offY = (volState.H1 + (volState.cutMode === 'horizontal' && volState.preset === 'lshape' ? volState.splitAnim * 1.4 : 0)) / 2;
+        const offZ = volState.D / 2;
+
+        const faces = [];
+        drawCuboidFaces(a, cx, cy, scale, offX, offY, offZ, faces);
+        drawCuboidFaces(b, cx, cy, scale, offX, offY, offZ, faces);
+        faces.sort((f1, f2) => f1.avgZ - f2.avgZ);
+
+        faces.forEach(f => {
+          ctx.beginPath();
+          ctx.moveTo(f.ppts[0].x, f.ppts[0].y);
+          for (let i = 1; i < f.ppts.length; i++) ctx.lineTo(f.ppts[i].x, f.ppts[i].y);
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.lineWidth = 1.9;
+          ctx.strokeStyle = isDark ? 'rgba(241,245,249,0.8)' : 'rgba(15,23,42,0.82)';
+          ctx.stroke();
+        });
+
+        // Floating center labels A and B
+        [a, b].forEach(box => {
+          const mid = rotPoint([box.x0 + box.w / 2 - offX, box.y0 + box.h / 2 - offY, box.z0 + box.d / 2 - offZ], volState.yaw, volState.pitch);
+          const p = project(mid, cx, cy, scale, 34);
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = box.color;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = box.color;
+          ctx.font = 'bold 14px "IBM Plex Sans Thai", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(box.label, p.x, p.y + 0.5);
+        });
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      function updateVolMath() {
+        const { a, b } = getCuboids();
+        const va = Math.round(a.w * a.h * a.d);
+        const vb = Math.round(b.w * b.h * b.d);
+        const vt = va + vb;
+        document.getElementById('vol-w-val').textContent = String(volState.W);
+        document.getElementById('vol-d-val').textContent = String(volState.D);
+        document.getElementById('vol-h1-val').textContent = String(volState.H1);
+        document.getElementById('vol-h2-val').textContent = String(volState.H2);
+        document.getElementById('vol-eq-a').textContent = '$' + a.w + ' \\times ' + a.d + ' \\times ' + a.h + ' = ' + va + '$ ลบ.ซม.';
+        document.getElementById('vol-eq-b').textContent = '$' + b.w + ' \\times ' + b.d + ' \\times ' + b.h + ' = ' + vb + '$ ลบ.ซม.';
+        document.getElementById('vol-eq-total').textContent = '$' + va + ' + ' + vb + ' = ' + vt + '$ ลบ.ซม.';
+        renderMath(document.getElementById('vol-formula-box'));
+      }
+
+      attachOrbit(volStage, () => ({ yaw: volState.yaw, pitch: volState.pitch }), (y, p) => {
+        volState.yaw = y; volState.pitch = p;
+      }, drawVol);
+
+      document.getElementById('submode-net-btn').addEventListener('click', () => {
+        document.getElementById('submode-net-btn').classList.add('btn-primary');
+        document.getElementById('submode-vol-btn').classList.remove('btn-primary');
+        document.getElementById('submode-net').classList.add('active');
+        document.getElementById('submode-vol').classList.remove('active');
+        requestAnimationFrame(drawNet);
+      });
+      document.getElementById('submode-vol-btn').addEventListener('click', () => {
+        document.getElementById('submode-vol-btn').classList.add('btn-primary');
+        document.getElementById('submode-net-btn').classList.remove('btn-primary');
+        document.getElementById('submode-vol').classList.add('active');
+        document.getElementById('submode-net').classList.remove('active');
+        requestAnimationFrame(() => { updateVolMath(); drawVol(); });
+      });
+
+      document.querySelectorAll('#vol-presets .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          volState.preset = ch.dataset.preset;
+          document.querySelectorAll('#vol-presets .chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+          updateVolMath();
+          drawVol();
+        });
+      });
+
+      document.getElementById('vol-split-btn').addEventListener('click', (e) => {
+        volState.split = !volState.split;
+        e.currentTarget.textContent = volState.split ? '🧲 รวมกลับเป็นชิ้นเดียว' : '✂️ แยกเป็น 2 กล่อง';
+      });
+      document.getElementById('vol-cut-mode-btn').addEventListener('click', (e) => {
+        volState.cutMode = volState.cutMode === 'horizontal' ? 'vertical' : 'horizontal';
+        state.cutTested.add(volState.cutMode);
+        e.currentTarget.textContent = '🔄 สลับแนวตัด: ' + (volState.cutMode === 'horizontal' ? 'แนวนอน' : 'แนวตั้ง');
+        updateVolMath();
+        drawVol();
+        persist();
+      });
+      document.getElementById('vol-reset-btn').addEventListener('click', () => {
+        volState.W = 10; volState.D = 5; volState.H1 = 8; volState.H2 = 4;
+        volState.yaw = 0.58; volState.pitch = 0.36; volState.split = false;
+        document.getElementById('vol-w').value = '10';
+        document.getElementById('vol-d').value = '5';
+        document.getElementById('vol-h1').value = '8';
+        document.getElementById('vol-h2').value = '4';
+        document.getElementById('vol-split-btn').textContent = '✂️ แยกเป็น 2 กล่อง';
+        updateVolMath();
+        drawVol();
+      });
+
+      ['vol-w', 'vol-d', 'vol-h1', 'vol-h2'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          volState.W = Number(document.getElementById('vol-w').value);
+          volState.D = Number(document.getElementById('vol-d').value);
+          volState.H1 = Number(document.getElementById('vol-h1').value);
+          volState.H2 = Math.min(volState.H1 - 1, Number(document.getElementById('vol-h2').value));
+          document.getElementById('vol-h2').value = String(volState.H2);
+          updateVolMath();
+          drawVol();
+        });
+      });
+
+      document.getElementById('vol-bonus-btn').addEventListener('click', () => {
+        if (!state.claimedVolXP) {
+          state.claimedVolXP = true;
+          addXP(15, 'ทดลองแบ่งกล่องหาปริมาตรประกอบสำเร็จ!');
+        } else {
+          showToast('คุณได้รับ XP จากห้องทดลองปริมาตรแล้ว');
+        }
+      });
+
+      /* ============================================================
+         8. STEP 3: Explorer Quest Quiz (5 Interactive Questions)
+         ============================================================ */
+      const quizData = [
+        {
+          cat: 'จำแนกรูปเรขาคณิตสามมิติ',
+          prompt: 'รูปเรขาคณิตสามมิติที่มี "ฐานเป็นรูปวงกลม 1 ฐาน มีจุดยอดแหลม 1 จุด และมีผิวโค้งเรียบ" คือรูปใด?',
+          svg: `<svg width="160" height="140" viewBox="0 0 160 140" aria-label="เงาปริศนารูปกรวย">
+                  <polygon points="80,18 32,108 128,108" fill="#F43F5E" opacity="0.25" stroke="#F43F5E" stroke-width="3"/>
+                  <ellipse cx="80" cy="108" rx="48" ry="14" fill="#0D9488" opacity="0.35" stroke="#0D9488" stroke-width="3"/>
+                  <circle cx="80" cy="18" r="5" fill="#F59E0B"/>
+                  <text x="80" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">มีจุดยอด 1 จุด · ฐานวงกลม 1 ฐาน</text>
+                </svg>`,
+          options: ['ทรงกระบอก', 'กรวย', 'พีระมิดฐานสามเหลี่ยม', 'ทรงกลม'],
+          answer: 1,
+          explain: '<strong>กรวย (Cone)</strong> มีฐานเป็นรูปวงกลม $1$ ฐาน มีผิวโค้ง และมียอดแหลม $1$ จุด (ต่างจากทรงกระบอกที่มีฐานวงกลม $2$ ฐาน)'
+        },
+        {
+          cat: 'จับคู่รูปคลี่ (Net Matching)',
+          prompt: 'เมื่อพับรูปคลี่ด้านล่างนี้เข้าด้วยกัน จะได้รูปเรขาคณิตสามมิติชนิดใด?',
+          svg: `<svg width="210" height="150" viewBox="0 0 210 150" aria-label="รูปคลี่พีระมิดฐานสี่เหลี่ยม">
+                  <rect x="82" y="52" width="46" height="46" fill="#0D9488" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="82,52 128,52 105,8" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="82,98 128,98 105,142" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="82,52 82,98 36,75" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+                  <polygon points="128,52 128,98 174,75" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+                </svg>`,
+          options: ['ปริซึมสี่เหลี่ยม', 'พีระมิดฐานสามเหลี่ยม', 'พีระมิดฐานสี่เหลี่ยม', 'ปริซึมสามเหลี่ยม'],
+          answer: 2,
+          explain: 'รูปคลี่ประกอบด้วย <strong>ฐานสี่เหลี่ยม $1$ หน้า</strong> และ <strong>หน้าข้างรูปสามเหลี่ยม $4$ หน้า</strong> จึงพับได้เป็น <strong>พีระมิดฐานสี่เหลี่ยม</strong>'
+        },
+        {
+          cat: 'เปรียบเทียบปริซึม vs พีระมิด',
+          prompt: 'ข้อใดกล่าวถึง "ปริซึมห้าเหลี่ยม" เทียบกับ "พีระมิดฐานห้าเหลี่ยม" ได้ถูกต้องที่สุด?',
+          svg: `<svg width="240" height="110" viewBox="0 0 240 110" aria-label="สัญลักษณ์เปรียบเทียบปริซึมและพีระมิด">
+                  <rect x="18" y="20" width="90" height="68" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+                  <text x="63" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">ปริซึม</text>
+                  <text x="63" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">ฐาน 5 เหลี่ยม</text>
+                  <text x="120" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#F43F5E">VS</text>
+                  <rect x="132" y="20" width="90" height="68" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+                  <text x="177" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">พีระมิด</text>
+                  <text x="177" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">ฐาน 5 เหลี่ยม</text>
+                </svg>`,
+          options: [
+            'ปริซึมมีหน้าทั้งหมด 6 หน้า ส่วนพีระมิดมี 7 หน้า',
+            'ปริซึมมีหน้าทั้งหมด 7 หน้า ส่วนพีระมิดมี 6 หน้า',
+            'ทั้งสองรูปมีจำนวนขอบเท่ากันคือ 15 เส้น',
+            'ทั้งสองรูปมีหน้าข้างเป็นรูปสามเหลี่ยมเหมือนกัน'
+          ],
+          answer: 1,
+          explain: 'ฐาน $n = 5$: ปริซึมมีหน้าทั้งหมด $n + 2 = 5 + 2 = 7$ หน้า (ฐาน 2 + ข้างสี่เหลี่ยม 5) ส่วนพีระมิดมีหน้าทั้งหมด $n + 1 = 5 + 1 = 6$ หน้า (ฐาน 1 + ข้างสามเหลี่ยม 5)'
+        },
+        {
+          cat: 'โจทย์ปัญหาปริมาตรรูปประกอบ',
+          prompt: 'แท่นวางของรูปตัว L แบ่งเป็น 2 กล่องคือ กล่อง A ขนาด $4 \\times 5 \\times 3$ ซม. และกล่อง B ขนาด $6 \\times 5 \\times 2$ ซม. ปริมาตรรวมเท่ากับกี่ลูกบาศก์เซนติเมตร?',
+          svg: `<svg width="240" height="135" viewBox="0 0 240 135" aria-label="แท่นรูปตัว L แบ่งเป็นกล่อง A และ B">
+                  <rect x="40" y="22" width="60" height="58" fill="#4F46E5" opacity="0.88" stroke="#0F172A" stroke-width="2.5"/>
+                  <text x="70" y="55" text-anchor="middle" fill="#FFF" font-weight="700" font-size="15">A</text>
+                  <rect x="40" y="80" width="150" height="36" fill="#0D9488" opacity="0.88" stroke="#0F172A" stroke-width="2.5"/>
+                  <text x="115" y="103" text-anchor="middle" fill="#FFF" font-weight="700" font-size="15">B</text>
+                  <text x="115" y="130" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">Vรวม = VA + VB</text>
+                </svg>`,
+          options: ['100 ลบ.ซม.', '110 ลบ.ซม.', '120 ลบ.ซม.', '140 ลบ.ซม.'],
+          answer: 2,
+          explain: '$$V_A = 4 \\times 5 \\times 3 = 60\\text{ ลบ.ซม.}$$ $$V_B = 6 \\times 5 \\times 2 = 60\\text{ ลบ.ซม.}$$ ดังนั้นปริมาตรรวม $= 60 + 60 = 120$ ลบ.ซม.'
+        },
+        {
+          cat: 'รูปคลี่ทรงกระบอก',
+          prompt: 'เมื่อคลี่ "ผิวข้าง" ของทรงกระบอกออกมาให้แบนราบ จะได้รูปเรขาคณิตสองมิติชนิดใด?',
+          svg: `<svg width="220" height="120" viewBox="0 0 220 120" aria-label="รูปคลี่ทรงกระบอก">
+                  <rect x="55" y="38" width="110" height="44" fill="#4F46E5" opacity="0.28" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="6,4"/>
+                  <circle cx="110" cy="20" r="17" fill="#0D9488" opacity="0.7" stroke="#0F172A" stroke-width="2"/>
+                  <circle cx="110" cy="100" r="17" fill="#0D9488" opacity="0.7" stroke="#0F172A" stroke-width="2"/>
+                  <text x="110" y="65" text-anchor="middle" fill="currentColor" font-size="16" font-weight="700">?</text>
+                </svg>`,
+          options: ['รูปสี่เหลี่ยมผืนผ้า', 'รูปสามเหลี่ยม', 'รูปวงรี', 'รูปหกเหลี่ยม'],
+          answer: 0,
+          explain: 'ผิวข้างของทรงกระบอกเมื่อคลี่ออกมาจะกลายเป็น <strong>รูปสี่เหลี่ยมผืนผ้า</strong> โดยความยาวเท่ากับเส้นรอบวงของฐานวงกลม ($2\\pi r$) และความกว้างเท่ากับความสูงของทรงกระบอก'
+        }
+      ];
+
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = false;
+      const qResults = [];
+
+      function renderQuizDots() {
+        const dots = document.getElementById('quiz-dots');
+        dots.innerHTML = '';
+        quizData.forEach((_, i) => {
+          const d = document.createElement('span');
+          d.className = 'q-dot';
+          if (i < qResults.length) d.classList.add(qResults[i] ? 'correct' : 'wrong');
+          else if (i === qIdx && qIdx < quizData.length) d.classList.add('current');
+          dots.appendChild(d);
+        });
+      }
+
+      function loadQuestion() {
+        const q = quizData[qIdx];
+        qAnswered = false;
+        document.getElementById('quiz-body').style.display = 'block';
+        document.getElementById('quiz-summary').classList.remove('show');
+        document.getElementById('q-category').textContent = 'ข้อที่ ' + (qIdx + 1) + ' / ' + quizData.length + ' · ' + q.cat;
+        document.getElementById('q-prompt').innerHTML = q.prompt;
+        document.getElementById('q-visual').innerHTML = q.svg;
+        const fb = document.getElementById('q-feedback');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+        document.getElementById('q-next-btn').style.display = 'none';
+
+        const optsEl = document.getElementById('q-options');
+        optsEl.innerHTML = '';
+        const letters = ['ก', 'ข', 'ค', 'ง'];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = '<span class="option-letter">' + letters[i] + '</span><span>' + opt + '</span>';
+          btn.addEventListener('click', () => handleAnswer(i, btn));
+          optsEl.appendChild(btn);
+        });
+
+        renderQuizDots();
+        renderMath(document.getElementById('quiz-body'));
+      }
+
+      function handleAnswer(choiceIdx, clickedBtn) {
+        if (qAnswered) return;
+        qAnswered = true;
+        const q = quizData[qIdx];
+        const ok = choiceIdx === q.answer;
+        qResults.push(ok);
+
+        const allBtns = document.querySelectorAll('#q-options .option-btn');
+        allBtns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add('correct');
+        });
+
+        const fb = document.getElementById('q-feedback');
+        if (ok) {
+          qScore++;
+          state.streak++;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          const bonus = state.streak >= 3 ? 25 : 20;
+          addXP(bonus, state.streak >= 3 ? 'ตอบถูก + โบนัส Streak!' : 'ตอบถูกต้อง!');
+          fb.className = 'feedback-box show ok';
+          fb.innerHTML = '<strong>✅ ยอดเยี่ยม! (+' + bonus + ' XP)</strong><br/>' + q.explain;
+        } else {
+          clickedBtn.classList.add('wrong');
+          state.streak = 0;
+          updateHUD();
+          persist();
+          fb.className = 'feedback-box show bad';
+          fb.innerHTML = '<strong>❌ ยังไม่ตรงนะ ลองดูวิธีคิดกัน:</strong><br/>' + q.explain;
+        }
+
+        renderMath(fb);
+        renderQuizDots();
+        const nextBtn = document.getElementById('q-next-btn');
+        nextBtn.textContent = qIdx + 1 < quizData.length ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน 🏆';
+        nextBtn.style.display = 'inline-flex';
+      }
+
+      document.getElementById('q-next-btn').addEventListener('click', () => {
+        qIdx++;
+        if (qIdx < quizData.length) {
+          loadQuestion();
+        } else {
+          document.getElementById('quiz-body').style.display = 'none';
+          const sum = document.getElementById('quiz-summary');
+          sum.classList.add('show');
+          document.getElementById('summary-score-text').textContent = 'คุณตอบถูก ' + qScore + ' จาก ' + quizData.length + ' ข้อ!';
+          document.getElementById('summary-xp').textContent = '⚡ ' + state.xp + ' XP';
+          document.getElementById('summary-streak').textContent = '🔥 Streak สูงสุด ' + state.bestStreak;
+          document.getElementById('tab-step-3').classList.add('done');
+        }
+      });
+
+      document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+        qIdx = 0;
+        qScore = 0;
+        qResults.length = 0;
+        loadQuestion();
+      });
+
+      /* ============================================================
+         9. Keyboard Shortcuts (Space / R) & Animation Loop
+         ============================================================ */
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.step === 1) {
+            document.getElementById('explore-spin-btn').click();
+          } else if (state.step === 2) {
+            document.getElementById('net-play-btn').click();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            document.getElementById('explore-reset-btn').click();
+          } else if (state.step === 2) {
+            document.getElementById('vol-reset-btn').click();
+            netState.yaw = 0.45; netState.pitch = 0.68;
+            drawNet();
+          }
+        }
+      });
+
+      function resizeAllCanvases() {
+        resizePenCanvas();
+      }
+
+      window.addEventListener('resize', () => {
+        resizeAllCanvases();
+        drawExplore();
+        drawNet();
+        drawVol();
+      });
+
+      let rafId = null;
+      function tick() {
+        if (state.step === 1 && explore.spinning) {
+          explore.yaw += 0.008;
+          drawExplore();
+        }
+        if (state.step === 2) {
+          if (netState.playing && document.getElementById('submode-net').classList.contains('active')) {
+            let nf = netState.fold + netState.dir * 0.011;
+            if (nf >= 1) { nf = 1; netState.dir = -1; }
+            if (nf <= 0) { nf = 0; netState.dir = 1; }
+            setNetFold(nf);
+          }
+          if (document.getElementById('submode-vol').classList.contains('active')) {
+            const target = volState.split ? 1 : 0;
+            if (Math.abs(volState.splitAnim - target) > 0.005) {
+              volState.splitAnim += (target - volState.splitAnim) * 0.14;
+              drawVol();
+            }
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      /* ============================================================
+         10. Initial Boot
+         ============================================================ */
+      applyFontScale();
+      applyTheme(state.theme);
+      updateHUD();
+      buildSubtypeChips();
+      updateExploreInfo();
+      updateNetInfo();
+      setNetFold(0.35);
+      updateVolMath();
+      loadQuestion();
+      resizeAllCanvases();
+      drawExplore();
+      drawNet();
+      drawVol();
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+      window.addEventListener('load', () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

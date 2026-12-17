@@ -23,14 +23,14 @@
   });
 })();
 
-// Only restore known numeric filters. A copied activity link has no return fragment.
+// Only restore known filters. A copied activity link has no return fragment.
 document.addEventListener('DOMContentLoaded',()=>{
   if (!location.hash.startsWith('#library?')) return;
   const from = new URLSearchParams(location.hash.slice('#library?'.length));
   const target = new URL('index.html',location.href);
   for (const key of ['grade','tab','term','course','order']) {
     const value=from.get(key);
-    if (/^[1-6]$/.test(value) && (key==='grade' || +value<=(key==='order'?3:2))) target.searchParams.set(key,value);
+    if (key==='grade' && /^p[1-6]$/.test(value) || /^[1-6]$/.test(value) && (key==='grade' || +value<=(key==='order'?3:2))) target.searchParams.set(key,value);
   }
   document.querySelectorAll('.back-library').forEach(a=>a.href=target.href);
 });

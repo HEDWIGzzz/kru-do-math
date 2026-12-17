@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ป.4 บทที่ 6: เศษส่วน | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-pattern: radial-gradient(#DBE4F3 1px, transparent 1px);
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFE;
+      --surface-muted: #EDF2FA;
+      --text: #162033;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #DCE5F2;
+      --border-strong: #C3D0E6;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+
+      --radius: 1.25rem;
+      --radius-md: 0.9rem;
+      --radius-sm: 0.65rem;
+      --shadow-card: 0 10px 26px rgba(22, 32, 51, 0.06), 0 2px 6px rgba(22, 32, 51, 0.04);
+      --shadow-tactile: 0 4px 0 rgba(22, 32, 51, 0.12);
+      --shadow-indigo: 0 4px 0 #3730A3;
+      --shadow-teal: 0 4px 0 #0F766E;
+      --shadow-amber: 0 4px 0 #B45309;
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0D1321;
+      --bg-pattern: radial-gradient(#1E293B 1px, transparent 1px);
+      --surface: #151E31;
+      --surface-soft: #1B263B;
+      --surface-muted: #22304A;
+      --text: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #27354F;
+      --border-strong: #394D70;
+
+      --indigo-soft: rgba(79, 70, 229, 0.2);
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --coral-soft: rgba(244, 63, 94, 0.2);
+      --emerald-soft: rgba(16, 185, 129, 0.2);
+
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-tactile: 0 4px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-pattern);
+      background-size: 24px 24px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Classroom-First Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.6rem 1rem;
+    }
+    html[data-theme="dark"] .topbar {
+      background: rgba(21, 30, 49, 0.9);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, var(--indigo), #6366F1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 var(--indigo-dark);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* HUD Pills */
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hud-pill.xp {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    html[data-theme="dark"] .hud-pill.xp { color: #FCD34D; }
+    .hud-pill.streak {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    html[data-theme="dark"] .hud-pill.streak { color: #FDA4AF; }
+    .hud-pill.bump {
+      transform: scale(1.14);
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.42rem 0.82rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.1s ease;
+      box-shadow: 0 3px 0 var(--border-strong);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--indigo);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo-dark);
+      box-shadow: var(--shadow-indigo);
+    }
+    .btn-primary:hover {
+      background: #4338CA;
+      border-color: var(--indigo-dark);
+    }
+    .btn-primary:active {
+      box-shadow: 0 1px 0 var(--indigo-dark);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal-dark);
+      box-shadow: var(--shadow-teal);
+    }
+    .btn-teal:hover {
+      background: #0F766E;
+      border-color: var(--teal-dark);
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: #1F2937;
+      border-color: var(--amber-dark);
+      box-shadow: var(--shadow-amber);
+    }
+    .btn-amber:hover {
+      background: #D97706;
+      color: #fff;
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral-dark);
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+    .btn-active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: var(--indigo);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.35);
+    }
+    html[data-theme="dark"] .btn-active { color: #A5B4FC; }
+    .btn-sm {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3.5rem;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #3730A3 58%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -60px;
+      top: -80px;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0.3rem 0 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+      max-width: 650px;
+    }
+    .hero-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      z-index: 1;
+    }
+    .kbd-chip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 0.55rem;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .kbd {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1E1B4B;
+      border-radius: 0.32rem;
+      padding: 0.05rem 0.4rem;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .step-tab {
+      font-family: inherit;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.18s ease;
+      color: var(--text);
+    }
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 0 var(--indigo);
+    }
+    .step-num {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+    .step-tab.active .step-num {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .step-tab.done .step-num {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .step-meta {
+      min-width: 0;
+    }
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .step-tab.active .step-label {
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .step-tab.active .step-label { color: #A5B4FC; }
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    /* Step Panels */
+    .step-panel { display: none; animation: fadeUp 0.25s ease; }
+    .step-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.15rem;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px dashed var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+    .badge-proper {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
+    html[data-theme="dark"] .badge-proper { color: #5EEAD4; }
+    .badge-improper {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    html[data-theme="dark"] .badge-improper { color: #FCD34D; }
+    .badge-whole {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: rgba(79, 70, 229, 0.35);
+    }
+    html[data-theme="dark"] .badge-whole { color: #A5B4FC; }
+    .badge-lowest {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    html[data-theme="dark"] .badge-lowest { color: #6EE7B7; }
+    .badge-coral {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    html[data-theme="dark"] .badge-coral { color: #FDA4AF; }
+
+    /* Sub-tabs */
+    .pill-switch {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 0.28rem;
+      border-radius: 0.8rem;
+      border: 2px solid var(--border);
+      gap: 0.25rem;
+    }
+    .pill-switch button {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.38rem 0.82rem;
+      border-radius: 0.58rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-switch button.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: 0 2px 6px rgba(22, 32, 51, 0.1);
+    }
+    html[data-theme="dark"] .pill-switch button.active { color: #A5B4FC; }
+
+    /* Controls */
+    .control-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .slider-val {
+      font-weight: 800;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 0.1rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.92rem;
+    }
+    html[data-theme="dark"] .slider-val { color: #A5B4FC; }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+    .stepper-num-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .mini-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.55rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--border-strong);
+    }
+    .mini-btn:hover { border-color: var(--indigo); }
+    .mini-btn:active { transform: translateY(1px); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .preset-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.15rem;
+    }
+
+    /* Visual Stage */
+    .visual-stage {
+      background: var(--surface-soft);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      overflow-x: auto;
+    }
+    .math-display-box {
+      background: linear-gradient(135deg, var(--indigo-soft), var(--surface));
+      border: 2px solid rgba(79, 70, 229, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      font-size: 1.18rem;
+    }
+    .math-explain {
+      background: var(--surface-soft);
+      border-left: 5px solid var(--teal);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .math-explain strong { color: var(--text); }
+
+    /* Equivalent Bars */
+    .eq-bar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .eq-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .eq-bar-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .eq-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+    }
+    .eq-chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.7rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .eq-chip.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .eq-chip.active { color: #A5B4FC; }
+    .eq-chip.is-lowest {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+    html[data-theme="dark"] .eq-chip.is-lowest { color: #6EE7B7; }
+
+    /* SVG Bar transition */
+    .frac-cut-line {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .frac-fill-seg {
+      transition: fill 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Step 2 Solver */
+    .solver-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .select-field, .num-field {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .solver-frac-inputs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .solver-steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .solver-step-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: all 0.25s ease;
+    }
+    .solver-step-card.revealed {
+      border-color: var(--indigo);
+      background: var(--surface);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    }
+    .solver-step-card.hidden-step {
+      opacity: 0.42;
+      filter: blur(0px);
+      background: var(--surface-muted);
+    }
+    .solver-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .step-pill { color: #A5B4FC; }
+    .solver-step-card.final-step.revealed {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .solver-step-card.final-step.revealed .step-pill {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    /* Step 3 Quest Quiz */
+    .quest-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .quest-dot {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      transition: all 0.25s ease;
+    }
+    .quest-dot.current {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+    }
+    .quest-dot.correct {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+    }
+    .quest-dot.wrong {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+    }
+    .question-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .q-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    html[data-theme="dark"] .q-category { color: #5EEAD4; }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      line-height: 1.6;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .opt-btn {
+      font-family: inherit;
+      background: var(--surface);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 4px 0 var(--border-strong);
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateY(-1px);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--border-strong);
+    }
+    .opt-letter {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.55rem;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      box-shadow: 0 4px 0 var(--emerald-dark);
+      color: var(--emerald-dark);
+    }
+    html[data-theme="dark"] .opt-btn.selected-correct { color: #6EE7B7; }
+    .opt-btn.selected-correct .opt-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .opt-btn.selected-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      box-shadow: 0 4px 0 var(--coral-dark);
+      color: var(--coral-dark);
+    }
+    html[data-theme="dark"] .opt-btn.selected-wrong { color: #FDA4AF; }
+    .opt-btn.selected-wrong .opt-letter {
+      background: var(--coral);
+      color: #fff;
+    }
+    .opt-btn.reveal-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border: 2px solid transparent;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.2s ease;
+    }
+    .feedback-box.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+    .feedback-box.no {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+    .quest-summary {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+    .summary-trophy {
+      font-size: 3.2rem;
+      margin-bottom: 0.35rem;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      max-width: 540px;
+      margin: 1.1rem auto 1.35rem;
+    }
+    .stat-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.6rem;
+    }
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+    html[data-theme="dark"] .stat-val { color: #A5B4FC; }
+    .stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Footer Nav inside steps */
+    .step-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    /* Pen Drawing Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .pen-palette {
+      position: fixed;
+      bottom: 1.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pen-palette.open {
+      display: flex;
+    }
+    .swatch {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 2px var(--border-strong);
+      cursor: pointer;
+    }
+    .swatch.active {
+      box-shadow: 0 0 0 3px var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 1.1rem; }
+      .summary-stats { grid-template-columns: 1fr; }
+      .toolbar-actions .btn-text-hide { display: none; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p4">‹ กลับคลังสื่อ</a>
+    <span>ป.4 · บท 6</span>
+    <a href="missions.html?activity=406">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <span class="brand-badge">🧭 KRU DO MATH</span>
+      </div>
+
+      <div class="hud-pills" aria-label="คะแนนและสถิติ">
+        <span class="hud-pill xp" id="xpPill" title="ค่าประสบการณ์สะสม">⚡ <span id="xpVal">0</span> XP</span>
+        <span class="hud-pill streak" id="streakPill" title="ตอบถูกต่อเนื่อง">🔥 <span id="streakVal">0</span></span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-sm" id="fontBtn" title="ขยายขนาดตัวอักษร">A+ <span id="fontScaleLabel">100%</span></button>
+        <button type="button" class="btn btn-sm" id="themeBtn" title="สลับโหมดสว่าง/มืด">🌙 <span class="btn-text-hide">โหมดมืด</span></button>
+        <button type="button" class="btn btn-sm" id="penBtn" title="เปิด/ปิดปากกาวาดบนหน้าจอ">✏️ <span class="btn-text-hide">ปากกา</span></button>
+        <button type="button" class="btn btn-sm" id="soundBtn" title="เปิด/ปิดเสียงเอฟเฟกต์">🔊</button>
+        <button type="button" class="btn btn-sm" id="fsBtn" title="แสดงเต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">🚀 Explorer Quest Edition • ป.4 เล่ม 2 (สสวท. พ.ศ. 2560)</div>
+        <h1>บทที่ 6: เศษส่วน</h1>
+        <p>สำรวจเศษส่วนแท้ เศษเกิน จำนวนคละ เศษส่วนอย่างต่ำ และการบวก-ลบ-เปรียบเทียบเศษส่วนที่ตัวส่วนหนึ่งเป็นพหุคูณของอีกตัว</p>
+      </div>
+      <div class="hero-shortcuts">
+        <span class="kbd-chip"><span class="kbd">Space</span> ขั้นถัดไป</span>
+        <span class="kbd-chip"><span class="kbd">R</span> รีเซ็ตขั้นนี้</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Teaching Flow Stepper -->
+    <nav class="stepper" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span class="step-meta">
+          <div class="step-label">ขั้นที่ 1 • สำรวจแนวคิด</div>
+          <div class="step-title">ห้องทดลองเศษส่วน &amp; เศษส่วนอย่างต่ำ</div>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span class="step-meta">
+          <div class="step-label">ขั้นที่ 2 • ฝึกทีละขั้น</div>
+          <div class="step-title">เปรียบเทียบ &amp; บวก-ลบ (ตัวส่วนพหุคูณ)</div>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span class="step-meta">
+          <div class="step-label">ขั้นที่ 3 • พิชิตด่าน</div>
+          <div class="step-title">ภารกิจท้าทาย 5 ข้อ</div>
+        </span>
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1 ==================== -->
+    <section class="step-panel active" id="step1">
+      <!-- 1A: Improper <-> Mixed Converter -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🧪 1.1 ตัวแปลง เศษเกิน ↔ จำนวนคละ (พร้อมจำแนกชนิดเศษส่วน)</h2>
+            <p class="card-subtitle">ปรับตัวเศษและตัวส่วนเพื่อดูภาพแถบหรือวงกลม พร้อมขั้นตอนการหารแปลงรูป</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <div class="pill-switch" role="group" aria-label="โหมดการแปลง">
+              <button type="button" id="modeImproperBtn" class="active">เศษเกิน → จำนวนคละ</button>
+              <button type="button" id="modeMixedBtn">จำนวนคละ → เศษเกิน</button>
+            </div>
+            <div class="pill-switch" role="group" aria-label="รูปแบบภาพ">
+              <button type="button" id="shapeStripBtn" class="active">▬ แถบ</button>
+              <button type="button" id="shapeCircleBtn">◔ วงกลม</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="visual-stage" id="convVisual" aria-label="ภาพแสดงเศษส่วน"></div>
+            <div class="preset-row">
+              <span class="preset-label">ตัวอย่างด่วน:</span>
+              <button type="button" class="btn btn-sm" data-preset="3/4">3/4 (แท้)</button>
+              <button type="button" class="btn btn-sm" data-preset="7/4">7/4 (เกิน)</button>
+              <button type="button" class="btn btn-sm" data-preset="11/3">11/3 (เกิน)</button>
+              <button type="button" class="btn btn-sm" data-preset="8/4">8/4 (จำนวนนับ)</button>
+              <button type="button" class="btn btn-sm" data-preset="13/5">13/5 (เกิน)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-box" id="improperControls">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>ตัวเศษ ($a$)</span>
+                  <div class="stepper-num-row">
+                    <button type="button" class="mini-btn" id="numDec">−</button>
+                    <span class="slider-val" id="numVal">7</span>
+                    <button type="button" class="mini-btn" id="numInc">+</button>
+                  </div>
+                </div>
+                <input type="range" id="numSlider" min="1" max="24" value="7">
+              </div>
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>ตัวส่วน ($b$)</span>
+                  <div class="stepper-num-row">
+                    <button type="button" class="mini-btn" id="denDec">−</button>
+                    <span class="slider-val" id="denVal">4</span>
+                    <button type="button" class="mini-btn" id="denInc">+</button>
+                  </div>
+                </div>
+                <input type="range" id="denSlider" min="2" max="8" value="4">
+              </div>
+            </div>
+
+            <div class="control-box" id="mixedControls" style="display:none;">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>จำนวนนับ ($q$)</span>
+                  <div class="stepper-num-row">
+                    <button type="button" class="mini-btn" id="wholeDec">−</button>
+                    <span class="slider-val" id="wholeVal">1</span>
+                    <button type="button" class="mini-btn" id="wholeInc">+</button>
+                  </div>
+                </div>
+                <input type="range" id="wholeSlider" min="0" max="4" value="1">
+              </div>
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>ตัวเศษส่วนที่เหลือ ($r$)</span>
+                  <div class="stepper-num-row">
+                    <button type="button" class="mini-btn" id="remDec">−</button>
+                    <span class="slider-val" id="remVal">3</span>
+                    <button type="button" class="mini-btn" id="remInc">+</button>
+                  </div>
+                </div>
+                <input type="range" id="remSlider" min="0" max="3" value="3">
+              </div>
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>ตัวส่วน ($b$)</span>
+                  <div class="stepper-num-row">
+                    <button type="button" class="mini-btn" id="mdenDec">−</button>
+                    <span class="slider-val" id="mdenVal">4</span>
+                    <button type="button" class="mini-btn" id="mdenInc">+</button>
+                  </div>
+                </div>
+                <input type="range" id="mdenSlider" min="2" max="8" value="4">
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;" id="convBadges"></div>
+            <div class="math-display-box" id="convMath"></div>
+            <div class="math-explain" id="convExplain" style="margin-top:0.75rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Equivalent Fraction Multiplier / Simplifier -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">✂️ 1.2 เครื่องขยาย &amp; ทอนเศษส่วนที่เท่ากัน (เศษส่วนอย่างต่ำ)</h2>
+            <p class="card-subtitle">สังเกตการแบ่งซอยแถบสีเมื่อคูณทั้งตัวเศษและตัวส่วนด้วยจำนวนนับเดียวกัน</p>
+          </div>
+          <button type="button" class="btn btn-teal btn-sm" id="simplifyBtn">✨ ทอนเป็นเศษส่วนอย่างต่ำ</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="visual-stage" id="eqVisual" aria-label="ภาพแถบเศษส่วนที่เท่ากัน"></div>
+            <div class="eq-chain" id="eqChain" style="margin-top:0.75rem;"></div>
+          </div>
+
+          <div>
+            <div class="control-box">
+              <div class="preset-row" style="margin-top:0; margin-bottom:0.75rem;">
+                <span class="preset-label">เลือกเศษส่วนตั้งต้น:</span>
+                <button type="button" class="btn btn-sm eq-base-btn btn-active" data-eq="1/2">1/2</button>
+                <button type="button" class="btn btn-sm eq-base-btn" data-eq="2/3">2/3</button>
+                <button type="button" class="btn btn-sm eq-base-btn" data-eq="3/4">3/4</button>
+                <button type="button" class="btn btn-sm eq-base-btn" data-eq="2/5">2/5</button>
+                <button type="button" class="btn btn-sm eq-base-btn" data-eq="4/6">4/6</button>
+                <button type="button" class="btn btn-sm eq-base-btn" data-eq="6/8">6/8</button>
+              </div>
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>ตัวคูณแบ่งซอย ($k$)</span>
+                  <span class="slider-val" id="multVal">× 2</span>
+                </div>
+                <input type="range" id="multSlider" min="1" max="5" value="2">
+              </div>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.5rem;">
+                <button type="button" class="btn btn-sm mult-quick" data-k="1">×1</button>
+                <button type="button" class="btn btn-sm mult-quick btn-active" data-k="2">×2</button>
+                <button type="button" class="btn btn-sm mult-quick" data-k="3">×3</button>
+                <button type="button" class="btn btn-sm mult-quick" data-k="4">×4</button>
+                <button type="button" class="btn btn-sm mult-quick" data-k="5">×5</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;" id="eqBadges"></div>
+            <div class="math-display-box" id="eqMath"></div>
+            <div class="math-explain" id="eqExplain" style="margin-top:0.75rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <span style="color:var(--text-muted); font-size:0.88rem;">💡 กด <strong>Space</strong> เพื่อไปต่อขั้นที่ 2</span>
+        <button type="button" class="btn btn-primary" id="goStep2Btn">ไปขั้นที่ 2: เปรียบเทียบ &amp; บวก-ลบ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2 ==================== -->
+    <section class="step-panel" id="step2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🧩 2. เปรียบเทียบและบวก-ลบเศษส่วนที่ตัวส่วนหนึ่งเป็นพหุคูณของอีกตัว</h2>
+            <p class="card-subtitle">ขยายตัวส่วนที่น้อยกว่าให้เท่ากับตัวส่วนที่มากกว่า แล้วจึงเปรียบเทียบหรือคำนวณทีละขั้น</p>
+          </div>
+          <div class="pill-switch" role="group" aria-label="โหมดคำนวณ">
+            <button type="button" id="opAddBtn" class="active">บวก (+)</button>
+            <button type="button" id="opSubBtn">ลบ (−)</button>
+            <button type="button" id="opCmpBtn">เปรียบเทียบ</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="preset-row" style="margin-top:0; margin-bottom:0.85rem;">
+            <span class="preset-label">โจทย์แนะนำ ป.4:</span>
+            <button type="button" class="btn btn-sm solver-preset" data-op="add" data-a="1" data-b="2" data-c="1" data-d="4">1/2 + 1/4</button>
+            <button type="button" class="btn btn-sm solver-preset" data-op="sub" data-a="5" data-b="6" data-c="1" data-d="3">5/6 − 1/3</button>
+            <button type="button" class="btn btn-sm solver-preset" data-op="add" data-a="2" data-b="3" data-c="1" data-d="6">2/3 + 1/6</button>
+            <button type="button" class="btn btn-sm solver-preset" data-op="sub" data-a="7" data-b="8" data-c="1" data-d="4">7/8 − 1/4</button>
+            <button type="button" class="btn btn-sm solver-preset" data-op="cmp" data-a="2" data-b="3" data-c="5" data-d="6">เทียบ 2/3 กับ 5/6</button>
+            <button type="button" class="btn btn-sm solver-preset" data-op="add" data-a="2" data-b="5" data-c="3" data-d="10">2/5 + 3/10</button>
+          </div>
+
+          <div class="solver-controls">
+            <div class="input-group">
+              <label>เศษส่วนที่ 1 (ตัวเศษ / ตัวส่วน)</label>
+              <div class="solver-frac-inputs">
+                <input type="number" class="num-field" id="sNum1" min="1" max="12" value="1">
+                <span style="font-weight:800; font-size:1.2rem;">/</span>
+                <select class="select-field" id="sDen1">
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>เศษส่วนที่ 2 (ตัวเศษ / ตัวส่วน)</label>
+              <div class="solver-frac-inputs">
+                <input type="number" class="num-field" id="sNum2" min="1" max="12" value="1">
+                <span style="font-weight:800; font-size:1.2rem;">/</span>
+                <select class="select-field" id="sDen2">
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4" selected>4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <button type="button" class="btn btn-primary" id="solverNextBtn">เปิดขั้นถัดไป (Space)</button>
+              <button type="button" class="btn btn-teal" id="solverAllBtn">เฉลยทุกขั้น</button>
+              <button type="button" class="btn" id="solverResetBtn">รีเซ็ต (R)</button>
+            </div>
+          </div>
+          <div id="solverNotice" style="margin-top:0.6rem; font-size:0.86rem; font-weight:600; color:var(--coral-dark); display:none;"></div>
+        </div>
+
+        <div class="solver-steps-timeline" id="solverTimeline"></div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" id="backStep1Btn">&larr; กลับขั้นที่ 1</button>
+        <button type="button" class="btn btn-amber" id="goStep3Btn">ไปขั้นที่ 3: เริ่มภารกิจ 5 ข้อ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3 ==================== -->
+    <section class="step-panel" id="step3">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🏆 3. ภารกิจสำรวจเศษส่วน 5 ข้อ (Explorer Quest)</h2>
+            <p class="card-subtitle">ตอบถูกได้ +20 XP และสะสม Streak เพื่อรับโบนัส (+5 XP ต่อการตอบถูกต่อเนื่อง)</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="restartQuestBtn">↻ เริ่มภารกิจใหม่</button>
+        </div>
+
+        <div class="quest-progress" id="questProgress"></div>
+        <div id="questArea"></div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button type="button" class="btn" id="backStep2Btn">&larr; กลับขั้นที่ 2</button>
+        <span style="color:var(--text-muted); font-size:0.88rem;">ป.4 เล่ม 2 บทที่ 6: เศษส่วน • KRU DO MATH</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-safe Pen Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-palette" id="penPalette" aria-label="ชุดเครื่องมือปากกา">
+    <button type="button" class="swatch active" data-color="#4F46E5" style="background:#4F46E5" title="สีน้ำเงิน"></button>
+    <button type="button" class="swatch" data-color="#F43F5E" style="background:#F43F5E" title="สีแดง"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="สีเหลืองส้ม"></button>
+    <button type="button" class="swatch" data-color="#10B981" style="background:#10B981" title="สีเขียว"></button>
+    <button type="button" class="btn btn-sm" id="penClearBtn">ล้างเส้น</button>
+    <button type="button" class="btn btn-sm btn-coral" id="penCloseBtn">ปิดปากกา</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ---------- Safe Storage & Helpers ----------
+    const STORAGE_KEY = 'krudomath_p4_06_fractions_v1';
+    function safeLoad() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function safeSave(obj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (e) {
+        // ignore storage errors in restricted environments
+      }
+    }
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+    function lcm(a, b) {
+      return Math.abs(a * b) / gcd(a, b);
+    }
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+    function katexHTML(tex, displayMode = false) {
+      if (typeof katex !== 'undefined' && katex.renderToString) {
+        try {
+          return katex.renderToString(tex, { displayMode, throwOnError: false });
+        } catch (e) {}
+      }
+      return '<span>' + tex + '</span>';
+    }
+    function fmtFracTex(n, d) {
+      return `\\frac{${n}}{${d}}`;
+    }
+    function fmtMixedTex(n, d) {
+      if (n === 0) return '0';
+      const q = Math.floor(n / d);
+      const r = n % d;
+      if (r === 0) return `${q}`;
+      if (q === 0) return `\\frac{${r}}{${d}}`;
+      return `${q}\\frac{${r}}{${d}}`;
+    }
+
+    // ---------- Synthesized Sound Effects ----------
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now); osc.stop(now + 0.44);
+        } else if (type === 'no') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.12);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // ---------- Global State ----------
+    const saved = safeLoad();
+    const state = {
+      step: 1,
+      xp: typeof saved.xp === 'number' ? saved.xp : 0,
+      streak: typeof saved.streak === 'number' ? saved.streak : 0,
+      maxStreak: typeof saved.maxStreak === 'number' ? saved.maxStreak : 0,
+      theme: saved.theme === 'dark' ? 'dark' : 'light',
+      fontIdx: 0,
+      sound: true,
+      simplifyRewarded: false,
+      // Step 1A
+      convMode: 'improper', // 'improper' | 'mixed'
+      convShape: 'strip',   // 'strip' | 'circle'
+      num: 7,
+      den: 4,
+      // Step 1B
+      eqBaseNum: 1,
+      eqBaseDen: 2,
+      eqMult: 2,
+      // Step 2
+      sOp: 'add', // 'add' | 'sub' | 'cmp'
+      sNum1: 1,
+      sDen1: 2,
+      sNum2: 1,
+      sDen2: 4,
+      sRevealed: 1,
+      // Step 3
+      qIdx: 0,
+      qAnswers: [], // array of {selected, isCorrect}
+      qShowHint: false,
+      qEarnedXP: 0,
+      qFinished: false
+    };
+
+    const FONT_SCALES = [
+      { scale: 1, label: '100%' },
+      { scale: 1.12, label: '112%' },
+      { scale: 1.24, label: '124%' }
+    ];
+
+    function persist() {
+      safeSave({
+        xp: state.xp,
+        streak: state.streak,
+        maxStreak: state.maxStreak,
+        theme: state.theme
+      });
+    }
+
+    function updateHUD(bumpXP = false, bumpStreak = false) {
+      document.getElementById('xpVal').textContent = state.xp;
+      document.getElementById('streakVal').textContent = state.streak;
+      if (bumpXP) {
+        const pill = document.getElementById('xpPill');
+        pill.classList.remove('bump');
+        void pill.offsetWidth;
+        pill.classList.add('bump');
+        setTimeout(() => pill.classList.remove('bump'), 250);
+      }
+      if (bumpStreak) {
+        const pill = document.getElementById('streakPill');
+        pill.classList.remove('bump');
+        void pill.offsetWidth;
+        pill.classList.add('bump');
+        setTimeout(() => pill.classList.remove('bump'), 250);
+      }
+    }
+
+    function addXP(amount, reason) {
+      state.xp += amount;
+      persist();
+      updateHUD(true, false);
+      if (reason) showToast(`+${amount} XP • ${reason}`);
+    }
+
+    // ---------- Theme, Font, Fullscreen ----------
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('themeBtn');
+      btn.innerHTML = t === 'dark'
+        ? '☀️ <span class="btn-text-hide">โหมดสว่าง</span>'
+        : '🌙 <span class="btn-text-hide">โหมดมืด</span>';
+      persist();
+      renderAll();
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('fontBtn').addEventListener('click', () => {
+      state.fontIdx = (state.fontIdx + 1) % FONT_SCALES.length;
+      const cfg = FONT_SCALES[state.fontIdx];
+      document.documentElement.style.setProperty('--font-scale', cfg.scale);
+      document.getElementById('fontScaleLabel').textContent = cfg.label;
+      showToast(`ขนาดตัวอักษร ${cfg.label}`);
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', () => {
+      state.sound = !state.sound;
+      document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+      showToast(state.sound ? 'เปิดเสียงเอฟเฟกต์' : 'ปิดเสียงเอฟเฟกต์');
+    });
+
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      } catch (e) {}
+    });
+
+    // ---------- Pen Overlay (Touch-safe) ----------
+    const penCanvas = document.getElementById('penCanvas');
+    const penCtx = penCanvas.getContext('2d');
+    let penActive = false;
+    let penDrawing = false;
+    let penColor = '#4F46E5';
+
+    function resizePenCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      penCanvas.width = Math.floor(window.innerWidth * dpr);
+      penCanvas.height = Math.floor(window.innerHeight * dpr);
+      penCanvas.style.width = window.innerWidth + 'px';
+      penCanvas.style.height = window.innerHeight + 'px';
+      penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      penCtx.lineCap = 'round';
+      penCtx.lineJoin = 'round';
+    }
+    window.addEventListener('resize', resizePenCanvas);
+    resizePenCanvas();
+
+    function setPenOpen(open) {
+      penActive = open;
+      penCanvas.classList.toggle('active', open);
+      document.getElementById('penPalette').classList.toggle('open', open);
+      document.getElementById('penBtn').classList.toggle('btn-active', open);
+    }
+
+    document.getElementById('penBtn').addEventListener('click', () => setPenOpen(!penActive));
+    document.getElementById('penCloseBtn').addEventListener('click', () => setPenOpen(false));
+    document.getElementById('penClearBtn').addEventListener('click', () => {
+      penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      showToast('ล้างเส้นปากกาแล้ว');
+    });
+
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        penColor = sw.dataset.color;
+      });
+    });
+
+    function getPenPos(e) {
+      return { x: e.clientX, y: e.clientY };
+    }
+    penCanvas.addEventListener('pointerdown', e => {
+      if (!penActive) return;
+      penDrawing = true;
+      penCanvas.setPointerCapture?.(e.pointerId);
+      const p = getPenPos(e);
+      penCtx.beginPath();
+      penCtx.moveTo(p.x, p.y);
+      penCtx.strokeStyle = penColor;
+      penCtx.lineWidth = e.pointerType === 'pen' ? 3.5 : 4.5;
+    });
+    penCanvas.addEventListener('pointermove', e => {
+      if (!penDrawing || !penActive) return;
+      const p = getPenPos(e);
+      penCtx.lineTo(p.x, p.y);
+      penCtx.stroke();
+    });
+    function stopPenDraw() { penDrawing = false; }
+    penCanvas.addEventListener('pointerup', stopPenDraw);
+    penCanvas.addEventListener('pointercancel', stopPenDraw);
+
+    // ---------- Step Switching ----------
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll('.step-tab').forEach(btn => {
+        const s = Number(btn.dataset.step);
+        btn.classList.toggle('active', s === stepNum);
+      });
+      document.querySelectorAll('.step-panel').forEach((panel, i) => {
+        panel.classList.toggle('active', i + 1 === stepNum);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    document.querySelectorAll('.step-tab').forEach(btn => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+    });
+    document.getElementById('goStep2Btn').addEventListener('click', () => goToStep(2));
+    document.getElementById('goStep3Btn').addEventListener('click', () => goToStep(3));
+    document.getElementById('backStep1Btn').addEventListener('click', () => goToStep(1));
+    document.getElementById('backStep2Btn').addEventListener('click', () => goToStep(2));
+
+    // Keyboard shortcuts: Space / R
+    document.addEventListener('keydown', e => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.step === 1) {
+          goToStep(2);
+        } else if (state.step === 2) {
+          if (state.sRevealed < 4) {
+            state.sRevealed++;
+            playTone('click');
+            renderSolver();
+          } else {
+            goToStep(3);
+          }
+        } else if (state.step === 3 && !state.qFinished) {
+          if (state.qAnswers[state.qIdx]) {
+            advanceQuest();
+          }
+        }
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        if (state.step === 1) {
+          state.num = 7; state.den = 4; state.convMode = 'improper';
+          state.eqBaseNum = 1; state.eqBaseDen = 2; state.eqMult = 2;
+          syncStep1Inputs();
+          renderStep1();
+          showToast('รีเซ็ตห้องทดลองขั้นที่ 1');
+        } else if (state.step === 2) {
+          state.sRevealed = 1;
+          renderSolver();
+          showToast('รีเซ็ตขั้นตอนวิธีทำ');
+        } else if (state.step === 3) {
+          restartQuest();
+          showToast('เริ่มภารกิจ 5 ข้อใหม่');
+        }
+      }
+    });
+
+    // ---------- SVG Drawing Helpers ----------
+    function paletteColors() {
+      const dark = state.theme === 'dark';
+      return {
+        empty: dark ? '#1E293B' : '#E9EFF9',
+        stroke: dark ? '#475569' : '#94A3B8',
+        indigo: '#4F46E5',
+        teal: '#0D9488',
+        amber: '#F59E0B',
+        coral: '#F43F5E',
+        emerald: '#10B981',
+        text: dark ? '#F1F5F9' : '#162033'
+      };
+    }
+
+    function drawStripUnitsSVG(totalNum, den, fillColor) {
+      const c = paletteColors();
+      const wholeCount = Math.max(1, Math.ceil(totalNum / den));
+      const unitW = wholeCount >= 4 ? 116 : wholeCount === 3 ? 142 : 178;
+      const unitH = 44;
+      const gap = 14;
+      const pad = 8;
+      const svgW = wholeCount * unitW + (wholeCount - 1) * gap + pad * 2;
+      const svgH = unitH + 26;
+      let parts = '';
+      for (let u = 0; u < wholeCount; u++) {
+        const ox = pad + u * (unitW + gap);
+        const segW = unitW / den;
+        let fullFilled = 0;
+        for (let i = 0; i < den; i++) {
+          const idx = u * den + i;
+          const filled = idx < totalNum;
+          if (filled) fullFilled++;
+          parts += `<rect x="${ox + i * segW}" y="6" width="${segW}" height="${unitH}" fill="${filled ? fillColor : c.empty}" stroke="${c.stroke}" stroke-width="1.6"/>`;
+        }
+        parts += `<rect x="${ox}" y="6" width="${unitW}" height="${unitH}" rx="4" fill="none" stroke="${fullFilled === den ? c.emerald : c.text}" stroke-width="2.2"/>`;
+        const lbl = fullFilled === den ? `1 เต็ม (${den}/${den})` : `${fullFilled}/${den}`;
+        parts += `<text x="${ox + unitW / 2}" y="${unitH + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.text}">${lbl}</text>`;
+      }
+      return `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-width:${Math.min(svgW * 1.15, 620)}px; height:auto;">${parts}</svg>`;
+    }
+
+    function drawCircleUnitsSVG(totalNum, den, fillColor) {
+      const c = paletteColors();
+      const wholeCount = Math.max(1, Math.ceil(totalNum / den));
+      const r = wholeCount >= 4 ? 38 : wholeCount === 3 ? 44 : 50;
+      const gap = 18;
+      const cell = r * 2 + gap;
+      const svgW = wholeCount * cell + 8;
+      const svgH = r * 2 + 34;
+      let parts = '';
+      for (let u = 0; u < wholeCount; u++) {
+        const cx = 4 + u * cell + cell / 2;
+        const cy = r + 8;
+        let fullFilled = 0;
+        for (let i = 0; i < den; i++) {
+          const idx = u * den + i;
+          const filled = idx < totalNum;
+          if (filled) fullFilled++;
+          const a0 = (i / den) * Math.PI * 2 - Math.PI / 2;
+          const a1 = ((i + 1) / den) * Math.PI * 2 - Math.PI / 2;
+          const x0 = cx + r * Math.cos(a0);
+          const y0 = cy + r * Math.sin(a0);
+          const x1 = cx + r * Math.cos(a1);
+          const y1 = cy + r * Math.sin(a1);
+          const large = (a1 - a0) > Math.PI ? 1 : 0;
+          parts += `<path d="M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${filled ? fillColor : c.empty}" stroke="${c.stroke}" stroke-width="1.5"/>`;
+        }
+        parts += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${fullFilled === den ? c.emerald : c.text}" stroke-width="2.2"/>`;
+        const lbl = fullFilled === den ? `1 เต็ม` : `${fullFilled}/${den}`;
+        parts += `<text x="${cx}" y="${cy + r + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.text}">${lbl}</text>`;
+      }
+      return `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-width:${Math.min(svgW * 1.15, 620)}px; height:auto;">${parts}</svg>`;
+    }
+
+    function drawSplitBarSVG(num, den, splitFactor, fillColor) {
+      const c = paletteColors();
+      const w = 420;
+      const h = 48;
+      const pad = 6;
+      const totalCols = den * splitFactor;
+      const filledCols = num * splitFactor;
+      const segW = w / totalCols;
+      const baseSegW = w / den;
+      let parts = '';
+      // Base fill
+      parts += `<rect x="${pad}" y="4" width="${w}" height="${h}" rx="6" fill="${c.empty}"/>`;
+      const fillWidth = Math.min(w, filledCols * segW);
+      parts += `<rect x="${pad}" y="4" width="${fillWidth}" height="${h}" rx="6" fill="${fillColor}"/>`;
+      // Sub-split lines (dashed)
+      if (splitFactor > 1) {
+        for (let i = 1; i < totalCols; i++) {
+          if (i % splitFactor === 0) continue;
+          const x = pad + i * segW;
+          parts += `<line class="frac-cut-line" x1="${x.toFixed(2)}" y1="4" x2="${x.toFixed(2)}" y2="${4 + h}" stroke="${c.text}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.72"/>`;
+        }
+      }
+      // Major base lines
+      for (let i = 1; i < den; i++) {
+        const x = pad + i * baseSegW;
+        parts += `<line x1="${x.toFixed(2)}" y1="4" x2="${x.toFixed(2)}" y2="${4 + h}" stroke="${c.text}" stroke-width="2.4"/>`;
+      }
+      parts += `<rect x="${pad}" y="4" width="${w}" height="${h}" rx="6" fill="none" stroke="${c.text}" stroke-width="2.4"/>`;
+      return `<svg viewBox="0 0 ${w + pad * 2} ${h + 10}" width="100%" style="max-width:460px; height:auto;">${parts}</svg>`;
+    }
+
+    function drawCompareOrResultBarSVG(num, den, fillColor, secondFillCount = 0, secondColor = '#0D9488', subtractedCount = 0) {
+      const c = paletteColors();
+      const maxUnits = Math.max(1, Math.ceil((num + secondFillCount) / den));
+      const unitW = maxUnits >= 2 ? 200 : 380;
+      const gap = 14;
+      const pad = 6;
+      const h = 40;
+      const totalW = maxUnits * unitW + (maxUnits - 1) * gap + pad * 2;
+      let parts = '';
+      for (let u = 0; u < maxUnits; u++) {
+        const ox = pad + u * (unitW + gap);
+        const segW = unitW / den;
+        for (let i = 0; i < den; i++) {
+          const idx = u * den + i;
+          let color = c.empty;
+          let opacity = 1;
+          if (subtractedCount > 0) {
+            if (idx < num - subtractedCount) color = fillColor;
+            else if (idx < num) { color = c.coral; opacity = 0.42; }
+          } else {
+            if (idx < num) color = fillColor;
+            else if (idx < num + secondFillCount) color = secondColor;
+          }
+          parts += `<rect x="${ox + i * segW}" y="4" width="${segW}" height="${h}" fill="${color}" fill-opacity="${opacity}" stroke="${c.stroke}" stroke-width="1.3"/>`;
+          if (subtractedCount > 0 && idx >= num - subtractedCount && idx < num) {
+            parts += `<line x1="${ox + i * segW + 3}" y1="8" x2="${ox + (i + 1) * segW - 3}" y2="${h}" stroke="${c.coral}" stroke-width="2.2"/>`;
+          }
+        }
+        parts += `<rect x="${ox}" y="4" width="${unitW}" height="${h}" rx="4" fill="none" stroke="${c.text}" stroke-width="2"/>`;
+      }
+      return `<svg viewBox="0 0 ${totalW} ${h + 10}" width="100%" style="max-width:${Math.min(totalW * 1.15, 480)}px; height:auto;">${parts}</svg>`;
+    }
+
+    // ---------- STEP 1A: Improper <-> Mixed ----------
+    function syncStep1Inputs() {
+      const q = Math.floor(state.num / state.den);
+      const r = state.num % state.den;
+      document.getElementById('numSlider').value = state.num;
+      document.getElementById('numVal').textContent = state.num;
+      document.getElementById('denSlider').value = state.den;
+      document.getElementById('denVal').textContent = state.den;
+
+      document.getElementById('wholeSlider').value = Math.min(4, q);
+      document.getElementById('wholeVal').textContent = q;
+      const remSlider = document.getElementById('remSlider');
+      remSlider.max = state.den - 1;
+      remSlider.value = r;
+      document.getElementById('remVal').textContent = r;
+      document.getElementById('mdenSlider').value = state.den;
+      document.getElementById('mdenVal').textContent = state.den;
+
+      document.getElementById('improperControls').style.display = state.convMode === 'improper' ? 'block' : 'none';
+      document.getElementById('mixedControls').style.display = state.convMode === 'mixed' ? 'block' : 'none';
+      document.getElementById('modeImproperBtn').classList.toggle('active', state.convMode === 'improper');
+      document.getElementById('modeMixedBtn').classList.toggle('active', state.convMode === 'mixed');
+      document.getElementById('shapeStripBtn').classList.toggle('active', state.convShape === 'strip');
+      document.getElementById('shapeCircleBtn').classList.toggle('active', state.convShape === 'circle');
+    }
+
+    function renderConv() {
+      const n = state.num;
+      const d = state.den;
+      const q = Math.floor(n / d);
+      const r = n % d;
+      const g = gcd(n, d);
+      const fillColor = n < d ? '#0D9488' : (r === 0 ? '#4F46E5' : '#F59E0B');
+
+      const vis = state.convShape === 'strip'
+        ? drawStripUnitsSVG(n, d, fillColor)
+        : drawCircleUnitsSVG(n, d, fillColor);
+      document.getElementById('convVisual').innerHTML = vis;
+
+      let badges = '';
+      if (n < d) {
+        badges += `<span class="badge badge-proper">✓ เศษส่วนแท้ (ตัวเศษ &lt; ตัวส่วน)</span>`;
+      } else if (r === 0) {
+        badges += `<span class="badge badge-improper">เศษเกิน</span><span class="badge badge-whole">เท่ากับจำนวนนับ ${q}</span>`;
+      } else {
+        badges += `<span class="badge badge-improper">เศษเกิน (ตัวเศษ &ge; ตัวส่วน)</span><span class="badge badge-whole">เขียนเป็นจำนวนคละได้</span>`;
+      }
+      if (g === 1) {
+        badges += `<span class="badge badge-lowest">✓ เป็นเศษส่วนอย่างต่ำ</span>`;
+      } else {
+        badges += `<span class="badge badge-coral">ยังทอนได้อีก (หารด้วย ${g})</span>`;
+      }
+      document.getElementById('convBadges').innerHTML = badges;
+
+      let mathTex = '';
+      let explainHTML = '';
+      if (state.convMode === 'improper') {
+        if (n < d) {
+          mathTex = `$$\\frac{${n}}{${d}}$$`;
+          explainHTML = `<strong>${n} น้อยกว่า ${d}</strong> จึงเป็น<strong>เศษส่วนแท้</strong> มีค่าน้อยกว่า 1 (ไม่ต้องแปลงเป็นจำนวนคละ)`;
+        } else if (r === 0) {
+          mathTex = `$$\\frac{${n}}{${d}} = ${n} \\div ${d} = ${q}$$`;
+          explainHTML = `นำตัวเศษหารด้วยตัวส่วน: <strong>${n} ÷ ${d} = ${q}</strong> ลงตัว (เศษ 0) จึงมีค่าเท่ากับจำนวนนับ <strong>${q}</strong>`;
+        } else {
+          mathTex = `$$\\frac{${n}}{${d}} = ${q}\\frac{${r}}{${d}}$$`;
+          explainHTML = `<strong>วิธีแปลงเศษเกินเป็นจำนวนคละ:</strong> นำ ${n} ÷ ${d} ได้ผลหาร <strong>${q}</strong> (จำนวนนับ) และเหลือเศษ <strong>${r}</strong> (ตัวเศษ) ส่วนตัวส่วนคงเดิมคือ <strong>${d}</strong>`;
+        }
+      } else {
+        if (q === 0) {
+          mathTex = `$$\\frac{${r || 1}}{${d}}$$`;
+          explainHTML = `จำนวนนับเป็น 0 จึงเป็น<strong>เศษส่วนแท้</strong>`;
+        } else if (r === 0) {
+          mathTex = `$$${q} = \\frac{${q} \\times ${d}}{${d}} = \\frac{${n}}{${d}}$$`;
+          explainHTML = `จำนวนนับ ${q} เท่ากับ <strong>${q} × ${d} = ${n}</strong> ส่วน ${d}`;
+        } else {
+          mathTex = `$$${q}\\frac{${r}}{${d}} = \\frac{(${q} \\times ${d}) + ${r}}{${d}} = \\frac{${q * d} + ${r}}{${d}} = \\frac{${n}}{${d}}$$`;
+          explainHTML = `<strong>วิธีแปลงจำนวนคละเป็นเศษเกิน:</strong> (จำนวนนับ × ตัวส่วน) + ตัวเศษ = (${q} × ${d}) + ${r} = <strong>${n}</strong> ตัวส่วนคงเดิมคือ <strong>${d}</strong>`;
+        }
+      }
+      const mEl = document.getElementById('convMath');
+      mEl.innerHTML = mathTex;
+      renderMathIn(mEl);
+      document.getElementById('convExplain').innerHTML = explainHTML;
+    }
+
+    // Step 1A Events
+    document.getElementById('modeImproperBtn').addEventListener('click', () => {
+      state.convMode = 'improper'; syncStep1Inputs(); renderConv();
+    });
+    document.getElementById('modeMixedBtn').addEventListener('click', () => {
+      if (state.num < state.den) { state.num = 7; state.den = 4; }
+      state.convMode = 'mixed'; syncStep1Inputs(); renderConv();
+    });
+    document.getElementById('shapeStripBtn').addEventListener('click', () => {
+      state.convShape = 'strip'; syncStep1Inputs(); renderConv();
+    });
+    document.getElementById('shapeCircleBtn').addEventListener('click', () => {
+      state.convShape = 'circle'; syncStep1Inputs(); renderConv();
+    });
+
+    function setImproper(n, d) {
+      state.den = Math.max(2, Math.min(8, d));
+      state.num = Math.max(1, Math.min(24, n));
+      syncStep1Inputs(); renderConv();
+    }
+    document.getElementById('numSlider').addEventListener('input', e => setImproper(Number(e.target.value), state.den));
+    document.getElementById('denSlider').addEventListener('input', e => setImproper(state.num, Number(e.target.value)));
+    document.getElementById('numDec').addEventListener('click', () => setImproper(state.num - 1, state.den));
+    document.getElementById('numInc').addEventListener('click', () => setImproper(state.num + 1, state.den));
+    document.getElementById('denDec').addEventListener('click', () => setImproper(state.num, state.den - 1));
+    document.getElementById('denInc').addEventListener('click', () => setImproper(state.num, state.den + 1));
+
+    function setMixed(q, r, d) {
+      d = Math.max(2, Math.min(8, d));
+      q = Math.max(0, Math.min(4, q));
+      r = Math.max(0, Math.min(d - 1, r));
+      if (q === 0 && r === 0) r = 1;
+      state.den = d;
+      state.num = q * d + r;
+      syncStep1Inputs(); renderConv();
+    }
+    document.getElementById('wholeSlider').addEventListener('input', e => setMixed(Number(e.target.value), state.num % state.den, state.den));
+    document.getElementById('remSlider').addEventListener('input', e => setMixed(Math.floor(state.num / state.den), Number(e.target.value), state.den));
+    document.getElementById('mdenSlider').addEventListener('input', e => setMixed(Math.floor(state.num / state.den), state.num % state.den, Number(e.target.value)));
+    document.getElementById('wholeDec').addEventListener('click', () => setMixed(Math.floor(state.num / state.den) - 1, state.num % state.den, state.den));
+    document.getElementById('wholeInc').addEventListener('click', () => setMixed(Math.floor(state.num / state.den) + 1, state.num % state.den, state.den));
+    document.getElementById('remDec').addEventListener('click', () => setMixed(Math.floor(state.num / state.den), (state.num % state.den) - 1, state.den));
+    document.getElementById('remInc').addEventListener('click', () => setMixed(Math.floor(state.num / state.den), (state.num % state.den) + 1, state.den));
+    document.getElementById('mdenDec').addEventListener('click', () => setMixed(Math.floor(state.num / state.den), state.num % state.den, state.den - 1));
+    document.getElementById('mdenInc').addEventListener('click', () => setMixed(Math.floor(state.num / state.den), state.num % state.den, state.den + 1));
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [n, d] = btn.dataset.preset.split('/').map(Number);
+        setImproper(n, d);
+        playTone('click');
+      });
+    });
+
+    // ---------- STEP 1B: Equivalent Fraction Multiplier / Simplifier ----------
+    function renderEq() {
+      const bn = state.eqBaseNum;
+      const bd = state.eqBaseDen;
+      const k = state.eqMult;
+      const en = bn * k;
+      const ed = bd * k;
+      const g = gcd(en, ed);
+      const ln = en / g;
+      const ld = ed / g;
+      const baseIsLowest = gcd(bn, bd) === 1;
+
+      document.getElementById('multSlider').value = k;
+      document.getElementById('multVal').textContent = `× ${k}`;
+      document.querySelectorAll('.mult-quick').forEach(b => b.classList.toggle('btn-active', Number(b.dataset.k) === k));
+      document.querySelectorAll('.eq-base-btn').forEach(b => b.classList.toggle('btn-active', b.dataset.eq === `${bn}/${bd}`));
+
+      const visHTML = `
+        <div class="eq-bar-wrap">
+          <div class="eq-bar-row">
+            <div class="eq-bar-caption">
+              <span>แถบตั้งต้น: ${katexHTML(fmtFracTex(bn, bd))}</span>
+              <span style="color:var(--text-muted)">แบ่ง ${bd} ส่วนเท่า ๆ กัน</span>
+            </div>
+            ${drawSplitBarSVG(bn, bd, 1, '#4F46E5')}
+          </div>
+          <div class="eq-bar-row">
+            <div class="eq-bar-caption">
+              <span>หลังคูณแบ่งซอย ×${k}: ${katexHTML(fmtFracTex(en, ed))}</span>
+              <span style="color:var(--teal)">แบ่ง ${ed} ส่วน (พื้นที่เท่าเดิม!)</span>
+            </div>
+            ${drawSplitBarSVG(bn, bd, k, '#0D9488')}
+          </div>
+        </div>
+      `;
+      document.getElementById('eqVisual').innerHTML = visHTML;
+
+      // Chain of equivalent fractions
+      const chainParts = [];
+      for (let m = 1; m <= 5; m++) {
+        const cn = bn * m;
+        const cd = bd * m;
+        const isL = gcd(cn, cd) === 1;
+        chainParts.push(
+          `<button type="button" class="eq-chip ${m === k ? 'active' : ''} ${isL ? 'is-lowest' : ''}" data-chain-k="${m}">${katexHTML(fmtFracTex(cn, cd))}</button>`
+        );
+      }
+      document.getElementById('eqChain').innerHTML = chainParts.join('<span style="font-weight:800; color:var(--text-muted)">=</span>');
+      document.querySelectorAll('[data-chain-k]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.eqMult = Number(btn.dataset.chainK);
+          playTone('click');
+          renderEq();
+        });
+      });
+
+      let badges = '';
+      if (g === 1) {
+        badges += `<span class="badge badge-lowest">✓ ${en}/${ed} เป็นเศษส่วนอย่างต่ำ</span>`;
+      } else {
+        badges += `<span class="badge badge-improper">เศษส่วนอย่างต่ำคือ ${ln}/${ld}</span>`;
+        badges += `<span class="badge badge-coral">ตัวประกอบร่วมมากที่สุด = ${g}</span>`;
+      }
+      document.getElementById('eqBadges').innerHTML = badges;
+
+      let mathTex = '';
+      let exp = '';
+      if (k > 1) {
+        mathTex = `$$\\frac{${bn}}{${bd}} = \\frac{${bn} \\times ${k}}{${bd} \\times ${k}} = \\frac{${en}}{${ed}}$$`;
+        exp = `การคูณทั้งตัวเศษและตัวส่วนด้วย <strong>${k}</strong> ทำให้จำนวนช่องเพิ่มเป็น <strong>${k} เท่า</strong> แต่ขนาดพื้นที่ระบายสี<strong>เท่าเดิม</strong>`;
+      } else if (!baseIsLowest) {
+        mathTex = `$$\\frac{${en}}{${ed}} = \\frac{${en} \\div ${g}}{${ed} \\div ${g}} = \\frac{${ln}}{${ld}}$$`;
+        exp = `นำ <strong>${g}</strong> หารทั้งตัวเศษและตัวส่วน จะได้<strong>เศษส่วนอย่างต่ำ</strong>คือ ${katexHTML(fmtFracTex(ln, ld))}`;
+      } else {
+        mathTex = `$$\\frac{${bn}}{${bd}} \\quad (\\text{เศษส่วนอย่างต่ำ})$$`;
+        exp = `ไม่มีจำนวนนับใดที่มากกว่า 1 หารทั้ง <strong>${bn}</strong> และ <strong>${bd}</strong> ลงตัว จึงเป็น<strong>เศษส่วนอย่างต่ำ</strong>แล้ว`;
+      }
+      const mEl = document.getElementById('eqMath');
+      mEl.innerHTML = mathTex;
+      renderMathIn(mEl);
+      document.getElementById('eqExplain').innerHTML = exp;
+    }
+
+    document.querySelectorAll('.eq-base-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [n, d] = btn.dataset.eq.split('/').map(Number);
+        state.eqBaseNum = n;
+        state.eqBaseDen = d;
+        playTone('click');
+        renderEq();
+      });
+    });
+    document.getElementById('multSlider').addEventListener('input', e => {
+      state.eqMult = Number(e.target.value);
+      renderEq();
+    });
+    document.querySelectorAll('.mult-quick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.eqMult = Number(btn.dataset.k);
+        playTone('click');
+        renderEq();
+      });
+    });
+    document.getElementById('simplifyBtn').addEventListener('click', () => {
+      const en = state.eqBaseNum * state.eqMult;
+      const ed = state.eqBaseDen * state.eqMult;
+      const g = gcd(en, ed);
+      state.eqBaseNum = en / g;
+      state.eqBaseDen = ed / g;
+      state.eqMult = 1;
+      playTone('ok');
+      if (!state.simplifyRewarded) {
+        state.simplifyRewarded = true;
+        addXP(10, 'ทอนเป็นเศษส่วนอย่างต่ำสำเร็จ!');
+      } else {
+        showToast(`ทอนเป็น ${state.eqBaseNum}/${state.eqBaseDen} (เศษส่วนอย่างต่ำ)`);
+      }
+      renderEq();
+    });
+
+    function renderStep1() {
+      syncStep1Inputs();
+      renderConv();
+      renderEq();
+    }
+
+    // ---------- STEP 2: Compare & Add/Sub Multiple Denominators ----------
+    function syncSolverControls() {
+      document.getElementById('sNum1').value = state.sNum1;
+      document.getElementById('sDen1').value = state.sDen1;
+      document.getElementById('sNum2').value = state.sNum2;
+      document.getElementById('sDen2').value = state.sDen2;
+      document.getElementById('opAddBtn').classList.toggle('active', state.sOp === 'add');
+      document.getElementById('opSubBtn').classList.toggle('active', state.sOp === 'sub');
+      document.getElementById('opCmpBtn').classList.toggle('active', state.sOp === 'cmp');
+    }
+
+    function renderSolver() {
+      syncSolverControls();
+      const notice = document.getElementById('solverNotice');
+      const op = state.sOp;
+      const n1 = Math.max(1, Math.min(12, state.sNum1));
+      const d1 = Math.max(2, state.sDen1);
+      const n2 = Math.max(1, Math.min(12, state.sNum2));
+      const d2 = Math.max(2, state.sDen2);
+
+      const bigD = Math.max(d1, d2);
+      const smallD = Math.min(d1, d2);
+      const isMultiple = bigD % smallD === 0;
+      const commonD = isMultiple ? bigD : lcm(d1, d2);
+      const m1 = commonD / d1;
+      const m2 = commonD / d2;
+      const sn1 = n1 * m1;
+      const sn2 = n2 * m2;
+
+      if (!isMultiple) {
+        notice.style.display = 'block';
+        notice.textContent = `ℹ️ หมายเหตุ: ${bigD} ไม่เป็นพหุคูณของ ${smallD} ระบบใช้ตัวส่วนร่วม ${commonD} ช่วยให้เห็นภาพ (ในระดับ ป.4 จะเน้นคู่ที่เป็นพหุคูณ เช่น 2 กับ 4, 3 กับ 6, 4 กับ 8, 5 กับ 10)`;
+      } else if (op === 'sub' && sn1 < sn2) {
+        notice.style.display = 'block';
+        notice.textContent = `⚠️ สำหรับการลบในระดับ ป.4 ตัวตั้งควรมากกว่าหรือเท่ากับตัวลบ ลองสลับเศษส่วนที่ 1 และ 2 ดูนะครับ`;
+      } else {
+        notice.style.display = 'none';
+      }
+
+      const opSym = op === 'add' ? '+' : (op === 'sub' ? '-' : '\\text{ กับ }');
+      const rev = state.sRevealed;
+
+      // Step 1 HTML
+      const step1Body = `
+        <div style="font-size:1.15rem; text-align:center;">${katexHTML(fmtFracTex(n1, d1) + ' ' + opSym + ' ' + fmtFracTex(n2, d2))}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem; align-items:center;">
+          <div style="text-align:center;">
+            <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.2rem;">${katexHTML(fmtFracTex(n1, d1))}</div>
+            ${drawSplitBarSVG(n1, d1, 1, '#4F46E5')}
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.2rem;">${katexHTML(fmtFracTex(n2, d2))}</div>
+            ${drawSplitBarSVG(n2, d2, 1, '#0D9488')}
+          </div>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-secondary);">สังเกตว่าตัวส่วนยัง <strong>ไม่เท่ากัน</strong> (${d1} กับ ${d2}) จึงต้องปรับตัวส่วนให้เท่ากันก่อน</div>
+      `;
+
+      // Step 2 HTML
+      let scaleDesc = '';
+      if (d1 === d2) {
+        scaleDesc = `ตัวส่วนเท่ากันแล้วคือ <strong>${commonD}</strong> ไม่ต้องคูณเพิ่ม!`;
+      } else if (m1 > 1 && m2 === 1) {
+        scaleDesc = `เพราะ <strong>${d2}</strong> เป็นพหุคูณของ <strong>${d1}</strong> (${d1} × ${m1} = ${d2}) จึงคูณ ${katexHTML(fmtFracTex(n1, d1))} ทั้งบนและล่างด้วย <strong>${m1}</strong>`;
+      } else if (m2 > 1 && m1 === 1) {
+        scaleDesc = `เพราะ <strong>${d1}</strong> เป็นพหุคูณของ <strong>${d2}</strong> (${d2} × ${m2} = ${d1}) จึงคูณ ${katexHTML(fmtFracTex(n2, d2))} ทั้งบนและล่างด้วย <strong>${m2}</strong>`;
+      } else {
+        scaleDesc = `คูณ ${katexHTML(fmtFracTex(n1, d1))} ด้วย <strong>${m1}</strong> และคูณ ${katexHTML(fmtFracTex(n2, d2))} ด้วย <strong>${m2}</strong> เพื่อทำตัวส่วนเป็น <strong>${commonD}</strong>`;
+      }
+      const step2Body = `
+        <div style="font-size:0.92rem;">${scaleDesc}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem; align-items:center;">
+          <div style="text-align:center;">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:0.2rem;">${katexHTML(m1 > 1 ? `\\frac{${n1}\\times${m1}}{${d1}\\times${m1}} = \\frac{${sn1}}{${commonD}}` : `\\frac{${n1}}{${d1}}`)}</div>
+            ${drawSplitBarSVG(Math.min(n1, d1), d1, m1, '#4F46E5')}
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:0.2rem;">${katexHTML(m2 > 1 ? `\\frac{${n2}\\times${m2}}{${d2}\\times${m2}} = \\frac{${sn2}}{${commonD}}` : `\\frac{${n2}}{${d2}}`)}</div>
+            ${drawSplitBarSVG(Math.min(n2, d2), d2, m2, '#0D9488')}
+          </div>
+        </div>
+      `;
+
+      // Step 3 HTML
+      let step3Body = '';
+      let step4Body = '';
+      if (op === 'add') {
+        const resN = sn1 + sn2;
+        const g = gcd(resN, commonD);
+        const lowN = resN / g;
+        const lowD = commonD / g;
+        step3Body = `
+          <div style="font-size:1.1rem; text-align:center;">${katexHTML(`\\frac{${sn1}}{${commonD}} + \\frac{${sn2}}{${commonD}} = \\frac{${sn1} + ${sn2}}{${commonD}} = \\frac{${resN}}{${commonD}}`)}</div>
+          <div style="display:flex; justify-content:center;">${drawCompareOrResultBarSVG(sn1, commonD, '#4F46E5', sn2, '#0D9488', 0)}</div>
+          <div style="font-size:0.88rem; color:var(--text-secondary);">นำตัวเศษบวกกันได้เลย (สีม่วง ${sn1} ช่อง + สีเขียวอมฟ้า ${sn2} ช่อง) ส่วนตัวส่วนคงเดิมคือ <strong>${commonD}</strong></div>
+        `;
+        let ansTex = `\\frac{${resN}}{${commonD}}`;
+        if (g > 1) ansTex += ` = \\frac{${lowN}}{${lowD}}`;
+        if (lowN >= lowD) ansTex += ` = ${fmtMixedTex(lowN, lowD)}`;
+        step4Body = `
+          <div style="font-size:1.28rem; text-align:center;">${katexHTML(ansTex)}</div>
+          <div style="font-size:0.9rem; text-align:center;">${g > 1 ? `ทอนเป็นเศษส่วนอย่างต่ำโดยหารด้วย ${g}` : 'เป็นเศษส่วนอย่างต่ำแล้ว'}${lowN >= lowD ? ' และแปลงเป็นจำนวนคละ/จำนวนนับ' : ''}</div>
+        `;
+      } else if (op === 'sub') {
+        if (sn1 < sn2) {
+          step3Body = `<div style="color:var(--coral-dark); font-weight:700;">ตัวตั้ง ${sn1}/${commonD} น้อยกว่าตัวลบ ${sn2}/${commonD} กรุณาสลับตำแหน่งเพื่อฝึกการลบระดับ ป.4</div>`;
+          step4Body = `<div style="text-align:center; color:var(--text-muted);">—</div>`;
+        } else {
+          const resN = sn1 - sn2;
+          const g = resN === 0 ? 1 : gcd(resN, commonD);
+          const lowN = resN / g;
+          const lowD = commonD / g;
+          step3Body = `
+            <div style="font-size:1.1rem; text-align:center;">${katexHTML(`\\frac{${sn1}}{${commonD}} - \\frac{${sn2}}{${commonD}} = \\frac{${sn1} - ${sn2}}{${commonD}} = \\frac{${resN}}{${commonD}}`)}</div>
+            <div style="display:flex; justify-content:center;">${drawCompareOrResultBarSVG(sn1, commonD, '#4F46E5', 0, '#0D9488', sn2)}</div>
+            <div style="font-size:0.88rem; color:var(--text-secondary);">จากสีม่วง ${sn1} ช่อง หักออก (ขีดฆ่า) ${sn2} ช่อง เหลือ <strong>${resN} ช่อง</strong> จาก ${commonD} ส่วน</div>
+          `;
+          let ansTex = resN === 0 ? '0' : `\\frac{${resN}}{${commonD}}`;
+          if (resN > 0 && g > 1) ansTex += ` = \\frac{${lowN}}{${lowD}}`;
+          if (resN > 0 && lowN >= lowD) ansTex += ` = ${fmtMixedTex(lowN, lowD)}`;
+          step4Body = `
+            <div style="font-size:1.28rem; text-align:center;">${katexHTML(ansTex)}</div>
+            <div style="font-size:0.9rem; text-align:center;">${resN === 0 ? 'ผลลัพธ์เท่ากับ 0' : (g > 1 ? `ทอนเป็นเศษส่วนอย่างต่ำโดยหารด้วย ${g}` : 'เป็นเศษส่วนอย่างต่ำแล้ว')}</div>
+          `;
+        }
+      } else {
+        const sym = sn1 > sn2 ? '>' : (sn1 < sn2 ? '<' : '=');
+        const word = sn1 > sn2 ? 'มากกว่า' : (sn1 < sn2 ? 'น้อยกว่า' : 'เท่ากับ');
+        step3Body = `
+          <div style="font-size:1.12rem; text-align:center;">${katexHTML(`\\frac{${sn1}}{${commonD}} \\;${sym}\\; \\frac{${sn2}}{${commonD}}`)}</div>
+          <div style="font-size:0.9rem; text-align:center; color:var(--text-secondary);">เมื่อตัวส่วนเท่ากันที่ <strong>${commonD}</strong> ให้เปรียบเทียบตัวเศษ: <strong>${sn1} ${word} ${sn2}</strong></div>
+        `;
+        step4Body = `
+          <div style="font-size:1.3rem; text-align:center;">${katexHTML(`\\frac{${n1}}{${d1}} \\;${sym}\\; \\frac{${n2}}{${d2}}`)}</div>
+          <div style="font-size:0.9rem; text-align:center;">ดังนั้น ${katexHTML(fmtFracTex(n1, d1))} <strong>${word}</strong> ${katexHTML(fmtFracTex(n2, d2))}</div>
+        `;
+      }
+
+      const defs = [
+        { num: 1, title: 'ดูโจทย์และภาพแถบเดิม', body: step1Body, isFinal: false },
+        { num: 2, title: 'ทำตัวส่วนให้เท่ากัน', body: step2Body, isFinal: false },
+        { num: 3, title: op === 'cmp' ? 'เปรียบเทียบตัวเศษ' : (op === 'add' ? 'บวกตัวเศษ (ตัวส่วนคงเดิม)' : 'ลบตัวเศษ (ตัวส่วนคงเดิม)'), body: step3Body, isFinal: false },
+        { num: 4, title: 'สรุปคำตอบ', body: step4Body, isFinal: true }
+      ];
+
+      const html = defs.map(s => {
+        const show = rev >= s.num;
+        return `
+          <div class="solver-step-card ${s.isFinal ? 'final-step' : ''} ${show ? 'revealed' : 'hidden-step'}">
+            <div class="solver-step-head">
+              <span><span class="step-pill">ขั้นที่ ${s.num}</span> &nbsp;${s.title}</span>
+              ${!show ? '<span style="font-size:0.78rem; color:var(--text-muted)">🔒 กดเปิดขั้นถัดไป</span>' : ''}
+            </div>
+            ${show ? s.body : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('solverTimeline').innerHTML = html;
+      document.getElementById('solverNextBtn').disabled = state.sRevealed >= 4;
+    }
+
+    function setOp(op) {
+      state.sOp = op;
+      state.sRevealed = 1;
+      playTone('click');
+      renderSolver();
+    }
+    document.getElementById('opAddBtn').addEventListener('click', () => setOp('add'));
+    document.getElementById('opSubBtn').addEventListener('click', () => setOp('sub'));
+    document.getElementById('opCmpBtn').addEventListener('click', () => setOp('cmp'));
+
+    ['sNum1', 'sDen1', 'sNum2', 'sDen2'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        state.sNum1 = Number(document.getElementById('sNum1').value) || 1;
+        state.sDen1 = Number(document.getElementById('sDen1').value) || 2;
+        state.sNum2 = Number(document.getElementById('sNum2').value) || 1;
+        state.sDen2 = Number(document.getElementById('sDen2').value) || 4;
+        state.sRevealed = 1;
+        renderSolver();
+      });
+    });
+
+    document.querySelectorAll('.solver-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sOp = btn.dataset.op;
+        state.sNum1 = Number(btn.dataset.a);
+        state.sDen1 = Number(btn.dataset.b);
+        state.sNum2 = Number(btn.dataset.c);
+        state.sDen2 = Number(btn.dataset.d);
+        state.sRevealed = 2;
+        playTone('click');
+        renderSolver();
+      });
+    });
+
+    document.getElementById('solverNextBtn').addEventListener('click', () => {
+      if (state.sRevealed < 4) {
+        state.sRevealed++;
+        playTone('click');
+        renderSolver();
+      }
+    });
+    document.getElementById('solverAllBtn').addEventListener('click', () => {
+      state.sRevealed = 4;
+      playTone('ok');
+      renderSolver();
+    });
+    document.getElementById('solverResetBtn').addEventListener('click', () => {
+      state.sRevealed = 1;
+      playTone('click');
+      renderSolver();
+    });
+
+    // ---------- STEP 3: Explorer Quest (5 Questions) ----------
+    const QUESTIONS = [
+      {
+        category: 'ข้อ 1 • แปลงเศษเกิน ↔ จำนวนคละ',
+        text: 'เศษเกิน $\\frac{11}{4}$ เขียนให้อยู่ในรูปจำนวนคละได้ตรงกับข้อใด?',
+        hintHTML: () => drawStripUnitsSVG(11, 4, '#F59E0B'),
+        options: [
+          { label: '$2\\frac{1}{4}$', tex: true },
+          { label: '$2\\frac{3}{4}$', tex: true },
+          { label: '$3\\frac{1}{4}$', tex: true },
+          { label: '$1\\frac{3}{4}$', tex: true }
+        ],
+        correct: 1,
+        explain: 'นำตัวเศษหารด้วยตัวส่วน: $11 \\div 4 = 2$ เศษ $3$ ดังนั้น $\\frac{11}{4} = 2\\frac{3}{4}$'
+      },
+      {
+        category: 'ข้อ 2 • เศษส่วนที่เท่ากัน & อย่างต่ำ',
+        text: 'เศษส่วนอย่างต่ำของ $\\frac{8}{12}$ คือข้อใด?',
+        hintHTML: () => drawSplitBarSVG(2, 3, 4, '#0D9488'),
+        options: [
+          { label: '$\\frac{4}{6}$', tex: true },
+          { label: '$\\frac{2}{3}$', tex: true },
+          { label: '$\\frac{3}{4}$', tex: true },
+          { label: '$\\frac{1}{2}$', tex: true }
+        ],
+        correct: 1,
+        explain: 'หารทั้งตัวเศษและตัวส่วนด้วย $4$ (ห.ร.ม. ของ $8$ และ $12$): $\\frac{8 \\div 4}{12 \\div 4} = \\frac{2}{3}$ ซึ่งไม่มีจำนวนใดมากกว่า 1 หารลงตัวอีกแล้ว'
+      },
+      {
+        category: 'ข้อ 3 • เปรียบเทียบเศษส่วน (ตัวส่วนพหุคูณ)',
+        text: 'ข้อใดเปรียบเทียบระหว่าง $\\frac{2}{3}$ กับ $\\frac{5}{6}$ ได้ถูกต้อง?',
+        hintHTML: () => `<div style="display:flex; flex-direction:column; gap:0.45rem; width:100%; align-items:center;">${drawSplitBarSVG(2, 3, 2, '#4F46E5')}${drawSplitBarSVG(5, 6, 1, '#0D9488')}</div>`,
+        options: [
+          { label: '$\\frac{2}{3} > \\frac{5}{6}$', tex: true },
+          { label: '$\\frac{2}{3} = \\frac{5}{6}$', tex: true },
+          { label: '$\\frac{2}{3} < \\frac{5}{6}$', tex: true },
+          { label: 'เปรียบเทียบไม่ได้', tex: false }
+        ],
+        correct: 2,
+        explain: 'ทำตัวส่วนให้เท่ากับ $6$: $\\frac{2}{3} = \\frac{2 \\times 2}{3 \\times 2} = \\frac{4}{6}$ เมื่อเทียบกับ $\\frac{5}{6}$ จะได้ว่า $4 < 5$ ดังนั้น $\\frac{2}{3} < \\frac{5}{6}$'
+      },
+      {
+        category: 'ข้อ 4 • บวก-ลบเศษส่วน (ตัวส่วนพหุคูณ)',
+        text: 'ผลลัพธ์ของ $\\frac{5}{6} - \\frac{1}{3}$ ในรูปเศษส่วนอย่างต่ำคือข้อใด?',
+        hintHTML: () => drawCompareOrResultBarSVG(5, 6, '#4F46E5', 0, '#0D9488', 2),
+        options: [
+          { label: '$\\frac{4}{3}$', tex: true },
+          { label: '$\\frac{1}{2}$', tex: true },
+          { label: '$\\frac{1}{3}$', tex: true },
+          { label: '$\\frac{2}{6}$', tex: true }
+        ],
+        correct: 1,
+        explain: 'แปลง $\\frac{1}{3} = \\frac{1 \\times 2}{3 \\times 2} = \\frac{2}{6}$ แล้วลบกัน: $\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6}$ ทอนเป็นเศษส่วนอย่างต่ำได้ $\\frac{3 \\div 3}{6 \\div 3} = \\frac{1}{2}$'
+      },
+      {
+        category: 'ข้อ 5 • โจทย์ปัญหาเศษส่วน',
+        text: 'ต้นกล้ามีน้ำส้ม $\\frac{3}{4}$ ลิตร ดื่มไป $\\frac{3}{8}$ ลิตร ต้นกล้าจะเหลือน้ำส้มกี่ลิตร?',
+        hintHTML: () => drawCompareOrResultBarSVG(6, 8, '#F59E0B', 0, '#0D9488', 3),
+        options: [
+          { label: '$\\frac{3}{8}$ ลิตร', tex: true },
+          { label: '$\\frac{1}{2}$ ลิตร', tex: true },
+          { label: '$\\frac{3}{4}$ ลิตร', tex: true },
+          { label: '$\\frac{1}{8}$ ลิตร', tex: true }
+        ],
+        correct: 0,
+        explain: 'เขียนประโยคสัญลักษณ์: $\\frac{3}{4} - \\frac{3}{8}$ ทำตัวส่วนเป็น $8$: $\\frac{3 \\times 2}{4 \\times 2} = \\frac{6}{8}$ ดังนั้น $\\frac{6}{8} - \\frac{3}{8} = \\frac{3}{8}$ ลิตร'
+      }
+    ];
+
+    function renderQuest() {
+      // Progress bar
+      const pHTML = QUESTIONS.map((_, i) => {
+        const ans = state.qAnswers[i];
+        let cls = 'quest-dot';
+        if (!state.qFinished && i === state.qIdx) cls += ' current';
+        else if (ans) cls += ans.isCorrect ? ' correct' : ' wrong';
+        return `<div class="${cls}"></div>`;
+      }).join('');
+      document.getElementById('questProgress').innerHTML = pHTML;
+
+      const area = document.getElementById('questArea');
+      if (state.qFinished) {
+        const score = state.qAnswers.filter(a => a && a.isCorrect).length;
+        let trophy = '🥉', rank = 'นักสำรวจมือใหม่ (ฝึกเพิ่มอีกนิดเก่งแน่นอน!)';
+        if (score === 5) { trophy = '🥇'; rank = 'ปรมาจารย์เศษส่วนระดับทอง!'; }
+        else if (score >= 4) { trophy = '🥈'; rank = 'นักสำรวจเศษส่วนระดับเงิน!'; }
+        else if (score >= 3) { trophy = '🏅'; rank = 'นักสำรวจเศษส่วนผู้มุ่งมั่น!'; }
+        area.innerHTML = `
+          <div class="quest-summary">
+            <div class="summary-trophy">${trophy}</div>
+            <h3 style="margin:0; font-size:1.45rem;">${rank}</h3>
+            <p style="color:var(--text-secondary); margin:0.35rem 0 0;">คุณทำภารกิจ ป.4 บทที่ 6: เศษส่วน ครบทั้ง 5 ข้อแล้ว</p>
+            <div class="summary-stats">
+              <div class="stat-card"><div class="stat-val">${score}/5</div><div class="stat-lbl">คะแนนที่ได้</div></div>
+              <div class="stat-card"><div class="stat-val">+${state.qEarnedXP}</div><div class="stat-lbl">XP จากภารกิจนี้</div></div>
+              <div class="stat-card"><div class="stat-val">🔥 ${state.maxStreak}</div><div class="stat-lbl">Streak สูงสุด</div></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="playAgainBtn">↻ ทำภารกิจใหม่อีกครั้ง</button>
+          </div>
+        `;
+        document.getElementById('playAgainBtn').addEventListener('click', restartQuest);
+        document.getElementById('tabStep3').classList.add('done');
+        return;
+      }
+
+      const q = QUESTIONS[state.qIdx];
+      const ans = state.qAnswers[state.qIdx];
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+
+      const optsHTML = q.options.map((o, idx) => {
+        let cls = 'opt-btn';
+        if (ans) {
+          if (idx === ans.selected) cls += ans.isCorrect ? ' selected-correct' : ' selected-wrong';
+          else if (!ans.isCorrect && idx === q.correct) cls += ' reveal-correct';
+        }
+        return `<button type="button" class="${cls}" data-opt="${idx}" ${ans ? 'disabled' : ''}>
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${o.label}</span>
+        </button>`;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (ans) {
+        feedbackHTML = `
+          <div class="feedback-box ${ans.isCorrect ? 'ok' : 'no'}">
+            <div class="feedback-title">${ans.isCorrect ? '🎉 เก่งมาก! ตอบถูกต้อง' : '💡 เกือบถูกแล้ว ลองดูวิธีคิดกันนะ'}</div>
+            <div style="font-size:0.95rem;">${q.explain}</div>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="nextQBtn">${state.qIdx < QUESTIONS.length - 1 ? 'ข้อถัดไป &rarr;' : 'ดูสรุปผลภารกิจ 🏆'}</button>
+          </div>
+        `;
+      }
+
+      area.innerHTML = `
+        <div class="question-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="q-category">${q.category}</span>
+            <button type="button" class="btn btn-sm" id="hintToggleBtn">${state.qShowHint ? 'ซ่อนคำใบ้ภาพ' : '💡 ดูคำใบ้ภาพ'}</button>
+          </div>
+          <p class="q-text">${q.text}</p>
+          ${state.qShowHint ? `<div class="visual-stage" style="min-height:110px; margin-top:0.5rem;">${q.hintHTML()}</div>` : ''}
+        </div>
+        <div class="options-grid">${optsHTML}</div>
+        ${feedbackHTML}
+      `;
+
+      renderMathIn(area);
+
+      document.getElementById('hintToggleBtn').addEventListener('click', () => {
+        state.qShowHint = !state.qShowHint;
+        playTone('click');
+        renderQuest();
+      });
+
+      document.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => selectOption(Number(btn.dataset.opt)));
+      });
+
+      const nextBtn = document.getElementById('nextQBtn');
+      if (nextBtn) nextBtn.addEventListener('click', advanceQuest);
+    }
+
+    function selectOption(optIdx) {
+      if (state.qAnswers[state.qIdx]) return;
+      const q = QUESTIONS[state.qIdx];
+      const isCorrect = optIdx === q.correct;
+      state.qAnswers[state.qIdx] = { selected: optIdx, isCorrect };
+      if (isCorrect) {
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const bonus = Math.min(20, (state.streak - 1) * 5);
+        const gained = 20 + bonus;
+        state.qEarnedXP += gained;
+        state.xp += gained;
+        persist();
+        updateHUD(true, true);
+        playTone('ok');
+        showToast(bonus > 0 ? `+${gained} XP (รวมโบนัส Streak +${bonus}!)` : `+${gained} XP ตอบถูก!`);
+      } else {
+        state.streak = 0;
+        persist();
+        updateHUD(false, true);
+        playTone('no');
+      }
+      renderQuest();
+    }
+
+    function advanceQuest() {
+      state.qShowHint = false;
+      if (state.qIdx < QUESTIONS.length - 1) {
+        state.qIdx++;
+      } else {
+        state.qFinished = true;
+      }
+      playTone('click');
+      renderQuest();
+    }
+
+    function restartQuest() {
+      state.qIdx = 0;
+      state.qAnswers = [];
+      state.qShowHint = false;
+      state.qEarnedXP = 0;
+      state.qFinished = false;
+      playTone('click');
+      renderQuest();
+    }
+
+    document.getElementById('restartQuestBtn').addEventListener('click', restartQuest);
+
+    // ---------- Master Render ----------
+    function renderAll() {
+      updateHUD();
+      if (state.step === 1) renderStep1();
+      else if (state.step === 2) renderSolver();
+      else renderQuest();
+      renderMathIn(document.body);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      renderStep1();
+      renderSolver();
+      renderQuest();
+    });
+    window.addEventListener('load', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>

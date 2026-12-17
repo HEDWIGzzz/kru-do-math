@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.6 บทที่ 7: รูปหลายเหลี่ยม | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --bg-accent: #E8EEF9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --surface-elevated: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFF1F2;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+
+      --radius: 1.25rem;
+      --radius-sm: 0.875rem;
+      --shadow-card: 0 10px 28px -10px rgba(30, 41, 59, 0.10), 0 4px 0 0 rgba(203, 213, 225, 0.65);
+      --shadow-btn: 0 4px 0 0 rgba(15, 23, 42, 0.12);
+      --shadow-btn-pressed: 0 1px 0 0 rgba(15, 23, 42, 0.14);
+      --font-scale: 1;
+
+      --svg-bg: #F8FAFF;
+      --svg-grid: #E2E8F0;
+      --svg-stroke: #1E293B;
+      --svg-label-bg: #FFFFFF;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --bg-accent: #1E293B;
+      --surface: #1E293B;
+      --surface-soft: #162032;
+      --surface-elevated: #243247;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-subtle: #94A3B8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --indigo-soft: rgba(79, 70, 229, 0.22);
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --coral-soft: rgba(244, 63, 94, 0.22);
+      --emerald-soft: rgba(16, 185, 129, 0.20);
+
+      --shadow-card: 0 14px 32px -12px rgba(0, 0, 0, 0.55), 0 4px 0 0 rgba(15, 23, 42, 0.78);
+      --shadow-btn: 0 4px 0 0 rgba(0, 0, 0, 0.38);
+      --shadow-btn-pressed: 0 1px 0 0 rgba(0, 0, 0, 0.38);
+
+      --svg-bg: #0B1220;
+      --svg-grid: #1E293B;
+      --svg-stroke: #E2E8F0;
+      --svg-label-bg: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(79, 70, 229, 0.09), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.09), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.06), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 3.5rem;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Classroom-First Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--indigo) 24%, transparent);
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .brand-pill {
+      color: #A5B4FC;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 3px 0 0 rgba(15, 23, 42, 0.08);
+      white-space: nowrap;
+    }
+
+    .hud-xp {
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+    }
+
+    html[data-theme="dark"] .hud-xp {
+      color: #FCD34D;
+    }
+
+    .hud-streak {
+      color: var(--coral-dark);
+      background: var(--coral-soft);
+      border-color: color-mix(in srgb, var(--coral) 45%, transparent);
+    }
+
+    html[data-theme="dark"] .hud-streak {
+      color: #FDA4AF;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.44rem 0.85rem;
+      border-radius: 0.85rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--indigo);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: var(--shadow-btn-pressed);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      border-color: var(--indigo-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+      border-color: var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #1E293B;
+      box-shadow: 0 4px 0 0 var(--amber-dark);
+    }
+
+    .btn-amber:hover {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--emerald-dark);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--coral-dark);
+    }
+
+    .btn-sm {
+      padding: 0.34rem 0.68rem;
+      font-size: 0.82rem;
+      border-radius: 0.72rem;
+    }
+
+    .btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--indigo-dark);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-copy h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 0.3rem;
+    }
+
+    .hero-copy p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
+      max-width: 68ch;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    html[data-theme="dark"] .tag-indigo { color: #A5B4FC; }
+    html[data-theme="dark"] .tag-teal { color: #5EEAD4; }
+    html[data-theme="dark"] .tag-amber { color: #FCD34D; }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-bottom-width: 3px;
+      border-radius: 0.45rem;
+    }
+
+    /* 3-Step Navigation Tabs */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.35), 0 4px 0 0 var(--indigo);
+    }
+
+    .step-tab.tab-teal.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 10px 24px -10px rgba(13, 148, 136, 0.35), 0 4px 0 0 var(--teal);
+    }
+
+    .step-tab.tab-amber.active {
+      border-color: var(--amber-dark);
+      background: var(--amber-soft);
+      box-shadow: 0 10px 24px -10px rgba(245, 158, 11, 0.35), 0 4px 0 0 var(--amber);
+    }
+
+    .step-num {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 0.8rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: var(--bg-accent);
+      color: var(--text);
+    }
+
+    .step-tab.active .step-num { background: var(--indigo); color: #FFFFFF; }
+    .step-tab.tab-teal.active .step-num { background: var(--teal); color: #FFFFFF; }
+    .step-tab.tab-amber.active .step-num { background: var(--amber); color: #1E293B; }
+
+    .step-meta strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .step-meta span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 1.35rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .svg-stage {
+      background: var(--svg-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      margin-top: 0.55rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Controls */
+    .control-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slider-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .slider-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .value-pill {
+      display: inline-block;
+      min-width: 3.1rem;
+      text-align: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    html[data-theme="dark"] .value-pill { color: #A5B4FC; }
+
+    .value-pill.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    html[data-theme="dark"] .value-pill.teal { color: #5EEAD4; }
+
+    .value-pill.amber {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+    html[data-theme="dark"] .value-pill.amber { color: #FCD34D; }
+
+    input[type="range"] {
+      width: 100%;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--border-strong);
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    input[type="range"].teal-range { accent-color: var(--teal); }
+    input[type="range"].amber-range { accent-color: var(--amber-dark); }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+
+    /* Stat Tiles */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 3px 0 0 rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-tile .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-tile .val {
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+      color: var(--indigo);
+    }
+
+    html[data-theme="dark"] .stat-tile .val { color: #A5B4FC; }
+    .stat-tile.teal .val { color: var(--teal); }
+    html[data-theme="dark"] .stat-tile.teal .val { color: #5EEAD4; }
+    .stat-tile.amber .val { color: var(--amber-dark); }
+    html[data-theme="dark"] .stat-tile.amber .val { color: #FCD34D; }
+    .stat-tile.emerald .val { color: var(--emerald-dark); }
+    html[data-theme="dark"] .stat-tile.emerald .val { color: #6EE7B7; }
+    .stat-tile.coral .val { color: var(--coral-dark); }
+    html[data-theme="dark"] .stat-tile.coral .val { color: #FDA4AF; }
+
+    /* Formula Callout */
+    .formula-box {
+      background: linear-gradient(135deg, var(--indigo-soft), var(--surface));
+      border: 2px solid color-mix(in srgb, var(--indigo) 32%, transparent);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+      overflow-x: auto;
+    }
+
+    .formula-box.teal {
+      background: linear-gradient(135deg, var(--teal-soft), var(--surface));
+      border-color: color-mix(in srgb, var(--teal) 35%, transparent);
+    }
+
+    .formula-box.emerald {
+      background: linear-gradient(135deg, var(--emerald-soft), var(--surface));
+      border-color: color-mix(in srgb, var(--emerald) 35%, transparent);
+    }
+
+    .formula-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--indigo);
+      margin-bottom: 0.35rem;
+    }
+
+    .formula-box.teal .formula-title { color: var(--teal); }
+    .formula-box.emerald .formula-title { color: var(--emerald-dark); }
+    html[data-theme="dark"] .formula-title { color: #A5B4FC; }
+    html[data-theme="dark"] .formula-box.teal .formula-title { color: #5EEAD4; }
+    html[data-theme="dark"] .formula-box.emerald .formula-title { color: #6EE7B7; }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.55rem 0.7rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-active {
+      background: var(--indigo-soft);
+      font-weight: 700;
+    }
+
+    tr.row-active td:first-child {
+      color: var(--indigo);
+    }
+
+    html[data-theme="dark"] tr.row-active td:first-child {
+      color: #A5B4FC;
+    }
+
+    /* Subtabs for Step 2 */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .subtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 0.9rem;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 0 rgba(15, 23, 42, 0.08);
+      transition: all 0.14s ease;
+    }
+
+    .subtab:hover {
+      border-color: var(--teal);
+    }
+
+    .subtab.active {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 0 var(--teal-dark);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    .piece-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .piece-item {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .piece-item:hover {
+      border-color: var(--teal);
+    }
+
+    .piece-item.revealed {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .piece-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+    }
+
+    .piece-body {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz Styling */
+    .quiz-progress-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-track {
+      height: 0.7rem;
+      background: var(--bg-accent);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.95rem;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 0 rgba(15, 23, 42, 0.08);
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .option-btn .opt-key {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.55rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--bg-accent);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      box-shadow: 0 4px 0 0 var(--emerald);
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      box-shadow: 0 4px 0 0 var(--coral);
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+      margin-top: 1rem;
+      border: 2px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .feedback-box.good {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .feedback-box.bad {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .summary-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .badge-emoji {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Footer nav between steps */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Touch-Safe Pen Overlay */
+    #pen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      display: none;
+    }
+
+    #pen-overlay.active {
+      display: block;
+      pointer-events: auto;
+    }
+
+    #pen-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+    }
+
+    .pen-bar.active {
+      display: flex;
+    }
+
+    .swatch {
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      border: 2px solid var(--surface);
+      outline: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      outline-color: var(--text);
+      transform: scale(1.1);
+    }
+
+    /* In-page Toast */
+    .toast {
+      position: fixed;
+      top: 4.6rem;
+      right: 1rem;
+      z-index: 120;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.55rem 1rem;
+      border-radius: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-copy h1 { font-size: 1.38rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .toolbar-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p6">‹ กลับคลังสื่อ</a>
+    <span>ป.6 · บท 7</span>
+    <a href="missions.html?activity=607">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <span class="brand-pill">KRU DO MATH • Explorer Quest</span>
+      </div>
+      <div class="toolbar-actions">
+        <span class="hud-chip hud-xp" title="คะแนนประสบการณ์">⚡ <span id="xp-count">0</span> XP</span>
+        <span class="hud-chip hud-streak" title="ตอบถูกต่อเนื่อง">🔥 <span id="streak-count">0</span></span>
+        <button type="button" class="btn btn-sm" id="btn-font" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="btn-theme" title="สลับโหมดมืด/สว่าง">🌙</button>
+        <button type="button" class="btn btn-sm" id="btn-pen" title="ปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="btn-fullscreen" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="tag tag-indigo">คณิตศาสตร์ ป.6 เล่ม 2</span>
+          <span class="tag tag-teal">บทที่ 7 • สสวท. พ.ศ. 2560</span>
+          <span class="tag tag-amber">อายุ 10–12 ขวบ</span>
+        </div>
+        <h1>รูปหลายเหลี่ยม (Polygons Explorer Quest)</h1>
+        <p>สำรวจผลบวกมุมภายในด้วยการแบ่งสามเหลี่ยม ทดลองสูตรพื้นที่สี่เหลี่ยมขนมเปียกปูน รูปว่าว คางหมู และรูปประกอบ แล้วลุยภารกิจทดสอบเก็บ XP กันเลย</p>
+      </div>
+      <div class="kbd-hint">
+        <span>คีย์ลัด:</span>
+        <span><kbd>Space</kbd> ขั้นต่อไป / แสดงเฉลย</span>
+        <span><kbd>R</kbd> รีเซ็ตด่าน</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Navigation -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="tab-step-1">
+        <span class="step-num">1</span>
+        <span class="step-meta">
+          <strong>ห้องทดลองมุมภายใน</strong>
+          <span>แบ่งสามเหลี่ยม $(n - 2) \times 180^\circ$</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab tab-teal" data-step="2" id="tab-step-2">
+        <span class="step-num">2</span>
+        <span class="step-meta">
+          <strong>ห้องทดลองพื้นที่รูปหลายเหลี่ยม</strong>
+          <span>ขนมเปียกปูน/ว่าว • คางหมู • รูปประกอบ</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab tab-amber" data-step="3" id="tab-step-3">
+        <span class="step-num">3</span>
+        <span class="step-meta">
+          <strong>ภารกิจทดสอบ (Quiz)</strong>
+          <span>5 ข้อพร้อมเฉลยและเก็บ XP</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Triangulation Explorer -->
+    <section class="step-panel active" id="panel-step-1">
+      <div class="card">
+        <div class="card-header">
+          <h2>🔺 ห้องทดลองมุมภายในรูปหลายเหลี่ยม (Triangulation Explorer)</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-tri-play">▶ แบ่งทีละรูป</button>
+            <button type="button" class="btn btn-sm" id="btn-tri-rotate">↻ เปลี่ยนจุดยอดหลัก</button>
+            <button type="button" class="btn btn-sm" id="btn-tri-reset">รีเซ็ต</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="tri-svg" viewBox="0 0 460 390" aria-label="แบบจำลองการแบ่งรูปหลายเหลี่ยมเป็นรูปสามเหลี่ยม"></svg>
+            <div class="svg-caption" id="tri-caption">คลิกที่จุดยอดสีส้มหรือกดปุ่ม "เปลี่ยนจุดยอดหลัก" เพื่อลากเส้นทแยงมุมจากมุมอื่น</div>
+          </div>
+
+          <div>
+            <div class="control-box">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>จำนวนด้านของรูปหลายเหลี่ยม ($n$)</span>
+                  <span class="value-pill" id="tri-n-badge">5 ด้าน</span>
+                </div>
+                <input type="range" id="tri-n-slider" min="3" max="10" step="1" value="5">
+                <div class="quick-pills" id="tri-quick-pills">
+                  <button type="button" class="btn btn-sm" data-n="3">3</button>
+                  <button type="button" class="btn btn-sm" data-n="4">4</button>
+                  <button type="button" class="btn btn-sm active" data-n="5">5</button>
+                  <button type="button" class="btn btn-sm" data-n="6">6</button>
+                  <button type="button" class="btn btn-sm" data-n="7">7</button>
+                  <button type="button" class="btn btn-sm" data-n="8">8</button>
+                  <button type="button" class="btn btn-sm" data-n="9">9</button>
+                  <button type="button" class="btn btn-sm" data-n="10">10</button>
+                </div>
+              </div>
+              <div class="slider-row" style="margin-top:0.65rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.88rem; cursor:pointer;">
+                  <input type="checkbox" id="tri-show-angles" checked style="width:1.05rem; height:1.05rem; accent-color:var(--indigo);">
+                  แสดงมุมภายในและเลขลำดับรูปสามเหลี่ยม
+                </label>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="label">ชื่อรูปหลายเหลี่ยม</div>
+                <div class="val" id="tri-name" style="font-size:1.12rem;">รูปห้าเหลี่ยม</div>
+              </div>
+              <div class="stat-tile teal">
+                <div class="label">เส้นทแยงมุมจาก 1 จุดยอด</div>
+                <div class="val" id="tri-diags">2 เส้น</div>
+              </div>
+              <div class="stat-tile amber">
+                <div class="label">จำนวนรูปสามเหลี่ยม ($n - 2$)</div>
+                <div class="val" id="tri-count">3 รูป</div>
+              </div>
+              <div class="stat-tile emerald">
+                <div class="label">แต่ละมุม (ถ้าด้านเท่ามุมเท่า)</div>
+                <div class="val" id="tri-regular">108°</div>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <div class="formula-title">สรุปความสัมพันธ์ (สสวท. ป.6)</div>
+              <div id="tri-formula-katex"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📊 ตารางค้นพบรูปแบบมุมภายใน ($n = 3$ ถึง $10$)</h2>
+          <span class="tag tag-indigo">คลิกแถวเพื่อกระโดดไปดูรูปทันที</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>จำนวนด้าน ($n$)</th>
+                <th>ชื่อรูป</th>
+                <th>เส้นทแยงมุมจาก 1 จุด ($n - 3$)</th>
+                <th>สามเหลี่ยม ($n - 2$)</th>
+                <th>ผลบวกมุมภายใน</th>
+                <th>มุมแต่ละมุม (ด้านเท่า)</th>
+              </tr>
+            </thead>
+            <tbody id="tri-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span style="color:var(--text-subtle); font-size:0.88rem;">เคล็ดลับ: รูปสามเหลี่ยมแต่ละรูปมีผลบวกมุมภายในเท่ากับ $180^\circ$ เสมอ</span>
+        <button type="button" class="btn btn-teal" data-goto="2">ไปขั้นที่ 2: ห้องทดลองพื้นที่ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Polygon Area Labs -->
+    <section class="step-panel" id="panel-step-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>📐 ห้องทดลองพื้นที่รูปหลายเหลี่ยม</h2>
+          <span class="tag tag-teal">เลือกเครื่องคำนวณ SVG ด้านล่าง</span>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="subtab active" data-sub="rhombus">💠 ขนมเปียกปูน / รูปว่าว</button>
+          <button type="button" class="subtab" data-sub="trapezoid">⏢ รูปสี่เหลี่ยมคางหมู</button>
+          <button type="button" class="subtab" data-sub="composite">🧩 แบ่งรูปหลายเหลี่ยมประกอบ</button>
+        </div>
+
+        <!-- Subpanel A: Rhombus / Kite -->
+        <div class="subpanel active" id="sub-rhombus">
+          <div class="grid-2">
+            <div class="svg-stage">
+              <svg id="rk-svg" viewBox="0 0 460 360" aria-label="เครื่องคำนวณพื้นที่รูปสี่เหลี่ยมขนมเปียกปูนและรูปว่าว"></svg>
+              <div class="svg-caption">เส้นทแยงมุมทั้งสองเส้นตัดกันเป็นมุมฉากเสมอ ($90^\circ$)</div>
+            </div>
+            <div>
+              <div class="control-box">
+                <div style="display:flex; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm active" id="rk-mode-rhombus">สี่เหลี่ยมขนมเปียกปูน</button>
+                  <button type="button" class="btn btn-sm" id="rk-mode-kite">รูปสี่เหลี่ยมรูปว่าว</button>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>เส้นทแยงมุมแนวนอน ($d_1$)</span>
+                    <span class="value-pill teal" id="rk-d1-val">10 ซม.</span>
+                  </div>
+                  <input type="range" class="teal-range" id="rk-d1-slider" min="4" max="16" step="1" value="10">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>เส้นทแยงมุมแนวตั้ง ($d_2$)</span>
+                    <span class="value-pill teal" id="rk-d2-val">8 ซม.</span>
+                  </div>
+                  <input type="range" class="teal-range" id="rk-d2-slider" min="4" max="16" step="1" value="8">
+                </div>
+                <div class="slider-row" id="rk-ratio-row" style="display:none;">
+                  <div class="slider-label">
+                    <span>ตำแหน่งจุดตัดด้านบน (สัดส่วนรูปว่าว)</span>
+                    <span class="value-pill amber" id="rk-ratio-val">35%</span>
+                  </div>
+                  <input type="range" class="amber-range" id="rk-ratio-slider" min="25" max="45" step="5" value="35">
+                </div>
+                <div class="slider-row" style="margin-top:0.65rem;">
+                  <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.88rem; cursor:pointer;">
+                    <input type="checkbox" id="rk-show-rect" checked style="width:1.05rem; height:1.05rem; accent-color:var(--teal);">
+                    แสดงกรอบสี่เหลี่ยมผืนผ้าเพื่อเห็นที่มาของ $\frac{1}{2}$
+                  </label>
+                </div>
+              </div>
+
+              <div class="stat-grid">
+                <div class="stat-tile teal">
+                  <div class="label">พื้นที่รูปสี่เหลี่ยม</div>
+                  <div class="val" id="rk-area-val">40 ตร.ซม.</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="label">พื้นที่กรอบผืนผ้า ($d_1 \times d_2$)</div>
+                  <div class="val" id="rk-rect-val">80 ตร.ซม.</div>
+                </div>
+              </div>
+
+              <div class="formula-box teal">
+                <div class="formula-title">วิธีคำนวณทีละขั้น</div>
+                <div id="rk-formula-katex"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel B: Trapezoid -->
+        <div class="subpanel" id="sub-trapezoid">
+          <div class="grid-2">
+            <div class="svg-stage">
+              <svg id="tz-svg" viewBox="0 0 460 360" aria-label="เครื่องคำนวณพื้นที่รูปสี่เหลี่ยมคางหมู"></svg>
+              <div class="svg-caption">ลองเปิด "ต่อรูปกลับหัว" เพื่อดูคางหมู 2 รูปประกอบเป็นสี่เหลี่ยมด้านขนาน!</div>
+            </div>
+            <div>
+              <div class="control-box">
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>ด้านคู่ขนานบน ($a$)</span>
+                    <span class="value-pill teal" id="tz-a-val">6 ซม.</span>
+                  </div>
+                  <input type="range" class="teal-range" id="tz-a-slider" min="3" max="12" step="1" value="6">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>ด้านคู่ขนานล่าง ($b$)</span>
+                    <span class="value-pill teal" id="tz-b-val">10 ซม.</span>
+                  </div>
+                  <input type="range" class="teal-range" id="tz-b-slider" min="5" max="16" step="1" value="10">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>ความสูง ($h$)</span>
+                    <span class="value-pill amber" id="tz-h-val">5 ซม.</span>
+                  </div>
+                  <input type="range" class="amber-range" id="tz-h-slider" min="3" max="10" step="1" value="5">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>เลื่อนด้านบน (เอียงด้านข้าง)</span>
+                    <span class="value-pill" id="tz-skew-val">0</span>
+                  </div>
+                  <input type="range" id="tz-skew-slider" min="-3" max="3" step="1" value="0">
+                </div>
+                <div class="slider-row" style="margin-top:0.65rem;">
+                  <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.88rem; cursor:pointer;">
+                    <input type="checkbox" id="tz-show-double" style="width:1.05rem; height:1.05rem; accent-color:var(--teal);">
+                    ต่อรูปคางหมูกลับหัวอีก 1 รูป (เป็นด้านขนาน)
+                  </label>
+                </div>
+              </div>
+
+              <div class="stat-grid">
+                <div class="stat-tile teal">
+                  <div class="label">พื้นที่คางหมู 1 รูป</div>
+                  <div class="val" id="tz-area-val">40 ตร.ซม.</div>
+                </div>
+                <div class="stat-tile amber">
+                  <div class="label">ผลบวกด้านคู่ขนาน ($a + b$)</div>
+                  <div class="val" id="tz-sum-val">16 ซม.</div>
+                </div>
+              </div>
+
+              <div class="formula-box teal">
+                <div class="formula-title">วิธีคำนวณทีละขั้น</div>
+                <div id="tz-formula-katex"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel C: Composite Polygon Decomposition -->
+        <div class="subpanel" id="sub-composite">
+          <div class="grid-2">
+            <div class="svg-stage">
+              <svg id="cp-svg" viewBox="0 0 460 360" aria-label="การแบ่งรูปหลายเหลี่ยมประกอบ"></svg>
+              <div class="svg-caption">คลิกแต่ละชิ้นส่วนทางขวาเพื่อเปิดเผยวิธีหาพื้นที่ทีละขั้น</div>
+            </div>
+            <div>
+              <div class="control-box">
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-sm active" data-preset="house">🏠 บ้านห้าเหลี่ยม</button>
+                  <button type="button" class="btn btn-sm" data-preset="lshape">🟩 สนามรูปตัว L</button>
+                  <button type="button" class="btn btn-sm" data-preset="arrow">🏷️ ป้ายหกเหลี่ยม</button>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn btn-sm btn-teal" id="cp-toggle-cuts">ซ่อนเส้นแบ่ง</button>
+                  <button type="button" class="btn btn-sm btn-amber" id="cp-reveal-all">เปิดเฉลยทุกชิ้น</button>
+                  <button type="button" class="btn btn-sm" id="cp-reset">รีเซ็ต</button>
+                </div>
+              </div>
+
+              <div class="piece-list" id="cp-piece-list"></div>
+
+              <div class="formula-box emerald" style="margin-top:0.9rem;">
+                <div class="formula-title">สรุปพื้นที่รวมและความยาวรอบรูป</div>
+                <div id="cp-summary-katex"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" data-goto="1">&larr; กลับขั้นที่ 1: มุมภายใน</button>
+        <button type="button" class="btn btn-amber" data-goto="3">ไปขั้นที่ 3: ภารกิจทดสอบ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Explorer Quest Quiz -->
+    <section class="step-panel" id="panel-step-3">
+      <div class="card">
+        <div class="card-header">
+          <h2>🏆 ภารกิจทดสอบ: รูปหลายเหลี่ยม (Explorer Quest)</h2>
+          <button type="button" class="btn btn-sm" id="btn-quiz-restart">↻ เริ่มทำใหม่</button>
+        </div>
+
+        <div id="quiz-live-area">
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-meta">
+              <span id="quiz-step-label">ข้อที่ 1 จาก 5</span>
+              <span id="quiz-score-label">ตอบถูก 0 / 5 ข้อ</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="svg-stage">
+              <svg id="quiz-svg" viewBox="0 0 420 300" aria-label="ภาพประกอบโจทย์"></svg>
+              <div class="svg-caption" id="quiz-topic-tag">หัวข้อ: มุมภายในรูปหลายเหลี่ยม</div>
+            </div>
+
+            <div class="quiz-question-box" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="quiz-q-title" id="quiz-q-text"></div>
+                <div style="font-size:0.86rem; color:var(--text-subtle);" id="quiz-q-hint"></div>
+                <div class="options-grid" id="quiz-options"></div>
+                <div class="feedback-box" id="quiz-feedback"></div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+                <button type="button" class="btn btn-primary" id="btn-quiz-next" style="display:none;">ข้อถัดไป &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-summary-area" style="display:none;">
+          <div class="summary-card">
+            <div class="badge-emoji" id="summary-emoji">🏅</div>
+            <h2 id="summary-title" style="font-size:1.55rem; margin-bottom:0.35rem;">ยอดเยี่ยมมาก นักสำรวจ!</h2>
+            <p id="summary-desc" style="color:var(--text-muted); max-width:52ch; margin:0 auto 1.2rem;"></p>
+            <div class="stat-grid" style="max-width:460px; margin:0 auto 1.35rem;">
+              <div class="stat-tile emerald">
+                <div class="label">คะแนนที่ทำได้</div>
+                <div class="val" id="summary-score">0 / 5</div>
+              </div>
+              <div class="stat-tile amber">
+                <div class="label">XP สะสมทั้งหมด</div>
+                <div class="val" id="summary-xp">0 XP</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-summary-retry">↻ ทำภารกิจอีกครั้ง</button>
+              <button type="button" class="btn" data-goto="1">ทบทวนห้องทดลองมุมภายใน</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn" data-goto="2">&larr; กลับขั้นที่ 2: ห้องทดลองพื้นที่</button>
+        <span style="color:var(--text-subtle); font-size:0.86rem;">กดปุ่ม <kbd>Space</kbd> เพื่อไปข้อถัดไปหลังตอบคำถามแล้ว</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <div id="pen-overlay">
+    <canvas id="pen-canvas"></canvas>
+  </div>
+  <div class="pen-bar" id="pen-bar">
+    <span style="font-size:0.82rem; font-weight:700;">สีปากกา:</span>
+    <button type="button" class="swatch active" data-color="#F43F5E" style="background:#F43F5E;" aria-label="สีแดงชมพู"></button>
+    <button type="button" class="swatch" data-color="#4F46E5" style="background:#4F46E5;" aria-label="สีน้ำเงินม่วง"></button>
+    <button type="button" class="swatch" data-color="#0D9488" style="background:#0D9488;" aria-label="สีเขียวน้ำทะเล"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn btn-sm" id="btn-pen-clear">ล้างเส้น</button>
+    <button type="button" class="btn btn-sm btn-coral" id="btn-pen-close">ปิดปากกา</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Safe Storage Helpers ---------- */
+      function readStore(key, fallback) {
+        try {
+          var val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, value) {
+        try {
+          window.localStorage.setItem(key, String(value));
+        } catch (err) {
+          // Ignore storage errors inside restricted sandboxes
+        }
+      }
+
+      /* ---------- Toast Notification ---------- */
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2100);
+      }
+
+      /* ---------- KaTeX Helper ---------- */
+      function renderMathIn(el) {
+        if (!el) return;
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // Leave raw text safely
+          }
+        }
+      }
+
+      function katexInline(tex) {
+        if (typeof window.katex !== 'undefined' && typeof window.katex.renderToString === 'function') {
+          try {
+            return window.katex.renderToString(tex, { throwOnError: false, displayMode: false });
+          } catch (e) {
+            return tex;
+          }
+        }
+        return tex;
+      }
+
+      function katexDisplay(tex) {
+        if (typeof window.katex !== 'undefined' && typeof window.katex.renderToString === 'function') {
+          try {
+            return window.katex.renderToString(tex, { throwOnError: false, displayMode: true });
+          } catch (e) {
+            return tex;
+          }
+        }
+        return tex;
+      }
+
+      /* ---------- App State ---------- */
+      var state = {
+        step: 1,
+        xp: parseInt(readStore('kdm_p6_07_xp', '0'), 10) || 0,
+        streak: parseInt(readStore('kdm_p6_07_streak', '0'), 10) || 0,
+        fontIdx: 0,
+        theme: readStore('kdm_p6_07_theme', 'light'),
+        // Step 1: Triangulation
+        triN: 5,
+        triAnchor: 0,
+        triVisibleCount: 3, // number of triangles currently shown (0..n-2)
+        triShowAngles: true,
+        triTimer: null,
+        // Step 2: Area labs
+        areaSub: 'rhombus',
+        rkMode: 'rhombus',
+        rkD1: 10,
+        rkD2: 8,
+        rkRatio: 0.35,
+        rkShowRect: true,
+        tzA: 6,
+        tzB: 10,
+        tzH: 5,
+        tzSkew: 0,
+        tzShowDouble: false,
+        cpPreset: 'house',
+        cpShowCuts: true,
+        cpRevealed: {},
+        // Step 3: Quiz
+        quizIdx: 0,
+        quizCorrect: 0,
+        quizAnswered: false,
+        quizFinished: false,
+        // XP Awarded flags for exploration
+        exploredTri: {},
+        exploredArea: {}
+      };
+
+      /* ---------- Gamification HUD ---------- */
+      function updateHUD() {
+        document.getElementById('xp-count').textContent = state.xp;
+        document.getElementById('streak-count').textContent = state.streak;
+      }
+
+      function addXP(amount, msg) {
+        state.xp += amount;
+        writeStore('kdm_p6_07_xp', state.xp);
+        updateHUD();
+        if (msg) showToast(msg + ' (+' + amount + ' XP ⚡)');
+      }
+
+      function setStreak(val) {
+        state.streak = val;
+        writeStore('kdm_p6_07_streak', state.streak);
+        updateHUD();
+      }
+
+      /* ---------- Theme, Font Scale & Fullscreen ---------- */
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        writeStore('kdm_p6_07_theme', t);
+        document.getElementById('btn-theme').textContent = t === 'dark' ? '☀️' : '🌙';
+      }
+
+      var fontScales = [1, 1.12, 1.24];
+      function cycleFont() {
+        state.fontIdx = (state.fontIdx + 1) % fontScales.length;
+        document.documentElement.style.setProperty('--font-scale', fontScales[state.fontIdx]);
+        var labels = ['A+', 'A++', 'A'];
+        document.getElementById('btn-font').textContent = labels[state.fontIdx];
+        showToast('ขนาดตัวอักษร: ' + Math.round(fontScales[state.fontIdx] * 100) + '%');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {
+              showToast('ไม่สามารถเปิดเต็มจอได้ในมุมมองนี้');
+            });
+          } else {
+            showToast('เบราว์เซอร์ไม่รองรับโหมดเต็มจอ');
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        }
+      }
+
+      /* ---------- Step Navigation ---------- */
+      function goToStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-tab').forEach(function (tab) {
+          tab.classList.toggle('active', Number(tab.getAttribute('data-step')) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach(function (panel, idx) {
+          panel.classList.toggle('active', idx + 1 === stepNum);
+        });
+        if (stepNum === 1) renderTriangulation();
+        if (stepNum === 2) {
+          renderRhombusKite();
+          renderTrapezoid();
+          renderComposite();
+        }
+        if (stepNum === 3 && !state.quizFinished) renderQuizQuestion();
+      }
+
+      /* ---------- SVG Helper ---------- */
+      function svgEl(tag, attrs, text) {
+        var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            el.setAttribute(k, attrs[k]);
+          });
+        }
+        if (text !== undefined && text !== null) {
+          el.textContent = text;
+        }
+        return el;
+      }
+
+      function formatNum(num) {
+        if (Number.isInteger(num)) return String(num);
+        return Number(num.toFixed(2)).toString();
+      }
+
+      /* ---------- STEP 1: Triangulation Explorer ---------- */
+      var polyNames = {
+        3: 'รูปสามเหลี่ยม',
+        4: 'รูปสี่เหลี่ยม',
+        5: 'รูปห้าเหลี่ยม',
+        6: 'รูปหกเหลี่ยม',
+        7: 'รูปเจ็ดเหลี่ยม',
+        8: 'รูปแปดเหลี่ยม',
+        9: 'รูปเก้าเหลี่ยม',
+        10: 'รูปสิบเหลี่ยม'
+      };
+
+      var triPalette = [
+        'rgba(79, 70, 229, 0.20)',
+        'rgba(13, 148, 136, 0.20)',
+        'rgba(245, 158, 11, 0.22)',
+        'rgba(244, 63, 94, 0.18)',
+        'rgba(16, 185, 129, 0.20)',
+        'rgba(99, 102, 241, 0.24)',
+        'rgba(20, 184, 166, 0.24)',
+        'rgba(251, 146, 60, 0.24)'
+      ];
+
+      function stopTriAnim() {
+        if (state.triTimer) {
+          clearInterval(state.triTimer);
+          state.triTimer = null;
+        }
+      }
+
+      function buildTriTable() {
+        var tbody = document.getElementById('tri-table-body');
+        tbody.innerHTML = '';
+        for (var n = 3; n <= 10; n++) {
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-n', String(n));
+          tr.style.cursor = 'pointer';
+          var diags = n - 3;
+          var tris = n - 2;
+          var sum = tris * 180;
+          var each = sum / n;
+          tr.innerHTML =
+            '<td>' + n + ' ด้าน</td>' +
+            '<td style="text-align:left; font-weight:600;">' + polyNames[n] + '</td>' +
+            '<td>' + diags + ' เส้น</td>' +
+            '<td>' + tris + ' รูป</td>' +
+            '<td>' + sum.toLocaleString() + '°</td>' +
+            '<td>' + formatNum(each) + '°</td>';
+          (function (sides) {
+            tr.addEventListener('click', function () {
+              stopTriAnim();
+              state.triN = sides;
+              state.triAnchor = state.triAnchor % sides;
+              state.triVisibleCount = sides - 2;
+              document.getElementById('tri-n-slider').value = String(sides);
+              renderTriangulation();
+            });
+          })(n);
+          tbody.appendChild(tr);
+        }
+      }
+
+      function renderTriangulation() {
+        var n = state.triN;
+        if (state.triAnchor >= n) state.triAnchor = 0;
+        var totalTris = n - 2;
+        if (state.triVisibleCount > totalTris) state.triVisibleCount = totalTris;
+        if (state.triVisibleCount < 0) state.triVisibleCount = 0;
+
+        var cx = 230, cy = 195, R = 142;
+        var pts = [];
+        for (var i = 0; i < n; i++) {
+          var ang = (-Math.PI / 2) + (2 * Math.PI * i) / n;
+          pts.push({
+            x: cx + R * Math.cos(ang),
+            y: cy + R * Math.sin(ang),
+            ang: ang
+          });
+        }
+
+        var svg = document.getElementById('tri-svg');
+        svg.innerHTML = '';
+
+        // Subtle circle guide
+        svg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: R,
+          fill: 'none',
+          stroke: 'var(--svg-grid)',
+          'stroke-width': 1.5,
+          'stroke-dasharray': '5 5'
+        }));
+
+        // Base polygon fill
+        var polyStr = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+        svg.appendChild(svgEl('polygon', {
+          points: polyStr,
+          fill: 'var(--surface)',
+          stroke: 'var(--indigo)',
+          'stroke-width': 3.5,
+          'stroke-linejoin': 'round'
+        }));
+
+        // Draw triangles from anchor
+        var aIdx = state.triAnchor;
+        var ordered = [];
+        for (var k = 0; k < n; k++) {
+          ordered.push((aIdx + k) % n);
+        }
+
+        for (var t = 0; t < state.triVisibleCount; t++) {
+          var p0 = pts[ordered[0]];
+          var p1 = pts[ordered[t + 1]];
+          var p2 = pts[ordered[t + 2]];
+          svg.appendChild(svgEl('polygon', {
+            points: p0.x.toFixed(1) + ',' + p0.y.toFixed(1) + ' ' +
+                    p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ' ' +
+                    p2.x.toFixed(1) + ',' + p2.y.toFixed(1),
+            fill: triPalette[t % triPalette.length],
+            stroke: 'none'
+          }));
+
+          if (state.triShowAngles) {
+            var tx = (p0.x + p1.x + p2.x) / 3;
+            var ty = (p0.y + p1.y + p2.y) / 3;
+            svg.appendChild(svgEl('circle', {
+              cx: tx, cy: ty, r: 13,
+              fill: 'var(--svg-label-bg)',
+              stroke: 'var(--border-strong)',
+              'stroke-width': 1.5
+            }));
+            svg.appendChild(svgEl('text', {
+              x: tx, y: ty + 4.5,
+              'text-anchor': 'middle',
+              'font-size': 12.5,
+              'font-weight': 700,
+              fill: 'var(--text)'
+            }, String(t + 1)));
+          }
+        }
+
+        // Draw diagonals from anchor
+        var diagCount = Math.min(Math.max(0, state.triVisibleCount - 1), n - 3);
+        if (state.triVisibleCount === totalTris) diagCount = n - 3;
+        for (var d = 0; d < diagCount; d++) {
+          var targetIdx = ordered[d + 2];
+          svg.appendChild(svgEl('line', {
+            x1: pts[aIdx].x, y1: pts[aIdx].y,
+            x2: pts[targetIdx].x, y2: pts[targetIdx].y,
+            stroke: 'var(--coral)',
+            'stroke-width': 2.8,
+            'stroke-dasharray': '7 5'
+          }));
+        }
+
+        // Outer border crisp
+        svg.appendChild(svgEl('polygon', {
+          points: polyStr,
+          fill: 'none',
+          stroke: 'var(--indigo)',
+          'stroke-width': 3.5,
+          'stroke-linejoin': 'round'
+        }));
+
+        // Regular angle indicator at vertex next to anchor
+        if (state.triShowAngles) {
+          var eachAng = ((n - 2) * 180) / n;
+          var labelV = pts[(aIdx + 1) % n];
+          var lx = labelV.x + (cx - labelV.x) * 0.25;
+          var ly = labelV.y + (cy - labelV.y) * 0.25;
+          svg.appendChild(svgEl('rect', {
+            x: lx - 26, y: ly - 11, width: 52, height: 22, rx: 11,
+            fill: 'var(--emerald)',
+            stroke: '#FFFFFF',
+            'stroke-width': 1.5
+          }));
+          svg.appendChild(svgEl('text', {
+            x: lx, y: ly + 4.5,
+            'text-anchor': 'middle',
+            'font-size': 11.5,
+            'font-weight': 700,
+            fill: '#FFFFFF'
+          }, formatNum(eachAng) + '°'));
+        }
+
+        // Vertices (clickable to change anchor!)
+        for (var v = 0; v < n; v++) {
+          var p = pts[v];
+          var isAnchor = v === aIdx;
+          var dot = svgEl('circle', {
+            cx: p.x, cy: p.y,
+            r: isAnchor ? 12 : 8.5,
+            fill: isAnchor ? 'var(--amber)' : 'var(--surface)',
+            stroke: isAnchor ? 'var(--amber-dark)' : 'var(--indigo)',
+            'stroke-width': 3,
+            style: 'cursor:pointer;'
+          });
+          (function (vertexIndex) {
+            dot.addEventListener('click', function () {
+              stopTriAnim();
+              state.triAnchor = vertexIndex;
+              state.triVisibleCount = state.triN - 2;
+              renderTriangulation();
+            });
+          })(v);
+          svg.appendChild(dot);
+
+          var labelR = R + 24;
+          var vx = cx + labelR * Math.cos(p.ang);
+          var vy = cy + labelR * Math.sin(p.ang);
+          svg.appendChild(svgEl('text', {
+            x: vx, y: vy + 4.5,
+            'text-anchor': 'middle',
+            'font-size': 12.5,
+            'font-weight': 700,
+            fill: isAnchor ? 'var(--amber-dark)' : 'var(--text-muted)'
+          }, 'V' + (v + 1)));
+        }
+
+        // Update Stats & UI
+        var diagsTotal = n - 3;
+        var sum = totalTris * 180;
+        var regular = sum / n;
+        document.getElementById('tri-n-badge').textContent = n + ' ด้าน';
+        document.getElementById('tri-name').textContent = polyNames[n];
+        document.getElementById('tri-diags').textContent = diagsTotal + ' เส้น';
+        document.getElementById('tri-count').textContent = state.triVisibleCount + ' / ' + totalTris + ' รูป';
+        document.getElementById('tri-regular').textContent = formatNum(regular) + '°';
+
+        document.getElementById('tri-formula-katex').innerHTML =
+          '<div style="margin-bottom:0.35rem;">' + katexInline('\\text{ผลบวกมุมภายใน} = (n - 2) \\times 180^\\circ') + '</div>' +
+          '<div style="margin-bottom:0.35rem;">' + katexInline('= (' + n + ' - 2) \\times 180^\\circ = ' + totalTris + ' \\times 180^\\circ = ' + sum.toLocaleString() + '^\\circ') + '</div>' +
+          '<div>' + katexInline('\\text{ถ้าด้านเท่ามุมเท่า แต่ละมุม} = \\frac{' + sum + '^\\circ}{' + n + '} = ' + formatNum(regular) + '^\\circ') + '</div>';
+
+        // Quick pills active state
+        document.querySelectorAll('#tri-quick-pills button').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-n')) === n);
+        });
+
+        // Table highlight
+        document.querySelectorAll('#tri-table-body tr').forEach(function (row) {
+          row.classList.toggle('row-active', Number(row.getAttribute('data-n')) === n);
+        });
+
+        // Exploration XP bonus when testing new n
+        if (!state.exploredTri[n] && n !== 5) {
+          state.exploredTri[n] = true;
+          addXP(5, 'สำรวจ' + polyNames[n]);
+        }
+      }
+
+      function playTriAnimation() {
+        stopTriAnim();
+        state.triVisibleCount = 0;
+        renderTriangulation();
+        state.triTimer = setInterval(function () {
+          state.triVisibleCount += 1;
+          renderTriangulation();
+          if (state.triVisibleCount >= state.triN - 2) {
+            stopTriAnim();
+            showToast('แบ่ง' + polyNames[state.triN] + 'ได้ ' + (state.triN - 2) + ' รูปสามเหลี่ยม!');
+          }
+        }, 620);
+      }
+
+      /* ---------- STEP 2A: Rhombus & Kite ---------- */
+      function renderRhombusKite() {
+        var d1 = state.rkD1;
+        var d2 = state.rkD2;
+        var ratio = state.rkMode === 'rhombus' ? 0.5 : state.rkRatio;
+        var scale = 17; // px per cm
+        var cx = 230, cy = 180;
+        var halfW = (d1 * scale) / 2;
+        var topH = d2 * scale * ratio;
+        var botH = d2 * scale * (1 - ratio);
+        var topY = cy - (d2 * scale) / 2;
+        var botY = cy + (d2 * scale) / 2;
+        var crossY = topY + topH;
+
+        var topPt = { x: cx, y: topY };
+        var rightPt = { x: cx + halfW, y: crossY };
+        var botPt = { x: cx, y: botY };
+        var leftPt = { x: cx - halfW, y: crossY };
+
+        var svg = document.getElementById('rk-svg');
+        svg.innerHTML = '';
+
+        // Bounding rectangle proof
+        if (state.rkShowRect) {
+          svg.appendChild(svgEl('rect', {
+            x: cx - halfW, y: topY,
+            width: d1 * scale, height: d2 * scale,
+            fill: 'rgba(245, 158, 11, 0.10)',
+            stroke: 'var(--amber-dark)',
+            'stroke-width': 2,
+            'stroke-dasharray': '7 5'
+          }));
+          svg.appendChild(svgEl('text', {
+            x: cx, y: topY - 10,
+            'text-anchor': 'middle',
+            'font-size': 12.5,
+            'font-weight': 700,
+            fill: 'var(--amber-dark)'
+          }, 'กรอบผืนผ้า: ' + d1 + ' × ' + d2 + ' = ' + (d1 * d2) + ' ตร.ซม.'));
+        }
+
+        // Main polygon
+        var ptsStr = [topPt, rightPt, botPt, leftPt].map(function (p) {
+          return p.x.toFixed(1) + ',' + p.y.toFixed(1);
+        }).join(' ');
+        svg.appendChild(svgEl('polygon', {
+          points: ptsStr,
+          fill: 'rgba(13, 148, 136, 0.22)',
+          stroke: 'var(--teal)',
+          'stroke-width': 3.5,
+          'stroke-linejoin': 'round'
+        }));
+
+        // Right angle marker at diagonal intersection
+        svg.appendChild(svgEl('polyline', {
+          points: (cx + 12) + ',' + crossY + ' ' + (cx + 12) + ',' + (crossY - 12) + ' ' + cx + ',' + (crossY - 12),
+          fill: 'none',
+          stroke: 'var(--coral)',
+          'stroke-width': 2.2
+        }));
+
+        // Diagonals
+        svg.appendChild(svgEl('line', {
+          x1: leftPt.x, y1: leftPt.y, x2: rightPt.x, y2: rightPt.y,
+          stroke: 'var(--indigo)', 'stroke-width': 2.8, 'stroke-dasharray': '6 4'
+        }));
+        svg.appendChild(svgEl('line', {
+          x1: topPt.x, y1: topPt.y, x2: botPt.x, y2: botPt.y,
+          stroke: 'var(--coral)', 'stroke-width': 2.8, 'stroke-dasharray': '6 4'
+        }));
+
+        // Labels for d1 and d2
+        svg.appendChild(svgEl('rect', {
+          x: cx + halfW * 0.24 - 36, y: crossY + 8, width: 72, height: 22, rx: 11,
+          fill: 'var(--indigo)', stroke: '#FFFFFF', 'stroke-width': 1.2
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx + halfW * 0.24, y: crossY + 23,
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#FFFFFF'
+        }, 'd₁ = ' + d1 + ' ซม.'));
+
+        svg.appendChild(svgEl('rect', {
+          x: cx - 78, y: crossY - (botY - topY) * 0.26 - 11, width: 72, height: 22, rx: 11,
+          fill: 'var(--coral)', stroke: '#FFFFFF', 'stroke-width': 1.2
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx - 42, y: crossY - (botY - topY) * 0.26 + 4,
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#FFFFFF'
+        }, 'd₂ = ' + d2 + ' ซม.'));
+
+        // Vertices
+        [topPt, rightPt, botPt, leftPt].forEach(function (p) {
+          svg.appendChild(svgEl('circle', {
+            cx: p.x, cy: p.y, r: 5.5,
+            fill: 'var(--surface)', stroke: 'var(--teal-dark)', 'stroke-width': 2.5
+          }));
+        });
+
+        // Update readouts
+        var area = 0.5 * d1 * d2;
+        var rectArea = d1 * d2;
+        document.getElementById('rk-d1-val').textContent = d1 + ' ซม.';
+        document.getElementById('rk-d2-val').textContent = d2 + ' ซม.';
+        document.getElementById('rk-ratio-val').textContent = Math.round(state.rkRatio * 100) + '%';
+        document.getElementById('rk-ratio-row').style.display = state.rkMode === 'kite' ? 'block' : 'none';
+        document.getElementById('rk-area-val').textContent = formatNum(area) + ' ตร.ซม.';
+        document.getElementById('rk-rect-val').textContent = formatNum(rectArea) + ' ตร.ซม.';
+        document.getElementById('rk-mode-rhombus').classList.toggle('active', state.rkMode === 'rhombus');
+        document.getElementById('rk-mode-kite').classList.toggle('active', state.rkMode === 'kite');
+
+        var shapeLabel = state.rkMode === 'rhombus' ? 'ขนมเปียกปูน' : 'รูปว่าว';
+        document.getElementById('rk-formula-katex').innerHTML =
+          '<div style="margin-bottom:0.35rem;">' + katexInline('\\text{พื้นที่' + shapeLabel + '} = \\frac{1}{2} \\times \\text{ผลคูณของเส้นทแยงมุม}') + '</div>' +
+          '<div>' + katexInline('= \\frac{1}{2} \\times ' + d1 + ' \\times ' + d2 + ' = \\frac{' + (d1 * d2) + '}{2} = ' + formatNum(area) + '\\text{ ตร.ซม.}') + '</div>';
+      }
+
+      /* ---------- STEP 2B: Trapezoid ---------- */
+      function renderTrapezoid() {
+        var a = state.tzA;
+        var b = state.tzB;
+        var h = state.tzH;
+        var skew = state.tzSkew;
+        var scale = 18;
+        var showDouble = state.tzShowDouble;
+
+        var totalSpan = showDouble ? (a + b) * scale : Math.max(a, b) * scale;
+        var fitScale = totalSpan > 390 ? scale * (390 / totalSpan) : scale;
+        var cx = 230;
+        var cy = 185;
+        var H = h * fitScale;
+        var yTop = cy - H / 2;
+        var yBot = cy + H / 2;
+
+        var botLeft = { x: cx - (showDouble ? ((a + b) * fitScale) / 2 : (b * fitScale) / 2), y: yBot };
+        var botRight = { x: botLeft.x + b * fitScale, y: yBot };
+        var topCenter = (botLeft.x + botRight.x) / 2 + skew * fitScale * 0.45;
+        var topLeft = { x: topCenter - (a * fitScale) / 2, y: yTop };
+        var topRight = { x: topCenter + (a * fitScale) / 2, y: yTop };
+
+        var svg = document.getElementById('tz-svg');
+        svg.innerHTML = '';
+
+        // Flipped second trapezoid for parallelogram proof
+        if (showDouble) {
+          var gTopLeft = { x: topRight.x, y: yTop };
+          var gTopRight = { x: topRight.x + b * fitScale, y: yTop };
+          var gBotRight = { x: botRight.x + a * fitScale, y: yBot };
+          var gBotLeft = { x: botRight.x, y: yBot };
+          svg.appendChild(svgEl('polygon', {
+            points: [gTopLeft, gTopRight, gBotRight, gBotLeft].map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '),
+            fill: 'rgba(245, 158, 11, 0.22)',
+            stroke: 'var(--amber-dark)',
+            'stroke-width': 2.5,
+            'stroke-dasharray': '7 4',
+            'stroke-linejoin': 'round'
+          }));
+          svg.appendChild(svgEl('text', {
+            x: (gTopLeft.x + gBotRight.x) / 2,
+            y: cy + 5,
+            'text-anchor': 'middle',
+            'font-size': 12.5,
+            'font-weight': 700,
+            fill: 'var(--amber-dark)'
+          }, 'รูปที่ 2 (กลับหัว)'));
+          // Dimension labels for second shape
+          svg.appendChild(svgEl('text', {
+            x: (gTopLeft.x + gTopRight.x) / 2, y: yTop - 10,
+            'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--amber-dark)'
+          }, 'b = ' + b + ' ซม.'));
+          svg.appendChild(svgEl('text', {
+            x: (gBotLeft.x + gBotRight.x) / 2, y: yBot + 20,
+            'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--amber-dark)'
+          }, 'a = ' + a + ' ซม.'));
+        }
+
+        // Primary trapezoid
+        svg.appendChild(svgEl('polygon', {
+          points: [topLeft, topRight, botRight, botLeft].map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '),
+          fill: 'rgba(13, 148, 136, 0.22)',
+          stroke: 'var(--teal)',
+          'stroke-width': 3.5,
+          'stroke-linejoin': 'round'
+        }));
+
+        // Parallel ticks
+        var midTopX = (topLeft.x + topRight.x) / 2;
+        var midBotX = (botLeft.x + botRight.x) / 2;
+        svg.appendChild(svgEl('polyline', {
+          points: (midTopX - 5) + ',' + (yTop - 5) + ' ' + (midTopX + 2) + ',' + yTop + ' ' + (midTopX - 5) + ',' + (yTop + 5),
+          fill: 'none', stroke: 'var(--teal-dark)', 'stroke-width': 2.2
+        }));
+        svg.appendChild(svgEl('polyline', {
+          points: (midBotX - 5) + ',' + (yBot - 5) + ' ' + (midBotX + 2) + ',' + yBot + ' ' + (midBotX - 5) + ',' + (yBot + 5),
+          fill: 'none', stroke: 'var(--teal-dark)', 'stroke-width': 2.2
+        }));
+
+        // Height dashed line
+        var hx = Math.max(Math.min(midTopX, botRight.x - 10), botLeft.x + 10);
+        svg.appendChild(svgEl('line', {
+          x1: hx, y1: yTop, x2: hx, y2: yBot,
+          stroke: 'var(--coral)', 'stroke-width': 2.6, 'stroke-dasharray': '6 4'
+        }));
+        svg.appendChild(svgEl('polyline', {
+          points: (hx + 10) + ',' + yBot + ' ' + (hx + 10) + ',' + (yBot - 10) + ' ' + hx + ',' + (yBot - 10),
+          fill: 'none', stroke: 'var(--coral)', 'stroke-width': 2
+        }));
+
+        // Labels
+        svg.appendChild(svgEl('text', {
+          x: midTopX, y: yTop - 10,
+          'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--teal-dark)'
+        }, 'a = ' + a + ' ซม.'));
+        svg.appendChild(svgEl('text', {
+          x: midBotX, y: yBot + 20,
+          'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--teal-dark)'
+        }, 'b = ' + b + ' ซม.'));
+
+        svg.appendChild(svgEl('rect', {
+          x: hx + 6, y: cy - 11, width: 62, height: 22, rx: 11,
+          fill: 'var(--coral)', stroke: '#FFFFFF', 'stroke-width': 1.2
+        }));
+        svg.appendChild(svgEl('text', {
+          x: hx + 37, y: cy + 4,
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#FFFFFF'
+        }, 'h = ' + h + ' ซม.'));
+
+        // Vertices
+        [topLeft, topRight, botRight, botLeft].forEach(function (p) {
+          svg.appendChild(svgEl('circle', {
+            cx: p.x, cy: p.y, r: 5,
+            fill: 'var(--surface)', stroke: 'var(--teal-dark)', 'stroke-width': 2.5
+          }));
+        });
+
+        var sumAB = a + b;
+        var area = 0.5 * h * sumAB;
+        document.getElementById('tz-a-val').textContent = a + ' ซม.';
+        document.getElementById('tz-b-val').textContent = b + ' ซม.';
+        document.getElementById('tz-h-val').textContent = h + ' ซม.';
+        document.getElementById('tz-skew-val').textContent = skew === 0 ? 'สมมาตร' : (skew > 0 ? 'ขวา +' + skew : 'ซ้าย ' + skew);
+        document.getElementById('tz-area-val').textContent = formatNum(area) + ' ตร.ซม.';
+        document.getElementById('tz-sum-val').textContent = sumAB + ' ซม.';
+
+        document.getElementById('tz-formula-katex').innerHTML =
+          '<div style="margin-bottom:0.35rem;">' + katexInline('\\text{พื้นที่คางหมู} = \\frac{1}{2} \\times \\text{สูง} \\times \\text{ผลบวกด้านคู่ขนาน}') + '</div>' +
+          '<div>' + katexInline('= \\frac{1}{2} \\times ' + h + ' \\times (' + a + ' + ' + b + ') = \\frac{1}{2} \\times ' + h + ' \\times ' + sumAB + ' = ' + formatNum(area) + '\\text{ ตร.ซม.}') + '</div>';
+      }
+
+      /* ---------- STEP 2C: Composite Polygons ---------- */
+      var compositePresets = {
+        house: {
+          title: 'บ้านห้าเหลี่ยม',
+          perimeter: 30,
+          perimText: '5 + 5 + 6 + 8 + 6 = 30 ม.',
+          pieces: [
+            {
+              id: 'p1',
+              name: 'ชิ้นที่ 1: ตัวบ้าน (สี่เหลี่ยมผืนผ้า)',
+              color: 'rgba(79, 70, 229, 0.24)',
+              stroke: '#4F46E5',
+              points: '150,175 310,175 310,305 150,305',
+              cx: 230, cy: 242,
+              formula: '8 \\times 6 = 48\\text{ ตร.ม.}',
+              area: 48
+            },
+            {
+              id: 'p2',
+              name: 'ชิ้นที่ 2: หลังคา (สามเหลี่ยม)',
+              color: 'rgba(244, 63, 94, 0.24)',
+              stroke: '#F43F5E',
+              points: '150,175 230,85 310,175',
+              cx: 230, cy: 145,
+              formula: '\\frac{1}{2} \\times 8 \\times 3 = 12\\text{ ตร.ม.}',
+              area: 12
+            }
+          ],
+          cuts: [{ x1: 150, y1: 175, x2: 310, y2: 175 }],
+          labels: [
+            { x: 230, y: 325, text: '8 ม.' },
+            { x: 332, y: 242, text: '6 ม.' },
+            { x: 128, y: 242, text: '6 ม.' },
+            { x: 174, y: 122, text: '5 ม.' },
+            { x: 286, y: 122, text: '5 ม.' },
+            { x: 246, y: 132, text: 'สูง 3 ม.', color: '#BE123C' }
+          ],
+          heightLine: { x1: 230, y1: 85, x2: 230, y2: 175 }
+        },
+        lshape: {
+          title: 'สนามรูปตัว L',
+          perimeter: 36,
+          perimText: '10 + 8 + 4 + 4 + 6 + 4 = 36 ม.',
+          pieces: [
+            {
+              id: 'p1',
+              name: 'ชิ้นที่ 1: แนวตั้งซ้าย (สี่เหลี่ยมผืนผ้า)',
+              color: 'rgba(13, 148, 136, 0.24)',
+              stroke: '#0D9488',
+              points: '125,75 225,75 225,285 125,285',
+              cx: 175, cy: 180,
+              formula: '4 \\times 8 = 32\\text{ ตร.ม.}',
+              area: 32
+            },
+            {
+              id: 'p2',
+              name: 'ชิ้นที่ 2: แนวนอนขวา (สี่เหลี่ยมผืนผ้า)',
+              color: 'rgba(245, 158, 11, 0.24)',
+              stroke: '#B45309',
+              points: '225,180 375,180 375,285 225,285',
+              cx: 300, cy: 235,
+              formula: '6 \\times 4 = 24\\text{ ตร.ม.}',
+              area: 24
+            }
+          ],
+          cuts: [{ x1: 225, y1: 180, x2: 225, y2: 285 }],
+          labels: [
+            { x: 175, y: 63, text: '4 ม.' },
+            { x: 102, y: 180, text: '8 ม.' },
+            { x: 250, y: 306, text: 'รวม 10 ม.' },
+            { x: 397, y: 232, text: '4 ม.' },
+            { x: 300, y: 168, text: '6 ม.' },
+            { x: 244, y: 128, text: '4 ม.' }
+          ]
+        },
+        arrow: {
+          title: 'ป้ายหกเหลี่ยม',
+          perimeter: 36,
+          perimText: '8 + 5 + 5 + 8 + 5 + 5 = 36 ม.',
+          pieces: [
+            {
+              id: 'p1',
+              name: 'ชิ้นที่ 1: กลางป้าย (สี่เหลี่ยมผืนผ้า)',
+              color: 'rgba(79, 70, 229, 0.24)',
+              stroke: '#4F46E5',
+              points: '140,120 320,120 320,240 140,240',
+              cx: 230, cy: 180,
+              formula: '8 \\times 6 = 48\\text{ ตร.ม.}',
+              area: 48
+            },
+            {
+              id: 'p2',
+              name: 'ชิ้นที่ 2: ปีกซ้าย (สามเหลี่ยม)',
+              color: 'rgba(16, 185, 129, 0.24)',
+              stroke: '#047857',
+              points: '140,120 65,180 140,240',
+              cx: 112, cy: 180,
+              formula: '\\frac{1}{2} \\times 6 \\times 4 = 12\\text{ ตร.ม.}',
+              area: 12
+            },
+            {
+              id: 'p3',
+              name: 'ชิ้นที่ 3: ปีกขวา (สามเหลี่ยม)',
+              color: 'rgba(244, 63, 94, 0.22)',
+              stroke: '#F43F5E',
+              points: '320,120 395,180 320,240',
+              cx: 348, cy: 180,
+              formula: '\\frac{1}{2} \\times 6 \\times 4 = 12\\text{ ตร.ม.}',
+              area: 12
+            }
+          ],
+          cuts: [
+            { x1: 140, y1: 120, x2: 140, y2: 240 },
+            { x1: 320, y1: 120, x2: 320, y2: 240 }
+          ],
+          labels: [
+            { x: 230, y: 108, text: '8 ม.' },
+            { x: 230, y: 260, text: '8 ม.' },
+            { x: 96, y: 138, text: '5 ม.' },
+            { x: 96, y: 228, text: '5 ม.' },
+            { x: 364, y: 138, text: '5 ม.' },
+            { x: 364, y: 228, text: '5 ม.' },
+            { x: 164, y: 185, text: '6 ม.', color: '#4F46E5' },
+            { x: 355, y: 164, text: 'สูง 4 ม.', color: '#BE123C' }
+          ],
+          heightLine: { x1: 320, y1: 180, x2: 395, y2: 180 }
+        }
+      };
+
+      function renderComposite() {
+        var preset = compositePresets[state.cpPreset];
+        var svg = document.getElementById('cp-svg');
+        svg.innerHTML = '';
+
+        // Draw pieces
+        preset.pieces.forEach(function (pc, idx) {
+          var isRev = Boolean(state.cpRevealed[pc.id]);
+          var poly = svgEl('polygon', {
+            points: pc.points,
+            fill: (state.cpShowCuts || isRev) ? pc.color : 'rgba(79, 70, 229, 0.14)',
+            stroke: state.cpShowCuts ? pc.stroke : 'var(--indigo)',
+            'stroke-width': 3,
+            'stroke-linejoin': 'round',
+            style: 'cursor:pointer;'
+          });
+          poly.addEventListener('click', function () {
+            state.cpRevealed[pc.id] = true;
+            renderComposite();
+          });
+          svg.appendChild(poly);
+
+          if (state.cpShowCuts || isRev) {
+            svg.appendChild(svgEl('circle', {
+              cx: pc.cx, cy: pc.cy, r: 15,
+              fill: isRev ? 'var(--emerald)' : 'var(--svg-label-bg)',
+              stroke: isRev ? '#FFFFFF' : pc.stroke,
+              'stroke-width': 2
+            }));
+            svg.appendChild(svgEl('text', {
+              x: pc.cx, y: pc.cy + 5,
+              'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700,
+              fill: isRev ? '#FFFFFF' : 'var(--text)'
+            }, String(idx + 1)));
+          }
+        });
+
+        // Optional height dashed line
+        if (state.cpShowCuts && preset.heightLine) {
+          svg.appendChild(svgEl('line', {
+            x1: preset.heightLine.x1, y1: preset.heightLine.y1,
+            x2: preset.heightLine.x2, y2: preset.heightLine.y2,
+            stroke: 'var(--coral)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4'
+          }));
+        }
+
+        // Cut lines
+        if (state.cpShowCuts) {
+          preset.cuts.forEach(function (c) {
+            svg.appendChild(svgEl('line', {
+              x1: c.x1, y1: c.y1, x2: c.x2, y2: c.y2,
+              stroke: 'var(--coral)', 'stroke-width': 3, 'stroke-dasharray': '7 5'
+            }));
+          });
+        }
+
+        // Dimension labels
+        preset.labels.forEach(function (lb) {
+          svg.appendChild(svgEl('text', {
+            x: lb.x, y: lb.y,
+            'text-anchor': 'middle',
+            'font-size': 12.5,
+            'font-weight': 700,
+            fill: lb.color || 'var(--text)'
+          }, lb.text));
+        });
+
+        // Piece list UI
+        var list = document.getElementById('cp-piece-list');
+        list.innerHTML = '';
+        var totalArea = 0;
+        var allDone = true;
+        preset.pieces.forEach(function (pc) {
+          var isRev = Boolean(state.cpRevealed[pc.id]);
+          if (isRev) totalArea += pc.area;
+          else allDone = false;
+
+          var item = document.createElement('div');
+          item.className = 'piece-item' + (isRev ? ' revealed' : '');
+          item.innerHTML =
+            '<div class="piece-head">' +
+              '<span>' + pc.name + '</span>' +
+              '<span style="font-size:0.84rem; color:' + (isRev ? 'var(--emerald-dark)' : 'var(--indigo)') + ';">' + (isRev ? pc.area + ' ตร.ม.' : 'คลิกเพื่อคิดพื้นที่') + '</span>' +
+            '</div>' +
+            (isRev ? '<div class="piece-body">' + katexInline('\\text{พื้นที่} = ' + pc.formula) + '</div>' : '');
+          item.addEventListener('click', function () {
+            if (!state.cpRevealed[pc.id]) {
+              state.cpRevealed[pc.id] = true;
+              if (!state.exploredArea[state.cpPreset + '_' + pc.id]) {
+                state.exploredArea[state.cpPreset + '_' + pc.id] = true;
+                addXP(5, 'แยกชิ้นส่วนสำเร็จ');
+              }
+              renderComposite();
+            }
+          });
+          list.appendChild(item);
+        });
+
+        // Preset buttons active
+        document.querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-preset') === state.cpPreset);
+        });
+
+        document.getElementById('cp-toggle-cuts').textContent = state.cpShowCuts ? 'ซ่อนเส้นแบ่ง' : 'แสดงเส้นแบ่ง';
+
+        var sumBox = document.getElementById('cp-summary-katex');
+        if (allDone) {
+          sumBox.innerHTML =
+            '<div style="margin-bottom:0.3rem;">' + katexInline('\\text{พื้นที่รวม} = ' + preset.pieces.map(function (p) { return p.area; }).join(' + ') + ' = ' + totalArea + '\\text{ ตร.ม.}') + '</div>' +
+            '<div style="font-size:0.88rem; color:var(--text-muted);">ความยาวรอบรูป: ' + preset.perimText + '</div>';
+        } else {
+          sumBox.innerHTML =
+            '<div>พื้นที่ที่เปิดเผยแล้ว: <strong>' + totalArea + ' ตร.ม.</strong> (คลิกชิ้นส่วนให้ครบเพื่อสรุปพื้นที่รวม)</div>';
+        }
+      }
+
+      /* ---------- STEP 3: Explorer Quest Quiz ---------- */
+      var quizData = [
+        {
+          topic: 'ผลบวกมุมภายในรูปหลายเหลี่ยม',
+          question: 'รูปแปดเหลี่ยมมีผลบวกของขนาดของมุมภายในเท่ากับกี่องศา?',
+          hint: 'ใช้สูตร (n − 2) × 180° โดยที่ n = 8',
+          options: ['720°', '900°', '1,080°', '1,440°'],
+          answer: 2,
+          explain: 'รูปแปดเหลี่ยมมี $n = 8$ ด้าน แบ่งเป็นรูปสามเหลี่ยมได้ $8 - 2 = 6$ รูป ดังนั้นผลบวกมุมภายใน $= 6 \\times 180^\\circ = 1{,}080^\\circ$',
+          draw: function (svg) {
+            var cx = 210, cy = 150, R = 102, n = 8, pts = [];
+            for (var i = 0; i < n; i++) {
+              var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+              pts.push({ x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) });
+            }
+            svg.appendChild(svgEl('polygon', {
+              points: pts.map(function (p) { return p.x + ',' + p.y; }).join(' '),
+              fill: 'rgba(79,70,229,0.18)', stroke: 'var(--indigo)', 'stroke-width': 3
+            }));
+            for (var d = 2; d <= n - 2; d++) {
+              svg.appendChild(svgEl('line', {
+                x1: pts[0].x, y1: pts[0].y, x2: pts[d].x, y2: pts[d].y,
+                stroke: 'var(--coral)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4'
+              }));
+            }
+            svg.appendChild(svgEl('text', {
+              x: cx, y: 278, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--text-muted)'
+            }, 'รูปแปดเหลี่ยม (n = 8)'));
+          }
+        },
+        {
+          topic: 'มุมภายในรูปหลายเหลี่ยมด้านเท่ามุมเท่า',
+          question: 'รูปหกเหลี่ยมด้านเท่ามุมเท่าแต่ละมุมภายในมีขนาดกี่องศา?',
+          hint: 'หาผลบวกมุมภายในก่อน แล้วหารด้วย 6 มุมเท่า ๆ กัน',
+          options: ['108°', '120°', '135°', '144°'],
+          answer: 1,
+          explain: 'ผลบวกมุมภายใน $= (6 - 2) \\times 180^\\circ = 720^\\circ$ เมื่อแบ่งให้ 6 มุมเท่า ๆ กัน จะได้แต่ละมุม $= \\frac{720^\\circ}{6} = 120^\\circ$',
+          draw: function (svg) {
+            var cx = 210, cy = 148, R = 100, n = 6, pts = [];
+            for (var i = 0; i < n; i++) {
+              var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+              pts.push({ x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) });
+            }
+            svg.appendChild(svgEl('polygon', {
+              points: pts.map(function (p) { return p.x + ',' + p.y; }).join(' '),
+              fill: 'rgba(13,148,136,0.2)', stroke: 'var(--teal)', 'stroke-width': 3.2
+            }));
+            svg.appendChild(svgEl('circle', {
+              cx: pts[1].x, cy: pts[1].y, r: 16, fill: 'rgba(245,158,11,0.35)', stroke: 'var(--amber-dark)', 'stroke-width': 2
+            }));
+            svg.appendChild(svgEl('text', {
+              x: pts[1].x - 24, y: pts[1].y + 18, 'font-size': 15, 'font-weight': 700, fill: 'var(--amber-dark)'
+            }, '?°'));
+            svg.appendChild(svgEl('text', {
+              x: cx, y: 278, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--text-muted)'
+            }, 'รูปหกเหลี่ยมด้านเท่ามุมเท่า'));
+          }
+        },
+        {
+          topic: 'พื้นที่รูปสี่เหลี่ยมรูปว่าว / ขนมเปียกปูน',
+          question: 'ว่าวตัวหนึ่งมีเส้นทแยงมุมยาว 12 เซนติเมตร และ 9 เซนติเมตร จะมีพื้นที่กี่ตารางเซนติเมตร?',
+          hint: 'พื้นที่ = 1/2 × ผลคูณของความยาวของเส้นทแยงมุม',
+          options: ['42 ตร.ซม.', '54 ตร.ซม.', '63 ตร.ซม.', '108 ตร.ซม.'],
+          answer: 1,
+          explain: 'พื้นที่รูปว่าว $= \\frac{1}{2} \\times 12 \\times 9 = 6 \\times 9 = 54\\text{ ตร.ซม.}$',
+          draw: function (svg) {
+            svg.appendChild(svgEl('polygon', {
+              points: '210,36 306,120 210,252 114,120',
+              fill: 'rgba(244,63,94,0.2)', stroke: 'var(--coral)', 'stroke-width': 3.2
+            }));
+            svg.appendChild(svgEl('line', { x1: 114, y1: 120, x2: 306, y2: 120, stroke: 'var(--indigo)', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+            svg.appendChild(svgEl('line', { x1: 210, y1: 36, x2: 210, y2: 252, stroke: 'var(--teal)', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+            svg.appendChild(svgEl('text', { x: 258, y: 112, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--indigo)' }, '9 ซม.'));
+            svg.appendChild(svgEl('text', { x: 180, y: 190, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--teal-dark)' }, '12 ซม.'));
+          }
+        },
+        {
+          topic: 'พื้นที่รูปสี่เหลี่ยมคางหมู',
+          question: 'แปลงผักรูปสี่เหลี่ยมคางหมูมีด้านคู่ขนานยาว 8 เมตร และ 12 เมตร สูง 5 เมตร จะมีพื้นที่กี่ตารางเมตร?',
+          hint: 'พื้นที่ = 1/2 × สูง × ผลบวกของด้านคู่ขนาน',
+          options: ['40 ตร.ม.', '50 ตร.ม.', '60 ตร.ม.', '100 ตร.ม.'],
+          answer: 1,
+          explain: 'พื้นที่ $= \\frac{1}{2} \\times 5 \\times (8 + 12) = \\frac{1}{2} \\times 5 \\times 20 = 50\\text{ ตร.ม.}$',
+          draw: function (svg) {
+            svg.appendChild(svgEl('polygon', {
+              points: '140,78 280,78 335,212 85,212',
+              fill: 'rgba(13,148,136,0.2)', stroke: 'var(--teal)', 'stroke-width': 3.2
+            }));
+            svg.appendChild(svgEl('line', { x1: 180, y1: 78, x2: 180, y2: 212, stroke: 'var(--coral)', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+            svg.appendChild(svgEl('text', { x: 210, y: 66, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--teal-dark)' }, '8 ม.'));
+            svg.appendChild(svgEl('text', { x: 210, y: 236, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--teal-dark)' }, '12 ม.'));
+            svg.appendChild(svgEl('text', { x: 210, y: 152, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--coral-dark)' }, 'สูง 5 ม.'));
+          }
+        },
+        {
+          topic: 'พื้นที่รูปหลายเหลี่ยมประกอบ',
+          question: 'บ้านห้าเหลี่ยมประกอบด้วยตัวบ้านสี่เหลี่ยมผืนผ้า (กว้าง 6 ม. ยาว 8 ม.) และหลังคาสามเหลี่ยม (ฐาน 8 ม. สูง 3 ม.) พื้นที่รวมทั้งหมดกี่ตารางเมตร?',
+          hint: 'แยกหาพื้นที่สี่เหลี่ยมผืนผ้าและพื้นที่สามเหลี่ยม แล้วนำมาบวกกัน',
+          options: ['48 ตร.ม.', '56 ตร.ม.', '60 ตร.ม.', '72 ตร.ม.'],
+          answer: 2,
+          explain: 'สี่เหลี่ยมผืนผ้า $= 8 \\times 6 = 48\\text{ ตร.ม.}$ และสามเหลี่ยม $= \\frac{1}{2} \\times 8 \\times 3 = 12\\text{ ตร.ม.}$ รวมทั้งหมด $= 48 + 12 = 60\\text{ ตร.ม.}$',
+          draw: function (svg) {
+            svg.appendChild(svgEl('polygon', {
+              points: '130,130 290,130 290,250 130,250',
+              fill: 'rgba(79,70,229,0.2)', stroke: 'var(--indigo)', 'stroke-width': 3
+            }));
+            svg.appendChild(svgEl('polygon', {
+              points: '130,130 210,55 290,130',
+              fill: 'rgba(244,63,94,0.2)', stroke: 'var(--coral)', 'stroke-width': 3
+            }));
+            svg.appendChild(svgEl('line', { x1: 210, y1: 55, x2: 210, y2: 130, stroke: 'var(--coral)', 'stroke-width': 2, 'stroke-dasharray': '4 4' }));
+            svg.appendChild(svgEl('text', { x: 210, y: 270, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--indigo)' }, '8 ม.'));
+            svg.appendChild(svgEl('text', { x: 312, y: 194, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'var(--indigo)' }, '6 ม.'));
+            svg.appendChild(svgEl('text', { x: 236, y: 102, 'font-size': 12.5, 'font-weight': 700, fill: 'var(--coral-dark)' }, '3 ม.'));
+          }
+        }
+      ];
+
+      function renderQuizQuestion() {
+        var liveArea = document.getElementById('quiz-live-area');
+        var sumArea = document.getElementById('quiz-summary-area');
+        if (state.quizFinished) {
+          liveArea.style.display = 'none';
+          sumArea.style.display = 'block';
+          var pct = (state.quizCorrect / quizData.length) * 100;
+          document.getElementById('summary-score').textContent = state.quizCorrect + ' / ' + quizData.length;
+          document.getElementById('summary-xp').textContent = state.xp + ' XP';
+          if (pct === 100) {
+            document.getElementById('summary-emoji').textContent = '👑';
+            document.getElementById('summary-title').textContent = 'ระดับตำนาน! ครบทุกข้อ 100%';
+            document.getElementById('summary-desc').textContent = 'เก่งมาก! คุณเข้าใจเรื่องมุมภายในและการหาพื้นที่รูปหลายเหลี่ยมอย่างแม่นยำแล้ว';
+          } else if (pct >= 60) {
+            document.getElementById('summary-emoji').textContent = '🏅';
+            document.getElementById('summary-title').textContent = 'ยอดเยี่ยมมาก นักสำรวจ!';
+            document.getElementById('summary-desc').textContent = 'ทำได้ดีมาก ลองทบทวนข้อที่ยังพลาดในห้องทดลอง แล้วกลับมาทำคะแนนเต็มกันนะ';
+          } else {
+            document.getElementById('summary-emoji').textContent = '🧭';
+            document.getElementById('summary-title').textContent = 'สู้ต่ออีกนิด นักผจญภัย!';
+            document.getElementById('summary-desc').textContent = 'ลองกลับไปเล่นสไลเดอร์ในห้องทดลองขั้นที่ 1 และ 2 เพื่อเห็นภาพสูตรชัดขึ้น แล้วลองใหม่อีกครั้ง';
+          }
+          return;
+        }
+
+        liveArea.style.display = 'block';
+        sumArea.style.display = 'none';
+        var q = quizData[state.quizIdx];
+        document.getElementById('quiz-step-label').textContent = 'ข้อที่ ' + (state.quizIdx + 1) + ' จาก ' + quizData.length;
+        document.getElementById('quiz-score-label').textContent = 'ตอบถูก ' + state.quizCorrect + ' / ' + quizData.length + ' ข้อ';
+        document.getElementById('quiz-progress-fill').style.width = ((state.quizIdx) / quizData.length * 100) + '%';
+        document.getElementById('quiz-topic-tag').textContent = 'หัวข้อ: ' + q.topic;
+        document.getElementById('quiz-q-text').textContent = q.question;
+        document.getElementById('quiz-q-hint').textContent = 'คำใบ้: ' + q.hint;
+
+        var svg = document.getElementById('quiz-svg');
+        svg.innerHTML = '';
+        q.draw(svg);
+
+        var optsEl = document.getElementById('quiz-options');
+        optsEl.innerHTML = '';
+        var keys = ['ก', 'ข', 'ค', 'ง'];
+        q.options.forEach(function (optText, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = '<span class="opt-key">' + keys[idx] + '</span><span>' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            handleQuizAnswer(idx);
+          });
+          optsEl.appendChild(btn);
+        });
+
+        var fb = document.getElementById('quiz-feedback');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+        document.getElementById('btn-quiz-next').style.display = 'none';
+        state.quizAnswered = false;
+      }
+
+      function handleQuizAnswer(selectedIdx) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        var q = quizData[state.quizIdx];
+        var btns = document.querySelectorAll('#quiz-options .option-btn');
+        btns.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add('correct');
+          else if (idx === selectedIdx && selectedIdx !== q.answer) btn.classList.add('wrong');
+        });
+
+        var fb = document.getElementById('quiz-feedback');
+        var isRight = selectedIdx === q.answer;
+        if (isRight) {
+          state.quizCorrect += 1;
+          setStreak(state.streak + 1);
+          var bonus = 20 + Math.min(state.streak * 5, 15);
+          addXP(bonus, 'ตอบถูกต่อเนื่อง ' + state.streak + ' ครั้ง');
+          fb.className = 'feedback-box show good';
+          fb.innerHTML = '<strong>🎉 ถูกต้อง! (+' + bonus + ' XP)</strong><div style="margin-top:0.35rem;">' + q.explain + '</div>';
+        } else {
+          setStreak(0);
+          fb.className = 'feedback-box show bad';
+          fb.innerHTML = '<strong>💡 ยังไม่ใช่นะ ลองดูวิธีคิดนี้</strong><div style="margin-top:0.35rem;">' + q.explain + '</div>';
+        }
+        renderMathIn(fb);
+
+        document.getElementById('quiz-score-label').textContent = 'ตอบถูก ' + state.quizCorrect + ' / ' + quizData.length + ' ข้อ';
+        document.getElementById('quiz-progress-fill').style.width = ((state.quizIdx + 1) / quizData.length * 100) + '%';
+
+        var nextBtn = document.getElementById('btn-quiz-next');
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = state.quizIdx === quizData.length - 1 ? 'ดูสรุปผลภารกิจ 🏆' : 'ข้อถัดไป →';
+      }
+
+      function nextQuizStep() {
+        if (state.quizIdx < quizData.length - 1) {
+          state.quizIdx += 1;
+          renderQuizQuestion();
+        } else {
+          state.quizFinished = true;
+          renderQuizQuestion();
+        }
+      }
+
+      function restartQuiz() {
+        state.quizIdx = 0;
+        state.quizCorrect = 0;
+        state.quizAnswered = false;
+        state.quizFinished = false;
+        renderQuizQuestion();
+        showToast('เริ่มภารกิจใหม่แล้ว!');
+      }
+
+      /* ---------- Touch-Safe Pen Overlay ---------- */
+      var penActive = false;
+      var penColor = '#F43F5E';
+      var penDrawing = false;
+      var penCanvas = document.getElementById('pen-canvas');
+      var penCtx = penCanvas.getContext('2d');
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+      }
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        document.getElementById('pen-overlay').classList.toggle('active', penActive);
+        document.getElementById('pen-bar').classList.toggle('active', penActive);
+        document.getElementById('btn-pen').classList.toggle('active', penActive);
+        if (penActive) {
+          resizePenCanvas();
+          showToast('เปิดปากกาแล้ว เขียนบนหน้าจอได้เลย');
+        }
+      }
+
+      function getPointerPos(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        e.preventDefault();
+        penDrawing = true;
+        var pos = getPointerPos(e);
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(pos.x, pos.y);
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !penDrawing) return;
+        e.preventDefault();
+        var pos = getPointerPos(e);
+        penCtx.lineTo(pos.x, pos.y);
+        penCtx.stroke();
+      });
+
+      function endPenStroke() {
+        penDrawing = false;
+      }
+      penCanvas.addEventListener('pointerup', endPenStroke);
+      penCanvas.addEventListener('pointercancel', endPenStroke);
+      window.addEventListener('resize', function () {
+        if (penActive) resizePenCanvas();
+      });
+
+      /* ---------- Wire All Events ---------- */
+      document.getElementById('btn-font').addEventListener('click', cycleFont);
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+      document.getElementById('btn-pen').addEventListener('click', function () { togglePen(); });
+      document.getElementById('btn-pen-close').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('btn-pen-clear').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        showToast('ล้างเส้นเขียนเรียบร้อย');
+      });
+      document.querySelectorAll('.swatch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          penColor = sw.getAttribute('data-color');
+          document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('active'); });
+          sw.classList.add('active');
+        });
+      });
+      document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+      // Step tabs & goto buttons
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goToStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+      document.querySelectorAll('[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.getAttribute('data-goto')));
+        });
+      });
+
+      // Step 1 controls
+      document.getElementById('tri-n-slider').addEventListener('input', function (e) {
+        stopTriAnim();
+        state.triN = Number(e.target.value);
+        state.triAnchor = state.triAnchor % state.triN;
+        state.triVisibleCount = state.triN - 2;
+        renderTriangulation();
+      });
+      document.querySelectorAll('#tri-quick-pills button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopTriAnim();
+          var n = Number(btn.getAttribute('data-n'));
+          state.triN = n;
+          state.triAnchor = state.triAnchor % n;
+          state.triVisibleCount = n - 2;
+          document.getElementById('tri-n-slider').value = String(n);
+          renderTriangulation();
+        });
+      });
+      document.getElementById('tri-show-angles').addEventListener('change', function (e) {
+        state.triShowAngles = e.target.checked;
+        renderTriangulation();
+      });
+      document.getElementById('btn-tri-play').addEventListener('click', playTriAnimation);
+      document.getElementById('btn-tri-rotate').addEventListener('click', function () {
+        stopTriAnim();
+        state.triAnchor = (state.triAnchor + 1) % state.triN;
+        state.triVisibleCount = state.triN - 2;
+        renderTriangulation();
+      });
+      document.getElementById('btn-tri-reset').addEventListener('click', function () {
+        stopTriAnim();
+        state.triN = 5;
+        state.triAnchor = 0;
+        state.triVisibleCount = 3;
+        document.getElementById('tri-n-slider').value = '5';
+        renderTriangulation();
+        showToast('รีเซ็ตห้องทดลองมุมภายในแล้ว');
+      });
+
+      // Step 2 subtabs
+      document.querySelectorAll('.subtab').forEach(function (st) {
+        st.addEventListener('click', function () {
+          var sub = st.getAttribute('data-sub');
+          state.areaSub = sub;
+          document.querySelectorAll('.subtab').forEach(function (b) { b.classList.toggle('active', b === st); });
+          document.querySelectorAll('.subpanel').forEach(function (p) { p.classList.toggle('active', p.id === 'sub-' + sub); });
+        });
+      });
+
+      // Step 2A controls
+      document.getElementById('rk-mode-rhombus').addEventListener('click', function () {
+        state.rkMode = 'rhombus';
+        renderRhombusKite();
+      });
+      document.getElementById('rk-mode-kite').addEventListener('click', function () {
+        state.rkMode = 'kite';
+        renderRhombusKite();
+      });
+      document.getElementById('rk-d1-slider').addEventListener('input', function (e) {
+        state.rkD1 = Number(e.target.value);
+        renderRhombusKite();
+      });
+      document.getElementById('rk-d2-slider').addEventListener('input', function (e) {
+        state.rkD2 = Number(e.target.value);
+        renderRhombusKite();
+      });
+      document.getElementById('rk-ratio-slider').addEventListener('input', function (e) {
+        state.rkRatio = Number(e.target.value) / 100;
+        renderRhombusKite();
+      });
+      document.getElementById('rk-show-rect').addEventListener('change', function (e) {
+        state.rkShowRect = e.target.checked;
+        renderRhombusKite();
+      });
+
+      // Step 2B controls
+      document.getElementById('tz-a-slider').addEventListener('input', function (e) {
+        state.tzA = Number(e.target.value);
+        renderTrapezoid();
+      });
+      document.getElementById('tz-b-slider').addEventListener('input', function (e) {
+        state.tzB = Number(e.target.value);
+        renderTrapezoid();
+      });
+      document.getElementById('tz-h-slider').addEventListener('input', function (e) {
+        state.tzH = Number(e.target.value);
+        renderTrapezoid();
+      });
+      document.getElementById('tz-skew-slider').addEventListener('input', function (e) {
+        state.tzSkew = Number(e.target.value);
+        renderTrapezoid();
+      });
+      document.getElementById('tz-show-double').addEventListener('change', function (e) {
+        state.tzShowDouble = e.target.checked;
+        renderTrapezoid();
+      });
+
+      // Step 2C controls
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cpPreset = btn.getAttribute('data-preset');
+          state.cpRevealed = {};
+          renderComposite();
+        });
+      });
+      document.getElementById('cp-toggle-cuts').addEventListener('click', function () {
+        state.cpShowCuts = !state.cpShowCuts;
+        renderComposite();
+      });
+      document.getElementById('cp-reveal-all').addEventListener('click', function () {
+        var preset = compositePresets[state.cpPreset];
+        preset.pieces.forEach(function (pc) { state.cpRevealed[pc.id] = true; });
+        renderComposite();
+      });
+      document.getElementById('cp-reset').addEventListener('click', function () {
+        state.cpRevealed = {};
+        state.cpShowCuts = true;
+        renderComposite();
+      });
+
+      // Step 3 controls
+      document.getElementById('btn-quiz-next').addEventListener('click', nextQuizStep);
+      document.getElementById('btn-quiz-restart').addEventListener('click', restartQuiz);
+      document.getElementById('btn-summary-retry').addEventListener('click', restartQuiz);
+
+      // Keyboard Shortcuts: Space & R
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.step === 1) {
+            playTriAnimation();
+          } else if (state.step === 2) {
+            if (state.areaSub === 'composite') {
+              var preset = compositePresets[state.cpPreset];
+              preset.pieces.forEach(function (pc) { state.cpRevealed[pc.id] = true; });
+              renderComposite();
+            } else if (state.areaSub === 'trapezoid') {
+              state.tzShowDouble = !state.tzShowDouble;
+              document.getElementById('tz-show-double').checked = state.tzShowDouble;
+              renderTrapezoid();
+            } else {
+              state.rkShowRect = !state.rkShowRect;
+              document.getElementById('rk-show-rect').checked = state.rkShowRect;
+              renderRhombusKite();
+            }
+          } else if (state.step === 3 && state.quizAnswered && !state.quizFinished) {
+            nextQuizStep();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (state.step === 1) {
+            stopTriAnim();
+            state.triN = 5;
+            state.triAnchor = 0;
+            state.triVisibleCount = 3;
+            document.getElementById('tri-n-slider').value = '5';
+            renderTriangulation();
+            showToast('รีเซ็ตห้องทดลองมุมภายในแล้ว');
+          } else if (state.step === 2) {
+            state.rkD1 = 10; state.rkD2 = 8; state.rkRatio = 0.35; state.rkShowRect = true;
+            document.getElementById('rk-d1-slider').value = '10';
+            document.getElementById('rk-d2-slider').value = '8';
+            document.getElementById('rk-ratio-slider').value = '35';
+            document.getElementById('rk-show-rect').checked = true;
+            state.tzA = 6; state.tzB = 10; state.tzH = 5; state.tzSkew = 0; state.tzShowDouble = false;
+            document.getElementById('tz-a-slider').value = '6';
+            document.getElementById('tz-b-slider').value = '10';
+            document.getElementById('tz-h-slider').value = '5';
+            document.getElementById('tz-skew-slider').value = '0';
+            document.getElementById('tz-show-double').checked = false;
+            state.cpRevealed = {}; state.cpShowCuts = true;
+            renderRhombusKite(); renderTrapezoid(); renderComposite();
+            showToast('รีเซ็ตห้องทดลองพื้นที่แล้ว');
+          } else if (state.step === 3) {
+            restartQuiz();
+          }
+        }
+      });
+
+      /* ---------- Init ---------- */
+      function initAll() {
+        applyTheme(state.theme);
+        updateHUD();
+        buildTriTable();
+        renderTriangulation();
+        renderRhombusKite();
+        renderTrapezoid();
+        renderComposite();
+        renderQuizQuestion();
+        renderMathIn(document.body);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAll);
+      } else {
+        initAll();
+      }
+      window.addEventListener('load', function () {
+        renderTriangulation();
+        renderRhombusKite();
+        renderTrapezoid();
+        renderComposite();
+        renderMathIn(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>

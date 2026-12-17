@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.3 บทที่ 9: การวัดความยาว | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF7E6;
+      --surface-mint: #E6FAF7;
+      --surface-pink: #FFF0F3;
+      --surface-lav: #F4EEFF;
+      --surface-sky: #EBF5FF;
+      --border: #F2E2B8;
+      --border-strong: #E6CC8C;
+      --text: #2D2A32;
+      --muted: #6C6578;
+      --primary: #FF7B54;
+      --primary-hover: #F2643B;
+      --primary-soft: #FFE7DF;
+      --secondary: #2FA8A1;
+      --secondary-soft: #DFF7F4;
+      --accent: #F59E0B;
+      --accent-soft: #FFF3CC;
+      --purple: #7C5CFC;
+      --purple-soft: #EFEAFF;
+      --sky: #3B82F6;
+      --sky-soft: #E0EEFF;
+      --success: #16A34A;
+      --success-soft: #E2F8EA;
+      --danger: #E5484D;
+      --danger-soft: #FFE6E7;
+      --shadow: 0 10px 26px rgba(94, 72, 32, 0.08);
+      --shadow-sm: 0 4px 12px rgba(94, 72, 32, 0.06);
+      --radius: 1.5rem;
+      --radius-md: 1.1rem;
+      --radius-pill: 999px;
+      --font-scale: 1;
+      --ruler-wood: #FFF0B8;
+      --ruler-edge: #E5B94C;
+      --ruler-tick: #3B2F1E;
+      --ruler-text: #4A3718;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #171A24;
+      --surface: #222636;
+      --surface-soft: #2A2F42;
+      --surface-mint: #1B3437;
+      --surface-pink: #36242E;
+      --surface-lav: #2C2742;
+      --surface-sky: #1E2D45;
+      --border: #39405B;
+      --border-strong: #4F587D;
+      --text: #F7F5EE;
+      --muted: #B4BACF;
+      --primary: #FF8A65;
+      --primary-hover: #FF7043;
+      --primary-soft: #3D2824;
+      --secondary: #4FD1C5;
+      --secondary-soft: #1C393B;
+      --accent: #FBBF24;
+      --accent-soft: #3B321C;
+      --purple: #A78BFA;
+      --purple-soft: #2E274A;
+      --sky: #60A5FA;
+      --sky-soft: #1F324E;
+      --success: #34D399;
+      --success-soft: #1B382C;
+      --danger: #F87171;
+      --danger-soft: #3B2225;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+      --ruler-wood: #4A3E24;
+      --ruler-edge: #B59245;
+      --ruler-tick: #FFE9B3;
+      --ruler-text: #FFF3D1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 183, 3, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(56, 178, 172, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(255, 123, 84, 0.08) 0%, transparent 38%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 253, 247, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    html[data-theme="dark"] .toolbar {
+      background: rgba(23, 26, 36, 0.90);
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 46px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(0.95);
+      border-color: var(--secondary);
+      color: #FFFFFF;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn-mint {
+      background: var(--surface-mint);
+      border-color: var(--secondary);
+      color: var(--text);
+    }
+
+    .btn-purple {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--text);
+    }
+
+    .btn-active {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #2D2A32 !important;
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3.5rem;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.28rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 {
+      margin: 0.1rem 0 0.25rem;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .hero-shortcuts {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-strong);
+      border-radius: 0.55rem;
+      color: var(--text);
+    }
+
+    /* 3-Step Flow Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 62px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .step-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(255, 123, 84, 0.28);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .step-tab.active .step-num {
+      background: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+
+    /* Sections / Panels */
+    .step-panel {
+      display: none;
+      animation: fadePop 0.28s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .card-mint {
+      background: var(--surface-mint);
+      border-color: var(--secondary);
+    }
+
+    .card-lav {
+      background: var(--surface-lav);
+      border-color: var(--purple);
+    }
+
+    .card-sky {
+      background: var(--surface-sky);
+      border-color: var(--sky);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    /* Step 1: Ruler Stage */
+    .ruler-stage {
+      background: var(--surface-soft);
+      border: 2.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 1rem;
+      overflow-x: auto;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .ruler-svg-wrap {
+      min-width: 720px;
+      user-select: none;
+    }
+
+    #rulerSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .readout-box {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .readout-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .readout-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .readout-box.mint .readout-value {
+      color: var(--secondary);
+    }
+
+    .readout-box.purple .readout-value {
+      color: var(--purple);
+    }
+
+    .slider-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    input[type="range"].cute-range {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .tip-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 2px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-top: 0.9rem;
+    }
+
+    /* Step 2: Ladder & Converter */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ladder-step:hover {
+      transform: translateX(4px);
+    }
+
+    .ladder-step.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ladder-step.s1 { margin-left: 0; }
+    .ladder-step.s2 { margin-left: 1.2rem; }
+    .ladder-step.s3 { margin-left: 2.4rem; }
+
+    .ladder-badge {
+      font-size: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 1rem;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      flex-shrink: 0;
+    }
+
+    .ladder-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 1rem;
+    }
+
+    .arrow-pill {
+      padding: 0.18rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .conv-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0.8rem 0;
+    }
+
+    .num-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.7rem;
+    }
+
+    .num-field input {
+      width: 82px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .num-field span {
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .conv-result {
+      background: var(--surface);
+      border: 2.5px solid var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      margin-top: 0.65rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* Stepper Column Math */
+    .math-table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0;
+    }
+
+    .column-math {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 0.35rem 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .column-math th {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0.35rem 0.6rem;
+      background: var(--surface-soft);
+      border-radius: 0.75rem;
+    }
+
+    .column-math td {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.85rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      min-width: 86px;
+    }
+
+    .column-math td.op-cell {
+      background: transparent;
+      border: none;
+      min-width: 40px;
+      color: var(--primary);
+      font-size: 1.6rem;
+    }
+
+    .column-math tr.carry-row td {
+      background: transparent;
+      border: none;
+      padding: 0.2rem;
+      min-height: 36px;
+      font-size: 0.92rem;
+      color: var(--purple);
+    }
+
+    .carry-badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--purple-soft);
+      border: 2px solid var(--purple);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .column-math tr.ans-row td {
+      background: var(--success-soft);
+      border-color: var(--success);
+      border-width: 2.5px;
+      color: var(--text);
+      font-size: 1.5rem;
+    }
+
+    .column-math td.dimmed {
+      color: var(--muted);
+      opacity: 0.35;
+    }
+
+    .step-explain-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.15rem;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      flex: 1;
+      min-width: 180px;
+      height: 16px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0.4rem 0 1rem;
+      line-height: 1.45;
+    }
+
+    .quiz-visual {
+      background: var(--surface-soft);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 58px;
+      padding: 0.75rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+      background: var(--sky-soft);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .choice-btn.correct .choice-letter {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .choice-btn.wrong .choice-letter {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadePop 0.25s ease;
+    }
+
+    .feedback-box.good {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .feedback-box.try {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .summary-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .stars-row {
+      font-size: 2.5rem;
+      letter-spacing: 0.2rem;
+      margin: 0.5rem 0;
+    }
+
+    /* Touch-safe Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100vw - 1.5rem);
+    }
+
+    .pen-bar.open {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .ladder-step.s2 { margin-left: 0.6rem; }
+      .ladder-step.s3 { margin-left: 1.2rem; }
+      .slider-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .hidden-ans {
+      filter: blur(8px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+
+    .toast {
+      position: fixed;
+      top: 5rem;
+      right: 1rem;
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p3">‹ กลับคลังสื่อ</a>
+    <span>ป.3 · บท 9</span>
+    <a href="missions.html?activity=309">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="toolbar" role="banner">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+
+        <span class="brand-badge">📏 KRU DO MATH</span>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-sm" id="btnFontScale" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn btn-sm" id="btnTheme" title="สลับโหมดมืด/สว่าง">🌙 โหมดมืด</button>
+        <button type="button" class="btn btn-sm" id="btnPen" title="เปิดปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="btnFullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <div class="hero-tag">✨ คณิตศาสตร์ ป.3 เล่ม 2 (สสวท. พ.ศ. 2560)</div>
+        <h1>บทที่ 9: การวัดความยาว 📏✏️</h1>
+        <p>มาเรียนรู้การวัดเป็น <strong>เซนติเมตร-มิลลิเมตร</strong> แปลงหน่วย <strong>กม. • ม. • ซม. • มม.</strong> และฝึกบวกลบกันเถอะ 🌳🚗</p>
+      </div>
+      <div class="hero-shortcuts">
+        <span><span class="kbd">Space</span> ขั้นถัดไป</span>
+        <span><span class="kbd">R</span> รีเซ็ตขั้นนี้</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Flow Navigation -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-title">📏 ไม้บรรทัด ซม. และ มม.</div>
+          <div class="step-sub">ลากปรับขนาด ดู 1 ซม. = 10 มม.</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-title">🪜 แปลงหน่วย &amp; บวกลบ</div>
+          <div class="step-sub">บันไดหน่วยและตั้งบวก-ลบทีละขั้น</div>
+        </div>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-title">🎯 ทดสอบความเข้าใจ</div>
+          <div class="step-sub">ภารกิจ 5 ข้อ พร้อมกำลังใจ</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1: INTERACTIVE RULER ==================== -->
+    <section class="step-panel active" id="panelStep1" aria-label="ขั้นตอนที่ 1 ไม้บรรทัดเซนติเมตรและมิลลิเมตร">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📏 สำรวจไม้บรรทัดซูมชัด: 1 เซนติเมตร = 10 มิลลิเมตร</h2>
+          <div class="pill-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btnToggleStart">📍 เริ่มวัดที่ 0 ซม.</button>
+            <button type="button" class="btn btn-purple btn-sm" id="btnHideAns">👀 ซ่อนคำตอบ (ให้เด็กทาย)</button>
+          </div>
+        </div>
+
+        <!-- Cute Object Picker -->
+        <div class="pill-row" style="margin-bottom: 0.9rem;">
+          <span style="font-weight: 700; color: var(--muted);">เลือกของน่ารัก:</span>
+          <button type="button" class="btn btn-active obj-btn" data-obj="pencil">✏️ ดินสอ</button>
+          <button type="button" class="btn obj-btn" data-obj="eraser">🧽 ยางลบ</button>
+          <button type="button" class="btn obj-btn" data-obj="clip">📎 กิ๊บ</button>
+          <button type="button" class="btn obj-btn" data-obj="flower">🌸 ดอกไม้</button>
+        </div>
+
+        <!-- Interactive SVG Ruler -->
+        <div class="ruler-stage">
+          <div class="ruler-svg-wrap">
+            <svg id="rulerSvg" viewBox="0 0 920 265" role="img" aria-label="ไม้บรรทัดซูมหน่วยเซนติเมตรและมิลลิเมตร พร้อมสิ่งของที่ลากปรับความยาวได้">
+              <defs>
+                <linearGradient id="rulerGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--ruler-wood)"/>
+                  <stop offset="100%" stop-color="var(--ruler-edge)" stop-opacity="0.35"/>
+                </linearGradient>
+                <linearGradient id="pencilBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFD166"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+                <linearGradient id="eraserBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FF9EBB"/>
+                  <stop offset="100%" stop-color="#F472B6"/>
+                </linearGradient>
+                <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4ADE80"/>
+                  <stop offset="100%" stop-color="#16A34A"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Magnifier Callout Pill -->
+              <g id="zoomCallout">
+                <rect x="44" y="8" width="295" height="36" rx="18" fill="var(--surface)" stroke="var(--primary)" stroke-width="2.5"/>
+                <text x="191" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">🔍 ขีดเล็ก 10 ช่อง = 1 ซม. (10 มม.)</text>
+              </g>
+
+              <!-- Guide Vertical Lines -->
+              <line id="guideStart" x1="60" y1="54" x2="60" y2="180" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <line id="guideEnd" x1="460" y1="54" x2="460" y2="180" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 4"/>
+
+              <!-- Bracket showing length -->
+              <g id="lengthBracket">
+                <line id="bracketLine" x1="60" y1="62" x2="460" y2="62" stroke="var(--primary)" stroke-width="3"/>
+                <circle id="bracketDotL" cx="60" cy="62" r="5" fill="var(--secondary)"/>
+                <circle id="bracketDotR" cx="460" cy="62" r="5" fill="var(--primary)"/>
+                <rect id="bracketPill" x="210" y="45" width="100" height="28" rx="14" fill="var(--primary)"/>
+                <text id="bracketText" x="260" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">5 ซม. 4 มม.</text>
+              </g>
+
+              <!-- Object Container -->
+              <g id="activeObject"></g>
+
+              <!-- Draggable Right Handle -->
+              <g id="dragHandle" style="cursor: ew-resize;">
+                <circle id="handleGlow" cx="460" cy="112" r="22" fill="var(--primary)" opacity="0.22"/>
+                <circle id="handleCircle" cx="460" cy="112" r="16" fill="var(--primary)" stroke="#FFFFFF" stroke-width="3"/>
+                <text id="handleArrow" x="460" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">⇆</text>
+              </g>
+
+              <!-- Ruler Body (0 to 10 cm zoomed big!) -->
+              <rect x="30" y="160" width="860" height="86" rx="16" fill="url(#rulerGrad)" stroke="var(--ruler-edge)" stroke-width="3"/>
+              <g id="rulerTicks"></g>
+              <text x="860" y="232" text-anchor="end" font-size="14" font-weight="800" fill="var(--ruler-text)">ซม. (cm)</text>
+              <text x="60" y="232" text-anchor="start" font-size="13" font-weight="700" fill="var(--muted)">1 ช่องเล็ก = 1 มม.</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Slider & Fine-Tune Buttons -->
+        <div class="slider-controls">
+          <div>
+            <label for="lengthSlider" style="font-weight: 700; display: block; margin-bottom: 0.35rem;">
+              🎚️ ปรับความยาวของ <strong id="currentObjName">ดินสอ</strong> (ลากปลายขวา หรือเลื่อนแถบนี้):
+            </label>
+            <input type="range" id="lengthSlider" class="cute-range" min="5" max="100" value="64" step="1">
+          </div>
+          <div class="pill-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btnMinusCm">−1 ซม.</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnMinusMm">−1 มม.</button>
+            <button type="button" class="btn btn-mint btn-sm" id="btnPlusMm">+1 มม.</button>
+            <button type="button" class="btn btn-mint btn-sm" id="btnPlusCm">+1 ซม.</button>
+          </div>
+        </div>
+
+        <!-- Dual Readout Cards -->
+        <div class="readout-grid" id="readoutGrid">
+          <div class="readout-box">
+            <div class="readout-label">อ่านเป็นเซนติเมตรและมิลลิเมตร</div>
+            <div class="readout-value" id="readCmMm">6 ซม. 4 มม.</div>
+          </div>
+          <div class="readout-box mint">
+            <div class="readout-label">อ่านเป็นมิลลิเมตรทั้งหมด</div>
+            <div class="readout-value" id="readMm">64 มม.</div>
+          </div>
+          <div class="readout-box purple">
+            <div class="readout-label">วิธีคิดด้วยคณิตศาสตร์ ✨</div>
+            <div class="readout-value" id="readMath" style="font-size: 1.15rem; padding-top: 0.25rem;"></div>
+          </div>
+        </div>
+
+        <div class="tip-banner" id="rulerTip">
+          <span>💡</span>
+          <span>เก่งมาก! วางปลายซ้ายตรงขีด <strong>0 ซม.</strong> แล้วนับจำนวนเซนติเมตรเต็ม จากนั้นนับขีดเล็กเพิ่มทีละ <strong>1 มม.</strong> นะจ๊ะ</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button type="button" class="btn btn-primary" onclick="goStep(2)">ไปขั้นที่ 2: แปลงหน่วย &amp; บวกลบ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: CONVERSION LADDER & ARITHMETIC ==================== -->
+    <section class="step-panel" id="panelStep2" aria-label="ขั้นตอนที่ 2 แปลงหน่วยความยาวและบวกลบหน่วย">
+      <div class="grid-2">
+        <!-- Visual Conversion Ladder -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🪜 บันไดแปลงหน่วยความยาว</h2>
+          </div>
+          <p style="margin-top: 0; color: var(--muted); font-size: 0.95rem;">กดเลือกขั้นบันไดเพื่อเปลี่ยนเครื่องมือแปลงหน่วยด้านขวาเลย!</p>
+
+          <div class="ladder-wrap">
+            <div class="ladder-step s1" data-pair="km-m" id="rungKmM">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="ladder-badge">🚗</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">1 กม. = 1,000 ม.</div>
+                  <div style="font-size: 0.85rem; color: var(--muted);">กิโลเมตร (km) &harr; เมตร (m) เช่น ระยะทางถนน</div>
+                </div>
+              </div>
+              <span class="kbd">ใหญ่สุด</span>
+            </div>
+
+            <div class="ladder-arrow">
+              <span class="arrow-pill">⬇️ ใหญ่ → เล็ก: คูณ 1,000</span>
+              <span class="arrow-pill">⬆️ เล็ก → ใหญ่: หาร 1,000</span>
+            </div>
+
+            <div class="ladder-step s2 selected" data-pair="m-cm" id="rungMCm">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="ladder-badge">🌳</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">1 ม. = 100 ซม.</div>
+                  <div style="font-size: 0.85rem; color: var(--muted);">เมตร (m) &harr; เซนติเมตร (cm) เช่น ความสูงต้นไม้</div>
+                </div>
+              </div>
+              <span class="kbd">กลาง</span>
+            </div>
+
+            <div class="ladder-arrow">
+              <span class="arrow-pill">⬇️ ใหญ่ → เล็ก: คูณ 100</span>
+              <span class="arrow-pill">⬆️ เล็ก → ใหญ่: หาร 100</span>
+            </div>
+
+            <div class="ladder-step s3" data-pair="cm-mm" id="rungCmMm">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="ladder-badge">✏️</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">1 ซม. = 10 มม.</div>
+                  <div style="font-size: 0.85rem; color: var(--muted);">เซนติเมตร (cm) &harr; มิลลิเมตร (mm) เช่น ดินสอ</div>
+                </div>
+              </div>
+              <span class="kbd">เล็กสุด</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Converter -->
+        <div class="card card-mint">
+          <div class="card-header">
+            <h2 class="card-title">🔄 เครื่องแปลงหน่วยน่ารัก</h2>
+          </div>
+
+          <div class="pill-row" style="margin-bottom: 0.75rem;">
+            <button type="button" class="btn btn-sm conv-mode-btn" data-pair="km-m">🚗 กม. &harr; ม.</button>
+            <button type="button" class="btn btn-sm conv-mode-btn btn-active" data-pair="m-cm">🌳 ม. &harr; ซม.</button>
+            <button type="button" class="btn btn-sm conv-mode-btn" data-pair="cm-mm">✏️ ซม. &harr; มม.</button>
+          </div>
+
+          <div style="font-weight: 700; margin-top: 0.4rem;">แปลงจาก 2 หน่วย &rarr; หน่วยเล็ก:</div>
+          <div class="conv-inputs">
+            <label class="num-field">
+              <input type="number" id="convBig" min="0" max="99" value="2">
+              <span id="convBigUnit">ม.</span>
+            </label>
+            <label class="num-field">
+              <input type="number" id="convSmall" min="0" max="999" value="65">
+              <span id="convSmallUnit">ซม.</span>
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnConvSwap">= แปลงเลย!</button>
+          </div>
+
+          <div class="conv-result" id="convResultBox"></div>
+
+          <div style="font-weight: 700; margin-top: 0.9rem;">หรือพิมพ์หน่วยเล็กทั้งหมดเพื่อแยกกลับ:</div>
+          <div class="conv-inputs">
+            <label class="num-field">
+              <input type="number" id="convTotal" min="0" max="99999" value="265">
+              <span id="convTotalUnit">ซม.</span>
+            </label>
+            <button type="button" class="btn btn-soft btn-sm" id="btnConvPreset">🎲 สุ่มตัวอย่าง</button>
+          </div>
+          <div class="conv-result" id="convReverseBox" style="border-color: var(--purple);"></div>
+        </div>
+      </div>
+
+      <!-- Dual-Unit Addition & Subtraction Stepper -->
+      <div class="card card-lav">
+        <div class="card-header">
+          <h2 class="card-title">🧮 ตั้งบวก-ตั้งลบความยาวทีละขั้น (มีทด / มีกระจาย)</h2>
+          <div class="pill-row">
+            <button type="button" class="btn btn-sm preset-prob-btn btn-active" data-idx="0">2 ม. 65 ซม. + 1 ม. 50 ซม.</button>
+            <button type="button" class="btn btn-sm preset-prob-btn" data-idx="1">5 ซม. 3 มม. − 2 ซม. 7 มม.</button>
+            <button type="button" class="btn btn-sm preset-prob-btn" data-idx="2">3 กม. 750 ม. + 1 กม. 450 ม.</button>
+          </div>
+        </div>
+
+        <div class="pill-row" style="justify-content: center; margin-bottom: 0.85rem;">
+          <label class="num-field" style="padding: 0.25rem 0.5rem;">
+            <select id="arithUnit" style="border: none; background: transparent; font-weight: 800; color: var(--text); font-size: 0.95rem; outline: none; cursor: pointer;">
+              <option value="m-cm" selected>ม. / ซม. (100)</option>
+              <option value="cm-mm">ซม. / มม. (10)</option>
+              <option value="km-m">กม. / ม. (1,000)</option>
+            </select>
+          </label>
+          <label class="num-field"><input type="number" id="a1" min="0" max="99" value="2" style="width: 56px;"><span class="uBig">ม.</span></label>
+          <label class="num-field"><input type="number" id="a2" min="0" max="999" value="65" style="width: 72px;"><span class="uSmall">ซม.</span></label>
+          <button type="button" class="btn btn-primary btn-sm" id="btnToggleOp" style="min-width: 56px; font-size: 1.25rem;">+</button>
+          <label class="num-field"><input type="number" id="b1" min="0" max="99" value="1" style="width: 56px;"><span class="uBig">ม.</span></label>
+          <label class="num-field"><input type="number" id="b2" min="0" max="999" value="50" style="width: 72px;"><span class="uSmall">ซม.</span></label>
+        </div>
+
+        <div class="math-table-wrap">
+          <table class="column-math" aria-label="ตารางแสดงวิธีบวกหรือลบความยาว">
+            <thead>
+              <tr>
+                <th style="background: transparent;"></th>
+                <th id="thBig">เมตร (ม.)</th>
+                <th id="thSmall">เซนติเมตร (ซม.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="carry-row">
+                <td></td>
+                <td id="carryBig"></td>
+                <td id="carrySmall"></td>
+              </tr>
+              <tr>
+                <td class="op-cell"></td>
+                <td id="row1Big">2</td>
+                <td id="row1Small">65</td>
+              </tr>
+              <tr>
+                <td class="op-cell" id="opSymbol">+</td>
+                <td id="row2Big">1</td>
+                <td id="row2Small">50</td>
+              </tr>
+              <tr class="ans-row">
+                <td class="op-cell" style="color: var(--success);">=</td>
+                <td id="ansBig" class="dimmed">?</td>
+                <td id="ansSmall" class="dimmed">?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="step-explain-box" id="arithExplain">กดปุ่ม “ขั้นถัดไป” หรือกด Spacebar เพื่อดูวิธีคิดทีละขั้นนะจ๊ะ ✨</div>
+
+        <div class="pill-row" style="justify-content: center;">
+          <button type="button" class="btn btn-soft" id="btnArithReset">↺ เริ่มใหม่ (R)</button>
+          <button type="button" class="btn btn-primary" id="btnArithNext">▶ ขั้นถัดไป (Space)</button>
+          <button type="button" class="btn btn-mint" id="btnArithAll">⚡ เฉลยทั้งหมด</button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn" onclick="goStep(1)">&larr; กลับขั้นที่ 1</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(3)">ไปขั้นที่ 3: ทดสอบความเข้าใจ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: QUIZ ==================== -->
+    <section class="step-panel" id="panelStep3" aria-label="ขั้นตอนที่ 3 ทดสอบความเข้าใจ">
+      <div class="card" id="quizContainer">
+        <div class="quiz-progress">
+          <div style="font-weight: 800; font-size: 1.05rem;" id="quizCounter">ข้อที่ 1 / 5</div>
+          <div class="progress-bar" aria-label="ความคืบหน้า">
+            <div class="progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+          </div>
+          <div class="brand-badge" id="quizScoreBadge">⭐ คะแนน: 0 / 5</div>
+        </div>
+
+        <div id="quizBody"></div>
+
+        <div class="feedback-box" id="quizFeedback"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.1rem; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-soft" id="btnQuizRestart">↺ เริ่มทำใหม่ (R)</button>
+          <button type="button" class="btn btn-primary" id="btnQuizNext" style="display: none;">ข้อถัดไป (Space) &rarr;</button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-start; gap: 0.75rem;">
+        <button type="button" class="btn" onclick="goStep(2)">&larr; กลับขั้นที่ 2</button>
+      </div>
+    </section>
+
+    <p class="footer-note">✨ สร้างสรรค์เพื่อห้องเรียนประถมต้น • KRU DO MATH Classroom-First Design System — Cute Primary Edition</p>
+  </main>
+
+  <!-- Touch-Safe Pen Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-bar" id="penBar" role="toolbar" aria-label="แถบเครื่องมือปากกา">
+    <button type="button" class="color-dot active" data-color="#EF4444" style="background: #EF4444;" title="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background: #2563EB;" title="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#16A34A" style="background: #16A34A;" title="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="rgba(250, 204, 21, 0.55)" style="background: #FACC15;" title="ปากกาไฮไลต์"></button>
+    <input type="range" id="penSize" min="2" max="18" value="5" style="width: 80px;" title="ขนาดเส้นปากกา">
+    <button type="button" class="btn btn-soft btn-sm" id="btnPenClear">🧹 ล้างเส้น</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btnPenClose">ปิด</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Sandbox-safe localStorage ----------
+      function safeGet(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // ---------- KaTeX helper ----------
+      function renderMathEl(el, tex) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(tex, el, { throwOnError: false, displayMode: false });
+            return;
+          } catch (e) {}
+        }
+        el.textContent = tex.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\times/g, '×').replace(/\\div/g, '÷');
+      }
+
+      // ---------- Toast ----------
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+      }
+
+      // ---------- Theme, Font Scale, Fullscreen ----------
+      var htmlEl = document.documentElement;
+      var btnTheme = document.getElementById('btnTheme');
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        btnTheme.textContent = theme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        safeSet('krudomath_p3_09_theme', theme);
+      }
+      applyTheme(safeGet('krudomath_p3_09_theme', 'light'));
+      btnTheme.addEventListener('click', function () {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      var scales = [1, 1.12, 1.24];
+      var scaleIdx = 0;
+      var btnFontScale = document.getElementById('btnFontScale');
+      btnFontScale.addEventListener('click', function () {
+        scaleIdx = (scaleIdx + 1) % scales.length;
+        htmlEl.style.setProperty('--font-scale', String(scales[scaleIdx]));
+        btnFontScale.textContent = scaleIdx === 0 ? 'A+' : (scaleIdx === 1 ? 'A++' : 'A↺');
+        showToast('ขนาดตัวอักษร: ' + Math.round(scales[scaleIdx] * 100) + '%');
+      });
+
+      var btnFullscreen = document.getElementById('btnFullscreen');
+      btnFullscreen.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast('เบราว์เซอร์นี้ไม่รองรับโหมดเต็มจอ');
+        }
+      });
+
+      // ---------- Step Navigation ----------
+      var currentStep = 1;
+      function goStep(step) {
+        currentStep = step;
+        [1, 2, 3].forEach(function (n) {
+          var tab = document.getElementById('tabStep' + n);
+          var panel = document.getElementById('panelStep' + n);
+          if (tab) tab.classList.toggle('active', n === step);
+          if (panel) panel.classList.toggle('active', n === step);
+        });
+        if (step === 1) renderRuler();
+        if (step === 2) { updateConverter(); renderArith(); }
+        if (step === 3 && quizIdx === 0 && !quizAnswered && quizFinished === false) renderQuizQuestion();
+      }
+      window.goStep = goStep;
+
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+
+      // ---------- Touch-Safe Pen Overlay ----------
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var penBar = document.getElementById('penBar');
+      var btnPen = document.getElementById('btnPen');
+      var penOpen = false;
+      var drawing = false;
+      var penColor = '#EF4444';
+      var penSizeEl = document.getElementById('penSize');
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(force) {
+        penOpen = typeof force === 'boolean' ? force : !penOpen;
+        penCanvas.classList.toggle('drawing', penOpen);
+        penBar.classList.toggle('open', penOpen);
+        btnPen.classList.toggle('btn-active', penOpen);
+        if (penOpen) showToast('เปิดปากกาแล้ว! วาดบนหน้าจอได้เลย ✏️');
+      }
+      btnPen.addEventListener('click', function () { togglePen(); });
+      document.getElementById('btnPenClose').addEventListener('click', function () { togglePen(false); });
+      document.getElementById('btnPenClear').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        showToast('ล้างเส้นเขียนเรียบร้อย 🧹');
+      });
+      document.querySelectorAll('.color-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          document.querySelectorAll('.color-dot').forEach(function (d) { d.classList.remove('active'); });
+          dot.classList.add('active');
+          penColor = dot.getAttribute('data-color');
+        });
+      });
+
+      function getPenPoint(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penOpen) return;
+        drawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        var p = getPenPoint(e);
+        penCtx.beginPath();
+        penCtx.moveTo(p.x, p.y);
+        penCtx.strokeStyle = penColor;
+        penCtx.lineWidth = Number(penSizeEl.value) || 5;
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+      });
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!drawing || !penOpen) return;
+        var p = getPenPoint(e);
+        penCtx.lineTo(p.x, p.y);
+        penCtx.stroke();
+      });
+      function stopDraw(e) {
+        if (!drawing) return;
+        drawing = false;
+        try { penCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      penCanvas.addEventListener('pointerup', stopDraw);
+      penCanvas.addEventListener('pointercancel', stopDraw);
+
+      // ==================== STEP 1: INTERACTIVE RULER ====================
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var RULER_X0 = 60;
+      var PX_PER_MM = 8; // 100 mm (10 cm) = 800 px -> zoomed in super clearly!
+      var rulerState = {
+        obj: 'pencil',
+        startMm: 0, // 0 or 20 (2 cm)
+        lengthMm: 64,
+        hideAns: false
+      };
+      var objNames = {
+        pencil: 'ดินสอ ✏️',
+        eraser: 'ยางลบ 🧽',
+        clip: 'กิ๊บ 📎',
+        flower: 'ดอกไม้ 🌸'
+      };
+      var objDefaults = { pencil: 64, eraser: 35, clip: 28, flower: 52 };
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS(SVG_NS, tag);
+        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+        return el;
+      }
+
+      function buildRulerTicks() {
+        var g = document.getElementById('rulerTicks');
+        g.innerHTML = '';
+        for (var mm = 0; mm <= 100; mm++) {
+          var x = RULER_X0 + mm * PX_PER_MM;
+          var isCm = mm % 10 === 0;
+          var isHalf = mm % 5 === 0 && !isCm;
+          var h = isCm ? 34 : (isHalf ? 24 : 14);
+          var w = isCm ? 2.8 : (isHalf ? 2 : 1.2);
+          g.appendChild(svgEl('line', {
+            x1: x, y1: 160, x2: x, y2: 160 + h,
+            stroke: isCm ? 'var(--ruler-tick)' : (isHalf ? 'var(--primary)' : 'var(--ruler-tick)'),
+            'stroke-width': w,
+            opacity: isCm ? '1' : (isHalf ? '0.9' : '0.68')
+          }));
+          if (isCm) {
+            var t = svgEl('text', {
+              x: x, y: 214, 'text-anchor': 'middle',
+              'font-size': '19', 'font-weight': '800',
+              fill: 'var(--ruler-text)'
+            });
+            t.textContent = String(mm / 10);
+            g.appendChild(t);
+          }
+        }
+      }
+      buildRulerTicks();
+
+      function drawCuteObject(type, x1, x2) {
+        var g = document.getElementById('activeObject');
+        g.innerHTML = '';
+        var w = Math.max(24, x2 - x1);
+        var cy = 112;
+
+        if (type === 'pencil') {
+          var tipW = Math.min(28, w * 0.25);
+          var eraserW = Math.min(22, w * 0.16);
+          var bodyX = x1 + eraserW;
+          var bodyW = Math.max(4, w - eraserW - tipW);
+          // Eraser end
+          g.appendChild(svgEl('rect', { x: x1, y: cy - 16, width: eraserW, height: 32, rx: 6, fill: '#FF8FAB', stroke: '#2D2A32', 'stroke-width': 2 }));
+          // Metal ferrule
+          g.appendChild(svgEl('rect', { x: bodyX - 4, y: cy - 16, width: 10, height: 32, fill: '#CBD5E1', stroke: '#2D2A32', 'stroke-width': 2 }));
+          // Body
+          g.appendChild(svgEl('rect', { x: bodyX + 6, y: cy - 16, width: Math.max(2, bodyW - 6), height: 32, fill: 'url(#pencilBody)', stroke: '#2D2A32', 'stroke-width': 2 }));
+          // Wood cone
+          var coneX = x2 - tipW;
+          g.appendChild(svgEl('polygon', {
+            points: coneX + ',' + (cy - 16) + ' ' + x2 + ',' + cy + ' ' + coneX + ',' + (cy + 16),
+            fill: '#FDE6B8', stroke: '#2D2A32', 'stroke-width': 2
+          }));
+          // Graphite tip
+          var leadX = x2 - tipW * 0.34;
+          g.appendChild(svgEl('polygon', {
+            points: leadX + ',' + (cy - 5.5) + ' ' + x2 + ',' + cy + ' ' + leadX + ',' + (cy + 5.5),
+            fill: '#334155'
+          }));
+          // Cute smile on pencil
+          if (bodyW > 42) {
+            var sx = bodyX + bodyW * 0.52;
+            g.appendChild(svgEl('circle', { cx: sx - 8, cy: cy - 3, r: 2.3, fill: '#2D2A32' }));
+            g.appendChild(svgEl('circle', { cx: sx + 8, cy: cy - 3, r: 2.3, fill: '#2D2A32' }));
+            g.appendChild(svgEl('path', { d: 'M' + (sx - 5) + ' ' + (cy + 4) + ' Q' + sx + ' ' + (cy + 9) + ' ' + (sx + 5) + ' ' + (cy + 4), fill: 'none', stroke: '#2D2A32', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+          }
+        } else if (type === 'eraser') {
+          var sleeveW = w * 0.45;
+          g.appendChild(svgEl('rect', { x: x1, y: cy - 22, width: w, height: 44, rx: 10, fill: 'url(#eraserBody)', stroke: '#2D2A32', 'stroke-width': 2.2 }));
+          g.appendChild(svgEl('rect', { x: x1, y: cy - 22, width: sleeveW, height: 44, rx: 8, fill: '#60A5FA', stroke: '#2D2A32', 'stroke-width': 2.2 }));
+          if (w > 90) {
+            var tx = x1 + sleeveW + (w - sleeveW) * 0.5;
+            g.appendChild(svgEl('circle', { cx: tx - 8, cy: cy - 4, r: 2.6, fill: '#2D2A32' }));
+            g.appendChild(svgEl('circle', { cx: tx + 8, cy: cy - 4, r: 2.6, fill: '#2D2A32' }));
+            g.appendChild(svgEl('path', { d: 'M' + (tx - 6) + ' ' + (cy + 5) + ' Q' + tx + ' ' + (cy + 11) + ' ' + (tx + 6) + ' ' + (cy + 5), fill: 'none', stroke: '#2D2A32', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+          }
+        } else if (type === 'clip') {
+          // Cute pastel paperclip
+          var h = 18;
+          var d = 'M' + (x1 + 14) + ' ' + (cy - h) +
+                  ' L' + (x2 - 14) + ' ' + (cy - h) +
+                  ' A' + h + ' ' + h + ' 0 0 1 ' + (x2 - 14) + ' ' + (cy + h) +
+                  ' L' + (x1 + 10) + ' ' + (cy + h) +
+                  ' A' + (h - 6) + ' ' + (h - 6) + ' 0 0 1 ' + (x1 + 10) + ' ' + (cy - h + 12) +
+                  ' L' + (x2 - 22) + ' ' + (cy - h + 12);
+          g.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#2D2A32', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+          g.appendChild(svgEl('path', { d: d, fill: 'none', stroke: '#38BDF8', 'stroke-width': 6.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        } else {
+          // Flower lying horizontally along ruler
+          var fx = x1 + 22;
+          g.appendChild(svgEl('line', { x1: fx, y1: cy, x2: x2, y2: cy, stroke: 'url(#stemGrad)', 'stroke-width': 8, 'stroke-linecap': 'round' }));
+          if (w > 110) {
+            var lx = fx + w * 0.45;
+            g.appendChild(svgEl('ellipse', { cx: lx, cy: cy + 12, rx: 14, ry: 7, fill: '#4ADE80', stroke: '#15803D', 'stroke-width': 2 }));
+          }
+          // Petals
+          for (var i = 0; i < 6; i++) {
+            var ang = (i * Math.PI) / 3;
+            g.appendChild(svgEl('circle', {
+              cx: fx + Math.cos(ang) * 14,
+              cy: cy + Math.sin(ang) * 14,
+              r: 10, fill: '#FB7185', stroke: '#BE123C', 'stroke-width': 1.8
+            }));
+          }
+          g.appendChild(svgEl('circle', { cx: fx, cy: cy, r: 9.5, fill: '#FDE047', stroke: '#CA8A04', 'stroke-width': 2 }));
+          g.appendChild(svgEl('circle', { cx: fx - 3, cy: cy - 1.5, r: 1.5, fill: '#2D2A32' }));
+          g.appendChild(svgEl('circle', { cx: fx + 3, cy: cy - 1.5, r: 1.5, fill: '#2D2A32' }));
+          g.appendChild(svgEl('path', { d: 'M' + (fx - 3) + ' ' + (cy + 2.5) + ' Q' + fx + ' ' + (cy + 6) + ' ' + (fx + 3) + ' ' + (cy + 2.5), fill: 'none', stroke: '#2D2A32', 'stroke-width': 1.6 }));
+        }
+      }
+
+      function renderRuler() {
+        var maxLen = 100 - rulerState.startMm;
+        if (rulerState.lengthMm > maxLen) rulerState.lengthMm = maxLen;
+        if (rulerState.lengthMm < 5) rulerState.lengthMm = 5;
+
+        var startPx = RULER_X0 + rulerState.startMm * PX_PER_MM;
+        var endPx = startPx + rulerState.lengthMm * PX_PER_MM;
+
+        document.getElementById('guideStart').setAttribute('x1', startPx);
+        document.getElementById('guideStart').setAttribute('x2', startPx);
+        document.getElementById('guideEnd').setAttribute('x1', endPx);
+        document.getElementById('guideEnd').setAttribute('x2', endPx);
+
+        document.getElementById('bracketLine').setAttribute('x1', startPx);
+        document.getElementById('bracketLine').setAttribute('x2', endPx);
+        document.getElementById('bracketDotL').setAttribute('cx', startPx);
+        document.getElementById('bracketDotR').setAttribute('cx', endPx);
+
+        var cm = Math.floor(rulerState.lengthMm / 10);
+        var mm = rulerState.lengthMm % 10;
+        var labelTxt = rulerState.hideAns ? 'ทายดูสิ? 🤫' : (cm > 0 ? (cm + ' ซม. ' + (mm > 0 ? mm + ' มม.' : '')) : (mm + ' มม.'));
+        var midX = (startPx + endPx) / 2;
+        var pillW = Math.max(96, labelTxt.length * 10 + 18);
+        document.getElementById('bracketPill').setAttribute('x', midX - pillW / 2);
+        document.getElementById('bracketPill').setAttribute('width', pillW);
+        var bt = document.getElementById('bracketText');
+        bt.setAttribute('x', midX);
+        bt.textContent = labelTxt;
+
+        document.getElementById('handleGlow').setAttribute('cx', endPx);
+        document.getElementById('handleCircle').setAttribute('cx', endPx);
+        document.getElementById('handleArrow').setAttribute('x', endPx);
+
+        drawCuteObject(rulerState.obj, startPx, endPx);
+
+        var slider = document.getElementById('lengthSlider');
+        slider.max = String(maxLen);
+        slider.value = String(rulerState.lengthMm);
+        document.getElementById('currentObjName').textContent = objNames[rulerState.obj];
+
+        var cmMmText = cm > 0 ? (cm + ' ซม. ' + mm + ' มม.') : (mm + ' มม.');
+        document.getElementById('readCmMm').textContent = cmMmText;
+        document.getElementById('readMm').textContent = rulerState.lengthMm + ' มม.';
+
+        var endCm = (rulerState.startMm + rulerState.lengthMm) / 10;
+        var startCm = rulerState.startMm / 10;
+        var tex = rulerState.startMm === 0
+          ? (cm + '\\text{ ซม. } ' + mm + '\\text{ มม.} = ' + (cm * 10) + ' + ' + mm + ' = ' + rulerState.lengthMm + '\\text{ มม.}')
+          : (endCm.toFixed(1) + ' - ' + startCm.toFixed(1) + ' = ' + (rulerState.lengthMm / 10).toFixed(1) + '\\text{ ซม.} = ' + rulerState.lengthMm + '\\text{ มม.}');
+        renderMathEl(document.getElementById('readMath'), tex);
+
+        document.getElementById('readoutGrid').classList.toggle('hidden-ans', rulerState.hideAns);
+        document.getElementById('btnToggleStart').textContent = rulerState.startMm === 0 ? '📍 เริ่มวัดที่ 0 ซม.' : '📍 เริ่มวัดที่ 2 ซม. (ฝึกหักลบ)';
+        document.getElementById('btnHideAns').textContent = rulerState.hideAns ? '👁️ เฉลยคำตอบเลย!' : '👀 ซ่อนคำตอบ (ให้เด็กทาย)';
+
+        var tipEl = document.getElementById('rulerTip');
+        if (rulerState.startMm === 0) {
+          tipEl.innerHTML = '<span>💡</span><span>เก่งมาก! วางปลายซ้ายตรงขีด <strong>0 ซม.</strong> แล้วนับเซนติเมตรเต็ม จากนั้นนับขีดเล็กเพิ่มทีละ <strong>1 มม.</strong> นะจ๊ะ</span>';
+        } else {
+          tipEl.innerHTML = '<span>🌟</span><span><strong>ท้าทายสมอง!</strong> เมื่อเริ่มวัดที่ขีด <strong>2 ซม.</strong> ให้นำตำแหน่งปลายขวา (' + (rulerState.startMm + rulerState.lengthMm) + ' มม.) ลบด้วยจุดเริ่ม (20 มม.) ได้ <strong>' + rulerState.lengthMm + ' มม.</strong>!</span>';
+        }
+      }
+
+      // Pointer drag on ruler SVG
+      var rulerSvg = document.getElementById('rulerSvg');
+      var draggingRuler = false;
+      function updateLengthFromClientX(clientX) {
+        var rect = rulerSvg.getBoundingClientRect();
+        var svgX = ((clientX - rect.left) / rect.width) * 920;
+        var targetMm = Math.round((svgX - RULER_X0) / PX_PER_MM);
+        var len = targetMm - rulerState.startMm;
+        rulerState.lengthMm = Math.max(5, Math.min(100 - rulerState.startMm, len));
+        renderRuler();
+      }
+      rulerSvg.addEventListener('pointerdown', function (e) {
+        if (penOpen) return;
+        draggingRuler = true;
+        try { rulerSvg.setPointerCapture(e.pointerId); } catch (err) {}
+        updateLengthFromClientX(e.clientX);
+      });
+      rulerSvg.addEventListener('pointermove', function (e) {
+        if (!draggingRuler) return;
+        updateLengthFromClientX(e.clientX);
+      });
+      function endRulerDrag(e) {
+        if (!draggingRuler) return;
+        draggingRuler = false;
+        try { rulerSvg.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      rulerSvg.addEventListener('pointerup', endRulerDrag);
+      rulerSvg.addEventListener('pointercancel', endRulerDrag);
+
+      document.querySelectorAll('.obj-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.obj-btn').forEach(function (b) { b.classList.remove('btn-active'); });
+          btn.classList.add('btn-active');
+          rulerState.obj = btn.getAttribute('data-obj');
+          rulerState.lengthMm = objDefaults[rulerState.obj] || 50;
+          renderRuler();
+        });
+      });
+      document.getElementById('lengthSlider').addEventListener('input', function (e) {
+        rulerState.lengthMm = Number(e.target.value);
+        renderRuler();
+      });
+      document.getElementById('btnMinusCm').addEventListener('click', function () { rulerState.lengthMm -= 10; renderRuler(); });
+      document.getElementById('btnPlusCm').addEventListener('click', function () { rulerState.lengthMm += 10; renderRuler(); });
+      document.getElementById('btnMinusMm').addEventListener('click', function () { rulerState.lengthMm -= 1; renderRuler(); });
+      document.getElementById('btnPlusMm').addEventListener('click', function () { rulerState.lengthMm += 1; renderRuler(); });
+      document.getElementById('btnToggleStart').addEventListener('click', function () {
+        rulerState.startMm = rulerState.startMm === 0 ? 20 : 0;
+        if (rulerState.lengthMm > 100 - rulerState.startMm) rulerState.lengthMm = 100 - rulerState.startMm;
+        renderRuler();
+      });
+      document.getElementById('btnHideAns').addEventListener('click', function () {
+        rulerState.hideAns = !rulerState.hideAns;
+        renderRuler();
+      });
+
+      // ==================== STEP 2: CONVERSION LADDER & ARITHMETIC ====================
+      var unitMeta = {
+        'km-m': { big: 'กม.', small: 'ม.', factor: 1000, bigFull: 'กิโลเมตร (กม.)', smallFull: 'เมตร (ม.)', sampleB: 2, sampleS: 350 },
+        'm-cm': { big: 'ม.', small: 'ซม.', factor: 100, bigFull: 'เมตร (ม.)', smallFull: 'เซนติเมตร (ซม.)', sampleB: 2, sampleS: 65 },
+        'cm-mm': { big: 'ซม.', small: 'มม.', factor: 10, bigFull: 'เซนติเมตร (ซม.)', smallFull: 'มิลลิเมตร (มม.)', sampleB: 4, sampleS: 7 }
+      };
+      var convPair = 'm-cm';
+
+      function setConvPair(pair) {
+        convPair = pair;
+        var m = unitMeta[pair];
+        document.querySelectorAll('.ladder-step').forEach(function (el) {
+          el.classList.toggle('selected', el.getAttribute('data-pair') === pair);
+        });
+        document.querySelectorAll('.conv-mode-btn').forEach(function (el) {
+          el.classList.toggle('btn-active', el.getAttribute('data-pair') === pair);
+        });
+        document.getElementById('convBigUnit').textContent = m.big;
+        document.getElementById('convSmallUnit').textContent = m.small;
+        document.getElementById('convTotalUnit').textContent = m.small;
+        document.getElementById('convBig').value = String(m.sampleB);
+        document.getElementById('convSmall').value = String(m.sampleS);
+        document.getElementById('convTotal').value = String(m.sampleB * m.factor + m.sampleS);
+        updateConverter();
+      }
+
+      function updateConverter() {
+        var m = unitMeta[convPair];
+        var bigV = Math.max(0, Math.floor(Number(document.getElementById('convBig').value) || 0));
+        var smallV = Math.max(0, Math.floor(Number(document.getElementById('convSmall').value) || 0));
+        var total = bigV * m.factor + smallV;
+        var tex1 = bigV + '\\text{ ' + m.big + ' } ' + smallV + '\\text{ ' + m.small + '} = (' + bigV + '\\times ' + m.factor.toLocaleString('en-US') + ') + ' + smallV + ' = \\mathbf{' + total.toLocaleString('en-US') + '}\\text{ ' + m.small + '}';
+        renderMathEl(document.getElementById('convResultBox'), tex1);
+
+        var revTotal = Math.max(0, Math.floor(Number(document.getElementById('convTotal').value) || 0));
+        var revBig = Math.floor(revTotal / m.factor);
+        var revSmall = revTotal % m.factor;
+        var tex2 = revTotal.toLocaleString('en-US') + '\\text{ ' + m.small + '} = \\mathbf{' + revBig + '\\text{ ' + m.big + ' } ' + revSmall + '\\text{ ' + m.small + '}}';
+        renderMathEl(document.getElementById('convReverseBox'), tex2);
+      }
+
+      document.querySelectorAll('.ladder-step, .conv-mode-btn').forEach(function (el) {
+        el.addEventListener('click', function () { setConvPair(el.getAttribute('data-pair')); });
+      });
+      ['convBig', 'convSmall', 'convTotal'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateConverter);
+      });
+      document.getElementById('btnConvSwap').addEventListener('click', function () {
+        var m = unitMeta[convPair];
+        var bigV = Math.max(0, Math.floor(Number(document.getElementById('convBig').value) || 0));
+        var smallV = Math.max(0, Math.floor(Number(document.getElementById('convSmall').value) || 0));
+        document.getElementById('convTotal').value = String(bigV * m.factor + smallV);
+        updateConverter();
+        showToast('แปลงหน่วยสำเร็จแล้ว! ✨');
+      });
+      document.getElementById('btnConvPreset').addEventListener('click', function () {
+        var m = unitMeta[convPair];
+        var rb = Math.floor(Math.random() * 6) + 1;
+        var rs = m.factor === 10 ? Math.floor(Math.random() * 9) + 1 : (m.factor === 100 ? (Math.floor(Math.random() * 19) + 1) * 5 : (Math.floor(Math.random() * 18) + 1) * 50);
+        document.getElementById('convBig').value = String(rb);
+        document.getElementById('convSmall').value = String(rs);
+        document.getElementById('convTotal').value = String(rb * m.factor + rs);
+        updateConverter();
+      });
+
+      // Dual-unit Addition / Subtraction Stepper
+      var arithState = {
+        unit: 'm-cm',
+        op: '+',
+        a1: 2, a2: 65,
+        b1: 1, b2: 50,
+        step: 0 // 0=start, 1=small, 2=carry/borrow, 3=big/done
+      };
+      var presets = [
+        { unit: 'm-cm', op: '+', a1: 2, a2: 65, b1: 1, b2: 50 },
+        { unit: 'cm-mm', op: '-', a1: 5, a2: 3, b1: 2, b2: 7 },
+        { unit: 'km-m', op: '+', a1: 3, a2: 750, b1: 1, b2: 450 }
+      ];
+
+      function readArithInputs() {
+        arithState.unit = document.getElementById('arithUnit').value;
+        arithState.a1 = Math.max(0, Math.floor(Number(document.getElementById('a1').value) || 0));
+        arithState.a2 = Math.max(0, Math.floor(Number(document.getElementById('a2').value) || 0));
+        arithState.b1 = Math.max(0, Math.floor(Number(document.getElementById('b1').value) || 0));
+        arithState.b2 = Math.max(0, Math.floor(Number(document.getElementById('b2').value) || 0));
+      }
+
+      function renderArith() {
+        var m = unitMeta[arithState.unit];
+        var f = m.factor;
+        document.getElementById('thBig').textContent = m.bigFull;
+        document.getElementById('thSmall').textContent = m.smallFull;
+        document.querySelectorAll('.uBig').forEach(function (el) { el.textContent = m.big; });
+        document.querySelectorAll('.uSmall').forEach(function (el) { el.textContent = m.small; });
+        document.getElementById('btnToggleOp').textContent = arithState.op === '+' ? '+' : '−';
+        document.getElementById('opSymbol').textContent = arithState.op === '+' ? '+' : '−';
+        document.getElementById('row1Big').textContent = arithState.a1.toLocaleString('en-US');
+        document.getElementById('row1Small').textContent = arithState.a2.toLocaleString('en-US');
+        document.getElementById('row2Big').textContent = arithState.b1.toLocaleString('en-US');
+        document.getElementById('row2Small').textContent = arithState.b2.toLocaleString('en-US');
+
+        var carryBigEl = document.getElementById('carryBig');
+        var carrySmallEl = document.getElementById('carrySmall');
+        var ansBigEl = document.getElementById('ansBig');
+        var ansSmallEl = document.getElementById('ansSmall');
+        var expEl = document.getElementById('arithExplain');
+
+        carryBigEl.innerHTML = '';
+        carrySmallEl.innerHTML = '';
+        ansBigEl.classList.add('dimmed');
+        ansSmallEl.classList.add('dimmed');
+        ansBigEl.textContent = '?';
+        ansSmallEl.textContent = '?';
+
+        if (arithState.op === '+') {
+          var rawSmall = arithState.a2 + arithState.b2;
+          var carry = Math.floor(rawSmall / f);
+          var finalSmall = rawSmall % f;
+          var finalBig = arithState.a1 + arithState.b1 + carry;
+
+          if (arithState.step === 0) {
+            expEl.innerHTML = 'กดปุ่ม <strong>“ขั้นถัดไป”</strong> หรือกด <strong>Spacebar</strong> เพื่อเริ่มบวกหน่วยเล็ก (ขวาไปซ้าย) ✨';
+          } else if (arithState.step === 1) {
+            ansSmallEl.classList.remove('dimmed');
+            ansSmallEl.textContent = rawSmall.toLocaleString('en-US');
+            expEl.innerHTML = 'ขั้นที่ 1: บวกหน่วย' + m.small + 'ก่อน &rarr; <strong>' + arithState.a2 + ' + ' + arithState.b2 + ' = ' + rawSmall + ' ' + m.small + '</strong>';
+          } else if (arithState.step === 2) {
+            ansSmallEl.classList.remove('dimmed');
+            ansSmallEl.textContent = finalSmall.toLocaleString('en-US');
+            if (carry > 0) {
+              carryBigEl.innerHTML = '<span class="carry-badge">ทด +' + carry + ' ' + m.big + '</span>';
+              expEl.innerHTML = 'ขั้นที่ 2: เพราะ ' + rawSmall + ' ' + m.small + ' = <strong>' + carry + ' ' + m.big + ' ' + finalSmall + ' ' + m.small + '</strong> จึงทด <strong>' + carry + '</strong> ไปหลัก' + m.big + '! 🎉';
+            } else {
+              expEl.innerHTML = 'ขั้นที่ 2: ' + rawSmall + ' ' + m.small + ' ไม่ถึง ' + f.toLocaleString('en-US') + ' จึงไม่ต้องทด! ไปบวกหลัก' + m.big + 'เลย';
+            }
+          } else {
+            if (carry > 0) carryBigEl.innerHTML = '<span class="carry-badge">ทด +' + carry + ' ' + m.big + '</span>';
+            ansSmallEl.classList.remove('dimmed');
+            ansBigEl.classList.remove('dimmed');
+            ansSmallEl.textContent = finalSmall.toLocaleString('en-US');
+            ansBigEl.textContent = finalBig.toLocaleString('en-US');
+            expEl.innerHTML = 'ขั้นที่ 3: บวกหลัก' + m.big + ' (' + arithState.a1 + ' + ' + arithState.b1 + (carry > 0 ? ' + ' + carry : '') + ') = <strong>' + finalBig + ' ' + m.big + '</strong> • คำตอบคือ <strong>' + finalBig + ' ' + m.big + ' ' + finalSmall + ' ' + m.small + '</strong> 🌟';
+          }
+        } else {
+          // Subtraction
+          var totalA = arithState.a1 * f + arithState.a2;
+          var totalB = arithState.b1 * f + arithState.b2;
+          if (totalA < totalB) {
+            expEl.innerHTML = '⚠️ ตัวตั้งน้อยกว่าตัวลบ! ลองสลับให้ตัวตั้งมากกว่าตัวลบก่อนนะจ๊ะ';
+            return;
+          }
+          var needBorrow = arithState.a2 < arithState.b2;
+          var effA1 = needBorrow ? arithState.a1 - 1 : arithState.a1;
+          var effA2 = needBorrow ? arithState.a2 + f : arithState.a2;
+          var resSmall = effA2 - arithState.b2;
+          var resBig = effA1 - arithState.b1;
+
+          if (arithState.step === 0) {
+            expEl.innerHTML = 'กดปุ่ม <strong>“ขั้นถัดไป”</strong> หรือกด <strong>Spacebar</strong> เพื่อเริ่มลบหน่วยเล็กก่อนนะจ๊ะ ✨';
+          } else if (arithState.step === 1) {
+            if (needBorrow) {
+              carryBigEl.innerHTML = '<span class="carry-badge">เหลือ ' + effA1 + ' ' + m.big + '</span>';
+              carrySmallEl.innerHTML = '<span class="carry-badge">+' + f.toLocaleString('en-US') + ' &rarr; ' + effA2 + ' ' + m.small + '</span>';
+              expEl.innerHTML = 'ขั้นที่ 1: ' + arithState.a2 + ' น้อยกว่า ' + arithState.b2 + ' จึงกระจาย 1 ' + m.big + ' = ' + f.toLocaleString('en-US') + ' ' + m.small + ' รวมเป็น <strong>' + effA2 + ' ' + m.small + '</strong>! 💡';
+            } else {
+              expEl.innerHTML = 'ขั้นที่ 1: ' + arithState.a2 + ' ลบ ' + arithState.b2 + ' ได้เลย ไม่ต้องกระจาย!';
+            }
+          } else if (arithState.step === 2) {
+            if (needBorrow) {
+              carryBigEl.innerHTML = '<span class="carry-badge">เหลือ ' + effA1 + ' ' + m.big + '</span>';
+              carrySmallEl.innerHTML = '<span class="carry-badge">' + effA2 + ' ' + m.small + '</span>';
+            }
+            ansSmallEl.classList.remove('dimmed');
+            ansSmallEl.textContent = resSmall.toLocaleString('en-US');
+            expEl.innerHTML = 'ขั้นที่ 2: ลบหน่วย' + m.small + ' &rarr; <strong>' + effA2 + ' − ' + arithState.b2 + ' = ' + resSmall + ' ' + m.small + '</strong>';
+          } else {
+            if (needBorrow) {
+              carryBigEl.innerHTML = '<span class="carry-badge">เหลือ ' + effA1 + ' ' + m.big + '</span>';
+              carrySmallEl.innerHTML = '<span class="carry-badge">' + effA2 + ' ' + m.small + '</span>';
+            }
+            ansSmallEl.classList.remove('dimmed');
+            ansBigEl.classList.remove('dimmed');
+            ansSmallEl.textContent = resSmall.toLocaleString('en-US');
+            ansBigEl.textContent = resBig.toLocaleString('en-US');
+            expEl.innerHTML = 'ขั้นที่ 3: ลบหลัก' + m.big + ' (' + effA1 + ' − ' + arithState.b1 + ') = <strong>' + resBig + ' ' + m.big + '</strong> • คำตอบคือ <strong>' + resBig + ' ' + m.big + ' ' + resSmall + ' ' + m.small + '</strong> 🌟';
+          }
+        }
+      }
+
+      document.querySelectorAll('.preset-prob-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.preset-prob-btn').forEach(function (b) { b.classList.remove('btn-active'); });
+          btn.classList.add('btn-active');
+          var p = presets[Number(btn.getAttribute('data-idx'))];
+          arithState.unit = p.unit;
+          arithState.op = p.op;
+          arithState.a1 = p.a1; arithState.a2 = p.a2;
+          arithState.b1 = p.b1; arithState.b2 = p.b2;
+          arithState.step = 0;
+          document.getElementById('arithUnit').value = p.unit;
+          document.getElementById('a1').value = String(p.a1);
+          document.getElementById('a2').value = String(p.a2);
+          document.getElementById('b1').value = String(p.b1);
+          document.getElementById('b2').value = String(p.b2);
+          renderArith();
+        });
+      });
+
+      document.getElementById('btnToggleOp').addEventListener('click', function () {
+        arithState.op = arithState.op === '+' ? '-' : '+';
+        arithState.step = 0;
+        renderArith();
+      });
+      ['arithUnit', 'a1', 'a2', 'b1', 'b2'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+          readArithInputs();
+          arithState.step = 0;
+          renderArith();
+        });
+      });
+      document.getElementById('btnArithNext').addEventListener('click', function () {
+        arithState.step = Math.min(3, arithState.step + 1);
+        renderArith();
+      });
+      document.getElementById('btnArithReset').addEventListener('click', function () {
+        arithState.step = 0;
+        renderArith();
+      });
+      document.getElementById('btnArithAll').addEventListener('click', function () {
+        arithState.step = 3;
+        renderArith();
+      });
+
+      // ==================== STEP 3: 5-QUESTION QUIZ ====================
+      function miniRulerSvg(cmEnd, mmEnd) {
+        var totalMm = cmEnd * 10 + mmEnd;
+        var px = 12;
+        var x0 = 28;
+        var endX = x0 + totalMm * px;
+        var ticks = '';
+        for (var i = 0; i <= 50; i++) {
+          var x = x0 + i * px;
+          var isCm = i % 10 === 0;
+          var isH = i % 5 === 0 && !isCm;
+          ticks += '<line x1="' + x + '" y1="78" x2="' + x + '" y2="' + (isCm ? 104 : (isH ? 96 : 89)) + '" stroke="var(--ruler-tick)" stroke-width="' + (isCm ? 2.4 : 1.3) + '"/>';
+          if (isCm) ticks += '<text x="' + x + '" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ruler-text)">' + (i / 10) + '</text>';
+        }
+        return '<svg viewBox="0 0 660 138" style="max-width:640px;width:100%;height:auto;" role="img" aria-label="ไม้บรรทัดแสดงความยาวของกิ๊บติดผม">' +
+          '<rect x="14" y="78" width="632" height="52" rx="10" fill="var(--ruler-wood)" stroke="var(--ruler-edge)" stroke-width="2.5"/>' +
+          ticks +
+          '<rect x="' + x0 + '" y="30" width="' + (endX - x0) + '" height="34" rx="17" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>' +
+          '<text x="' + (x0 + (endX - x0) / 2) + '" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">กิ๊บสีฟ้า 📎</text>' +
+          '<line x1="' + x0 + '" y1="22" x2="' + x0 + '" y2="82" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+          '<line x1="' + endX + '" y1="22" x2="' + endX + '" y2="82" stroke="var(--primary)" stroke-width="3" stroke-dasharray="4 3"/>' +
+          '</svg>';
+      }
+
+      var quizData = [
+        {
+          tag: 'ข้อ 1 • เลือกหน่วยวัดที่เหมาะสม',
+          q: 'ถ้าต้องการวัด “ระยะทางจากบ้านไปโรงเรียน” ควรเลือกใช้หน่วยความยาวใดจึงจะเหมาะสมที่สุด 🚗🏫',
+          visual: '<div style="font-size:2.4rem;">🏠 ➖ ➖ ➖ 🚗 ➖ ➖ ➖ 🏫</div>',
+          choices: ['มิลลิเมตร (มม.)', 'เซนติเมตร (ซม.)', 'เมตร (ม.)', 'กิโลเมตร (กม.)'],
+          ans: 3,
+          explain: 'ระยะทางระหว่างสถานที่ไกลๆ เช่น บ้านไปโรงเรียน ใช้หน่วย <strong>กิโลเมตร (กม.)</strong> เพราะ 1 กม. = 1,000 ม.!'
+        },
+        {
+          tag: 'ข้อ 2 • อ่านความยาวจากไม้บรรทัด',
+          q: 'จากรูปไม้บรรทัด กิ๊บสีฟ้ายาวเท่าไร? 📎',
+          visual: miniRulerSvg(3, 7),
+          choices: ['3 ซม. 5 มม.', '3 ซม. 7 มม.', '4 ซม. 3 มม.', '37 ซม.'],
+          ans: 1,
+          explain: 'ปลายซ้ายอยู่ตรง 0 ซม. และปลายขวาเลยเลข 3 มา 7 ขีดเล็ก จึงยาว <strong>3 ซม. 7 มม.</strong> (หรือ 37 มม.)!'
+        },
+        {
+          tag: 'ข้อ 3 • แปลงหน่วยความยาว',
+          q: 'ริบบิ้นสีชมพูยาว 2 เมตร 45 เซนติเมตร คิดเป็นกี่เซนติเมตรทั้งหมด? 🎀',
+          visual: '<div style="font-size:1.35rem;font-weight:800;">💡 จำไว้: 1 ม. = 100 ซม.</div>',
+          choices: ['245 ซม.', '204 ซม.', '65 ซม.', '2,450 ซม.'],
+          ans: 0,
+          explain: '2 ม. = 200 ซม. นำมารวมกับ 45 ซม. ได้ <strong>200 + 45 = 245 ซม.</strong> เก่งมาก!'
+        },
+        {
+          tag: 'ข้อ 4 • บวกลบความยาว 2 หน่วย',
+          q: '2 ม. 65 ซม. + 1 ม. 50 ซม. เท่ากับเท่าไร? 🧮',
+          visual: '<div style="font-size:1.3rem;font-weight:800;">2 ม. 65 ซม. &nbsp;+&nbsp; 1 ม. 50 ซม. &nbsp;=&nbsp; ?</div>',
+          choices: ['3 ม. 15 ซม.', '3 ม. 115 ม.', '4 ม. 15 ซม.', '4 ม. 5 ซม.'],
+          ans: 2,
+          explain: 'บวก ซม. ก่อน: 65 + 50 = 115 ซม. = <strong>1 ม. 15 ซม.</strong> ทด 1 ม. ไปรวมกับ 2 + 1 ได้ <strong>4 ม. 15 ซม.</strong>!'
+        },
+        {
+          tag: 'ข้อ 5 • โจทย์ปัญหาการวัดความยาว',
+          q: 'ต้นกล้าสูง 1 ม. 35 ซม. ต้นอ้อสูง 1 ม. 18 ซม. ต้นกล้าสูงกว่าต้นอ้อกี่เซนติเมตร? 🌳📏',
+          visual: '<div style="font-size:2rem;">🧒 1 ม. 35 ซม. &nbsp; vs &nbsp; 👧 1 ม. 18 ซม.</div>',
+          choices: ['17 ซม.', '23 ซม.', '27 ซม.', '1 ม. 17 ซม.'],
+          ans: 0,
+          explain: 'หลักเมตรเท่ากัน (1 − 1 = 0 ม.) นำหลักเซนติเมตรมาลบกัน: 35 − 18 = <strong>17 ซม.</strong> เยี่ยมที่สุด! 🎉'
+        }
+      ];
+
+      var quizIdx = 0;
+      var quizScore = 0;
+      var quizAnswered = false;
+      var quizFinished = false;
+      var letters = ['ก', 'ข', 'ค', 'ง'];
+
+      function renderQuizQuestion() {
+        var body = document.getElementById('quizBody');
+        var fb = document.getElementById('quizFeedback');
+        var nextBtn = document.getElementById('btnQuizNext');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+        nextBtn.style.display = 'none';
+
+        if (quizFinished) {
+          document.getElementById('quizCounter').textContent = 'จบภารกิจแล้ว!';
+          document.getElementById('quizProgressFill').style.width = '100%';
+          document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + quizScore + ' / ' + quizData.length;
+          var stars = '';
+          for (var s = 0; s < 5; s++) stars += s < quizScore ? '⭐' : '☆';
+          var cheer = quizScore === 5 ? 'สุดยอดเลย! ได้เต็มทุกข้อ เก่งมากๆ! 🏆' : (quizScore >= 3 ? 'เก่งมากจ๊ะ! ทบทวนอีกนิดเต็มแน่นอน 💪' : 'สู้ๆ นะ! ลองกลับไปเล่นไม้บรรทัดแล้วทำใหม่กันเถอะ ✨');
+          body.innerHTML = '<div class="summary-card">' +
+            '<div style="font-size:1.3rem;font-weight:800;color:var(--primary);">สรุปคะแนนบทที่ 9: การวัดความยาว</div>' +
+            '<div class="stars-row">' + stars + '</div>' +
+            '<div style="font-size:2.4rem;font-weight:800;margin:0.25rem 0;">' + quizScore + ' / ' + quizData.length + ' คะแนน</div>' +
+            '<p style="font-size:1.15rem;font-weight:700;color:var(--muted);">' + cheer + '</p>' +
+            '</div>';
+          return;
+        }
+
+        var item = quizData[quizIdx];
+        document.getElementById('quizCounter').textContent = 'ข้อที่ ' + (quizIdx + 1) + ' / ' + quizData.length;
+        document.getElementById('quizProgressFill').style.width = ((quizIdx + 1) / quizData.length * 100) + '%';
+        document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + quizScore + ' / ' + quizData.length;
+
+        var choicesHtml = item.choices.map(function (c, i) {
+          return '<button type="button" class="choice-btn" data-choice="' + i + '">' +
+            '<span class="choice-letter">' + letters[i] + '</span>' +
+            '<span>' + c + '</span>' +
+            '</button>';
+        }).join('');
+
+        body.innerHTML =
+          '<div class="hero-tag" style="background:var(--purple-soft);">' + item.tag + '</div>' +
+          '<div class="quiz-question">' + item.q + '</div>' +
+          '<div class="quiz-visual">' + item.visual + '</div>' +
+          '<div class="choices-grid">' + choicesHtml + '</div>';
+
+        body.querySelectorAll('.choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            var picked = Number(btn.getAttribute('data-choice'));
+            var ok = picked === item.ans;
+            if (ok) quizScore++;
+
+            body.querySelectorAll('.choice-btn').forEach(function (b) {
+              var ci = Number(b.getAttribute('data-choice'));
+              b.disabled = true;
+              if (ci === item.ans) b.classList.add('correct');
+              else if (ci === picked && !ok) b.classList.add('wrong');
+            });
+
+            fb.className = 'feedback-box show ' + (ok ? 'good' : 'try');
+            fb.innerHTML = (ok ? '🎉 เยี่ยมมาก! ตอบถูกแล้ว! — ' : '💪 เกือบถูกแล้ว ลองดูคำอธิบายนะ! — ') + item.explain;
+            document.getElementById('quizScoreBadge').textContent = '⭐ คะแนน: ' + quizScore + ' / ' + quizData.length;
+            nextBtn.textContent = quizIdx < quizData.length - 1 ? 'ข้อถัดไป (Space) →' : 'ดูสรุปคะแนน 🏆';
+            nextBtn.style.display = 'inline-flex';
+          });
+        });
+      }
+
+      function nextQuiz() {
+        if (!quizAnswered && !quizFinished) return;
+        if (quizIdx < quizData.length - 1) {
+          quizIdx++;
+          quizAnswered = false;
+        } else {
+          quizFinished = true;
+        }
+        renderQuizQuestion();
+      }
+      function restartQuiz() {
+        quizIdx = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        quizFinished = false;
+        renderQuizQuestion();
+        showToast('เริ่มทำแบบทดสอบใหม่แล้ว 🎯');
+      }
+
+      document.getElementById('btnQuizNext').addEventListener('click', nextQuiz);
+      document.getElementById('btnQuizRestart').addEventListener('click', restartQuiz);
+
+      // ---------- Global Keyboard Shortcuts (Space / R) ----------
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (currentStep === 1) {
+            goStep(2);
+          } else if (currentStep === 2) {
+            if (arithState.step < 3) {
+              arithState.step++;
+              renderArith();
+            } else {
+              goStep(3);
+            }
+          } else if (currentStep === 3) {
+            if (quizAnswered) nextQuiz();
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (currentStep === 1) {
+            rulerState.startMm = 0;
+            rulerState.hideAns = false;
+            rulerState.lengthMm = objDefaults[rulerState.obj] || 64;
+            renderRuler();
+            showToast('รีเซ็ตไม้บรรทัดแล้ว ↺');
+          } else if (currentStep === 2) {
+            arithState.step = 0;
+            renderArith();
+            showToast('รีเซ็ตขั้นตอนการบวกลบแล้ว ↺');
+          } else if (currentStep === 3) {
+            restartQuiz();
+          }
+        }
+      });
+
+      // ---------- Initial Render ----------
+      renderRuler();
+      setConvPair('m-cm');
+      renderArith();
+      renderQuizQuestion();
+
+      // Re-render KaTeX once deferred script finishes loading
+      window.addEventListener('load', function () {
+        renderRuler();
+        updateConverter();
+      });
+    })();
+  </script>
+</body>
+</html>

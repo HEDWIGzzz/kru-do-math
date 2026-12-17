@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.2 บทที่ 8: การวัดปริมาตร | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --bg-subtle: #FEF3C7;
+      --surface: #FFFFFF;
+      --surface-2: #FFF9EB;
+      --border: #F1E4C8;
+      --text: #1E293B;
+      --text-muted: #526071;
+      --primary: #FF7A59;
+      --primary-hover: #F26442;
+      --primary-soft: #FFE7DF;
+      --primary-text: #C2410C;
+      --secondary: #38BDF8;
+      --secondary-soft: #E0F2FE;
+      --secondary-text: #0369A1;
+      --accent: #FBBF24;
+      --accent-soft: #FEF3C7;
+      --success: #10B981;
+      --success-soft: #D1FAE5;
+      --success-text: #047857;
+      --danger: #F43F5E;
+      --danger-soft: #FFE4E6;
+      --danger-text: #BE123C;
+      --purple: #A855F7;
+      --purple-soft: #F3E8FF;
+      --shadow: 0 10px 28px rgba(245, 158, 11, 0.10), 0 4px 10px rgba(15, 23, 42, 0.05);
+      --radius: 1.5rem;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --bg-subtle: #1E293B;
+      --surface: #1E293B;
+      --surface-2: #162033;
+      --border: #334155;
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --primary: #FB923C;
+      --primary-hover: #F97316;
+      --primary-soft: rgba(251, 146, 60, 0.18);
+      --primary-text: #FDBA74;
+      --secondary: #38BDF8;
+      --secondary-soft: rgba(56, 189, 248, 0.18);
+      --secondary-text: #7DD3FC;
+      --accent: #FBBF24;
+      --accent-soft: rgba(251, 191, 36, 0.18);
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --success-text: #6EE7B7;
+      --danger: #FB7185;
+      --danger-soft: rgba(244, 63, 94, 0.2);
+      --danger-text: #FDA4AF;
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.18);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    html.large-font {
+      --font-scale: 1.18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(255, 122, 89, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary-text);
+      border-color: var(--secondary);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+      border-color: var(--success);
+    }
+
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 1.02em;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      font-size: 0.92em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      color: var(--text);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.55em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96em;
+    }
+
+    .shortcut-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--secondary-soft);
+      color: var(--secondary-text);
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* 3-Step Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98em;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .step-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .step-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Bubbly Cards */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.25em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: popIn 0.24s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Step 1: Pouring Simulator */
+    .sim-stage {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .jug-box {
+      background: var(--surface-2);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 360px;
+    }
+
+    .counter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      font-size: 1.1em;
+      margin-top: 10px;
+    }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: 1.1rem;
+      font-weight: 700;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid transparent;
+    }
+
+    .feedback-banner.info {
+      background: var(--secondary-soft);
+      color: var(--secondary-text);
+      border-color: var(--secondary);
+    }
+
+    .feedback-banner.success {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border-color: var(--success);
+    }
+
+    .feedback-banner.warn {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger);
+    }
+
+    .unit-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .unit-mini {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .unit-mini .emoji {
+      font-size: 2em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Step 2: Compare & Arithmetic */
+    .compare-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .container-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .vs-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15em;
+    }
+
+    .arith-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .water-bars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-height: 54px;
+    }
+
+    .litre-cube {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9em;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: popIn 0.2s ease;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    .quiz-dot.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .quiz-dot.done-ok {
+      border-color: var(--success);
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .quiz-dot.done-no {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      padding: 14px 16px;
+      border-radius: 1.25rem;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    /* Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .pen-palette.open {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+
+    .color-dot.active {
+      transform: scale(1.18);
+      border-color: var(--text);
+    }
+
+    /* Pouring splash animation */
+    @keyframes dropFall {
+      0% { transform: translateY(-14px) scale(0.8); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(22px) scale(1.05); opacity: 0; }
+    }
+
+    .pour-drop {
+      animation: dropFall 0.45s ease-out;
+    }
+
+    @media (max-width: 820px) {
+      .step-nav,
+      .sim-stage,
+      .grid-2,
+      .unit-cards,
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .compare-arena {
+        grid-template-columns: 1fr;
+      }
+      .vs-badge {
+        margin: 0 auto;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p2">‹ กลับคลังสื่อ</a>
+    <span>ป.2 · บท 8</span>
+    <a href="missions.html?activity=208">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+
+  <div class="pen-palette" id="penPalette" aria-label="เครื่องมือปากกา">
+    <span style="font-weight:700;font-size:0.9em;">✏️ ปากกา:</span>
+    <button type="button" class="color-dot active" data-color="#EF4444" style="background:#EF4444;" aria-label="สีแดง"></button>
+    <button type="button" class="color-dot" data-color="#2563EB" style="background:#2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="color-dot" data-color="#10B981" style="background:#10B981;" aria-label="สีเขียว"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีเหลือง"></button>
+    <button type="button" class="btn" id="clearPenBtn">🧹 ล้างเส้น</button>
+    <button type="button" class="btn active" id="closePenBtn">ปิดปากกา</button>
+  </div>
+
+  <!-- Top Classroom-First Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-left">
+
+      <span class="brand-pill">🥛 KRU DO MATH • ป.2</span>
+      <span class="brand-title">บทที่ 8: การวัดปริมาตร</span>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" class="btn" id="fontBtn" title="ขยายตัวอักษร">A+</button>
+      <button type="button" class="btn" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌙 โหมดมืด</button>
+      <button type="button" class="btn" id="penBtn" title="วาดเขียนบนหน้าจอ">✏️ ปากกา</button>
+      <button type="button" class="btn" id="fsBtn" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <h1>💧 สนุกกับการตวงและวัดปริมาตร (ป.2 เล่ม 2)</h1>
+        <p>มาลองตวงน้ำผลไม้ใส่เหยือก เปรียบเทียบความจุ และทำภารกิจท้าทายกันเถอะ!</p>
+      </div>
+      <div class="shortcut-hint">
+        <span>คีย์ลัด:</span>
+        <kbd>Space</kbd> <span>ขั้นถัดไป</span>
+        <kbd>R</kbd> <span>เริ่มใหม่</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Tabs -->
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้ 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span>🥛 ถ้วยตวงและลิตร<br><small style="font-weight:500;opacity:0.85;">ช้อนชา ช้อนโต๊ะ ถ้วยตวง ลิตร</small></span>
+      </button>
+      <button type="button" class="step-tab" data-step="2">
+        <span class="step-num">2</span>
+        <span>🪣 เปรียบเทียบความจุ<br><small style="font-weight:500;opacity:0.85;">จุมากกว่า น้อยกว่า &amp; บวกลบลิตร</small></span>
+      </button>
+      <button type="button" class="step-tab" data-step="3">
+        <span class="step-num">3</span>
+        <span>⭐ ทดสอบความเข้าใจ<br><small style="font-weight:500;opacity:0.85;">ภารกิจ 5 ข้อสุดน่ารัก</small></span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: ถ้วยตวงและลิตร -->
+    <section class="step-panel active" id="step-1">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧃 ห้องทดลองตวงน้ำแสนสนุก</h2>
+          <div class="pill-group">
+            <button type="button" class="btn active" id="modeLitreBtn">🪣 ตวงให้เต็ม 1 ลิตร</button>
+            <button type="button" class="btn" id="modeSpoonBtn">🥄 ตวงด้วยช้อนชา-ช้อนโต๊ะ</button>
+          </div>
+        </div>
+
+        <div class="sim-stage">
+          <!-- Left: SVG Measuring Jug -->
+          <div class="jug-box">
+            <svg id="jugSvg" viewBox="0 0 320 300" width="100%" style="max-width:310px;" aria-label="ภาพเหยือกตวงปริมาตร">
+              <defs>
+                <clipPath id="jugClip">
+                  <path d="M85,55 L225,55 L212,248 Q210,262 195,262 L115,262 Q100,262 98,248 Z" />
+                </clipPath>
+              </defs>
+              <!-- Pouring Spout & Handle -->
+              <path d="M225,75 Q265,75 265,125 Q265,175 218,185" fill="none" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+              <path d="M225,75 Q265,75 265,125 Q265,175 218,185" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Jug Back -->
+              <path d="M72,50 L85,55 L225,55 L212,248 Q210,262 195,262 L115,262 Q100,262 98,248 L85,55 Z" fill="rgba(224, 242, 254, 0.45)" stroke="#64748B" stroke-width="4" stroke-linejoin="round" />
+
+              <!-- Liquid Fill -->
+              <g clip-path="url(#jugClip)">
+                <rect id="jugLiquid" x="75" y="262" width="160" height="0" fill="#FB923C" style="transition: y 0.35s ease, height 0.35s ease, fill 0.25s ease;" />
+                <ellipse id="jugWave" cx="155" cy="262" rx="70" ry="6" fill="#FDBA74" opacity="0.85" style="transition: cy 0.35s ease, fill 0.25s ease;" />
+              </g>
+
+              <!-- Tick Marks (updated by JS for mode) -->
+              <g id="jugTicks"></g>
+
+              <!-- Cute Face on Jug -->
+              <circle cx="132" cy="182" r="5" fill="#1E293B" />
+              <circle cx="178" cy="182" r="5" fill="#1E293B" />
+              <path id="jugSmile" d="M143,195 Q155,206 167,195" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Splash Drop -->
+              <g id="splashGroup" style="display:none;">
+                <circle cx="155" cy="85" r="8" fill="#FB923C" />
+                <circle cx="142" cy="100" r="5" fill="#FB923C" />
+                <circle cx="168" cy="102" r="5" fill="#FB923C" />
+              </g>
+            </svg>
+
+            <div class="counter-badge" id="pourCounter">เทไปแล้ว: 0 / 4 ถ้วยตวง</div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div>
+            <div style="margin-bottom:14px;">
+              <div style="font-weight:700;margin-bottom:6px;">1) เลือกรสชาติน้ำที่จะตวง:</div>
+              <div class="pill-group" id="drinkPicker">
+                <button type="button" class="btn active" data-drink="orange" data-color="#FB923C" data-top="#FDBA74">🍊 น้ำส้ม</button>
+                <button type="button" class="btn" data-drink="strawberry" data-color="#F43F5E" data-top="#FDA4AF">🍓 น้ำสตรอว์เบอร์รี</button>
+                <button type="button" class="btn" data-drink="butterfly" data-color="#38BDF8" data-top="#BAE6FD">🫐 น้ำอัญชัน</button>
+                <button type="button" class="btn" data-drink="melon" data-color="#10B981" data-top="#6EE7B7">🍈 น้ำเมล่อน</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-weight:700;margin-bottom:6px;" id="toolPrompt">2) กดปุ่มเพื่อตักน้ำใส่เหยือก:</div>
+              <div class="pill-group" id="pourActions">
+                <button type="button" class="btn btn-primary btn-lg" id="pourMainBtn">🥛 เท 1 ถ้วยตวง</button>
+                <button type="button" class="btn btn-secondary btn-lg" id="pourHalfBtn">🥤 เทครึ่งถ้วย (1/2)</button>
+                <button type="button" class="btn" id="resetStep1Btn">🔄 เทออกเริ่มใหม่</button>
+              </div>
+            </div>
+
+            <div class="feedback-banner info" id="step1Feedback">
+              <span>💧</span>
+              <span>ลองกด <strong>"เท 1 ถ้วยตวง"</strong> เพื่อดูว่าต้องใช้กี่ถ้วยตวงจึงจะเต็ม 1 ลิตรนะ!</span>
+            </div>
+
+            <div class="card" style="margin-top:14px;margin-bottom:0;background:var(--surface-2);padding:14px;">
+              <div style="font-weight:700;margin-bottom:6px;">📌 สูตรลับจำง่าย (มาตรฐาน ป.2):</div>
+              <div id="katexRules" style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.95em;">
+                <span>$3\text{ ช้อนชา} = 1\text{ ช้อนโต๊ะ}$</span>
+                <span>•</span>
+                <span>$16\text{ ช้อนโต๊ะ} = 1\text{ ถ้วยตวง}$</span>
+                <span>•</span>
+                <span>$4\text{ ถ้วยตวง} = 1\text{ ลิตร}$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unit-cards">
+          <div class="unit-mini">
+            <span class="emoji">🥄</span>
+            <strong>ช้อนชา</strong><br>
+            <small>ตวงยาน้ำ / น้ำเชื่อม</small>
+          </div>
+          <div class="unit-mini">
+            <span class="emoji">🥄</span>
+            <strong>ช้อนโต๊ะ</strong><br>
+            <small>ใหญ่กว่าช้อนชา 3 เท่า</small>
+          </div>
+          <div class="unit-mini">
+            <span class="emoji">🥛</span>
+            <strong>ถ้วยตวง</strong><br>
+            <small>ตวงแป้ง นม น้ำกะทิ</small>
+          </div>
+          <div class="unit-mini">
+            <span class="emoji">🪣</span>
+            <strong>ลิตร</strong><br>
+            <small>ตวงน้ำในขวด เหยือก ถัง</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: เปรียบเทียบความจุและปริมาตร -->
+    <section class="step-panel" id="step-2">
+      <div class="grid-2">
+        <!-- Left Card: Compare Containers -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2 class="card-title">⚖️ เปรียบเทียบความจุภาชนะ</h2>
+            <button type="button" class="btn btn-secondary" id="nextCompareBtn">🎲 เปลี่ยนคู่ภาชนะ</button>
+          </div>
+
+          <div class="compare-arena">
+            <div class="container-card">
+              <div id="compIconA" style="font-size:2.4em;">🫙</div>
+              <strong id="compNameA">เหยือกสีฟ้า</strong>
+              <svg viewBox="0 0 120 120" width="105" height="105" style="display:block;margin:8px auto;" aria-label="ภาชนะ A">
+                <rect x="25" y="16" width="70" height="88" rx="14" fill="rgba(224,242,254,0.4)" stroke="#64748B" stroke-width="4" />
+                <rect id="compFillA" x="29" y="34" width="62" height="66" rx="10" fill="#38BDF8" />
+              </svg>
+              <div class="brand-pill" id="compCapA">จุ 4 ลิตร</div>
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div class="container-card">
+              <div id="compIconB" style="font-size:2.4em;">🪣</div>
+              <strong id="compNameB">ถังสีชมพู</strong>
+              <svg viewBox="0 0 120 120" width="105" height="105" style="display:block;margin:8px auto;" aria-label="ภาชนะ B">
+                <rect x="25" y="16" width="70" height="88" rx="14" fill="rgba(255,228,230,0.4)" stroke="#64748B" stroke-width="4" />
+                <rect id="compFillB" x="29" y="50" width="62" height="50" rx="10" fill="#FB7185" />
+              </svg>
+              <div class="brand-pill" id="compCapB">จุ 2 ลิตร</div>
+            </div>
+          </div>
+
+          <div style="font-weight:700;margin-bottom:8px;" id="compQuestion">เหยือกสีฟ้า เทียบกับ ถังสีชมพู เป็นอย่างไร?</div>
+          <div class="pill-group" id="compChoices">
+            <button type="button" class="btn" data-ans="more">⬆️ จุมากกว่า</button>
+            <button type="button" class="btn" data-ans="less">⬇️ จุน้อยกว่า</button>
+            <button type="button" class="btn" data-ans="equal">🟰 จุเท่ากัน</button>
+          </div>
+
+          <div class="feedback-banner info" id="compFeedback">
+            <span>🤔</span>
+            <span>เลือกคำตอบที่ถูกต้องได้เลยจ้า!</span>
+          </div>
+        </div>
+
+        <!-- Right Card: Addition / Subtraction in Litres -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2 class="card-title">➕➖ บวกลบปริมาตร (ลิตร)</h2>
+            <div class="pill-group">
+              <button type="button" class="btn active" id="opAddBtn">➕ เทเพิ่ม</button>
+              <button type="button" class="btn" id="opSubBtn">➖ ตักออก</button>
+            </div>
+          </div>
+
+          <div class="arith-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong>น้ำตั้งต้นในถัง (ลิตร):</strong>
+              <div class="pill-group">
+                <button type="button" class="btn" id="baseMinusBtn">-1 ลิตร</button>
+                <span class="brand-pill" id="baseVal">4 ลิตร</span>
+                <button type="button" class="btn" id="basePlusBtn">+1 ลิตร</button>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong id="deltaLabel">เทน้ำเพิ่มเข้าไป (ลิตร):</strong>
+              <div class="pill-group">
+                <button type="button" class="btn" id="deltaMinusBtn">-1 ลิตร</button>
+                <span class="brand-pill" id="deltaVal">2 ลิตร</span>
+                <button type="button" class="btn" id="deltaPlusBtn">+1 ลิตร</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-weight:700;margin-bottom:6px;">💧 ภาพแสดงปริมาตรรวม:</div>
+              <div class="water-bars" id="waterBars"></div>
+            </div>
+
+            <div class="feedback-banner success" id="arithResult" style="margin-top:4px;">
+              <span>🧮</span>
+              <span id="arithEquation">4 + 2 = 6 ลิตร</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: ทดสอบความเข้าใจ -->
+    <section class="step-panel" id="step-3">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⭐ ภารกิจทดสอบความเข้าใจ (5 ข้อ)</h2>
+          <div class="quiz-progress" id="quizProgress"></div>
+        </div>
+
+        <div id="quizBody">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface-2);padding:16px;border-radius:1.25rem;border:2px solid var(--border);">
+            <div id="quizEmoji" style="font-size:3em;">🥛</div>
+            <div>
+              <div style="font-size:0.88em;font-weight:700;color:var(--primary-text);" id="quizNumLabel">ข้อที่ 1 จาก 5</div>
+              <h3 id="quizQuestion" style="margin:4px 0 0;font-size:1.2em;"></h3>
+            </div>
+          </div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="feedback-banner info" id="quizFeedback" style="display:none;"></div>
+
+          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span class="brand-pill" id="quizScoreBadge">คะแนน: 0 / 5</span>
+            <div class="pill-group">
+              <button type="button" class="btn" id="resetQuizBtn">🔄 ทำใหม่ทั้งหมด</button>
+              <button type="button" class="btn btn-primary" id="nextQuizBtn" style="display:none;">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizSummary" style="display:none;text-align:center;padding:20px 10px;">
+          <div style="font-size:3.5em;">🏆</div>
+          <h3 id="summaryTitle" style="font-size:1.45em;margin:8px 0;">เก่งมากๆ เลย!</h3>
+          <p id="summaryText" style="color:var(--text-muted);margin-bottom:18px;"></p>
+          <button type="button" class="btn btn-primary btn-lg" id="playAgainBtn">🔄 เล่นทบทวนอีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage helpers
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore in restricted sandbox
+        }
+      }
+
+      // Elements
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      var fontBtn = document.getElementById('fontBtn');
+      var fsBtn = document.getElementById('fsBtn');
+      var penBtn = document.getElementById('penBtn');
+      var penCanvas = document.getElementById('penCanvas');
+      var penPalette = document.getElementById('penPalette');
+      var clearPenBtn = document.getElementById('clearPenBtn');
+      var closePenBtn = document.getElementById('closePenBtn');
+
+      // Theme & Font init
+      var savedTheme = safeGet('krudomath_theme', 'light');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ โหมดสว่าง';
+      }
+      if (safeGet('krudomath_large_font', '0') === '1') {
+        htmlEl.classList.add('large-font');
+        fontBtn.classList.add('active');
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        var next = isDark ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        themeBtn.textContent = next === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        safeSet('krudomath_theme', next);
+      });
+
+      fontBtn.addEventListener('click', function () {
+        htmlEl.classList.toggle('large-font');
+        var isLarge = htmlEl.classList.contains('large-font');
+        fontBtn.classList.toggle('active', isLarge);
+        safeSet('krudomath_large_font', isLarge ? '1' : '0');
+      });
+
+      fsBtn.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          // ignore if blocked
+        }
+      });
+
+      // Pen Overlay
+      var penCtx = penCanvas.getContext('2d');
+      var penActive = false;
+      var drawing = false;
+      var penColor = '#EF4444';
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = window.innerWidth * dpr;
+        penCanvas.height = window.innerHeight * dpr;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+      }
+      resizePenCanvas();
+      window.addEventListener('resize', resizePenCanvas);
+
+      function togglePen(forceState) {
+        penActive = typeof forceState === 'boolean' ? forceState : !penActive;
+        penCanvas.classList.toggle('drawing', penActive);
+        penPalette.classList.toggle('open', penActive);
+        penBtn.classList.toggle('active', penActive);
+      }
+
+      penBtn.addEventListener('click', function () { togglePen(); });
+      closePenBtn.addEventListener('click', function () { togglePen(false); });
+      clearPenBtn.addEventListener('click', function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      });
+
+      var colorDots = penPalette.querySelectorAll('.color-dot');
+      colorDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          colorDots.forEach(function (d) { d.classList.remove('active'); });
+          dot.classList.add('active');
+          penColor = dot.getAttribute('data-color') || '#EF4444';
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        drawing = true;
+        penCtx.strokeStyle = penColor;
+        penCtx.beginPath();
+        penCtx.moveTo(e.clientX, e.clientY);
+      });
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!drawing || !penActive) return;
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+      });
+      window.addEventListener('pointerup', function () {
+        drawing = false;
+      });
+
+      // Step Navigation
+      var currentStep = 1;
+      var stepTabs = document.querySelectorAll('.step-tab');
+      var stepPanels = document.querySelectorAll('.step-panel');
+
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        stepTabs.forEach(function (t) {
+          t.classList.toggle('active', Number(t.getAttribute('data-step')) === stepNum);
+        });
+        stepPanels.forEach(function (p) {
+          p.classList.toggle('active', p.id === 'step-' + stepNum);
+        });
+        renderMath();
+      }
+
+      stepTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goToStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+
+      // ================= STEP 1: Pouring Simulator =================
+      var simMode = 'litre'; // 'litre' (target 4 cups) or 'spoon' (target 3 tsp = 1 tbsp)
+      var simAmount = 0; // cups in litre mode (0..4), or tsp in spoon mode (0..3)
+      var drinkColor = '#FB923C';
+      var drinkTop = '#FDBA74';
+
+      var jugLiquid = document.getElementById('jugLiquid');
+      var jugWave = document.getElementById('jugWave');
+      var jugTicks = document.getElementById('jugTicks');
+      var jugSmile = document.getElementById('jugSmile');
+      var splashGroup = document.getElementById('splashGroup');
+      var pourCounter = document.getElementById('pourCounter');
+      var step1Feedback = document.getElementById('step1Feedback');
+      var modeLitreBtn = document.getElementById('modeLitreBtn');
+      var modeSpoonBtn = document.getElementById('modeSpoonBtn');
+      var pourMainBtn = document.getElementById('pourMainBtn');
+      var pourHalfBtn = document.getElementById('pourHalfBtn');
+      var resetStep1Btn = document.getElementById('resetStep1Btn');
+
+      function drawTicks() {
+        var html = '';
+        if (simMode === 'litre') {
+          var labels = ['1 ลิตร (4 ถ้วย)', '3/4 ลิตร', '1/2 ลิตร', '1/4 ลิตร'];
+          var ys = [72, 119, 166, 213];
+          for (var i = 0; i < ys.length; i++) {
+            html += '<line x1="94" y1="' + ys[i] + '" x2="118" y2="' + ys[i] + '" stroke="#334155" stroke-width="3" stroke-linecap="round" />';
+            html += '<text x="124" y="' + (ys[i] + 5) + '" font-size="13" font-weight="700" fill="#334155">' + labels[i] + '</text>';
+          }
+        } else {
+          var sLabels = ['1 ช้อนโต๊ะ (3 ช้อนชา)', '2 ช้อนชา', '1 ช้อนชา'];
+          var sYs = [72, 135, 198];
+          for (var j = 0; j < sYs.length; j++) {
+            html += '<line x1="94" y1="' + sYs[j] + '" x2="118" y2="' + sYs[j] + '" stroke="#334155" stroke-width="3" stroke-linecap="round" />';
+            html += '<text x="124" y="' + (sYs[j] + 5) + '" font-size="13" font-weight="700" fill="#334155">' + sLabels[j] + '</text>';
+          }
+        }
+        jugTicks.innerHTML = html;
+      }
+
+      function updateJugVisual() {
+        var maxTarget = simMode === 'litre' ? 4 : 3;
+        var ratio = Math.min(1, simAmount / maxTarget);
+        var maxH = 190;
+        var h = Math.round(maxH * ratio);
+        var y = 262 - h;
+
+        jugLiquid.setAttribute('y', String(y));
+        jugLiquid.setAttribute('height', String(h));
+        jugLiquid.setAttribute('fill', drinkColor);
+        jugWave.setAttribute('cy', String(y));
+        jugWave.setAttribute('fill', drinkTop);
+        jugWave.style.display = h > 0 ? 'block' : 'none';
+
+        if (simMode === 'litre') {
+          pourCounter.textContent = 'เทไปแล้ว: ' + simAmount + ' / 4 ถ้วยตวง';
+        } else {
+          pourCounter.textContent = 'ตวงไปแล้ว: ' + simAmount + ' / 3 ช้อนชา';
+        }
+
+        if (simAmount >= maxTarget) {
+          jugSmile.setAttribute('d', 'M140,192 Q155,210 170,192');
+          step1Feedback.className = 'feedback-banner success';
+          if (simMode === 'litre') {
+            step1Feedback.innerHTML = '<span>🎉</span><span>เย้! เต็ม <strong>1 ลิตร</strong> พอดีเลย! จำไว้นะ: <strong>4 ถ้วยตวง = 1 ลิตร</strong></span>';
+          } else {
+            step1Feedback.innerHTML = '<span>🎉</span><span>เก่งมาก! ครบ <strong>1 ช้อนโต๊ะ</strong> พอดีเลย! <strong>3 ช้อนชา = 1 ช้อนโต๊ะ</strong></span>';
+          }
+        } else if (simAmount > 0) {
+          jugSmile.setAttribute('d', 'M143,195 Q155,204 167,195');
+          step1Feedback.className = 'feedback-banner info';
+          var remain = maxTarget - simAmount;
+          if (simMode === 'litre') {
+            step1Feedback.innerHTML = '<span>💧</span><span>เยี่ยมเลย! เหลืออีก <strong>' + remain + ' ถ้วยตวง</strong> จะเต็ม 1 ลิตรนะ</span>';
+          } else {
+            step1Feedback.innerHTML = '<span>🥄</span><span>ดีมาก! ตักเพิ่มอีก <strong>' + remain + ' ช้อนชา</strong> จะครบ 1 ช้อนโต๊ะนะ</span>';
+          }
+        } else {
+          jugSmile.setAttribute('d', 'M143,195 Q155,202 167,195');
+          step1Feedback.className = 'feedback-banner info';
+          if (simMode === 'litre') {
+            step1Feedback.innerHTML = '<span>💧</span><span>ลองกด <strong>"เท 1 ถ้วยตวง"</strong> เพื่อดูว่าต้องใช้กี่ถ้วยตวงจึงจะเต็ม 1 ลิตรนะ!</span>';
+          } else {
+            step1Feedback.innerHTML = '<span>🥄</span><span>ลองกด <strong>"ตัก 1 ช้อนชา"</strong> ดูว่ากี่ช้อนชาจึงจะเท่ากับ 1 ช้อนโต๊ะ!</span>';
+          }
+        }
+      }
+
+      function triggerSplash() {
+        splashGroup.style.display = 'block';
+        var circles = splashGroup.querySelectorAll('circle');
+        circles.forEach(function (c) {
+          c.setAttribute('fill', drinkColor);
+          c.classList.remove('pour-drop');
+          void c.offsetWidth;
+          c.classList.add('pour-drop');
+        });
+        window.setTimeout(function () {
+          splashGroup.style.display = 'none';
+        }, 450);
+      }
+
+      function addPour(delta) {
+        var maxTarget = simMode === 'litre' ? 4 : 3;
+        if (simAmount >= maxTarget) {
+          step1Feedback.className = 'feedback-banner warn';
+          step1Feedback.innerHTML = '<span>⚠️</span><span>เต็มแล้วจ้า! กด <strong>"เทออกเริ่มใหม่"</strong> เพื่อลองตวงอีกครั้งได้เลย</span>';
+          return;
+        }
+        simAmount = Math.min(maxTarget, Math.round((simAmount + delta) * 10) / 10);
+        triggerSplash();
+        updateJugVisual();
+      }
+
+      function setSimMode(mode) {
+        simMode = mode;
+        simAmount = 0;
+        modeLitreBtn.classList.toggle('active', mode === 'litre');
+        modeSpoonBtn.classList.toggle('active', mode === 'spoon');
+        if (mode === 'litre') {
+          pourMainBtn.textContent = '🥛 เท 1 ถ้วยตวง';
+          pourHalfBtn.style.display = 'inline-flex';
+        } else {
+          pourMainBtn.textContent = '🥄 ตัก 1 ช้อนชา';
+          pourHalfBtn.style.display = 'none';
+        }
+        drawTicks();
+        updateJugVisual();
+      }
+
+      modeLitreBtn.addEventListener('click', function () { setSimMode('litre'); });
+      modeSpoonBtn.addEventListener('click', function () { setSimMode('spoon'); });
+      pourMainBtn.addEventListener('click', function () { addPour(1); });
+      pourHalfBtn.addEventListener('click', function () { addPour(0.5); });
+      resetStep1Btn.addEventListener('click', function () {
+        simAmount = 0;
+        updateJugVisual();
+      });
+
+      document.getElementById('drinkPicker').querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('drinkPicker').querySelectorAll('button').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          drinkColor = btn.getAttribute('data-color');
+          drinkTop = btn.getAttribute('data-top');
+          updateJugVisual();
+        });
+      });
+
+      drawTicks();
+      updateJugVisual();
+
+      // ================= STEP 2: Compare & Arithmetic =================
+      var comparePairs = [
+        { iconA: '🫙', nameA: 'เหยือกสีฟ้า', capA: 4, iconB: '🪣', nameB: 'ถังสีชมพู', capB: 2 },
+        { iconA: '🧃', nameA: 'กล่องนมใหญ่', capA: 1, iconB: '🪣', nameB: 'ถังน้ำ', capB: 5 },
+        { iconA: '🏺', nameA: 'โหลแก้ว', capA: 3, iconB: '🫙', nameB: 'ขวดโหล', capB: 3 },
+        { iconA: '🥛', nameA: 'ขวดน้ำ', capA: 2, iconB: '🪣', nameB: 'กะละมัง', capB: 6 }
+      ];
+      var compIndex = 0;
+
+      var compIconA = document.getElementById('compIconA');
+      var compNameA = document.getElementById('compNameA');
+      var compCapA = document.getElementById('compCapA');
+      var compFillA = document.getElementById('compFillA');
+      var compIconB = document.getElementById('compIconB');
+      var compNameB = document.getElementById('compNameB');
+      var compCapB = document.getElementById('compCapB');
+      var compFillB = document.getElementById('compFillB');
+      var compQuestion = document.getElementById('compQuestion');
+      var compFeedback = document.getElementById('compFeedback');
+
+      function renderComparePair() {
+        var p = comparePairs[compIndex];
+        compIconA.textContent = p.iconA;
+        compNameA.textContent = p.nameA;
+        compCapA.textContent = 'จุ ' + p.capA + ' ลิตร';
+        compIconB.textContent = p.iconB;
+        compNameB.textContent = p.nameB;
+        compCapB.textContent = 'จุ ' + p.capB + ' ลิตร';
+
+        var maxCap = Math.max(p.capA, p.capB, 6);
+        var hA = Math.round((p.capA / maxCap) * 76);
+        var hB = Math.round((p.capB / maxCap) * 76);
+        compFillA.setAttribute('y', String(100 - hA));
+        compFillA.setAttribute('height', String(hA));
+        compFillB.setAttribute('y', String(100 - hB));
+        compFillB.setAttribute('height', String(hB));
+
+        compQuestion.textContent = p.nameA + ' (' + p.capA + ' ลิตร) เทียบกับ ' + p.nameB + ' (' + p.capB + ' ลิตร) เป็นอย่างไร?';
+        compFeedback.className = 'feedback-banner info';
+        compFeedback.innerHTML = '<span>🤔</span><span>เลือกคำตอบที่ถูกต้องได้เลยจ้า!</span>';
+      }
+
+      document.getElementById('nextCompareBtn').addEventListener('click', function () {
+        compIndex = (compIndex + 1) % comparePairs.length;
+        renderComparePair();
+      });
+
+      document.getElementById('compChoices').querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = comparePairs[compIndex];
+          var expected = p.capA > p.capB ? 'more' : (p.capA < p.capB ? 'less' : 'equal');
+          var chosen = btn.getAttribute('data-ans');
+          if (chosen === expected) {
+            compFeedback.className = 'feedback-banner success';
+            if (expected === 'more') {
+              compFeedback.innerHTML = '<span>🌟</span><span>ถูกต้อง! ' + p.nameA + ' <strong>จุมากกว่า</strong> ' + p.nameB + ' อยู่ ' + (p.capA - p.capB) + ' ลิตร</span>';
+            } else if (expected === 'less') {
+              compFeedback.innerHTML = '<span>🌟</span><span>เก่งมาก! ' + p.nameA + ' <strong>จุน้อยกว่า</strong> ' + p.nameB + ' อยู่ ' + (p.capB - p.capA) + ' ลิตร</span>';
+            } else {
+              compFeedback.innerHTML = '<span>🌟</span><span>ใช่เลย! ทั้งสองใบ <strong>จุเท่ากัน</strong> คือ ' + p.capA + ' ลิตร</span>';
+            }
+          } else {
+            compFeedback.className = 'feedback-banner warn';
+            compFeedback.innerHTML = '<span>💪</span><span>ลองดูตัวเลขความจุของทั้ง 2 ใบอีกทีนะคนเก่ง!</span>';
+          }
+        });
+      });
+
+      renderComparePair();
+
+      // Arithmetic (Addition / Subtraction in Litres)
+      var opMode = 'add';
+      var baseLitres = 4;
+      var deltaLitres = 2;
+
+      var opAddBtn = document.getElementById('opAddBtn');
+      var opSubBtn = document.getElementById('opSubBtn');
+      var baseVal = document.getElementById('baseVal');
+      var deltaVal = document.getElementById('deltaVal');
+      var deltaLabel = document.getElementById('deltaLabel');
+      var waterBars = document.getElementById('waterBars');
+      var arithEquation = document.getElementById('arithEquation');
+
+      function renderArith() {
+        if (opMode === 'sub' && deltaLitres > baseLitres) {
+          deltaLitres = baseLitres;
+        }
+        baseVal.textContent = baseLitres + ' ลิตร';
+        deltaVal.textContent = deltaLitres + ' ลิตร';
+        deltaLabel.textContent = opMode === 'add' ? 'เทน้ำเพิ่มเข้าไป (ลิตร):' : 'ตักน้ำออกไป (ลิตร):';
+
+        var total = opMode === 'add' ? baseLitres + deltaLitres : baseLitres - deltaLitres;
+        var barsHtml = '';
+        for (var i = 0; i < baseLitres; i++) {
+          var isRemoved = opMode === 'sub' && i >= total;
+          barsHtml += '<div class="litre-cube" style="background:' + (isRemoved ? '#94A3B8;opacity:0.45;text-decoration:line-through;' : '#38BDF8;') + '">1 ล.</div>';
+        }
+        if (opMode === 'add') {
+          for (var j = 0; j < deltaLitres; j++) {
+            barsHtml += '<div class="litre-cube" style="background:#FB923C;">+1 ล.</div>';
+          }
+        }
+        if (total === 0 && opMode === 'sub' && baseLitres === 0) {
+          barsHtml = '<span style="color:var(--text-muted);">ยังไม่มีน้ำในถัง</span>';
+        }
+        waterBars.innerHTML = barsHtml;
+        arithEquation.textContent = opMode === 'add'
+          ? baseLitres + ' + ' + deltaLitres + ' = ' + total + ' ลิตร'
+          : baseLitres + ' - ' + deltaLitres + ' = ' + total + ' ลิตร';
+      }
+
+      opAddBtn.addEventListener('click', function () {
+        opMode = 'add';
+        opAddBtn.classList.add('active');
+        opSubBtn.classList.remove('active');
+        renderArith();
+      });
+      opSubBtn.addEventListener('click', function () {
+        opMode = 'sub';
+        opSubBtn.classList.add('active');
+        opAddBtn.classList.remove('active');
+        renderArith();
+      });
+      document.getElementById('baseMinusBtn').addEventListener('click', function () {
+        baseLitres = Math.max(1, baseLitres - 1);
+        renderArith();
+      });
+      document.getElementById('basePlusBtn').addEventListener('click', function () {
+        baseLitres = Math.min(8, baseLitres + 1);
+        renderArith();
+      });
+      document.getElementById('deltaMinusBtn').addEventListener('click', function () {
+        deltaLitres = Math.max(1, deltaLitres - 1);
+        renderArith();
+      });
+      document.getElementById('deltaPlusBtn').addEventListener('click', function () {
+        var maxD = opMode === 'sub' ? baseLitres : 6;
+        deltaLitres = Math.min(maxD, deltaLitres + 1);
+        renderArith();
+      });
+
+      renderArith();
+
+      // ================= STEP 3: 5-Question Quiz =================
+      var quizData = [
+        {
+          emoji: '🥛',
+          q: 'น้ำผลไม้ 1 ลิตร ตวงใส่ถ้วยตวงได้ทั้งหมดกี่ถ้วยตวง?',
+          opts: ['2 ถ้วยตวง', '3 ถ้วยตวง', '4 ถ้วยตวง', '10 ถ้วยตวง'],
+          ans: 2,
+          hint: 'ถูกต้องจ้า! 4 ถ้วยตวง เท่ากับ 1 ลิตร พอดีเลย!'
+        },
+        {
+          emoji: '🥄',
+          q: 'ถ้าคุณแม่ต้องการตวงยาน้ำให้ลูกดื่มปริมาณน้อยๆ ควรใช้เครื่องมือใด?',
+          opts: ['ช้อนชา', 'ถังน้ำ', 'กะละมัง', 'ขวดลิตร'],
+          ans: 0,
+          hint: 'เก่งมาก! ยาน้ำปริมาณน้อยๆ ใช้ช้อนชาตวงจะพอดีที่สุด'
+        },
+        {
+          emoji: '🪣',
+          q: 'ถังสีฟ้าจุ 6 ลิตร ถังสีชมพูจุ 4 ลิตร ถังใดจุมากกว่า และมากกว่ากี่ลิตร?',
+          opts: ['ถังสีชมพู มากกว่า 2 ลิตร', 'ถังสีฟ้า มากกว่า 2 ลิตร', 'ถังสีฟ้า มากกว่า 10 ลิตร', 'จุเท่ากัน'],
+          ans: 1,
+          hint: 'สุดยอด! 6 ลิตร มากกว่า 4 ลิตร อยู่ 6 - 4 = 2 ลิตร'
+        },
+        {
+          emoji: '🧃',
+          q: 'แม่ซื้อนม 2 ลิตร และซื้อน้ำส้ม 3 ลิตร แม่มีเครื่องดื่มทั้งหมดกี่ลิตร?',
+          opts: ['1 ลิตร', '4 ลิตร', '5 ลิตร', '6 ลิตร'],
+          ans: 2,
+          hint: 'เยี่ยมเลย! 2 + 3 = 5 ลิตร'
+        },
+        {
+          emoji: '💧',
+          q: 'ในเหยือกมีน้ำ 5 ลิตร รินใส่ขวดไป 2 ลิตร จะเหลือน้ำในเหยือกกี่ลิตร?',
+          opts: ['2 ลิตร', '3 ลิตร', '7 ลิตร', '1 ลิตร'],
+          ans: 1,
+          hint: 'เก่งที่สุด! 5 - 2 = 3 ลิตร'
+        }
+      ];
+
+      var qIdx = 0;
+      var qScore = 0;
+      var qResults = [null, null, null, null, null];
+      var qAnswered = false;
+
+      var quizProgress = document.getElementById('quizProgress');
+      var quizBody = document.getElementById('quizBody');
+      var quizSummary = document.getElementById('quizSummary');
+      var quizEmoji = document.getElementById('quizEmoji');
+      var quizNumLabel = document.getElementById('quizNumLabel');
+      var quizQuestion = document.getElementById('quizQuestion');
+      var quizOptions = document.getElementById('quizOptions');
+      var quizFeedback = document.getElementById('quizFeedback');
+      var quizScoreBadge = document.getElementById('quizScoreBadge');
+      var nextQuizBtn = document.getElementById('nextQuizBtn');
+
+      function renderQuizProgress() {
+        var html = '';
+        for (var i = 0; i < quizData.length; i++) {
+          var cls = 'quiz-dot';
+          if (i === qIdx && quizSummary.style.display === 'none') cls += ' current';
+          else if (qResults[i] === true) cls += ' done-ok';
+          else if (qResults[i] === false) cls += ' done-no';
+          html += '<span class="' + cls + '">' + (i + 1) + '</span>';
+        }
+        quizProgress.innerHTML = html;
+      }
+
+      function renderQuestion() {
+        qAnswered = false;
+        quizBody.style.display = 'block';
+        quizSummary.style.display = 'none';
+        nextQuizBtn.style.display = 'none';
+        quizFeedback.style.display = 'none';
+
+        var item = quizData[qIdx];
+        quizEmoji.textContent = item.emoji;
+        quizNumLabel.textContent = 'ข้อที่ ' + (qIdx + 1) + ' จาก ' + quizData.length;
+        quizQuestion.textContent = item.q;
+        quizScoreBadge.textContent = 'คะแนน: ' + qScore + ' / ' + quizData.length;
+
+        var optHtml = '';
+        var letters = ['ก', 'ข', 'ค', 'ง'];
+        for (var i = 0; i < item.opts.length; i++) {
+          optHtml += '<button type="button" class="quiz-opt" data-idx="' + i + '"><span class="step-num">' + letters[i] + '</span><span>' + item.opts[i] + '</span></button>';
+        }
+        quizOptions.innerHTML = optHtml;
+        quizOptions.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (qAnswered) return;
+            qAnswered = true;
+            var picked = Number(btn.getAttribute('data-idx'));
+            var ok = picked === item.ans;
+            if (ok) qScore += 1;
+            qResults[qIdx] = ok;
+
+            quizOptions.querySelectorAll('button').forEach(function (b, bIdx) {
+              b.disabled = true;
+              if (bIdx === item.ans) b.classList.add('correct');
+              else if (bIdx === picked && !ok) b.classList.add('wrong');
+            });
+
+            quizFeedback.style.display = 'flex';
+            if (ok) {
+              quizFeedback.className = 'feedback-banner success';
+              quizFeedback.innerHTML = '<span>🎉</span><span>' + item.hint + '</span>';
+            } else {
+              quizFeedback.className = 'feedback-banner warn';
+              quizFeedback.innerHTML = '<span>💛</span><span>เกือบถูกแล้ว! คำตอบที่ถูกคือ <strong>' + item.opts[item.ans] + '</strong> นะคนเก่ง</span>';
+            }
+
+            quizScoreBadge.textContent = 'คะแนน: ' + qScore + ' / ' + quizData.length;
+            nextQuizBtn.textContent = qIdx === quizData.length - 1 ? 'ดูสรุปคะแนน 🏆' : 'ข้อถัดไป →';
+            nextQuizBtn.style.display = 'inline-flex';
+            renderQuizProgress();
+          });
+        });
+
+        renderQuizProgress();
+      }
+
+      function showQuizSummary() {
+        quizBody.style.display = 'none';
+        quizSummary.style.display = 'block';
+        renderQuizProgress();
+        document.getElementById('summaryTitle').textContent = qScore >= 4 ? 'เก่งมากๆ เลย! ได้ ' + qScore + ' / 5 คะแนน' : 'พยายามได้ดีมาก! ได้ ' + qScore + ' / 5 คะแนน';
+        document.getElementById('summaryText').textContent = qScore === 5
+          ? 'หนูเข้าใจเรื่องการตวงและการวัดปริมาตรครบทุกข้อเลย ปรบมือให้ตัวเองดังๆ!'
+          : 'ลองกดเล่นทบทวนอีกครั้ง หรือกลับไปทดลองตวงน้ำในขั้นที่ 1 ได้เลยนะ!';
+      }
+
+      function resetQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        qResults = [null, null, null, null, null];
+        renderQuestion();
+      }
+
+      nextQuizBtn.addEventListener('click', function () {
+        if (qIdx < quizData.length - 1) {
+          qIdx += 1;
+          renderQuestion();
+        } else {
+          showQuizSummary();
+        }
+      });
+      document.getElementById('resetQuizBtn').addEventListener('click', resetQuiz);
+      document.getElementById('playAgainBtn').addEventListener('click', resetQuiz);
+
+      renderQuestion();
+
+      // Keyboard Shortcuts: Space (next step), R (reset current step)
+      window.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          var nextStep = currentStep >= 3 ? 1 : currentStep + 1;
+          goToStep(nextStep);
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (currentStep === 1) {
+            simAmount = 0;
+            updateJugVisual();
+          } else if (currentStep === 2) {
+            compIndex = 0;
+            renderComparePair();
+            baseLitres = 4;
+            deltaLitres = 2;
+            opMode = 'add';
+            opAddBtn.classList.add('active');
+            opSubBtn.classList.remove('active');
+            renderArith();
+          } else if (currentStep === 3) {
+            resetQuiz();
+          }
+        }
+      });
+
+      // KaTeX auto-render
+      function renderMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(document.body, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // ignore
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderMath);
+      } else {
+        renderMath();
+      }
+      window.addEventListener('load', renderMath);
+    })();
+  </script>
+</body>
+</html>

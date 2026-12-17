@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.2 บทที่ 11: แผนภูมิรูปภาพ | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { --bg:#FFFDF7; --surface:#FFFFFF; --surface-alt:#FEF3C7; --border:#FDE68A; --text:#1E293B; --text-muted:#64748B; --primary:#3B82F6; --primary-soft:#DBEAFE; --success:#10B981; --success-soft:#D1FAE5; --warning:#F59E0B; --danger:#EF4444; --danger-soft:#FEE2E2; --pink:#EC4899; --font-scale:1; }
+    html[data-theme="dark"] { --bg:#0B1120; --surface:#111827; --surface-alt:#1E293B; --border:#334155; --text:#F8FAFC; --text-muted:#94A3B8; --primary:#3B82F6; --primary-soft:rgba(59,130,246,.2); --success:#10B981; --success-soft:rgba(16,185,129,.2); --danger:#EF4444; --danger-soft:rgba(239,68,68,.2); }
+    html.large-font { --font-scale:1.18; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Noto Sans Thai', 'IBM Plex Sans Thai',sans-serif; background:var(--bg); color:var(--text); font-size:calc(16px * var(--font-scale)); line-height:1.55; min-height:100vh; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:2px solid var(--border); padding:.65rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+    .row { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-height:44px; padding:.5rem 1rem; border-radius:999px; border:2px solid var(--border); background:var(--surface); color:var(--text); font:inherit; font-weight:700; cursor:pointer; transition:transform .12s; }
+    .btn:active { transform:scale(.97); }
+    .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn.active { background:var(--primary-soft); color:var(--primary); border-color:var(--primary); }
+    .badge { padding:.35rem .9rem; border-radius:999px; background:#FCE7F3; color:#BE185D; font-weight:700; font-size:.95em; }
+    .container { max-width:1100px; margin:0 auto; padding:1rem; }
+    .steps { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .card { background:var(--surface); border:2px solid var(--border); border-radius:1.5rem; padding:1.35rem; margin-bottom:1rem; box-shadow:0 6px 20px rgba(245,158,11,.08); }
+    .hidden { display:none !important; }
+    .pic-table { width:100%; border-collapse:separate; border-spacing:0 8px; }
+    .pic-table td { background:var(--surface-alt); padding:.75rem 1rem; font-weight:700; }
+    .pic-table td:first-child { border-radius:1rem 0 0 1rem; width:170px; }
+    .pic-table td:last-child { border-radius:0 1rem 1rem 0; font-size:1.45em; letter-spacing:2px; }
+    .quiz-opt { width:100%; text-align:left; min-height:48px; padding:.85rem 1.1rem; border-radius:1rem; border:2px solid var(--border); background:var(--surface); color:var(--text); font:inherit; font-weight:700; cursor:pointer; margin-bottom:.6rem; }
+    .quiz-opt.correct { background:var(--success-soft); border-color:var(--success); color:var(--success); }
+    .quiz-opt.wrong { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+    #penCanvas { position:fixed; inset:0; z-index:90; pointer-events:none; touch-action:none; }
+    #penCanvas.active { pointer-events:auto; cursor:crosshair; }
+    .pen-bar { position:fixed; bottom:1rem; right:1rem; z-index:95; background:var(--surface); border:2px solid var(--border); border-radius:999px; padding:.4rem .8rem; display:flex; gap:.4rem; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p2">‹ กลับคลังสื่อ</a>
+    <span>ป.2 · บท 11</span>
+    <a href="missions.html?activity=211">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <header class="topbar">
+    <div class="row">
+
+      <span class="badge">🐻 ป.2 บทที่ 11: แผนภูมิรูปภาพ</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="btnFont">A+</button>
+      <button type="button" class="btn" id="btnTheme">🌙 โหมดมืด</button>
+      <button type="button" class="btn" id="btnPen">✏️ ปากกา</button>
+      <button type="button" class="btn" id="btnFull">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="steps">
+      <button type="button" class="btn active" data-step="1">1. สำรวจมาตราส่วน 2 / 5 / 10</button>
+      <button type="button" class="btn" data-step="2">2. ห้องทดลองสร้างแผนภูมิ</button>
+      <button type="button" class="btn" data-step="3">3. ทดสอบความเข้าใจ 🌟</button>
+    </div>
+
+    <section id="step1" class="card">
+      <h2>🐻 ขั้นที่ 1: แผนภูมิรูปภาพเมื่อ 1 รูปแทน 2, 5 หรือ 10 หน่วย</h2>
+      <p>เลือกจำนวนที่ 1 รูปแทน (มาตราส่วน) แล้วสังเกตว่าจำนวนรูปภาพเปลี่ยนไปอย่างไร!</p>
+      <div class="row" style="margin-bottom:.75rem">
+        <button type="button" class="btn active" data-scale="2">1 รูป = 2 ผล</button>
+        <button type="button" class="btn" data-scale="5">1 รูป = 5 ผล</button>
+        <button type="button" class="btn" data-scale="10">1 รูป = 10 ผล</button>
+      </div>
+      <div id="legend1" style="font-weight:700;color:var(--primary);margin-bottom:.5rem"></div>
+      <table class="pic-table" id="picTable1"></table>
+      <div id="summary1" style="font-weight:700;margin-top:.75rem"></div>
+    </section>
+
+    <section id="step2" class="card hidden">
+      <h2>🐰 ขั้นที่ 2: โหวตผลไม้โปรดของห้องเรา (1 รูป = 2 คน)</h2>
+      <p>กดปุ่ม <strong>+2</strong> หรือ <strong>-2</strong> เพื่อเก็บข้อมูลนักเรียนในห้อง แล้วดูแผนภูมิเปลี่ยนแบบเรียลไทม์!</p>
+      <div class="row" id="voteBtns" style="margin-bottom:1rem"></div>
+      <table class="pic-table" id="picTable2"></table>
+      <div id="summary2" style="font-weight:700;margin-top:.75rem;color:var(--primary)"></div>
+    </section>
+
+    <section id="step3" class="card hidden">
+      <h2>🌟 ขั้นที่ 3: ทดสอบความเข้าใจ (<span id="qCounter">1/5</span>)</h2>
+      <div id="quizBox"></div>
+      <div class="row" style="margin-top:1rem">
+        <button type="button" class="btn primary" id="btnNextQ">ข้อถัดไป &rarr;</button>
+        <button type="button" class="btn" id="btnResetQ">เริ่มใหม่ (R)</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="pen-bar hidden" id="penBar">
+    <button type="button" class="btn" data-color="#EF4444">แดง</button>
+    <button type="button" class="btn" data-color="#3B82F6">น้ำเงิน</button>
+    <button type="button" class="btn" id="btnPenClear">ล้างหมึก</button>
+  </div>
+
+  <script>
+    (function(){
+      let curStep = 1;
+      const stepBtns = document.querySelectorAll('[data-step]');
+      function setStep(s){
+        curStep = s;
+        stepBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.step)===s));
+        [1,2,3].forEach(i => document.getElementById('step'+i).classList.toggle('hidden', i!==s));
+      }
+      stepBtns.forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+
+      document.getElementById('btnFont').addEventListener('click', () => document.documentElement.classList.toggle('large-font'));
+      const btnTheme = document.getElementById('btnTheme');
+      btnTheme.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+        btnTheme.textContent = dark ? '🌙 โหมดมืด' : '☀️ โหมดสว่าง';
+        try { localStorage.setItem('krudo_theme', dark ? 'light' : 'dark'); } catch(e){}
+      });
+      try {
+        if (localStorage.getItem('krudo_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          btnTheme.textContent = '☀️ โหมดสว่าง';
+        }
+      } catch(e){}
+      document.getElementById('btnFull').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen().catch(()=>{});
+      });
+
+      const canvas = document.getElementById('penCanvas'), ctx = canvas.getContext('2d'), penBar = document.getElementById('penBar');
+      let penOn = false, drawing = false, penColor = '#EF4444';
+      function resizePen(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resizePen(); window.addEventListener('resize', resizePen);
+      document.getElementById('btnPen').addEventListener('click', () => { penOn=!penOn; canvas.classList.toggle('active', penOn); penBar.classList.toggle('hidden', !penOn); });
+      penBar.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => penColor = b.dataset.color));
+      document.getElementById('btnPenClear').addEventListener('click', () => ctx.clearRect(0,0,canvas.width,canvas.height));
+      canvas.addEventListener('pointerdown', e => { if(!penOn) return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+      canvas.addEventListener('pointermove', e => { if(!penOn||!drawing) return; ctx.strokeStyle=penColor; ctx.lineWidth=4; ctx.lineCap='round'; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+      window.addEventListener('pointerup', () => drawing=false);
+
+      // Step 1
+      let scale = 2;
+      const datasets = {
+        2: [{n:'แอปเปิล', e:'🍎', c:8}, {n:'ส้ม', e:'🍊', c:6}, {n:'สตรอว์เบอร์รี', e:'🍓', c:10}, {n:'องุ่น', e:'🍇', c:4}],
+        5: [{n:'แอปเปิล', e:'🍎', c:20}, {n:'ส้ม', e:'🍊', c:15}, {n:'สตรอว์เบอร์รี', e:'🍓', c:25}, {n:'องุ่น', e:'🍇', c:10}],
+        10:[{n:'แอปเปิล', e:'🍎', c:40}, {n:'ส้ม', e:'🍊', c:30}, {n:'สตรอว์เบอร์รี', e:'🍓', c:50}, {n:'องุ่น', e:'🍇', c:20}]
+      };
+      function render1(){
+        document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', Number(b.dataset.scale)===scale));
+        const rows = datasets[scale];
+        document.getElementById('legend1').textContent = `กำหนดให้ 1 รูป แทนจำนวน ${scale} ผล`;
+        document.getElementById('picTable1').innerHTML = rows.map(r => `<tr><td>${r.n} (${r.c} ผล)</td><td>${r.e.repeat(r.c/scale)}</td></tr>`).join('');
+        const total = rows.reduce((s,r)=>s+r.c,0);
+        document.getElementById('summary1').textContent = `🌟 สตรอว์เบอร์รีมากที่สุด (${rows[2].c} ผล) | องุ่นน้อยที่สุด (${rows[3].c} ผล) | รวมทั้งหมด ${total} ผล`;
+      }
+      document.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => { scale = Number(b.dataset.scale); render1(); }));
+      render1();
+
+      // Step 2
+      const votes = [
+        {n:'ไอศกรีม', e:'🍦', c:6},
+        {n:'เค้ก', e:'🍰', c:4},
+        {n:'โดนัท', e:'🍩', c:8}
+      ];
+      function render2(){
+        document.getElementById('voteBtns').innerHTML = votes.map((v,i) => `
+          <div class="row" style="background:var(--surface-alt);padding:.4rem .8rem;border-radius:999px">
+            <span>${v.e} ${v.n}</span>
+            <button type="button" class="btn" data-vi="${i}" data-d="-2">-2</button>
+            <button type="button" class="btn primary" data-vi="${i}" data-d="2">+2</button>
+          </div>`).join('');
+        document.querySelectorAll('[data-vi]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.dataset.vi), d = Number(b.dataset.d);
+          votes[idx].c = Math.max(0, Math.min(16, votes[idx].c + d));
+          render2();
+        }));
+        document.getElementById('picTable2').innerHTML = votes.map(v => `<tr><td>${v.n} (${v.c} คน)</td><td>${v.c===0 ? '<span style="font-size:.6em;color:var(--text-muted)">ยังไม่มี</span>' : v.e.repeat(v.c/2)}</td></tr>`).join('');
+        const total = votes.reduce((s,v)=>s+v.c,0);
+        document.getElementById('summary2').textContent = `🎉 มีนักเรียนโหวตทั้งหมด ${total} คน (1 รูป = 2 คน)`;
+      }
+      render2();
+
+      // Step 3
+      const questions = [
+        { q:'กำหนดให้ 🍎 1 รูป แทนแอปเปิล 2 ผล ถ้ามี 🍎🍎🍎🍎 จะมีแอปเปิลกี่ผล?', opts:['4 ผล', '6 ผล', '8 ผล'], ans:2, exp:'เก่งมาก! 4 × 2 = 8 ผล 🌟' },
+        { q:'กำหนดให้ ⭐ 1 รูป แทน 5 คะแนน น้องพลอยได้ ⭐⭐⭐ น้องพลอยได้กี่คะแนน?', opts:['15 คะแนน', '10 คะแนน', '8 คะแนน'], ans:0, exp:'สุดยอด! 3 × 5 = 15 คะแนน 🌟' },
+        { q:'กำหนดให้ 🎈 1 รูป แทน 10 ลูก ถ้ามีลูกโป่ง 40 ลูก ต้องวาดรูป 🎈 กี่รูป?', opts:['4 รูป', '5 รูป', '40 รูป'], ans:0, exp:'เยี่ยมเลย! 40 ÷ 10 = 4 รูป 🌟' },
+        { q:'ในแผนภูมิรูปภาพ (1 รูป = 5 คน) ชอบสีฟ้า 4 รูป ชอบสีชมพู 2 รูป สีฟ้ามากกว่าสีชมพูกี่คน?', opts:['2 คน', '10 คน', '20 คน'], ans:1, exp:'ต่างกัน 2 รูป คูณ 5 เท่ากับ 10 คน 🌟' },
+        { q:'ข้อใดสำคัญที่สุดเมื่ออ่านแผนภูมิรูปภาพ?', opts:['ดูสีของรูป', 'ดูข้อกำหนดว่า 1 รูปแทนกี่หน่วย', 'นับเฉพาะแถวแรก'], ans:1, exp:'ถูกต้อง! ต้องดูข้อกำหนดมาตราส่วนก่อนเสมอ 🌟' }
+      ];
+      let qi = 0, answered = false;
+      function renderQ(){
+        answered = false;
+        const item = questions[qi];
+        document.getElementById('qCounter').textContent = `${qi+1}/${questions.length}`;
+        const box = document.getElementById('quizBox');
+        box.innerHTML = `<p style="font-weight:700;font-size:1.15em">${item.q}</p>` +
+          item.opts.map((o, idx) => `<button type="button" class="quiz-opt" data-idx="${idx}">${o}</button>`).join('') +
+          `<div id="qExp" style="margin-top:.75rem;font-weight:700"></div>`;
+        box.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const idx = Number(btn.dataset.idx);
+          box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            if (i === item.ans) b.classList.add('correct');
+            else if (i === idx) b.classList.add('wrong');
+          });
+          document.getElementById('qExp').textContent = idx === item.ans ? item.exp : 'ลองดูอีกครั้งนะ 🐻 ' + item.exp;
+        }));
+      }
+      document.getElementById('btnNextQ').addEventListener('click', () => { qi = (qi + 1) % questions.length; renderQ(); });
+      document.getElementById('btnResetQ').addEventListener('click', () => { qi = 0; renderQ(); });
+      renderQ();
+
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space') { e.preventDefault(); setStep(curStep % 3 + 1); }
+        else if (e.key === 'r' || e.key === 'R') { qi = 0; renderQ(); setStep(1); }
+      });
+    })();
+  </script>
+</body>
+</html>

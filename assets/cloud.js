@@ -75,6 +75,10 @@ const Cloud = (() => {
     topics.set(JSON.stringify([grade,term,course,unit]),[id,cover]);
     media['media-'+slug+'.html']=[cover,badge];
   }
+  for(const [id,[grade,term,course,,unit,url,cover,badge]] of Object.entries(Catalog.primary)){
+    topics.set(JSON.stringify([grade,term,course,unit]),[id,cover]);
+    media[url]=[cover,badge];
+  }
   const messages = {
     PIN:'PIN ไม่ถูกต้อง กรุณาลองอีกครั้ง', WAIT:'กรอก PIN ผิดหลายครั้ง กรุณารอ 1 นาที',
     SETUP:'ตรวจการตั้งค่า PIN และรัน setup ใน Apps Script', HEADER:'ชื่อคอลัมน์ในชีตไม่ตรงกับ Code.gs',

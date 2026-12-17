@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.3 บทที่ 12: เงินและบันทึกรายรับรายจ่าย | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFDF7; --card: #FFFFFF; --surface: #FEFCE8; --surface-mint: #ECFDF5;
+      --text: #1E293B; --muted: #64748B; --primary: #F59E0B; --primary-dark: #D97706;
+      --ok: #10B981; --bad: #EF4444; --border: #E2E8F0;
+      --shadow: 0 8px 24px rgba(245, 158, 11, 0.1); --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --bg: #0F172A; --card: #1E293B; --surface: #272318; --surface-mint: #122923;
+      --text: #F1F5F9; --muted: #94A3B8; --primary: #FBBF24; --primary-dark: #F59E0B;
+      --ok: #34D399; --bad: #F87171; --border: #334155;
+      --shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg); color: var(--text);
+      font-size: calc(17px * var(--font-scale)); line-height: 1.6;
+    }
+    body.large-font { --font-scale: 1.18; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: var(--card);
+      border-bottom: 2px solid var(--border); padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .badge { background: #FEF3C7; color: #92400E; padding: 4px 12px; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+    [data-theme="dark"] .badge { background: #78350F; color: #FDE68A; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      font-family: inherit; font-weight: 600; font-size: 0.92em;
+      min-height: 44px; padding: 8px 16px; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--card); color: var(--text);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #1E293B; border-color: var(--primary); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn.active { background: var(--primary); color: #1E293B; border-color: var(--primary); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFF7ED 55%, #ECFDF5 100%);
+      border-radius: 1.5rem; padding: 22px 24px; margin-bottom: 18px;
+      border: 2px solid #FDE68A;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg, #451A03 0%, #1E293B 60%, #064E3B 100%); border-color: #B45309; }
+    .hero h1 { margin: 0 0 4px; font-size: 1.55em; }
+    .hero p { margin: 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .step-btn {
+      font-family: inherit; min-height: 52px; padding: 10px 14px; border-radius: 1.2rem;
+      border: 2px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+    .step-btn.active { background: var(--primary); color: #1E293B; border-color: var(--primary); box-shadow: var(--shadow); }
+    .card {
+      background: var(--card); border-radius: 1.5rem; padding: 22px;
+      border: 2px solid var(--border); box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .money-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .note-btn {
+      font-family: inherit; font-weight: 700; min-height: 52px; padding: 10px 16px;
+      border-radius: 1rem; border: 2px solid #FCD34D; background: var(--surface);
+      color: var(--text); cursor: pointer; font-size: 1em;
+    }
+    .note-btn:hover { transform: translateY(-2px); }
+    .wallet-tray {
+      background: var(--surface-mint); border: 2px dashed var(--ok);
+      border-radius: 1.25rem; padding: 16px; min-height: 92px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .chip {
+      background: var(--card); border: 2px solid var(--ok); padding: 6px 12px;
+      border-radius: 999px; font-weight: 700; font-size: 0.92em;
+    }
+    .total-box {
+      margin-top: 14px; padding: 14px 18px; border-radius: 1.2rem;
+      background: var(--surface); border: 2px solid var(--primary);
+      font-size: 1.25em; font-weight: 700; text-align: center;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1.5px solid var(--border); padding: 10px; text-align: left; }
+    th { background: var(--surface); }
+    .num { text-align: right; font-weight: 700; }
+    .form-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; align-items: end; }
+    @media (max-width: 720px) { .form-row { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.88em; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 0.9rem;
+      border: 2px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: inherit; min-height: 44px; font-weight: 600;
+    }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 10px;
+      border-radius: 1rem; border: 2px solid var(--border); background: var(--bg);
+      color: var(--text); font-family: inherit; font-weight: 600; cursor: pointer; min-height: 50px;
+    }
+    .quiz-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .quiz-opt.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+    .feedback { margin-top: 10px; padding: 12px 16px; border-radius: 1rem; font-weight: 600; background: var(--surface); border: 2px solid var(--primary); display: none; }
+    .feedback.show { display: block; }
+    #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; touch-action: none; }
+    #penCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p3">‹ กลับคลังสื่อ</a>
+    <span>ป.3 · บท 12</span>
+    <a href="missions.html?activity=312">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+  <header class="topbar">
+    <div class="brand">
+
+      <span>🐷 KRU DO MATH</span>
+      <span class="badge">ป.3 บทที่ 12</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btnFont">A+</button>
+      <button type="button" class="btn" id="btnTheme">🌙 โหมดมืด</button>
+      <button type="button" class="btn" id="btnPen">✏️ ปากกา</button>
+      <button type="button" class="btn" id="btnClearPen" style="display:none;">🧹 ล้างเส้น</button>
+      <button type="button" class="btn" id="btnFull">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>🪙 เงินและบันทึกรายรับรายจ่าย</h1>
+        <p>นับเงินธนบัตรและเหรียญ แปลงบาท-สตางค์ ทอนเงิน และฝึกเขียนตารางบันทึกรายรับรายจ่าย</p>
+      </div>
+      <div style="font-size:2.4em;">💵🪙🐷📒</div>
+    </section>
+
+    <div class="steps">
+      <button type="button" class="step-btn active" data-step="0">1. 💵 กระเป๋าเงินวิเศษ (บาท & สตางค์)</button>
+      <button type="button" class="step-btn" data-step="1">2. 📒 บันทึกรายรับ–รายจ่าย</button>
+      <button type="button" class="step-btn" data-step="2">3. 🌟 ทดสอบความเข้าใจ (5 ข้อ)</button>
+    </div>
+
+    <section class="card panel active" id="step-0">
+      <h2 style="margin-top:0;">กดหยิบธนบัตรหรือเหรียญใส่กระเป๋า (1 บาท = 100 สตางค์)</h2>
+      <div class="money-grid">
+        <button type="button" class="note-btn" data-val="100000">💵 1,000 บาท</button>
+        <button type="button" class="note-btn" data-val="50000">💵 500 บาท</button>
+        <button type="button" class="note-btn" data-val="10000">💵 100 บาท</button>
+        <button type="button" class="note-btn" data-val="5000">💵 50 บาท</button>
+        <button type="button" class="note-btn" data-val="2000">💵 20 บาท</button>
+        <button type="button" class="note-btn" data-val="1000">🪙 10 บาท</button>
+        <button type="button" class="note-btn" data-val="500">🪙 5 บาท</button>
+        <button type="button" class="note-btn" data-val="100">🪙 1 บาท</button>
+        <button type="button" class="note-btn" data-val="50">🪙 50 สต.</button>
+        <button type="button" class="note-btn" data-val="25">🪙 25 สต.</button>
+      </div>
+      <div class="wallet-tray" id="walletTray">ยังไม่มีเงินในกระเป๋า กดปุ่มด้านบนเพื่อเริ่มนับเลย!</div>
+      <div class="total-box" id="walletTotal">รวมทั้งหมด: 0 บาท 0 สตางค์ (0.00 บาท)</div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnClearWallet">🗑️ เทกระเป๋าเริ่มใหม่</button>
+      </div>
+    </section>
+
+    <section class="card panel" id="step-1">
+      <h2 style="margin-top:0;">📒 ลองบันทึกรายรับ–รายจ่ายประจำวัน</h2>
+      <div class="form-row">
+        <div class="field">
+          <label for="recDesc">รายการ</label>
+          <input type="text" id="recDesc" placeholder="เช่น ซื้อดินสอ, แม่ให้ค่าขนม" />
+        </div>
+        <div class="field">
+          <label for="recType">ประเภท</label>
+          <select id="recType">
+            <option value="in">รายรับ (+)</option>
+            <option value="out">รายจ่าย (−)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="recAmt">จำนวนเงิน (บาท)</label>
+          <input type="number" id="recAmt" min="0" step="0.25" value="20" />
+        </div>
+        <button type="button" class="btn btn-ok" id="btnAddRec">+ เพิ่มรายการ</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>รายการ</th><th class="num">รายรับ (บาท)</th><th class="num">รายจ่าย (บาท)</th><th class="num">คงเหลือ (บาท)</th></tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+      <div class="total-box" id="ledgerSummary">คงเหลือสุทธิ: 0.00 บาท</div>
+    </section>
+
+    <section class="card panel" id="step-2">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">🌟 ทดสอบความเข้าใจ</h2>
+        <span class="badge" id="scoreBadge">คะแนน: 0 / 5</span>
+      </div>
+      <div id="quizBox"></div>
+      <button type="button" class="btn btn-primary" id="btnResetQuiz">🔄 เริ่มทำใหม่</button>
+    </section>
+  </main>
+
+  <script>
+    const safeStorage = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const renderMath = (el) => {
+      if (window.renderMathInElement) {
+        renderMathInElement(el || document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }]
+        });
+      }
+    };
+    const btnTheme = document.getElementById('btnTheme');
+    const savedTheme = safeStorage.get('kdm_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    btnTheme.textContent = savedTheme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    btnTheme.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      safeStorage.set('kdm_theme', next);
+      btnTheme.textContent = next === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    };
+    document.getElementById('btnFont').onclick = () => document.body.classList.toggle('large-font');
+    document.getElementById('btnFull').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    const penCanvas = document.getElementById('penCanvas');
+    const pctx = penCanvas.getContext('2d');
+    const btnPen = document.getElementById('btnPen');
+    const btnClearPen = document.getElementById('btnClearPen');
+    let penOn = false, drawing = false;
+    function resizePen() {
+      const dpr = window.devicePixelRatio || 1;
+      penCanvas.width = window.innerWidth * dpr;
+      penCanvas.height = window.innerHeight * dpr;
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizePen); resizePen();
+    btnPen.onclick = () => {
+      penOn = !penOn; penCanvas.classList.toggle('drawing', penOn);
+      btnPen.classList.toggle('active', penOn);
+      btnClearPen.style.display = penOn ? 'inline-flex' : 'none';
+    };
+    btnClearPen.onclick = () => pctx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+    penCanvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return; drawing = true; pctx.beginPath();
+      pctx.moveTo(e.clientX, e.clientY); pctx.strokeStyle = '#EF4444'; pctx.lineWidth = 4; pctx.lineCap = 'round';
+    });
+    penCanvas.addEventListener('pointermove', (e) => { if (!drawing || !penOn) return; pctx.lineTo(e.clientX, e.clientY); pctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.step);
+      document.querySelectorAll('.step-btn').forEach((x, i) => x.classList.toggle('active', i === idx));
+      document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }));
+
+    // Wallet
+    let items = [];
+    function renderWallet() {
+      const tray = document.getElementById('walletTray');
+      if (items.length === 0) tray.textContent = 'ยังไม่มีเงินในกระเป๋า กดปุ่มด้านบนเพื่อเริ่มนับเลย!';
+      else tray.innerHTML = items.map(v => `<span class="chip">${v >= 100 ? (v / 100) + ' บ.' : v + ' สต.'}</span>`).join('');
+      const totSatang = items.reduce((s, v) => s + v, 0);
+      const baht = Math.floor(totSatang / 100), sat = totSatang % 100;
+      document.getElementById('walletTotal').textContent =
+        `รวมทั้งหมด: ${baht.toLocaleString()} บาท ${sat} สตางค์ (${(totSatang / 100).toFixed(2)} บาท)`;
+    }
+    document.querySelectorAll('.note-btn').forEach(b => b.addEventListener('click', () => {
+      items.push(Number(b.dataset.val)); renderWallet();
+    }));
+    document.getElementById('btnClearWallet').onclick = () => { items = []; renderWallet(); };
+
+    // Ledger
+    let ledger = [
+      { desc: 'แม่ให้ค่าขนมตอนเช้า', type: 'in', amt: 50 },
+      { desc: 'ซื้อนมกล่อง', type: 'out', amt: 15 },
+      { desc: 'ซื้อสมุดวาดรูป', type: 'out', amt: 20 }
+    ];
+    function renderLedger() {
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = '';
+      let bal = 0;
+      ledger.forEach(r => {
+        bal += r.type === 'in' ? r.amt : -r.amt;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.desc}</td>
+          <td class="num" style="color:var(--ok);">${r.type === 'in' ? r.amt.toFixed(2) : '-'}</td>
+          <td class="num" style="color:var(--bad);">${r.type === 'out' ? r.amt.toFixed(2) : '-'}</td>
+          <td class="num">${bal.toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('ledgerSummary').textContent = `คงเหลือสุทธิ: ${bal.toFixed(2)} บาท`;
+    }
+    document.getElementById('btnAddRec').onclick = () => {
+      const desc = document.getElementById('recDesc').value.trim() || 'รายการทั่วไป';
+      const type = document.getElementById('recType').value;
+      const amt = Math.max(0, Number(document.getElementById('recAmt').value) || 0);
+      if (amt <= 0) return;
+      ledger.push({ desc, type, amt });
+      document.getElementById('recDesc').value = '';
+      renderLedger();
+    };
+    renderLedger();
+
+    // Quiz
+    const questions = [
+      { q: 'เหรียญ 50 สตางค์ จำนวน 4 เหรียญ เท่ากับกี่บาท?', opts: ['1 บาท', '2 บาท', '3 บาท', '4 บาท'], a: 1, exp: '$50 \\times 4 = 200$ สตางค์ $= 2$ บาท' },
+      { q: 'เงิน 125.75 บาท อ่านว่าอย่างไร?', opts: ['หนึ่งร้อยยี่สิบห้าบาทเจ็ดสิบห้าสตางค์', 'หนึ่งสองห้าจุดเจ็ดห้า', 'หนึ่งร้อยยี่สิบห้าสตางค์', 'เจ็ดสิบห้าบาท'], a: 0, exp: 'เลขหน้าจุดคือบาท เลขหลังจุดคือสตางค์' },
+      { q: 'ซื้อสมุดราคา 34 บาท 50 สตางค์ จ่ายธนบัตร 50 บาท จะได้รับเงินทอนเท่าไร?', opts: ['15 บาท', '15 บาท 50 สตางค์', '16 บาท', '16 บาท 50 สตางค์'], a: 1, exp: '$50.00 - 34.50 = 15.50$ บาท' },
+      { q: 'ในบันทึกรายรับรายจ่าย "แม่ให้เงินรางวัล 100 บาท" ต้องลงช่องใด?', opts: ['รายรับ', 'รายจ่าย', 'เงินทอน', 'ราคาสินค้า'], a: 0, exp: 'เงินที่เราได้รับเข้ามาเรียกว่า รายรับ' },
+      { q: 'ถ้ามีรายรับ 120 บาท และรายจ่าย 85 บาท 50 สตางค์ จะเหลือเงินกี่บาท?', opts: ['34 บาท 50 สตางค์', '35 บาท', '35 บาท 50 สตางค์', '44 บาท 50 สตางค์'], a: 0, exp: '$120.00 - 85.50 = 34.50$ บาท' }
+    ];
+    let score = 0, answered = {};
+    function renderQuiz() {
+      const box = document.getElementById('quizBox');
+      box.innerHTML = '';
+      questions.forEach((item, i) => {
+        const wrap = document.createElement('div');
+        wrap.style.marginBottom = '18px';
+        wrap.innerHTML = `<div style="font-weight:700; margin-bottom:8px;">ข้อ ${i + 1}. ${item.q}</div>`;
+        item.opts.forEach((opt, j) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'quiz-opt'; btn.textContent = opt;
+          btn.onclick = () => {
+            if (answered[i] !== undefined) return;
+            answered[i] = j;
+            const fb = wrap.querySelector('.feedback');
+            if (j === item.a) { btn.classList.add('correct'); score++; fb.textContent = `🎉 เก่งมากเลย! ${item.exp}`; }
+            else { btn.classList.add('wrong'); wrap.querySelectorAll('.quiz-opt')[item.a].classList.add('correct'); fb.textContent = `💡 ลองดูอีกนิดนะ: ${item.exp}`; }
+            fb.classList.add('show');
+            document.getElementById('scoreBadge').textContent = `คะแนน: ${score} / ${questions.length}`;
+            renderMath(fb);
+          };
+          wrap.appendChild(btn);
+        });
+        const fb = document.createElement('div'); fb.className = 'feedback'; wrap.appendChild(fb);
+        box.appendChild(wrap);
+      });
+      renderMath(box);
+    }
+    document.getElementById('btnResetQuiz').onclick = () => {
+      score = 0; answered = {}; document.getElementById('scoreBadge').textContent = `คะแนน: 0 / ${questions.length}`; renderQuiz();
+    };
+    window.addEventListener('DOMContentLoaded', () => { renderQuiz(); renderMath(); });
+  </script>
+</body>
+</html>

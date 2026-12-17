@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.1 บทที่ 5: การบวก การลบไม่เกิน 20 | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --accent: #f97316;
+      --accent-soft: #ffedd5;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --base-font: 18px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.2);
+      --accent: #fb923c;
+      --accent-soft: rgba(249, 115, 22, 0.2);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.2);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.2);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    html.large-font {
+      --base-font: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      font-size: var(--base-font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 3rem;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* 3-Step Navigation */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .step-label small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin: 0 0.15rem;
+    }
+
+    /* Controls & Chips */
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .chip-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .control-item label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .control-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.35rem;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      padding: 0.7rem 1.2rem;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Double Ten-Frame */
+    .ten-frames-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .ten-frame-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ten-frame-box.complete-ten {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .ten-frame-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .ten-badge {
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+    }
+
+    .ten-frame-box.complete-ten .ten-badge {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .cell.target-highlight {
+      border-color: var(--accent);
+      border-style: solid;
+      background: var(--accent-soft);
+      animation: pulseSlot 1s infinite alternate;
+    }
+
+    @keyframes pulseSlot {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .counter {
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .counter.blue {
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+    }
+
+    .counter.orange {
+      background: linear-gradient(145deg, #fb923c, #ea580c);
+    }
+
+    .counter.purple {
+      background: linear-gradient(145deg, #a78bfa, #6d28d9);
+    }
+
+    .counter.moved {
+      animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .counter.crossed {
+      opacity: 0.32;
+      transform: scale(0.82);
+      position: relative;
+    }
+
+    .counter.crossed::after {
+      content: "✕";
+      font-size: 1.3rem;
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3) translateY(-16px); opacity: 0.2; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Equation & Explanation Banner */
+    .math-stage {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .math-big {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .step-explain {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .step-explain strong {
+      color: var(--text);
+    }
+
+    /* Number Line */
+    .number-line-wrap {
+      margin-top: 1.15rem;
+      padding: 0.85rem;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .number-line-svg {
+      width: 100%;
+      min-width: 540px;
+      height: 118px;
+      display: block;
+    }
+
+    /* Missing Number Box */
+    .missing-box-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+
+    .unknown-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      height: 62px;
+      padding: 0 0.75rem;
+      border-radius: 14px;
+      border: 3px dashed var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 800;
+    }
+
+    .unknown-square.solved {
+      border-style: solid;
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .num-input {
+      width: 96px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Quiz Section */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+    }
+
+    .dot.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dot.correct {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .dot.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin: 1.15rem 0;
+    }
+
+    .choice-btn {
+      padding: 0.9rem;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      padding: 1rem;
+      border-radius: 14px;
+      margin-top: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+    }
+
+    .hint-box {
+      margin-top: 0.85rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      display: none;
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    #penCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: var(--shadow);
+    }
+
+    .pen-palette.show {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px var(--border);
+      cursor: pointer;
+    }
+
+    .pen-color.selected {
+      box-shadow: 0 0 0 3px var(--primary);
+      transform: scale(1.1);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.7rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        padding: 0.55rem 0.85rem;
+      }
+      .card {
+        padding: 1rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 5</span>
+    <a href="missions.html?activity=105">★ เก็บดาว</a>
+  </nav>
+  <header id="back" class="toolbar">
+    <div class="toolbar-left">
+
+      <div class="brand-title">
+        <span class="brand-badge">KRU DO MATH • ป.1 เล่ม 1</span>
+        <h1>บทที่ 5: การบวก การลบจำนวนนับไม่เกิน 20</h1>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btnFont" class="tool-btn" title="ขยายตัวอักษรสำหรับห้องเรียน">A+ ตัวใหญ่</button>
+      <button type="button" id="btnTheme" class="tool-btn" title="สลับโหมดมืด/สว่าง">🌙 โหมดมืด</button>
+      <button type="button" id="btnPen" class="tool-btn" title="ปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+      <button type="button" id="btnFullscreen" class="tool-btn" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" aria-label="ขั้นตอนการสอน">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span class="step-label">
+          เทคนิคทำให้ครบสิบ
+          <small>Make-a-Ten ด้วยกรอบสิบคู่</small>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span class="step-label">
+          การลบ &amp; หาตัวไม่ทราบค่า
+          <small>กรอบสิบคู่ เส้นจำนวน และ □</small>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span class="step-label">
+          ทดสอบความเข้าใจ
+          <small>โจทย์ฝึกคิด 5 ข้อ พร้อมคำใบ้</small>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Make-a-Ten Strategy -->
+    <section id="panelStep1" class="card">
+      <div class="card-header">
+        <div class="card-title">🔵🟠 ขั้นที่ 1: เทคนิคทำให้ครบสิบ (Make-a-Ten)</div>
+        <div class="shortcut-hint">คีย์ลัด: <span class="kbd">Space</span> ขยับตัวนับ • <span class="kbd">R</span> เริ่มใหม่</div>
+      </div>
+
+      <div class="preset-row" id="step1Presets">
+        <span style="font-weight:600;font-size:0.9rem;">ตัวอย่างแนะนำ:</span>
+        <button type="button" class="chip-btn active" data-a="8" data-b="5">8 + 5</button>
+        <button type="button" class="chip-btn" data-a="9" data-b="4">9 + 4</button>
+        <button type="button" class="chip-btn" data-a="7" data-b="6">7 + 6</button>
+        <button type="button" class="chip-btn" data-a="6" data-b="5">6 + 5</button>
+        <button type="button" class="chip-btn" data-a="8" data-b="7">8 + 7</button>
+      </div>
+
+      <div class="control-grid">
+        <div class="control-item">
+          <label for="s1SliderA">ตัวตั้ง (สีน้ำเงิน) <span id="s1ValA">8</span></label>
+          <input type="range" id="s1SliderA" min="5" max="9" value="8">
+        </div>
+        <div class="control-item">
+          <label for="s1SliderB">ตัวบวก (สีส้ม) <span id="s1ValB">5</span></label>
+          <input type="range" id="s1SliderB" min="2" max="9" value="5">
+        </div>
+      </div>
+
+      <div class="ten-frames-wrapper">
+        <div class="ten-frame-box" id="s1FrameBox1">
+          <div class="ten-frame-header">
+            <span>กรอบสิบที่ 1</span>
+            <span class="ten-badge" id="s1Count1">8 / 10</span>
+          </div>
+          <div class="ten-grid" id="s1Grid1"></div>
+        </div>
+        <div class="ten-frame-box" id="s1FrameBox2">
+          <div class="ten-frame-header">
+            <span>กรอบสิบที่ 2</span>
+            <span class="ten-badge" id="s1Count2">5 / 10</span>
+          </div>
+          <div class="ten-grid" id="s1Grid2"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="btnMakeTen" class="btn-primary">✨ ทำให้ครบสิบ (Space)</button>
+        <button type="button" id="btnResetS1" class="btn-secondary">↺ เริ่มใหม่ (R)</button>
+        <button type="button" id="btnGoStep2" class="btn-secondary">ไปขั้นที่ 2 →</button>
+      </div>
+
+      <div class="math-stage">
+        <div class="math-big" id="s1MathDisplay"></div>
+        <div class="step-explain" id="s1Explain"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Subtraction within 20 & Missing Number -->
+    <section id="panelStep2" class="card hidden">
+      <div class="card-header">
+        <div class="card-title">➖ ขั้นที่ 2: การลบไม่เกิน 20 &amp; การหาตัวไม่ทราบค่า</div>
+        <div class="shortcut-hint">คีย์ลัด: <span class="kbd">Space</span> แสดงแนวคิด • <span class="kbd">R</span> รีเซ็ต</div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="chip-btn active" id="modeSubBtn">การลบไม่เกิน 20</button>
+        <button type="button" class="chip-btn" id="modeMissingBtn">การหาตัวไม่ทราบค่า (□)</button>
+      </div>
+
+      <!-- Sub-mode A: Subtraction -->
+      <div id="subModeArea">
+        <div class="preset-row" id="subPresets">
+          <span style="font-weight:600;font-size:0.9rem;">โจทย์ตัวอย่าง:</span>
+          <button type="button" class="chip-btn active" data-a="14" data-b="6">14 - 6</button>
+          <button type="button" class="chip-btn" data-a="13" data-b="5">13 - 5</button>
+          <button type="button" class="chip-btn" data-a="15" data-b="8">15 - 8</button>
+          <button type="button" class="chip-btn" data-a="12" data-b="4">12 - 4</button>
+        </div>
+
+        <div class="control-grid">
+          <div class="control-item">
+            <label for="s2SliderA">ตัวตั้ง <span id="s2ValA">14</span></label>
+            <input type="range" id="s2SliderA" min="11" max="20" value="14">
+          </div>
+          <div class="control-item">
+            <label for="s2SliderB">ตัวลบ <span id="s2ValB">6</span></label>
+            <input type="range" id="s2SliderB" min="1" max="9" value="6">
+          </div>
+        </div>
+
+        <div class="ten-frames-wrapper">
+          <div class="ten-frame-box" id="s2FrameBox1">
+            <div class="ten-frame-header">
+              <span>กรอบสิบที่ 1</span>
+              <span class="ten-badge" id="s2Count1">10</span>
+            </div>
+            <div class="ten-grid" id="s2Grid1"></div>
+          </div>
+          <div class="ten-frame-box" id="s2FrameBox2">
+            <div class="ten-frame-header">
+              <span>กรอบสิบที่ 2</span>
+              <span class="ten-badge" id="s2Count2">4</span>
+            </div>
+            <div class="ten-grid" id="s2Grid2"></div>
+          </div>
+        </div>
+
+        <div class="number-line-wrap">
+          <svg id="subNumberLine" class="number-line-svg" viewBox="0 0 840 120" aria-label="เส้นจำนวนแสดงการลบ"></svg>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btnAnimateSub" class="btn-primary">✂️ แสดงการลบทีละขั้น (Space)</button>
+          <button type="button" id="btnResetSub" class="btn-secondary">↺ เริ่มใหม่ (R)</button>
+        </div>
+
+        <div class="math-stage">
+          <div class="math-big" id="s2SubMath"></div>
+          <div class="step-explain" id="s2SubExplain"></div>
+        </div>
+      </div>
+
+      <!-- Sub-mode B: Missing Number -->
+      <div id="missingModeArea" class="hidden">
+        <div class="preset-row" id="missingPresets">
+          <span style="font-weight:600;font-size:0.9rem;">เลือกโจทย์ □:</span>
+          <button type="button" class="chip-btn active" data-idx="0">□ + 6 = 14</button>
+          <button type="button" class="chip-btn" data-idx="1">8 + □ = 13</button>
+          <button type="button" class="chip-btn" data-idx="2">15 - □ = 7</button>
+          <button type="button" class="chip-btn" data-idx="3">□ - 5 = 9</button>
+        </div>
+
+        <div class="missing-box-stage" id="missingPromptStage"></div>
+
+        <div class="action-row" style="justify-content:center;">
+          <label for="missingInput" style="font-weight:700;">ลองเติมคำตอบ:</label>
+          <input type="number" id="missingInput" class="num-input" min="0" max="20" placeholder="?">
+          <button type="button" id="btnCheckMissing" class="btn-primary">ตรวจคำตอบ</button>
+          <button type="button" id="btnRevealMissing" class="btn-secondary">💡 แสดงแนวคิด (Space)</button>
+          <button type="button" id="btnResetMissing" class="btn-secondary">↺ รีเซ็ต (R)</button>
+        </div>
+
+        <div class="ten-frames-wrapper">
+          <div class="ten-frame-box">
+            <div class="ten-frame-header">
+              <span>กรอบสิบที่ 1</span>
+              <span class="ten-badge" id="mCount1">0</span>
+            </div>
+            <div class="ten-grid" id="mGrid1"></div>
+          </div>
+          <div class="ten-frame-box">
+            <div class="ten-frame-header">
+              <span>กรอบสิบที่ 2</span>
+              <span class="ten-badge" id="mCount2">0</span>
+            </div>
+            <div class="ten-grid" id="mGrid2"></div>
+          </div>
+        </div>
+
+        <div class="math-stage">
+          <div class="math-big" id="mMathDisplay"></div>
+          <div class="step-explain" id="mExplain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Interactive Quiz -->
+    <section id="panelStep3" class="card hidden">
+      <div class="card-header">
+        <div class="card-title">🎯 ขั้นที่ 3: ทดสอบความเข้าใจ (5 ข้อ)</div>
+        <div class="shortcut-hint">คีย์ลัด: <span class="kbd">Space</span> ข้อถัดไป/คำใบ้ • <span class="kbd">R</span> เริ่มชุดใหม่</div>
+      </div>
+
+      <div class="quiz-progress">
+        <div style="font-weight:700;">ข้อที่ <span id="qNum">1</span> / 5 • คะแนน: <span id="qScore">0</span></div>
+        <div class="progress-dots" id="qDots"></div>
+      </div>
+
+      <div id="quizActiveArea">
+        <div class="math-stage">
+          <div class="math-big" id="qQuestionDisplay"></div>
+          <div class="step-explain" id="qPromptText"></div>
+        </div>
+
+        <div class="quiz-choices" id="qChoices"></div>
+
+        <div class="action-row">
+          <button type="button" id="btnQuizHint" class="btn-secondary">💡 ขอคำใบ้ทีละขั้น</button>
+          <button type="button" id="btnQuizNext" class="btn-primary hidden">ข้อถัดไป → (Space)</button>
+        </div>
+
+        <div id="qHintBox" class="hint-box"></div>
+        <div id="qFeedbackBox" class="feedback-box"></div>
+      </div>
+
+      <div id="quizSummaryArea" class="hidden" style="text-align:center;padding:1.5rem 0;">
+        <h2 style="font-size:1.6rem;margin-bottom:0.5rem;" id="qSummaryTitle">เก่งมาก!</h2>
+        <p style="font-size:1.1rem;margin-bottom:1.25rem;" id="qSummaryDesc"></p>
+        <button type="button" id="btnQuizRestart" class="btn-primary">🔄 ทำแบบทดสอบอีกครั้ง (R)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette" aria-label="เครื่องมือปากกา">
+    <button type="button" class="pen-color selected" data-color="#ef4444" style="background:#ef4444;" title="สีแดง"></button>
+    <button type="button" class="pen-color" data-color="#2563eb" style="background:#2563eb;" title="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color" data-color="#16a34a" style="background:#16a34a;" title="สีเขียว"></button>
+    <button type="button" class="pen-color" data-color="#f59e0b" style="background:#f59e0b;" title="สีส้ม"></button>
+    <button type="button" id="btnPenUndo" class="tool-btn">↩️ ย้อน</button>
+    <button type="button" id="btnPenClear" class="tool-btn">🗑️ ล้าง</button>
+    <button type="button" id="btnPenClose" class="tool-btn">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage helpers
+      function savePref(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function loadPref(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          el.classList.remove('show');
+        }, 2400);
+      }
+
+      function formatPlainMath(latex) {
+        return latex
+          .replace(/\\square/g, '□')
+          .replace(/\\quad/g, '  ')
+          .replace(/\\text\{([^}]*)\}/g, '$1')
+          .replace(/\\/g, '');
+      }
+
+      function renderLatex(el, latex) {
+        el.setAttribute('data-latex', latex);
+        if (window.katex) {
+          try {
+            window.katex.render(latex, el, { throwOnError: false, displayMode: false });
+            return;
+          } catch (err) {
+            // Fallback to plain text
+          }
+        }
+        el.textContent = formatPlainMath(latex);
+      }
+
+      window.addEventListener('load', function () {
+        if (window.katex) {
+          document.querySelectorAll('[data-latex]').forEach(function (el) {
+            renderLatex(el, el.getAttribute('data-latex'));
+          });
+        }
+      });
+
+      // Toolbar: Font, Theme, Fullscreen
+      const btnFont = document.getElementById('btnFont');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+
+      function applyFont(isLarge) {
+        document.documentElement.classList.toggle('large-font', isLarge);
+        btnFont.classList.toggle('active', isLarge);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        btnTheme.textContent = theme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        btnTheme.classList.toggle('active', theme === 'dark');
+      }
+
+      let isLargeFont = loadPref('krudo_p1_05_large', '0') === '1';
+      let currentTheme = loadPref('krudo_p1_05_theme', 'light');
+      applyFont(isLargeFont);
+      applyTheme(currentTheme);
+
+      btnFont.addEventListener('click', function () {
+        isLargeFont = !isLargeFont;
+        applyFont(isLargeFont);
+        savePref('krudo_p1_05_large', isLargeFont ? '1' : '0');
+      });
+
+      btnTheme.addEventListener('click', function () {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        applyTheme(currentTheme);
+        savePref('krudo_p1_05_theme', currentTheme);
+      });
+
+      btnFullscreen.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {
+              showToast('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในหน้าต่างนี้');
+            });
+          } else {
+            showToast('อุปกรณ์นี้ไม่รองรับโหมดเต็มจอ');
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      });
+
+      // Pen Annotation Overlay (touch-safe)
+      const penCanvas = document.getElementById('penCanvas');
+      const penCtx = penCanvas.getContext('2d');
+      const penPalette = document.getElementById('penPalette');
+      const btnPen = document.getElementById('btnPen');
+      let penActive = false;
+      let penColor = '#ef4444';
+      let isDrawing = false;
+      let strokes = [];
+      let currentStroke = null;
+
+      function resizePenCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStrokes();
+      }
+
+      function redrawStrokes() {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.lineWidth = 4;
+        for (let i = 0; i < strokes.length; i += 1) {
+          const st = strokes[i];
+          if (st.points.length < 2) continue;
+          penCtx.strokeStyle = st.color;
+          penCtx.beginPath();
+          penCtx.moveTo(st.points[0].x, st.points[0].y);
+          for (let j = 1; j < st.points.length; j += 1) {
+            penCtx.lineTo(st.points[j].x, st.points[j].y);
+          }
+          penCtx.stroke();
+        }
+      }
+
+      function togglePen(force) {
+        penActive = typeof force === 'boolean' ? force : !penActive;
+        penCanvas.classList.toggle('drawing-active', penActive);
+        penPalette.classList.toggle('show', penActive);
+        btnPen.classList.toggle('active', penActive);
+      }
+
+      btnPen.addEventListener('click', function () {
+        togglePen();
+      });
+      document.getElementById('btnPenClose').addEventListener('click', function () {
+        togglePen(false);
+      });
+      document.getElementById('btnPenUndo').addEventListener('click', function () {
+        strokes.pop();
+        redrawStrokes();
+      });
+      document.getElementById('btnPenClear').addEventListener('click', function () {
+        strokes = [];
+        redrawStrokes();
+      });
+
+      penPalette.querySelectorAll('.pen-color').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          penPalette.querySelectorAll('.pen-color').forEach(function (b) {
+            b.classList.remove('selected');
+          });
+          btn.classList.add('selected');
+          penColor = btn.getAttribute('data-color');
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        isDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        currentStroke = { color: penColor, points: [{ x: e.clientX, y: e.clientY }] };
+        strokes.push(currentStroke);
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !isDrawing || !currentStroke) return;
+        currentStroke.points.push({ x: e.clientX, y: e.clientY });
+        redrawStrokes();
+      });
+
+      function endPenStroke() {
+        isDrawing = false;
+        currentStroke = null;
+      }
+      penCanvas.addEventListener('pointerup', endPenStroke);
+      penCanvas.addEventListener('pointercancel', endPenStroke);
+      window.addEventListener('resize', resizePenCanvas);
+      resizePenCanvas();
+
+      // Step Navigation
+      let activeStep = 1;
+      const stepTabs = document.querySelectorAll('.step-tab');
+      const stepPanels = {
+        1: document.getElementById('panelStep1'),
+        2: document.getElementById('panelStep2'),
+        3: document.getElementById('panelStep3')
+      };
+
+      function goToStep(step) {
+        activeStep = step;
+        stepTabs.forEach(function (tab) {
+          tab.classList.toggle('active', Number(tab.getAttribute('data-step')) === step);
+        });
+        Object.keys(stepPanels).forEach(function (k) {
+          stepPanels[k].classList.toggle('hidden', Number(k) !== step);
+        });
+      }
+
+      stepTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goToStep(Number(tab.getAttribute('data-step')));
+        });
+      });
+
+      document.getElementById('btnGoStep2').addEventListener('click', function () {
+        goToStep(2);
+      });
+
+      // Helper to render a 10-cell grid
+      function renderTenGrid(gridEl, items) {
+        gridEl.innerHTML = '';
+        for (let i = 0; i < 10; i += 1) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          const item = items[i];
+          if (item) {
+            if (item.targetHighlight) {
+              cell.classList.add('target-highlight');
+            }
+            if (item.color) {
+              const dot = document.createElement('div');
+              dot.className = 'counter ' + item.color + (item.moved ? ' moved' : '') + (item.crossed ? ' crossed' : '');
+              cell.appendChild(dot);
+            }
+          }
+          gridEl.appendChild(cell);
+        }
+      }
+
+      // ================= STEP 1: MAKE-A-TEN =================
+      let s1A = 8;
+      let s1B = 5;
+      let s1Phase = 0; // 0 = initial, 1 = highlight needed, 2 = moved & combined
+      const s1SliderA = document.getElementById('s1SliderA');
+      const s1SliderB = document.getElementById('s1SliderB');
+      const s1ValA = document.getElementById('s1ValA');
+      const s1ValB = document.getElementById('s1ValB');
+      const s1Grid1 = document.getElementById('s1Grid1');
+      const s1Grid2 = document.getElementById('s1Grid2');
+      const s1FrameBox1 = document.getElementById('s1FrameBox1');
+      const s1Count1 = document.getElementById('s1Count1');
+      const s1Count2 = document.getElementById('s1Count2');
+      const s1MathDisplay = document.getElementById('s1MathDisplay');
+      const s1Explain = document.getElementById('s1Explain');
+      const btnMakeTen = document.getElementById('btnMakeTen');
+
+      function updateStep1UI() {
+        s1ValA.textContent = String(s1A);
+        s1ValB.textContent = String(s1B);
+        s1SliderA.value = String(s1A);
+        s1SliderB.value = String(s1B);
+
+        const need = 10 - s1A;
+        const canMakeTen = s1A + s1B > 10;
+        const movedCount = canMakeTen ? need : s1B;
+        const remainB = canMakeTen ? s1B - need : 0;
+
+        const g1 = [];
+        const g2 = [];
+
+        if (s1Phase === 0) {
+          for (let i = 0; i < s1A; i += 1) g1.push({ color: 'blue' });
+          for (let i = 0; i < s1B; i += 1) g2.push({ color: 'orange' });
+          s1FrameBox1.classList.remove('complete-ten');
+          s1Count1.textContent = s1A + ' / 10';
+          s1Count2.textContent = s1B + ' / 10';
+          renderLatex(s1MathDisplay, s1A + ' + ' + s1B + ' = \\square');
+          s1Explain.innerHTML = canMakeTen
+            ? 'กรอบสิบที่ 1 มี <strong>' + s1A + '</strong> ตัว ขาดอีก <strong>' + need + '</strong> ตัวจะครบ 10 — กดปุ่ม <strong>ทำให้ครบสิบ</strong> หรือ <span class="kbd">Space</span>'
+            : 'ผลบวกไม่เกิน 10 สามารถนำมานับรวมกันในกรอบแรกได้ทันที';
+          btnMakeTen.textContent = '✨ ทำให้ครบสิบ (Space)';
+          btnMakeTen.disabled = false;
+        } else if (s1Phase === 1 && canMakeTen) {
+          for (let i = 0; i < 10; i += 1) {
+            if (i < s1A) g1.push({ color: 'blue' });
+            else g1.push({ targetHighlight: true });
+          }
+          for (let i = 0; i < s1B; i += 1) g2.push({ color: 'orange' });
+          s1FrameBox1.classList.remove('complete-ten');
+          s1Count1.textContent = s1A + ' / 10 (ขาด ' + need + ')';
+          s1Count2.textContent = s1B + ' / 10';
+          renderLatex(s1MathDisplay, s1A + ' + ' + s1B + ' = ' + s1A + ' + (' + need + ' + ' + remainB + ')');
+          s1Explain.innerHTML = 'แบ่งตัวบวก <strong>' + s1B + '</strong> ออกเป็น <strong>' + need + '</strong> กับ <strong>' + remainB + '</strong> เพื่อเติมช่องที่กะพริบให้ครบ 10';
+          btnMakeTen.textContent = '➡️ ย้าย ' + need + ' ตัวไปเติมให้ครบ 10 (Space)';
+          btnMakeTen.disabled = false;
+        } else {
+          for (let i = 0; i < s1A; i += 1) g1.push({ color: 'blue' });
+          for (let i = 0; i < movedCount; i += 1) g1.push({ color: 'orange', moved: true });
+          for (let i = 0; i < remainB; i += 1) g2.push({ color: 'orange' });
+          const totalInFirst = s1A + movedCount;
+          s1FrameBox1.classList.toggle('complete-ten', totalInFirst === 10);
+          s1Count1.textContent = totalInFirst === 10 ? 'ครบ 10 แล้ว!' : totalInFirst + ' / 10';
+          s1Count2.textContent = remainB + ' / 10';
+          if (canMakeTen) {
+            renderLatex(s1MathDisplay, s1A + ' + ' + s1B + ' = ' + s1A + ' + ' + need + ' + ' + remainB + ' = 10 + ' + remainB + ' = ' + (s1A + s1B));
+            s1Explain.innerHTML = 'ได้ครบ <strong>10</strong> กับที่เหลืออีก <strong>' + remainB + '</strong> รวมเป็น <strong>' + (s1A + s1B) + '</strong>!';
+          } else {
+            renderLatex(s1MathDisplay, s1A + ' + ' + s1B + ' = ' + (s1A + s1B));
+            s1Explain.innerHTML = 'รวมทั้งหมดได้ <strong>' + (s1A + s1B) + '</strong>';
+          }
+          btnMakeTen.textContent = '✓ ครบสิบเรียบร้อย!';
+          btnMakeTen.disabled = true;
+        }
+
+        renderTenGrid(s1Grid1, g1);
+        renderTenGrid(s1Grid2, g2);
+      }
+
+      function advanceStep1() {
+        const canMakeTen = s1A + s1B > 10;
+        if (!canMakeTen) {
+          s1Phase = 2;
+        } else if (s1Phase < 2) {
+          s1Phase += 1;
+        } else {
+          s1Phase = 0;
+        }
+        updateStep1UI();
+      }
+
+      function resetStep1() {
+        s1Phase = 0;
+        updateStep1UI();
+      }
+
+      btnMakeTen.addEventListener('click', advanceStep1);
+      document.getElementById('btnResetS1').addEventListener('click', resetStep1);
+
+      s1SliderA.addEventListener('input', function () {
+        s1A = Number(s1SliderA.value);
+        s1Phase = 0;
+        document.querySelectorAll('#step1Presets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+        updateStep1UI();
+      });
+
+      s1SliderB.addEventListener('input', function () {
+        s1B = Number(s1SliderB.value);
+        s1Phase = 0;
+        document.querySelectorAll('#step1Presets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+        updateStep1UI();
+      });
+
+      document.querySelectorAll('#step1Presets .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#step1Presets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          s1A = Number(btn.getAttribute('data-a'));
+          s1B = Number(btn.getAttribute('data-b'));
+          s1Phase = 0;
+          updateStep1UI();
+        });
+      });
+
+      updateStep1UI();
+
+      // ================= STEP 2: SUBTRACTION & MISSING NUMBER =================
+      let s2SubMode = 'sub'; // 'sub' or 'missing'
+      const modeSubBtn = document.getElementById('modeSubBtn');
+      const modeMissingBtn = document.getElementById('modeMissingBtn');
+      const subModeArea = document.getElementById('subModeArea');
+      const missingModeArea = document.getElementById('missingModeArea');
+
+      modeSubBtn.addEventListener('click', function () {
+        s2SubMode = 'sub';
+        modeSubBtn.classList.add('active');
+        modeMissingBtn.classList.remove('active');
+        subModeArea.classList.remove('hidden');
+        missingModeArea.classList.add('hidden');
+      });
+
+      modeMissingBtn.addEventListener('click', function () {
+        s2SubMode = 'missing';
+        modeMissingBtn.classList.add('active');
+        modeSubBtn.classList.remove('active');
+        missingModeArea.classList.remove('hidden');
+        subModeArea.classList.add('hidden');
+      });
+
+      // Sub-mode A: Subtraction
+      let subA = 14;
+      let subB = 6;
+      let subStep = 0; // 0 = initial, 1 = subtract to 10 (or from 10), 2 = final answer
+      const s2SliderA = document.getElementById('s2SliderA');
+      const s2SliderB = document.getElementById('s2SliderB');
+      const s2ValA = document.getElementById('s2ValA');
+      const s2ValB = document.getElementById('s2ValB');
+      const s2Grid1 = document.getElementById('s2Grid1');
+      const s2Grid2 = document.getElementById('s2Grid2');
+      const s2Count1 = document.getElementById('s2Count1');
+      const s2Count2 = document.getElementById('s2Count2');
+      const s2SubMath = document.getElementById('s2SubMath');
+      const s2SubExplain = document.getElementById('s2SubExplain');
+      const subNumberLine = document.getElementById('subNumberLine');
+      const btnAnimateSub = document.getElementById('btnAnimateSub');
+
+      function drawNumberLine(startVal, subVal, stage) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        subNumberLine.innerHTML = '';
+        const left = 24;
+        const right = 816;
+        const stepX = (right - left) / 20;
+        const baseY = 82;
+
+        // Axis line
+        const axis = document.createElementNS(svgNS, 'line');
+        axis.setAttribute('x1', String(left));
+        axis.setAttribute('y1', String(baseY));
+        axis.setAttribute('x2', String(right));
+        axis.setAttribute('y2', String(baseY));
+        axis.setAttribute('stroke', 'currentColor');
+        axis.setAttribute('stroke-width', '2.5');
+        subNumberLine.appendChild(axis);
+
+        for (let i = 0; i <= 20; i += 1) {
+          const x = left + i * stepX;
+          const tick = document.createElementNS(svgNS, 'line');
+          tick.setAttribute('x1', String(x));
+          tick.setAttribute('y1', String(baseY - 6));
+          tick.setAttribute('x2', String(x));
+          tick.setAttribute('y2', String(baseY + 6));
+          tick.setAttribute('stroke', 'currentColor');
+          tick.setAttribute('stroke-width', i % 5 === 0 ? '2.5' : '1.5');
+          subNumberLine.appendChild(tick);
+
+          const txt = document.createElementNS(svgNS, 'text');
+          txt.setAttribute('x', String(x));
+          txt.setAttribute('y', String(baseY + 24));
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('font-size', i === 10 || i === startVal || (stage === 2 && i === startVal - subVal) ? '14' : '12');
+          txt.setAttribute('font-weight', i === 10 || i === startVal || (stage === 2 && i === startVal - subVal) ? '700' : '500');
+          txt.setAttribute('fill', i === 10 ? '#16a34a' : 'currentColor');
+          txt.textContent = String(i);
+          subNumberLine.appendChild(txt);
+        }
+
+        function addMarker(val, color) {
+          const c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', String(left + val * stepX));
+          c.setAttribute('cy', String(baseY));
+          c.setAttribute('r', '6');
+          c.setAttribute('fill', color);
+          subNumberLine.appendChild(c);
+        }
+
+        function addArc(fromVal, toVal, label, color) {
+          const x1 = left + fromVal * stepX;
+          const x2 = left + toVal * stepX;
+          const midX = (x1 + x2) / 2;
+          const arcY = baseY - Math.max(26, Math.abs(fromVal - toVal) * 7);
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', 'M ' + x1 + ' ' + (baseY - 6) + ' Q ' + midX + ' ' + arcY + ' ' + x2 + ' ' + (baseY - 6));
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '3');
+          subNumberLine.appendChild(path);
+
+          const lbl = document.createElementNS(svgNS, 'text');
+          lbl.setAttribute('x', String(midX));
+          lbl.setAttribute('y', String((baseY + arcY) / 2 - 8));
+          lbl.setAttribute('text-anchor', 'middle');
+          lbl.setAttribute('font-size', '13');
+          lbl.setAttribute('font-weight', '700');
+          lbl.setAttribute('fill', color);
+          lbl.textContent = label;
+          subNumberLine.appendChild(lbl);
+        }
+
+        addMarker(startVal, '#2563eb');
+        const unitsOverTen = startVal - 10;
+        const diff = startVal - subVal;
+
+        if (stage >= 1 && subVal > unitsOverTen) {
+          addArc(startVal, 10, '-' + unitsOverTen, '#f97316');
+          addMarker(10, '#16a34a');
+        }
+        if (stage >= 2) {
+          if (subVal > unitsOverTen) {
+            const rem = subVal - unitsOverTen;
+            addArc(10, diff, '-' + rem, '#dc2626');
+          } else {
+            addArc(startVal, diff, '-' + subVal, '#dc2626');
+          }
+          addMarker(diff, '#16a34a');
+        }
+      }
+
+      function updateSubUI() {
+        s2ValA.textContent = String(subA);
+        s2ValB.textContent = String(subB);
+        s2SliderA.value = String(subA);
+        s2SliderB.value = String(subB);
+
+        const unitsOverTen = subA - 10;
+        const diff = subA - subB;
+        const g1 = [];
+        const g2 = [];
+
+        if (subStep === 0) {
+          for (let i = 0; i < 10; i += 1) g1.push({ color: 'blue' });
+          for (let i = 0; i < unitsOverTen; i += 1) g2.push({ color: 'orange' });
+          s2Count1.textContent = '10';
+          s2Count2.textContent = String(unitsOverTen);
+          renderLatex(s2SubMath, subA + ' - ' + subB + ' = \\square');
+          s2SubExplain.innerHTML = 'เริ่มต้นมีทั้งหมด <strong>' + subA + '</strong> ตัว (10 กับ ' + unitsOverTen + ') ต้องการเอาออก <strong>' + subB + '</strong> ตัว';
+          btnAnimateSub.textContent = '✂️ ลบขั้นที่ 1 (Space)';
+          btnAnimateSub.disabled = false;
+        } else if (subStep === 1) {
+          if (subB > unitsOverTen) {
+            for (let i = 0; i < 10; i += 1) g1.push({ color: 'blue' });
+            for (let i = 0; i < unitsOverTen; i += 1) g2.push({ color: 'orange', crossed: true });
+            s2Count1.textContent = 'เหลือ 10';
+            s2Count2.textContent = 'เอาออก ' + unitsOverTen;
+            renderLatex(s2SubMath, subA + ' - ' + unitsOverTen + ' = 10 \\quad (\\text{ยังต้องลบอีก } ' + (subB - unitsOverTen) + ')');
+            s2SubExplain.innerHTML = 'ถอยหลัง <strong>' + unitsOverTen + '</strong> ตัวเพื่อให้เหลือ <strong>10</strong> ก่อน แล้วค่อยลบอีก <strong>' + (subB - unitsOverTen) + '</strong> ตัว';
+            btnAnimateSub.textContent = '✂️ ลบอีก ' + (subB - unitsOverTen) + ' ให้เสร็จ (Space)';
+            btnAnimateSub.disabled = false;
+          } else {
+            subStep = 2;
+            updateSubUI();
+            return;
+          }
+        } else {
+          if (subB > unitsOverTen) {
+            const remFromTen = subB - unitsOverTen;
+            for (let i = 0; i < 10; i += 1) {
+              g1.push({ color: 'blue', crossed: i >= 10 - remFromTen });
+            }
+            for (let i = 0; i < unitsOverTen; i += 1) g2.push({ color: 'orange', crossed: true });
+          } else {
+            for (let i = 0; i < 10; i += 1) g1.push({ color: 'blue' });
+            for (let i = 0; i < unitsOverTen; i += 1) {
+              g2.push({ color: 'orange', crossed: i >= unitsOverTen - subB });
+            }
+          }
+          s2Count1.textContent = diff >= 10 ? '10' : String(diff);
+          s2Count2.textContent = diff > 10 ? String(diff - 10) : '0';
+          if (subB > unitsOverTen) {
+            renderLatex(s2SubMath, subA + ' - ' + subB + ' = (' + subA + ' - ' + unitsOverTen + ') - ' + (subB - unitsOverTen) + ' = 10 - ' + (subB - unitsOverTen) + ' = ' + diff);
+          } else {
+            renderLatex(s2SubMath, subA + ' - ' + subB + ' = 10 + (' + unitsOverTen + ' - ' + subB + ') = ' + diff);
+          }
+          s2SubExplain.innerHTML = 'เหลือตัวนับทั้งหมด <strong>' + diff + '</strong> ตัว ดังนั้น ' + subA + ' − ' + subB + ' = <strong>' + diff + '</strong>';
+          btnAnimateSub.textContent = '✓ ลบเสร็จสมบูรณ์';
+          btnAnimateSub.disabled = true;
+        }
+
+        renderTenGrid(s2Grid1, g1);
+        renderTenGrid(s2Grid2, g2);
+        drawNumberLine(subA, subB, subStep);
+      }
+
+      btnAnimateSub.addEventListener('click', function () {
+        if (subStep < 2) {
+          subStep += 1;
+          updateSubUI();
+        }
+      });
+
+      document.getElementById('btnResetSub').addEventListener('click', function () {
+        subStep = 0;
+        updateSubUI();
+      });
+
+      s2SliderA.addEventListener('input', function () {
+        subA = Number(s2SliderA.value);
+        subStep = 0;
+        document.querySelectorAll('#subPresets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+        updateSubUI();
+      });
+
+      s2SliderB.addEventListener('input', function () {
+        subB = Number(s2SliderB.value);
+        subStep = 0;
+        document.querySelectorAll('#subPresets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+        updateSubUI();
+      });
+
+      document.querySelectorAll('#subPresets .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#subPresets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          subA = Number(btn.getAttribute('data-a'));
+          subB = Number(btn.getAttribute('data-b'));
+          subStep = 0;
+          updateSubUI();
+        });
+      });
+
+      updateSubUI();
+
+      // Sub-mode B: Missing Number
+      const missingProblems = [
+        { type: 'add-left', known: 6, total: 14, answer: 8, latex: '\\square + 6 = 14', solveLatex: '\\square = 14 - 6 = 8', hint: 'คิดแบบความสัมพันธ์ของการบวกและการลบ: มี 6 อยู่แล้ว ต้องเพิ่มอีกเท่าไรจึงจะครบ 14 (6 + 4 = 10 และ 10 + 4 = 14 รวมต้องเพิ่ม 8)' },
+        { type: 'add-right', known: 8, total: 13, answer: 5, latex: '8 + \\square = 13', solveLatex: '\\square = 13 - 8 = 5', hint: 'มี 8 อยู่แล้ว เติมอีก 2 จะครบ 10 และเติมอีก 3 จะได้ 13 ดังนั้นต้องเติม 2 + 3 = 5' },
+        { type: 'sub-right', known: 15, result: 7, answer: 8, latex: '15 - \\square = 7', solveLatex: '\\square = 15 - 7 = 8', hint: 'จาก 15 เอาออกไปเท่าไรจึงจะเหลือ 7? ถอยจาก 15 ไป 10 ใช้ 5 และจาก 10 ไป 7 ใช้ 3 รวมเป็น 5 + 3 = 8' },
+        { type: 'sub-left', known: 5, result: 9, answer: 14, latex: '\\square - 5 = 9', solveLatex: '\\square = 9 + 5 = 14', hint: 'จำนวนเดิมเอาออก 5 แล้วเหลือ 9 แสดงว่าจำนวนเดิมต้องมี 9 + 5 = 14 (9 + 1 + 4 = 14)' }
+      ];
+      let missingIdx = 0;
+      let missingRevealed = false;
+      const missingPromptStage = document.getElementById('missingPromptStage');
+      const missingInput = document.getElementById('missingInput');
+      const mGrid1 = document.getElementById('mGrid1');
+      const mGrid2 = document.getElementById('mGrid2');
+      const mCount1 = document.getElementById('mCount1');
+      const mCount2 = document.getElementById('mCount2');
+      const mMathDisplay = document.getElementById('mMathDisplay');
+      const mExplain = document.getElementById('mExplain');
+
+      function updateMissingUI() {
+        const p = missingProblems[missingIdx];
+        const sqText = missingRevealed ? String(p.answer) : '?';
+        const sqClass = 'unknown-square' + (missingRevealed ? ' solved' : '');
+
+        if (p.type === 'add-left') {
+          missingPromptStage.innerHTML = '<span class="' + sqClass + '">' + sqText + '</span><span>+</span><span>' + p.known + '</span><span>=</span><span>' + p.total + '</span>';
+        } else if (p.type === 'add-right') {
+          missingPromptStage.innerHTML = '<span>' + p.known + '</span><span>+</span><span class="' + sqClass + '">' + sqText + '</span><span>=</span><span>' + p.total + '</span>';
+        } else if (p.type === 'sub-right') {
+          missingPromptStage.innerHTML = '<span>' + p.known + '</span><span>−</span><span class="' + sqClass + '">' + sqText + '</span><span>=</span><span>' + p.result + '</span>';
+        } else {
+          missingPromptStage.innerHTML = '<span class="' + sqClass + '">' + sqText + '</span><span>−</span><span>' + p.known + '</span><span>=</span><span>' + p.result + '</span>';
+        }
+
+        const g1 = [];
+        const g2 = [];
+        const totalShow = p.type.indexOf('add') === 0 ? p.total : (p.type === 'sub-right' ? p.known : p.answer);
+        const firstCount = p.type === 'add-left' ? (missingRevealed ? p.answer : 0) : (p.type === 'add-right' ? p.known : (p.type === 'sub-right' ? p.result : p.result));
+
+        if (!missingRevealed) {
+          if (p.type === 'add-right' || p.type === 'add-left') {
+            for (let i = 0; i < p.known; i += 1) g1.push({ color: 'blue' });
+            mCount1.textContent = String(p.known);
+            mCount2.textContent = '?';
+          } else if (p.type === 'sub-right') {
+            for (let i = 0; i < 10; i += 1) g1.push({ color: 'blue' });
+            for (let i = 0; i < p.known - 10; i += 1) g2.push({ color: 'blue' });
+            mCount1.textContent = '10';
+            mCount2.textContent = String(p.known - 10);
+          } else {
+            for (let i = 0; i < p.result; i += 1) g1.push({ color: 'blue' });
+            mCount1.textContent = String(p.result);
+            mCount2.textContent = '+ ' + p.known;
+          }
+          renderLatex(mMathDisplay, p.latex);
+          mExplain.textContent = 'ลองเติมตัวเลขลงในช่อง □ แล้วกด "ตรวจคำตอบ" หรือกด "แสดงแนวคิด"';
+        } else {
+          for (let i = 0; i < Math.min(10, totalShow); i += 1) {
+            g1.push({ color: i < firstCount ? 'blue' : 'purple', moved: i >= firstCount });
+          }
+          for (let i = 10; i < totalShow; i += 1) {
+            g2.push({ color: i < firstCount ? 'blue' : 'purple', moved: i >= firstCount });
+          }
+          mCount1.textContent = totalShow >= 10 ? '10' : String(totalShow);
+          mCount2.textContent = totalShow > 10 ? String(totalShow - 10) : '0';
+          renderLatex(mMathDisplay, p.solveLatex);
+          mExplain.textContent = p.hint;
+        }
+
+        renderTenGrid(mGrid1, g1);
+        renderTenGrid(mGrid2, g2);
+      }
+
+      document.querySelectorAll('#missingPresets .chip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#missingPresets .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+          btn.classList.add('active');
+          missingIdx = Number(btn.getAttribute('data-idx'));
+          missingRevealed = false;
+          missingInput.value = '';
+          updateMissingUI();
+        });
+      });
+
+      document.getElementById('btnCheckMissing').addEventListener('click', function () {
+        const val = Number(missingInput.value);
+        const p = missingProblems[missingIdx];
+        if (!missingInput.value.trim() || Number.isNaN(val)) {
+          showToast('กรุณากรอกตัวเลขในช่อง □ ก่อนนะ');
+          return;
+        }
+        if (val === p.answer) {
+          missingRevealed = true;
+          updateMissingUI();
+          showToast('ถูกต้อง! □ = ' + p.answer);
+        } else {
+          showToast('ยังไม่ถูก ลองคิดใหม่อีกครั้ง หรือกดดูแนวคิด');
+        }
+      });
+
+      document.getElementById('btnRevealMissing').addEventListener('click', function () {
+        missingRevealed = true;
+        updateMissingUI();
+      });
+
+      document.getElementById('btnResetMissing').addEventListener('click', function () {
+        missingRevealed = false;
+        missingInput.value = '';
+        updateMissingUI();
+      });
+
+      updateMissingUI();
+
+      // ================= STEP 3: QUIZ (5 QUESTIONS) =================
+      const quizBank = [
+        {
+          latex: '8 + 7 = \\square',
+          prompt: 'ใช้เทคนิคทำให้ครบสิบเพื่อหาผลบวก',
+          choices: [13, 14, 15, 16],
+          answer: 15,
+          hint: '8 ขาดอีก 2 จะครบ 10 แบ่ง 7 เป็น 2 + 5 จะได้ (8 + 2) + 5 = 10 + 5 = 15'
+        },
+        {
+          latex: '9 + 6 = \\square',
+          prompt: 'ทำให้ 9 ครบสิบก่อนนะ',
+          choices: [14, 15, 16, 17],
+          answer: 15,
+          hint: '9 ขาดอีก 1 จะครบ 10 แบ่ง 6 เป็น 1 + 5 จะได้ 10 + 5 = 15'
+        },
+        {
+          latex: '14 - 6 = \\square',
+          prompt: 'ถอยหลังให้ครบ 10 ก่อน หรือหักออกจาก 10',
+          choices: [6, 7, 8, 9],
+          answer: 8,
+          hint: '14 ลบออก 4 จะเหลือ 10 จากนั้นลบออกอีก 2 (10 - 2 = 8)'
+        },
+        {
+          latex: '\\square + 5 = 13',
+          prompt: 'หาจำนวนที่เติมใน □ แล้วได้ผลบวกเป็น 13',
+          choices: [6, 7, 8, 9],
+          answer: 8,
+          hint: 'คิดย้อนกลับ 13 - 5 = 8 (5 + 5 = 10 และ 10 + 3 = 13 ดังนั้น 5 + 3 = 8)'
+        },
+        {
+          latex: '16 - \\square = 9',
+          prompt: '16 เอาออกไปเท่าไรจึงจะเหลือ 9?',
+          choices: [5, 6, 7, 8],
+          answer: 7,
+          hint: 'จาก 16 ถอยมา 10 ใช้ 6 และถอยจาก 10 มา 9 ใช้ 1 รวมเป็น 6 + 1 = 7'
+        }
+      ];
+
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = false;
+      let qResults = [null, null, null, null, null];
+
+      const qNum = document.getElementById('qNum');
+      const qScoreEl = document.getElementById('qScore');
+      const qDots = document.getElementById('qDots');
+      const qQuestionDisplay = document.getElementById('qQuestionDisplay');
+      const qPromptText = document.getElementById('qPromptText');
+      const qChoices = document.getElementById('qChoices');
+      const qHintBox = document.getElementById('qHintBox');
+      const qFeedbackBox = document.getElementById('qFeedbackBox');
+      const btnQuizHint = document.getElementById('btnQuizHint');
+      const btnQuizNext = document.getElementById('btnQuizNext');
+      const quizActiveArea = document.getElementById('quizActiveArea');
+      const quizSummaryArea = document.getElementById('quizSummaryArea');
+
+      function renderQuizDots() {
+        qDots.innerHTML = '';
+        for (let i = 0; i < quizBank.length; i += 1) {
+          const d = document.createElement('div');
+          d.className = 'dot';
+          if (qResults[i] === true) d.classList.add('correct');
+          else if (qResults[i] === false) d.classList.add('wrong');
+          else if (i === qIdx) d.classList.add('current');
+          qDots.appendChild(d);
+        }
+      }
+
+      function renderQuizQuestion() {
+        if (qIdx >= quizBank.length) {
+          quizActiveArea.classList.add('hidden');
+          quizSummaryArea.classList.remove('hidden');
+          document.getElementById('qSummaryTitle').textContent = qScore >= 4 ? '🎉 ยอดเยี่ยมมาก!' : '👍 ทำได้ดีมาก ฝึกอีกนิดนะ!';
+          document.getElementById('qSummaryDesc').textContent = 'นักเรียนทำได้ ' + qScore + ' เต็ม ' + quizBank.length + ' คะแนน';
+          renderQuizDots();
+          return;
+        }
+
+        quizActiveArea.classList.remove('hidden');
+        quizSummaryArea.classList.add('hidden');
+        qAnswered = false;
+        const q = quizBank[qIdx];
+        qNum.textContent = String(qIdx + 1);
+        qScoreEl.textContent = String(qScore);
+        renderLatex(qQuestionDisplay, q.latex);
+        qPromptText.textContent = q.prompt;
+
+        qHintBox.classList.remove('show');
+        qHintBox.textContent = q.hint;
+        qFeedbackBox.classList.remove('show', 'ok', 'err');
+        btnQuizNext.classList.add('hidden');
+
+        qChoices.innerHTML = '';
+        q.choices.forEach(function (choice) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = String(choice);
+          btn.addEventListener('click', function () {
+            if (qAnswered) return;
+            qAnswered = true;
+            const isCorrect = choice === q.answer;
+            qResults[qIdx] = isCorrect;
+            if (isCorrect) {
+              qScore += 1;
+              qScoreEl.textContent = String(qScore);
+              btn.classList.add('is-correct');
+              qFeedbackBox.className = 'feedback-box show ok';
+              qFeedbackBox.textContent = '✓ ถูกต้อง! ' + q.hint;
+            } else {
+              btn.classList.add('is-wrong');
+              qFeedbackBox.className = 'feedback-box show err';
+              qFeedbackBox.textContent = '✗ ยังไม่ถูก คำตอบคือ ' + q.answer + ' — ' + q.hint;
+              qChoices.querySelectorAll('.choice-btn').forEach(function (b) {
+                if (Number(b.textContent) === q.answer) b.classList.add('is-correct');
+              });
+            }
+            qChoices.querySelectorAll('.choice-btn').forEach(function (b) {
+              b.disabled = true;
+            });
+            btnQuizNext.classList.remove('hidden');
+            btnQuizNext.textContent = qIdx === quizBank.length - 1 ? 'ดูผลคะแนน → (Space)' : 'ข้อถัดไป → (Space)';
+            renderQuizDots();
+          });
+          qChoices.appendChild(btn);
+        });
+
+        renderQuizDots();
+      }
+
+      btnQuizHint.addEventListener('click', function () {
+        qHintBox.classList.toggle('show');
+      });
+
+      btnQuizNext.addEventListener('click', function () {
+        qIdx += 1;
+        renderQuizQuestion();
+      });
+
+      function restartQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        qResults = [null, null, null, null, null];
+        renderQuizQuestion();
+      }
+
+      document.getElementById('btnQuizRestart').addEventListener('click', restartQuiz);
+      renderQuizQuestion();
+
+      // Keyboard Shortcuts: Space & R
+      document.addEventListener('keydown', function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (activeStep === 1) {
+            advanceStep1();
+          } else if (activeStep === 2) {
+            if (s2SubMode === 'sub') {
+              if (subStep < 2) {
+                subStep += 1;
+                updateSubUI();
+              }
+            } else {
+              missingRevealed = true;
+              updateMissingUI();
+            }
+          } else if (activeStep === 3) {
+            if (qIdx < quizBank.length && qAnswered) {
+              qIdx += 1;
+              renderQuizQuestion();
+            } else if (qIdx < quizBank.length) {
+              qHintBox.classList.toggle('show');
+            }
+          }
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (activeStep === 1) {
+            resetStep1();
+          } else if (activeStep === 2) {
+            if (s2SubMode === 'sub') {
+              subStep = 0;
+              updateSubUI();
+            } else {
+              missingRevealed = false;
+              missingInput.value = '';
+              updateMissingUI();
+            }
+          } else if (activeStep === 3) {
+            restartQuiz();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

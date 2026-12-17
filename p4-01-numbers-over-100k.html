@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ป.4 บทที่ 1: จำนวนนับที่มากกว่า 100,000 | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF2FF;
+      --surface-muted: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --shadow-line: #E2E8F0;
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFE4E6;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --radius: 1.25rem;
+      --font-scale: 1;
+      --header-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-soft: #1E293B;
+      --surface-muted: #0F172A;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #263449;
+      --shadow-line: #020617;
+      --indigo: #818CF8;
+      --indigo-dark: #4F46E5;
+      --indigo-soft: rgba(79, 70, 229, 0.2);
+      --teal: #2DD4BF;
+      --teal-dark: #0D9488;
+      --teal-soft: rgba(13, 148, 136, 0.22);
+      --amber: #FBBF24;
+      --amber-dark: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --coral: #FB7185;
+      --coral-dark: #E11D48;
+      --coral-soft: rgba(244, 63, 94, 0.2);
+      --emerald: #34D399;
+      --emerald-dark: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.2);
+      --header-bg: rgba(19, 28, 49, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(79, 70, 229, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 4%, rgba(13, 148, 136, 0.08), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 3rem;
+      overflow-x: hidden;
+    }
+
+    /* Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: 0 3px 0 var(--shadow-line);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--indigo);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-line);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 4px 0 var(--indigo-dark);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      border-color: var(--indigo-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal-dark);
+      box-shadow: 0 4px 0 var(--teal-dark);
+    }
+
+    .btn-teal:hover {
+      filter: brightness(1.05);
+      border-color: var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1E293B;
+      border-color: var(--amber-dark);
+      box-shadow: 0 4px 0 var(--amber-dark);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald-dark);
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral-dark);
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.82rem;
+    }
+
+    .btn.is-active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 3px 0 var(--indigo-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 0;
+    }
+
+    /* Hero & HUD */
+    .hero-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 0 var(--shadow-line);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .hero-sub {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--shadow-line);
+      background: var(--surface-muted);
+    }
+
+    .hud-xp {
+      background: var(--amber-soft);
+      color: #92400E;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    html[data-theme="dark"] .hud-xp {
+      color: #FDE68A;
+    }
+
+    .hud-streak {
+      background: var(--coral-soft);
+      color: #9F1239;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+
+    html[data-theme="dark"] .hud-streak {
+      color: #FECDD3;
+    }
+
+    .pulse-pop {
+      animation: popScale 0.35s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    /* Step Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-tab {
+      font-family: inherit;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--shadow-line);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .step-tab:hover {
+      border-color: var(--indigo);
+    }
+
+    .step-tab:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    .step-tab.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo-dark);
+      box-shadow: 0 4px 0 var(--indigo-dark);
+    }
+
+    .step-num {
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      border-radius: 0.75rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .step-label {
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      display: block;
+      margin-top: 0.12rem;
+    }
+
+    /* Cards & Sections */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 0 var(--shadow-line);
+      padding: 1.3rem 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hint-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Place Value Lab */
+    .pv-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pv-group-banner {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.5rem;
+      border-radius: 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    .g-million { background: var(--indigo-soft); color: var(--indigo); }
+    .g-thousand { background: var(--teal-soft); color: var(--teal); }
+    .g-unit { background: var(--amber-soft); color: var(--amber-dark); }
+    html[data-theme="dark"] .g-unit { color: var(--amber); }
+
+    .pv-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+    }
+
+    .pv-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(74px, 1fr));
+      gap: 0.45rem;
+      min-width: 680px;
+    }
+
+    .pv-col {
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.5rem 0.35rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pv-col.period-million { border-top: 4px solid var(--indigo); }
+    .pv-col.period-thousand { border-top: 4px solid var(--teal); }
+    .pv-col.period-unit { border-top: 4px solid var(--amber); }
+
+    .pv-col.selected {
+      transform: translateY(-3px);
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      box-shadow: 0 4px 0 rgba(244, 63, 94, 0.28);
+    }
+
+    .pv-col-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.2;
+      min-height: 1.9em;
+      display: grid;
+      place-items: center;
+    }
+
+    .pv-col.selected .pv-col-name {
+      color: var(--coral-dark);
+    }
+
+    html[data-theme="dark"] .pv-col.selected .pv-col-name {
+      color: #FECDD3;
+    }
+
+    .pv-digit {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0.3rem 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .pv-ctrl {
+      display: flex;
+      gap: 0.28rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pv-step-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    .pv-step-btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .pv-col-val {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .readout-box {
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .readout-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .big-number {
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .thai-word {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .highlight-strip {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 1rem;
+      background: var(--indigo-soft);
+      border: 2px solid rgba(79, 70, 229, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .expanded-box {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1rem;
+      background: var(--surface-muted);
+      border: 2px dashed var(--border);
+      overflow-x: auto;
+    }
+
+    /* Rounding Simulator */
+    .round-targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .svg-wrap {
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .round-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      padding: 0.95rem 1.15rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--teal-soft);
+    }
+
+    .round-result.is-up {
+      background: var(--coral-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .round-result.is-down {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
+
+    .round-badge {
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+    }
+
+    .round-badge.up { background: var(--coral); }
+    .round-badge.down { background: var(--teal); }
+
+    /* Step 2: Comparator & Sorting */
+    .comp-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .num-field-card {
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      text-align: center;
+    }
+
+    .num-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.75rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.35rem;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
+
+    .op-picker {
+      display: flex;
+      gap: 0.45rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .op-btn {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 1rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .digit-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+    }
+
+    .digit-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: separate;
+      border-spacing: 0.3rem;
+      text-align: center;
+    }
+
+    .digit-table th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0.3rem;
+    }
+
+    .digit-table td {
+      padding: 0.5rem 0.3rem;
+      border-radius: 0.65rem;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .digit-table td.same-col {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .digit-table td.diff-col {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+      transform: scale(1.04);
+    }
+
+    html[data-theme="dark"] .digit-table td.diff-col {
+      color: #FECDD3;
+    }
+
+    .sort-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.9rem 0;
+    }
+
+    .sort-card {
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.85rem 0.65rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 3px 0 var(--shadow-line);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sort-card.selected-swap {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .sort-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .sort-card.wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    .sort-rank {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sort-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .sort-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    /* Feedback Banner */
+    .feedback {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 2px solid var(--border);
+      background: var(--surface-muted);
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065F46;
+    }
+
+    html[data-theme="dark"] .feedback.ok {
+      color: #A7F3D0;
+    }
+
+    .feedback.try {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #92400E;
+    }
+
+    html[data-theme="dark"] .feedback.try {
+      color: #FDE68A;
+    }
+
+    .feedback.info {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--text);
+    }
+
+    /* Step 3: Quest Quiz */
+    .quest-dots {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .q-dot {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: 0 2px 0 var(--shadow-line);
+    }
+
+    .q-dot.current {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .q-dot.done-ok {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #065F46;
+    }
+
+    html[data-theme="dark"] .q-dot.done-ok {
+      color: #A7F3D0;
+    }
+
+    .q-dot.done-no {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #9F1239;
+    }
+
+    html[data-theme="dark"] .q-dot.done-no {
+      color: #FECDD3;
+    }
+
+    .q-prompt {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.55;
+      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-type-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 0.55rem;
+    }
+
+    .q-underline {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-decoration-color: var(--coral);
+      color: var(--coral);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .choice-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--shadow-line);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-line);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .choice-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065F46;
+    }
+
+    html[data-theme="dark"] .choice-btn.correct {
+      color: #A7F3D0;
+    }
+
+    .choice-btn.incorrect {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: #9F1239;
+    }
+
+    html[data-theme="dark"] .choice-btn.incorrect {
+      color: #FECDD3;
+    }
+
+    .choice-key {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 0.6rem;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-banner {
+      margin-top: 1.1rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 1.1rem;
+      border: 2px solid var(--emerald);
+      background: var(--emerald-soft);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .summary-banner.show {
+      display: flex;
+    }
+
+    /* Pen Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 1.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pen-bar.show {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 80;
+      padding: 0.65rem 1rem;
+      border-radius: 0.9rem;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .readout-grid,
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .comp-inputs {
+        grid-template-columns: 1fr;
+      }
+      .sort-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sort-list {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1rem;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p4">‹ กลับคลังสื่อ</a>
+    <span>ป.4 · บท 1</span>
+    <a href="missions.html?activity=401">★ เก็บดาว</a>
+  </nav>
+  <canvas id="penCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="toolbar-group">
+
+        <span class="brand-chip">🧭 KRU DO MATH · Explorer Quest</span>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-sm" id="btnFontScale" onclick="cycleFontScale()">A+ ปกติ</button>
+        <button type="button" class="btn btn-sm" id="btnTheme" onclick="toggleTheme()">🌙 โหมดมืด</button>
+        <button type="button" class="btn btn-sm" id="btnPen" onclick="togglePen()">✏️ ปากกา</button>
+        <button type="button" class="btn btn-sm" id="btnFullscreen" onclick="toggleFullscreen()">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pen-bar" id="penBar">
+    <button type="button" class="color-dot active" data-color="#F43F5E" style="background:#F43F5E" onclick="setPenColor('#F43F5E', this)" aria-label="สีแดงคอรัล"></button>
+    <button type="button" class="color-dot" data-color="#4F46E5" style="background:#4F46E5" onclick="setPenColor('#4F46E5', this)" aria-label="สีน้ำเงินอินดิโก"></button>
+    <button type="button" class="color-dot" data-color="#0D9488" style="background:#0D9488" onclick="setPenColor('#0D9488', this)" aria-label="สีเขียวทีล"></button>
+    <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B" onclick="setPenColor('#F59E0B', this)" aria-label="สีเหลืองอำพัน"></button>
+    <button type="button" class="btn btn-sm" onclick="clearPen()">ล้างเส้น</button>
+    <button type="button" class="btn btn-sm btn-coral" onclick="togglePen()">ปิดปากกา</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <section class="hero-card">
+      <div>
+        <div class="hero-badge">ป.4 เล่ม 1 บทที่ 1 · หลักสูตร สสวท. พ.ศ. 2560</div>
+        <h1>จำนวนนับที่มากกว่า 100,000</h1>
+        <p class="hero-sub">สำรวจหลักล้าน–สิบล้าน ค่าประมาณบนเส้นจำนวน เปรียบเทียบ เรียงลำดับ และลุยภารกิจ 5 ข้อ (คีย์ลัด: <strong>Space</strong> เฉลย · <strong>R</strong> สุ่มใหม่)</p>
+      </div>
+      <div class="hud-badges">
+        <div class="hud-pill hud-xp" id="hudXp">⚡ <span id="xpVal">0</span> XP</div>
+        <div class="hud-pill hud-streak" id="hudStreak">🔥 <span id="streakVal">0</span> ต่อเนื่อง</div>
+      </div>
+    </section>
+
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" onclick="goStep(1)">
+        <span class="step-num">1</span>
+        <span>
+          <span class="step-label">สำรวจหลัก &amp; ค่าประมาณ</span>
+          <span class="step-desc">หลักสิบล้าน + เส้นจำนวน ≈</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" onclick="goStep(2)">
+        <span class="step-num">2</span>
+        <span>
+          <span class="step-label">เปรียบเทียบ &amp; เรียงลำดับ</span>
+          <span class="step-desc">เทียบทีละหลัก + เรียง 4 จำนวน</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" onclick="goStep(3)">
+        <span class="step-num">3</span>
+        <span>
+          <span class="step-label">ภารกิจ 5 ข้อ</span>
+          <span class="step-desc">เก็บ XP + เฉลยทีละขั้น</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="panel active" id="panel-1">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔢 ห้องทดลองหลักและค่าประจำหลัก (หน่วย – ร้อยล้าน)</h2>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" onclick="setLabPreset(12345678)">12,345,678</button>
+            <button type="button" class="btn btn-sm" onclick="setLabPreset(5080401)">5,080,401</button>
+            <button type="button" class="btn btn-sm" onclick="setLabPreset(34062000)">34,062,000</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="randomizeLab()">🎲 สุ่มจำนวน (R)</button>
+            <button type="button" class="btn btn-sm" onclick="setLabPreset(0)">ล้างเป็น 0</button>
+          </div>
+        </div>
+
+        <div class="pv-scroll">
+          <div style="min-width:680px;">
+            <div class="pv-groups">
+              <div class="pv-group-banner g-million">หมู่ล้าน (ร้อยล้าน – ล้าน)</div>
+              <div class="pv-group-banner g-thousand">หมู่พัน (แสน – พัน)</div>
+              <div class="pv-group-banner g-unit">หมู่หน่วย (ร้อย – หน่วย)</div>
+            </div>
+            <div class="pv-grid" id="pvGrid"></div>
+          </div>
+        </div>
+
+        <div class="readout-grid">
+          <div class="readout-box">
+            <div class="readout-label">จำนวนนับ (เลขอารบิก)</div>
+            <div class="big-number" id="labNumberText">12,345,678</div>
+          </div>
+          <div class="readout-box">
+            <div class="readout-label">คำอ่านภาษาไทย</div>
+            <div class="thai-word" id="labThaiWord">สิบสองล้านสามแสนสี่หมื่นห้าพันหกร้อยเจ็ดสิบแปด</div>
+          </div>
+        </div>
+
+        <div class="highlight-strip" id="digitHighlightStrip"></div>
+
+        <div class="expanded-box">
+          <div class="readout-label">การเขียนในรูปกระจาย</div>
+          <div id="expandedForm"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 จำลองค่าประมาณใกล้เคียง (Rounding Number Line)</h2>
+          <span class="hint-tag">เลือกหลักที่ต้องการประมาณ แล้วดูจุดกึ่งกลางบนเส้นจำนวน</span>
+        </div>
+
+        <div class="round-targets" id="roundTargets">
+          <button type="button" class="btn btn-sm" data-base="10" onclick="setRoundBase(10)">เต็มสิบ</button>
+          <button type="button" class="btn btn-sm" data-base="100" onclick="setRoundBase(100)">เต็มร้อย</button>
+          <button type="button" class="btn btn-sm" data-base="1000" onclick="setRoundBase(1000)">เต็มพัน</button>
+          <button type="button" class="btn btn-sm" data-base="10000" onclick="setRoundBase(10000)">เต็มหมื่น</button>
+          <button type="button" class="btn btn-sm is-active" data-base="100000" onclick="setRoundBase(100000)">เต็มแสน</button>
+          <button type="button" class="btn btn-sm" data-base="1000000" onclick="setRoundBase(1000000)">เต็มล้าน</button>
+        </div>
+
+        <div class="svg-wrap" id="roundingSvgWrap"></div>
+        <div class="round-result" id="roundingResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="panel-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ เปรียบเทียบ 2 จำนวน (ดูจากหลักทางซ้ายสุดก่อน)</h2>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm btn-primary" onclick="randomizeCompare()">🎲 สุ่มคู่ใหม่ (R)</button>
+            <button type="button" class="btn btn-sm btn-teal" onclick="revealCompare()">👁 เฉลย (Space)</button>
+          </div>
+        </div>
+
+        <div class="comp-inputs">
+          <div class="num-field-card">
+            <div class="readout-label">จำนวนที่ 1</div>
+            <input type="number" class="num-input" id="compInputA" min="0" max="999999999" value="4829500" oninput="onCompInput()" />
+            <div class="thai-word" style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;" id="compWordA"></div>
+          </div>
+
+          <div class="op-picker">
+            <button type="button" class="btn op-btn" data-op="<" onclick="checkCompare('<')">&lt;</button>
+            <button type="button" class="btn op-btn" data-op="=" onclick="checkCompare('=')">=</button>
+            <button type="button" class="btn op-btn" data-op=">" onclick="checkCompare('>')">&gt;</button>
+          </div>
+
+          <div class="num-field-card">
+            <div class="readout-label">จำนวนที่ 2</div>
+            <input type="number" class="num-input" id="compInputB" min="0" max="999999999" value="4851200" oninput="onCompInput()" />
+            <div class="thai-word" style="font-size:0.86rem; color:var(--text-muted); margin-top:0.35rem;" id="compWordB"></div>
+          </div>
+        </div>
+
+        <div class="feedback" id="compFeedback"></div>
+
+        <div class="digit-table-wrap">
+          <table class="digit-table" id="compTable"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📊 ภารกิจเรียงลำดับ 4 จำนวน</h2>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm is-active" id="btnAsc" onclick="setSortMode('asc')">น้อย → มาก</button>
+            <button type="button" class="btn btn-sm" id="btnDesc" onclick="setSortMode('desc')">มาก → น้อย</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="randomizeSort()">🎲 สุ่มชุดใหม่</button>
+          </div>
+        </div>
+
+        <p style="margin:0 0 0.35rem; color:var(--text-muted); font-size:0.92rem;">
+          แตะปุ่ม <strong>◀ / ▶</strong> เพื่อสลับตำแหน่ง หรือแตะการ์ด 2 ใบเพื่อสลับกัน แล้วกดตรวจคำตอบ
+        </p>
+
+        <div class="sort-list" id="sortList"></div>
+
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-emerald" onclick="checkSort()">✅ ตรวจลำดับ</button>
+          <button type="button" class="btn btn-teal" onclick="revealSort()">👁 เฉลยลำดับ (Space)</button>
+        </div>
+        <div class="feedback" id="sortFeedback"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="panel-3">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 ภารกิจ 5 ข้อ: นักสำรวจจำนวนนับ</h2>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm btn-primary" onclick="newQuestSet()">🔄 สุ่มภารกิจชุดใหม่ (R)</button>
+          </div>
+        </div>
+
+        <div class="quest-dots" id="questDots"></div>
+        <div id="questStage"></div>
+
+        <div class="summary-banner" id="questSummary">
+          <div>
+            <div style="font-size:1.15rem; font-weight:700;" id="summaryTitle"></div>
+            <div style="font-size:0.92rem; color:var(--text-muted);" id="summarySub"></div>
+          </div>
+          <button type="button" class="btn btn-emerald" onclick="newQuestSet()">เล่นชุดใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- State & Constants ----------
+    const PLACE_NAMES = [
+      'หลักร้อยล้าน', 'หลักสิบล้าน', 'หลักล้าน',
+      'หลักแสน', 'หลักหมื่น', 'หลักพัน',
+      'หลักร้อย', 'หลักสิบ', 'หลักหน่วย'
+    ];
+    const PLACE_VALUES = [
+      100000000, 10000000, 1000000,
+      100000, 10000, 1000,
+      100, 10, 1
+    ];
+    const PLACE_PERIODS = [
+      'million', 'million', 'million',
+      'thousand', 'thousand', 'thousand',
+      'unit', 'unit', 'unit'
+    ];
+    const SHORT_PLACES = ['ร้อยล้าน','สิบล้าน','ล้าน','แสน','หมื่น','พัน','ร้อย','สิบ','หน่วย'];
+    const ROUND_NAMES = {
+      10: 'เต็มสิบ',
+      100: 'เต็มร้อย',
+      1000: 'เต็มพัน',
+      10000: 'เต็มหมื่น',
+      100000: 'เต็มแสน',
+      1000000: 'เต็มล้าน'
+    };
+
+    const state = {
+      step: 1,
+      xp: 0,
+      streak: 0,
+      digits: [0, 1, 2, 3, 4, 5, 6, 7, 8], // 12,345,678
+      selectedPlaceIdx: 3, // หลักแสน
+      roundBase: 100000,
+      compA: 4829500,
+      compB: 4851200,
+      compSolved: false,
+      compAwarded: false,
+      sortMode: 'asc',
+      sortNumbers: [],
+      sortSelectedIdx: null,
+      sortStatus: null,
+      sortAwarded: false,
+      questItems: [],
+      questIdx: 0,
+      questAnswers: {},
+      fontScaleIdx: 0,
+      theme: 'light',
+      penOpen: false,
+      penColor: '#F43F5E'
+    };
+
+    const FONT_SCALES = [
+      { scale: 1, label: 'A+ ปกติ' },
+      { scale: 1.12, label: 'A+ ใหญ่' },
+      { scale: 1.24, label: 'A+ ใหญ่มาก' }
+    ];
+
+    // ---------- Safe Storage ----------
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+    }
+
+    // ---------- Formatting & Thai Reading ----------
+    function fmtNum(n) {
+      return Number(n).toLocaleString('en-US');
+    }
+
+    function fmtLatexNum(n) {
+      return fmtNum(n).replace(/,/g, '{,}');
+    }
+
+    function readUnderMillion(n) {
+      if (n === 0) return '';
+      const thaiDigits = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+      const units = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+      const str = String(n);
+      const len = str.length;
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        const d = Number(str[i]);
+        const pos = len - i - 1;
+        if (d === 0) continue;
+        if (pos === 1) {
+          if (d === 1) out += 'สิบ';
+          else if (d === 2) out += 'ยี่สิบ';
+          else out += thaiDigits[d] + 'สิบ';
+        } else if (pos === 0) {
+          if (d === 1 && len > 1) out += 'เอ็ด';
+          else out += thaiDigits[d];
+        } else {
+          out += thaiDigits[d] + units[pos];
+        }
+      }
+      return out;
+    }
+
+    function numberToThaiText(n) {
+      n = Math.floor(Math.abs(Number(n) || 0));
+      if (n === 0) return 'ศูนย์';
+      const millions = Math.floor(n / 1000000);
+      const rest = n % 1000000;
+      let out = '';
+      if (millions > 0) {
+        out += readUnderMillion(millions) + 'ล้าน';
+      }
+      if (rest > 0) {
+        if (millions > 0 && rest === 1) {
+          out += 'เอ็ด';
+        } else {
+          out += readUnderMillion(rest);
+        }
+      }
+      return out;
+    }
+
+    function renderMath(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) { /* ignore */ }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ---------- Gamification ----------
+    function rewardXP(amount, toastMsg) {
+      state.xp += amount;
+      state.streak += 1;
+      updateHud(true);
+      safeSetStorage('kdm_p4_c1_xp', String(state.xp));
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function breakStreak() {
+      state.streak = 0;
+      updateHud(false);
+    }
+
+    function updateHud(animate) {
+      document.getElementById('xpVal').textContent = state.xp;
+      document.getElementById('streakVal').textContent = state.streak;
+      if (animate) {
+        const xpEl = document.getElementById('hudXp');
+        const stEl = document.getElementById('hudStreak');
+        xpEl.classList.remove('pulse-pop');
+        stEl.classList.remove('pulse-pop');
+        void xpEl.offsetWidth;
+        xpEl.classList.add('pulse-pop');
+        stEl.classList.add('pulse-pop');
+      }
+    }
+
+    // ---------- Toolbar ----------
+    function cycleFontScale() {
+      state.fontScaleIdx = (state.fontScaleIdx + 1) % FONT_SCALES.length;
+      const item = FONT_SCALES[state.fontScaleIdx];
+      document.documentElement.style.setProperty('--font-scale', String(item.scale));
+      document.getElementById('btnFontScale').textContent = item.label;
+      resizePenCanvas();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('btnTheme').textContent = state.theme === 'light' ? '🌙 โหมดมืด' : '☀️ โหมดสว่าง';
+      safeSetStorage('kdm_p4_c1_theme', state.theme);
+      renderRounding();
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            const p = document.documentElement.requestFullscreen();
+            if (p && p.catch) p.catch(() => showToast('เบราว์เซอร์จำกัดโหมดเต็มจอในหน้าต่างนี้'));
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (e) {
+        showToast('เบราว์เซอร์จำกัดโหมดเต็มจอในหน้าต่างนี้');
+      }
+    }
+
+    // ---------- Pen Overlay ----------
+    const penCanvas = document.getElementById('penCanvas');
+    const penCtx = penCanvas.getContext('2d');
+    let isDrawing = false;
+    let lastPt = null;
+
+    function resizePenCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (penCanvas.width === w * dpr && penCanvas.height === h * dpr) return;
+      penCanvas.width = w * dpr;
+      penCanvas.height = h * dpr;
+      penCanvas.style.width = w + 'px';
+      penCanvas.style.height = h + 'px';
+      penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      penCtx.lineCap = 'round';
+      penCtx.lineJoin = 'round';
+    }
+
+    function togglePen() {
+      state.penOpen = !state.penOpen;
+      penCanvas.classList.toggle('drawing', state.penOpen);
+      document.getElementById('penBar').classList.toggle('show', state.penOpen);
+      document.getElementById('btnPen').classList.toggle('is-active', state.penOpen);
+      if (state.penOpen) resizePenCanvas();
+    }
+
+    function setPenColor(color, btn) {
+      state.penColor = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function clearPen() {
+      penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    penCanvas.addEventListener('pointerdown', (e) => {
+      if (!state.penOpen) return;
+      isDrawing = true;
+      lastPt = { x: e.clientX, y: e.clientY };
+      penCanvas.setPointerCapture(e.pointerId);
+    });
+
+    penCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !state.penOpen) return;
+      penCtx.strokeStyle = state.penColor;
+      penCtx.lineWidth = 4;
+      penCtx.beginPath();
+      penCtx.moveTo(lastPt.x, lastPt.y);
+      penCtx.lineTo(e.clientX, e.clientY);
+      penCtx.stroke();
+      lastPt = { x: e.clientX, y: e.clientY };
+    });
+
+    penCanvas.addEventListener('pointerup', () => { isDrawing = false; lastPt = null; });
+    penCanvas.addEventListener('pointercancel', () => { isDrawing = false; lastPt = null; });
+    window.addEventListener('resize', resizePenCanvas);
+
+    // ---------- Navigation ----------
+    function goStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll('.step-tab').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.step) === stepNum);
+      });
+      document.querySelectorAll('.panel').forEach((p, idx) => {
+        p.classList.toggle('active', idx + 1 === stepNum);
+      });
+      if (stepNum === 1) renderLab();
+      if (stepNum === 2) { renderCompare(); renderSort(); }
+      if (stepNum === 3) renderQuest();
+    }
+
+    // ---------- Step 1: Place-Value Lab ----------
+    function digitsToNumber(digits) {
+      let n = 0;
+      for (let i = 0; i < 9; i++) {
+        n += digits[i] * PLACE_VALUES[i];
+      }
+      return n;
+    }
+
+    function numberToDigits(n) {
+      n = Math.max(0, Math.min(999999999, Math.floor(Number(n) || 0)));
+      const s = String(n).padStart(9, '0');
+      return s.split('').map(Number);
+    }
+
+    function setLabPreset(val) {
+      state.digits = numberToDigits(val);
+      renderLab();
+    }
+
+    function randomizeLab() {
+      const len = Math.random() < 0.45 ? 7 : (Math.random() < 0.7 ? 8 : 9);
+      const min = Math.pow(10, len - 1);
+      const max = Math.pow(10, len) - 1;
+      const n = Math.floor(Math.random() * (max - min + 1)) + min;
+      state.digits = numberToDigits(n);
+      state.selectedPlaceIdx = Math.max(0, 9 - len + Math.floor(Math.random() * 3));
+      renderLab();
+    }
+
+    function adjustDigit(idx, delta) {
+      state.digits[idx] = (state.digits[idx] + delta + 10) % 10;
+      state.selectedPlaceIdx = idx;
+      renderLab();
+    }
+
+    function selectPlace(idx) {
+      state.selectedPlaceIdx = idx;
+      renderLab();
+    }
+
+    function renderLab() {
+      const grid = document.getElementById('pvGrid');
+      const total = digitsToNumber(state.digits);
+      grid.innerHTML = state.digits.map((d, idx) => {
+        const isSel = idx === state.selectedPlaceIdx;
+        const pClass = `period-${PLACE_PERIODS[idx]}`;
+        const val = d * PLACE_VALUES[idx];
+        return `
+          <div class="pv-col ${pClass} ${isSel ? 'selected' : ''}" onclick="selectPlace(${idx})">
+            <div class="pv-col-name">${SHORT_PLACES[idx]}</div>
+            <div class="pv-ctrl">
+              <button type="button" class="pv-step-btn" onclick="event.stopPropagation(); adjustDigit(${idx}, 1)" aria-label="เพิ่ม ${PLACE_NAMES[idx]}">+</button>
+            </div>
+            <div class="pv-digit">${d}</div>
+            <div class="pv-ctrl">
+              <button type="button" class="pv-step-btn" onclick="event.stopPropagation(); adjustDigit(${idx}, -1)" aria-label="ลด ${PLACE_NAMES[idx]}">−</button>
+            </div>
+            <div class="pv-col-val">${fmtNum(val)}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('labNumberText').textContent = fmtNum(total);
+      document.getElementById('labThaiWord').textContent = numberToThaiText(total);
+
+      const sIdx = state.selectedPlaceIdx;
+      const sDigit = state.digits[sIdx];
+      const sPlaceVal = PLACE_VALUES[sIdx];
+      const sVal = sDigit * sPlaceVal;
+      const strip = document.getElementById('digitHighlightStrip');
+      strip.innerHTML = `
+        <div>
+          <strong>เลขโดดที่เลือก:</strong> เลข <strong style="color:var(--coral); font-size:1.15rem;">${sDigit}</strong>
+          อยู่ใน <strong>${PLACE_NAMES[sIdx]}</strong> (ค่าประจำหลัก ${fmtNum(sPlaceVal)})
+        </div>
+        <div style="font-size:1.05rem; font-weight:700;">
+          ค่าของเลขโดด: $${sDigit} \\times ${fmtLatexNum(sPlaceVal)} = ${fmtLatexNum(sVal)}$
+        </div>
+      `;
+      renderMath(strip);
+
+      const terms = [];
+      for (let i = 0; i < 9; i++) {
+        if (state.digits[i] !== 0) {
+          terms.push(fmtLatexNum(state.digits[i] * PLACE_VALUES[i]));
+        }
+      }
+      const expEl = document.getElementById('expandedForm');
+      if (terms.length === 0) {
+        expEl.innerHTML = `$0 = 0$`;
+      } else {
+        expEl.innerHTML = `$${fmtLatexNum(total)} = ${terms.join(' + ')}$`;
+      }
+      renderMath(expEl);
+
+      renderRounding();
+    }
+
+    // ---------- Step 1B: Rounding Simulator ----------
+    function setRoundBase(base) {
+      state.roundBase = base;
+      document.querySelectorAll('#roundTargets .btn').forEach(b => {
+        b.classList.toggle('is-active', Number(b.dataset.base) === base);
+      });
+      renderRounding();
+    }
+
+    function renderRounding() {
+      const n = digitsToNumber(state.digits);
+      const base = state.roundBase;
+      const lower = Math.floor(n / base) * base;
+      const upper = lower + base;
+      const mid = lower + base / 2;
+      const rem = n - lower;
+      const isUp = rem >= base / 2;
+      const rounded = isUp ? upper : lower;
+      const ratio = base > 0 ? (n - lower) / base : 0;
+
+      // Deciding digit (immediately right of target rounding place)
+      const decideBase = base / 10;
+      const decideDigit = decideBase >= 1 ? Math.floor((n % base) / decideBase) : 0;
+      const decideIdx = PLACE_VALUES.indexOf(decideBase);
+      const decidePlaceName = decideIdx >= 0 ? PLACE_NAMES[decideIdx] : 'หลักถัดไป';
+
+      // SVG Number Line
+      const isDark = state.theme === 'dark';
+      const ink = isDark ? '#F1F5F9' : '#0F172A';
+      const muted = isDark ? '#94A3B8' : '#475569';
+      const xLeft = 75;
+      const xRight = 725;
+      const span = xRight - xLeft;
+      const xMid = xLeft + span / 2;
+      const xMarker = xLeft + Math.max(0, Math.min(1, ratio)) * span;
+      const yLine = 84;
+      const downBg = isDark ? 'rgba(13,148,136,0.22)' : 'rgba(13,148,136,0.14)';
+      const upBg = isDark ? 'rgba(244,63,94,0.22)' : 'rgba(244,63,94,0.14)';
+      const activeColor = isUp ? '#F43F5E' : '#0D9488';
+
+      const svg = `
+        <svg viewBox="0 0 800 155" role="img" aria-label="เส้นจำนวนแสดงค่าประมาณ">
+          <!-- Shaded halves -->
+          <rect x="${xLeft}" y="${yLine - 18}" width="${span / 2}" height="36" rx="8" fill="${downBg}" />
+          <rect x="${xMid}" y="${yLine - 18}" width="${span / 2}" height="36" rx="8" fill="${upBg}" />
+          <text x="${xLeft + span * 0.25}" y="${yLine - 28}" text-anchor="middle" font-size="13" font-weight="700" fill="#0D9488">โซนปัดลง (0 – 4)</text>
+          <text x="${xMid + span * 0.25}" y="${yLine - 28}" text-anchor="middle" font-size="13" font-weight="700" fill="#F43F5E">โซนปัดขึ้น (5 – 9)</text>
+
+          <!-- Main line -->
+          <line x1="${xLeft}" y1="${yLine}" x2="${xRight}" y2="${yLine}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Ticks -->
+          <line x1="${xLeft}" y1="${yLine - 14}" x2="${xLeft}" y2="${yLine + 14}" stroke="#0D9488" stroke-width="3.5" />
+          <line x1="${xMid}" y1="${yLine - 20}" x2="${xMid}" y2="${yLine + 20}" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5,4" />
+          <line x1="${xRight}" y1="${yLine - 14}" x2="${xRight}" y2="${yLine + 14}" stroke="#F43F5E" stroke-width="3.5" />
+
+          <!-- Tick labels -->
+          <text x="${xLeft}" y="${yLine + 38}" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${fmtNum(lower)}</text>
+          <text x="${xMid}" y="${yLine + 38}" text-anchor="middle" font-size="13" font-weight="700" fill="#D97706">จุดกึ่งกลาง: ${fmtNum(mid)}</text>
+          <text x="${xRight}" y="${yLine + 38}" text-anchor="middle" font-size="14" font-weight="700" fill="${ink}">${fmtNum(upper)}</text>
+
+          <!-- Marker Pin -->
+          <line x1="${xMarker}" y1="36" x2="${xMarker}" y2="${yLine}" stroke="${activeColor}" stroke-width="3" stroke-dasharray="4,3" />
+          <circle cx="${xMarker}" cy="${yLine}" r="10" fill="${activeColor}" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="${Math.max(6, Math.min(650, xMarker - 72))}" y="8" width="144" height="28" rx="14" fill="${activeColor}" />
+          <text x="${Math.max(78, Math.min(722, xMarker))}" y="27" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">${fmtNum(n)}</text>
+
+          <!-- Footnote -->
+          <text x="400" y="146" text-anchor="middle" font-size="12.5" fill="${muted}">
+            ระยะจาก ${fmtNum(lower)} = ${fmtNum(rem)} | ระยะถึง ${fmtNum(upper)} = ${fmtNum(upper - n)}
+          </text>
+        </svg>
+      `;
+      document.getElementById('roundingSvgWrap').innerHTML = svg;
+
+      const res = document.getElementById('roundingResult');
+      res.className = 'round-result ' + (isUp ? 'is-up' : 'is-down');
+      res.innerHTML = `
+        <div>
+          <span class="round-badge ${isUp ? 'up' : 'down'}">${isUp ? 'ปัดขึ้น (Round Up)' : 'ปัดลง (Round Down)'}</span>
+          <div style="margin-top:0.45rem; font-size:0.95rem;">
+            สังเกตเลขโดดใน <strong>${decidePlaceName}</strong> คือ <strong>${decideDigit}</strong>
+            ${isUp ? '(ตั้งแต่ 5 ขึ้นไป จึงปัดขึ้น)' : '(น้อยกว่า 5 จึงปัดลง)'}
+          </div>
+        </div>
+        <div style="font-size:1.3rem; font-weight:700;">
+          ค่าประมาณ${ROUND_NAMES[base]}: $${fmtLatexNum(n)} \\approx ${fmtLatexNum(rounded)}$
+        </div>
+      `;
+      renderMath(res);
+    }
+
+    // ---------- Step 2: Comparator ----------
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomizeCompare() {
+      const mode = Math.random();
+      if (mode < 0.15) {
+        const x = randInt(120000, 29000000);
+        state.compA = x;
+        state.compB = x;
+      } else if (mode < 0.45) {
+        // Same digit count, differ in middle
+        const base = randInt(10, 89) * 100000;
+        state.compA = base + randInt(1000, 95000);
+        state.compB = base + randInt(1000, 95000);
+      } else if (mode < 0.72) {
+        // Different digit count
+        state.compA = randInt(150000, 980000);
+        state.compB = randInt(1200000, 8900000);
+        if (Math.random() < 0.5) [state.compA, state.compB] = [state.compB, state.compA];
+      } else {
+        state.compA = randInt(1000000, 95000000);
+        state.compB = randInt(1000000, 95000000);
+      }
+      state.compSolved = false;
+      state.compAwarded = false;
+      document.getElementById('compInputA').value = state.compA;
+      document.getElementById('compInputB').value = state.compB;
+      document.getElementById('compFeedback').className = 'feedback';
+      document.querySelectorAll('.op-btn').forEach(b => b.classList.remove('btn-emerald', 'btn-coral'));
+      renderCompare();
+    }
+
+    function onCompInput() {
+      state.compA = Math.max(0, Math.min(999999999, Math.floor(Number(document.getElementById('compInputA').value) || 0)));
+      state.compB = Math.max(0, Math.min(999999999, Math.floor(Number(document.getElementById('compInputB').value) || 0)));
+      state.compSolved = false;
+      state.compAwarded = false;
+      document.querySelectorAll('.op-btn').forEach(b => b.classList.remove('btn-emerald', 'btn-coral'));
+      document.getElementById('compFeedback').className = 'feedback';
+      renderCompare();
+    }
+
+    function getCompareOp(a, b) {
+      if (a < b) return '<';
+      if (a > b) return '>';
+      return '=';
+    }
+
+    function findFirstDiffIdx(dA, dB) {
+      for (let i = 0; i < 9; i++) {
+        if (dA[i] !== dB[i]) return i;
+      }
+      return -1;
+    }
+
+    function renderCompare() {
+      document.getElementById('compWordA').textContent = numberToThaiText(state.compA);
+      document.getElementById('compWordB').textContent = numberToThaiText(state.compB);
+      const dA = numberToDigits(state.compA);
+      const dB = numberToDigits(state.compB);
+      const diffIdx = findFirstDiffIdx(dA, dB);
+
+      const header = `<tr><th>จำนวน</th>${SHORT_PLACES.map(p => `<th>${p}</th>`).join('')}</tr>`;
+      const row = (label, digits) => `
+        <tr>
+          <td style="font-size:0.85rem; color:var(--text-muted);">${label}</td>
+          ${digits.map((d, i) => {
+            let cls = '';
+            if (state.compSolved) {
+              if (diffIdx === -1 || i < diffIdx) cls = 'same-col';
+              else if (i === diffIdx) cls = 'diff-col';
+            }
+            return `<td class="${cls}">${d}</td>`;
+          }).join('')}
+        </tr>
+      `;
+      document.getElementById('compTable').innerHTML = header + row('จำนวนที่ 1', dA) + row('จำนวนที่ 2', dB);
+    }
+
+    function checkCompare(pickedOp) {
+      const trueOp = getCompareOp(state.compA, state.compB);
+      const fb = document.getElementById('compFeedback');
+      const dA = numberToDigits(state.compA);
+      const dB = numberToDigits(state.compB);
+      const diffIdx = findFirstDiffIdx(dA, dB);
+
+      document.querySelectorAll('.op-btn').forEach(b => {
+        b.classList.remove('btn-emerald', 'btn-coral');
+        if (b.dataset.op === pickedOp) {
+          b.classList.add(pickedOp === trueOp ? 'btn-emerald' : 'btn-coral');
+        }
+      });
+
+      if (pickedOp === trueOp) {
+        state.compSolved = true;
+        if (!state.compAwarded) {
+          state.compAwarded = true;
+          rewardXP(10, '+10 XP เปรียบเทียบแม่นยำ!');
+        }
+        fb.className = 'feedback show ok';
+        if (diffIdx === -1) {
+          fb.innerHTML = `เยี่ยมมาก! สังเกตหลักค่าประจำหลักได้แม่นยำ ทั้งสองจำนวนมีค่าเท่ากัน ($${fmtLatexNum(state.compA)} = ${fmtLatexNum(state.compB)}$)`;
+        } else {
+          fb.innerHTML = `เยี่ยมมาก! สังเกตหลักค่าประจำหลักได้แม่นยำ หลักแรกที่ต่างกันจากซ้ายคือ <strong>${PLACE_NAMES[diffIdx]}</strong> (${dA[diffIdx]} กับ ${dB[diffIdx]}) ดังนั้น $${fmtLatexNum(state.compA)} ${trueOp} ${fmtLatexNum(state.compB)}$`;
+        }
+      } else {
+        breakStreak();
+        fb.className = 'feedback show try';
+        fb.textContent = 'ใกล้แล้ว ลองเช็กจำนวนหลักและเลขโดดในหลักทางซ้ายสุดอีกครั้ง';
+      }
+      renderCompare();
+      renderMath(fb);
+    }
+
+    function revealCompare() {
+      const trueOp = getCompareOp(state.compA, state.compB);
+      const dA = numberToDigits(state.compA);
+      const dB = numberToDigits(state.compB);
+      const diffIdx = findFirstDiffIdx(dA, dB);
+      state.compSolved = true;
+      document.querySelectorAll('.op-btn').forEach(b => {
+        b.classList.remove('btn-emerald', 'btn-coral');
+        if (b.dataset.op === trueOp) b.classList.add('btn-emerald');
+      });
+      const fb = document.getElementById('compFeedback');
+      fb.className = 'feedback show info';
+      if (diffIdx === -1) {
+        fb.innerHTML = `เฉลย: เลขโดดเท่ากันทุกหลัก จึงได้ว่า $${fmtLatexNum(state.compA)} = ${fmtLatexNum(state.compB)}$`;
+      } else {
+        fb.innerHTML = `เฉลย: เทียบจากซ้ายไปขวา หลักแรกที่ต่างกันคือ <strong>${PLACE_NAMES[diffIdx]}</strong> (${dA[diffIdx]} เทียบกับ ${dB[diffIdx]}) ดังนั้น $${fmtLatexNum(state.compA)} ${trueOp} ${fmtLatexNum(state.compB)}$`;
+      }
+      renderCompare();
+      renderMath(fb);
+    }
+
+    // ---------- Step 2B: Sorting ----------
+    function setSortMode(mode) {
+      state.sortMode = mode;
+      document.getElementById('btnAsc').classList.toggle('is-active', mode === 'asc');
+      document.getElementById('btnDesc').classList.toggle('is-active', mode === 'desc');
+      state.sortStatus = null;
+      document.getElementById('sortFeedback').className = 'feedback';
+      renderSort();
+    }
+
+    function randomizeSort() {
+      const base = randInt(1, 7) * 1000000;
+      const set = new Set();
+      while (set.size < 4) {
+        const variant = Math.random() < 0.35
+          ? base + randInt(100000, 950000)
+          : randInt(180000, 19500000);
+        set.add(variant);
+      }
+      state.sortNumbers = Array.from(set);
+      state.sortSelectedIdx = null;
+      state.sortStatus = null;
+      state.sortAwarded = false;
+      document.getElementById('sortFeedback').className = 'feedback';
+      renderSort();
+    }
+
+    function moveSort(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.sortNumbers.length) return;
+      [state.sortNumbers[idx], state.sortNumbers[target]] = [state.sortNumbers[target], state.sortNumbers[idx]];
+      state.sortSelectedIdx = null;
+      state.sortStatus = null;
+      renderSort();
+    }
+
+    function tapSortCard(idx) {
+      if (state.sortSelectedIdx === null) {
+        state.sortSelectedIdx = idx;
+      } else if (state.sortSelectedIdx === idx) {
+        state.sortSelectedIdx = null;
+      } else {
+        const a = state.sortSelectedIdx;
+        [state.sortNumbers[a], state.sortNumbers[idx]] = [state.sortNumbers[idx], state.sortNumbers[a]];
+        state.sortSelectedIdx = null;
+        state.sortStatus = null;
+      }
+      renderSort();
+    }
+
+    function getExpectedSort() {
+      return [...state.sortNumbers].sort((a, b) => state.sortMode === 'asc' ? a - b : b - a);
+    }
+
+    function renderSort() {
+      const expected = getExpectedSort();
+      document.getElementById('sortList').innerHTML = state.sortNumbers.map((val, i) => {
+        const isSel = i === state.sortSelectedIdx;
+        let statusCls = '';
+        if (state.sortStatus === 'checked') {
+          statusCls = val === expected[i] ? 'correct' : 'wrong';
+        }
+        return `
+          <div class="sort-card ${isSel ? 'selected-swap' : ''} ${statusCls}" onclick="tapSortCard(${i})">
+            <div class="sort-rank">ลำดับที่ ${i + 1}</div>
+            <div class="sort-val">${fmtNum(val)}</div>
+            <div class="sort-actions">
+              <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); moveSort(${i}, -1)" ${i === 0 ? 'disabled' : ''}>◀</button>
+              <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); moveSort(${i}, 1)" ${i === 3 ? 'disabled' : ''}>▶</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkSort() {
+      const expected = getExpectedSort();
+      const ok = state.sortNumbers.every((v, i) => v === expected[i]);
+      state.sortStatus = 'checked';
+      const fb = document.getElementById('sortFeedback');
+      if (ok) {
+        if (!state.sortAwarded) {
+          state.sortAwarded = true;
+          rewardXP(10, '+10 XP เรียงลำดับถูกต้อง!');
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = `สุดยอด! เรียงลำดับจาก${state.sortMode === 'asc' ? 'น้อยไปมาก' : 'มากไปน้อย'}ได้ถูกต้องครบทั้ง 4 จำนวน`;
+      } else {
+        breakStreak();
+        fb.className = 'feedback show try';
+        fb.textContent = 'ใกล้แล้ว! ลองดูการ์ดสีแดง แล้วเปรียบเทียบจำนวนหลักและหลักทางซ้ายสุดอีกครั้ง';
+      }
+      renderSort();
+    }
+
+    function revealSort() {
+      state.sortNumbers = getExpectedSort();
+      state.sortStatus = 'checked';
+      state.sortSelectedIdx = null;
+      const fb = document.getElementById('sortFeedback');
+      fb.className = 'feedback show info';
+      fb.textContent = `เฉลยลำดับจาก${state.sortMode === 'asc' ? 'น้อยไปมาก' : 'มากไปน้อย'}: ${state.sortNumbers.map(fmtNum).join('  →  ')}`;
+      renderSort();
+    }
+
+    // ---------- Step 3: 5-Question Quest ----------
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestSet() {
+      // Q1: Place value of a digit
+      const q1Num = randInt(12, 89) * 100000 + randInt(1, 9) * 10000 + randInt(1, 9) * 1000 + randInt(120, 980);
+      const q1Digits = numberToDigits(q1Num);
+      const candidateIdxs = [1, 2, 3, 4, 5].filter(i => q1Digits[i] > 0);
+      const targetIdx = candidateIdxs[randInt(0, candidateIdxs.length - 1)];
+      const d = q1Digits[targetIdx];
+      const correctVal = d * PLACE_VALUES[targetIdx];
+      const q1NumHtml = q1Digits
+        .map((dig, i) => ({ dig, i }))
+        .filter((x, idx) => idx >= 9 - String(q1Num).length)
+        .map((x, idx, arr) => {
+          const fromRight = arr.length - idx;
+          const comma = (fromRight % 3 === 0 && idx > 0) ? ',' : '';
+          const span = x.i === targetIdx ? `<span class="q-underline">${x.dig}</span>` : `${x.dig}`;
+          return comma + span;
+        }).join('');
+      const q1Opts = shuffle([
+        { label: fmtNum(correctVal), val: correctVal },
+        { label: fmtNum(correctVal * 10), val: correctVal * 10 },
+        { label: fmtNum(Math.max(10, Math.floor(correctVal / 10))), val: Math.floor(correctVal / 10) },
+        { label: fmtNum(d), val: d }
+      ]);
+
+      // Q2: Thai word reading <-> numerals
+      const q2Num = randInt(2, 9) * 1000000 + randInt(0, 9) * 100000 + randInt(1, 9) * 10000 + randInt(1, 9) * 100;
+      const q2Word = numberToThaiText(q2Num);
+      const q2Distractors = [
+        q2Num + 9000,
+        Math.max(100000, q2Num - 90000),
+        q2Num + 900000
+      ];
+      const q2Opts = shuffle([q2Num, ...q2Distractors].map(v => ({ label: fmtNum(v), val: v })));
+
+      // Q3: Comparing
+      const base3 = randInt(2, 8) * 1000000;
+      const a3 = base3 + randInt(10, 49) * 10000 + randInt(100, 900);
+      const b3 = base3 + randInt(50, 89) * 10000 + randInt(100, 900);
+      const swap3 = Math.random() < 0.5;
+      const left3 = swap3 ? b3 : a3;
+      const right3 = swap3 ? a3 : b3;
+      const trueOp3 = getCompareOp(left3, right3);
+      const q3Opts = [
+        { label: 'เครื่องหมาย < (น้อยกว่า)', val: '<' },
+        { label: 'เครื่องหมาย > (มากกว่า)', val: '>' },
+        { label: 'เครื่องหมาย = (เท่ากับ)', val: '=' },
+        { label: 'เปรียบเทียบไม่ได้เพราะหลักต่างกัน', val: 'x' }
+      ];
+
+      // Q4: Rounding ≈
+      const roundChoices = [10000, 100000, 1000000];
+      const rBase = roundChoices[randInt(0, roundChoices.length - 1)];
+      const q4Num = randInt(13, 86) * (rBase / 10) + randInt(1, rBase / 10 - 1);
+      const q4Ans = Math.round(q4Num / rBase) * rBase;
+      const q4Other = q4Ans === Math.floor(q4Num / rBase) * rBase ? q4Ans + rBase : Math.max(0, q4Ans - rBase);
+      const q4Opts = shuffle([
+        { label: fmtNum(q4Ans), val: q4Ans },
+        { label: fmtNum(q4Other), val: q4Other },
+        { label: fmtNum(q4Ans + rBase * 2), val: q4Ans + rBase * 2 },
+        { label: fmtNum(Math.floor(q4Num / (rBase / 10)) * (rBase / 10)), val: Math.floor(q4Num / (rBase / 10)) * (rBase / 10) }
+      ]);
+      // ensure unique labels
+      const seen4 = new Set();
+      const q4Unique = [];
+      for (const o of q4Opts) {
+        if (!seen4.has(o.val)) { seen4.add(o.val); q4Unique.push(o); }
+      }
+      while (q4Unique.length < 4) {
+        const extra = q4Ans + (q4Unique.length + 1) * rBase;
+        if (!seen4.has(extra)) { seen4.add(extra); q4Unique.push({ label: fmtNum(extra), val: extra }); }
+      }
+
+      // Q5: Word problem
+      const popA = randInt(25, 65) * 10000 + randInt(1, 9) * 1000;
+      const popB = randInt(12, 30) * 10000 + randInt(1, 9) * 1000;
+      const total5 = popA + popB;
+      const q5Opts = shuffle([
+        { label: `${fmtNum(total5)} บาท`, val: total5 },
+        { label: `${fmtNum(total5 + 100000)} บาท`, val: total5 + 100000 },
+        { label: `${fmtNum(total5 - 10000)} บาท`, val: total5 - 10000 },
+        { label: `${fmtNum(Math.abs(popA - popB))} บาท`, val: Math.abs(popA - popB) }
+      ]);
+
+      return [
+        {
+          type: 'ข้อ 1 · ค่าของเลขโดด',
+          prompt: `จากจำนวน <strong style="font-size:1.3rem;">${q1NumHtml}</strong> เลขโดดที่ขีดเส้นใต้มีค่าเท่าใด?`,
+          options: q1Opts,
+          answer: correctVal,
+          explain: `เลข <strong>${d}</strong> อยู่ใน <strong>${PLACE_NAMES[targetIdx]}</strong> มีค่าประจำหลัก $${fmtLatexNum(PLACE_VALUES[targetIdx])}$ ดังนั้นมีค่าเท่ากับ $${d} \\times ${fmtLatexNum(PLACE_VALUES[targetIdx])} = ${fmtLatexNum(correctVal)}$`
+        },
+        {
+          type: 'ข้อ 2 · อ่านและเขียนจำนวน > 100,000',
+          prompt: `คำอ่าน <strong>“${q2Word}”</strong> เขียนเป็นตัวเลขฮินดูอารบิกได้ตรงกับข้อใด?`,
+          options: q2Opts,
+          answer: q2Num,
+          explain: `แยกตามหมู่หลักจะได้จำนวน $${fmtLatexNum(q2Num)}$ ซึ่งอ่านว่า “${q2Word}”`
+        },
+        {
+          type: 'ข้อ 3 · การเปรียบเทียบจำนวน',
+          prompt: `ควรเติมเครื่องหมายใดลงในช่องว่าง: $${fmtLatexNum(left3)} \\; \\square \\; ${fmtLatexNum(right3)}$`,
+          options: q3Opts,
+          answer: trueOp3,
+          explain: `เปรียบเทียบจากหลักทางซ้ายสุดไปขวา หลักแรกที่ต่างกันชี้ชัดว่า $${fmtLatexNum(left3)} ${trueOp3} ${fmtLatexNum(right3)}$`
+        },
+        {
+          type: 'ข้อ 4 · ค่าประมาณใกล้เคียง ≈',
+          prompt: `ค่าประมาณใกล้เคียงจำนวน<strong>${ROUND_NAMES[rBase]}</strong> ของ $${fmtLatexNum(q4Num)}$ คือข้อใด?`,
+          options: shuffle(q4Unique),
+          answer: q4Ans,
+          explain: `พิจารณาเลขโดดในหลักทางขวาของหลัก${ROUND_NAMES[rBase].replace('เต็ม', '')} เทียบกับ 5 จะได้ $${fmtLatexNum(q4Num)} \\approx ${fmtLatexNum(q4Ans)}$`
+        },
+        {
+          type: 'ข้อ 5 · โจทย์ปัญหา',
+          prompt: `โรงเรียนมีงบประมาณปรับปรุงห้องสมุด <strong>${fmtNum(popA)}</strong> บาท และจัดซื้อคอมพิวเตอร์เพิ่มอีก <strong>${fmtNum(popB)}</strong> บาท รวมเป็นงบประมาณทั้งหมดเท่าใด?`,
+          options: q5Opts,
+          answer: total5,
+          explain: `นำงบประมาณทั้งสองรายการมารวมกัน: $${fmtLatexNum(popA)} + ${fmtLatexNum(popB)} = ${fmtLatexNum(total5)}$ บาท`
+        }
+      ];
+    }
+
+    function newQuestSet() {
+      state.questItems = buildQuestSet();
+      state.questIdx = 0;
+      state.questAnswers = {};
+      document.getElementById('questSummary').classList.remove('show');
+      renderQuest();
+    }
+
+    function selectQuest(i) {
+      state.questIdx = i;
+      renderQuest();
+    }
+
+    function answerQuest(pickedVal) {
+      const idx = state.questIdx;
+      if (state.questAnswers[idx] !== undefined) return;
+      const item = state.questItems[idx];
+      const isOk = pickedVal === item.answer;
+      state.questAnswers[idx] = { picked: pickedVal, ok: isOk };
+      if (isOk) rewardXP(10, '+10 XP ตอบถูก!');
+      else breakStreak();
+      renderQuest();
+    }
+
+    function renderQuest() {
+      const dots = document.getElementById('questDots');
+      dots.innerHTML = state.questItems.map((_, i) => {
+        const ans = state.questAnswers[i];
+        const cls = i === state.questIdx ? 'current' : (ans ? (ans.ok ? 'done-ok' : 'done-no') : '');
+        const mark = ans ? (ans.ok ? ' ✓' : ' ✗') : '';
+        return `<button type="button" class="q-dot ${cls}" onclick="selectQuest(${i})">ข้อ ${i + 1}${mark}</button>`;
+      }).join('');
+
+      const item = state.questItems[state.questIdx];
+      const ans = state.questAnswers[state.questIdx];
+      const keys = ['ก', 'ข', 'ค', 'ง'];
+
+      const stage = document.getElementById('questStage');
+      stage.innerHTML = `
+        <div class="q-prompt">
+          <div class="q-type-pill">${item.type}</div>
+          <div>${item.prompt}</div>
+        </div>
+        <div class="choices-grid">
+          ${item.options.map((opt, idx) => {
+            let cls = '';
+            if (ans) {
+              if (opt.val === item.answer) cls = 'correct';
+              else if (opt.val === ans.picked && !ans.ok) cls = 'incorrect';
+            }
+            const safeVal = typeof opt.val === 'string' ? `'${opt.val}'` : opt.val;
+            return `
+              <button type="button" class="choice-btn ${cls}" ${ans ? 'disabled' : ''} onclick="answerQuest(${safeVal})">
+                <span class="choice-key">${keys[idx]}</span>
+                <span>${opt.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${ans ? `
+          <div class="feedback show ${ans.ok ? 'ok' : 'try'}">
+            <strong>${ans.ok ? 'เยี่ยมมาก! ตอบถูกต้อง (+10 XP)' : 'ใกล้แล้ว ลองทบทวนวิธีคิดนี้นะ'}</strong><br />
+            ${item.explain}
+          </div>
+          ${state.questIdx < state.questItems.length - 1 ? `
+            <div style="margin-top:0.85rem;">
+              <button type="button" class="btn btn-primary" onclick="selectQuest(${state.questIdx + 1})">ข้อถัดไป →</button>
+            </div>
+          ` : ''}
+        ` : ''}
+      `;
+      renderMath(stage);
+
+      const answeredCount = Object.keys(state.questAnswers).length;
+      const summary = document.getElementById('questSummary');
+      if (answeredCount === state.questItems.length) {
+        const score = Object.values(state.questAnswers).filter(a => a.ok).length;
+        summary.classList.add('show');
+        document.getElementById('summaryTitle').textContent = `🏁 จบภารกิจ! ได้ ${score} / 5 คะแนน`;
+        document.getElementById('summarySub').textContent = `สะสมทั้งหมด ${state.xp} XP · ${score === 5 ? 'สุดยอดนักสำรวจระดับมาสเตอร์!' : 'ยอดเยี่ยมมาก ลองสุ่มชุดใหม่เพื่อทำคะแนนเต็มกันนะ'}`;
+      } else {
+        summary.classList.remove('show');
+      }
+    }
+
+    // ---------- Keyboard Shortcuts ----------
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space') {
+        if (state.step === 2) {
+          e.preventDefault();
+          revealCompare();
+          revealSort();
+        }
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (state.step === 1) randomizeLab();
+        else if (state.step === 2) { randomizeCompare(); randomizeSort(); }
+        else if (state.step === 3) newQuestSet();
+      }
+    });
+
+    // ---------- Init ----------
+    (function init() {
+      const savedTheme = safeGetStorage('kdm_p4_c1_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        state.theme = savedTheme;
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('btnTheme').textContent = state.theme === 'light' ? '🌙 โหมดมืด' : '☀️ โหมดสว่าง';
+      }
+      const savedXp = Number(safeGetStorage('kdm_p4_c1_xp'));
+      if (!Number.isNaN(savedXp) && savedXp > 0) {
+        state.xp = savedXp;
+      }
+      updateHud(false);
+      resizePenCanvas();
+      renderLab();
+      randomizeSort();
+      newQuestSet();
+    })();
+  </script>
+</body>
+</html>

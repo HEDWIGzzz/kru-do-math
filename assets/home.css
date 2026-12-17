@@ -499,3 +499,25 @@ footer button{min-height:40px}
   .playbar svg{display:none}
   .sunstar{font-size:18px}
 }
+
+/* One row per school level, with a shared All button. */
+#grades{display:grid;width:100%;grid-template-columns:1.18fr repeat(6,minmax(0,1fr));gap:7px}
+#grades .grade{padding-inline:2px;min-width:0}
+#grades [data-grade="0"]{grid-row:span 2;height:100%;flex-direction:column;gap:3px}
+#grades [data-grade^="p"][aria-pressed=false]:enabled{background:color-mix(in srgb,#14b8a6 7%,var(--paper));border-color:color-mix(in srgb,#14b8a6 30%,var(--paper))}
+@media(max-width:860px){
+ #grades .grade{flex-direction:column;gap:1px;height:56px;line-height:1.25}
+ #grades [data-grade="0"]{height:100%}
+ #grades{gap:4px}
+ #grades .soon{white-space:normal;line-height:1}
+}
+@media(max-width:380px){#grades{gap:3px}#grades [data-grade="0"]{font-size:12px}}
+.flash{--front:#2357c8;--back:#78a8ff;--a:#dceaff;display:grid;place-items:center;container-type:inline-size}
+.flash.mint{--front:#007565;--back:#53cfb1;--a:#d0f9ed}
+.flash.amber{--front:#a44309;--back:#ffac56;--a:#ffefd4}
+.flash.violet{--front:#6641ce;--back:#ac89ff;--a:#ebe3ff}
+.flash span{position:relative;display:grid;place-items:center;background:white;width:57%;height:26cqw;border-radius:4cqw;font:700 7.6cqw/1 'Noto Sans Thai',sans-serif;color:var(--front);white-space:nowrap;transform:rotate(-5deg);box-shadow:0 1.3cqw 0 #e7eaff,0 2cqw 4cqw #1433692e}
+.flash span:before{content:"";position:absolute;width:100%;height:100%;transform:rotate(14deg) translate(1cqw,-1cqw);background:var(--back);border-radius:inherit;z-index:-1}
+.flash span:after{content:"";position:absolute;inset:0;background:inherit;border-radius:inherit;z-index:-1}
+.flash span:before{box-shadow:0 .8cqw 0 var(--front)}
+.flash span:after{box-shadow:0 .8cqw 0 #dae4f4}

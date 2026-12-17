@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ป.1 บทที่ 2: การบวกผลบวกไม่เกิน 10 | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --primary: #2563EB;
+      --primary-soft: #DBEAFE;
+      --red: #EF4444;
+      --red-soft: #FEE2E2;
+      --blue: #2563EB;
+      --blue-soft: #DBEAFE;
+      --green: #10B981;
+      --green-soft: #D1FAE5;
+      --amber: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --font-base: 17px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-2: #334155;
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --border: #334155;
+      --primary: #3B82F6;
+      --primary-soft: rgba(59, 130, 246, 0.2);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.2);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.2);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.2);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.2);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-font="large"] {
+      --font-base: 21px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--font-base);
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .app-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-tool.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Step Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Controls & Stepper */
+    .control-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .dot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.red { background: var(--red); }
+    .dot.blue { background: var(--blue); }
+    .dot.green { background: var(--green); }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-step {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-step:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.04);
+    }
+
+    .btn-step:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .val-display {
+      flex: 1;
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .val-display.red { color: var(--red); }
+    .val-display.blue { color: var(--blue); }
+    .val-display.green { color: var(--green); }
+
+    .num-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .chip.active-red {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+    }
+
+    .chip.active-blue {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .chip:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Equation Banner */
+    .eq-banner {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .eq-katex {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .eq-thai {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Ten-Frame */
+    .ten-frame-wrap {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .ten-frame-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .tf-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .tf-cell.filled {
+      border-style: solid;
+    }
+
+    .counter {
+      width: 72%;
+      height: 72%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .counter.red { background: var(--red); }
+    .counter.blue { background: var(--blue); }
+    .counter.pop { transform: scale(1.18); }
+
+    /* Number Line */
+    .number-line-box {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .nl-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Step 2: Number Bond */
+    .bond-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .bond-svg-wrap {
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+    }
+
+    .bond-node {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 4px solid;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .bond-node.whole {
+      border-color: var(--green);
+      color: var(--green);
+      width: 92px;
+      height: 92px;
+    }
+
+    .bond-node.part-a {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .bond-node.part-b {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .bond-node-num {
+      font-size: 1.7rem;
+      line-height: 1.1;
+    }
+
+    .bond-node-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .bond-nodes-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 18px;
+      margin-top: -12px;
+    }
+
+    .bond-whole-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: -12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rule-callout {
+      background: var(--amber-soft);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .theme-pill {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .theme-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .story-visual {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 76px;
+    }
+
+    .story-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-size: 1.45rem;
+    }
+
+    .story-group.a { border-color: var(--red); }
+    .story-group.b { border-color: var(--blue); }
+
+    .story-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-prompt {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quiz-visual-aid {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+    }
+
+    .feedback-box.no {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    #penCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pen-bar.show {
+      display: flex;
+    }
+
+    .pen-color {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .pen-color.selected {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .ten-frame {
+        gap: 6px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/primary.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="คลังประถม">
+    <a class="back-library" href="index.html?grade=p1">‹ กลับคลังสื่อ</a>
+    <span>ป.1 · บท 2</span>
+    <a href="missions.html?activity=102">★ เก็บดาว</a>
+  </nav>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="brand-group">
+
+        <span class="brand-badge">KRU DO MATH</span>
+        <h1 class="app-title">ป.1 บทที่ 2: การบวกผลบวกไม่เกิน 10</h1>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn-tool" id="btnFont" title="ขยายขนาดตัวอักษร">A+</button>
+        <button type="button" class="btn-tool" id="btnTheme" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+        <button type="button" class="btn-tool" id="btnPen" title="เปิดปากกาเขียนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" class="btn-tool" id="btnFullscreen" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="step-nav" aria-label="ขั้นตอนการเรียนรู้">
+      <button type="button" class="step-tab active" data-step="1" id="tabStep1">
+        <span class="step-num">1</span>
+        <span>รวมกันเป็นเท่าไร</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" id="tabStep2">
+        <span class="step-num">2</span>
+        <span>ส่วนย่อย-ส่วนรวม &amp; สมบัติการบวก</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" id="tabStep3">
+        <span class="step-num">3</span>
+        <span>ทดสอบความเข้าใจ</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step-panel active" id="step1">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ขั้นที่ 1: รวมกันเป็นเท่าไร (<i>a</i> + <i>b</i> = <i>c</i>)</h2>
+            <p class="card-subtitle">ปรับจำนวนตัวนับสีแดงและสีน้ำเงิน แล้วสังเกตการเติมลงในตารางสิบ (Ten-Frame) และการกระโดดบนเส้นจำนวน</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="btnAnimate1">▶ รวมกัน!</button>
+            <button type="button" class="btn-secondary" id="btnRandom1">🎲 สุ่มโจทย์</button>
+            <button type="button" class="btn-secondary" id="btnReset1">↺ รีเซ็ต</button>
+          </div>
+        </div>
+
+        <div class="eq-banner">
+          <div class="eq-katex" id="s1EqKatex"></div>
+          <div class="eq-thai" id="s1EqThai">3 รวมกับ 4 เป็น 7</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="control-box">
+              <div class="control-label">
+                <span class="dot-badge"><span class="dot red"></span> ตัวตั้ง (<i>a</i>) สีแดง</span>
+                <span id="s1MaxAHint" class="card-subtitle">เลือกได้ 0–10</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="btn-step" id="btnAMinus" aria-label="ลดตัวตั้ง">−</button>
+                <div class="val-display red" id="valADisplay">3</div>
+                <button type="button" class="btn-step" id="btnAPlus" aria-label="เพิ่มตัวตั้ง">+</button>
+              </div>
+              <div class="num-chips" id="chipsA"></div>
+            </div>
+
+            <div class="control-box">
+              <div class="control-label">
+                <span class="dot-badge"><span class="dot blue"></span> ตัวบวก (<i>b</i>) สีน้ำเงิน</span>
+                <span id="s1MaxBHint" class="card-subtitle">เลือกได้ 0–7</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="btn-step" id="btnBMinus" aria-label="ลดตัวบวก">−</button>
+                <div class="val-display blue" id="valBDisplay">4</div>
+                <button type="button" class="btn-step" id="btnBPlus" aria-label="เพิ่มตัวบวก">+</button>
+              </div>
+              <div class="num-chips" id="chipsB"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ten-frame-wrap">
+              <div class="ten-frame-label">
+                <span>ตารางสิบ (Ten-Frame)</span>
+                <span id="tfCountLabel">รวมทั้งหมด 7 ช่อง</span>
+              </div>
+              <div class="ten-frame" id="tenFrame1"></div>
+            </div>
+
+            <div class="number-line-box">
+              <div class="ten-frame-label">
+                <span>เส้นจำนวน (Number Line) — นับต่อไปทีละ 1</span>
+                <span id="nlCountLabel">เริ่มที่ 3 กระโดดไป 4 ครั้ง ถึง 7</span>
+              </div>
+              <svg class="nl-svg" id="numberLineSvg" viewBox="0 0 560 125" aria-label="เส้นจำนวน 0 ถึง 10"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-panel" id="step2">
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ส่วนย่อย - ส่วนรวม (Number Bonds)</h2>
+              <p class="card-subtitle">ทดลองปรับส่วนย่อย สลับที่ หรือบวกด้วย 0</p>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-primary" id="btnSwap2">⇄ สลับที่ (<i>a</i> + <i>b</i> = <i>b</i> + <i>a</i>)</button>
+              <button type="button" class="btn-secondary" id="btnZero2">0️⃣ ลองบวกด้วย 0</button>
+            </div>
+          </div>
+
+          <div class="bond-stage">
+            <div class="bond-whole-row">
+              <div class="bond-node whole" id="bondWholeNode">
+                <span class="bond-node-num" id="bondWholeNum">7</span>
+                <span class="bond-node-sub">ส่วนรวม</span>
+              </div>
+            </div>
+            <div class="bond-svg-wrap">
+              <svg viewBox="0 0 360 95" width="100%" height="95" aria-hidden="true">
+                <line x1="180" y1="6" x2="72" y2="88" stroke="var(--red)" stroke-width="5" stroke-linecap="round"></line>
+                <line x1="180" y1="6" x2="288" y2="88" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"></line>
+              </svg>
+              <div class="bond-nodes-row">
+                <div class="bond-node part-a" id="bondPartANode">
+                  <span class="bond-node-num" id="bondPartANum">3</span>
+                  <span class="bond-node-sub">ส่วนย่อย</span>
+                </div>
+                <div class="bond-node part-b" id="bondPartBNode">
+                  <span class="bond-node-num" id="bondPartBNum">4</span>
+                  <span class="bond-node-sub">ส่วนย่อย</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-equal" style="margin-top: 12px;">
+            <div class="control-box" style="margin-bottom:0;">
+              <div class="control-label"><span class="dot-badge"><span class="dot red"></span> ส่วนย่อย 1</span></div>
+              <div class="stepper" style="margin-bottom:0;">
+                <button type="button" class="btn-step" id="btnBondAMinus">−</button>
+                <div class="val-display red" id="bondValA">3</div>
+                <button type="button" class="btn-step" id="btnBondAPlus">+</button>
+              </div>
+            </div>
+            <div class="control-box" style="margin-bottom:0;">
+              <div class="control-label"><span class="dot-badge"><span class="dot blue"></span> ส่วนย่อย 2</span></div>
+              <div class="stepper" style="margin-bottom:0;">
+                <button type="button" class="btn-step" id="btnBondBMinus">−</button>
+                <div class="val-display blue" id="bondValB">4</div>
+                <button type="button" class="btn-step" id="btnBondBPlus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-banner" style="margin-top: 14px; margin-bottom: 0;">
+            <div class="eq-katex" id="s2CommuteKatex" style="font-size:1.55rem;"></div>
+            <div class="eq-thai" id="s2CommuteThai">3 + 4 และ 4 + 3 มีผลบวกเท่ากันคือ 7</div>
+          </div>
+
+          <div class="rule-callout" id="s2RuleBox">
+            <strong>💡 สมบัติการสลับที่ของการบวก:</strong> เมื่อสลับที่ตัวตั้งและตัวบวก ผลบวกยังคงเท่าเดิมเสมอ!
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">สร้างโจทย์ปัญหาจากภาพ</h2>
+              <p class="card-subtitle">เลือกเรื่องราวที่ชอบเพื่อฝึกแต่งประโยคสัญลักษณ์</p>
+            </div>
+            <button type="button" class="btn-secondary" id="btnToggleStoryAns">👁️ ซ่อนคำตอบ</button>
+          </div>
+
+          <div class="theme-pills" id="storyThemes">
+            <button type="button" class="theme-pill active" data-theme-id="apple">🍎 แอปเปิล</button>
+            <button type="button" class="theme-pill" data-theme-id="chick">🐥 ลูกเจี๊ยบ</button>
+            <button type="button" class="theme-pill" data-theme-id="pencil">✏️ ดินสอ</button>
+            <button type="button" class="theme-pill" data-theme-id="balloon">🎈 ลูกโป่ง</button>
+          </div>
+
+          <div class="story-visual" id="storyVisual"></div>
+          <p class="story-text" id="storyText"></p>
+
+          <div class="eq-banner" style="margin-bottom: 0;">
+            <div class="card-subtitle" style="margin-bottom:4px;">ประโยคสัญลักษณ์</div>
+            <div class="eq-katex" id="s2StoryKatex" style="font-size:1.75rem;"></div>
+            <div class="eq-thai" id="s2StoryAnsText"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-panel" id="step3">
+      <div class="card" id="quizCard">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title">ขั้นที่ 3: ทดสอบความเข้าใจ (5 ข้อ)</h2>
+            <p class="card-subtitle" id="quizCounter">ข้อที่ 1 จาก 5</p>
+          </div>
+          <div class="brand-badge" id="quizScoreBadge" style="font-size:0.9rem; padding:6px 14px;">คะแนน: 0 / 5</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress" style="width: 20%;"></div>
+        </div>
+
+        <div id="quizBody">
+          <div class="quiz-prompt" id="quizPrompt"></div>
+          <div class="quiz-visual-aid" id="quizVisual"></div>
+          <div class="options-grid" id="quizOptions"></div>
+          <div class="feedback-box" id="quizFeedback">
+            <div id="quizFeedbackTitle" style="font-weight:700; margin-bottom:4px;"></div>
+            <div id="quizFeedbackDesc"></div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="btnNextQuestion" style="display:none;">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <div id="quizSummary" style="display:none; text-align:center; padding: 18px 8px;">
+          <div style="font-size: 3rem; margin-bottom: 8px;" id="summaryEmoji">🌟</div>
+          <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 6px;" id="summaryTitle">เก่งมาก!</h3>
+          <p style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 18px;" id="summaryText"></p>
+          <button type="button" class="btn-primary" id="btnRestartQuiz">↺ ทำแบบทดสอบอีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-nav">
+      <div class="shortcut-hint">
+        คีย์ลัด: <kbd>Space</kbd> ขั้นถัดไป &nbsp;|&nbsp; <kbd>R</kbd> รีเซ็ตขั้นปัจจุบัน
+      </div>
+      <div class="action-row" style="margin-top:0;">
+        <button type="button" class="btn-secondary" id="btnPrevStep">← ขั้นก่อนหน้า</button>
+        <button type="button" class="btn-primary" id="btnNextStep">ขั้นถัดไป →</button>
+      </div>
+    </div>
+  </main>
+
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-bar" id="penBar">
+    <button type="button" class="pen-color selected" data-color="#EF4444" style="background:#EF4444;" aria-label="สีแดง"></button>
+    <button type="button" class="pen-color" data-color="#2563EB" style="background:#2563EB;" aria-label="สีน้ำเงิน"></button>
+    <button type="button" class="pen-color" data-color="#10B981" style="background:#10B981;" aria-label="สีเขียว"></button>
+    <button type="button" class="pen-color" data-color="#0F172A" style="background:#0F172A;" aria-label="สีดำ"></button>
+    <button type="button" class="btn-tool" id="btnClearPen">🗑️ ล้างเส้น</button>
+    <button type="button" class="btn-tool" id="btnClosePen">✕ ปิด</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const state = {
+        step: 1,
+        a: 3,
+        b: 4,
+        storyTheme: 'apple',
+        showStoryAnswer: true,
+        penActive: false,
+        penColor: '#EF4444',
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false
+      };
+
+      const STORY_THEMES = {
+        apple: {
+          icon: '🍎',
+          noun: 'ผล',
+          makeText: (a, b) => `มีแอปเปิล ${a} ผล คุณแม่ให้เพิ่มอีก ${b} ผล รวมมีแอปเปิลทั้งหมดกี่ผล?`
+        },
+        chick: {
+          icon: '🐥',
+          noun: 'ตัว',
+          makeText: (a, b) => `ในเล้ามีลูกเจี๊ยบ ${a} ตัว เดินเข้ามาเพิ่มอีก ${b} ตัว รวมมีลูกเจี๊ยบกี่ตัว?`
+        },
+        pencil: {
+          icon: '✏️',
+          noun: 'แท่ง',
+          makeText: (a, b) => `มานะมีดินสอ ${a} แท่ง ซื้อมาเพิ่มอีก ${b} แท่ง รวมมีดินสอกี่แท่ง?`
+        },
+        balloon: {
+          icon: '🎈',
+          noun: 'ลูก',
+          makeText: (a, b) => `มีลูกโป่งสีแดง ${a} ลูก และลูกโป่งสีฟ้า ${b} ลูก รวมมีลูกโป่งกี่ลูก?`
+        }
+      };
+
+      const QUIZ_QUESTIONS = [
+        {
+          prompt: 'จากตารางสิบ 3 + 4 เท่ากับเท่าไร?',
+          a: 3,
+          b: 4,
+          visual: 'tenframe',
+          options: [6, 7, 8, 9],
+          answer: 7,
+          explain: 'มีสีแดง 3 ช่อง นับต่อสีน้ำเงินอีก 4 ช่อง (4, 5, 6, 7) รวมเป็น 7'
+        },
+        {
+          prompt: 'เริ่มที่ 5 แล้วกระโดดไปข้างหน้า 2 ครั้ง จะถึงเลขใด? (5 + 2 = ?)',
+          a: 5,
+          b: 2,
+          visual: 'numberline',
+          options: [6, 7, 8, 10],
+          answer: 7,
+          explain: 'เริ่มที่ 5 กระโดดครั้งที่ 1 ได้ 6 กระโดดครั้งที่ 2 ได้ 7 ดังนั้น 5 + 2 = 7'
+        },
+        {
+          prompt: '6 + 0 เท่ากับเท่าไร?',
+          a: 6,
+          b: 0,
+          visual: 'tenframe',
+          options: [0, 5, 6, 7],
+          answer: 6,
+          explain: 'จำนวนใดบวกกับ 0 จะได้ผลบวกเท่ากับจำนวนนั้นเสมอ ดังนั้น 6 + 0 = 6'
+        },
+        {
+          prompt: 'ส่วนย่อยคือ 2 กับ 7 ส่วนรวมคือจำนวนใด? (2 + 7 = ?)',
+          a: 2,
+          b: 7,
+          visual: 'bond',
+          options: [8, 9, 10, 5],
+          answer: 9,
+          explain: '2 รวมกับ 7 หรือนับต่อจาก 7 ไปอีก 2 (8, 9) จะได้ส่วนรวมเท่ากับ 9'
+        },
+        {
+          prompt: 'มีลูกโป่ง 3 ลูก ซื้อเพิ่ม 5 ลูก รวมมีกี่ลูก? (สังเกต: 3 + 5 = 5 + 3)',
+          a: 3,
+          b: 5,
+          visual: 'emoji',
+          options: [7, 8, 9, 10],
+          answer: 8,
+          explain: '3 + 5 เท่ากับ 5 + 3 ซึ่งเท่ากับ 8 ลูก'
+        }
+      ];
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function renderTex(el, tex) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          window.katex.render(tex, el, { throwOnError: false, displayMode: false });
+        } else {
+          el.textContent = tex;
+        }
+      }
+
+      function renderAllMathIn(el) {
+        if (window.renderMathInElement && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function savePref(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function loadPref(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setA(nextA) {
+        state.a = Math.max(0, Math.min(10, nextA));
+        if (state.a + state.b > 10) {
+          state.b = 10 - state.a;
+        }
+        renderAll();
+      }
+
+      function setB(nextB) {
+        const maxB = 10 - state.a;
+        state.b = Math.max(0, Math.min(maxB, nextB));
+        renderAll();
+      }
+
+      function switchStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll('.step-tab').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
+        });
+        document.querySelectorAll('.step-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'step' + stepNum);
+        });
+        $('btnPrevStep').disabled = stepNum === 1;
+        $('btnNextStep').textContent = stepNum === 3 ? 'กลับขั้นที่ 1 ↺' : 'ขั้นถัดไป →';
+        renderAll();
+      }
+
+      function renderStep1() {
+        const a = state.a;
+        const b = state.b;
+        const c = a + b;
+        const maxB = 10 - a;
+
+        $('valADisplay').textContent = a;
+        $('valBDisplay').textContent = b;
+        $('s1MaxBHint').textContent = `เลือกได้ 0–${maxB}`;
+        $('btnAMinus').disabled = a <= 0;
+        $('btnAPlus').disabled = a >= 10;
+        $('btnBMinus').disabled = b <= 0;
+        $('btnBPlus').disabled = b >= maxB;
+
+        renderTex($('s1EqKatex'), `${a} + ${b} = ${c}`);
+        $('s1EqThai').textContent = `${a} รวมกับ ${b} เป็น ${c}`;
+        $('tfCountLabel').textContent = `รวมทั้งหมด ${c} ช่อง (ว่าง ${10 - c} ช่อง)`;
+        $('nlCountLabel').textContent = b === 0
+          ? `เริ่มที่ ${a} ไม่ได้กระโดดเพิ่ม อยู่ที่ ${c}`
+          : `เริ่มที่ ${a} กระโดดไป ${b} ครั้ง ถึง ${c}`;
+
+        // Chips A
+        const chipsA = $('chipsA');
+        chipsA.innerHTML = '';
+        for (let i = 0; i <= 10; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (i === a ? ' active-red' : '');
+          btn.textContent = i;
+          btn.addEventListener('click', () => setA(i));
+          chipsA.appendChild(btn);
+        }
+
+        // Chips B
+        const chipsB = $('chipsB');
+        chipsB.innerHTML = '';
+        for (let i = 0; i <= 10; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (i === b ? ' active-blue' : '');
+          btn.textContent = i;
+          btn.disabled = i > maxB;
+          btn.addEventListener('click', () => setB(i));
+          chipsB.appendChild(btn);
+        }
+
+        // Ten-Frame
+        const tf = $('tenFrame1');
+        tf.innerHTML = '';
+        for (let i = 0; i < 10; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'tf-cell';
+          if (i < a) {
+            cell.classList.add('filled');
+            const dot = document.createElement('div');
+            dot.className = 'counter red';
+            dot.textContent = i + 1;
+            cell.appendChild(dot);
+          } else if (i < c) {
+            cell.classList.add('filled');
+            const dot = document.createElement('div');
+            dot.className = 'counter blue';
+            dot.textContent = i + 1;
+            cell.appendChild(dot);
+          }
+          tf.appendChild(cell);
+        }
+
+        // Number Line SVG
+        renderNumberLine($('numberLineSvg'), a, b);
+      }
+
+      function renderNumberLine(svg, a, b) {
+        const c = a + b;
+        const startX = 30;
+        const stepW = 50;
+        const baseY = 84;
+        let parts = [];
+
+        parts.push(`<line x1="${startX - 10}" y1="${baseY}" x2="${startX + 10 * stepW + 10}" y2="${baseY}" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round"/>`);
+
+        for (let i = 0; i <= 10; i++) {
+          const x = startX + i * stepW;
+          const isEnd = i === c;
+          const isStart = i === a;
+          parts.push(`<line x1="${x}" y1="${baseY - 7}" x2="${x}" y2="${baseY + 7}" stroke="var(--text-muted)" stroke-width="2.5"/>`);
+          if (isEnd) {
+            parts.push(`<circle cx="${x}" cy="${baseY + 23}" r="14" fill="var(--green)"/>`);
+            parts.push(`<text x="${x}" y="${baseY + 28}" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">${i}</text>`);
+          } else {
+            parts.push(`<text x="${x}" y="${baseY + 28}" text-anchor="middle" fill="${isStart ? 'var(--red)' : 'var(--text)'}" font-size="14" font-weight="700">${i}</text>`);
+          }
+        }
+
+        if (a > 0) {
+          const xA = startX + a * stepW;
+          const midX = (startX + xA) / 2;
+          parts.push(`<path d="M ${startX} ${baseY} Q ${midX} ${baseY - 48} ${xA} ${baseY}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-dasharray="6 4"/>`);
+          parts.push(`<text x="${midX}" y="${baseY - 30}" text-anchor="middle" fill="var(--red)" font-size="13" font-weight="700">+${a}</text>`);
+        }
+
+        for (let j = 0; j < b; j++) {
+          const x1 = startX + (a + j) * stepW;
+          const x2 = startX + (a + j + 1) * stepW;
+          const mx = (x1 + x2) / 2;
+          parts.push(`<path d="M ${x1} ${baseY} Q ${mx} ${baseY - 34} ${x2} ${baseY}" fill="none" stroke="var(--blue)" stroke-width="3"/>`);
+          parts.push(`<text x="${mx}" y="${baseY - 22}" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="700">+1</text>`);
+        }
+
+        const xEnd = startX + c * stepW;
+        parts.push(`<circle cx="${xEnd}" cy="${baseY}" r="7" fill="var(--green)" stroke="#FFFFFF" stroke-width="2"/>`);
+        svg.innerHTML = parts.join('');
+      }
+
+      function animateStep1() {
+        const counters = $('tenFrame1').querySelectorAll('.counter');
+        counters.forEach((el, idx) => {
+          setTimeout(() => {
+            el.classList.add('pop');
+            setTimeout(() => el.classList.remove('pop'), 280);
+          }, idx * 120);
+        });
+      }
+
+      function renderStep2() {
+        const a = state.a;
+        const b = state.b;
+        const c = a + b;
+        const maxB = 10 - a;
+
+        $('bondWholeNum').textContent = c;
+        $('bondPartANum').textContent = a;
+        $('bondPartBNum').textContent = b;
+        $('bondValA').textContent = a;
+        $('bondValB').textContent = b;
+
+        $('btnBondAMinus').disabled = a <= 0;
+        $('btnBondAPlus').disabled = a >= 10;
+        $('btnBondBMinus').disabled = b <= 0;
+        $('btnBondBPlus').disabled = b >= maxB;
+
+        renderTex($('s2CommuteKatex'), `${a} + ${b} = ${b} + ${a} = ${c}`);
+        $('s2CommuteThai').textContent = `${a} + ${b} และ ${b} + ${a} มีผลบวกเท่ากันคือ ${c}`;
+
+        if (a === 0 || b === 0) {
+          $('s2RuleBox').innerHTML = '<strong>💡 สมบัติการบวกด้วย 0:</strong> จำนวนใดบวกกับ 0 จะได้ผลบวกเท่ากับจำนวนนั้นเสมอ!';
+        } else {
+          $('s2RuleBox').innerHTML = '<strong>💡 สมบัติการสลับที่ของการบวก:</strong> เมื่อสลับที่ตัวตั้งและตัวบวก ผลบวกยังคงเท่าเดิมเสมอ!';
+        }
+
+        // Story Builder
+        const theme = STORY_THEMES[state.storyTheme] || STORY_THEMES.apple;
+        document.querySelectorAll('.theme-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.themeId === state.storyTheme);
+        });
+
+        const vis = $('storyVisual');
+        vis.innerHTML = '';
+        const groupA = document.createElement('div');
+        groupA.className = 'story-group a';
+        groupA.textContent = a > 0 ? theme.icon.repeat(a) : '∅ (0)';
+        const plusSign = document.createElement('span');
+        plusSign.style.fontWeight = '700';
+        plusSign.style.fontSize = '1.4rem';
+        plusSign.textContent = '+';
+        const groupB = document.createElement('div');
+        groupB.className = 'story-group b';
+        groupB.textContent = b > 0 ? theme.icon.repeat(b) : '∅ (0)';
+        vis.append(groupA, plusSign, groupB);
+
+        $('storyText').textContent = theme.makeText(a, b);
+        $('btnToggleStoryAns').textContent = state.showStoryAnswer ? '👁️ ซ่อนคำตอบ' : '👁️ แสดงคำตอบ';
+
+        if (state.showStoryAnswer) {
+          renderTex($('s2StoryKatex'), `${a} + ${b} = ${c}`);
+          $('s2StoryAnsText').textContent = `คำตอบ: ${c} ${theme.noun}`;
+        } else {
+          renderTex($('s2StoryKatex'), `${a} + ${b} = \\square`);
+          $('s2StoryAnsText').textContent = 'ให้นักเรียนลองหาคำตอบก่อนนะ!';
+        }
+      }
+
+      function renderQuiz() {
+        const total = QUIZ_QUESTIONS.length;
+        $('quizScoreBadge').textContent = `คะแนน: ${state.quizScore} / ${total}`;
+
+        if (state.quizIndex >= total) {
+          $('quizBody').style.display = 'none';
+          $('quizSummary').style.display = 'block';
+          $('quizProgress').style.width = '100%';
+          $('quizCounter').textContent = 'สรุปผลคะแนน';
+          const score = state.quizScore;
+          $('summaryEmoji').textContent = score >= 4 ? '🏆' : score >= 3 ? '🌟' : '💪';
+          $('summaryTitle').textContent = score >= 4 ? 'ยอดเยี่ยมมาก!' : score >= 3 ? 'เก่งมาก!' : 'พยายามได้ดี!';
+          $('summaryText').textContent = `คุณทำถูก ${score} จาก ${total} ข้อ — ลองทบทวนในขั้นที่ 1 และ 2 หรือทดสอบใหม่อีกครั้งได้เลย`;
+          return;
+        }
+
+        $('quizBody').style.display = 'block';
+        $('quizSummary').style.display = 'none';
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        $('quizCounter').textContent = `ข้อที่ ${state.quizIndex + 1} จาก ${total}`;
+        $('quizProgress').style.width = `${((state.quizIndex + 1) / total) * 100}%`;
+        $('quizPrompt').textContent = q.prompt;
+        $('btnNextQuestion').style.display = 'none';
+        $('quizFeedback').className = 'feedback-box';
+        state.quizAnswered = false;
+
+        // Visual Aid
+        const vis = $('quizVisual');
+        vis.innerHTML = '';
+        if (q.visual === 'tenframe') {
+          const tf = document.createElement('div');
+          tf.className = 'ten-frame';
+          tf.style.width = '100%';
+          tf.style.maxWidth = '340px';
+          for (let i = 0; i < 10; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'tf-cell';
+            if (i < q.a) {
+              cell.classList.add('filled');
+              cell.innerHTML = `<div class="counter red">${i + 1}</div>`;
+            } else if (i < q.a + q.b) {
+              cell.classList.add('filled');
+              cell.innerHTML = `<div class="counter blue">${i + 1}</div>`;
+            }
+            tf.appendChild(cell);
+          }
+          vis.appendChild(tf);
+        } else if (q.visual === 'numberline') {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 560 125');
+          svg.setAttribute('class', 'nl-svg');
+          svg.style.maxWidth = '500px';
+          vis.appendChild(svg);
+          renderNumberLine(svg, q.a, q.b);
+        } else if (q.visual === 'bond') {
+          vis.innerHTML = `<div style="font-size:1.25rem; font-weight:700;">ส่วนรวม: <span style="color:var(--green);">?</span> &nbsp;|&nbsp; ส่วนย่อย: <span style="color:var(--red);">${q.a}</span> กับ <span style="color:var(--blue);">${q.b}</span></div>`;
+        } else {
+          vis.innerHTML = `<div style="font-size:1.6rem;">${'🎈'.repeat(q.a)} <span style="font-weight:700;">+</span> ${'🎈'.repeat(q.b)}</div>`;
+        }
+
+        // Options
+        const opts = $('quizOptions');
+        opts.innerHTML = '';
+        q.options.forEach(val => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = val;
+          btn.addEventListener('click', () => handleQuizAnswer(btn, val, q));
+          opts.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(clickedBtn, val, q) {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const isCorrect = val === q.answer;
+        if (isCorrect) {
+          state.quizScore += 1;
+          clickedBtn.classList.add('correct');
+          $('quizFeedback').className = 'feedback-box show ok';
+          $('quizFeedbackTitle').textContent = '✓ ถูกต้อง! เก่งมาก';
+        } else {
+          clickedBtn.classList.add('wrong');
+          $('quizFeedback').className = 'feedback-box show no';
+          $('quizFeedbackTitle').textContent = `✕ ยังไม่ถูกนะ คำตอบที่ถูกคือ ${q.answer}`;
+          document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
+            if (Number(b.textContent) === q.answer) b.classList.add('correct');
+          });
+        }
+        document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
+          b.disabled = true;
+        });
+        $('quizFeedbackDesc').textContent = q.explain;
+        $('quizScoreBadge').textContent = `คะแนน: ${state.quizScore} / ${QUIZ_QUESTIONS.length}`;
+        $('btnNextQuestion').textContent = state.quizIndex === QUIZ_QUESTIONS.length - 1 ? 'ดูสรุปคะแนน →' : 'ข้อถัดไป →';
+        $('btnNextQuestion').style.display = 'inline-flex';
+      }
+
+      function renderAll() {
+        renderStep1();
+        renderStep2();
+      }
+
+      // Pen Annotation Overlay
+      function initPen() {
+        const canvas = $('penCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        function resizeCanvas() {
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 4;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function togglePen(force) {
+          state.penActive = typeof force === 'boolean' ? force : !state.penActive;
+          canvas.classList.toggle('drawing-active', state.penActive);
+          $('penBar').classList.toggle('show', state.penActive);
+          $('btnPen').classList.toggle('active', state.penActive);
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!state.penActive) return;
+          drawing = true;
+          ctx.strokeStyle = state.penColor;
+          ctx.beginPath();
+          ctx.moveTo(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!drawing || !state.penActive) return;
+          ctx.lineTo(e.clientX, e.clientY);
+          ctx.stroke();
+        });
+
+        window.addEventListener('pointerup', () => { drawing = false; });
+        window.addEventListener('pointercancel', () => { drawing = false; });
+
+        $('btnPen').addEventListener('click', () => togglePen());
+        $('btnClosePen').addEventListener('click', () => togglePen(false));
+        $('btnClearPen').addEventListener('click', () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+        document.querySelectorAll('.pen-color').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.penColor = btn.dataset.color;
+            document.querySelectorAll('.pen-color').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+        });
+      }
+
+      function wireEvents() {
+        // Toolbar
+        $('btnFont').addEventListener('click', () => {
+          const isLarge = document.documentElement.getAttribute('data-font') === 'large';
+          if (isLarge) {
+            document.documentElement.removeAttribute('data-font');
+            $('btnFont').classList.remove('active');
+            savePref('kdm_font', 'normal');
+          } else {
+            document.documentElement.setAttribute('data-font', 'large');
+            $('btnFont').classList.add('active');
+            savePref('kdm_font', 'large');
+          }
+        });
+
+        $('btnTheme').addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          $('btnTheme').textContent = next === 'dark' ? '☀️ สว่าง' : '🌙 มืด';
+          savePref('kdm_theme', next);
+        });
+
+        $('btnFullscreen').addEventListener('click', () => {
+          try {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen();
+            } else {
+              document.exitFullscreen();
+            }
+          } catch (e) {
+            showToast('เบราว์เซอร์ไม่รองรับโหมดเต็มจอในหน้าต่างนี้');
+          }
+        });
+
+        // Step tabs & footer nav
+        document.querySelectorAll('.step-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchStep(Number(btn.dataset.step)));
+        });
+        $('btnPrevStep').addEventListener('click', () => {
+          if (state.step > 1) switchStep(state.step - 1);
+        });
+        $('btnNextStep').addEventListener('click', () => {
+          switchStep(state.step < 3 ? state.step + 1 : 1);
+        });
+
+        // Step 1 controls
+        $('btnAMinus').addEventListener('click', () => setA(state.a - 1));
+        $('btnAPlus').addEventListener('click', () => setA(state.a + 1));
+        $('btnBMinus').addEventListener('click', () => setB(state.b - 1));
+        $('btnBPlus').addEventListener('click', () => setB(state.b + 1));
+        $('btnAnimate1').addEventListener('click', animateStep1);
+        $('btnRandom1').addEventListener('click', () => {
+          const a = Math.floor(Math.random() * 10);
+          const b = Math.floor(Math.random() * (11 - a));
+          state.a = a;
+          state.b = b;
+          renderAll();
+          animateStep1();
+        });
+        $('btnReset1').addEventListener('click', () => {
+          state.a = 3;
+          state.b = 4;
+          renderAll();
+        });
+
+        // Step 2 controls
+        $('btnBondAMinus').addEventListener('click', () => setA(state.a - 1));
+        $('btnBondAPlus').addEventListener('click', () => setA(state.a + 1));
+        $('btnBondBMinus').addEventListener('click', () => setB(state.b - 1));
+        $('btnBondBPlus').addEventListener('click', () => setB(state.b + 1));
+        $('btnSwap2').addEventListener('click', () => {
+          const tmp = state.a;
+          state.a = state.b;
+          state.b = tmp;
+          renderAll();
+          showToast(`สลับที่แล้ว: ${state.a} + ${state.b} = ${state.a + state.b}`);
+        });
+        $('btnZero2').addEventListener('click', () => {
+          if (state.a === 0 && state.b === 0) {
+            state.a = 6;
+          } else {
+            state.b = 0;
+          }
+          renderAll();
+          showToast('ลองบวกด้วย 0: ผลบวกเท่าเดิม!');
+        });
+        document.querySelectorAll('.theme-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.storyTheme = btn.dataset.themeId;
+            renderStep2();
+          });
+        });
+        $('btnToggleStoryAns').addEventListener('click', () => {
+          state.showStoryAnswer = !state.showStoryAnswer;
+          renderStep2();
+        });
+
+        // Step 3 controls
+        $('btnNextQuestion').addEventListener('click', () => {
+          state.quizIndex += 1;
+          renderQuiz();
+        });
+        $('btnRestartQuiz').addEventListener('click', () => {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          renderQuiz();
+        });
+
+        // Keyboard shortcuts: Space (next step) & R (reset current step)
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            switchStep(state.step < 3 ? state.step + 1 : 1);
+          } else if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            if (state.step === 1 || state.step === 2) {
+              state.a = 3;
+              state.b = 4;
+              renderAll();
+            } else {
+              state.quizIndex = 0;
+              state.quizScore = 0;
+              renderQuiz();
+            }
+            showToast('รีเซ็ตขั้นปัจจุบันแล้ว');
+          }
+        });
+      }
+
+      function init() {
+        const savedTheme = loadPref('kdm_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          $('btnTheme').textContent = '☀️ สว่าง';
+        }
+        const savedFont = loadPref('kdm_font');
+        if (savedFont === 'large') {
+          document.documentElement.setAttribute('data-font', 'large');
+          $('btnFont').classList.add('active');
+        }
+
+        wireEvents();
+        initPen();
+        renderAll();
+        renderQuiz();
+        renderAllMathIn(document.body);
+      }
+
+      window.addEventListener('load', () => {
+        renderAll();
+        renderAllMathIn(document.body);
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>

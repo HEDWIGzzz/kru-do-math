@@ -69,7 +69,7 @@ const SheetsUI = (() => {
         button('catalog-qr','QR สื่อและใบงาน','qr-code')+button('reload','โหลดล่าสุด','rotate-ccw')+'</div>'+
         '<p class="notice">บันทึกลงชีตแล้วนักเรียนจะเห็นเมื่อเปิดคลังใหม่ ระบบรวมรายการที่ชั้น เทอม วิชา และชื่อชุดตรงกัน</p>'+
         '<h3>ทั้งหมด '+rows.length+' รายการ</h3>'+
-        rows.map((r,i)=>'<div class="res cloud-row"><div><small>'+(r.pinned?'ปักหมุด · ':'')+(r.grade?'ม.'+r.grade+' · เทอม '+r.term:'รวมระดับ')+' · '+esc(r.subject)+' · '+esc(r.unit)+'</small><b>'+esc(r.title)+'</b></div>'+
+        rows.map((r,i)=>'<div class="res cloud-row"><div><small>'+(r.pinned?'ปักหมุด · ':'')+(r.grade?Catalog.gradeName(r.grade)+' · เทอม '+r.term:'รวมระดับ')+' · '+esc(r.subject)+' · '+esc(r.unit)+'</small><b>'+esc(r.title)+'</b></div>'+
           '<div><button data-change="'+i+'" class="btn">แก้ไข</button>'+
           '<button data-delete="'+i+'" class="btn remove">ลบ</button></div></div>').join('')+
         '<div class="tools">'+button('drafts','เปิดร่างและคลังไฟล์เดิม','folder-open')+'</div>');
@@ -87,7 +87,7 @@ const SheetsUI = (() => {
     function edit(row={}) {
       page(row.id?'แก้ไขรายการ':'เพิ่มรายการ',
         '<form id="editor">'+field('ชื่อสื่อหรือใบงาน','title',row.title)+
-        '<div class="fields">'+pick('ระดับชั้น','grade',{0:'รวมระดับ',1:'ม.1',2:'ม.2',3:'ม.3',4:'ม.4',5:'ม.5',6:'ม.6'},row.grade??4)+
+        '<div class="fields">'+pick('ระดับชั้น','grade',Catalog.gradeOptions,row.grade??4)+
         pick('ภาคเรียน','term',{0:'ทุกเทอม',1:'เทอม 1',2:'เทอม 2'},row.term??2)+
         pick('รายวิชา','subject',pairs(Cloud.subjects),row.subject)+
         pick('ประเภท','type',pairs(Catalog.types),row.type)+'</div>'+
@@ -101,7 +101,7 @@ const SheetsUI = (() => {
         e.preventDefault();
         const form=new FormData(e.currentTarget);
         const resource=Object.fromEntries([...form].map(([key,value])=>[key,value.trim()]));
-        Object.assign(resource,{grade:+resource.grade,term:+resource.term,pinned:form.has('pinned')});
+        Object.assign(resource,{grade:Catalog.parseGrade(resource.grade),term:+resource.term,pinned:form.has('pinned')});
         if (!Catalog.validUrl(resource.url)) {
           $('problem').textContent='ตรวจลิงก์ HTTPS หรือเส้นทางไฟล์ในคลัง';
           e.currentTarget.elements.url.focus();

@@ -29,7 +29,7 @@ const LibraryUI = (() => {
     const {grade,tab,term,course,order}=state;
     const values={grade,tab:tab===3?0:tab,term,course,order};
     const filters=new URLSearchParams(Object.entries(values).filter(([,v])=>v)).toString();
-    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"]')) {
+    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"],a[href^="p"][href$=".html"]')) {
       const path=link.getAttribute('href').split('#')[0];
       link.setAttribute('href',path+(filters?'#library?'+filters:''));
     }
@@ -126,7 +126,7 @@ const LibraryUI = (() => {
   document.addEventListener('auxclick',trackLink);
   function shareCatalog() {
     const items=(catalog||[]).flatMap(s=>s.resources.map(r=>({
-      title:r.name,group:(s.grade?'ม.'+s.grade+' · เทอม '+s.term:'รวมระดับ')+' · '+(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+s.name,
+      title:r.name,group:(s.grade?Catalog.gradeName(s.grade)+' · เทอม '+s.term:'รวมระดับ')+' · '+(Catalog.chapterLabel(s)?Catalog.chapterLabel(s)+' · ':'')+s.name,
       note:r.url.endsWith('?mode=student')?'ฝึกในเครื่อง · หากต้องการเก็บคะแนน ให้ใช้เมนูแจกใบงาน':Catalog.path(s),
       url:Catalog.shareURL(location.href,s,r)
     })));
@@ -163,7 +163,7 @@ const LibraryUI = (() => {
   q.value=history.state?.query||'';
 function param(k,max=2){const n=Number(params.get(k));return Number.isInteger(n)&&n>=0&&n<=max?n:0}
 // UI state is independent of the catalog, teacher drafts and progress records.
-const state={grade:param('grade',6),tab:history.state?.only?3:param('tab'),course:param('course'),term:param('term'),order:param('order',3),query:q.value.trim(),view:read('view','grid')==='list'?'list':'grid',limit:12};
+const state={grade:Catalog.parseGrade(params.get('grade')),tab:history.state?.only?3:param('tab'),course:param('course'),term:param('term'),order:param('order',3),query:q.value.trim(),view:read('view','grid')==='list'?'list':'grid',limit:12};
 let hits=[];
 function results(candidate=state){
  const cfg={...candidate,tab:candidate.tab===3?0:candidate.tab,bookmarks:candidate.tab===3?saved:null};
@@ -186,7 +186,7 @@ function remember(){
 }
 const nameOf=({s,r})=>(r||s).name;
 const urlOf=({s,r})=>Catalog.shareURL(location.href,s,r||(s.resources.length===1?s.resources[0]:null));
-const level=s=>s.grade?'ม.'+s.grade:'รวมชั้น';
+const level=s=>s.grade?Catalog.gradeName(s.grade):'รวมชั้น';
 const iconButton=(glyph,label,action,more='')=>'<button class="icon '+more+'" '+action+' title="'+esc(label)+'" aria-label="'+esc(label)+'">'+icon(glyph)+'</button>';
 
 function destination(r,txt,cls=''){
@@ -195,6 +195,11 @@ function destination(r,txt,cls=''){
 const gradeLabel=s=>'<span class="mark">'+level(s)+'</span>';
 // Use the 3D gallery where available and keep editable SVG covers for other units.
 function picture(s,r){
+ const chapter=Catalog.primary[s.id];
+ if(chapter&&chapter[6]===s.cover&&(!r||r.url===chapter[5])){
+   const tint=['blue','mint','violet','amber'][(chapter[3]-1)%4];
+   return '<div aria-hidden="true" class="art cover flash '+tint+'"><span>'+esc(chapter[8])+'</span></div>';
+ }
  const image=Gallery.lookup(s,r);
  if(image)return '<div class="art cover '+image[1]+'"><img loading="lazy" decoding="async" width="608" height="352" src="assets/art/'+image[0]+'.webp" alt=""></div>';
     const [bg,ink,shape] = drawings[r?.cover || s.cover];
@@ -242,7 +247,7 @@ function renderCards(){
 }
 function render(){
  if(!catalog)return;
- const gradeParam=state.grade>=2?'grade='+state.grade:'';
+ const gradeParam=state.grade?'grade='+state.grade:'';
  const returnParams=new URLSearchParams();
  for(const k of ['grade','tab','term','course','order']){
    if(state[k]&&!(k==='tab'&&state.tab===3))returnParams.set(k,state[k]);
@@ -256,11 +261,13 @@ function render(){
  const counts=Catalog.gradeCounts(catalog);
  const tabCounts=Array(7).fill(0);
  const unit=state.tab===1||state.tab===2?' รายการ':' ชุด';
- for(const {s} of results({...state,grade:0})){tabCounts[0]++;if(s.grade)tabCounts[s.grade]++}
+ for(const {s} of results({...state,grade:0})){tabCounts[0]++;if(s.grade)tabCounts[s.grade]=(tabCounts[s.grade]||0)+1}
  const gradeBar=$('grades');
- gradeBar.innerHTML=counts.map((n,i)=>{
-   const unavailable=n===0,noMatch=i>0&&tabCounts[i]===0;
-   const label=i?'ม.'+i:'ทั้งหมด';
+ for(const g of Catalog.grades)tabCounts[g]??=0;
+ gradeBar.innerHTML=Catalog.grades.map(i=>{
+   const n=counts[i]||0;
+   const unavailable=n===0,noMatch=i!==0&&!tabCounts[i];
+   const label=i?Catalog.gradeName(i):'ทั้งหมด';
    return '<button class="grade" data-grade="'+i+'" aria-pressed="'+(state.grade===i)+'" '+((unavailable||noMatch&&i!==state.grade)?'disabled':'')+' aria-label="'+label+(unavailable?' เร็ว ๆ นี้':' '+tabCounts[i]+unit)+'">'+label+(unavailable?'<span class="soon">เร็ว ๆ นี้</span>':'<span class="count">'+tabCounts[i]+'</span>')+'</button>';
  }).join('');
  $('heading').textContent=titles[state.tab];
@@ -316,7 +323,7 @@ document.addEventListener('click',e=>{
  }
  if(el.closest('#pop,#manual,#clear-dialog,#draft-check,#qr-display'))return;
  if(d.tab!==undefined){update({tab:+d.tab===3&&state.tab===3?0:+d.tab,term:0,grade:0,course:0,query:''});jump();return}
- if(d.grade!==undefined){update({grade:+d.grade});$('grades').querySelector('[data-grade="'+d.grade+'"]').focus({preventScroll:true});return}
+ if(d.grade!==undefined){update({grade:Catalog.parseGrade(d.grade)});$('grades').querySelector('[data-grade="'+d.grade+'"]').focus({preventScroll:true});return}
  if(d.layout){state.view=d.layout;save('view',d.layout==='list'?'list':'tiles');render();return}
  if(d.reset!==undefined){reset(state.tab===3&&!saved.size);return}
  if(d.remove){update({[d.remove]:d.remove==='query'?'':0});return}
