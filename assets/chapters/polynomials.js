@@ -810,6 +810,10 @@
   // MODE 2: CLASSROOM QUIZ
   // ==========================================================
   var quizBank = lessonExamples.quizBank();
+  if (window.KruBoard) {
+    const balanced = window.KruBoard.distribute(quizBank, 'correct');
+    quizBank.splice(0, balanced.length, ...balanced);
+  }
 
   var quizState = {
     cat: 'all',

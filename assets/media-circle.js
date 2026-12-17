@@ -249,7 +249,7 @@
       dynamicGroup.add(mesh);
 
       if (dragKey) {
-        const hitMesh = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+        const hitMesh = new THREE.Mesh(new THREE.SphereGeometry(matchMedia("(pointer: coarse)").matches ? 1.12 : 0.88, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
         hitMesh.position.copy(pos); hitMesh.userData.dragKey = dragKey;
         dynamicGroup.add(hitMesh); dragTargets.push(hitMesh);
 
