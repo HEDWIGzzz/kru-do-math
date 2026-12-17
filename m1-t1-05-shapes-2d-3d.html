@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ม.1 เล่ม 1 บทที่ 5: รูปเรขาคณิต 2 มิติและ 3 มิติ | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #F6F5FF;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F0FF;
+      --surface-soft: #EEF2FF;
+      --border: #E5E7FF;
+      --border-strong: #C7D2FE;
+      --text: #1E1B4B;
+      --text-muted: #5B5E82;
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --primary-soft: rgba(99, 102, 241, 0.13);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --pink: #EC4899;
+      --pink-soft: rgba(236, 72, 153, 0.13);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #F43F5E;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --canvas-bg: #EEF0FF;
+      --shadow-card: 0 5px 0 rgba(99, 102, 241, 0.14);
+      --shadow-soft: 0 10px 26px rgba(99, 102, 241, 0.10);
+      --shadow-btn: 0 3px 0 rgba(99, 102, 241, 0.22);
+      --radius-card: 1.35rem;
+      --radius-pill: 999px;
+      --font-scale: 1;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111326;
+      --surface: #1B1E38;
+      --surface-alt: #25294A;
+      --surface-soft: #22264A;
+      --border: #303666;
+      --border-strong: #454D8A;
+      --text: #F4F5FF;
+      --text-muted: #A6ACD6;
+      --primary: #818CF8;
+      --primary-hover: #6366F1;
+      --primary-soft: rgba(129, 140, 248, 0.22);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.18);
+      --pink: #F472B6;
+      --pink-soft: rgba(244, 114, 182, 0.20);
+      --accent: #FBBF24;
+      --accent-soft: rgba(251, 191, 36, 0.18);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.20);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.20);
+      --canvas-bg: #151833;
+      --shadow-card: 0 5px 0 rgba(5, 6, 18, 0.55);
+      --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.35);
+      --shadow-btn: 0 3px 0 rgba(5, 6, 18, 0.55);
+    }
+
+    html.large-text {
+      --font-scale: 1.18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 34%),
+        radial-gradient(circle at 92% 14%, rgba(236, 72, 153, 0.11) 0%, transparent 30%),
+        radial-gradient(circle at 82% 88%, rgba(20, 184, 166, 0.11) 0%, transparent 34%),
+        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 32%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 36%),
+        radial-gradient(circle at 92% 14%, rgba(236, 72, 153, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 82% 88%, rgba(20, 184, 166, 0.12) 0%, transparent 36%);
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.08);
+      flex-wrap: wrap;
+    }
+
+    html[data-theme="dark"] .toolbar {
+      background: rgba(27, 30, 56, 0.92);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88em;
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-back:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--accent));
+      display: inline-block;
+    }
+
+    .page-title {
+      font-size: 1.02em;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+      transition: transform 0.18s var(--spring), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-hover);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.35);
+    }
+
+    /* Step Navigation & Gamification HUD */
+    .step-bar {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    html[data-theme="dark"] .step-bar {
+      background: rgba(27, 30, 56, 0.72);
+    }
+
+    .step-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .step-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.08);
+      transition: transform 0.2s var(--spring), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .step-tab:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .step-tab .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82em;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .step-tab.active {
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      border-color: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.35);
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+    }
+
+    .hud-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Compact Gamification HUD */
+    .game-hud {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82em;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 2px 0 rgba(99, 102, 241, 0.10);
+      white-space: nowrap;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .stat-pill.xp {
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #B45309;
+    }
+
+    html[data-theme="dark"] .stat-pill.xp {
+      color: #FCD34D;
+    }
+
+    .stat-pill.streak {
+      background: var(--pink-soft);
+      border-color: rgba(236, 72, 153, 0.40);
+      color: #BE185D;
+    }
+
+    html[data-theme="dark"] .stat-pill.streak {
+      color: #F9A8D4;
+    }
+
+    .stat-pill.rank {
+      background: var(--teal-soft);
+      border-color: rgba(20, 184, 166, 0.42);
+      color: #0F766E;
+      gap: 7px;
+    }
+
+    html[data-theme="dark"] .stat-pill.rank {
+      color: #5EEAD4;
+    }
+
+    .rank-meter {
+      width: 42px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(20, 184, 166, 0.22);
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .rank-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--teal), var(--primary));
+      transition: width 0.35s var(--spring);
+    }
+
+    .stat-pill.pop {
+      animation: pillPop 0.38s var(--spring);
+    }
+
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .kbd-hint {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 1080px) {
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    kbd {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Main Workspace */
+    .main-container {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: panelFadeIn 0.28s ease;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(330px, 0.98fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 13px 18px;
+      border-bottom: 2px solid var(--border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    /* Mascot Study Buddy Speech Bubble */
+    .mascot-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 1.25rem;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .mascot-avatar {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6366F1, #14B8A6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.25);
+      border: 2px solid #FFFFFF;
+      animation: mascotFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .mascot-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mascot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 4px;
+    }
+
+    .mascot-text {
+      font-size: 0.91em;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .sticker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74em;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      color: #BE185D;
+      border: 1.5px solid rgba(236, 72, 153, 0.3);
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .sticker-tag {
+      color: #F9A8D4;
+    }
+
+    /* 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.65) 0%, var(--canvas-bg) 75%);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .viewport-wrap {
+      background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, 0.16) 0%, var(--canvas-bg) 75%);
+    }
+
+    @media (max-width: 640px) {
+      .viewport-wrap {
+        height: 360px;
+      }
+    }
+
+    .viewport-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    .viewport-wrap canvas:active {
+      cursor: grabbing;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E1B4B;
+      border: 2px solid rgba(99, 102, 241, 0.22);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      font-size: 0.84em;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(99, 102, 241, 0.12);
+    }
+
+    html[data-theme="dark"] .hud-pill {
+      background: rgba(27, 30, 56, 0.90);
+      color: #F4F5FF;
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-actions {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.16);
+      transition: transform 0.18s var(--spring), background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    html[data-theme="dark"] .mini-btn {
+      background: rgba(27, 30, 56, 0.94);
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .mini-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .mini-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-hover);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.32);
+    }
+
+    /* Controls & Sliders */
+    .control-group {
+      margin-bottom: 15px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9em;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .val-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid rgba(99, 102, 241, 0.25);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .val-badge.teal {
+      background: var(--teal-soft);
+      color: #0F766E;
+      border-color: rgba(20, 184, 166, 0.32);
+    }
+
+    html[data-theme="dark"] .val-badge.teal {
+      color: #5EEAD4;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.10);
+      transition: transform 0.18s var(--spring), background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary-hover);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.30);
+    }
+
+    .chip-btn.pink-active.active {
+      background: var(--pink);
+      border-color: #DB2777;
+      box-shadow: 0 3px 0 rgba(219, 39, 119, 0.30);
+    }
+
+    .chip-btn.teal-active.active {
+      background: var(--teal);
+      border-color: #0D9488;
+      box-shadow: 0 3px 0 rgba(13, 148, 136, 0.30);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    /* 2D Cross-Section Preview */
+    .section-preview-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-svg-wrap {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.10);
+    }
+
+    .section-info h4 {
+      font-size: 0.8em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .section-shape-name {
+      font-size: 1.14em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.84em;
+      color: var(--text-muted);
+    }
+
+    .callout-tip {
+      background: var(--accent-soft);
+      border: 2px solid rgba(245, 158, 11, 0.35);
+      border-left: 5px solid var(--accent);
+      border-radius: 1rem;
+      padding: 10px 13px;
+      font-size: 0.86em;
+      margin-top: 12px;
+    }
+
+    /* Step 2: Orthographic Grids & Matrix */
+    .ortho-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .ortho-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ortho-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .ortho-title {
+      font-size: 0.82em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .ortho-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 126px;
+      margin: 0 auto;
+    }
+
+    .ortho-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85em;
+      color: var(--text-muted);
+      transition: transform 0.18s var(--spring), background 0.15s ease;
+    }
+
+    .ortho-cell.filled {
+      background: linear-gradient(135deg, var(--primary), #818CF8);
+      border-color: var(--primary-hover);
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 rgba(79, 70, 229, 0.25);
+    }
+
+    .ortho-card.side-card .ortho-cell.filled {
+      background: linear-gradient(135deg, var(--teal), #2DD4BF);
+      border-color: #0D9488;
+      box-shadow: 0 2px 0 rgba(13, 148, 136, 0.25);
+    }
+
+    .ortho-card.top-card .ortho-cell.filled {
+      background: linear-gradient(135deg, var(--pink), #F472B6);
+      border-color: #DB2777;
+      box-shadow: 0 2px 0 rgba(219, 39, 119, 0.25);
+    }
+
+    .builder-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 244px;
+      margin: 8px auto 0;
+    }
+
+    .builder-cell {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.10);
+      transition: transform 0.18s var(--spring), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .builder-cell:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .builder-cell:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .builder-cell.has-cubes {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .builder-cell small {
+      font-size: 0.62em;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Step 3: Quiz */
+    .quiz-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.92em;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .p-dot {
+      width: 30px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--border);
+      transition: all 0.25s var(--spring);
+    }
+
+    .p-dot.current {
+      background: var(--primary);
+      transform: scaleY(1.15);
+    }
+
+    .p-dot.correct {
+      background: var(--success);
+    }
+
+    .p-dot.wrong {
+      background: var(--danger);
+    }
+
+    .quiz-diagram {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 16px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      padding: 12px 16px;
+      border-radius: 1.1rem;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95em;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.10);
+      transition: transform 0.18s var(--spring), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--text);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 1.1rem;
+      font-size: 0.93em;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: panelFadeIn 0.25s var(--spring);
+    }
+
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border: 2px solid var(--success);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-soft);
+      border: 2px solid var(--danger);
+    }
+
+    .quiz-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--primary-hover);
+      background: linear-gradient(135deg, var(--primary), #818CF8);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(79, 70, 229, 0.34);
+      transition: transform 0.18s var(--spring), background 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Quiz Summary Banner */
+    .quiz-summary {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 1.15rem;
+      background: linear-gradient(135deg, var(--primary-soft), var(--pink-soft));
+      border: 2px solid var(--border-strong);
+      display: none;
+      text-align: center;
+    }
+
+    .quiz-summary.show {
+      display: block;
+      animation: panelFadeIn 0.3s var(--spring);
+    }
+
+    /* Mini Toast & Confetti Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+      max-width: min(320px, calc(100vw - 32px));
+    }
+
+    .toast-item {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-pill);
+      padding: 8px 15px;
+      font-size: 0.86em;
+      font-weight: 700;
+      box-shadow: 0 5px 0 rgba(99, 102, 241, 0.18), 0 12px 24px rgba(30, 27, 75, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      animation: toastIn 0.32s var(--spring), toastOut 0.25s ease 2.25s forwards;
+    }
+
+    .toast-item.levelup {
+      background: linear-gradient(135deg, #FEF3C7, #FCE7F3);
+      border-color: var(--accent);
+      color: #78350F;
+    }
+
+    .toast-item.combo {
+      border-color: var(--pink);
+    }
+
+    .toast-item.explore {
+      border-color: var(--teal);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(24px) scale(0.9); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(0.94); }
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-toolbar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 rgba(99, 102, 241, 0.18), 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .pen-toolbar.show {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s var(--spring);
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.18);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/primary.css">
+  <link rel="stylesheet" href="assets/m1.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="เมนูบทเรียน">
+    <a class="back-library" href="index.html?grade=1&amp;term=1">‹ กลับคลังสื่อ</a>
+    <span>ม.1 · เทอม 1 · บท 5</span>
+    <a href="missions.html?activity=705">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-left">
+
+      <div class="brand-title">
+        <span class="brand-badge"><span class="brand-dot"></span> KRU DO MATH · Playful 3D Edition</span>
+        <h1 class="page-title">ม.1 เล่ม 1 บทที่ 5: รูปเรขาคณิต 2 มิติและ 3 มิติ</h1>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button id="btnFontScale" class="tool-btn" type="button" title="ขยายตัวอักษรสำหรับหน้าห้อง">A+</button>
+      <button id="btnTheme" class="tool-btn" type="button" title="สลับโหมดสว่าง/มืด">🌙 มืด</button>
+      <button id="btnPen" class="tool-btn" type="button" title="ปากกาเขียนทับหน้าจอ">✏️ ปากกา</button>
+      <button id="btnFullscreen" class="tool-btn" type="button" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+    </div>
+  </header>
+
+  <!-- 3-Step Teaching Flow + Gamification HUD -->
+  <nav class="step-bar" aria-label="ขั้นตอนการเรียนรู้">
+    <div class="step-tabs">
+      <button class="step-tab active" type="button" data-step="1">
+        <span class="step-num">1</span>
+        🔪 หน้าตัด 3 มิติ
+      </button>
+      <button class="step-tab" type="button" data-step="2">
+        <span class="step-num">2</span>
+        🧊 มุมมอง หน้า·ข้าง·บน
+      </button>
+      <button class="step-tab" type="button" data-step="3">
+        <span class="step-num">3</span>
+        🏆 ทดสอบเก็บ XP
+      </button>
+    </div>
+
+    <div class="hud-right-group">
+      <div class="game-hud" aria-label="คะแนนสะสมและระดับ">
+        <span class="stat-pill xp" id="hudXpPill">⚡ <span id="hudXpVal">0</span> XP</span>
+        <span class="stat-pill streak" id="hudStreakPill">🔥 <span id="hudStreakVal">0</span></span>
+        <span class="stat-pill rank" id="hudRankPill">
+          <span id="hudRankText">Lv.1 นักส่องมุม</span>
+          <span class="rank-meter" aria-hidden="true"><span class="rank-meter-fill" id="hudRankFill"></span></span>
+        </span>
+      </div>
+      <div class="kbd-hint">
+        <kbd>Space</kbd> ขั้นถัดไป · <kbd>R</kbd> รีเซ็ตมุม
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- Mascot Study Buddy Speech Bubble -->
+    <aside class="mascot-bubble" aria-live="polite">
+      <div class="mascot-avatar" id="mascotAvatar" aria-hidden="true">🧊</div>
+      <div class="mascot-content">
+        <div class="mascot-name">🧊 น้องคิวบ์นักส่องมิติ <span id="mascotMood" class="sticker-tag">✨ พร้อมลุย!</span></div>
+        <div class="mascot-text" id="mascotTipText">
+          ลองหมุนรูปทรง 3D แล้วเลื่อนระนาบตัดเหมือนหั่นเค้กในเกมดูสิ! ยิ่งเจอหน้าตัดใหม่ๆ ยิ่งได้ XP เพิ่มนะ 🚀
+        </div>
+      </div>
+    </aside>
+
+    <!-- STEP 1: 3D Cross-Section Lab -->
+    <section id="step1" class="step-panel active">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔬 ห้องทดลองระนาบตัด 3 มิติ (Cross-Section Lab)</div>
+            <span class="val-badge" id="step1SolidBadge">ปริซึมสี่เหลี่ยม</span>
+          </div>
+          <div class="viewport-wrap" id="viewport1">
+            <div class="hud-overlay">
+              <div class="hud-pill" id="hudMath1">
+                ระนาบตัด: $\theta = 0^\circ,\; d = 0.00$
+              </div>
+              <div class="hud-pill" id="hudHint1">👆 ลากเพื่อหมุน · เลื่อนซูม</div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-actions">
+                <button class="mini-btn" type="button" id="btnPresetFlat">ขนานฐาน ($0^\circ$)</button>
+                <button class="mini-btn" type="button" id="btnPresetTilt">แนวเฉียง ($45^\circ$)</button>
+                <button class="mini-btn" type="button" id="btnPresetVert">ตั้งฉาก ($90^\circ$)</button>
+              </div>
+              <div class="hud-actions">
+                <button class="mini-btn" type="button" id="btnResetCam1">รีเซ็ตกล้อง (R)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎛️ เลือกรูปทรงและปรับระนาบตัด</div>
+            <span class="sticker-tag">🎯 เก็บหน้าตัดใหม่ +10 XP</span>
+          </div>
+          <div class="card-body">
+            <div class="control-group">
+              <div class="control-label"><span>รูปเรขาคณิต 3 มิติ</span></div>
+              <div class="chip-row" id="solidSelector">
+                <button class="chip-btn active" type="button" data-solid="prism">📦 ปริซึมสี่เหลี่ยม</button>
+                <button class="chip-btn" type="button" data-solid="cylinder">🥫 ทรงกระบอก</button>
+                <button class="chip-btn" type="button" data-solid="pyramid">🔺 พีระมิด</button>
+                <button class="chip-btn" type="button" data-solid="cone">🍦 กรวย</button>
+                <button class="chip-btn" type="button" data-solid="sphere">⚽ ทรงกลม</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>มุมเอียงระนาบ ($\theta$)</span>
+                <span class="val-badge" id="valTilt">0°</span>
+              </div>
+              <input id="sliderTilt" type="range" min="0" max="90" step="1" value="0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>มุมหมุนระนาบ ($\phi$)</span>
+                <span class="val-badge teal" id="valAzimuth">0°</span>
+              </div>
+              <input id="sliderAzimuth" type="range" min="0" max="90" step="1" value="0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ตำแหน่งเลื่อนระนาบ ($d$)</span>
+                <span class="val-badge" id="valOffset">0.00</span>
+              </div>
+              <input id="sliderOffset" type="range" min="-1.35" max="1.35" step="0.05" value="0" />
+            </div>
+
+            <div class="section-preview-box">
+              <div class="section-svg-wrap" id="section2dSvgWrap"></div>
+              <div class="section-info">
+                <h4>หน้าตัด 2 มิติที่ได้</h4>
+                <div class="section-shape-name" id="sectionShapeName">รูปสี่เหลี่ยมผืนผ้า</div>
+                <div class="section-desc" id="sectionShapeDesc">ระนาบตัดขนานกับฐานของปริซึม</div>
+              </div>
+            </div>
+
+            <div class="callout-tip">
+              💡 <strong>ภารกิจท้าทาย:</strong> ลองเปลี่ยนเป็น <strong>🍦 กรวย</strong> แล้วปรับมุมเอียงจาก $0^\circ \to 35^\circ \to 90^\circ$ ดูว่าหน้าตัดแปลงร่างเป็นรูปอะไรบ้าง!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Front-Side-Top Cube Builder -->
+    <section id="step2" class="step-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧊 ต่อลูกบาศก์ 3 มิติ (3×3×3 Cube Builder)</div>
+            <span class="val-badge teal" id="cubeCountBadge">จำนวน: 5 ลูกบาศก์</span>
+          </div>
+          <div class="viewport-wrap" id="viewport2">
+            <div class="hud-overlay">
+              <div class="hud-pill" id="hudMath2">
+                คลิกบล็อกหรือช่องฐานเพื่อต่อ/ลบ
+              </div>
+              <div class="hud-pill" id="modePill2">โหมด: เพิ่ม (+)</div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-actions">
+                <button class="mini-btn active" type="button" id="btnCam3D">มุมมอง 3D</button>
+                <button class="mini-btn" type="button" id="btnCamFront">ด้านหน้า</button>
+                <button class="mini-btn" type="button" id="btnCamSide">ด้านข้าง</button>
+                <button class="mini-btn" type="button" id="btnCamTop">ด้านบน</button>
+              </div>
+              <div class="hud-actions">
+                <button class="mini-btn" type="button" id="btnResetCam2">รีเซ็ตกล้อง (R)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📐 ภาพฉาย 2 มิติ (Front · Side · Top)</div>
+            <span class="sticker-tag">🗺️ แผนที่เกม 3D</span>
+          </div>
+          <div class="card-body">
+            <div class="control-group">
+              <div class="control-label"><span>แบบสำเร็จรูป (Presets) & โหมดคลิก</span></div>
+              <div class="chip-row" style="margin-bottom: 10px;">
+                <button class="chip-btn active" type="button" data-preset="lshape">ตัว L</button>
+                <button class="chip-btn" type="button" data-preset="stairs">ขั้นบันได</button>
+                <button class="chip-btn" type="button" data-preset="arch">ซุ้มประตู</button>
+                <button class="chip-btn" type="button" data-preset="tower">หอคอย</button>
+                <button class="chip-btn" type="button" data-preset="clear">ล้างทั้งหมด</button>
+              </div>
+              <div class="chip-row">
+                <button class="chip-btn teal-active active" type="button" id="btnModeAdd">+ เพิ่มลูกบาศก์</button>
+                <button class="chip-btn pink-active" type="button" id="btnModeRemove">- ลบลูกบาศก์</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>ตารางความสูงจากมุมมองด้านบน (แตะเพื่อเพิ่ม 0–3 ชั้น)</span>
+              </div>
+              <div class="builder-matrix" id="builderMatrix"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>ภาพด้านหน้า · ด้านข้าง · ด้านบน (ตัวเลข = จำนวนลูกบาศก์ซ้อน)</span></div>
+              <div class="ortho-grid-3">
+                <div class="ortho-card">
+                  <div class="ortho-title">Front (หน้า)</div>
+                  <div class="ortho-matrix" id="orthoFront"></div>
+                </div>
+                <div class="ortho-card side-card">
+                  <div class="ortho-title">Side (ข้าง)</div>
+                  <div class="ortho-matrix" id="orthoSide"></div>
+                </div>
+                <div class="ortho-card top-card">
+                  <div class="ortho-title">Top (บน)</div>
+                  <div class="ortho-matrix" id="orthoTop"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Quiz -->
+    <section id="step3" class="step-panel">
+      <div class="quiz-wrap card">
+        <div class="card-header">
+          <div class="card-title">🏆 ด่านทดสอบความเข้าใจ (5 ข้อ)</div>
+          <span class="val-badge" id="quizScoreBadge">คะแนน: 0 / 5</span>
+        </div>
+        <div class="card-body">
+          <div class="quiz-progress">
+            <span id="quizQuestionCounter">ข้อที่ 1 จาก 5</span>
+            <div class="progress-dots" id="quizDots"></div>
+          </div>
+
+          <h3 id="quizQuestionText" style="font-size:1.12em; margin-bottom:8px;"></h3>
+          <div class="quiz-diagram" id="quizDiagram"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="feedback-box" id="quizFeedback"></div>
+          <div class="quiz-summary" id="quizSummary"></div>
+
+          <div class="quiz-footer">
+            <button class="tool-btn" type="button" id="btnQuizRestart">🔄 เริ่มทำใหม่</button>
+            <button class="primary-btn" type="button" id="btnQuizNext" style="display:none;">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Non-blocking Confetti & Toast Notifications -->
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Pen Annotation Layer -->
+  <canvas id="penCanvas"></canvas>
+  <div class="pen-toolbar" id="penToolbar">
+    <button class="color-dot active" type="button" data-color="#F43F5E" style="background:#F43F5E;" aria-label="สีชมพูแดง"></button>
+    <button class="color-dot" type="button" data-color="#6366F1" style="background:#6366F1;" aria-label="สีอินดิโก้"></button>
+    <button class="color-dot" type="button" data-color="#14B8A6" style="background:#14B8A6;" aria-label="สีมิ้นต์"></button>
+    <button class="color-dot" type="button" data-color="#F59E0B" style="background:#F59E0B;" aria-label="สีเหลืองส้ม"></button>
+    <button class="mini-btn" type="button" id="btnPenClear">ล้างเส้น</button>
+    <button class="mini-btn" type="button" id="btnPenClose">ปิดปากกา</button>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Safe Storage & Theme / Font
+      ----------------------------- */
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          /* ignore in sandbox */
+        }
+      }
+
+      function safeGetJSON(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetJSON(key, obj) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(obj));
+        } catch (e) {
+          /* ignore in sandbox */
+        }
+      }
+
+      var RANKS = [
+        { min: 0, max: 60, label: "Lv.1 นักส่องมุม" },
+        { min: 60, max: 150, label: "Lv.2 สถาปนิก 3D" },
+        { min: 150, max: 9999, label: "Lv.3 มาสเตอร์มิติ" }
+      ];
+
+      function getRankInfo(xp) {
+        if (xp >= 150) return { idx: 2, label: RANKS[2].label, pct: 100 };
+        if (xp >= 60) {
+          return { idx: 1, label: RANKS[1].label, pct: Math.min(100, Math.round(((xp - 60) / 90) * 100)) };
+        }
+        return { idx: 0, label: RANKS[0].label, pct: Math.min(100, Math.round((xp / 60) * 100)) };
+      }
+
+      var savedProgress = safeGetJSON("kdm_m1_ch5_game_v2", {});
+      var state = {
+        step: 1,
+        theme: safeGet("kdm_m1_ch5_theme", "light"),
+        largeText: safeGet("kdm_m1_ch5_font", "0") === "1",
+        penActive: false,
+        penColor: "#F43F5E",
+        solid: "prism",
+        tilt: 0,
+        azimuth: 0,
+        offset: 0,
+        grid: [
+          [2, 0, 0],
+          [1, 0, 0],
+          [1, 1, 0]
+        ],
+        buildMode: "add",
+        quizIdx: 0,
+        quizAnswers: [null, null, null, null, null],
+        xp: typeof savedProgress.xp === "number" ? savedProgress.xp : 0,
+        streak: typeof savedProgress.streak === "number" ? savedProgress.streak : 0,
+        explored: savedProgress.explored && typeof savedProgress.explored === "object" ? savedProgress.explored : {},
+        buildTapCount: 0
+      };
+
+      function persistGame() {
+        safeSetJSON("kdm_m1_ch5_game_v2", {
+          xp: state.xp,
+          streak: state.streak,
+          explored: state.explored
+        });
+      }
+
+      /* -----------------------------
+         Toast & Confetti Engine
+      ----------------------------- */
+      var toastStack = document.getElementById("toastStack");
+      function showToast(msg, kind) {
+        var el = document.createElement("div");
+        el.className = "toast-item" + (kind ? " " + kind : "");
+        el.textContent = msg;
+        toastStack.appendChild(el);
+        if (toastStack.children.length > 3) {
+          toastStack.removeChild(toastStack.firstChild);
+        }
+        window.setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2600);
+      }
+
+      var confettiCanvas = document.getElementById("confettiCanvas");
+      var confettiCtx = confettiCanvas.getContext("2d");
+      var confettiParticles = [];
+      var confettiRaf = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function burstConfetti(count) {
+        resizeConfetti();
+        var colors = ["#6366F1", "#14B8A6", "#EC4899", "#F59E0B", "#10B981", "#818CF8"];
+        var cx = window.innerWidth * 0.5;
+        var cy = window.innerHeight * 0.34;
+        for (var i = 0; i < count; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var spd = 4 + Math.random() * 7;
+          confettiParticles.push({
+            x: cx + (Math.random() - 0.5) * 90,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 4.5,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.28,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+        if (!confettiRaf) runConfetti();
+      }
+
+      function runConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (var i = confettiParticles.length - 1; i >= 0; i--) {
+          var p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.rot += p.vrot;
+          p.life -= 0.017;
+          if (p.life <= 0) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.max(0, p.life);
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          confettiCtx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiRaf = requestAnimationFrame(runConfetti);
+        } else {
+          confettiRaf = null;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      function popPill(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      }
+
+      function updateGameHUD() {
+        document.getElementById("hudXpVal").textContent = String(state.xp);
+        document.getElementById("hudStreakVal").textContent = String(state.streak);
+        var info = getRankInfo(state.xp);
+        document.getElementById("hudRankText").textContent = info.label;
+        document.getElementById("hudRankFill").style.width = info.pct + "%";
+      }
+
+      function awardXP(amount, reason, kind, withConfetti) {
+        var prevRank = getRankInfo(state.xp).idx;
+        state.xp += amount;
+        var nextRank = getRankInfo(state.xp).idx;
+        persistGame();
+        updateGameHUD();
+        popPill("hudXpPill");
+        if (reason) {
+          showToast("⚡ +" + amount + " XP · " + reason, kind || "explore");
+        }
+        if (nextRank > prevRank) {
+          popPill("hudRankPill");
+          burstConfetti(42);
+          showToast("🎉 เลื่อนขั้นเป็น " + RANKS[nextRank].label + "!", "levelup");
+          setMascotTip("อัปเลเวลแล้ว! ตอนนี้เธอคือ " + RANKS[nextRank].label + " แล้วนะ โคตรเท่~ 🚀", "🎉 เลเวลอัป!");
+        } else if (withConfetti) {
+          burstConfetti(28);
+        }
+      }
+
+      function awardOnce(key, amount, reason) {
+        if (state.explored[key]) return false;
+        state.explored[key] = 1;
+        awardXP(amount, reason, "explore", false);
+        return true;
+      }
+
+      function setMascotTip(text, mood) {
+        var t = document.getElementById("mascotTipText");
+        var m = document.getElementById("mascotMood");
+        if (t) t.textContent = text;
+        if (m && mood) m.textContent = mood;
+      }
+
+      var solidTips = {
+        prism: "ปริซึมสี่เหลี่ยมไม่ได้ตัดได้แค่สี่เหลี่ยมนะ! ลองเอียงระนาบผ่านครบ 6 หน้า จะได้ 6 เหลี่ยมสุดเท่ ✨",
+        cylinder: "ทรงกระบอกเหมือนกระป๋องน้ำ ตัดนอนได้วงกลม ตัดตั้งได้ผืนผ้า ถ้าตัดเอียงๆ ล่ะ? ได้วงรีไง!",
+        pyramid: "พีระมิดลองเลื่อนระนาบตัดแนวตั้งผ่านยอดดูสิ จะได้สามเหลี่ยมแบบเป๊ะๆ 🔺",
+        cone: "กรวยคือบอสใหญ่ของบทนี้! ลองปรับมุม 0° → 35° → 90° ดูภาคตัดกรวยแปลงร่างเลย 🍦",
+        sphere: "ทรงกลมคือสายชิล จะหั่นมุมไหนยังไงก็ออกมาเป็นวงกลมเสมอเหมือนแตงโมเลย ⚽"
+      };
+
+      function renderMathIn(el) {
+        if (typeof window.renderMathInElement === "function" && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        var btn = document.getElementById("btnTheme");
+        btn.textContent = state.theme === "dark" ? "☀️ สว่าง" : "🌙 มืด";
+        updateThreeTheme();
+      }
+
+      function applyFont() {
+        document.documentElement.classList.toggle("large-text", state.largeText);
+        document.getElementById("btnFontScale").classList.toggle("active", state.largeText);
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", function () {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        safeSet("kdm_m1_ch5_theme", state.theme);
+        applyTheme();
+      });
+
+      document.getElementById("btnFontScale").addEventListener("click", function () {
+        state.largeText = !state.largeText;
+        safeSet("kdm_m1_ch5_font", state.largeText ? "1" : "0");
+        applyFont();
+      });
+
+      document.getElementById("btnFullscreen").addEventListener("click", function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          /* ignore fullscreen errors */
+        }
+      });
+
+      /* -----------------------------
+         Pen Annotation Overlay
+      ----------------------------- */
+      var penCanvas = document.getElementById("penCanvas");
+      var penCtx = penCanvas.getContext("2d");
+      var penToolbar = document.getElementById("penToolbar");
+      var drawing = false;
+      var lastPt = null;
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        penCanvas.width = window.innerWidth * dpr;
+        penCanvas.height = window.innerHeight * dpr;
+        penCanvas.style.width = window.innerWidth + "px";
+        penCanvas.style.height = window.innerHeight + "px";
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function togglePen(force) {
+        state.penActive = typeof force === "boolean" ? force : !state.penActive;
+        penCanvas.classList.toggle("active", state.penActive);
+        penToolbar.classList.toggle("show", state.penActive);
+        document.getElementById("btnPen").classList.toggle("active", state.penActive);
+      }
+
+      document.getElementById("btnPen").addEventListener("click", function () {
+        togglePen();
+      });
+      document.getElementById("btnPenClose").addEventListener("click", function () {
+        togglePen(false);
+      });
+      document.getElementById("btnPenClear").addEventListener("click", function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      });
+
+      var colorDots = penToolbar.querySelectorAll(".color-dot");
+      for (var c = 0; c < colorDots.length; c++) {
+        colorDots[c].addEventListener("click", function () {
+          for (var j = 0; j < colorDots.length; j++) {
+            colorDots[j].classList.remove("active");
+          }
+          this.classList.add("active");
+          state.penColor = this.getAttribute("data-color");
+        });
+      }
+
+      penCanvas.addEventListener("pointerdown", function (e) {
+        if (!state.penActive) return;
+        drawing = true;
+        lastPt = { x: e.clientX, y: e.clientY };
+        penCanvas.setPointerCapture(e.pointerId);
+      });
+
+      penCanvas.addEventListener("pointermove", function (e) {
+        if (!drawing || !lastPt) return;
+        penCtx.strokeStyle = state.penColor;
+        penCtx.lineWidth = 4;
+        penCtx.lineCap = "round";
+        penCtx.lineJoin = "round";
+        penCtx.beginPath();
+        penCtx.moveTo(lastPt.x, lastPt.y);
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+        lastPt = { x: e.clientX, y: e.clientY };
+      });
+
+      penCanvas.addEventListener("pointerup", function () {
+        drawing = false;
+        lastPt = null;
+      });
+      penCanvas.addEventListener("pointercancel", function () {
+        drawing = false;
+        lastPt = null;
+      });
+
+      /* -----------------------------
+         Orbit Helper (No External CDN)
+      ----------------------------- */
+      function createOrbitController(domEl, camera, initialSpherical, onTapCallback) {
+        var ctrl = {
+          theta: initialSpherical.theta,
+          phi: initialSpherical.phi,
+          radius: initialSpherical.radius,
+          target: new THREE.Vector3(0, 0, 0),
+          defaultTheta: initialSpherical.theta,
+          defaultPhi: initialSpherical.phi,
+          defaultRadius: initialSpherical.radius,
+          dragging: false,
+          movedDist: 0,
+          downX: 0,
+          downY: 0,
+          prevX: 0,
+          prevY: 0
+        };
+
+        ctrl.updateCamera = function () {
+          var sinPhi = Math.sin(ctrl.phi);
+          camera.position.set(
+            ctrl.target.x + ctrl.radius * sinPhi * Math.sin(ctrl.theta),
+            ctrl.target.y + ctrl.radius * Math.cos(ctrl.phi),
+            ctrl.target.z + ctrl.radius * sinPhi * Math.cos(ctrl.theta)
+          );
+          camera.lookAt(ctrl.target);
+        };
+
+        ctrl.reset = function () {
+          ctrl.theta = ctrl.defaultTheta;
+          ctrl.phi = ctrl.defaultPhi;
+          ctrl.radius = ctrl.defaultRadius;
+          ctrl.updateCamera();
+        };
+
+        domEl.addEventListener("pointerdown", function (e) {
+          ctrl.dragging = true;
+          ctrl.movedDist = 0;
+          ctrl.downX = e.clientX;
+          ctrl.downY = e.clientY;
+          ctrl.prevX = e.clientX;
+          ctrl.prevY = e.clientY;
+          if (domEl.setPointerCapture) {
+            try { domEl.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+        });
+
+        domEl.addEventListener("pointermove", function (e) {
+          if (!ctrl.dragging) return;
+          var dx = e.clientX - ctrl.prevX;
+          var dy = e.clientY - ctrl.prevY;
+          ctrl.movedDist += Math.hypot(dx, dy);
+          ctrl.prevX = e.clientX;
+          ctrl.prevY = e.clientY;
+          ctrl.theta -= dx * 0.009;
+          ctrl.phi = Math.max(0.12, Math.min(Math.PI - 0.12, ctrl.phi - dy * 0.009));
+          ctrl.updateCamera();
+        });
+
+        domEl.addEventListener("pointerup", function (e) {
+          if (!ctrl.dragging) return;
+          ctrl.dragging = false;
+          if (ctrl.movedDist < 6 && typeof onTapCallback === "function") {
+            onTapCallback(e);
+          }
+        });
+
+        domEl.addEventListener("pointercancel", function () {
+          ctrl.dragging = false;
+        });
+
+        domEl.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          ctrl.radius = Math.max(3.2, Math.min(12, ctrl.radius + e.deltaY * 0.005));
+          ctrl.updateCamera();
+        }, { passive: false });
+
+        ctrl.updateCamera();
+        return ctrl;
+      }
+
+      /* -----------------------------
+         STEP 1: 3D Cross-Section Lab
+      ----------------------------- */
+      var vp1 = document.getElementById("viewport1");
+      var scene1 = new THREE.Scene();
+      var camera1 = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
+      var renderer1 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer1.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      vp1.insertBefore(renderer1.domElement, vp1.firstChild);
+
+      var orbit1 = createOrbitController(renderer1.domElement, camera1, {
+        theta: 0.68,
+        phi: 1.05,
+        radius: 6.2
+      });
+
+      var ambient1 = new THREE.AmbientLight(0xffffff, 0.78);
+      scene1.add(ambient1);
+      var dir1 = new THREE.DirectionalLight(0xffffff, 0.72);
+      dir1.position.set(4, 7, 5);
+      scene1.add(dir1);
+
+      var grid1 = new THREE.GridHelper(6, 12, 0x9FA8DA, 0xD8DCF8);
+      grid1.position.y = -1.3;
+      scene1.add(grid1);
+
+      var solidGroup = new THREE.Group();
+      scene1.add(solidGroup);
+
+      var planeGroup = new THREE.Group();
+      scene1.add(planeGroup);
+
+      var planeQuadGeo = new THREE.PlaneGeometry(3.8, 3.8);
+      var planeQuadMat = new THREE.MeshBasicMaterial({
+        color: 0x14B8A6,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      var planeQuadMesh = new THREE.Mesh(planeQuadGeo, planeQuadMat);
+      planeGroup.add(planeQuadMesh);
+
+      var planeBorderGeo = new THREE.EdgesGeometry(planeQuadGeo);
+      var planeBorderMat = new THREE.LineBasicMaterial({ color: 0x0D9488 });
+      planeGroup.add(new THREE.LineSegments(planeBorderGeo, planeBorderMat));
+
+      var sectionMesh = null;
+      var sectionOutline = null;
+
+      var solidNames = {
+        prism: "ปริซึมสี่เหลี่ยม",
+        cylinder: "ทรงกระบอก",
+        pyramid: "พีระมิด",
+        cone: "กรวย",
+        sphere: "ทรงกลม"
+      };
+
+      function buildSolidMesh() {
+        while (solidGroup.children.length > 0) {
+          solidGroup.remove(solidGroup.children[0]);
+        }
+        var geo;
+        if (state.solid === "prism") {
+          geo = new THREE.BoxGeometry(1.8, 2.2, 1.4);
+        } else if (state.solid === "cylinder") {
+          geo = new THREE.CylinderGeometry(0.95, 0.95, 2.2, 48);
+        } else if (state.solid === "pyramid") {
+          geo = new THREE.ConeGeometry(1.25, 2.2, 4);
+          geo.rotateY(Math.PI / 4);
+        } else if (state.solid === "cone") {
+          geo = new THREE.ConeGeometry(1.05, 2.2, 48);
+        } else {
+          geo = new THREE.SphereGeometry(1.15, 40, 28);
+        }
+
+        var mat = new THREE.MeshStandardMaterial({
+          color: 0x6366F1,
+          transparent: true,
+          opacity: 0.36,
+          roughness: 0.32,
+          metalness: 0.05,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        var mesh = new THREE.Mesh(geo, mat);
+        solidGroup.add(mesh);
+
+        var edges = new THREE.EdgesGeometry(geo, 22);
+        var line = new THREE.LineSegments(
+          edges,
+          new THREE.LineBasicMaterial({ color: 0x4F46E5, transparent: true, opacity: 0.80 })
+        );
+        solidGroup.add(line);
+      }
+
+      function getPlaneBasis() {
+        var tiltRad = (state.tilt * Math.PI) / 180;
+        var azRad = (state.azimuth * Math.PI) / 180;
+        var n = new THREE.Vector3(
+          Math.sin(tiltRad) * Math.cos(azRad),
+          Math.cos(tiltRad),
+          Math.sin(tiltRad) * Math.sin(azRad)
+        ).normalize();
+
+        var ref = Math.abs(n.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+        var u = new THREE.Vector3().crossVectors(ref, n).normalize();
+        var v = new THREE.Vector3().crossVectors(n, u).normalize();
+        return { n: n, u: u, v: v, d: state.offset };
+      }
+
+      function clipEdges(vertices, edges, n, d) {
+        var pts = [];
+        for (var i = 0; i < edges.length; i++) {
+          var a = vertices[edges[i][0]];
+          var b = vertices[edges[i][1]];
+          var da = a.dot(n) - d;
+          var db = b.dot(n) - d;
+          if (Math.abs(da) < 1e-5 && Math.abs(db) < 1e-5) {
+            pts.push(a.clone(), b.clone());
+          } else if (da * db <= 0 && Math.abs(da - db) > 1e-6) {
+            var t = da / (da - db);
+            if (t >= -1e-5 && t <= 1 + 1e-5) {
+              pts.push(new THREE.Vector3().lerpVectors(a, b, Math.max(0, Math.min(1, t))));
+            }
+          }
+        }
+        var unique = [];
+        for (var j = 0; j < pts.length; j++) {
+          var dup = false;
+          for (var k = 0; k < unique.length; k++) {
+            if (pts[j].distanceToSquared(unique[k]) < 1e-6) {
+              dup = true;
+              break;
+            }
+          }
+          if (!dup) unique.push(pts[j]);
+        }
+        return unique;
+      }
+
+      function sortPolygon2D(pts3, u, v) {
+        if (pts3.length < 3) return [];
+        var c = new THREE.Vector3();
+        for (var i = 0; i < pts3.length; i++) c.add(pts3[i]);
+        c.divideScalar(pts3.length);
+
+        var items = [];
+        for (var j = 0; j < pts3.length; j++) {
+          var rel = new THREE.Vector3().subVectors(pts3[j], c);
+          var x = rel.dot(u);
+          var y = rel.dot(v);
+          items.push({ p3: pts3[j], x: x, y: y, ang: Math.atan2(y, x) });
+        }
+        items.sort(function (a, b) { return a.ang - b.ang; });
+        return items;
+      }
+
+      function computeCrossSection(basis) {
+        var n = basis.n, u = basis.u, v = basis.v, d = basis.d;
+        var pts3 = [];
+        var shapeName = "ไม่มีรอยตัด";
+        var shapeDesc = "ระนาบตัดอยู่นอกรูปทรง 3 มิติ";
+
+        if (state.solid === "prism") {
+          var hx = 0.9, hy = 1.1, hz = 0.7;
+          var verts = [
+            new THREE.Vector3(-hx, -hy, -hz), new THREE.Vector3(hx, -hy, -hz),
+            new THREE.Vector3(hx, -hy, hz), new THREE.Vector3(-hx, -hy, hz),
+            new THREE.Vector3(-hx, hy, -hz), new THREE.Vector3(hx, hy, -hz),
+            new THREE.Vector3(hx, hy, hz), new THREE.Vector3(-hx, hy, hz)
+          ];
+          var edges = [
+            [0,1],[1,2],[2,3],[3,0],
+            [4,5],[5,6],[6,7],[7,4],
+            [0,4],[1,5],[2,6],[3,7]
+          ];
+          pts3 = clipEdges(verts, edges, n, d);
+          var sorted = sortPolygon2D(pts3, u, v);
+          if (sorted.length === 3) {
+            shapeName = "รูปสามเหลี่ยม";
+            shapeDesc = "ระนาบตัดเฉียงผ่านมุมทั้ง 3 ด้านของปริซึม";
+          } else if (sorted.length === 4) {
+            shapeName = "รูปสี่เหลี่ยม";
+            shapeDesc = state.tilt === 0
+              ? "ระนาบขนานกับฐาน ได้รูปสี่เหลี่ยมผืนผ้าเท่ากับฐาน"
+              : "ระนาบตัดผ่าน 4 หน้าของปริซึม ได้รูปสี่เหลี่ยม";
+          } else if (sorted.length === 5) {
+            shapeName = "รูปห้าเหลี่ยม";
+            shapeDesc = "ระนาบตัดเอียงผ่าน 5 หน้าของปริซึม";
+          } else if (sorted.length === 6) {
+            shapeName = "รูปหกเหลี่ยม";
+            shapeDesc = "ระนาบตัดเอียงผ่านครบทั้ง 6 หน้าของปริซึม";
+          }
+          return { items: sorted, name: shapeName, desc: shapeDesc };
+        }
+
+        if (state.solid === "pyramid") {
+          var a = 1.25 / Math.SQRT2;
+          var hyP = 1.1;
+          var pVerts = [
+            new THREE.Vector3(-a, -hyP, -a),
+            new THREE.Vector3(a, -hyP, -a),
+            new THREE.Vector3(a, -hyP, a),
+            new THREE.Vector3(-a, -hyP, a),
+            new THREE.Vector3(0, hyP, 0)
+          ];
+          var pEdges = [
+            [0,1],[1,2],[2,3],[3,0],
+            [0,4],[1,4],[2,4],[3,4]
+          ];
+          pts3 = clipEdges(pVerts, pEdges, n, d);
+          var pSorted = sortPolygon2D(pts3, u, v);
+          if (pSorted.length === 3) {
+            shapeName = "รูปสามเหลี่ยม";
+            shapeDesc = "ระนาบตัดผ่านยอดหรือตัดมุมฐานได้รูปสามเหลี่ยม";
+          } else if (pSorted.length === 4) {
+            if (state.tilt === 0) {
+              shapeName = "รูปสี่เหลี่ยมจัตุรัส";
+              shapeDesc = "ระนาบขนานฐานพีระมิด ได้รูปสี่เหลี่ยมจัตุรัสคล้ายฐาน";
+            } else {
+              shapeName = "รูปสี่เหลี่ยมคางหมู";
+              shapeDesc = "ระนาบตัดตั้งฉากหรือเฉียงผ่านฐานและด้านข้าง";
+            }
+          } else if (pSorted.length === 5) {
+            shapeName = "รูปห้าเหลี่ยม";
+            shapeDesc = "ระนาบตัดเฉียงผ่านฐานและสันทั้ง 4 ของพีระมิด";
+          }
+          return { items: pSorted, name: shapeName, desc: shapeDesc };
+        }
+
+        if (state.solid === "sphere") {
+          var R = 1.15;
+          if (Math.abs(d) < R - 0.02) {
+            var r = Math.sqrt(R * R - d * d);
+            var items = [];
+            for (var s = 0; s < 56; s++) {
+              var ang = (s / 56) * Math.PI * 2;
+              var p3 = new THREE.Vector3()
+                .addScaledVector(n, d)
+                .addScaledVector(u, r * Math.cos(ang))
+                .addScaledVector(v, r * Math.sin(ang));
+              items.push({ p3: p3, x: r * Math.cos(ang), y: r * Math.sin(ang) });
+            }
+            return {
+              items: items,
+              name: "รูปวงกลม",
+              desc: "หน้าตัดของทรงกลมเป็นรูปวงกลมเสมอ ไม่ว่าจะตัดในทิศทางใด"
+            };
+          }
+          return { items: [], name: shapeName, desc: shapeDesc };
+        }
+
+        if (state.solid === "cylinder") {
+          var Rc = 0.95, Hc = 1.1;
+          var segs = 64;
+          var cylVerts = [];
+          var cylEdges = [];
+          for (var i = 0; i < segs; i++) {
+            var th = (i / segs) * Math.PI * 2;
+            var cx = Rc * Math.cos(th), cz = Rc * Math.sin(th);
+            cylVerts.push(new THREE.Vector3(cx, -Hc, cz));
+            cylVerts.push(new THREE.Vector3(cx, Hc, cz));
+          }
+          for (var i = 0; i < segs; i++) {
+            var b0 = 2 * i, t0 = 2 * i + 1;
+            var b1 = 2 * ((i + 1) % segs), t1 = b1 + 1;
+            cylEdges.push([b0, t0], [b0, b1], [t0, t1]);
+          }
+          pts3 = clipEdges(cylVerts, cylEdges, n, d);
+          var cSorted = sortPolygon2D(pts3, u, v);
+          if (cSorted.length >= 3) {
+            if (state.tilt <= 1) {
+              shapeName = "รูปวงกลม";
+              shapeDesc = "ระนาบขนานกับฐานทรงกระบอก ได้รูปวงกลมขนาดเท่าฐาน";
+            } else if (state.tilt >= 89) {
+              shapeName = "รูปสี่เหลี่ยมผืนผ้า";
+              shapeDesc = "ระนาบตั้งฉากกับฐานทรงกระบอก ได้รูปสี่เหลี่ยมผืนผ้า";
+            } else {
+              shapeName = "รูปวงรี (หรือวงรีตัดฐาน)";
+              shapeDesc = "ระนาบเอียงตัดผิวโค้งทรงกระบอก ได้รูปวงรี";
+            }
+          }
+          return { items: cSorted, name: shapeName, desc: shapeDesc };
+        }
+
+        if (state.solid === "cone") {
+          var Rk = 1.05, Hk = 1.1;
+          var kSegs = 64;
+          var kVerts = [new THREE.Vector3(0, Hk, 0)];
+          var kEdges = [];
+          for (var i = 0; i < kSegs; i++) {
+            var th = (i / kSegs) * Math.PI * 2;
+            kVerts.push(new THREE.Vector3(Rk * Math.cos(th), -Hk, Rk * Math.sin(th)));
+          }
+          for (var i = 0; i < kSegs; i++) {
+            var cur = i + 1;
+            var nxt = ((i + 1) % kSegs) + 1;
+            kEdges.push([0, cur], [cur, nxt]);
+          }
+          pts3 = clipEdges(kVerts, kEdges, n, d);
+          var kSorted = sortPolygon2D(pts3, u, v);
+          if (kSorted.length >= 3) {
+            if (state.tilt <= 1) {
+              shapeName = "รูปวงกลม";
+              shapeDesc = "ระนาบขนานกับฐานกรวย ได้รูปวงกลม";
+            } else if (state.tilt >= 89 && Math.abs(d) < 0.08) {
+              shapeName = "รูปสามเหลี่ยม";
+              shapeDesc = "ระนาบตั้งฉากผ่านจุดยอดของกรวย ได้รูปสามเหลี่ยมหน้าจั่ว";
+            } else if (state.tilt < 65) {
+              shapeName = "รูปวงรี (Ellipse)";
+              shapeDesc = "ระนาบตัดเอียงไม่ผ่านฐาน ได้รูปวงรี";
+            } else {
+              shapeName = "รูปโค้งพาราโบลา/ไฮเพอร์โบลาตัดฐาน";
+              shapeDesc = "ระนาบตัดชันผ่านฐานกรวย ได้ขอบโค้งตัดตรงที่ฐาน";
+            }
+          }
+          return { items: kSorted, name: shapeName, desc: shapeDesc };
+        }
+
+        return { items: [], name: shapeName, desc: shapeDesc };
+      }
+
+      function updateCrossSectionVisuals(trackDiscovery) {
+        var basis = getPlaneBasis();
+        var m = new THREE.Matrix4().makeBasis(basis.u, basis.v, basis.n);
+        planeGroup.quaternion.setFromRotationMatrix(m);
+        planeGroup.position.copy(basis.n).multiplyScalar(basis.d);
+
+        if (sectionMesh) {
+          scene1.remove(sectionMesh);
+          sectionMesh.geometry.dispose();
+          sectionMesh = null;
+        }
+        if (sectionOutline) {
+          scene1.remove(sectionOutline);
+          sectionOutline.geometry.dispose();
+          sectionOutline = null;
+        }
+
+        var res = computeCrossSection(basis);
+        if (res.items.length >= 3) {
+          var positions = [];
+          var outlinePts = [];
+          var c = new THREE.Vector3();
+          for (var i = 0; i < res.items.length; i++) {
+            c.add(res.items[i].p3);
+            outlinePts.push(res.items[i].p3);
+          }
+          c.divideScalar(res.items.length);
+          outlinePts.push(res.items[0].p3);
+
+          for (var i = 0; i < res.items.length; i++) {
+            var p1 = res.items[i].p3;
+            var p2 = res.items[(i + 1) % res.items.length].p3;
+            positions.push(c.x, c.y, c.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          }
+          var sGeo = new THREE.BufferGeometry();
+          sGeo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          var sMat = new THREE.MeshBasicMaterial({
+            color: 0xEC4899,
+            transparent: true,
+            opacity: 0.72,
+            side: THREE.DoubleSide
+          });
+          sectionMesh = new THREE.Mesh(sGeo, sMat);
+          scene1.add(sectionMesh);
+
+          var oGeo = new THREE.BufferGeometry().setFromPoints(outlinePts);
+          var oMat = new THREE.LineBasicMaterial({ color: 0xBE185D, linewidth: 2 });
+          sectionOutline = new THREE.Line(oGeo, oMat);
+          scene1.add(sectionOutline);
+
+          if (trackDiscovery) {
+            awardOnce("sec_" + state.solid + "_" + res.name, 10, "ค้นพบหน้าตัด " + res.name + "!");
+          }
+        }
+
+        /* Render 2D SVG Preview */
+        var svgWrap = document.getElementById("section2dSvgWrap");
+        if (res.items.length >= 3) {
+          var maxR = 0.01;
+          for (var i = 0; i < res.items.length; i++) {
+            maxR = Math.max(maxR, Math.abs(res.items[i].x), Math.abs(res.items[i].y));
+          }
+          var scale = 38 / maxR;
+          var ptsAttr = res.items.map(function (it) {
+            return (56 + it.x * scale).toFixed(1) + "," + (56 - it.y * scale).toFixed(1);
+          }).join(" ");
+          svgWrap.innerHTML =
+            '<svg width="112" height="112" viewBox="0 0 112 112">' +
+            '<polygon points="' + ptsAttr + '" fill="rgba(236,72,153,0.30)" stroke="#EC4899" stroke-width="2.6" stroke-linejoin="round"/>' +
+            "</svg>";
+        } else {
+          svgWrap.innerHTML = '<svg width="112" height="112" viewBox="0 0 112 112"><text x="56" y="60" text-anchor="middle" font-size="12" fill="#94a3b8">ไม่มีรอยตัด</text></svg>';
+        }
+
+        document.getElementById("sectionShapeName").textContent = res.name;
+        document.getElementById("sectionShapeDesc").textContent = res.desc;
+        document.getElementById("step1SolidBadge").textContent = solidNames[state.solid];
+        document.getElementById("valTilt").textContent = state.tilt + "°";
+        document.getElementById("valAzimuth").textContent = state.azimuth + "°";
+        document.getElementById("valOffset").textContent = state.offset.toFixed(2);
+
+        var hud1 = document.getElementById("hudMath1");
+        hud1.innerHTML = "ระนาบตัด: $\\theta = " + state.tilt + "^\\circ,\\; \\phi = " + state.azimuth + "^\\circ,\\; d = " + state.offset.toFixed(2) + "$";
+        renderMathIn(hud1);
+      }
+
+      var solidBtns = document.querySelectorAll("#solidSelector .chip-btn");
+      for (var i = 0; i < solidBtns.length; i++) {
+        solidBtns[i].addEventListener("click", function () {
+          for (var j = 0; j < solidBtns.length; j++) solidBtns[j].classList.remove("active");
+          this.classList.add("active");
+          state.solid = this.getAttribute("data-solid");
+          buildSolidMesh();
+          updateCrossSectionVisuals(true);
+          setMascotTip(solidTips[state.solid], "🔎 กำลังส่อง " + solidNames[state.solid]);
+          awardOnce("solid_" + state.solid, 10, "สำรวจ " + solidNames[state.solid]);
+        });
+      }
+
+      document.getElementById("sliderTilt").addEventListener("input", function () {
+        state.tilt = parseInt(this.value, 10);
+        updateCrossSectionVisuals(true);
+      });
+      document.getElementById("sliderAzimuth").addEventListener("input", function () {
+        state.azimuth = parseInt(this.value, 10);
+        updateCrossSectionVisuals(true);
+      });
+      document.getElementById("sliderOffset").addEventListener("input", function () {
+        state.offset = parseFloat(this.value);
+        updateCrossSectionVisuals(true);
+      });
+
+      function setPlanePreset(tilt, az, off, keyName) {
+        state.tilt = tilt;
+        state.azimuth = az;
+        state.offset = off;
+        document.getElementById("sliderTilt").value = tilt;
+        document.getElementById("sliderAzimuth").value = az;
+        document.getElementById("sliderOffset").value = off;
+        updateCrossSectionVisuals(true);
+        if (keyName) {
+          awardOnce("plane_" + keyName, 5, "ทดลองมุมตัด " + tilt + "°");
+        }
+      }
+
+      document.getElementById("btnPresetFlat").addEventListener("click", function () { setPlanePreset(0, 0, 0, "flat"); });
+      document.getElementById("btnPresetTilt").addEventListener("click", function () { setPlanePreset(45, 25, 0, "tilt"); });
+      document.getElementById("btnPresetVert").addEventListener("click", function () { setPlanePreset(90, 0, 0, "vert"); });
+      document.getElementById("btnResetCam1").addEventListener("click", function () { orbit1.reset(); });
+
+      /* -----------------------------
+         STEP 2: Front-Side-Top Cube Builder
+      ----------------------------- */
+      var vp2 = document.getElementById("viewport2");
+      var scene2 = new THREE.Scene();
+      var camera2 = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      var renderer2 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      vp2.insertBefore(renderer2.domElement, vp2.firstChild);
+
+      var raycaster = new THREE.Raycaster();
+      var pointerVec = new THREE.Vector2();
+
+      var cubesGroup = new THREE.Group();
+      scene2.add(cubesGroup);
+
+      var baseTilesGroup = new THREE.Group();
+      scene2.add(baseTilesGroup);
+
+      var ambient2 = new THREE.AmbientLight(0xffffff, 0.78);
+      scene2.add(ambient2);
+      var dir2 = new THREE.DirectionalLight(0xffffff, 0.76);
+      dir2.position.set(5, 8, 6);
+      scene2.add(dir2);
+
+      var grid2 = new THREE.GridHelper(3.4, 3, 0x9FA8DA, 0xD8DCF8);
+      grid2.position.y = -0.01;
+      scene2.add(grid2);
+
+      var tileGeo = new THREE.PlaneGeometry(0.96, 0.96);
+      tileGeo.rotateX(-Math.PI / 2);
+      for (var gz = 0; gz < 3; gz++) {
+        for (var gx = 0; gx < 3; gx++) {
+          var tMat = new THREE.MeshBasicMaterial({
+            color: 0x6366F1,
+            transparent: true,
+            opacity: 0.13,
+            side: THREE.DoubleSide
+          });
+          var tile = new THREE.Mesh(tileGeo, tMat);
+          tile.position.set(gx - 1, 0.005, gz - 1);
+          tile.userData = { gx: gx, gz: gz };
+          baseTilesGroup.add(tile);
+        }
+      }
+
+      function rewardCubeBuild() {
+        state.buildTapCount++;
+        if (state.buildTapCount === 1) {
+          awardOnce("cube_first_build", 10, "ต่อลูกบาศก์เองครั้งแรก!");
+        } else if (state.buildTapCount % 5 === 0) {
+          awardXP(5, "สถาปนิกต่อเพลิน!", "explore", false);
+        }
+      }
+
+      var orbit2 = createOrbitController(renderer2.domElement, camera2, {
+        theta: 0.72,
+        phi: 0.96,
+        radius: 6.4
+      }, function (e) {
+        var rect = renderer2.domElement.getBoundingClientRect();
+        pointerVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerVec, camera2);
+        var targets = cubesGroup.children.concat(baseTilesGroup.children);
+        var hits = raycaster.intersectObjects(targets, false);
+        if (hits.length > 0) {
+          var ud = hits[0].object.userData;
+          if (ud && typeof ud.gx === "number" && typeof ud.gz === "number") {
+            if (state.buildMode === "add") {
+              if (state.grid[ud.gz][ud.gx] < 3) state.grid[ud.gz][ud.gx]++;
+            } else {
+              if (state.grid[ud.gz][ud.gx] > 0) state.grid[ud.gz][ud.gx]--;
+            }
+            rebuildCubes();
+            rewardCubeBuild();
+          }
+        }
+      });
+
+      var unitCubeGeo = new THREE.BoxGeometry(0.96, 0.96, 0.96);
+      var unitEdgeGeo = new THREE.EdgesGeometry(unitCubeGeo);
+
+      function rebuildCubes() {
+        while (cubesGroup.children.length > 0) {
+          cubesGroup.remove(cubesGroup.children[0]);
+        }
+        var total = 0;
+        var layerColors = [0x6366F1, 0x14B8A6, 0xEC4899];
+
+        for (var z = 0; z < 3; z++) {
+          for (var x = 0; x < 3; x++) {
+            var h = state.grid[z][x];
+            total += h;
+            for (var y = 0; y < h; y++) {
+              var mat = new THREE.MeshStandardMaterial({
+                color: layerColors[y],
+                roughness: 0.30,
+                metalness: 0.05
+              });
+              var cube = new THREE.Mesh(unitCubeGeo, mat);
+              cube.position.set(x - 1, y + 0.5, z - 1);
+              cube.userData = { gx: x, gz: z };
+              var edges = new THREE.LineSegments(
+                unitEdgeGeo,
+                new THREE.LineBasicMaterial({ color: 0x1E1B4B, transparent: true, opacity: 0.45 })
+              );
+              cube.add(edges);
+              cubesGroup.add(cube);
+            }
+          }
+        }
+
+        document.getElementById("cubeCountBadge").textContent = "จำนวน: " + total + " ลูกบาศก์";
+        renderBuilderMatrix();
+        renderOrthoViews();
+      }
+
+      function renderBuilderMatrix() {
+        var wrap = document.getElementById("builderMatrix");
+        wrap.innerHTML = "";
+        for (var z = 0; z < 3; z++) {
+          for (var x = 0; x < 3; x++) {
+            (function (cx, cz) {
+              var h = state.grid[cz][cx];
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "builder-cell" + (h > 0 ? " has-cubes" : "");
+              btn.innerHTML = "<span>" + h + "</span><small>ชั้น</small>";
+              btn.addEventListener("click", function () {
+                state.grid[cz][cx] = (state.grid[cz][cx] + 1) % 4;
+                rebuildCubes();
+                rewardCubeBuild();
+              });
+              wrap.appendChild(btn);
+            })(x, z);
+          }
+        }
+      }
+
+      function renderOrthoViews() {
+        /* Front View: looking from +Z toward -Z. Rows y=2..0, Cols x=0..2 */
+        var frontEl = document.getElementById("orthoFront");
+        frontEl.innerHTML = "";
+        for (var y = 2; y >= 0; y--) {
+          for (var x = 0; x < 3; x++) {
+            var cnt = 0;
+            for (var z = 0; z < 3; z++) {
+              if (state.grid[z][x] > y) cnt++;
+            }
+            var cell = document.createElement("div");
+            cell.className = "ortho-cell" + (cnt > 0 ? " filled" : "");
+            cell.textContent = cnt > 0 ? String(cnt) : "";
+            frontEl.appendChild(cell);
+          }
+        }
+
+        /* Side View (Right): looking from +X toward -X. Rows y=2..0, Cols z=2..0 */
+        var sideEl = document.getElementById("orthoSide");
+        sideEl.innerHTML = "";
+        for (var y = 2; y >= 0; y--) {
+          for (var z = 2; z >= 0; z--) {
+            var cntS = 0;
+            for (var x = 0; x < 3; x++) {
+              if (state.grid[z][x] > y) cntS++;
+            }
+            var cellS = document.createElement("div");
+            cellS.className = "ortho-cell" + (cntS > 0 ? " filled" : "");
+            cellS.textContent = cntS > 0 ? String(cntS) : "";
+            sideEl.appendChild(cellS);
+          }
+        }
+
+        /* Top View: looking down from +Y. Rows z=0..2, Cols x=0..2 */
+        var topEl = document.getElementById("orthoTop");
+        topEl.innerHTML = "";
+        for (var z = 0; z < 3; z++) {
+          for (var x = 0; x < 3; x++) {
+            var h = state.grid[z][x];
+            var cellT = document.createElement("div");
+            cellT.className = "ortho-cell" + (h > 0 ? " filled" : "");
+            cellT.textContent = h > 0 ? String(h) : "";
+            topEl.appendChild(cellT);
+          }
+        }
+      }
+
+      var presets = {
+        lshape: [[2,0,0],[1,0,0],[1,1,0]],
+        stairs: [[3,2,1],[2,1,0],[1,0,0]],
+        arch:   [[3,1,3],[0,0,0],[0,0,0]],
+        tower:  [[1,1,1],[1,3,1],[1,1,1]],
+        clear:  [[0,0,0],[0,0,0],[0,0,0]]
+      };
+
+      var presetLabels = {
+        lshape: "ตัว L",
+        stairs: "ขั้นบันได",
+        arch: "ซุ้มประตู",
+        tower: "หอคอย"
+      };
+
+      var presetBtns = document.querySelectorAll("[data-preset]");
+      for (var i = 0; i < presetBtns.length; i++) {
+        presetBtns[i].addEventListener("click", function () {
+          for (var j = 0; j < presetBtns.length; j++) presetBtns[j].classList.remove("active");
+          this.classList.add("active");
+          var pKey = this.getAttribute("data-preset");
+          var p = presets[pKey];
+          state.grid = p.map(function (row) { return row.slice(); });
+          rebuildCubes();
+          if (presetLabels[pKey]) {
+            awardOnce("preset_" + pKey, 5, "โหลดแบบ " + presetLabels[pKey]);
+          }
+        });
+      }
+
+      document.getElementById("btnModeAdd").addEventListener("click", function () {
+        state.buildMode = "add";
+        this.classList.add("active");
+        document.getElementById("btnModeRemove").classList.remove("active");
+        document.getElementById("modePill2").textContent = "โหมด: เพิ่ม (+)";
+      });
+      document.getElementById("btnModeRemove").addEventListener("click", function () {
+        state.buildMode = "remove";
+        this.classList.add("active");
+        document.getElementById("btnModeAdd").classList.remove("active");
+        document.getElementById("modePill2").textContent = "โหมด: ลบ (-)";
+      });
+
+      function setCam2View(theta, phi, btnId, trackKey) {
+        orbit2.theta = theta;
+        orbit2.phi = phi;
+        orbit2.target.set(0, 0.8, 0);
+        orbit2.updateCamera();
+        var ids = ["btnCam3D", "btnCamFront", "btnCamSide", "btnCamTop"];
+        for (var i = 0; i < ids.length; i++) {
+          document.getElementById(ids[i]).classList.toggle("active", ids[i] === btnId);
+        }
+        if (trackKey) {
+          awardOnce("cam_" + trackKey, 5, "ส่องมุมมอง " + trackKey);
+        }
+      }
+      orbit2.target.set(0, 0.8, 0);
+      orbit2.updateCamera();
+
+      document.getElementById("btnCam3D").addEventListener("click", function () { setCam2View(0.72, 0.96, "btnCam3D"); });
+      document.getElementById("btnCamFront").addEventListener("click", function () {
+        setCam2View(0, Math.PI / 2, "btnCamFront", "Front");
+        setMascotTip("มองตรงๆ แบบนี้เหมือนส่องฉากเกม Side-Scrolling! สีน้ำเงินคือ Front View นะ 🎮", "👀 มุมด้านหน้า");
+      });
+      document.getElementById("btnCamSide").addEventListener("click", function () {
+        setCam2View(Math.PI / 2, Math.PI / 2, "btnCamSide", "Side");
+        setMascotTip("มองด้านข้างแล้วเทียบกับตารางสีมิ้นต์ (Side) ดูว่าตรงกันทุกช่องไหม! 🗺️", "👀 มุมด้านข้าง");
+      });
+      document.getElementById("btnCamTop").addEventListener("click", function () {
+        setCam2View(0, 0.08, "btnCamTop", "Top");
+        setMascotTip("มุมนี้เหมือนเปิด Minimap จากโดรน! ตัวเลขในตารางสีชมพูบอกความสูงกี่ชั้นนะ 🚁", "👀 มุมด้านบน");
+      });
+      document.getElementById("btnResetCam2").addEventListener("click", function () { setCam2View(0.72, 0.96, "btnCam3D"); });
+
+      /* -----------------------------
+         Theme sync for Three.js
+      ----------------------------- */
+      function updateThreeTheme() {
+        var dark = state.theme === "dark";
+        var gridMain = dark ? 0x454D8A : 0x9FA8DA;
+        var gridSub = dark ? 0x303666 : 0xD8DCF8;
+        if (grid1) {
+          grid1.material.color.setHex(gridMain);
+        }
+        if (grid2) {
+          grid2.material.color.setHex(gridSub);
+        }
+      }
+
+      /* -----------------------------
+         Resize & Render Loop
+      ----------------------------- */
+      function resizeViewports() {
+        if (vp1.clientWidth > 0 && vp1.clientHeight > 0) {
+          camera1.aspect = vp1.clientWidth / vp1.clientHeight;
+          camera1.updateProjectionMatrix();
+          renderer1.setSize(vp1.clientWidth, vp1.clientHeight);
+        }
+        if (vp2.clientWidth > 0 && vp2.clientHeight > 0) {
+          camera2.aspect = vp2.clientWidth / vp2.clientHeight;
+          camera2.updateProjectionMatrix();
+          renderer2.setSize(vp2.clientWidth, vp2.clientHeight);
+        }
+        resizePenCanvas();
+        resizeConfetti();
+      }
+
+      window.addEventListener("resize", resizeViewports);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (state.step === 1) renderer1.render(scene1, camera1);
+        if (state.step === 2) renderer2.render(scene2, camera2);
+      }
+
+      /* -----------------------------
+         STEP 3: 5-Question Quiz
+      ----------------------------- */
+      var quizData = [
+        {
+          q: "1. เมื่อนำระนาบมาตัดทรงกระบอกในแนวขนานกับฐาน ($\\theta = 0^\\circ$) หน้าตัดที่ได้จะเป็นรูปเรขาคณิต 2 มิติใด?",
+          svg: '<svg width="150" height="110" viewBox="0 0 150 110"><ellipse cx="75" cy="24" rx="34" ry="11" fill="rgba(99,102,241,0.22)" stroke="#6366F1" stroke-width="2"/><path d="M41 24 L41 84 A34 11 0 0 0 109 84 L109 24" fill="rgba(99,102,241,0.14)" stroke="#6366F1" stroke-width="2"/><line x1="20" y1="54" x2="130" y2="54" stroke="#EC4899" stroke-width="3" stroke-dasharray="5 3"/></svg>',
+          opts: ["รูปสี่เหลี่ยมผืนผ้า", "รูปวงกลม", "รูปวงรี", "รูปสามเหลี่ยม"],
+          ans: 1,
+          explain: "ถูกต้อง! การตัดทรงกระบอกในแนวขนานกับฐาน จะได้หน้าตัดเป็นรูปวงกลมที่มีขนาดเท่ากับฐานทุกประการ"
+        },
+        {
+          q: "2. ถ้านำระนาบตัดกรวยในแนวเฉียง โดยระนาบไม่ขนานฐานและไม่ตัดผ่านฐาน หน้าตัดที่ได้คือรูปใด?",
+          svg: '<svg width="150" height="110" viewBox="0 0 150 110"><polygon points="75,16 38,90 112,90" fill="rgba(99,102,241,0.15)" stroke="#6366F1" stroke-width="2"/><ellipse cx="75" cy="90" rx="37" ry="10" fill="rgba(99,102,241,0.22)" stroke="#6366F1" stroke-width="2"/><line x1="35" y1="68" x2="115" y2="44" stroke="#EC4899" stroke-width="3"/></svg>',
+          opts: ["รูปวงกลม", "รูปสามเหลี่ยม", "รูปวงรี", "รูปสี่เหลี่ยมคางหมู"],
+          ans: 2,
+          explain: "ถูกต้อง! เมื่อระนาบตัดเอียงผ่านกรวยโดยไม่ตัดฐาน จะเกิดภาคตัดกรวยเป็นรูปวงรี (Ellipse)"
+        },
+        {
+          q: "3. การตัดพีระมิดฐานสี่เหลี่ยมในแนวตั้งฉากกับฐาน โดยให้ระนาบผ่านจุดยอดของพีระมิด จะได้หน้าตัดเป็นรูปใด?",
+          svg: '<svg width="150" height="110" viewBox="0 0 150 110"><polygon points="75,16 32,88 78,98 118,82" fill="rgba(99,102,241,0.16)" stroke="#6366F1" stroke-width="2"/><line x1="75" y1="16" x2="78" y2="98" stroke="#6366F1" stroke-width="1.5"/><line x1="75" y1="10" x2="75" y2="104" stroke="#EC4899" stroke-width="3" stroke-dasharray="4 3"/></svg>',
+          opts: ["รูปสามเหลี่ยม", "รูปสี่เหลี่ยมจัตุรัส", "รูปห้าเหลี่ยม", "รูปสี่เหลี่ยมคางหมู"],
+          ans: 0,
+          explain: "ถูกต้อง! ระนาบที่ตั้งฉากกับฐานและลากผ่านจุดยอด จะตัดขอบด้านข้าง 2 เส้นและฐาน 1 เส้น เกิดเป็นรูปสามเหลี่ยม"
+        },
+        {
+          q: "4. รูปเรขาคณิต 3 มิติที่ประกอบจากลูกบาศก์หน่วยตามภาพด้านล่าง มีภาพด้านบน (Top View) แบบใด?",
+          svg: '<svg width="180" height="115" viewBox="0 0 180 115"><g stroke="#1E1B4B" stroke-width="1.5"><polygon points="55,45 75,35 95,45 75,55" fill="#818CF8"/><polygon points="55,45 75,55 75,78 55,68" fill="#6366F1"/><polygon points="75,55 95,45 95,68 75,78" fill="#4F46E5"/><polygon points="55,22 75,12 95,22 75,32" fill="#5EEAD4"/><polygon points="55,22 75,32 75,55 55,45" fill="#2DD4BF"/><polygon points="75,32 95,22 95,45 75,55" fill="#14B8A6"/><polygon points="95,45 115,35 135,45 115,55" fill="#F9A8D4"/><polygon points="95,45 115,55 115,78 95,68" fill="#EC4899"/><polygon points="115,55 135,45 135,68 115,78" fill="#DB2777"/></g><text x="90" y="106" text-anchor="middle" font-size="12" fill="#5B5E82">ซ้ายสูง 2 ชั้น · ขวาสูง 1 ชั้น</text></svg>',
+          opts: ["[ 2 | 1 ] (2 ช่องเรียงแนวนอน)", "[ 1 | 1 ] (2 ช่องเรียงแนวนอน)", "[ 2 | 2 ] (2 ช่องเรียงแนวนอน)", "[ 3 | 1 ] (2 ช่องเรียงแนวนอน)"],
+          ans: 0,
+          explain: "ถูกต้อง! เมื่อมองจากด้านบน จะเห็นฐาน 2 ช่อง โดยช่องซ้ายซ้อนกัน 2 ลูก และช่องขวาซ้อนกัน 1 ลูก จึงเขียนตัวเลขกำกับเป็น [ 2 | 1 ]"
+        },
+        {
+          q: "5. รูปทรงกลมขนาดเส้นผ่านศูนย์กลาง $10$ หน่วย ไม่ว่าจะใช้ระนาบตัดในมุมใดก็ตาม (ที่ตัดโดนทรงกลม) หน้าตัดจะเป็นรูปใด?",
+          svg: '<svg width="150" height="110" viewBox="0 0 150 110"><circle cx="75" cy="55" r="38" fill="rgba(99,102,241,0.18)" stroke="#6366F1" stroke-width="2"/><ellipse cx="75" cy="55" rx="38" ry="12" fill="rgba(236,72,153,0.28)" stroke="#EC4899" stroke-width="2"/></svg>',
+          opts: ["รูปวงรีเมื่อตัดเอียง", "รูปวงกลมเสมอ", "รูปสี่เหลี่ยมเมื่อตัดแนวตั้ง", "รูปสามเหลี่ยม"],
+          ans: 1,
+          explain: "ถูกต้อง! สมบัติสำคัญของทรงกลมคือทุกจุดบนผิวห่างจากจุดศูนย์กลางเท่ากัน ดังนั้นทุกหน้าตัดที่เกิดขึ้นจะเป็นรูปวงกลมเสมอ"
+        }
+      ];
+
+      var okLines = [
+        "เฉียบขาด! ตอบเป๊ะเวอร์ 🔥",
+        "เก่งมาก สายตา 3D ระดับโปร!",
+        "ปังสุดๆ เก็บ XP ไปเต็มๆ ⚡",
+        "ไม่โดนหลอกเลย เท่มาก~"
+      ];
+
+      var errLines = [
+        "เกือบได้แล้ว! ดูคำอธิบายข้างล่างแล้วเก็บแต้มข้อต่อไปนะ ✌️",
+        "ไม่เป็นไรนะ พลาดนิดเดียวเดี๋ยวข้อหน้าเอาคืน!",
+        "โดนโจทย์แกล้งนิดหน่อย~ ลองนึกภาพ 3D ในหัวดูอีกครั้งนะ"
+      ];
+
+      function renderQuiz() {
+        var item = quizData[state.quizIdx];
+        document.getElementById("quizQuestionCounter").textContent = "ข้อที่ " + (state.quizIdx + 1) + " จาก " + quizData.length;
+
+        var dotsEl = document.getElementById("quizDots");
+        dotsEl.innerHTML = "";
+        var score = 0;
+        var answeredCount = 0;
+        for (var i = 0; i < quizData.length; i++) {
+          var d = document.createElement("div");
+          d.className = "p-dot";
+          if (i === state.quizIdx) d.classList.add("current");
+          if (state.quizAnswers[i] !== null) {
+            answeredCount++;
+            if (state.quizAnswers[i] === quizData[i].ans) {
+              d.classList.add("correct");
+              score++;
+            } else {
+              d.classList.add("wrong");
+            }
+          }
+          dotsEl.appendChild(d);
+        }
+        document.getElementById("quizScoreBadge").textContent = "คะแนน: " + score + " / " + quizData.length;
+
+        var qEl = document.getElementById("quizQuestionText");
+        qEl.innerHTML = item.q;
+        renderMathIn(qEl);
+
+        document.getElementById("quizDiagram").innerHTML = item.svg;
+
+        var optsEl = document.getElementById("quizOptions");
+        optsEl.innerHTML = "";
+        var chosen = state.quizAnswers[state.quizIdx];
+        for (var k = 0; k < item.opts.length; k++) {
+          (function (idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.textContent = item.opts[idx];
+            if (chosen !== null) {
+              btn.disabled = true;
+              if (idx === item.ans) btn.classList.add("correct");
+              else if (idx === chosen) btn.classList.add("wrong");
+            }
+            btn.addEventListener("click", function () {
+              if (state.quizAnswers[state.quizIdx] !== null) return;
+              state.quizAnswers[state.quizIdx] = idx;
+              var isRight = idx === item.ans;
+              if (isRight) {
+                state.streak++;
+                popPill("hudStreakPill");
+                var bonus = state.streak >= 2 ? 5 : 0;
+                var msg = state.streak >= 2
+                  ? "ตอบถูก! คอมโบ 🔥x" + state.streak
+                  : "ตอบถูก! เยี่ยมมาก!";
+                awardXP(20 + bonus, msg, state.streak >= 2 ? "combo" : "explore", true);
+                setMascotTip(okLines[state.quizIdx % okLines.length], "🎉 ปังมาก!");
+              } else {
+                state.streak = 0;
+                persistGame();
+                updateGameHUD();
+                showToast("😅 เกือบถูกแล้ว ลองดูคำอธิบายนะ", "");
+                setMascotTip(errLines[state.quizIdx % errLines.length], "💪 สู้ต่อ!");
+              }
+              renderQuiz();
+            });
+            optsEl.appendChild(btn);
+          })(k);
+        }
+
+        var fb = document.getElementById("quizFeedback");
+        var nextBtn = document.getElementById("btnQuizNext");
+        if (chosen !== null) {
+          var ok = chosen === item.ans;
+          fb.className = "feedback-box show " + (ok ? "ok" : "err");
+          fb.textContent = ok
+            ? "✨ " + item.explain
+            : "ยังไม่ถูกนะ ลองสังเกตคำอธิบาย: " + item.explain;
+          nextBtn.style.display = state.quizIdx < quizData.length - 1 ? "inline-block" : "none";
+        } else {
+          fb.className = "feedback-box";
+          fb.textContent = "";
+          nextBtn.style.display = "none";
+        }
+
+        var sumEl = document.getElementById("quizSummary");
+        if (answeredCount === quizData.length) {
+          sumEl.classList.add("show");
+          var badgeMsg = score === 5
+            ? "🏆 เต็ม 5/5! สายตา 3D ระดับเทพจริงๆ!"
+            : score >= 3
+              ? "🌟 เก่งมาก ได้ " + score + "/5 คะแนน ไปต่อได้สบาย!"
+              : "💡 ได้ " + score + "/5 คะแนน ลองกลับไปหมุนห้องทดลอง 3D อีกรอบแล้วมาลุยใหม่นะ!";
+          sumEl.innerHTML = "<strong>" + badgeMsg + "</strong><div style='margin-top:4px;font-size:0.9em;color:var(--text-muted);'>ตอนนี้สะสมได้ " + state.xp + " XP · ระดับ " + getRankInfo(state.xp).label + "</div>";
+        } else {
+          sumEl.classList.remove("show");
+          sumEl.innerHTML = "";
+        }
+      }
+
+      document.getElementById("btnQuizNext").addEventListener("click", function () {
+        if (state.quizIdx < quizData.length - 1) {
+          state.quizIdx++;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById("btnQuizRestart").addEventListener("click", function () {
+        state.quizIdx = 0;
+        state.quizAnswers = [null, null, null, null, null];
+        setMascotTip("รีเซ็ตด่านแล้ว รอบนี้เก็บ 5/5 เต็มให้ได้เลยนะ! 🚀", "🔥 รอบใหม่!");
+        renderQuiz();
+      });
+
+      /* -----------------------------
+         Step Switching & Shortcuts
+      ----------------------------- */
+      function setStep(n) {
+        state.step = n;
+        var tabs = document.querySelectorAll(".step-tab");
+        var panels = document.querySelectorAll(".step-panel");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", parseInt(tabs[i].getAttribute("data-step"), 10) === n);
+        }
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].classList.toggle("active", panels[j].id === "step" + n);
+        }
+        if (n === 1) {
+          setMascotTip(solidTips[state.solid], "✨ ห้องทดลอง 3D");
+        } else if (n === 2) {
+          setMascotTip("ลองกดสลับมุมมอง Front · Side · Top ดูสิ เหมือนอ่านแผนที่เกม 3D เลย! ต่อบล็อกครบ 5 ครั้งรับโบนัส XP ด้วยนะ 🧊", "🗺️ แผนที่เกม 3D");
+        } else if (n === 3) {
+          setMascotTip("ด่านทดสอบเก็บ XP มาแล้ว! ตอบถูกข้อละ +20 XP ถ้าตอบถูกติดกันมีโบนัสคอมโบ 🔥 +5 XP ด้วยนะ", "🏆 ลุยเลย!");
+        }
+        resizeViewports();
+      }
+
+      var stepTabs = document.querySelectorAll(".step-tab");
+      for (var i = 0; i < stepTabs.length; i++) {
+        stepTabs[i].addEventListener("click", function () {
+          setStep(parseInt(this.getAttribute("data-step"), 10));
+        });
+      }
+
+      window.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setStep((state.step % 3) + 1);
+        } else if (e.key === "r" || e.key === "R") {
+          if (state.step === 1) orbit1.reset();
+          if (state.step === 2) setCam2View(0.72, 0.96, "btnCam3D");
+        }
+      });
+
+      /* -----------------------------
+         Init
+      ----------------------------- */
+      window.addEventListener("load", function () {
+        applyTheme();
+        applyFont();
+        updateGameHUD();
+        buildSolidMesh();
+        updateCrossSectionVisuals(false);
+        rebuildCubes();
+        renderQuiz();
+        resizeViewports();
+        renderMathIn(document.body);
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>

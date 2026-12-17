@@ -29,7 +29,7 @@ const LibraryUI = (() => {
     const {grade,tab,term,course,order}=state;
     const values={grade,tab:tab===3?0:tab,term,course,order};
     const filters=new URLSearchParams(Object.entries(values).filter(([,v])=>v)).toString();
-    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"],a[href^="p"][href$=".html"]')) {
+    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"],a[href^="m1-t"],a[href^="p"][href$=".html"]')) {
       const path=link.getAttribute('href').split('#')[0];
       link.setAttribute('href',path+(filters?'#library?'+filters:''));
     }
@@ -217,7 +217,7 @@ function card({s,r},index){
  const isList=state.view==='list',single=r||s.resources.length===1&&s.resources[0];
  const title=esc(nameOf({s,r})),active=saved.has(s.id),meta=s.grade?[Catalog.subject(s),terms[s.term]]:['คณิตรวม','ทุกระดับ'];
  if(state.grade&&Catalog.chapterLabel(s))meta.unshift(Catalog.chapterLabel(s));
- const short=Gallery.summaries[Gallery.lookup(s)?.[0]];
+ const short=!Object.hasOwn(Catalog.standalone,s.id)&&Gallery.summaries[Gallery.lookup(s)?.[0]];
  const body=esc((r?r.description||r.name:(originals.get(s.id)?.cover===s.cover&&originals.get(s.id)?.description===s.description&&short)||s.description)||s.resources[0].description||'');
 
  const link=single?destination(single,title,'open'):'<button class="open" data-choice="'+index+'">'+title+'</button>';

@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ม.1 เล่ม 2 บทที่ 4: สถิติ (1) | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f5ff;
+      --surface: #ffffff;
+      --surface-alt: #f3f4ff;
+      --border: #e5e7ff;
+      --text: #1e1b4b;
+      --text-muted: #5b5f87;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: #eef2ff;
+      --accent: #14b8a6;
+      --accent-soft: #ccfbf1;
+      --pink: #ec4899;
+      --pink-soft: #fce7f3;
+      --warn: #f59e0b;
+      --warn-soft: #fef3c7;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --shadow: 0 5px 0 rgba(99, 102, 241, 0.14);
+      --shadow-sm: 0 3px 0 rgba(99, 102, 241, 0.12);
+      --shadow-soft: 0 10px 26px rgba(99, 102, 241, 0.1);
+      --radius: 1.35rem;
+      --radius-sm: 1rem;
+      --base-font: 16px;
+      --c1: #6366f1;
+      --c2: #14b8a6;
+      --c3: #ec4899;
+      --c4: #f59e0b;
+      --c5: #10b981;
+      --c6: #8b5cf6;
+      --c7: #f43f5e;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111326;
+      --surface: #1b1e38;
+      --surface-alt: #24284a;
+      --border: #323762;
+      --text: #f1f5ff;
+      --text-muted: #a5acd3;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.22);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.2);
+      --pink: #f472b6;
+      --pink-soft: rgba(236, 72, 153, 0.2);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.2);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --shadow: 0 5px 0 rgba(5, 6, 18, 0.45);
+      --shadow-sm: 0 3px 0 rgba(5, 6, 18, 0.38);
+      --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    html.large-font {
+      --base-font: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.11) 0%, transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(236, 72, 153, 0.09) 0%, transparent 30%),
+        radial-gradient(circle at 85% 88%, rgba(20, 184, 166, 0.1) 0%, transparent 34%),
+        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 30%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.11) 0%, transparent 34%),
+        radial-gradient(circle at 82% 86%, rgba(20, 184, 166, 0.12) 0%, transparent 36%);
+    }
+
+    /* Classroom-First Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.08);
+      padding: 0.65rem 1rem;
+    }
+
+    html[data-theme="dark"] .toolbar {
+      background: rgba(27, 30, 56, 0.9);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .toolbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--spring), border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-tool:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .btn-tool.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.38);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3rem;
+    }
+
+    /* Gamification HUD */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0.65rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--pink-soft));
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .rank-chip.bump {
+      transform: scale(1.08);
+    }
+
+    .xp-track-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .xp-track {
+      width: 110px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+    }
+
+    .xp-track-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s var(--spring);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .stat-pill.xp {
+      background: var(--warn-soft);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    html[data-theme="dark"] .stat-pill.xp {
+      color: var(--warn);
+    }
+
+    .stat-pill.streak {
+      background: var(--pink-soft);
+      color: #be185d;
+      border-color: rgba(236, 72, 153, 0.26);
+    }
+
+    html[data-theme="dark"] .stat-pill.streak {
+      color: var(--pink);
+    }
+
+    .stat-pill.pop {
+      transform: scale(1.16);
+    }
+
+    /* Mascot Study Buddy Speech Bubble */
+    .mascot-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .mascot-avatar {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6366f1, #14b8a6);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 rgba(99, 102, 241, 0.25);
+      font-size: 1.65rem;
+      user-select: none;
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .mascot-bubble {
+      position: relative;
+      flex: 1;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.65rem 0.95rem;
+    }
+
+    .mascot-bubble::before {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      background: var(--surface-alt);
+      border-left: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    .mascot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .mascot-text {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s var(--spring), border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .step-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(99, 102, 241, 0.14);
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 5px 0 rgba(99, 102, 241, 0.26);
+    }
+
+    .step-num {
+      flex: 0 0 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .step-label-wrap {
+      min-width: 0;
+    }
+
+    .step-kicker {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .step-title {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .step-panel {
+      display: none;
+      animation: fadeSlide 0.24s var(--spring);
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .concept-box {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      transition: transform 0.18s var(--spring);
+    }
+
+    .concept-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .concept-box.stat {
+      border-left: 6px solid var(--success);
+      background: linear-gradient(180deg, var(--surface-alt), rgba(16, 185, 129, 0.06));
+    }
+
+    .concept-box.nonstat {
+      border-left: 6px solid var(--warn);
+      background: linear-gradient(180deg, var(--surface-alt), rgba(245, 158, 11, 0.06));
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-primary { background: var(--primary-soft); color: var(--primary); }
+    .pill-accent { background: var(--accent-soft); color: #0f766e; }
+    html[data-theme="dark"] .pill-accent { color: var(--accent); }
+    .pill-pink { background: var(--pink-soft); color: #be185d; }
+    html[data-theme="dark"] .pill-pink { color: var(--pink); }
+    .pill-success { background: var(--success-soft); color: #047857; }
+    html[data-theme="dark"] .pill-success { color: var(--success); }
+    .pill-warn { background: var(--warn-soft); color: #b45309; }
+    html[data-theme="dark"] .pill-warn { color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: #b91c1c; }
+    html[data-theme="dark"] .pill-danger { color: var(--danger); }
+
+    /* Springy Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #4338ca;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #4338ca;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.24);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #059669;
+    }
+
+    .btn-success:active:not(:disabled) {
+      box-shadow: 0 1px 0 #059669;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #d97706;
+    }
+
+    .btn-warn:active:not(:disabled) {
+      box-shadow: 0 1px 0 #d97706;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.84rem;
+    }
+
+    /* Step 1 Classifier */
+    .classifier-stage {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      text-align: center;
+    }
+
+    .question-quote {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0.75rem auto 1.15rem;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .classifier-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feedback-box.ok { border-left: 6px solid var(--success); }
+    .feedback-box.bad { border-left: 6px solid var(--pink); }
+
+    /* Step 2 Chart Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.48rem 0.4rem;
+      border-bottom: 1.5px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .data-table th {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .input-sm {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .input-sm:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding: 0.78rem 0.95rem;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .chart-stage {
+      position: relative;
+      min-height: 360px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      overflow-x: auto;
+    }
+
+    .pictogram-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .picto-row {
+      display: grid;
+      grid-template-columns: 135px minmax(0, 1fr) 72px;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .picto-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .picto-icons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .picto-icon-unit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      font-size: 1.35rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .picto-icon-partial {
+      position: relative;
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      overflow: hidden;
+    }
+
+    .picto-icon-partial-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .picto-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+
+    .pie-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .pie-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+
+    .pie-table th,
+    .pie-table td {
+      padding: 0.52rem 0.65rem;
+      border-bottom: 1.5px solid var(--border);
+      text-align: right;
+    }
+
+    .pie-table th:first-child,
+    .pie-table td:first-child {
+      text-align: left;
+    }
+
+    .pie-table tfoot td {
+      font-weight: 700;
+      background: var(--surface-alt);
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* Step 3 Quiz */
+    .quiz-progress {
+      height: 11px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--pink));
+      border-radius: 999px;
+      transition: width 0.3s var(--spring);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1.1rem;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--spring), border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+    }
+
+    /* Confetti Overlay (non-blocking) */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    #penCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pen-palette.open {
+      display: flex;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s var(--spring);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text);
+      transform: scale(1.18);
+    }
+
+    /* Cute Mini Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      pointer-events: none;
+      box-shadow: 0 8px 22px rgba(30, 27, 75, 0.25);
+      transition: opacity 0.22s ease, transform 0.25s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast.xp-toast {
+      background: linear-gradient(135deg, var(--primary), var(--pink));
+      color: #ffffff;
+    }
+
+    .shortcut-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      box-shadow: 0 2px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    @media (max-width: 960px) {
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+      .pie-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stepper,
+      .grid-2,
+      .grid-4,
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .picto-row {
+        grid-template-columns: 100px minmax(0, 1fr) 56px;
+      }
+      .hud-bar {
+        padding: 0.6rem 0.85rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/primary.css">
+  <link rel="stylesheet" href="assets/m1.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="เมนูบทเรียน">
+    <a class="back-library" href="index.html?grade=1&amp;term=2">‹ กลับคลังสื่อ</a>
+    <span>ม.1 · เทอม 2 · บท 4</span>
+    <a href="missions.html?activity=709">★ เก็บดาว</a>
+  </nav>
+  <!-- Classroom-First Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="brand-group">
+
+        <div class="brand-title">
+          <span class="brand-badge">KRU DO MATH • M.1 PLAYFUL EDITION ✨</span>
+          <h1 class="brand-heading">ม.1 เล่ม 2 บทที่ 4: สถิติ (1)</h1>
+        </div>
+      </div>
+
+      <div class="tool-actions">
+        <button type="button" id="btnFont" class="btn-tool" title="ขยายตัวอักษรสำหรับหน้าชั้นเรียน">A+</button>
+        <button type="button" id="btnTheme" class="btn-tool" title="สลับโหมดสว่าง / มืด">🌙 โหมดมืด</button>
+        <button type="button" id="btnPen" class="btn-tool" title="ปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="btnFullscreen" class="btn-tool" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Gamification HUD -->
+    <div class="hud-bar" aria-label="สถานะภารกิจนักสืบสถิติ">
+      <div class="hud-left">
+        <span id="rankBadge" class="rank-chip">🔎 Lv.1 นักเก็บข้อมูล</span>
+        <div class="xp-track-wrap">
+          <div class="xp-track" title="ความคืบหน้าสู่แรงก์ถัดไป">
+            <div id="xpTrackFill" class="xp-track-fill"></div>
+          </div>
+          <span id="xpNextLabel">อีก 80 XP</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <span id="xpBadge" class="stat-pill xp">⚡ 0 XP</span>
+        <span id="streakBadge" class="stat-pill streak">🔥 0</span>
+      </div>
+    </div>
+
+    <!-- Mascot Study Buddy Tip Box -->
+    <aside class="mascot-bar" aria-live="polite">
+      <div class="mascot-avatar" aria-hidden="true">📊</div>
+      <div class="mascot-bubble">
+        <div class="mascot-name">🕵️ น้องดาต้าสายสืบ • เคล็ดลับไวๆ</div>
+        <p id="mascotTip" class="mascot-text">
+          พร้อมสืบข้อมูลยัง? จำง่ายๆ เลย: คำถามไหนคำตอบ “ดิ้นได้หลายคน” นั่นแหละสายสถิติ! ลองเล่นเกมแยกประเภทด้านล่างเพื่อเก็บ XP กัน 🚀
+        </p>
+      </div>
+    </aside>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="stepper" aria-label="ลำดับการสอน 3 ขั้น">
+      <button type="button" class="step-btn active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 1 • สืบแนวคิด</span>
+          <span class="step-title">คำถามทางสถิติ &amp; เก็บข้อมูล</span>
+        </span>
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 2 • ลงมือสร้าง</span>
+          <span class="step-title">ห้องทดลองแผนภูมิ 4 แบบ</span>
+        </span>
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label-wrap">
+          <span class="step-kicker">ขั้นที่ 3 • ด่านบอส</span>
+          <span class="step-title">ทดสอบความเข้าใจ (6 ข้อ)</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: Statistical Questions & Data Collection -->
+    <section id="step1" class="step-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1.1 คำถามทางสถิติ vs คำถามที่ไม่ใช่คำถามทางสถิติ</h2>
+          <span class="pill pill-primary">✨ คีย์เวิร์ด: ข้อมูลต้องหลากหลาย (Variability)</span>
+        </div>
+        <div class="grid-2">
+          <div class="concept-box stat">
+            <span class="pill pill-success">✅ คำถามทางสถิติ (Statistical Question)</span>
+            <p style="margin:0.55rem 0 0;">
+              เป็นคำถามที่ต้อง<strong>เก็บรวบรวมข้อมูลจากหลายหน่วย</strong> และคำตอบมีโอกาส<strong>แตกต่างกันได้</strong> เพื่อนำมาวิเคราะห์แนวโน้มหรือความถี่
+            </p>
+            <p style="margin:0.45rem 0 0;color:var(--text-muted);font-size:0.9rem;">
+              ตัวอย่าง: "นักเรียนชั้น ม.1/1 ชอบดื่มเครื่องดื่มชนิดใดมากที่สุด"
+            </p>
+          </div>
+          <div class="concept-box nonstat">
+            <span class="pill pill-warn">🔒 ไม่ใช่คำถามทางสถิติ (Non-Statistical)</span>
+            <p style="margin:0.55rem 0 0;">
+              เป็นคำถามที่<strong>มีคำตอบเดียวแน่นอนตายตัว</strong> ไม่ต้องสำรวจการกระจายของข้อมูลจากกลุ่มตัวอย่าง
+            </p>
+            <p style="margin:0.45rem 0 0;color:var(--text-muted);font-size:0.9rem;">
+              ตัวอย่าง: "1 ชั่วโมง มีกี่นาที" หรือ "นายกรัฐมนตรีคนแรกของไทยคือใคร"
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin:1.15rem 0 0.65rem;font-size:1rem;">🎒 วิธีการเก็บรวบรวมข้อมูลที่นิยมใช้</h3>
+        <div class="grid-4">
+          <div class="concept-box">
+            <strong>👀 1. การสังเกต</strong>
+            <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">เฝ้าดูและจดบันทึก เช่น นับจำนวนรถหน้าโรงเรียน</div>
+          </div>
+          <div class="concept-box">
+            <strong>🎤 2. การสัมภาษณ์</strong>
+            <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">พูดคุยซักถามโดยตรง เหมาะกับข้อมูลเชิงลึก</div>
+          </div>
+          <div class="concept-box">
+            <strong>📝 3. แบบสอบถาม</strong>
+            <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">แจกแบบฟอร์ม/Google Form เก็บข้อมูลคนจำนวนมาก</div>
+          </div>
+          <div class="concept-box">
+            <strong>🧪 4. การทดลอง/ค้นคว้า</strong>
+            <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">วัดผลจากการทดลองหรือสืบค้นสถิติทางการ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1.2 เกมแยกประเภทคำถาม (Interactive Classifier)</h2>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <span id="clfScore" class="pill pill-accent">คะแนน: 0 / 8</span>
+            <button type="button" id="btnResetClf" class="btn btn-outline">รีเซ็ตชุดคำถาม</button>
+          </div>
+        </div>
+
+        <div class="classifier-stage">
+          <div id="clfProgress" style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">ข้อที่ 1 จาก 8</div>
+          <div id="clfQuestion" class="question-quote">กำลังโหลดคำถาม...</div>
+          <div class="classifier-actions">
+            <button type="button" id="btnAnsStat" class="btn btn-success">✓ เป็นคำถามทางสถิติ</button>
+            <button type="button" id="btnAnsNonStat" class="btn btn-warn">✕ ไม่ใช่คำถามทางสถิติ</button>
+            <button type="button" id="btnNextClf" class="btn btn-primary" style="display:none;">ข้อถัดไป →</button>
+          </div>
+          <div id="clfFeedback" class="feedback-box" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Interactive Chart Builder -->
+    <section id="step2" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. ห้องทดลองแผนภูมิ 4 แบบ (Interactive Chart Builder)</h2>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline preset-btn active" data-preset="subjects">📚 วิชาที่ชอบ</button>
+            <button type="button" class="btn btn-outline preset-btn" data-preset="snacks">🧁 ยอดขายขนม (2 ชุด)</button>
+            <button type="button" class="btn btn-outline preset-btn" data-preset="temp">🌡️ อุณหภูมิรายวัน</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <!-- Left: Editable Dataset -->
+          <div class="concept-box" style="padding:0.95rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+              <strong id="datasetName">ชุดข้อมูล: วิชาที่นักเรียนชอบ</strong>
+              <button type="button" id="btnAddRow" class="btn btn-primary" style="padding:0.36rem 0.78rem;font-size:0.82rem;">+ เพิ่มแถว</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รายการ</th>
+                    <th id="thSeries1" style="width:76px;">จำนวน</th>
+                    <th id="thSeries2" style="width:76px;display:none;">ชุดที่ 2</th>
+                    <th style="width:44px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="dataTbody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;font-size:0.86rem;color:var(--text-muted);">
+              <span id="datasetSummary">รวม N = 0</span>
+              <button type="button" id="btnResetData" class="btn btn-outline" style="padding:0.32rem 0.75rem;font-size:0.82rem;">คืนค่าเริ่มต้น</button>
+            </div>
+          </div>
+
+          <!-- Right: Chart Switcher & Render Stage -->
+          <div>
+            <div class="chart-tabs">
+              <button type="button" class="btn btn-outline chart-tab active" data-chart="pictogram">🖼️ แผนภูมิรูปภาพ</button>
+              <button type="button" class="btn btn-outline chart-tab" data-chart="bar">📊 แผนภูมิแท่ง</button>
+              <button type="button" class="btn btn-outline chart-tab" data-chart="line">📈 กราฟเส้น</button>
+              <button type="button" class="btn btn-outline chart-tab" data-chart="pie">🥧 แผนภูมิวงกลม</button>
+            </div>
+
+            <div id="chartControls" class="chart-controls"></div>
+            <div id="chartStage" class="chart-stage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Quiz -->
+    <section id="step3" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">3. ทดสอบความเข้าใจ เรื่อง สถิติ (1)</h2>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <span id="quizScoreBadge" class="pill pill-pink">คะแนน: 0 / 6</span>
+            <button type="button" id="btnRestartQuiz" class="btn btn-outline">ทำแบบทดสอบใหม่</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress">
+          <div id="quizProgressFill" class="quiz-progress-fill" style="width:0%;"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <div class="shortcut-bar">
+      <span>คีย์ลัดหน้าชั้นเรียน: <kbd>Space</kbd> ขั้นถัดไป &nbsp;•&nbsp; <kbd>R</kbd> รีเซ็ตขั้นปัจจุบัน</span>
+      <span>KRU DO MATH • สื่อการสอนคณิตศาสตร์ ม.1</span>
+    </div>
+  </main>
+
+  <!-- Non-blocking Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Touch-safe Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch-btn active" data-color="#ef4444" style="background:#ef4444;" title="สีแดง"></button>
+    <button type="button" class="swatch-btn" data-color="#6366f1" style="background:#6366f1;" title="สีคราม"></button>
+    <button type="button" class="swatch-btn" data-color="#14b8a6" style="background:#14b8a6;" title="สีเขียวมิ้นต์"></button>
+    <button type="button" class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b;" title="สีส้ม"></button>
+    <button type="button" id="btnPenUndo" class="btn-tool" style="padding:0.3rem 0.65rem;font-size:0.82rem;">↩ ย้อนกลับ</button>
+    <button type="button" id="btnPenClear" class="btn-tool" style="padding:0.3rem 0.65rem;font-size:0.82rem;">🧹 ล้าง</button>
+    <button type="button" id="btnPenClose" class="btn-tool" style="padding:0.3rem 0.65rem;font-size:0.82rem;">ปิดปากกา</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const COLORS = ["#6366f1", "#14b8a6", "#ec4899", "#f59e0b", "#10b981", "#8b5cf6", "#f43f5e"];
+
+      const RANKS = [
+        { level: 1, minXp: 0, icon: "🔎", title: "Lv.1 นักเก็บข้อมูล" },
+        { level: 2, minXp: 80, icon: "📊", title: "Lv.2 นักสืบกราฟ" },
+        { level: 3, minXp: 180, icon: "🏆", title: "Lv.3 มาสเตอร์สถิติ" }
+      ];
+
+      const STEP_TIPS = {
+        1: "พร้อมสืบข้อมูลยัง? จำง่ายๆ เลย: คำถามไหนคำตอบ “ดิ้นได้หลายคน” นั่นแหละสายสถิติ! ลองเล่นเกมแยกประเภทด้านล่างเพื่อเก็บ XP กัน 🚀",
+        2: "ลองกดสลับชุดข้อมูลหรือแก้ตัวเลขในตารางเองได้เลย! ทุกครั้งที่ลองสำรวจเครื่องมือใหม่ๆ รับ XP ฟรีด้วยนะ ✨",
+        3: "ถึงด่านบอสแล้ว! อ่านโจทย์ดีๆ ระวังหลงกลรูปครึ่งรูปกับสูตรมุมวงกลม สู้ๆ น้องดาต้าเชียร์อยู่ข้างๆ 📣"
+      };
+
+      const CHART_TIPS = {
+        pictogram: "แผนภูมิรูปภาพ: เปลี่ยนสเกล ‘1 รูป แทนค่า’ แล้วดูรูปครึ่งรูป 👀 คล้ายแบ่งพิซซ่าให้เพื่อนเท่าๆ กันเลย!",
+        bar: "แผนภูมิแท่ง: ลองสลับแนวตั้ง-แนวนอน หรือเปิดโหมดเปรียบเทียบ 2 ชุด เทียบความต่างแบบเห็นปุ๊บรู้ปั๊บ!",
+        line: "กราฟเส้น: พระเอกของข้อมูลตามเวลา! ดูมุมขึ้น-ลงของเส้นแล้วเดาแนวโน้มได้เลย 📈",
+        pie: "แผนภูมิวงกลม: สูตรเด็ดจำไว ‘ส่วนย่อย ÷ ทั้งหมด × 360°’ 🍰 รวมทุกช่องแล้วต้องได้ 360° และ 100% เป๊ะ!"
+      };
+
+      const state = {
+        step: 1,
+        clfIndex: 0,
+        clfScore: 0,
+        clfAnswered: false,
+        presetKey: "subjects",
+        rows: [],
+        series1Label: "จำนวน (คน)",
+        series2Label: "สัปดาห์ที่ 2",
+        hasSeries2: false,
+        chartType: "pictogram",
+        pictoScale: 4,
+        pictoIcon: "📚",
+        barOrientation: "vertical",
+        barMode: "single",
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false,
+        quizFinished: false,
+        penActive: false,
+        penColor: "#ef4444",
+        penStrokes: [],
+        xp: 0,
+        streak: 0,
+        explored: {}
+      };
+
+      const PRESETS = {
+        subjects: {
+          title: "ชุดข้อมูล: วิชาที่นักเรียน ม.1/1 ชอบ",
+          series1Label: "จำนวน (คน)",
+          series2Label: "ม.1/2 (คน)",
+          hasSeries2: false,
+          pictoScale: 4,
+          pictoIcon: "📚",
+          rows: [
+            { label: "คณิตศาสตร์", v1: 12, v2: 10 },
+            { label: "วิทยาศาสตร์", v1: 10, v2: 11 },
+            { label: "ภาษาอังกฤษ", v1: 8, v2: 9 },
+            { label: "ภาษาไทย", v1: 6, v2: 5 },
+            { label: "พลศึกษา", v1: 4, v2: 5 }
+          ]
+        },
+        snacks: {
+          title: "ชุดข้อมูล: ยอดขายขนมสหกรณ์ (ชิ้น)",
+          series1Label: "สัปดาห์ที่ 1",
+          series2Label: "สัปดาห์ที่ 2",
+          hasSeries2: true,
+          pictoScale: 5,
+          pictoIcon: "🧁",
+          rows: [
+            { label: "จันทร์", v1: 25, v2: 30 },
+            { label: "อังคาร", v1: 30, v2: 28 },
+            { label: "พุธ", v1: 20, v2: 35 },
+            { label: "พฤหัสฯ", v1: 35, v2: 40 },
+            { label: "ศุกร์", v1: 40, v2: 45 }
+          ]
+        },
+        temp: {
+          title: "ชุดข้อมูล: อุณหภูมิสูงสุดรายวัน (°C)",
+          series1Label: "อุณหภูมิ (°C)",
+          series2Label: "สัปดาห์ก่อน",
+          hasSeries2: false,
+          pictoScale: 5,
+          pictoIcon: "🌡️",
+          rows: [
+            { label: "จันทร์", v1: 31, v2: 30 },
+            { label: "อังคาร", v1: 32, v2: 31 },
+            { label: "พุธ", v1: 34, v2: 32 },
+            { label: "พฤหัสฯ", v1: 33, v2: 34 },
+            { label: "ศุกร์", v1: 30, v2: 33 },
+            { label: "เสาร์", v1: 29, v2: 31 },
+            { label: "อาทิตย์", v1: 31, v2: 30 }
+          ]
+        }
+      };
+
+      const CLF_ITEMS = [
+        {
+          q: "นักเรียนชั้น ม.1/1 ชอบรับประทานเมนูอาหารกลางวันใดมากที่สุด",
+          isStat: true,
+          exp: "เป็นคำถามทางสถิติ เพราะต้องสอบถามนักเรียนหลายคน และแต่ละคนอาจชอบเมนูที่แตกต่างกัน จึงต้องเก็บรวบรวมข้อมูลด้วยแบบสอบถามหรือการสำรวจ"
+        },
+        {
+          q: "1 กิโลเมตร เท่ากับกี่เมตร",
+          isStat: false,
+          exp: "ไม่ใช่คำถามทางสถิติ เพราะมีคำตอบที่แน่นอนเพียงคำตอบเดียวคือ 1,000 เมตร ไม่มีการกระจายของข้อมูล"
+        },
+        {
+          q: "ในแต่ละวันของเดือนธันวาคม นักเรียนในห้องใช้เวลาเดินทางมาโรงเรียนกี่นาที",
+          isStat: true,
+          exp: "เป็นคำถามทางสถิติ เพราะนักเรียนแต่ละคนอยู่ไกลไม่เท่ากัน เวลาเดินทางจึงแปรผันแตกต่างกัน"
+        },
+        {
+          q: "โรงเรียนดงพลองพิทยาคมตั้งอยู่ในจังหวัดใด",
+          isStat: false,
+          exp: "ไม่ใช่คำถามทางสถิติ เพราะคำตอบมีเพียงหนึ่งเดียวตายตัว (จังหวัดบุรีรัมย์) ไม่ต้องเก็บข้อมูลเพื่อวิเคราะห์การกระจาย"
+        },
+        {
+          q: "ปริมาณขยะพลาสติกที่โรงเรียนคัดแยกได้ในแต่ละสัปดาห์เป็นกี่กิโลกรัม",
+          isStat: true,
+          exp: "เป็นคำถามทางสถิติ เพราะปริมาณขยะในแต่ละสัปดาห์เปลี่ยนแปลงได้ ต้องชั่งตวงและบันทึกต่อเนื่อง"
+        },
+        {
+          q: "ผลบวกของมุมภายในรูปสามเหลี่ยมเท่ากับกี่องศา",
+          isStat: false,
+          exp: "ไม่ใช่คำถามทางสถิติ เพราะเป็นสมบัติทางเรขาคณิตที่มีคำตอบตายตัวคือ 180 องศา"
+        },
+        {
+          q: "นักเรียนชั้น ม.1 อ่านหนังสือเฉลี่ยวันละกี่ชั่วโมง",
+          isStat: true,
+          exp: "เป็นคำถามทางสถิติ เพราะต้องเก็บข้อมูลเวลาอ่านหนังสือของนักเรียนทุกคน ซึ่งแต่ละคนใช้เวลาไม่เท่ากัน"
+        },
+        {
+          q: "วันขึ้นปีใหม่สากลตรงกับวันที่เท่าใดของทุกปี",
+          isStat: false,
+          exp: "ไม่ใช่คำถามทางสถิติ เพราะเป็นข้อเท็จจริงที่มีคำตอบเดียวตายตัว คือ วันที่ 1 มกราคม"
+        }
+      ];
+
+      const QUIZ_ITEMS = [
+        {
+          q: "ข้อใดต่อไปนี้เป็น \"คำถามทางสถิติ\"?",
+          svg: "",
+          options: [
+            "ประเทศไทยมีทั้งหมดกี่จังหวัด",
+            "ส่วนสูงของนักเรียนชั้น ม.1/2 มีการกระจายตัวอย่างไร",
+            "รูปสี่เหลี่ยมจัตุรัสมีแกนสมมาตรกี่แกน",
+            "วันครูแห่งชาติตรงกับวันที่เท่าใด"
+          ],
+          ans: 1,
+          exp: "คำถามทางสถิติต้องมีคำตอบที่หลากหลายจากกลุ่มข้อมูล ซึ่งส่วนสูงของนักเรียนแต่ละคนในห้อง ม.1/2 แตกต่างกันได้ ส่วนตัวเลือกอื่นมีคำตอบเดียวตายตัว"
+        },
+        {
+          q: "จากแผนภูมิรูปภาพด้านล่าง (กำหนดให้ 🍎 1 รูป แทนนักเรียน 4 คน) นักเรียนที่ชอบแอปเปิลมีกี่คน?",
+          svg: `<svg viewBox="0 0 420 110" width="100%" style="max-width:420px;display:block;margin:0.65rem auto;background:var(--surface);border:2px solid var(--border);border-radius:14px;">
+            <text x="16" y="34" font-size="14" font-weight="700" fill="currentColor">มะม่วง</text>
+            <text x="110" y="36" font-size="20">🍎 🍎</text>
+            <text x="16" y="74" font-size="14" font-weight="700" fill="currentColor">แอปเปิล</text>
+            <text x="110" y="76" font-size="20">🍎 🍎 🍎</text>
+            <text x="193" y="76" font-size="20" opacity="0.55">◐</text>
+            <text x="218" y="74" font-size="12" fill="var(--text-muted)">(ครึ่งรูป)</text>
+            <text x="16" y="100" font-size="11" fill="var(--text-muted)">กำหนดให้ 🍎 1 รูป แทน 4 คน</text>
+          </svg>`,
+          options: ["10 คน", "12 คน", "14 คน", "16 คน"],
+          ans: 2,
+          exp: "แถวแอปเปิลมีรูปเต็ม 3 รูป และครึ่งรูป 1 รูป ดังนั้นจำนวนนักเรียนเท่ากับ $(3 \\times 4) + (0.5 \\times 4) = 12 + 2 = 14$ คน"
+        },
+        {
+          q: "ในการสำรวจนักเรียนทั้งหมด $N = 40$ คน มีนักเรียนชอบวิชาคณิตศาสตร์ $f = 10$ คน เมื่อนำไปเขียนแผนภูมิวงกลม จะมีขนาดมุมที่จุดศูนย์กลางกี่องศา?",
+          svg: "",
+          options: ["$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "$100^\\circ$"],
+          ans: 2,
+          exp: "ใช้สูตร $\\text{มุมที่จุดศูนย์กลาง} = \\frac{f}{N} \\times 360^\\circ = \\frac{10}{40} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$"
+        },
+        {
+          q: "แผนภูมิวงกลมแสดงรายจ่ายประจำเดือนของนักเรียน (รวม $1,200$ บาท) หมวด \"ค่าอาหาร\" มีขนาดมุมที่จุดศูนย์กลาง $150^\\circ$ คิดเป็นกี่บาท?",
+          svg: "",
+          options: ["400 บาท", "450 บาท", "500 บาท", "600 บาท"],
+          ans: 2,
+          exp: "เทียบสัดส่วนจาก $360^\\circ$: $\\text{ค่าอาหาร} = \\frac{150^\\circ}{360^\\circ} \\times 1,200 = \\frac{5}{12} \\times 1,200 = 500$ บาท"
+        },
+        {
+          q: "ถ้าครูต้องการแสดง \"การเปลี่ยนแปลงของอุณหภูมิเฉลี่ยรายเดือนตั้งแต่เดือนมกราคมถึงธันวาคม\" ควรเลือกใช้แผนภูมิชนิดใดจึงจะเห็นแนวโน้มชัดเจนที่สุด?",
+          svg: "",
+          options: ["แผนภูมิรูปภาพ", "แผนภูมิวงกลม", "กราฟเส้น", "แผนภูมิแท่งเปรียบเทียบ"],
+          ans: 2,
+          exp: "กราฟเส้น (Line Graph) เหมาะที่สุดสำหรับข้อมูลอนุกรมเวลา (Time-series) ที่ต้องการสังเกตแนวโน้มการเพิ่มขึ้นหรือลดลงอย่างต่อเนื่อง"
+        },
+        {
+          q: "จากแผนภูมิแท่งเปรียบเทียบยอดขาย (ชิ้น) ในวันศุกร์ สัปดาห์ที่ 2 ขายได้มากกว่าสัปดาห์ที่ 1 กี่ชิ้น?",
+          svg: `<svg viewBox="0 0 360 140" width="100%" style="max-width:360px;display:block;margin:0.65rem auto;background:var(--surface);border:2px solid var(--border);border-radius:14px;">
+            <line x1="50" y1="110" x2="320" y2="110" stroke="var(--border)" stroke-width="2"/>
+            <rect x="85" y="50" width="38" height="60" rx="6" fill="#6366f1"/>
+            <text x="104" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">30</text>
+            <rect x="130" y="30" width="38" height="80" rx="6" fill="#14b8a6"/>
+            <text x="149" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">40</text>
+            <text x="126" y="128" text-anchor="middle" font-size="12" fill="currentColor">วันศุกร์</text>
+            <rect x="215" y="32" width="12" height="12" rx="3" fill="#6366f1"/>
+            <text x="232" y="42" font-size="11" fill="currentColor">สัปดาห์ที่ 1</text>
+            <rect x="215" y="54" width="12" height="12" rx="3" fill="#14b8a6"/>
+            <text x="232" y="64" font-size="11" fill="currentColor">สัปดาห์ที่ 2</text>
+          </svg>`,
+          options: ["5 ชิ้น", "10 ชิ้น", "15 ชิ้น", "20 ชิ้น"],
+          ans: 1,
+          exp: "ในวันศุกร์ สัปดาห์ที่ 2 ขายได้ $40$ ชิ้น และสัปดาห์ที่ 1 ขายได้ $30$ ชิ้น ดังนั้นขายได้มากกว่า $40 - 30 = 10$ ชิ้น"
+        }
+      ];
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function showToast(msg, isXp) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.toggle("xp-toast", Boolean(isXp));
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      function setMascotTip(text) {
+        const el = $("mascotTip");
+        if (el) el.textContent = text;
+      }
+
+      function renderMath(target) {
+        if (typeof renderMathInElement === "function") {
+          try {
+            renderMathInElement(target || document.body, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // ignore KaTeX parse errors
+          }
+        }
+      }
+
+      function safeStorageGet(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {
+          // ignore in sandboxed iframe
+        }
+      }
+
+      // Gamification Helpers
+      function getRankInfo(xp) {
+        let current = RANKS[0];
+        let next = RANKS[1] || null;
+        for (let i = 0; i < RANKS.length; i += 1) {
+          if (xp >= RANKS[i].minXp) {
+            current = RANKS[i];
+            next = RANKS[i + 1] || null;
+          }
+        }
+        return { current, next };
+      }
+
+      function updateHud(animateXp, animateStreak, rankChanged) {
+        const { current, next } = getRankInfo(state.xp);
+        $("rankBadge").textContent = `${current.icon} ${current.title}`;
+        $("xpBadge").textContent = `⚡ ${state.xp} XP`;
+        $("streakBadge").textContent = `🔥 ${state.streak}`;
+
+        if (next) {
+          const span = next.minXp - current.minXp;
+          const pct = Math.min(100, Math.round(((state.xp - current.minXp) / span) * 100));
+          $("xpTrackFill").style.width = `${pct}%`;
+          $("xpNextLabel").textContent = `อีก ${next.minXp - state.xp} XP`;
+        } else {
+          $("xpTrackFill").style.width = "100%";
+          $("xpNextLabel").textContent = "แรงก์สูงสุด!";
+        }
+
+        if (animateXp) {
+          $("xpBadge").classList.add("pop");
+          setTimeout(() => $("xpBadge").classList.remove("pop"), 280);
+        }
+        if (animateStreak) {
+          $("streakBadge").classList.add("pop");
+          setTimeout(() => $("streakBadge").classList.remove("pop"), 280);
+        }
+        if (rankChanged) {
+          $("rankBadge").classList.add("bump");
+          setTimeout(() => $("rankBadge").classList.remove("bump"), 360);
+        }
+      }
+
+      function saveGamification() {
+        safeStorageSet("krudomath_m1_stat1_xp", String(state.xp));
+        safeStorageSet("krudomath_m1_stat1_streak", String(state.streak));
+      }
+
+      function awardXp(amount, label, options) {
+        const opts = options || {};
+        const prevLevel = getRankInfo(state.xp).current.level;
+        state.xp += amount;
+        if (opts.streakInc) state.streak += 1;
+        const newInfo = getRankInfo(state.xp);
+        const leveledUp = newInfo.current.level > prevLevel;
+
+        saveGamification();
+        updateHud(true, Boolean(opts.streakInc), leveledUp);
+
+        if (leveledUp) {
+          launchConfetti(48);
+          showToast(`🎉 เลื่อนระดับ! ${newInfo.current.icon} ${newInfo.current.title}`, true);
+          setMascotTip(`ว้าววว! อัปเป็น ${newInfo.current.title} แล้ว เท่มาก! ลุยด่านต่อไปเลย 🥳`);
+        } else {
+          if (opts.confetti) launchConfetti(26);
+          if (label) showToast(`${label} (+${amount} XP)`, true);
+        }
+      }
+
+      function resetStreak() {
+        state.streak = 0;
+        saveGamification();
+        updateHud(false, false, false);
+      }
+
+      function rewardExploreOnce(key, amount, label) {
+        if (state.explored[key]) return;
+        state.explored[key] = true;
+        awardXp(amount, label, { confetti: false, streakInc: false });
+      }
+
+      // Lightweight Non-blocking Confetti Pop
+      const confettiCanvas = $("confettiCanvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+      let confettiParticles = [];
+      let confettiRaf = null;
+
+      function resizeConfettiCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function launchConfetti(count) {
+        resizeConfettiCanvas();
+        const originX = window.innerWidth * 0.5;
+        const originY = window.innerHeight * 0.3;
+        for (let i = 0; i < count; i += 1) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 6.5;
+          confettiParticles.push({
+            x: originX + (Math.random() - 0.5) * 140,
+            y: originY + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 5 + Math.random() * 5,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 0.25,
+            alpha: 1
+          });
+        }
+        if (!confettiRaf) {
+          confettiRaf = requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function tickConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles = confettiParticles.filter((p) => p.alpha > 0.04 && p.y < confettiCanvas.height + 20);
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.18;
+          p.rot += p.vr;
+          p.alpha -= 0.016;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.globalAlpha = Math.max(0, p.alpha);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          confettiCtx.restore();
+        }
+        if (confettiParticles.length > 0) {
+          confettiRaf = requestAnimationFrame(tickConfetti);
+        } else {
+          confettiRaf = null;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // Toolbar Actions
+
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        $("btnTheme").textContent = theme === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+        safeStorageSet("krudomath_theme", theme);
+      }
+
+      function applyFont(isLarge) {
+        document.documentElement.classList.toggle("large-font", isLarge);
+        $("btnFont").classList.toggle("active", isLarge);
+        safeStorageSet("krudomath_large_font", isLarge ? "1" : "0");
+      }
+
+      $("btnTheme").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(cur === "light" ? "dark" : "light");
+      });
+
+      $("btnFont").addEventListener("click", () => {
+        const isLarge = !document.documentElement.classList.contains("large-font");
+        applyFont(isLarge);
+        showToast(isLarge ? "ขยายตัวอักษรใหญ่ขึ้นแล้ว 👀" : "กลับสู่ขนาดตัวอักษรปกติ");
+      });
+
+      $("btnFullscreen").addEventListener("click", () => {
+        try {
+          if (!document.fullscreenElement) {
+            const p = document.documentElement.requestFullscreen();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => showToast("เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในหน้าต่างนี้"));
+            }
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast("ไม่สามารถเปิดโหมดเต็มจอได้ในสภาพแวดล้อมนี้");
+        }
+      });
+
+      // Step Navigation
+      function setStep(stepNum) {
+        state.step = stepNum;
+        document.querySelectorAll(".step-btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.step) === stepNum);
+        });
+        document.querySelectorAll(".step-panel").forEach((panel, idx) => {
+          panel.classList.toggle("active", idx + 1 === stepNum);
+        });
+        if (stepNum === 2) {
+          setMascotTip(CHART_TIPS[state.chartType] || STEP_TIPS[2]);
+        } else {
+          setMascotTip(STEP_TIPS[stepNum]);
+        }
+        renderMath(document.getElementById("step" + stepNum));
+      }
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setStep(Number(btn.dataset.step)));
+      });
+
+      // Step 1: Classifier
+      function renderClassifier() {
+        const item = CLF_ITEMS[state.clfIndex];
+        $("clfScore").textContent = `คะแนน: ${state.clfScore} / ${CLF_ITEMS.length}`;
+        $("clfProgress").textContent = `ข้อที่ ${state.clfIndex + 1} จาก ${CLF_ITEMS.length}`;
+        $("clfQuestion").textContent = `"${item.q}"`;
+        $("btnAnsStat").disabled = state.clfAnswered;
+        $("btnAnsNonStat").disabled = state.clfAnswered;
+        $("btnNextClf").style.display = state.clfAnswered ? "inline-flex" : "none";
+        $("btnNextClf").textContent = state.clfIndex < CLF_ITEMS.length - 1 ? "ข้อถัดไป →" : "ดูสรุป / เริ่มใหม่ ↻";
+        if (!state.clfAnswered) {
+          $("clfFeedback").style.display = "none";
+        }
+      }
+
+      function answerClassifier(userSaysStat) {
+        if (state.clfAnswered) return;
+        state.clfAnswered = true;
+        const item = CLF_ITEMS[state.clfIndex];
+        const ok = userSaysStat === item.isStat;
+        if (ok) {
+          state.clfScore += 1;
+          awardXp(15, "สืบแม่นมาก!", { confetti: true, streakInc: true });
+          setMascotTip("ปังมาก! ตาไวแบบนักสืบตัวจริง ลองข้อต่อไปเลยมั้ย? 🔥");
+        } else {
+          resetStreak();
+          setMascotTip("เกือบถูกแล้ว! ลองเช็กอีกรอบว่าคำถามนี้ต้องถามหลายคนไหมนะ 💡");
+        }
+        const fb = $("clfFeedback");
+        fb.className = "feedback-box " + (ok ? "ok" : "bad");
+        fb.style.display = "block";
+        fb.innerHTML = `
+          <div style="font-weight:700;margin-bottom:0.35rem;color:${ok ? "var(--success)" : "var(--pink)"};">
+            ${ok ? "✓ เป๊ะเลย!" : "✕ ยังไม่ถูกน้าา"} — ${item.isStat ? "เป็นคำถามทางสถิติ" : "ไม่ใช่คำถามทางสถิติ"}
+          </div>
+          <div>${item.exp}</div>
+        `;
+        renderClassifier();
+      }
+
+      $("btnAnsStat").addEventListener("click", () => answerClassifier(true));
+      $("btnAnsNonStat").addEventListener("click", () => answerClassifier(false));
+      $("btnNextClf").addEventListener("click", () => {
+        if (state.clfIndex < CLF_ITEMS.length - 1) {
+          state.clfIndex += 1;
+          state.clfAnswered = false;
+        } else {
+          state.clfIndex = 0;
+          state.clfScore = 0;
+          state.clfAnswered = false;
+          showToast("เริ่มชุดคำถามแยกประเภทใหม่อีกครั้ง ↻");
+        }
+        renderClassifier();
+      });
+      $("btnResetClf").addEventListener("click", () => {
+        state.clfIndex = 0;
+        state.clfScore = 0;
+        state.clfAnswered = false;
+        renderClassifier();
+      });
+
+      // Step 2: Interactive Chart Lab
+      function loadPreset(key, fromUser) {
+        const p = PRESETS[key];
+        state.presetKey = key;
+        state.rows = p.rows.map((r) => ({ label: r.label, v1: r.v1, v2: r.v2 }));
+        state.series1Label = p.series1Label;
+        state.series2Label = p.series2Label;
+        state.hasSeries2 = p.hasSeries2;
+        state.pictoScale = p.pictoScale;
+        state.pictoIcon = p.pictoIcon;
+        state.barMode = p.hasSeries2 ? "grouped" : "single";
+        if (key === "temp") state.chartType = "line";
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === key);
+        });
+        document.querySelectorAll(".chart-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.chart === state.chartType);
+        });
+        renderDataTable();
+        renderChartLab();
+        if (fromUser) {
+          setMascotTip(CHART_TIPS[state.chartType] || STEP_TIPS[2]);
+          rewardExploreOnce(`preset_${key}`, 8, "สำรวจชุดข้อมูลใหม่!");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderDataTable() {
+        const p = PRESETS[state.presetKey];
+        $("datasetName").textContent = p.title;
+        $("thSeries1").textContent = state.series1Label;
+        $("thSeries2").textContent = state.series2Label;
+        $("thSeries2").style.display = state.hasSeries2 ? "" : "none";
+
+        const tbody = $("dataTbody");
+        tbody.innerHTML = state.rows
+          .map((row, idx) => {
+            return `
+              <tr>
+                <td><input type="text" class="input-sm row-label" data-idx="${idx}" value="${escapeHtml(row.label)}" /></td>
+                <td><input type="number" min="0" step="1" class="input-sm row-v1" data-idx="${idx}" value="${row.v1}" /></td>
+                ${state.hasSeries2 ? `<td><input type="number" min="0" step="1" class="input-sm row-v2" data-idx="${idx}" value="${row.v2}" /></td>` : ""}
+                <td><button type="button" class="btn btn-danger-soft row-del" data-idx="${idx}" title="ลบแถว">✕</button></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        const total1 = state.rows.reduce((acc, r) => acc + (Number(r.v1) || 0), 0);
+        const total2 = state.rows.reduce((acc, r) => acc + (Number(r.v2) || 0), 0);
+        $("datasetSummary").textContent = state.hasSeries2
+          ? `รวมชุดที่ 1 = ${total1} | ชุดที่ 2 = ${total2}`
+          : `รวมทั้งหมด N = ${total1}`;
+      }
+
+      $("dataTbody").addEventListener("input", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        if (Number.isNaN(idx) || !state.rows[idx]) return;
+        if (e.target.classList.contains("row-label")) {
+          state.rows[idx].label = e.target.value || `รายการ ${idx + 1}`;
+        } else if (e.target.classList.contains("row-v1")) {
+          state.rows[idx].v1 = Math.max(0, Number(e.target.value) || 0);
+        } else if (e.target.classList.contains("row-v2")) {
+          state.rows[idx].v2 = Math.max(0, Number(e.target.value) || 0);
+        }
+        const total1 = state.rows.reduce((acc, r) => acc + (Number(r.v1) || 0), 0);
+        const total2 = state.rows.reduce((acc, r) => acc + (Number(r.v2) || 0), 0);
+        $("datasetSummary").textContent = state.hasSeries2
+          ? `รวมชุดที่ 1 = ${total1} | ชุดที่ 2 = ${total2}`
+          : `รวมทั้งหมด N = ${total1}`;
+        renderChartLab();
+        rewardExploreOnce("edit_data", 10, "ลองปรับข้อมูลเอง!");
+      });
+
+      $("dataTbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".row-del");
+        if (!btn) return;
+        if (state.rows.length <= 2) {
+          showToast("ควรมีข้อมูลอย่างน้อย 2 รายการน้า");
+          return;
+        }
+        const idx = Number(btn.dataset.idx);
+        state.rows.splice(idx, 1);
+        renderDataTable();
+        renderChartLab();
+      });
+
+      $("btnAddRow").addEventListener("click", () => {
+        if (state.rows.length >= 8) {
+          showToast("เพิ่มได้สูงสุด 8 รายการเพื่อให้อ่านชัดหน้าชั้นเรียน");
+          return;
+        }
+        state.rows.push({ label: `รายการ ${state.rows.length + 1}`, v1: 6, v2: 8 });
+        renderDataTable();
+        renderChartLab();
+        rewardExploreOnce("add_row", 10, "เพิ่มแถวข้อมูลใหม่!");
+      });
+
+      $("btnResetData").addEventListener("click", () => loadPreset(state.presetKey, false));
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => loadPreset(btn.dataset.preset, true));
+      });
+
+      document.querySelectorAll(".chart-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.chartType = tab.dataset.chart;
+          document.querySelectorAll(".chart-tab").forEach((t) => {
+            t.classList.toggle("active", t.dataset.chart === state.chartType);
+          });
+          setMascotTip(CHART_TIPS[state.chartType] || STEP_TIPS[2]);
+          renderChartLab();
+          rewardExploreOnce(`chart_${state.chartType}`, 10, "ลองแผนภูมิแบบใหม่!");
+        });
+      });
+
+      function renderChartControls() {
+        const box = $("chartControls");
+        if (state.chartType === "pictogram") {
+          box.innerHTML = `
+            <span style="font-weight:700;">1 รูป แทนค่า:</span>
+            ${[1, 2, 4, 5, 10]
+              .map(
+                (s) =>
+                  `<button type="button" class="btn btn-outline scale-btn ${state.pictoScale === s ? "active" : ""}" data-scale="${s}" style="padding:0.32rem 0.65rem;font-size:0.86rem;">${s}</button>`
+              )
+              .join("")}
+            <span style="margin-left:0.5rem;font-weight:700;">สัญลักษณ์:</span>
+            ${["📚", "🍎", "🧁", "⭐", "👤"]
+              .map(
+                (ic) =>
+                  `<button type="button" class="btn btn-outline icon-btn ${state.pictoIcon === ic ? "active" : ""}" data-icon="${ic}" style="padding:0.28rem 0.55rem;font-size:1rem;">${ic}</button>`
+              )
+              .join("")}
+          `;
+        } else if (state.chartType === "bar") {
+          box.innerHTML = `
+            <span style="font-weight:700;">ทิศทาง:</span>
+            <button type="button" class="btn btn-outline orient-btn ${state.barOrientation === "vertical" ? "active" : ""}" data-orient="vertical" style="padding:0.32rem 0.7rem;font-size:0.86rem;">แนวตั้ง</button>
+            <button type="button" class="btn btn-outline orient-btn ${state.barOrientation === "horizontal" ? "active" : ""}" data-orient="horizontal" style="padding:0.32rem 0.7rem;font-size:0.86rem;">แนวนอน</button>
+            <span style="margin-left:0.5rem;font-weight:700;">รูปแบบ:</span>
+            <button type="button" class="btn btn-outline barmode-btn ${state.barMode === "single" ? "active" : ""}" data-mode="single" style="padding:0.32rem 0.7rem;font-size:0.86rem;">แท่งเดี่ยว</button>
+            <button type="button" class="btn btn-outline barmode-btn ${state.barMode === "grouped" ? "active" : ""}" data-mode="grouped" style="padding:0.32rem 0.7rem;font-size:0.86rem;">แท่งเปรียบเทียบ (2 ชุด)</button>
+          `;
+        } else if (state.chartType === "line") {
+          box.innerHTML = `
+            <span class="pill pill-primary">กราฟเส้นเหมาะกับข้อมูลที่เรียงตามเวลาหรือลำดับต่อเนื่อง</span>
+            <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;font-weight:600;">
+              <input type="checkbox" id="chkLineSeries2" ${state.hasSeries2 ? "checked" : ""} /> แสดงเส้นเปรียบเทียบชุดที่ 2
+            </label>
+          `;
+        } else {
+          box.innerHTML = `
+            <span class="pill pill-primary">สูตรมุมที่จุดศูนย์กลาง: $\\frac{f}{N} \\times 360^\\circ$</span>
+            <span style="color:var(--text-muted);font-size:0.86rem;">แสดงสัดส่วนของชุดข้อมูลหลัก (${escapeHtml(state.series1Label)})</span>
+          `;
+          renderMath(box);
+        }
+      }
+
+      $("chartControls").addEventListener("click", (e) => {
+        const sb = e.target.closest(".scale-btn");
+        if (sb) {
+          state.pictoScale = Number(sb.dataset.scale);
+          renderChartLab();
+          rewardExploreOnce("picto_scale", 5, "ปรับสเกลรูปภาพ!");
+          return;
+        }
+        const ib = e.target.closest(".icon-btn");
+        if (ib) {
+          state.pictoIcon = ib.dataset.icon;
+          renderChartLab();
+          rewardExploreOnce("picto_icon", 5, "เปลี่ยนสติกเกอร์แผนภูมิ!");
+          return;
+        }
+        const ob = e.target.closest(".orient-btn");
+        if (ob) {
+          state.barOrientation = ob.dataset.orient;
+          renderChartLab();
+          rewardExploreOnce("bar_orient", 5, "สลับทิศทางแท่ง!");
+          return;
+        }
+        const mb = e.target.closest(".barmode-btn");
+        if (mb) {
+          state.barMode = mb.dataset.mode;
+          state.hasSeries2 = state.barMode === "grouped";
+          renderDataTable();
+          renderChartLab();
+          rewardExploreOnce("bar_mode", 5, "สลับโหมดแท่งเปรียบเทียบ!");
+        }
+      });
+
+      $("chartControls").addEventListener("change", (e) => {
+        if (e.target.id === "chkLineSeries2") {
+          state.hasSeries2 = e.target.checked;
+          renderDataTable();
+          renderChartLab();
+          rewardExploreOnce("line_s2", 5, "เปิดเส้นเปรียบเทียบ!");
+        }
+      });
+
+      function renderPictogram(stage) {
+        const scale = state.pictoScale || 1;
+        const icon = state.pictoIcon;
+        const rowsHtml = state.rows
+          .map((row) => {
+            const val = Number(row.v1) || 0;
+            const fullCount = Math.floor(val / scale);
+            const rem = val % scale;
+            const frac = rem / scale;
+            let iconsHtml = "";
+            const cappedFull = Math.min(fullCount, 24);
+            for (let i = 0; i < cappedFull; i += 1) {
+              iconsHtml += `<span class="picto-icon-unit">${icon}</span>`;
+            }
+            if (fullCount > 24) {
+              iconsHtml += `<span class="pill pill-primary">+อีก ${fullCount - 24} รูป</span>`;
+            }
+            if (frac > 0.01) {
+              const pct = Math.round(frac * 100);
+              iconsHtml += `
+                <span class="picto-icon-partial" title="เศษ ${rem}/${scale} รูป">
+                  <span class="picto-icon-partial-inner" style="clip-path:inset(0 ${100 - pct}% 0 0);">${icon}</span>
+                </span>
+              `;
+            }
+            if (val === 0) {
+              iconsHtml = `<span style="color:var(--text-muted);font-size:0.84rem;">— (0)</span>`;
+            }
+            return `
+              <div class="picto-row">
+                <div class="picto-label">${escapeHtml(row.label)}</div>
+                <div class="picto-icons">${iconsHtml}</div>
+                <div class="picto-val">${val}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        stage.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+            <strong>แผนภูมิรูปภาพ: ${escapeHtml(state.series1Label)}</strong>
+            <span class="pill pill-warn">กำหนดให้ ${icon} 1 รูป แทนค่า ${scale} หน่วย</span>
+          </div>
+          <div class="pictogram-grid">${rowsHtml}</div>
+        `;
+      }
+
+      function renderBarChart(stage) {
+        const W = 640;
+        const H = 330;
+        const grouped = state.barMode === "grouped";
+        const maxVal = Math.max(
+          5,
+          ...state.rows.map((r) => Math.max(Number(r.v1) || 0, grouped ? Number(r.v2) || 0 : 0))
+        );
+        const niceMax = Math.ceil(maxVal / 5) * 5;
+        let svgContent = "";
+
+        if (state.barOrientation === "vertical") {
+          const padL = 52;
+          const padR = 24;
+          const padT = 28;
+          const padB = 52;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const n = state.rows.length;
+          const slotW = plotW / n;
+
+          for (let t = 0; t <= 4; t += 1) {
+            const val = Math.round((niceMax * t) / 4);
+            const y = padT + plotH - (plotH * t) / 4;
+            svgContent += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="4 4" />`;
+            svgContent += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${val}</text>`;
+          }
+          svgContent += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-width="1.5" />`;
+
+          state.rows.forEach((row, i) => {
+            const cx = padL + slotW * (i + 0.5);
+            const h1 = ((Number(row.v1) || 0) / niceMax) * plotH;
+            if (grouped) {
+              const bw = Math.min(28, slotW * 0.34);
+              const h2 = ((Number(row.v2) || 0) / niceMax) * plotH;
+              svgContent += `<rect x="${cx - bw - 2}" y="${padT + plotH - h1}" width="${bw}" height="${h1}" rx="6" fill="${COLORS[0]}" />`;
+              svgContent += `<text x="${cx - bw / 2 - 2}" y="${padT + plotH - h1 - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${row.v1}</text>`;
+              svgContent += `<rect x="${cx + 2}" y="${padT + plotH - h2}" width="${bw}" height="${h2}" rx="6" fill="${COLORS[1]}" />`;
+              svgContent += `<text x="${cx + bw / 2 + 2}" y="${padT + plotH - h2 - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${row.v2}</text>`;
+            } else {
+              const bw = Math.min(44, slotW * 0.56);
+              svgContent += `<rect x="${cx - bw / 2}" y="${padT + plotH - h1}" width="${bw}" height="${h1}" rx="7" fill="${COLORS[i % COLORS.length]}" />`;
+              svgContent += `<text x="${cx}" y="${padT + plotH - h1 - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${row.v1}</text>`;
+            }
+            svgContent += `<text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${escapeHtml(row.label)}</text>`;
+          });
+        } else {
+          const padL = 110;
+          const padR = 45;
+          const padT = 22;
+          const padB = 34;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const n = state.rows.length;
+          const slotH = plotH / n;
+
+          for (let t = 0; t <= 4; t += 1) {
+            const val = Math.round((niceMax * t) / 4);
+            const x = padL + (plotW * t) / 4;
+            svgContent += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="var(--border)" stroke-dasharray="4 4" />`;
+            svgContent += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${val}</text>`;
+          }
+
+          state.rows.forEach((row, i) => {
+            const cy = padT + slotH * (i + 0.5);
+            const w1 = ((Number(row.v1) || 0) / niceMax) * plotW;
+            if (grouped) {
+              const bh = Math.min(18, slotH * 0.34);
+              const w2 = ((Number(row.v2) || 0) / niceMax) * plotW;
+              svgContent += `<rect x="${padL}" y="${cy - bh - 1}" width="${w1}" height="${bh}" rx="6" fill="${COLORS[0]}" />`;
+              svgContent += `<text x="${padL + w1 + 6}" y="${cy - 3}" font-size="11" font-weight="700" fill="currentColor">${row.v1}</text>`;
+              svgContent += `<rect x="${padL}" y="${cy + 1}" width="${w2}" height="${bh}" rx="6" fill="${COLORS[1]}" />`;
+              svgContent += `<text x="${padL + w2 + 6}" y="${cy + bh}" font-size="11" font-weight="700" fill="currentColor">${row.v2}</text>`;
+            } else {
+              const bh = Math.min(28, slotH * 0.58);
+              svgContent += `<rect x="${padL}" y="${cy - bh / 2}" width="${w1}" height="${bh}" rx="6" fill="${COLORS[i % COLORS.length]}" />`;
+              svgContent += `<text x="${padL + w1 + 8}" y="${cy + 4}" font-size="12" font-weight="700" fill="currentColor">${row.v1}</text>`;
+            }
+            svgContent += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">${escapeHtml(row.label)}</text>`;
+          });
+        }
+
+        const legendHtml = grouped
+          ? `<div style="display:flex;gap:1rem;justify-content:center;margin-top:0.35rem;font-size:0.86rem;font-weight:600;">
+              <span><span class="color-dot" style="background:${COLORS[0]};"></span>${escapeHtml(state.series1Label)}</span>
+              <span><span class="color-dot" style="background:${COLORS[1]};"></span>${escapeHtml(state.series2Label)}</span>
+            </div>`
+          : "";
+
+        stage.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:460px;max-height:360px;display:block;">
+            ${svgContent}
+          </svg>
+          ${legendHtml}
+        `;
+      }
+
+      function renderLineGraph(stage) {
+        const W = 640;
+        const H = 330;
+        const padL = 52;
+        const padR = 28;
+        const padT = 28;
+        const padB = 48;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const vals = state.rows.flatMap((r) =>
+          state.hasSeries2 ? [Number(r.v1) || 0, Number(r.v2) || 0] : [Number(r.v1) || 0]
+        );
+        const maxVal = Math.max(5, ...vals);
+        const minVal = Math.max(0, Math.floor(Math.min(...vals) * 0.8));
+        const span = Math.max(5, maxVal - minVal);
+        const n = state.rows.length;
+
+        let svg = "";
+        for (let t = 0; t <= 4; t += 1) {
+          const val = Math.round(minVal + (span * t) / 4);
+          const y = padT + plotH - (plotH * t) / 4;
+          svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="4 4" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${val}</text>`;
+        }
+        svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-width="1.5" />`;
+
+        const pts1 = state.rows.map((r, i) => {
+          const x = n === 1 ? padL + plotW / 2 : padL + (plotW * i) / (n - 1);
+          const y = padT + plotH - (((Number(r.v1) || 0) - minVal) / span) * plotH;
+          return { x, y, v: r.v1, label: r.label };
+        });
+
+        svg += `<polyline fill="none" stroke="${COLORS[0]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${pts1.map((p) => `${p.x},${p.y}`).join(" ")}" />`;
+
+        if (state.hasSeries2) {
+          const pts2 = state.rows.map((r, i) => {
+            const x = n === 1 ? padL + plotW / 2 : padL + (plotW * i) / (n - 1);
+            const y = padT + plotH - (((Number(r.v2) || 0) - minVal) / span) * plotH;
+            return { x, y, v: r.v2 };
+          });
+          svg += `<polyline fill="none" stroke="${COLORS[1]}" stroke-width="3.5" stroke-dasharray="6 4" points="${pts2.map((p) => `${p.x},${p.y}`).join(" ")}" />`;
+          pts2.forEach((p) => {
+            svg += `<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${COLORS[1]}" stroke="var(--surface)" stroke-width="2" />`;
+            svg += `<text x="${p.x}" y="${p.y + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="${COLORS[1]}">${p.v}</text>`;
+          });
+        }
+
+        pts1.forEach((p) => {
+          svg += `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${COLORS[0]}" stroke="var(--surface)" stroke-width="2" />`;
+          svg += `<text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${p.v}</text>`;
+          svg += `<text x="${p.x}" y="${padT + plotH + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${escapeHtml(p.label)}</text>`;
+        });
+
+        stage.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:460px;max-height:360px;display:block;">
+            ${svg}
+          </svg>
+        `;
+      }
+
+      function renderPieChart(stage) {
+        const total = state.rows.reduce((acc, r) => acc + (Number(r.v1) || 0), 0);
+        if (total <= 0) {
+          stage.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:2rem;">กรุณาใส่ค่ามากกว่า 0 อย่างน้อย 1 รายการเพื่อสร้างแผนภูมิวงกลม</p>`;
+          return;
+        }
+
+        const cx = 140;
+        const cy = 140;
+        const r = 112;
+        let startAngle = -Math.PI / 2;
+        let slicesSvg = "";
+        let tableRows = "";
+
+        state.rows.forEach((row, i) => {
+          const val = Number(row.v1) || 0;
+          const frac = val / total;
+          const deg = frac * 360;
+          const pct = frac * 100;
+          const color = COLORS[i % COLORS.length];
+
+          if (val > 0) {
+            const endAngle = startAngle + frac * Math.PI * 2;
+            if (frac >= 0.9999) {
+              slicesSvg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" />`;
+            } else {
+              const x1 = cx + r * Math.cos(startAngle);
+              const y1 = cy + r * Math.sin(startAngle);
+              const x2 = cx + r * Math.cos(endAngle);
+              const y2 = cy + r * Math.sin(endAngle);
+              const largeArc = frac > 0.5 ? 1 : 0;
+              slicesSvg += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${color}" stroke="var(--surface)" stroke-width="2.5" />`;
+              if (pct >= 7) {
+                const mid = (startAngle + endAngle) / 2;
+                const lx = cx + r * 0.64 * Math.cos(mid);
+                const ly = cy + r * 0.64 * Math.sin(mid);
+                slicesSvg += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${pct.toFixed(1)}%</text>`;
+              }
+            }
+            startAngle = endAngle;
+          }
+
+          tableRows += `
+            <tr>
+              <td><span class="color-dot" style="background:${color};"></span>${escapeHtml(row.label)}</td>
+              <td>${val}</td>
+              <td>${pct.toFixed(1)}%</td>
+              <td><strong>${deg.toFixed(1)}°</strong></td>
+            </tr>
+          `;
+        });
+
+        stage.innerHTML = `
+          <div class="pie-layout">
+            <svg viewBox="0 0 280 280" width="100%" style="max-width:290px;margin:0 auto;display:block;">
+              ${slicesSvg}
+            </svg>
+            <div style="overflow-x:auto;">
+              <table class="pie-table">
+                <thead>
+                  <tr>
+                    <th>รายการ</th>
+                    <th>ความถี่ ($f$)</th>
+                    <th>ร้อยละ ($\\%$)</th>
+                    <th>มุมศูนย์กลาง ($^\\circ$)</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+                <tfoot>
+                  <tr>
+                    <td>รวมทั้งหมด ($N$)</td>
+                    <td>${total}</td>
+                    <td>100.0%</td>
+                    <td>360.0°</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+        renderMath(stage);
+      }
+
+      function renderChartLab() {
+        renderChartControls();
+        const stage = $("chartStage");
+        if (state.chartType === "pictogram") renderPictogram(stage);
+        else if (state.chartType === "bar") renderBarChart(stage);
+        else if (state.chartType === "line") renderLineGraph(stage);
+        else renderPieChart(stage);
+      }
+
+      // Step 3: Quiz
+      function renderQuiz() {
+        $("quizScoreBadge").textContent = `คะแนน: ${state.quizScore} / ${QUIZ_ITEMS.length}`;
+        const pct = state.quizFinished ? 100 : (state.quizIndex / QUIZ_ITEMS.length) * 100;
+        $("quizProgressFill").style.width = `${pct}%`;
+
+        const body = $("quizBody");
+        if (state.quizFinished) {
+          const passed = state.quizScore >= 5;
+          body.innerHTML = `
+            <div class="classifier-stage">
+              <span class="pill ${passed ? "pill-success" : "pill-warn"}">${passed ? "🏆 เคลียร์ด่านสำเร็จ!" : "✨ สรุปผลแบบทดสอบ"}</span>
+              <div class="question-quote" style="margin-bottom:0.5rem;">
+                คุณทำได้ ${state.quizScore} จาก ${QUIZ_ITEMS.length} คะแนน
+              </div>
+              <p style="color:var(--text-muted);margin:0 0 1rem;">
+                ${passed ? "ยอดเยี่ยม! นักเรียนเข้าใจการอ่านแผนภูมิและคำนวณมุมวงกลมแม่นยำ" : "ลองทบทวนสูตรมุมที่จุดศูนย์กลางและการอ่านสเกลรูปภาพในขั้นที่ 2 อีกครั้งนะ"}
+              </p>
+              <button type="button" id="btnQuizRetryInner" class="btn btn-primary">ทำแบบทดสอบอีกครั้ง ↻</button>
+            </div>
+          `;
+          $("btnQuizRetryInner").addEventListener("click", restartQuiz);
+          return;
+        }
+
+        const item = QUIZ_ITEMS[state.quizIndex];
+        body.innerHTML = `
+          <div style="font-size:0.88rem;color:var(--text-muted);font-weight:700;margin-bottom:0.4rem;">
+            คำถามข้อที่ ${state.quizIndex + 1} / ${QUIZ_ITEMS.length}
+          </div>
+          <div style="font-size:1.1rem;font-weight:700;line-height:1.5;">${item.q}</div>
+          ${item.svg}
+          <div class="quiz-options">
+            ${item.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="quiz-option" data-opt="${i}">${String.fromCharCode(65 + i)}. ${opt}</button>`
+              )
+              .join("")}
+          </div>
+          <div id="quizFeedback" class="feedback-box" style="display:none;"></div>
+          <div style="margin-top:0.9rem;text-align:right;">
+            <button type="button" id="btnNextQuiz" class="btn btn-primary" style="display:none;">
+              ${state.quizIndex < QUIZ_ITEMS.length - 1 ? "ข้อถัดไป →" : "ดูผลคะแนน →"}
+            </button>
+          </div>
+        `;
+        renderMath(body);
+      }
+
+      $("quizBody").addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".quiz-option");
+        if (optBtn && !state.quizAnswered) {
+          state.quizAnswered = true;
+          const chosen = Number(optBtn.dataset.opt);
+          const item = QUIZ_ITEMS[state.quizIndex];
+          const ok = chosen === item.ans;
+          if (ok) {
+            state.quizScore += 1;
+            awardXp(25, "ตอบถูกเฉียบ!", { confetti: true, streakInc: true });
+            setMascotTip("สุดยอดดด! คำนวณเป๊ะเว่อร์ เก็บคอมโบต่อเนื่องไปเลย 🔥");
+          } else {
+            resetStreak();
+            setMascotTip("พลาดนิดเดียวเอง! อ่านวิธีคิดด้านล่างแล้วจำทริกนี้ไว้ เดี๋ยวข้อหน้าเอาคืนได้ 💪");
+          }
+
+          document.querySelectorAll("#quizBody .quiz-option").forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.ans) b.classList.add("correct");
+            else if (i === chosen) b.classList.add("wrong");
+          });
+
+          const fb = $("quizFeedback");
+          fb.className = "feedback-box " + (ok ? "ok" : "bad");
+          fb.style.display = "block";
+          fb.innerHTML = `
+            <div style="font-weight:700;margin-bottom:0.3rem;color:${ok ? "var(--success)" : "var(--pink)"};">
+              ${ok ? "✓ ถูกต้อง!" : "✕ ยังไม่ถูกต้อง"}
+            </div>
+            <div>${item.exp}</div>
+          `;
+          $("quizScoreBadge").textContent = `คะแนน: ${state.quizScore} / ${QUIZ_ITEMS.length}`;
+          $("btnNextQuiz").style.display = "inline-flex";
+          renderMath(fb);
+          return;
+        }
+
+        if (e.target.id === "btnNextQuiz") {
+          if (state.quizIndex < QUIZ_ITEMS.length - 1) {
+            state.quizIndex += 1;
+            state.quizAnswered = false;
+          } else {
+            state.quizFinished = true;
+            if (state.quizScore >= 5) {
+              awardXp(20, "โบนัสเคลียร์ด่าน!", { confetti: true, streakInc: false });
+              setMascotTip("เย้! เคลียร์ด่านบอสสถิติได้คะแนนสูงมาก น้องดาต้าภูมิใจสุดๆ 🏆");
+            } else {
+              setMascotTip("จบรอบแล้ว! แวะกลับไปลองหมุนแผนภูมิที่ขั้น 2 อีกรอบ รับรองรอบหน้าเต็มแน่นอน ✨");
+            }
+          }
+          renderQuiz();
+        }
+      });
+
+      function restartQuiz() {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = false;
+        state.quizFinished = false;
+        renderQuiz();
+      }
+
+      $("btnRestartQuiz").addEventListener("click", restartQuiz);
+
+      // Pen Annotation Overlay (Touch-safe Pointer Events)
+      const penCanvas = $("penCanvas");
+      const penCtx = penCanvas.getContext("2d");
+      let activeStroke = null;
+
+      function resizePenCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        penCanvas.width = Math.floor(window.innerWidth * dpr);
+        penCanvas.height = Math.floor(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawStrokes();
+      }
+
+      function redrawStrokes() {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+        for (const s of state.penStrokes) {
+          if (s.points.length < 2) continue;
+          penCtx.beginPath();
+          penCtx.strokeStyle = s.color;
+          penCtx.lineWidth = 3.5;
+          penCtx.lineCap = "round";
+          penCtx.lineJoin = "round";
+          penCtx.moveTo(s.points[0].x, s.points[0].y);
+          for (let i = 1; i < s.points.length; i += 1) {
+            penCtx.lineTo(s.points[i].x, s.points[i].y);
+          }
+          penCtx.stroke();
+        }
+      }
+
+      function togglePen(force) {
+        state.penActive = typeof force === "boolean" ? force : !state.penActive;
+        penCanvas.classList.toggle("drawing-active", state.penActive);
+        $("btnPen").classList.toggle("active", state.penActive);
+        $("penPalette").classList.toggle("open", state.penActive);
+        showToast(state.penActive ? "เปิดโหมดปากกาเขียนหน้าจอแล้ว ✏️" : "ปิดโหมดปากกาแล้ว");
+      }
+
+      $("btnPen").addEventListener("click", () => togglePen());
+      $("btnPenClose").addEventListener("click", () => togglePen(false));
+      $("btnPenUndo").addEventListener("click", () => {
+        state.penStrokes.pop();
+        redrawStrokes();
+      });
+      $("btnPenClear").addEventListener("click", () => {
+        state.penStrokes = [];
+        redrawStrokes();
+      });
+
+      document.querySelectorAll(".swatch-btn").forEach((sw) => {
+        sw.addEventListener("click", () => {
+          state.penColor = sw.dataset.color;
+          document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.toggle("active", b === sw));
+        });
+      });
+
+      penCanvas.addEventListener("pointerdown", (e) => {
+        if (!state.penActive) return;
+        penCanvas.setPointerCapture(e.pointerId);
+        activeStroke = { color: state.penColor, points: [{ x: e.clientX, y: e.clientY }] };
+        state.penStrokes.push(activeStroke);
+      });
+
+      penCanvas.addEventListener("pointermove", (e) => {
+        if (!activeStroke || !state.penActive) return;
+        activeStroke.points.push({ x: e.clientX, y: e.clientY });
+        redrawStrokes();
+      });
+
+      penCanvas.addEventListener("pointerup", () => {
+        activeStroke = null;
+      });
+      penCanvas.addEventListener("pointercancel", () => {
+        activeStroke = null;
+      });
+
+      window.addEventListener("resize", () => {
+        resizePenCanvas();
+        resizeConfettiCanvas();
+      });
+
+      // Keyboard Shortcuts: Space (next step) & R (reset current step)
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          const next = state.step >= 3 ? 1 : state.step + 1;
+          setStep(next);
+          showToast(`ขั้นที่ ${next}`);
+        } else if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          if (state.step === 1) {
+            state.clfIndex = 0;
+            state.clfScore = 0;
+            state.clfAnswered = false;
+            renderClassifier();
+          } else if (state.step === 2) {
+            loadPreset(state.presetKey, false);
+          } else {
+            restartQuiz();
+          }
+          showToast(`รีเซ็ตขั้นที่ ${state.step} แล้ว`);
+        }
+      });
+
+      // Init
+      const savedTheme = safeStorageGet("krudomath_theme");
+      if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+      if (safeStorageGet("krudomath_large_font") === "1") applyFont(true);
+
+      const savedXp = Number(safeStorageGet("krudomath_m1_stat1_xp"));
+      const savedStreak = Number(safeStorageGet("krudomath_m1_stat1_streak"));
+      if (Number.isFinite(savedXp) && savedXp > 0) state.xp = Math.floor(savedXp);
+      if (Number.isFinite(savedStreak) && savedStreak > 0) state.streak = Math.floor(savedStreak);
+
+      updateHud(false, false, false);
+      resizePenCanvas();
+      resizeConfettiCanvas();
+      renderClassifier();
+      loadPreset("subjects", false);
+      renderQuiz();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    })();
+  </script>
+</body>
+</html>

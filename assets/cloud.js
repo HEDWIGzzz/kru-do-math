@@ -75,7 +75,7 @@ const Cloud = (() => {
     topics.set(JSON.stringify([grade,term,course,unit]),[id,cover]);
     media['media-'+slug+'.html']=[cover,badge];
   }
-  for(const [id,[grade,term,course,,unit,url,cover,badge]] of Object.entries(Catalog.primary)){
+  for(const [id,[grade,term,course,,unit,url,cover,badge]] of Object.entries(Catalog.standalone)){
     topics.set(JSON.stringify([grade,term,course,unit]),[id,cover]);
     media[url]=[cover,badge];
   }

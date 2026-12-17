@@ -54,6 +54,8 @@ const thumb = {
   cube:'<path d="M0 24 42 2 84 24 42 46Z" fill="#fff9"/><path d="M0 24v54l42 22V46Z" fill="#83baff"/><path d="M84 24v54l-42 22V46Z" fill="#568ffc"/>'
 };
 const drawings={
+decimalParts:['#e0f8f3','#087866','<circle cx="125" cy="80" r="52" fill="white"/><path d="M125 80V28A52 52 0 1 1 73 80Z" fill="#34ceae"/><path d="M73 80H177M125 28V132" stroke="white" stroke-width="3"/><circle cx="125" cy="80" r="52"/><text x="190" y="91" fill="currentColor" stroke="none" style="font:700 32px sans-serif">= 0.75</text>'],
+ratioParts:['#fff1dc','#a54a0b','<g stroke-width="3"><rect x="82" y="34" width="80" height="33" rx="7" fill="#ffb446"/><path d="M122 34V67"/><rect x="82" y="83" width="120" height="33" rx="7" fill="#8bc9fc" stroke="#2260bd"/><path d="M122 83V116M162 83V116" stroke="#2260bd"/></g><text x="221" y="87" fill="currentColor" stroke="none" style="font:700 32px sans-serif">2 : 3</text>'],
 mathPythagoras:['#dcecff','#2656ac',
   '<g transform="translate(31 17) scale(.9)"><path d="M145 85h48v-36Z" fill="white"/><path d="M145 85v48h48V85Z" fill="#89b6ff"/><path d="M193 85h36V49h-36Z" fill="#66d6bd"/><path d="M145 85l48-36-36-48-48 36Z" fill="#ffc86c"/><path d="M184 85V76h9"/></g>'],
 mathBasicRealNumbers:['#ddf7f0','#076c63',thumb.ray+

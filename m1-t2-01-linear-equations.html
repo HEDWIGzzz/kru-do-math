@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ม.1 เล่ม 2 บทที่ 1: สมการเชิงเส้นตัวแปรเดียว | KRU DO MATH</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & Noto Sans Thai -->
+
+
+
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F6F5FF;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F0FF;
+      --border: #E5E7FF;
+      --text: #1E1B4B;
+      --text-muted: #5B5F8A;
+
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --primary-soft: rgba(99, 102, 241, 0.12);
+      --accent: #14B8A6;
+      --accent-soft: rgba(20, 184, 166, 0.13);
+      --pink: #EC4899;
+      --pink-soft: rgba(236, 72, 153, 0.12);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #EC4899;
+      --danger-soft: rgba(236, 72, 153, 0.12);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+
+      --x-block: #6366F1;
+      --x-block-text: #FFFFFF;
+      --unit-block: #F59E0B;
+      --unit-block-text: #1E1B4B;
+      --neg-block: #EC4899;
+
+      --card-shadow: 0 5px 0 rgba(99, 102, 241, 0.14);
+      --btn-shadow: 0 4px 0 rgba(99, 102, 241, 0.2);
+      --shadow: 0 8px 24px rgba(99, 102, 241, 0.10);
+      --radius: 1.35rem;
+      --font-scale: 1;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111326;
+      --surface: #1B1E38;
+      --surface-alt: #24284A;
+      --border: #2F3561;
+      --text: #F4F5FF;
+      --text-muted: #A5ACDA;
+
+      --primary: #818CF8;
+      --primary-hover: #6366F1;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --pink: #F472B6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #F472B6;
+      --danger-soft: rgba(244, 114, 182, 0.16);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+
+      --x-block: #818CF8;
+      --x-block-text: #FFFFFF;
+      --unit-block: #FBBF24;
+      --unit-block-text: #111326;
+      --neg-block: #F472B6;
+
+      --card-shadow: 0 5px 0 rgba(0, 0, 0, 0.38);
+      --btn-shadow: 0 4px 0 rgba(0, 0, 0, 0.34);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    html[data-font="large"] {
+      --font-scale: 1.18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.11) 0%, transparent 32%),
+        radial-gradient(circle at 92% 16%, rgba(236, 72, 153, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 18% 85%, rgba(20, 184, 166, 0.10) 0%, transparent 34%),
+        radial-gradient(circle at 84% 88%, rgba(245, 158, 11, 0.09) 0%, transparent 30%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 92% 16%, rgba(236, 72, 153, 0.10) 0%, transparent 30%),
+        radial-gradient(circle at 20% 88%, rgba(20, 184, 166, 0.10) 0%, transparent 34%);
+    }
+
+    /* Classroom-First Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.08);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(27, 30, 56, 0.90);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.14);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-back:active {
+      transform: translateY(1px);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .tool-btn:active {
+      transform: translateY(1px);
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.45);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Gamification HUD Strip */
+    .gamify-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 14px;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+
+    .hud-pill.xp {
+      background: var(--amber-soft);
+      color: #B45309;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    html[data-theme="dark"] .hud-pill.xp {
+      color: #FDE68A;
+    }
+
+    .hud-pill.streak {
+      background: var(--pink-soft);
+      color: #BE185D;
+      border-color: rgba(236, 72, 153, 0.32);
+    }
+
+    html[data-theme="dark"] .hud-pill.streak {
+      color: #FBCFE8;
+    }
+
+    .hud-pill.rank {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border-color: rgba(99, 102, 241, 0.32);
+    }
+
+    html[data-theme="dark"] .hud-pill.rank {
+      color: #C7D2FE;
+    }
+
+    .hud-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 190px;
+      max-width: 310px;
+    }
+
+    .hud-progress-track {
+      flex: 1;
+      height: 11px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hud-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--pink));
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-next-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hud-pop {
+      animation: hudBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes hudBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    /* Mascot Study Buddy Bubble */
+    .mascot-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 16px;
+    }
+
+    .mascot-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #EEF2FF, #CCFBF1);
+      border: 2px solid #C7D2FE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.14);
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+
+    html[data-theme="dark"] .mascot-avatar {
+      background: linear-gradient(135deg, #2B305E, #164E63);
+      border-color: #434B87;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .mascot-bubble {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 1rem;
+      padding: 8px 14px;
+      position: relative;
+    }
+
+    .mascot-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mascot-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 2px 0 0;
+    }
+
+    .sticker-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #0F766E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1.5px solid rgba(20, 184, 166, 0.3);
+    }
+
+    html[data-theme="dark"] .sticker-badge {
+      color: #99F6E4;
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 1.2rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.13), rgba(20, 184, 166, 0.10));
+      color: var(--text);
+      box-shadow: 0 5px 0 rgba(99, 102, 241, 0.24);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.45);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(79, 70, 229, 0.38);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-secondary.active {
+      background: var(--pink);
+      color: #FFFFFF;
+      border-color: var(--pink);
+      box-shadow: 0 3px 0 rgba(190, 24, 93, 0.38);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(190, 24, 93, 0.35);
+    }
+
+    .input-box {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      width: 84px;
+      text-align: center;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .concept-box {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(20, 184, 166, 0.08));
+      border: 2px solid rgba(99, 102, 241, 0.22);
+      border-left: 6px solid var(--primary);
+      border-radius: 1.1rem;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Step 1: Substitution Tester */
+    .equation-hero {
+      text-align: center;
+      padding: 18px;
+      border-radius: 1.15rem;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pan-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .eval-card {
+      padding: 16px;
+      border-radius: 1.15rem;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .eval-card.match {
+      border-color: var(--success);
+      background: var(--success-soft);
+      box-shadow: 0 4px 0 rgba(16, 185, 129, 0.18);
+    }
+
+    .eval-card.mismatch {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      box-shadow: 0 4px 0 rgba(236, 72, 153, 0.14);
+    }
+
+    .eval-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .eval-expr {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .eval-val {
+      font-size: 1.85rem;
+      font-weight: 700;
+    }
+
+    .status-banner {
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 1rem;
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-top: 10px;
+    }
+
+    .status-banner.true-state {
+      background: var(--success-soft);
+      color: #047857;
+      border: 2px solid var(--success);
+    }
+
+    html[data-theme="dark"] .status-banner.true-state {
+      color: #6EE7B7;
+    }
+
+    .status-banner.false-state {
+      background: var(--pink-soft);
+      color: #BE185D;
+      border: 2px solid var(--pink);
+    }
+
+    html[data-theme="dark"] .status-banner.false-state {
+      color: #FBCFE8;
+    }
+
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .history-chip.hit {
+      background: var(--success-soft);
+      color: #047857;
+      border-color: var(--success);
+    }
+
+    html[data-theme="dark"] .history-chip.hit {
+      color: #6EE7B7;
+    }
+
+    /* Step 2: Sub-tabs & Balance Scale */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subtab-panel {
+      display: none;
+    }
+
+    .subtab-panel.active {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .scale-stage {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 18px 14px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scale-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .balance-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .balance-badge.balanced {
+      background: var(--success-soft);
+      color: #047857;
+      border: 2px solid var(--success);
+    }
+
+    html[data-theme="dark"] .balance-badge.balanced {
+      color: #6EE7B7;
+    }
+
+    .balance-badge.unbalanced {
+      background: var(--pink-soft);
+      color: #BE185D;
+      border: 2px solid var(--pink);
+    }
+
+    html[data-theme="dark"] .balance-badge.unbalanced {
+      color: #FBCFE8;
+    }
+
+    .scale-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 6px;
+    }
+
+    .scale-beam-wrap {
+      width: 100%;
+      max-width: 780px;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center center;
+    }
+
+    .pans-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 6px;
+    }
+
+    .pan-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 7px solid var(--accent);
+      border-radius: 1.15rem 1.15rem 0.65rem 0.65rem;
+      min-height: 118px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
+    }
+
+    .pan-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .block-x {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 9px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366F1, #818CF8);
+      color: var(--x-block-text);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.38);
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .block-x.neg {
+      background: var(--surface);
+      border: 2.5px dashed var(--neg-block);
+      color: var(--neg-block);
+      box-shadow: none;
+    }
+
+    .block-unit {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #FBBF24);
+      color: var(--unit-block-text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(217, 119, 6, 0.32);
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .block-unit.neg {
+      background: var(--surface);
+      border: 2.5px dashed var(--neg-block);
+      color: var(--neg-block);
+      box-shadow: none;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .pan-expr {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .beam-bar {
+      height: 12px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--pink));
+      border-radius: 999px;
+      width: 84%;
+      margin: 0 auto;
+      box-shadow: 0 3px 8px rgba(99, 102, 241, 0.22);
+    }
+
+    .fulcrum {
+      width: 0;
+      height: 0;
+      border-left: 24px solid transparent;
+      border-right: 24px solid transparent;
+      border-bottom: 34px solid var(--primary);
+      margin-top: 2px;
+    }
+
+    .fulcrum-base {
+      width: 124px;
+      height: 9px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+    }
+
+    .op-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .step-log {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-log-item {
+      padding: 11px 15px;
+      border-radius: 1rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.08);
+    }
+
+    /* Word Problem Highlight */
+    .wp-phrase {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #B45309;
+      font-weight: 700;
+      margin: 2px 0;
+      border: 1.5px solid rgba(245, 158, 11, 0.3);
+    }
+
+    html[data-theme="dark"] .wp-phrase {
+      color: #FDE68A;
+    }
+
+    .wp-step {
+      padding: 13px 16px;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    /* Step 3: Quiz */
+    .quiz-card {
+      border: 2px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 18px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 0 rgba(99, 102, 241, 0.10);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 3px 0 rgba(99, 102, 241, 0.12);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #047857;
+      box-shadow: 0 3px 0 rgba(16, 185, 129, 0.25);
+    }
+
+    html[data-theme="dark"] .quiz-opt.correct {
+      color: #6EE7B7;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: #BE185D;
+      box-shadow: 0 3px 0 rgba(236, 72, 153, 0.2);
+    }
+
+    html[data-theme="dark"] .quiz-opt.wrong {
+      color: #FBCFE8;
+    }
+
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 1rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    /* Non-blocking Toast & Confetti */
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: confettiBurst 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.45);
+      }
+    }
+
+    #toastBox {
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 320px;
+    }
+
+    .mini-toast {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastSlide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), toastFade 0.3s ease 2.2s forwards;
+    }
+
+    .mini-toast.good {
+      border-color: var(--success);
+    }
+
+    .mini-toast.rank {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, var(--surface), var(--amber-soft));
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateX(28px) scale(0.92); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes toastFade {
+      to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+
+    /* Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.24);
+    }
+
+    .pen-palette.show {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.selected {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    .kbd-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    kbd {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(99, 102, 241, 0.14);
+    }
+
+    @media (max-width: 768px) {
+      .stepper, .grid-2, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .pan-compare {
+        grid-template-columns: 1fr;
+      }
+      .pans-row {
+        gap: 10px;
+      }
+      .mascot-bar {
+        flex-wrap: wrap;
+      }
+      .sticker-badge {
+        display: none;
+      }
+      .hud-progress-wrap {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/primary.css">
+  <link rel="stylesheet" href="assets/m1.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="เมนูบทเรียน">
+    <a class="back-library" href="index.html?grade=1&amp;term=2">‹ กลับคลังสื่อ</a>
+    <span>ม.1 · เทอม 2 · บท 1</span>
+    <a href="missions.html?activity=706">★ เก็บดาว</a>
+  </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <div class="brand-title-wrap">
+          <span class="brand-badge">KRU DO MATH · Playful Edition ✨</span>
+          <h1 class="brand-title">ม.1 เล่ม 2 บทที่ 1: สมการเชิงเส้นตัวแปรเดียว</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btnFont" class="tool-btn" title="ขยายขนาดตัวอักษรสำหรับจอโปรเจกเตอร์">A+</button>
+        <button type="button" id="btnTheme" class="tool-btn" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        <button type="button" id="btnPen" class="tool-btn" title="เปิด/ปิดปากกาเขียนทับหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="btnFullscreen" class="tool-btn" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Gamification HUD -->
+    <section class="gamify-hud" aria-label="สถานะคะแนนและระดับการเรียนรู้">
+      <div class="hud-stats">
+        <span class="hud-pill xp" id="hudXpPill">⚡ <span id="hudXpVal">0</span> XP</span>
+        <span class="hud-pill streak" id="hudStreakPill">🔥 <span id="hudStreakVal">0</span> ต่อเนื่อง</span>
+        <span class="hud-pill rank" id="hudRankPill">Lv.1 มือใหม่</span>
+      </div>
+      <div class="hud-progress-wrap">
+        <div class="hud-progress-track">
+          <div class="hud-progress-fill" id="hudProgressFill"></div>
+        </div>
+        <span class="hud-next-label" id="hudNextLabel">อีก 60 XP สู่ Lv.2</span>
+      </div>
+    </section>
+
+    <!-- Cute Study Buddy Mascot Speech Bubble -->
+    <aside class="mascot-bar" aria-live="polite">
+      <div class="mascot-avatar" id="mascotEmoji">⚖️</div>
+      <div class="mascot-bubble">
+        <div class="mascot-name">น้องตาชั่งหาค่า x · Study Buddy</div>
+        <p class="mascot-text" id="mascotTip">ยินดีต้อนรับสู่ภารกิจล่าค่า x! ลองแทนค่า x แล้วดูว่าฝั่งซ้ายกับฝั่งขวาจะเท่ากันเป๊ะเมื่อไหร่</p>
+      </div>
+      <span class="sticker-badge" id="mascotSticker">🎯 keep it balanced!</span>
+    </aside>
+
+    <!-- 3-Step Teaching Flow -->
+    <nav class="stepper" aria-label="ขั้นตอนการสอน 3 ขั้น">
+      <button type="button" class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span>สมการและคำตอบของสมการ</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2">
+        <span class="step-num">2</span>
+        <span>เครื่องชั่งสมดุลและแก้สมการ</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3">
+        <span class="step-num">3</span>
+        <span>ทดสอบความเข้าใจ</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section id="step1" class="step-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. สมการและคำตอบของสมการ (Substitution Tester)</h2>
+            <p class="card-subtitle">ทดลองแทนค่า \(x\) เพื่อดูว่าเมื่อใด <strong>ฝั่งซ้าย (LHS) = ฝั่งขวา (RHS)</strong></p>
+          </div>
+          <button type="button" id="btnResetStep1" class="btn btn-secondary">↺ รีเซ็ตขั้นนี้ (R)</button>
+        </div>
+
+        <div class="concept-box">
+          <strong>หัวใจสำคัญ:</strong> <strong>สมการเชิงเส้นตัวแปรเดียว</strong> เขียนในรูปทั่วไปได้เป็น \(ax + b = 0\) เมื่อ \(a, b\) เป็นค่าคงตัว และ \(a \neq 0\)<br />
+          <strong>คำตอบของสมการ</strong> คือ จำนวนที่นำไปแทนค่าตัวแปร \(x\) แล้วทำให้สมการนั้น <strong>เป็นจริง</strong> (ค่าฝั่งซ้ายเท่ากับฝั่งขวา)
+        </div>
+
+        <div class="pill-row" id="s1Presets" style="margin-bottom: 14px;"></div>
+
+        <div id="s1EquationHero" class="equation-hero"></div>
+
+        <div class="card" style="background: var(--surface-alt); box-shadow: none; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <label for="s1XInput" style="font-weight: 700;">ทดลองแทนค่า \(x =\)</label>
+              <input type="number" id="s1XInput" class="input-box" value="1" min="-20" max="20" step="1" />
+              <input type="range" id="s1XSlider" min="-10" max="15" step="1" value="1" style="width: 210px; accent-color: var(--primary);" />
+            </div>
+            <div class="pill-row" id="s1QuickX"></div>
+          </div>
+        </div>
+
+        <div class="pan-compare">
+          <div id="s1LhsCard" class="eval-card">
+            <div class="eval-label">ฝั่งซ้ายของสมการ (LHS)</div>
+            <div id="s1LhsExpr" class="eval-expr"></div>
+            <div id="s1LhsVal" class="eval-val"></div>
+          </div>
+          <div id="s1CompareSign" style="font-size: 2rem; font-weight: 800; text-align: center;">≠</div>
+          <div id="s1RhsCard" class="eval-card">
+            <div class="eval-label">ฝั่งขวาของสมการ (RHS)</div>
+            <div id="s1RhsExpr" class="eval-expr"></div>
+            <div id="s1RhsVal" class="eval-val"></div>
+          </div>
+        </div>
+
+        <div id="s1StatusBanner" class="status-banner false-state"></div>
+
+        <div style="margin-top: 14px;">
+          <strong style="font-size: 0.92rem;">ประวัติค่า \(x\) ที่ทดลองแล้ว:</strong>
+          <div id="s1History" class="history-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. เครื่องชั่งสมดุล ขั้นตอนแก้สมการ และโจทย์ปัญหา</h2>
+            <p class="card-subtitle">เรียนรู้สมบัติการเท่ากันผ่านเครื่องชั่ง 2 แขน แก้สมการ \(ax+b = cx+d\) และฝึกแปลโจทย์ปัญหา</p>
+          </div>
+          <button type="button" id="btnResetStep2" class="btn btn-secondary">↺ รีเซ็ตขั้นนี้ (R)</button>
+        </div>
+
+        <div class="subtabs" id="s2Subtabs">
+          <button type="button" class="pill-btn active" data-subtab="scale">⚖️ เครื่องชั่งสมดุล (Balance Lab)</button>
+          <button type="button" class="pill-btn" data-subtab="solver">🧮 เครื่องมือแก้สมการทีละขั้น</button>
+          <button type="button" class="pill-btn" data-subtab="word">📝 แปลโจทย์ปัญหาเป็นสมการ</button>
+        </div>
+
+        <!-- Subtab A: Balance Scale Lab -->
+        <div id="subtab-scale" class="subtab-panel active">
+          <div class="pill-row" id="scalePresets" style="margin-bottom: 12px;"></div>
+
+          <div class="scale-stage">
+            <div class="scale-status-row">
+              <div id="scaleCurrentEq" style="font-size: 1.25rem; font-weight: 700;"></div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="btnScaleMode" class="btn btn-secondary" style="min-height: 36px; font-size: 0.85rem;">
+                  โหมด: ทำทั้งสองข้างพร้อมกัน (สมดุล)
+                </button>
+                <span id="scaleBalanceBadge" class="balance-badge balanced">⚖️ เครื่องชั่งสมดุล</span>
+              </div>
+            </div>
+
+            <div class="scale-visual">
+              <div id="scaleBeamWrap" class="scale-beam-wrap">
+                <div class="pans-row">
+                  <div class="pan-box">
+                    <div id="leftPanBlocks" class="pan-blocks"></div>
+                    <div id="leftPanLabel" class="pan-expr"></div>
+                  </div>
+                  <div class="pan-box">
+                    <div id="rightPanBlocks" class="pan-blocks"></div>
+                    <div id="rightPanLabel" class="pan-expr"></div>
+                  </div>
+                </div>
+                <div class="beam-bar"></div>
+              </div>
+              <div class="fulcrum"></div>
+              <div class="fulcrum-base"></div>
+            </div>
+
+            <div id="scaleSolvedBanner" class="status-banner true-state" style="display: none;"></div>
+
+            <div style="margin-top: 14px;">
+              <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 6px;">เลือกการดำเนินการเพื่อแยกตัวแปร \(x\) ให้อยู่ข้างเดียว:</div>
+              <div class="op-grid" id="scaleQuickOps">
+                <button type="button" class="btn btn-secondary" data-op="add" data-val="1">+1</button>
+                <button type="button" class="btn btn-secondary" data-op="sub" data-val="1">−1</button>
+                <button type="button" class="btn btn-secondary" data-op="sub" data-val="2">−2</button>
+                <button type="button" class="btn btn-secondary" data-op="sub" data-val="3">−3</button>
+                <button type="button" class="btn btn-secondary" data-op="addx" data-val="1">+x</button>
+                <button type="button" class="btn btn-secondary" data-op="subx" data-val="1">−x</button>
+                <button type="button" class="btn btn-secondary" data-op="mul" data-val="2">×2</button>
+                <button type="button" class="btn btn-secondary" data-op="div" data-val="2">÷2</button>
+                <button type="button" class="btn btn-secondary" data-op="div" data-val="3">÷3</button>
+                <button type="button" class="btn btn-secondary" data-op="div" data-val="4">÷4</button>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                <span style="font-size: 0.9rem; font-weight: 600;">กำหนดค่าเอง \(c =\):</span>
+                <input type="number" id="customOpVal" class="input-box" value="5" style="width: 72px;" />
+                <button type="button" class="btn btn-primary" id="btnCustomAdd">+ c</button>
+                <button type="button" class="btn btn-primary" id="btnCustomSub">− c</button>
+                <button type="button" class="btn btn-primary" id="btnCustomMul">× c</button>
+                <button type="button" class="btn btn-primary" id="btnCustomDiv">÷ c</button>
+                <button type="button" class="btn btn-secondary" id="btnScaleUndo">↶ ย้อนกลับ</button>
+              </div>
+              <div id="scaleWarnMsg" style="color: var(--danger); font-weight: 600; font-size: 0.9rem; margin-top: 8px; display: none;"></div>
+            </div>
+          </div>
+
+          <div class="step-log" id="scaleHistoryLog"></div>
+        </div>
+
+        <!-- Subtab B: Step-by-Step Equation Solver -->
+        <div id="subtab-solver" class="subtab-panel">
+          <div class="concept-box">
+            ป้อนสัมประสิทธิ์ของสมการรูป \(ax + b = cx + d\) เพื่อดูลำดับขั้นตอนการแก้สมการและการตรวจคำตอบทีละขั้น
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+            <input type="number" id="solA" class="input-box" value="5" />
+            <span style="font-weight: 700;">\(x +\)</span>
+            <input type="number" id="solB" class="input-box" value="-4" />
+            <span style="font-weight: 700;">\(=\)</span>
+            <input type="number" id="solC" class="input-box" value="2" />
+            <span style="font-weight: 700;">\(x +\)</span>
+            <input type="number" id="solD" class="input-box" value="11" />
+            <button type="button" id="btnSolveCustom" class="btn btn-primary">แสดงวิธีทำทีละขั้น</button>
+          </div>
+          <div id="solverOutput" class="step-log"></div>
+        </div>
+
+        <!-- Subtab C: Word-Problem Translator -->
+        <div id="subtab-word" class="subtab-panel">
+          <div class="pill-row" id="wpCategories" style="margin-bottom: 14px;">
+            <button type="button" class="pill-btn active" data-wp="age">🎂 โจทย์ปัญหาอายุ</button>
+            <button type="button" class="pill-btn" data-wp="money">💰 โจทย์ปัญหาเงินและราคา</button>
+            <button type="button" class="pill-btn" data-wp="geo">📐 โจทย์ปัญหารูปเรขาคณิต</button>
+          </div>
+          <div id="wpContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. ทดสอบความเข้าใจ (6 ข้อ)</h2>
+            <p class="card-subtitle">เลือกคำตอบที่ถูกต้อง เพื่อรับคำอธิบายและวิธีทำแบบละเอียดทันที</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="quizScoreBadge" class="balance-badge balanced">คะแนน: 0 / 6</span>
+            <button type="button" id="btnResetQuiz" class="btn btn-secondary">↺ ทำใหม่ทั้งหมด (R)</button>
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <div class="kbd-hint">
+      คีย์ลัดหน้าห้องเรียน: <kbd>Space</kbd> ไปขั้นถัดไป · <kbd>R</kbd> รีเซ็ตขั้นปัจจุบัน
+    </div>
+  </main>
+
+  <!-- Non-blocking Celebration Layers -->
+  <div id="confettiLayer" aria-hidden="true"></div>
+  <div id="toastBox" aria-live="polite"></div>
+
+  <!-- Touch-safe Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette">
+    <button type="button" class="color-dot selected" data-color="#ec4899" style="background: #ec4899;" title="ปากกาชมพู"></button>
+    <button type="button" class="color-dot" data-color="#6366f1" style="background: #6366f1;" title="ปากกาอินดิโก"></button>
+    <button type="button" class="color-dot" data-color="#14b8a6" style="background: #14b8a6;" title="ปากกามินต์"></button>
+    <button type="button" class="color-dot" data-color="#f59e0b" style="background: #f59e0b;" title="ปากกาเหลืองอำพัน"></button>
+    <button type="button" id="btnPenClear" class="btn btn-secondary" style="min-height: 32px; padding: 4px 12px; font-size: 0.82rem;">ล้างหมึก</button>
+    <button type="button" id="btnPenClose" class="btn btn-danger" style="min-height: 32px; padding: 4px 12px; font-size: 0.82rem;">ปิดปากกา</button>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Safe Storage Helper ----------
+      function safeGet(key, fallback) {
+        try {
+          var val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // ---------- Gamification State (XP / Streak / Rank) ----------
+      var GAMIFY_KEY = "krudomath_m1_t2_01_gamify";
+      var gamify = { xp: 0, streak: 0, solvedS1: {}, solvedScale: {} };
+
+      function loadGamify() {
+        try {
+          var raw = safeGet(GAMIFY_KEY, null);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (typeof parsed.xp === "number") gamify.xp = Math.max(0, parsed.xp);
+            if (typeof parsed.streak === "number") gamify.streak = Math.max(0, parsed.streak);
+          }
+        } catch (e) {}
+      }
+
+      function saveGamify() {
+        try {
+          safeSet(GAMIFY_KEY, JSON.stringify({ xp: gamify.xp, streak: gamify.streak }));
+        } catch (e) {}
+      }
+
+      function getRankInfo(xp) {
+        if (xp >= 150) {
+          return { lv: 3, label: "Lv.3 มาสเตอร์สมการ", pct: 100, nextText: "เลเวลสูงสุดแล้ว! เก่งมาก" };
+        }
+        if (xp >= 60) {
+          var p2 = Math.min(100, Math.round(((xp - 60) / 90) * 100));
+          return { lv: 2, label: "Lv.2 นักแกะรอย x", pct: p2, nextText: "อีก " + (150 - xp) + " XP สู่ Lv.3" };
+        }
+        var p1 = Math.min(100, Math.round((xp / 60) * 100));
+        return { lv: 1, label: "Lv.1 มือใหม่", pct: p1, nextText: "อีก " + (60 - xp) + " XP สู่ Lv.2" };
+      }
+
+      function updateGamifyHud(animate) {
+        var info = getRankInfo(gamify.xp);
+        document.getElementById("hudXpVal").textContent = String(gamify.xp);
+        document.getElementById("hudStreakVal").textContent = String(gamify.streak);
+        document.getElementById("hudRankPill").textContent = info.label;
+        document.getElementById("hudProgressFill").style.width = info.pct + "%";
+        document.getElementById("hudNextLabel").textContent = info.nextText;
+
+        if (animate) {
+          ["hudXpPill", "hudStreakPill", "hudRankPill"].forEach(function (id) {
+            var el = document.getElementById(id);
+            el.classList.remove("hud-pop");
+            void el.offsetWidth;
+            el.classList.add("hud-pop");
+          });
+        }
+      }
+
+      function showToast(msg, type) {
+        var box = document.getElementById("toastBox");
+        var t = document.createElement("div");
+        t.className = "mini-toast" + (type ? " " + type : "");
+        t.textContent = msg;
+        box.appendChild(t);
+        setTimeout(function () {
+          if (t.parentNode) t.parentNode.removeChild(t);
+        }, 2600);
+      }
+
+      function fireConfetti(originEl) {
+        var layer = document.getElementById("confettiLayer");
+        var colors = ["#6366F1", "#14B8A6", "#EC4899", "#F59E0B", "#10B981"];
+        var cx = window.innerWidth * 0.5;
+        var cy = window.innerHeight * 0.34;
+        if (originEl && originEl.getBoundingClientRect) {
+          var rect = originEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            cx = rect.left + rect.width / 2;
+            cy = rect.top + rect.height / 2;
+          }
+        }
+        for (var i = 0; i < 20; i++) {
+          var piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          var angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.3;
+          var dist = 55 + Math.random() * 115;
+          piece.style.left = cx + "px";
+          piece.style.top = cy + "px";
+          piece.style.background = colors[i % colors.length];
+          piece.style.borderRadius = i % 3 === 0 ? "999px" : "3px";
+          piece.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+          piece.style.setProperty("--ty", (Math.sin(angle) * dist - 28) + "px");
+          piece.style.setProperty("--rot", (Math.random() * 420 - 210) + "deg");
+          layer.appendChild(piece);
+          (function (el) {
+            setTimeout(function () {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            }, 1100);
+          })(piece);
+        }
+      }
+
+      function awardXp(points, label, confettiEl, bumpStreak) {
+        var prevLv = getRankInfo(gamify.xp).lv;
+        gamify.xp += points;
+        if (bumpStreak) gamify.streak += 1;
+        var nextInfo = getRankInfo(gamify.xp);
+        saveGamify();
+        updateGamifyHud(true);
+        showToast("⚡ +" + points + " XP · " + label, "good");
+        if (confettiEl) fireConfetti(confettiEl);
+        if (nextInfo.lv > prevLv) {
+          setTimeout(function () {
+            showToast("🎉 อัปเลเวลเป็น " + nextInfo.label + "!", "rank");
+          }, 360);
+        }
+      }
+
+      function resetStreak() {
+        if (gamify.streak !== 0) {
+          gamify.streak = 0;
+          saveGamify();
+          updateGamifyHud(false);
+        }
+      }
+
+      function setMascotTip(text, sticker, emoji) {
+        var tipEl = document.getElementById("mascotTip");
+        var stEl = document.getElementById("mascotSticker");
+        var emEl = document.getElementById("mascotEmoji");
+        if (tipEl && text) tipEl.textContent = text;
+        if (stEl && sticker) stEl.textContent = sticker;
+        if (emEl && emoji) emEl.textContent = emoji;
+      }
+
+      loadGamify();
+      updateGamifyHud(false);
+
+      // ---------- KaTeX Helper ----------
+      function renderMathIn(el) {
+        if (!el || typeof window.renderMathInElement !== "function") return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+
+      function fmtNum(n) {
+        if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+        return Number(n.toFixed(2)).toString();
+      }
+
+      function fmtSideTex(a, b) {
+        var parts = [];
+        if (Math.abs(a) > 1e-9) {
+          if (Math.abs(a - 1) < 1e-9) parts.push("x");
+          else if (Math.abs(a + 1) < 1e-9) parts.push("-x");
+          else parts.push(fmtNum(a) + "x");
+        }
+        if (Math.abs(b) > 1e-9 || parts.length === 0) {
+          var bStr = fmtNum(Math.abs(b));
+          if (parts.length === 0) {
+            parts.push(b < 0 ? "-" + bStr : bStr);
+          } else {
+            parts.push((b >= 0 ? " + " : " - ") + bStr);
+          }
+        }
+        return parts.join("");
+      }
+
+      // ---------- Toolbar Controls ----------
+      var htmlEl = document.documentElement;
+      var btnFont = document.getElementById("btnFont");
+      var btnTheme = document.getElementById("btnTheme");
+      var btnPen = document.getElementById("btnPen");
+      var btnFullscreen = document.getElementById("btnFullscreen");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        btnTheme.textContent = theme === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+        safeSet("krudomath_theme", theme);
+      }
+
+      function applyFont(isLarge) {
+        htmlEl.setAttribute("data-font", isLarge ? "large" : "normal");
+        btnFont.classList.toggle("active", isLarge);
+        safeSet("krudomath_font", isLarge ? "large" : "normal");
+      }
+
+      applyTheme(safeGet("krudomath_theme", "light"));
+      applyFont(safeGet("krudomath_font", "normal") === "large");
+
+      btnTheme.addEventListener("click", function () {
+        var cur = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(cur);
+      });
+
+      btnFont.addEventListener("click", function () {
+        var isLarge = htmlEl.getAttribute("data-font") !== "large";
+        applyFont(isLarge);
+      });
+
+      btnFullscreen.addEventListener("click", function () {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          } else {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (e) {}
+      });
+
+      // ---------- Pen Annotation Overlay ----------
+      var penCanvas = document.getElementById("penCanvas");
+      var penPalette = document.getElementById("penPalette");
+      var penCtx = penCanvas.getContext("2d");
+      var penActive = false;
+      var penDrawing = false;
+      var penColor = "#ec4899";
+
+      function resizePenCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var img = null;
+        if (penCanvas.width > 0 && penCanvas.height > 0) {
+          try { img = penCtx.getImageData(0, 0, penCanvas.width, penCanvas.height); } catch (e) {}
+        }
+        penCanvas.width = w * dpr;
+        penCanvas.height = h * dpr;
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (img) {
+          try { penCtx.putImageData(img, 0, 0); } catch (e) {}
+        }
+      }
+
+      resizePenCanvas();
+      window.addEventListener("resize", resizePenCanvas);
+
+      function togglePen(force) {
+        penActive = typeof force === "boolean" ? force : !penActive;
+        penCanvas.classList.toggle("active", penActive);
+        penPalette.classList.toggle("show", penActive);
+        btnPen.classList.toggle("active", penActive);
+      }
+
+      btnPen.addEventListener("click", function () { togglePen(); });
+      document.getElementById("btnPenClose").addEventListener("click", function () { togglePen(false); });
+      document.getElementById("btnPenClear").addEventListener("click", function () {
+        penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+      });
+
+      document.querySelectorAll(".color-dot").forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          document.querySelectorAll(".color-dot").forEach(function (d) { d.classList.remove("selected"); });
+          dot.classList.add("selected");
+          penColor = dot.getAttribute("data-color");
+        });
+      });
+
+      function getPenPoint(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      penCanvas.addEventListener("pointerdown", function (e) {
+        if (!penActive) return;
+        penDrawing = true;
+        var pt = getPenPoint(e);
+        penCtx.beginPath();
+        penCtx.moveTo(pt.x, pt.y);
+        penCtx.strokeStyle = penColor;
+        penCtx.lineWidth = 3.5;
+        penCtx.lineCap = "round";
+        penCtx.lineJoin = "round";
+      });
+
+      penCanvas.addEventListener("pointermove", function (e) {
+        if (!penActive || !penDrawing) return;
+        var pt = getPenPoint(e);
+        penCtx.lineTo(pt.x, pt.y);
+        penCtx.stroke();
+      });
+
+      window.addEventListener("pointerup", function () {
+        penDrawing = false;
+      });
+
+      // ---------- 3-Step Navigation & Shortcuts ----------
+      var currentStep = 1;
+      function setStep(step) {
+        currentStep = step;
+        document.querySelectorAll(".step-tab").forEach(function (tab) {
+          tab.classList.toggle("active", Number(tab.getAttribute("data-step")) === step);
+        });
+        document.querySelectorAll(".step-panel").forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "step" + step);
+        });
+        if (step === 1) {
+          setMascotTip("ลองเลื่อนสไลเดอร์หรือกดปุ่มค่า x เพื่อจับคู่ให้ฝั่งซ้ายเท่ากับฝั่งขวาเป๊ะ!", "🔍 ล่าค่า x กันเลย", "🕵️");
+        } else if (step === 2) {
+          setMascotTip("กฎทองของน้องตาชั่ง: ทำอะไรกับฝั่งซ้าย ต้องทำแบบเดียวกันกับฝั่งขวาเสมอ ไม่งั้นเอียงแน่นอน!", "⚖️ สมดุลไว้ก่อน", "⚖️");
+        } else {
+          setMascotTip("ลุยควิซ 6 ข้อเก็บ XP และรักษา Streak ให้ต่อเนื่อง ถ้าพลาดก็อ่านวิธีทำได้เลย!", "🔥 เก็บคอมโบ", "🚀");
+        }
+        renderMathIn(document.getElementById("step" + step));
+      }
+
+      document.querySelectorAll(".step-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setStep(Number(tab.getAttribute("data-step")));
+        });
+      });
+
+      // ---------- STEP 1: Substitution Tester ----------
+      var s1Presets = [
+        { label: "2x + 3 = 11", a: 2, b: 3, c: 0, d: 11, sol: 4 },
+        { label: "3x - 5 = 10", a: 3, b: -5, c: 0, d: 10, sol: 5 },
+        { label: "4x + 1 = 2x + 9", a: 4, b: 1, c: 2, d: 9, sol: 4 },
+        { label: "5 - 2x = -3", a: -2, b: 5, c: 0, d: -3, sol: 4 },
+        { label: "3x + 6 = 0", a: 3, b: 6, c: 0, d: 0, sol: -2 }
+      ];
+      var s1State = { presetIdx: 0, x: 1, history: [] };
+
+      var s1PresetsEl = document.getElementById("s1Presets");
+      var s1QuickXEl = document.getElementById("s1QuickX");
+      var s1XInput = document.getElementById("s1XInput");
+      var s1XSlider = document.getElementById("s1XSlider");
+
+      function renderS1Presets() {
+        s1PresetsEl.innerHTML = "";
+        s1Presets.forEach(function (p, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (idx === s1State.presetIdx ? " active" : "");
+          btn.textContent = p.label;
+          btn.addEventListener("click", function () {
+            s1State.presetIdx = idx;
+            s1State.history = [];
+            s1State.x = 1;
+            s1XInput.value = "1";
+            s1XSlider.value = "1";
+            renderS1Presets();
+            updateS1(true);
+          });
+          s1PresetsEl.appendChild(btn);
+        });
+      }
+
+      [-2, 0, 1, 3, 4, 5].forEach(function (val) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn";
+        btn.textContent = "x = " + val;
+        btn.addEventListener("click", function () {
+          s1State.x = val;
+          s1XInput.value = String(val);
+          s1XSlider.value = String(val);
+          updateS1(true);
+        });
+        s1QuickXEl.appendChild(btn);
+      });
+
+      function formatSubst(coeff, constant, xVal) {
+        var xStr = "(" + xVal + ")";
+        var term1 = "";
+        if (coeff !== 0) {
+          term1 = (coeff === 1 ? "" : coeff === -1 ? "-" : coeff) + xStr;
+        }
+        if (constant === 0 && term1 !== "") return term1;
+        if (term1 === "") return String(constant);
+        return term1 + (constant >= 0 ? " + " + constant : " - " + Math.abs(constant));
+      }
+
+      function updateS1(fromUser) {
+        var p = s1Presets[s1State.presetIdx];
+        var x = Number(s1State.x);
+        if (isNaN(x)) x = 0;
+
+        var lhs = p.a * x + p.b;
+        var rhs = p.c * x + p.d;
+        var isTrue = Math.abs(lhs - rhs) < 1e-9;
+
+        var hero = document.getElementById("s1EquationHero");
+        hero.innerHTML = "\\(" + fmtSideTex(p.a, p.b) + " = " + fmtSideTex(p.c, p.d) + "\\)";
+
+        document.getElementById("s1LhsExpr").innerHTML = "\\(" + formatSubst(p.a, p.b, x) + "\\)";
+        document.getElementById("s1LhsVal").textContent = fmtNum(lhs);
+        document.getElementById("s1RhsExpr").innerHTML = "\\(" + formatSubst(p.c, p.d, x) + "\\)";
+        document.getElementById("s1RhsVal").textContent = fmtNum(rhs);
+
+        var lhsCard = document.getElementById("s1LhsCard");
+        var rhsCard = document.getElementById("s1RhsCard");
+        var signEl = document.getElementById("s1CompareSign");
+        var banner = document.getElementById("s1StatusBanner");
+
+        lhsCard.className = "eval-card " + (isTrue ? "match" : "mismatch");
+        rhsCard.className = "eval-card " + (isTrue ? "match" : "mismatch");
+
+        if (isTrue) {
+          signEl.textContent = "=";
+          signEl.style.color = "var(--success)";
+          banner.className = "status-banner true-state";
+          banner.innerHTML = "🎉 โป๊ะเชะ! สมการเป็นจริงแล้ว ดังนั้น \\(x = " + fmtNum(x) + "\\) เป็นคำตอบของสมการ";
+          if (fromUser) {
+            setMascotTip("เจ๋งมาก! x = " + fmtNum(x) + " ทำให้ทั้งสองฝั่งเท่ากันเป๊ะ สมดุลสุดๆ", "✨ เจอคำตอบแล้ว", "🥳");
+            var s1Key = "p" + s1State.presetIdx;
+            if (!gamify.solvedS1[s1Key]) {
+              gamify.solvedS1[s1Key] = true;
+              awardXp(15, "เจอคำตอบสมการ!", banner, true);
+            }
+          }
+        } else {
+          signEl.textContent = lhs < rhs ? "<" : ">";
+          signEl.style.color = "var(--danger)";
+          banner.className = "status-banner false-state";
+          banner.innerHTML = "😅 ยังไม่เท่ากัน (\\(" + fmtNum(lhs) + " \\neq " + fmtNum(rhs) + "\\)) ลองปรับค่า \\(x\\) ใหม่อีกนิด!";
+          if (fromUser) {
+            setMascotTip(
+              lhs < rhs
+                ? "ฝั่งซ้ายยังเบากว่าฝั่งขวานิดนึง ลองขยับ x เข้าใกล้คำตอบดูนะ"
+                : "ฝั่งซ้ายหนักกว่าฝั่งขวาไปแล้ว ลองลดหรือเปลี่ยนทิศทางค่า x ดู",
+              "🔧 ลองปรับอีกนิด",
+              "🤔"
+            );
+          }
+        }
+
+        var exists = s1State.history.some(function (h) { return h.x === x; });
+        if (!exists) {
+          s1State.history.push({ x: x, isTrue: isTrue });
+        }
+
+        var histEl = document.getElementById("s1History");
+        histEl.innerHTML = "";
+        s1State.history.forEach(function (h) {
+          var chip = document.createElement("span");
+          chip.className = "history-chip" + (h.isTrue ? " hit" : "");
+          chip.textContent = "x = " + h.x + (h.isTrue ? " ✓ เป็นจริง" : " ✗");
+          histEl.appendChild(chip);
+        });
+
+        renderMathIn(document.getElementById("step1"));
+      }
+
+      s1XInput.addEventListener("input", function () {
+        s1State.x = Number(s1XInput.value);
+        s1XSlider.value = String(Math.max(-10, Math.min(15, s1State.x || 0)));
+        updateS1(true);
+      });
+
+      s1XSlider.addEventListener("input", function () {
+        s1State.x = Number(s1XSlider.value);
+        s1XInput.value = String(s1State.x);
+        updateS1(true);
+      });
+
+      function resetStep1() {
+        s1State.history = [];
+        s1State.x = 1;
+        s1XInput.value = "1";
+        s1XSlider.value = "1";
+        updateS1(false);
+        setMascotTip("รีเซ็ตเรียบร้อย! ลองแทนค่า x ใหม่อีกรอบได้เลย", "↺ เริ่มรอบใหม่", "⚖️");
+      }
+      document.getElementById("btnResetStep1").addEventListener("click", resetStep1);
+
+      // ---------- STEP 2A: Interactive Balance Scale Lab ----------
+      var scalePresets = [
+        { label: "x + 3 = 7", la: 1, lb: 3, ra: 0, rb: 7, targetX: 4 },
+        { label: "2x + 2 = 8", la: 2, lb: 2, ra: 0, rb: 8, targetX: 3 },
+        { label: "3x + 1 = x + 7", la: 3, lb: 1, ra: 1, rb: 7, targetX: 3 },
+        { label: "2x - 2 = 6", la: 2, lb: -2, ra: 0, rb: 6, targetX: 4 },
+        { label: "4x = 12", la: 4, lb: 0, ra: 0, rb: 12, targetX: 3 }
+      ];
+
+      var scaleState = {
+        presetIdx: 0,
+        la: 1, lb: 3, ra: 0, rb: 7,
+        targetX: 4,
+        bothSides: true,
+        stack: [],
+        logs: []
+      };
+
+      var scalePresetsEl = document.getElementById("scalePresets");
+
+      function loadScalePreset(idx) {
+        var p = scalePresets[idx];
+        scaleState.presetIdx = idx;
+        scaleState.la = p.la;
+        scaleState.lb = p.lb;
+        scaleState.ra = p.ra;
+        scaleState.rb = p.rb;
+        scaleState.targetX = p.targetX;
+        scaleState.stack = [];
+        scaleState.logs = ["เริ่มต้น: \\(" + fmtSideTex(p.la, p.lb) + " = " + fmtSideTex(p.ra, p.rb) + "\\)"];
+        document.getElementById("scaleWarnMsg").style.display = "none";
+        renderScalePresets();
+        renderScale(false);
+      }
+
+      function renderScalePresets() {
+        scalePresetsEl.innerHTML = "";
+        scalePresets.forEach(function (p, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (idx === scaleState.presetIdx ? " active" : "");
+          btn.textContent = p.label;
+          btn.addEventListener("click", function () { loadScalePreset(idx); });
+          scalePresetsEl.appendChild(btn);
+        });
+      }
+
+      function renderPanBlocks(containerId, a, b) {
+        var el = document.getElementById(containerId);
+        el.innerHTML = "";
+        var xCount = Math.round(a);
+        var uCount = Math.round(b);
+        var maxDisplay = 12;
+
+        if (Math.abs(a - xCount) < 1e-6 && Math.abs(xCount) <= maxDisplay) {
+          for (var i = 0; i < Math.abs(xCount); i++) {
+            var blk = document.createElement("span");
+            blk.className = "block-x" + (xCount < 0 ? " neg" : "");
+            blk.textContent = xCount < 0 ? "-x" : "x";
+            el.appendChild(blk);
+          }
+        } else if (Math.abs(a) > 1e-9) {
+          var blkDec = document.createElement("span");
+          blkDec.className = "block-x";
+          blkDec.textContent = fmtNum(a) + "x";
+          el.appendChild(blkDec);
+        }
+
+        if (Math.abs(b - uCount) < 1e-6 && Math.abs(uCount) <= maxDisplay) {
+          for (var j = 0; j < Math.abs(uCount); j++) {
+            var u = document.createElement("span");
+            u.className = "block-unit" + (uCount < 0 ? " neg" : "");
+            u.textContent = uCount < 0 ? "-1" : "1";
+            el.appendChild(u);
+          }
+        } else if (Math.abs(b) > 1e-9) {
+          var uDec = document.createElement("span");
+          uDec.className = "block-unit";
+          uDec.style.width = "auto";
+          uDec.style.padding = "0 8px";
+          uDec.textContent = fmtNum(b);
+          el.appendChild(uDec);
+        }
+
+        if (el.children.length === 0) {
+          var zeroEl = document.createElement("span");
+          zeroEl.style.color = "var(--text-muted)";
+          zeroEl.style.fontWeight = "700";
+          zeroEl.textContent = "0 (ว่าง)";
+          el.appendChild(zeroEl);
+        }
+      }
+
+      function renderScale(fromUser) {
+        var lVal = scaleState.la * scaleState.targetX + scaleState.lb;
+        var rVal = scaleState.ra * scaleState.targetX + scaleState.rb;
+        var diff = lVal - rVal;
+        var isBalanced = Math.abs(diff) < 1e-9;
+
+        var beam = document.getElementById("scaleBeamWrap");
+        var deg = isBalanced ? 0 : Math.max(-10, Math.min(10, -diff * 1.4));
+        beam.style.transform = "rotate(" + deg + "deg)";
+
+        var badge = document.getElementById("scaleBalanceBadge");
+        badge.className = "balance-badge " + (isBalanced ? "balanced" : "unbalanced");
+        badge.textContent = isBalanced ? "⚖️ เครื่องชั่งสมดุล" : "⚠️ เสียสมดุล! (ทำข้างเดียว)";
+
+        var lTex = fmtSideTex(scaleState.la, scaleState.lb);
+        var rTex = fmtSideTex(scaleState.ra, scaleState.rb);
+        var sym = isBalanced ? " = " : (lVal > rVal ? " > " : " < ");
+
+        document.getElementById("scaleCurrentEq").innerHTML = "\\(" + lTex + sym + rTex + "\\)";
+        document.getElementById("leftPanLabel").innerHTML = "\\(" + lTex + "\\)";
+        document.getElementById("rightPanLabel").innerHTML = "\\(" + rTex + "\\)";
+
+        renderPanBlocks("leftPanBlocks", scaleState.la, scaleState.lb);
+        renderPanBlocks("rightPanBlocks", scaleState.ra, scaleState.rb);
+
+        var solvedBanner = document.getElementById("scaleSolvedBanner");
+        var isSolvedLeft = isBalanced && Math.abs(scaleState.la - 1) < 1e-9 && Math.abs(scaleState.lb) < 1e-9 && Math.abs(scaleState.ra) < 1e-9;
+        var isSolvedRight = isBalanced && Math.abs(scaleState.ra - 1) < 1e-9 && Math.abs(scaleState.rb) < 1e-9 && Math.abs(scaleState.la) < 1e-9;
+        if (isSolvedLeft || isSolvedRight) {
+          var ans = isSolvedLeft ? scaleState.rb : scaleState.lb;
+          solvedBanner.style.display = "block";
+          solvedBanner.innerHTML = "🎉 สำเร็จ! แยกตัวแปร \\(x\\) ได้แล้ว คำตอบคือ \\(x = " + fmtNum(ans) + "\\)";
+          if (fromUser) {
+            setMascotTip("บาลานซ์ขั้นเทพ! แยก x ออกมาได้แล้ว คำตอบคือ x = " + fmtNum(ans), "🏆 แยก x สำเร็จ", "🎉");
+            var scKey = "sc" + scaleState.presetIdx;
+            if (!gamify.solvedScale[scKey]) {
+              gamify.solvedScale[scKey] = true;
+              awardXp(25, "แยกตัวแปรบนตาชั่งสำเร็จ!", solvedBanner, true);
+            } else {
+              fireConfetti(solvedBanner);
+              showToast("⚖️ สมดุลเป๊ะ! x = " + fmtNum(ans), "good");
+            }
+          }
+        } else {
+          solvedBanner.style.display = "none";
+          if (fromUser) {
+            if (!isBalanced) {
+              setMascotTip("อุ๊ย! ตาชั่งเอียงแล้ว เพราะเราทำแค่ข้างเดียว กด ย้อนกลับ หรือเปิดโหมดทำทั้งสองข้างนะ", "⚠️ อย่าลืมทั้งสองข้าง", "😵");
+            } else {
+              setMascotTip("เยี่ยมมาก ยังสมดุลอยู่! ทำต่อไปจนเหลือ x ตัวเดียวโดดๆ บนถาดหนึ่งนะ", "⚖️ บาลานซ์อยู่!", "😎");
+            }
+          }
+        }
+
+        var logEl = document.getElementById("scaleHistoryLog");
+        logEl.innerHTML = "";
+        scaleState.logs.forEach(function (txt, idx) {
+          var item = document.createElement("div");
+          item.className = "step-log-item";
+          item.innerHTML = "<span><strong>ขั้นที่ " + idx + ":</strong> " + txt + "</span>";
+          logEl.appendChild(item);
+        });
+
+        renderMathIn(document.getElementById("subtab-scale"));
+      }
+
+      function applyScaleOp(op, val) {
+        var warnEl = document.getElementById("scaleWarnMsg");
+        warnEl.style.display = "none";
+        if ((op === "mul" || op === "div") && Math.abs(val) < 1e-9) {
+          warnEl.textContent = "ไม่สามารถคูณหรือหารด้วย 0 ได้";
+          warnEl.style.display = "block";
+          return;
+        }
+
+        scaleState.stack.push({
+          la: scaleState.la, lb: scaleState.lb,
+          ra: scaleState.ra, rb: scaleState.rb,
+          logs: scaleState.logs.slice()
+        });
+
+        var opDesc = "";
+        if (op === "add") {
+          scaleState.lb += val;
+          if (scaleState.bothSides) scaleState.rb += val;
+          opDesc = "บวก " + fmtNum(val) + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        } else if (op === "sub") {
+          scaleState.lb -= val;
+          if (scaleState.bothSides) scaleState.rb -= val;
+          opDesc = "ลบ " + fmtNum(val) + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        } else if (op === "addx") {
+          scaleState.la += val;
+          if (scaleState.bothSides) scaleState.ra += val;
+          opDesc = "บวก " + fmtNum(val) + "x" + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        } else if (op === "subx") {
+          scaleState.la -= val;
+          if (scaleState.bothSides) scaleState.ra -= val;
+          opDesc = "ลบ " + fmtNum(val) + "x" + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        } else if (op === "mul") {
+          scaleState.la *= val;
+          scaleState.lb *= val;
+          if (scaleState.bothSides) {
+            scaleState.ra *= val;
+            scaleState.rb *= val;
+          }
+          opDesc = "คูณด้วย " + fmtNum(val) + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        } else if (op === "div") {
+          scaleState.la /= val;
+          scaleState.lb /= val;
+          if (scaleState.bothSides) {
+            scaleState.ra /= val;
+            scaleState.rb /= val;
+          }
+          opDesc = "หารด้วย " + fmtNum(val) + (scaleState.bothSides ? " ทั้งสองข้าง" : " เฉพาะฝั่งซ้าย");
+        }
+
+        var lTex = fmtSideTex(scaleState.la, scaleState.lb);
+        var rTex = fmtSideTex(scaleState.ra, scaleState.rb);
+        var lVal = scaleState.la * scaleState.targetX + scaleState.lb;
+        var rVal = scaleState.ra * scaleState.targetX + scaleState.rb;
+        var sym = Math.abs(lVal - rVal) < 1e-9 ? " = " : " \\neq ";
+
+        scaleState.logs.push(opDesc + " \\(\\Rightarrow " + lTex + sym + rTex + "\\)");
+        renderScale(true);
+      }
+
+      document.getElementById("btnScaleMode").addEventListener("click", function () {
+        scaleState.bothSides = !scaleState.bothSides;
+        this.textContent = scaleState.bothSides
+          ? "โหมด: ทำทั้งสองข้างพร้อมกัน (สมดุล)"
+          : "โหมด: ทดลองทำข้างเดียว (เสียสมดุล!)";
+        this.classList.toggle("active", !scaleState.bothSides);
+        if (scaleState.bothSides) {
+          setMascotTip("โหมดสมดุลเปิดแล้ว! ทุกการดำเนินการจะทำทั้งฝั่งซ้ายและขวาเท่ากัน", "⚖️ โหมดสมดุล", "⚖️");
+        } else {
+          setMascotTip("โหมดทดลองทำข้างเดียว: ลองกดดูว่าทำไมตาชั่งถึงเอียงและคำตอบเพี้ยน!", "🧪 โหมดทดลอง", "🤭");
+        }
+      });
+
+      document.querySelectorAll("#scaleQuickOps button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyScaleOp(btn.getAttribute("data-op"), Number(btn.getAttribute("data-val")));
+        });
+      });
+
+      document.getElementById("btnCustomAdd").addEventListener("click", function () {
+        applyScaleOp("add", Number(document.getElementById("customOpVal").value) || 0);
+      });
+      document.getElementById("btnCustomSub").addEventListener("click", function () {
+        applyScaleOp("sub", Number(document.getElementById("customOpVal").value) || 0);
+      });
+      document.getElementById("btnCustomMul").addEventListener("click", function () {
+        applyScaleOp("mul", Number(document.getElementById("customOpVal").value) || 1);
+      });
+      document.getElementById("btnCustomDiv").addEventListener("click", function () {
+        applyScaleOp("div", Number(document.getElementById("customOpVal").value) || 1);
+      });
+
+      document.getElementById("btnScaleUndo").addEventListener("click", function () {
+        if (scaleState.stack.length === 0) return;
+        var prev = scaleState.stack.pop();
+        scaleState.la = prev.la;
+        scaleState.lb = prev.lb;
+        scaleState.ra = prev.ra;
+        scaleState.rb = prev.rb;
+        scaleState.logs = prev.logs;
+        renderScale(false);
+      });
+
+      // ---------- STEP 2B: Step-by-Step Equation Solver ----------
+      function solveLinearEquation(fromUser) {
+        var a = Number(document.getElementById("solA").value) || 0;
+        var b = Number(document.getElementById("solB").value) || 0;
+        var c = Number(document.getElementById("solC").value) || 0;
+        var d = Number(document.getElementById("solD").value) || 0;
+
+        var out = document.getElementById("solverOutput");
+        var steps = [];
+        steps.push("<strong>โจทย์:</strong> \\(" + fmtSideTex(a, b) + " = " + fmtSideTex(c, d) + "\\)");
+
+        var netA = a - c;
+        if (Math.abs(c) > 1e-9) {
+          steps.push("<strong>ขั้นที่ 1 (รวมพจน์ตัวแปร):</strong> นำ \\(" + fmtNum(c) + "x\\) ลบออกทั้งสองข้าง จะได้ \\(" + fmtSideTex(netA, b) + " = " + fmtNum(d) + "\\)");
+        }
+
+        var netD = d - b;
+        if (Math.abs(b) > 1e-9) {
+          var actionTxt = b > 0 ? "ลบออกทั้งสองข้างด้วย " + fmtNum(b) : "บวกเพิ่มทั้งสองข้างด้วย " + fmtNum(Math.abs(b));
+          steps.push("<strong>ขั้นที่ 2 (ย้ายค่าคงตัว):</strong> " + actionTxt + " จะได้ \\(" + fmtSideTex(netA, 0) + " = " + fmtNum(netD) + "\\)");
+        }
+
+        if (Math.abs(netA) < 1e-9) {
+          if (Math.abs(netD) < 1e-9) {
+            steps.push("<strong>สรุปคำตอบ:</strong> ได้ \\(0 = 0\\) ซึ่งเป็นจริงเสมอ สมการนี้มีคำตอบเป็น <strong>จำนวนจริงทุกจำนวน</strong>");
+          } else {
+            steps.push("<strong>สรุปคำตอบ:</strong> ได้ \\(0 = " + fmtNum(netD) + "\\) ซึ่งเป็นเท็จ สมการนี้ <strong>ไม่มีคำตอบ</strong>");
+          }
+        } else {
+          var xAns = netD / netA;
+          if (Math.abs(netA - 1) > 1e-9) {
+            steps.push("<strong>ขั้นที่ 3 (แยกตัวแปร):</strong> หารทั้งสองข้างด้วย \\(" + fmtNum(netA) + "\\) จะได้ \\(x = \\frac{" + fmtNum(netD) + "}{" + fmtNum(netA) + "} = " + fmtNum(xAns) + "\\)");
+          } else {
+            steps.push("<strong>สรุปคำตอบ:</strong> \\(x = " + fmtNum(xAns) + "\\)");
+          }
+          var checkL = a * xAns + b;
+          var checkR = c * xAns + d;
+          steps.push("<strong>ตรวจคำตอบ:</strong> ฝั่งซ้าย \\(= " + fmtNum(checkL) + "\\) และฝั่งขวา \\(= " + fmtNum(checkR) + "\\) (เท่ากัน ✓)");
+        }
+
+        out.innerHTML = "";
+        steps.forEach(function (s) {
+          var div = document.createElement("div");
+          div.className = "step-log-item";
+          div.innerHTML = "<span>" + s + "</span>";
+          out.appendChild(div);
+        });
+        renderMathIn(out);
+
+        if (fromUser) {
+          awardXp(5, "ฝึกดูวิธีแก้สมการ!", document.getElementById("btnSolveCustom"), false);
+          setMascotTip("จำสเต็ปไว้เลย: รวม x ให้อยู่ข้างเดียวกัน → ย้ายตัวเลข → หารหน้า x ให้เหลือ 1!", "🧮 วิธีทำครบเป๊ะ", "🤓");
+        }
+      }
+
+      document.getElementById("btnSolveCustom").addEventListener("click", function () {
+        solveLinearEquation(true);
+      });
+
+      // ---------- STEP 2C: Word-Problem Translator ----------
+      var wordProblems = {
+        age: {
+          title: "โจทย์ปัญหาเกี่ยวกับอายุ",
+          problemHtml: "ปัจจุบัน <span class='wp-phrase'>แม่มีอายุเป็น 3 เท่าของอายุลูก</span> และ <span class='wp-phrase'>ผลรวมอายุของทั้งสองคนเท่ากับ 48 ปี</span> จงหาอายุปัจจุบันของลูก",
+          steps: [
+            "1. กำหนดตัวแปร: ให้ปัจจุบันลูกอายุ \\(x\\) ปี",
+            "2. แปลข้อความ: \"แม่มีอายุเป็น 3 เท่าของลูก\" \\(\\rightarrow\\) แม่อายุ \\(3x\\) ปี",
+            "3. สร้างสมการ: \"ผลรวมอายุเท่ากับ 48 ปี\" \\(\\rightarrow x + 3x = 48\\)",
+            "4. แก้สมการ: \\(4x = 48 \\Rightarrow x = \\frac{48}{4} = 12\\) ปี (ดังนั้นลูกอายุ 12 ปี, แม่อายุ 36 ปี)"
+          ]
+        },
+        money: {
+          title: "โจทย์ปัญหาเกี่ยวกับเงินและราคา",
+          problemHtml: "ต้นกล้าซื้อสมุด <span class='wp-phrase'>4 เล่ม</span> และซื้อปากกาอีก <span class='wp-phrase'>1 ด้าม ราคา 15 บาท</span> รวมจ่ายเงินทั้งหมด <span class='wp-phrase'>95 บาท</span> สมุดราคาเล่มละกี่บาท",
+          steps: [
+            "1. กำหนดตัวแปร: ให้สมุดราคาเล่มละ \\(x\\) บาท",
+            "2. แปลข้อความ: \"ซื้อสมุด 4 เล่ม\" \\(\\rightarrow\\) คิดเป็นเงิน \\(4x\\) บาท",
+            "3. สร้างสมการ: \"รวมจ่ายเงินทั้งหมด 95 บาท\" \\(\\rightarrow 4x + 15 = 95\\)",
+            "4. แก้สมการ: \\(4x = 95 - 15 = 80 \\Rightarrow x = 20\\) บาท (สมุดราคาเล่มละ 20 บาท)"
+          ]
+        },
+        geo: {
+          title: "โจทย์ปัญหาเกี่ยวกับรูปเรขาคณิต",
+          problemHtml: "รูปสี่เหลี่ยมผืนผ้ารูปหนึ่งมี <span class='wp-phrase'>ด้านยาวยาวกว่าด้านกว้าง 5 เซนติเมตร</span> และมี <span class='wp-phrase'>ความยาวรอบรูป 38 เซนติเมตร</span> จงหาความกว้างของสี่เหลี่ยมผืนผ้านี้",
+          steps: [
+            "1. กำหนดตัวแปร: ให้ด้านกว้างยาว \\(x\\) เซนติเมตร",
+            "2. แปลข้อความ: \"ด้านยาวยาวกว่าด้านกว้าง 5 ซม.\" \\(\\rightarrow\\) ด้านยาวเท่ากับ \\(x + 5\\) เซนติเมตร",
+            "3. สร้างสมการ: ความยาวรอบรูป \\(= 2(\\text{กว้าง} + \\text{ยาว}) \\rightarrow 2(x + (x + 5)) = 38\\)",
+            "4. แก้สมการ: \\(2(2x + 5) = 38 \\Rightarrow 2x + 5 = 19 \\Rightarrow 2x = 14 \\Rightarrow x = 7\\) ซม."
+          ]
+        }
+      };
+
+      function renderWordProblem(key) {
+        var wp = wordProblems[key];
+        var box = document.getElementById("wpContent");
+        var html = "<div class='wp-step'><strong>" + wp.title + ":</strong><div style='margin-top:6px; font-size:1.05rem;'>" + wp.problemHtml + "</div></div>";
+        wp.steps.forEach(function (st) {
+          html += "<div class='wp-step'>" + st + "</div>";
+        });
+        box.innerHTML = html;
+        renderMathIn(box);
+      }
+
+      document.querySelectorAll("#wpCategories button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#wpCategories button").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderWordProblem(btn.getAttribute("data-wp"));
+          setMascotTip("ทริคแปลโจทย์: หาสิ่งที่โจทย์ถามแล้วตั้งเป็น x ก่อน จากนั้นค่อยแปลทีละวลีที่ไฮไลต์สีเหลือง!", "📝 แปลคำเป็นสมการ", "💡");
+        });
+      });
+
+      document.querySelectorAll("#s2Subtabs button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-subtab");
+          document.querySelectorAll("#s2Subtabs button").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          document.querySelectorAll(".subtab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "subtab-" + target);
+          });
+          if (target === "scale") {
+            setMascotTip("กฎทองของน้องตาชั่ง: ทำอะไรกับฝั่งซ้าย ต้องทำแบบเดียวกันกับฝั่งขวาเสมอ!", "⚖️ สมดุลไว้ก่อน", "⚖️");
+          } else if (target === "solver") {
+            setMascotTip("ลองกรอกเลขสมการของคุณเอง แล้วให้เครื่องมือช่วยแตกวิธีทำทีละบรรทัด!", "🧮 ตัวช่วยแก้สมการ", "🤓");
+          } else {
+            setMascotTip("อ่านโจทย์ยาวๆ ไม่ต้องตกใจ แยกไฮไลต์ทีละท่อน แล้วจับมาต่อเป็นสมการ!", "📝 ถอดรหัสโจทย์", "💡");
+          }
+          renderMathIn(document.getElementById("subtab-" + target));
+        });
+      });
+
+      document.getElementById("btnResetStep2").addEventListener("click", function () {
+        loadScalePreset(scaleState.presetIdx);
+        solveLinearEquation(false);
+      });
+
+      // ---------- STEP 3: Interactive Quiz (6 Questions) ----------
+      var quizData = [
+        {
+          q: "1. จำนวนใดเป็นคำตอบของสมการ \\(3x - 4 = 11\\)",
+          opts: ["\\(x = 3\\)", "\\(x = 5\\)", "\\(x = 7\\)", "\\(x = -5\\)"],
+          ans: 1,
+          sol: "นำ \\(4\\) บวกทั้งสองข้าง: \\(3x = 11 + 4 = 15\\) แล้วหารด้วย \\(3\\) ทั้งสองข้าง จะได้ \\(x = 5\\) (ตรวจ: \\(3(5)-4 = 11\\) ✓)"
+        },
+        {
+          q: "2. จากสมการ \\(2x + 7 = 19\\) หากต้องการให้เหลือ \\(2x\\) เพียงอย่างเดียวที่ฝั่งซ้าย ต้องใช้สมบัติการเท่ากันอย่างไร",
+          opts: ["บวก 7 ทั้งสองข้าง", "ลบ 7 ทั้งสองข้าง", "คูณ 2 ทั้งสองข้าง", "หาร 7 ทั้งสองข้าง"],
+          ans: 1,
+          sol: "เพราะมี \\(+7\\) อยู่ที่ฝั่งซ้าย จึงต้อง <strong>ลบ 7 ทั้งสองข้าง</strong> เพื่อรักษาสมดุลของสมการ จะได้ \\(2x = 12\\)"
+        },
+        {
+          q: "3. คำตอบของสมการ \\(5x - 3 = 2x + 9\\) คือข้อใด",
+          opts: ["\\(x = 2\\)", "\\(x = 3\\)", "\\(x = 4\\)", "\\(x = 6\\)"],
+          ans: 2,
+          sol: "ลบ \\(2x\\) ทั้งสองข้างได้ \\(3x - 3 = 9\\) จากนั้นบวก \\(3\\) ทั้งสองข้างได้ \\(3x = 12\\) ดังนั้น \\(x = 4\\)"
+        },
+        {
+          q: "4. จงแก้สมการ \\(2(x + 3) = 14\\)",
+          opts: ["\\(x = 4\\)", "\\(x = 5\\)", "\\(x = 7\\)", "\\(x = 11\\)"],
+          ans: 0,
+          sol: "หารทั้งสองข้างด้วย \\(2\\) จะได้ \\(x + 3 = 7\\) จากนั้นลบ \\(3\\) ทั้งสองข้าง ได้ \\(x = 4\\)"
+        },
+        {
+          q: "5. ถ้า \\(\\frac{x - 2}{3} = 4\\) แล้ว \\(x\\) มีค่าเท่าใด",
+          opts: ["\\(x = 10\\)", "\\(x = 12\\)", "\\(x = 14\\)", "\\(x = 6\\)"],
+          ans: 2,
+          sol: "คูณทั้งสองข้างด้วย \\(3\\) จะได้ \\(x - 2 = 12\\) จากนั้นบวก \\(2\\) ทั้งสองข้าง ได้ \\(x = 14\\)"
+        },
+        {
+          q: "6. สองเท่าของจำนวนหนึ่งรวมกับ 5 เท่ากับ 23 จำนวนนั้นคือข้อใด",
+          opts: ["\\(7\\)", "\\(8\\)", "\\(9\\)", "\\(14\\)"],
+          ans: 2,
+          sol: "ให้จำนวนนั้นคือ \\(x\\) เขียนสมการได้เป็น \\(2x + 5 = 23\\) แก้สมการได้ \\(2x = 18 \\Rightarrow x = 9\\)"
+        }
+      ];
+
+      var quizAnswers = {};
+
+      function renderQuiz() {
+        var container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        quizAnswers = {};
+        updateQuizScore();
+
+        quizData.forEach(function (item, qIdx) {
+          var card = document.createElement("div");
+          card.className = "quiz-card";
+
+          var qTitle = document.createElement("div");
+          qTitle.style.fontWeight = "700";
+          qTitle.style.fontSize = "1.05rem";
+          qTitle.innerHTML = item.q;
+          card.appendChild(qTitle);
+
+          var optsGrid = document.createElement("div");
+          optsGrid.className = "quiz-options";
+
+          var feedback = document.createElement("div");
+          feedback.className = "quiz-feedback";
+
+          item.opts.forEach(function (optText, oIdx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt";
+            btn.innerHTML = optText;
+            btn.addEventListener("click", function () {
+              if (quizAnswers[qIdx] !== undefined) return;
+              var isRight = oIdx === item.ans;
+              quizAnswers[qIdx] = isRight;
+
+              var allBtns = optsGrid.querySelectorAll("button");
+              allBtns.forEach(function (b, bIdx) {
+                b.disabled = true;
+                if (bIdx === item.ans) b.classList.add("correct");
+                else if (bIdx === oIdx) b.classList.add("wrong");
+              });
+
+              feedback.classList.add("show");
+              feedback.style.borderLeftColor = isRight ? "var(--success)" : "var(--pink)";
+              feedback.innerHTML = (isRight ? "<strong>🎉 เยี่ยมเลย ถูกต้อง!</strong> " : "<strong>💡 ยังไม่ใช่นะ ดูวิธีทำกัน:</strong> ") + item.sol;
+              renderMathIn(feedback);
+              updateQuizScore();
+
+              if (isRight) {
+                awardXp(20, "ตอบควิซถูก!", btn, true);
+                setMascotTip("คมกริบ! ตอบถูกแล้ว รักษา Streak ต่อไปนะ", "🔥 คอมโบพุ่ง!", "🥳");
+              } else {
+                resetStreak();
+                setMascotTip("ไม่เป็นไรนะ พลาดข้อนี้ได้วิธีทำเพิ่ม ลุยข้อต่อไปได้เลย!", "💪 สู้ต่อ!", "🤗");
+              }
+            });
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+          card.appendChild(feedback);
+          container.appendChild(card);
+        });
+
+        renderMathIn(container);
+      }
+
+      function updateQuizScore() {
+        var score = Object.values(quizAnswers).filter(Boolean).length;
+        document.getElementById("quizScoreBadge").textContent = "คะแนน: " + score + " / " + quizData.length;
+      }
+
+      document.getElementById("btnResetQuiz").addEventListener("click", renderQuiz);
+
+      // ---------- Keyboard Shortcuts (Space = Next Step, R = Reset Step) ----------
+      window.addEventListener("keydown", function (e) {
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          var next = currentStep >= 3 ? 1 : currentStep + 1;
+          setStep(next);
+        } else if (e.key === "r" || e.key === "R") {
+          if (currentStep === 1) resetStep1();
+          else if (currentStep === 2) {
+            loadScalePreset(scaleState.presetIdx);
+            solveLinearEquation(false);
+          } else if (currentStep === 3) renderQuiz();
+        }
+      });
+
+      // ---------- Init ----------
+      function initApp() {
+        renderS1Presets();
+        updateS1(false);
+        loadScalePreset(0);
+        solveLinearEquation(false);
+        renderWordProblem("age");
+        renderQuiz();
+        renderMathIn(document.body);
+      }
+
+      window.addEventListener("load", initApp);
+    })();
+  </script>
+</body>
+</html>

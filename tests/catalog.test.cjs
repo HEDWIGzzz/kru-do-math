@@ -124,14 +124,14 @@ test('back links restore only supported filters and always stay on the same site
 });
 
 test('the published library counts the cross-grade quiz once and keeps student links public',()=>{
-  assert.deepEqual([...catalog.gradeCounts(live)],[107,0,11,11,6,6,6]);
-  assert.deepEqual([...catalog.gradeCounts(live,1)],[106,0,11,11,6,6,6]);
+  assert.deepEqual([...catalog.gradeCounts(live)],[116,9,11,11,6,6,6]);
+  assert.deepEqual([...catalog.gradeCounts(live,1)],[115,9,11,11,6,6,6]);
   assert.deepEqual([...catalog.gradeCounts(live,2)],[2,0,0,0,1,0,0]);
-  assert.equal(catalog.filter(live,{tab:1}).length,110);
+  assert.equal(catalog.filter(live,{tab:1}).length,119);
   assert.equal(catalog.filter(live,{tab:2}).length,3);
   assert.equal(catalog.filter(live,{tab:2,grade:4}).length,2);
   const links=live.flatMap(s=>s.resources.map(r=>r.url));
-  assert.equal(new Set(links).size,113);
+  assert.equal(new Set(links).size,122);
   for (const link of links.filter(u=>u.startsWith('media-'))) {
     const html=source(link.split('?')[0]);
     assert.match(html,/class="back-library" href="index.html"/);
@@ -220,4 +220,22 @@ test('primary levels preserve separate counts, chapter order and direct links',(
   }
   assert.equal(catalog.parseGrade('p7'),0);
   assert.equal(catalog.validUrl('p1-99-nothing.html'),false);
+});
+
+test('grade 7 has five and four playable chapters numbered separately by book',()=>{
+  const sets=catalog.filter(live,{grade:1,tab:1});
+  assert.equal(sets.length,9);
+  const sorted=catalog.sequence(sets.map(item=>item.s).reverse());
+  assert.deepEqual(Array.from(sorted,s=>s.id),Array.from(sets,({s})=>s.id));
+  for(const [i,{s,r}] of sets.entries()){
+    const n=i<5?i+1:i-4;
+    assert.equal(s.term,i<5?1:2);
+    assert.equal(catalog.chapterLabel(s),'บทที่ '+n);
+    assert.equal(s.id,'m1-t'+s.term+'-0'+n);
+    assert.equal(catalog.standalone[s.id][5],r.url);
+    const chapter=source(r.url);
+    assert.ok(chapter.includes('missions.html?activity='+(701+i)));
+    assert.ok(chapter.includes('index.html?grade=1&amp;term='+s.term));
+    assert.ok(!chapter.includes('window.history.back()'));
+  }
 });
