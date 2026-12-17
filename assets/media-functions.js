@@ -51,7 +51,6 @@
     const state = {
       unit: 1,
       theme: 'light',
-      hideAnswer: false,
       revealedThisTurn: false,
       guideOpen: true,
       penActive: false,
@@ -60,7 +59,7 @@
 
       // Unit 1
       u1Ex: 'circle',
-      u1ShowDR: true,
+      u1ShowDR: false,
       u1X: 1.5,
 
       // Unit 2
@@ -346,16 +345,19 @@
     // =========================================================
     // 4. Teaching HUD & Unit Builders
     // =========================================================
-    let currentHudData = { unit: '', statusHtml: '', cls: 'info', eq: '', note: '' };
-
     function setHUD(unit, statusHtml, cls, eq, note) {
-      currentHudData = { unit, statusHtml, cls, eq, note };
       document.getElementById('hud-unit').textContent = unit;
-      renderMath(document.getElementById('hud-eq'), eq);
+      const question = state.unit === 6 ? '(g \\circ f)(x) = ?' : eq;
+      renderMath(document.getElementById('hud-eq'), state.revealedThisTurn ? eq : question);
 
       const revBtn = document.getElementById('btn-reveal');
       const noteEl = document.getElementById('hud-note');
-      if (state.hideAnswer && !state.revealedThisTurn) {
+      const masked = !state.revealedThisTurn;
+      const control = document.getElementById('btn-quiz-mode');
+      control.classList.toggle('primary-active', masked);
+      control.textContent = masked ? 'เปิดเฉลย' : 'ซ่อนเฉลย';
+      control.setAttribute('aria-expanded', String(!masked));
+      if (masked) {
         revBtn.textContent = '❓ ให้นักเรียนทายก่อน (คลิกเพื่อเฉลย)';
         revBtn.className = 'reveal-btn hidden-ans';
         noteEl.textContent = 'โหมดถาม-ตอบหน้าชั้น: ให้นักเรียนสังเกตกราฟแล้วทายคำตอบก่อนกดเฉลย';
@@ -385,8 +387,8 @@
           if (state.u1ShowDR) {
             contentGroup.add(tube([new THREE.Vector3(-3, 0, 0.08), new THREE.Vector3(3, 0, 0.08)], C.green, 0.06));
             contentGroup.add(tube([new THREE.Vector3(0, -3, 0.08), new THREE.Vector3(0, 3, 0.08)], C.red, 0.06));
-            addPin('D<sub>r</sub> = [-3, 3]', new THREE.Vector3(0, -0.75, 0.15), 'emerald');
-            addPin('R<sub>r</sub> = [-3, 3]', new THREE.Vector3(-1.5, 2.3, 0.15), 'rose');
+            if (state.revealedThisTurn) addPin('D<sub>r</sub> = [-3, 3]', new THREE.Vector3(0, -0.75, 0.15), 'emerald');
+            if (state.revealedThisTurn) addPin('R<sub>r</sub> = [-3, 3]', new THREE.Vector3(-1.5, 2.3, 0.15), 'rose');
           }
           const x = Math.max(-3, Math.min(3, state.u1X)), y = Math.sqrt(Math.max(0, 9 - x * x));
           contentGroup.add(dashed(new THREE.Vector3(x, -4.5, 0), new THREE.Vector3(x, 4.5, 0), C.amber));
@@ -401,15 +403,15 @@
           contentGroup.add(tube(pts, C.blue));
           if (state.u1ShowDR) {
             contentGroup.add(tube([new THREE.Vector3(-2, 0, 0.08), new THREE.Vector3(5, 0, 0.08)], C.green, 0.06));
-            addPin('D<sub>r</sub> = [-2, ∞)', new THREE.Vector3(2.1, -0.7, 0.15), 'emerald');
-            addPin('R<sub>r</sub> = ℝ', new THREE.Vector3(-0.9, 3.2, 0.15), 'rose');
+            if (state.revealedThisTurn) addPin('D<sub>r</sub> = [-2, ∞)', new THREE.Vector3(2.1, -0.7, 0.15), 'emerald');
+            if (state.revealedThisTurn) addPin('R<sub>r</sub> = ℝ', new THREE.Vector3(-0.9, 3.2, 0.15), 'rose');
           }
           setHUD('บทที่ 1 : ความสัมพันธ์', 'D<sub>r</sub> = [-2, ∞), R<sub>r</sub> = ℝ', 'warn', `x = \\frac{1}{2}y^2 - 2`, 'กราฟเริ่มต้นทางซ้ายสุดที่ x = -2 และเปิดกว้างขึ้น-ลงไม่จำกัด');
         } else if (state.u1Ex === 'line') {
           contentGroup.add(tube([new THREE.Vector3(-4, -3, 0), new THREE.Vector3(4, 5, 0)], C.blue));
           if (state.u1ShowDR) {
-            addPin('D<sub>r</sub> = ℝ', new THREE.Vector3(3.2, -0.7, 0.15), 'emerald');
-            addPin('R<sub>r</sub> = ℝ', new THREE.Vector3(-1.0, 3.2, 0.15), 'rose');
+            if (state.revealedThisTurn) addPin('D<sub>r</sub> = ℝ', new THREE.Vector3(3.2, -0.7, 0.15), 'emerald');
+            if (state.revealedThisTurn) addPin('R<sub>r</sub> = ℝ', new THREE.Vector3(-1.0, 3.2, 0.15), 'rose');
           }
           setHUD('บทที่ 1 : ความสัมพันธ์', 'เป็นฟังก์ชัน (D=ℝ, R=ℝ)', 'ok', `y = x + 1`, 'x 1 ค่าให้ค่า y เพียง 1 ค่าเสมอ');
         } else {
@@ -439,11 +441,13 @@
             hits = [Math.abs(x0) - 1]; eq = 'y = |x| - 1';
           } else if (state.u2Graph === 'circle') {
             for (let i = 0; i <= 80; i++) { const t = (i / 80) * Math.PI * 2; pts.push(new THREE.Vector3(3 * Math.cos(t), 3 * Math.sin(t), 0)); }
-            if (Math.abs(x0) < 3) { const y = Math.sqrt(9 - x0 * x0); hits = [y, -y]; }
+            if (Math.abs(x0) === 3) hits = [0];
+            else if (Math.abs(x0) < 3) { const y = Math.sqrt(9 - x0 * x0); hits = [y, -y]; }
             isFunc = false; eq = 'x^2 + y^2 = 9';
           } else {
             for (let y = -3.2; y <= 3.2; y += 0.15) pts.push(new THREE.Vector3(0.5 * y * y - 2, y, 0));
-            if (x0 > -2) { const y = Math.sqrt(2 * (x0 + 2)); hits = [y, -y]; }
+            if (x0 === -2) hits = [0];
+            else if (x0 > -2) { const y = Math.sqrt(2 * (x0 + 2)); hits = [y, -y]; }
             isFunc = false; eq = 'x = 0.5y^2 - 2';
           }
           contentGroup.add(tube(pts, C.blue));
@@ -456,7 +460,7 @@
             contentGroup.add(dot(new THREE.Vector3(x0, yv, 0.08), hits.length > 1 ? C.red : C.green, 0.19));
             addPin(`จุดตัด ${i + 1}`, new THREE.Vector3(x0 + 1.15, yv + (i === 0 ? 0.35 : -0.4), 0.12), hits.length > 1 ? 'rose' : 'emerald');
           });
-          setHUD('บทที่ 2 : ทดสอบเส้นขนานแกน Y', isFunc ? 'เป็นฟังก์ชัน (ตัด ≤ 1 จุด)' : 'ไม่เป็นฟังก์ชัน (ตัด 2 จุด)', isFunc ? 'ok' : 'warn', eq, `ที่ x = ${fmt(x0)} เส้นแนวตั้งตัดกราฟ ${hits.length} จุด`);
+          setHUD('บทที่ 2 : ทดสอบเส้นขนานแกน Y', isFunc ? 'เป็นฟังก์ชัน (ตัด ≤ 1 จุด)' : 'ไม่เป็นฟังก์ชัน (มีบางเส้นตัด 2 จุด)', isFunc ? 'ok' : 'warn', eq, `ที่ x = ${fmt(x0)} เส้นแนวตั้งตัดกราฟ ${hits.length} จุด`);
         } else {
           clearGroup(envGroup);
           scene.background = new THREE.Color(state.theme === 'dark' ? 0x091020 : 0xf4f7fc);
@@ -491,7 +495,7 @@
           if (pts.length > 1) contentGroup.add(tube(pts, C.blue));
           contentGroup.add(dashed(new THREE.Vector3(h, -5.5, 0), new THREE.Vector3(h, 5.5, 0), C.amber));
           contentGroup.add(dot(new THREE.Vector3(h, k, 0.08), C.red, 0.21));
-          addPin(`จุดยอด (${fmt(h)}, ${fmt(k)})`, new THREE.Vector3(h + 1.35, k - 0.5, 0.15), 'rose');
+          if (state.revealedThisTurn) addPin(`จุดยอด (${fmt(h)}, ${fmt(k)})`, new THREE.Vector3(h + 1.35, k - 0.5, 0.15), 'rose');
           setHUD('บทที่ 3 : ฟังก์ชันกำลังสอง', a > 0 ? `หงาย (ค่าต่ำสุด y = ${fmt(k)})` : `คว่ำ (ค่าสูงสุด y = ${fmt(k)})`, 'ok', `f(x) = ${fmt(a)}(x ${h >= 0 ? '- ' + fmt(h) : '+ ' + fmt(-h)})^2 ${k >= 0 ? '+ ' + fmt(k) : '- ' + fmt(-k)}`, `แกนสมมาตรอยู่ที่ x = ${fmt(h)}`);
         } else {
           const m = state.u3M, c = state.u3C, pts = [];
@@ -501,8 +505,8 @@
           contentGroup.add(dashed(new THREE.Vector3(0, c, 0.03), new THREE.Vector3(1, c, 0.03), C.amber));
           contentGroup.add(dashed(new THREE.Vector3(1, c, 0.03), new THREE.Vector3(1, c + m, 0.03), C.amber));
           contentGroup.add(dot(new THREE.Vector3(0, c, 0.08), C.green, 0.18));
-          addPin(`(0, ${fmt(c)})`, new THREE.Vector3(-0.9, c + 0.35, 0.15), 'emerald');
-          addPin(`ชัน m=${fmt(m)}`, new THREE.Vector3(1.6, c + m / 2, 0.15), 'amber');
+          if (state.revealedThisTurn) addPin(`(0, ${fmt(c)})`, new THREE.Vector3(-0.9, c + 0.35, 0.15), 'emerald');
+          if (state.revealedThisTurn) addPin(`ชัน m=${fmt(m)}`, new THREE.Vector3(1.6, c + m / 2, 0.15), 'amber');
           setHUD('บทที่ 3 : ฟังก์ชันเชิงเส้น', m > 0 ? 'ฟังก์ชันเพิ่ม (ชันขึ้น)' : (m < 0 ? 'ฟังก์ชันลด (ชันลง)' : 'ฟังก์ชันคงตัว'), 'info', `f(x) = ${fmt(m)}x ${c >= 0 ? '+ ' + fmt(c) : '- ' + fmt(-c)}`, `ความชัน m = ${fmt(m)} และจุดตัดแกน Y คือ (0, ${fmt(c)})`);
         }
       } else if (state.unit === 4) {
@@ -513,17 +517,17 @@
         if (state.u4Ex === 'abs') {
           for (let x = -5.5; x <= 5.5; x += 0.1) { const y = Math.abs(x - sh); if (y <= 6) pts.push(new THREE.Vector3(x, y, 0)); }
           contentGroup.add(tube(pts, C.blue), dot(new THREE.Vector3(sh, 0, 0.08), C.red, 0.19));
-          addPin(`(${fmt(sh)}, 0)`, new THREE.Vector3(sh, -0.65, 0.15), 'rose');
+          if (state.revealedThisTurn) addPin(`(${fmt(sh)}, 0)`, new THREE.Vector3(sh, -0.65, 0.15), 'rose');
           setHUD('บทที่ 4 : ฟังก์ชันค่าสัมบูรณ์', 'กราฟรูปตัว V (R<sub>f</sub> = [0, ∞))', 'info', `f(x) = |x ${sh === 0 ? '' : (sh > 0 ? '- ' + fmt(sh) : '+ ' + fmt(-sh))}|`, `จุดหักมุมอยู่ที่ (${fmt(sh)}, 0)`);
         } else if (state.u4Ex === 'exp') {
           for (let x = -5; x <= 5; x += 0.1) { const y = Math.pow(b, x) + sh; if (y >= -5.5 && y <= 6) pts.push(new THREE.Vector3(x, y, 0)); }
           contentGroup.add(tube(pts, C.blue), dashed(new THREE.Vector3(-5.5, sh, 0), new THREE.Vector3(5.5, sh, 0), C.red), dot(new THREE.Vector3(0, 1 + sh, 0.08), C.green, 0.18));
-          addPin(`(0, ${fmt(1 + sh)})`, new THREE.Vector3(1.15, 1 + sh + 0.35, 0.15), 'emerald');
+          if (state.revealedThisTurn) addPin(`(0, ${fmt(1 + sh)})`, new THREE.Vector3(1.15, 1 + sh + 0.35, 0.15), 'emerald');
           setHUD('บทที่ 4 : เอกซ์โพเนนเชียล', b > 1 ? 'ฟังก์ชันเพิ่ม (a > 1)' : 'ฟังก์ชันลด (0 < a < 1)', 'info', `f(x) = ${fmt(b)}^x ${sh === 0 ? '' : (sh > 0 ? '+ ' + fmt(sh) : '- ' + fmt(-sh))}`, `มีเส้นกำกับแนวนอน y = ${fmt(sh)}`);
         } else if (state.u4Ex === 'log') {
           for (let x = 0.06; x <= 5.5; x += 0.08) { const y = Math.log(x) / Math.log(b) + sh; if (y >= -5.5 && y <= 6) pts.push(new THREE.Vector3(x, y, 0)); }
           contentGroup.add(tube(pts, C.blue), dot(new THREE.Vector3(1, sh, 0.08), C.green, 0.18));
-          addPin(`(1, ${fmt(sh)})`, new THREE.Vector3(1.75, sh + 0.4, 0.15), 'emerald');
+          if (state.revealedThisTurn) addPin(`(1, ${fmt(sh)})`, new THREE.Vector3(1.75, sh + 0.4, 0.15), 'emerald');
           setHUD('บทที่ 4 : ลอการิทึม', 'D<sub>f</sub> = (0, ∞) อยู่ฝั่งขวาแกน Y', 'info', `f(x) = \\log_{${fmt(b)}} x ${sh === 0 ? '' : (sh > 0 ? '+ ' + fmt(sh) : '- ' + fmt(-sh))}`, 'เป็นฟังก์ชันผกผันของเอกซ์โพเนนเชียล');
         } else {
           for (let k = -4; k <= 3; k++) {
@@ -571,7 +575,7 @@
         const folded = basePts.map(p => p.clone().applyAxisAngle(ax, (state.u5Fold * Math.PI) / 180));
         contentGroup.add(tube(folded, is1to1 ? C.green : C.red));
         const endP = folded[folded.length - 1];
-        addPin(is1to1 ? 'f<sup>-1</sup>(x)' : 'ไม่เป็นฟังก์ชัน', new THREE.Vector3(endP.x + 0.45, endP.y - 0.45, endP.z + 0.15), is1to1 ? 'emerald' : 'rose');
+        if (state.revealedThisTurn) addPin(is1to1 ? 'f<sup>-1</sup>(x)' : 'ไม่เป็นฟังก์ชัน', new THREE.Vector3(endP.x + 0.45, endP.y - 0.45, endP.z + 0.15), is1to1 ? 'emerald' : 'rose');
 
         if (state.u5HLine) {
           contentGroup.add(tube([new THREE.Vector3(-5.5, state.u5Y, 0.02), new THREE.Vector3(5.5, state.u5Y, 0.02)], C.red, 0.035));
@@ -610,11 +614,11 @@
         contentGroup.add(p0Mesh, dot(p1, C.blue, 0.18), tube([p0, p1], C.amber, 0.045));
         draggableMeshes.push(p0Mesh);
         addPin(`x = ${fmt(x0)}`, new THREE.Vector3(x0, 0.48, 2.4), 'amber');
-        addPin(`f(x) = ${fmt(uVal)}`, new THREE.Vector3(x0 + 1.05, p1.y, 1.2), 'primary');
+        if (state.revealedThisTurn) addPin(`f(x) = ${fmt(uVal)}`, new THREE.Vector3(x0 + 1.05, p1.y, 1.2), 'primary');
         if (!Number.isNaN(yVal)) {
           const p2 = new THREE.Vector3(x0, Math.max(-5.5, Math.min(5.5, yVal)), 0);
           contentGroup.add(dot(p2, C.green, 0.2), tube([p1, p2], C.green, 0.05));
-          addPin(`g(f(x)) = ${fmt(yVal)}`, new THREE.Vector3(x0 + 1.25, p2.y + 0.45, 0.1), 'emerald');
+          if (state.revealedThisTurn) addPin(`g(f(x)) = ${fmt(yVal)}`, new THREE.Vector3(x0 + 1.25, p2.y + 0.45, 0.1), 'emerald');
         }
         setHUD('บทที่ 6 : ฟังก์ชันประกอบ (g∘f)', '(g∘f) ≠ (f∘g) โดยทั่วไป', 'ok', `(g \\circ f)(x) = ${gofStr}`, Number.isNaN(yVal) ? `ค่า f(x)=${fmt(uVal)} ไม่อยู่ในโดเมนของ g` : `ส่งค่า: ${fmt(x0)} → ${fmt(uVal)} → ${fmt(yVal)}`);
       }
@@ -634,7 +638,7 @@
       },
       2: {
         steps: [
-          'เปิด <b>❓ ซ่อนเฉลย</b> แล้วลากเส้นแนวตั้ง x ตัดกราฟจากซ้ายไปขวา',
+          'ลองทายคำตอบก่อนเปิดเฉลย แล้วลากเส้นแนวตั้ง x ตัดกราฟจากซ้ายไปขวา',
           'สรุปกฎ: ตัดไม่เกิน 1 จุด = ฟังก์ชัน, ตัด ≥ 2 จุด = ไม่เป็น',
           'สลับเป็น<b>แผนภาพลูกศร</b>เพื่อย้ำว่าสมาชิก A ห้ามแตก 2 เส้น'
         ],
@@ -674,7 +678,21 @@
       }
     };
 
+    const prompts = {
+      1: 'จุดซ้ายสุดและขวาสุดอยู่ที่ไหน ลองทายโดเมนกับเรนจ์',
+      2: 'มีตัวเข้าค่าไหนที่จับคู่กับผลลัพธ์ได้มากกว่าหนึ่งค่าหรือเปล่า',
+      3: 'ลองปรับค่าหนึ่งตัวแล้วทายว่ากราฟจะเปลี่ยนอย่างไร',
+      4: 'จุดใดใช้เป็นจุดอ้างอิงเพื่อดูว่ากราฟเลื่อนเท่าไร',
+      5: 'ถ้าสลับพิกัดทุกคู่ กราฟใหม่จะยังเป็นฟังก์ชันไหม',
+      6: 'ผลจากเครื่องแรกเป็นข้อมูลเข้าของเครื่องไหน ลองคำนวณทีละขั้น'
+    };
+
     function renderGuide() {
+      if (!state.revealedThisTurn) {
+        document.getElementById('guide-list').textContent = prompts[state.unit];
+        document.getElementById('guide-q').textContent = 'ลองหาหลักฐานจากภาพก่อนเปิดเฉลย';
+        return;
+      }
       const g = GUIDES[state.unit];
       document.getElementById('guide-list').innerHTML = g.steps.map((s, i) => `<div class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></div>`).join('');
       document.getElementById('guide-q').innerHTML = g.q;
@@ -703,7 +721,7 @@
           b.type = 'button';
           b.className = 'ex-btn' + (cur === it.id ? ' active' : '');
           b.textContent = it.label;
-          b.addEventListener('click', () => { state.revealedThisTurn = false; onSel(it.id); renderDock(); rebuildScene(); });
+          b.addEventListener('click', () => { state.revealedThisTurn = false; onSel(it.id); renderGuide(); renderDock(); rebuildScene(); });
           g.appendChild(b);
         });
       };
@@ -744,7 +762,7 @@
         const g2 = mkGroup('เลือกโจทย์');
         if (state.u2Mode === 'graph') {
           addEx(g2, [{ id: 'cubic', label: 'กำลังสาม' }, { id: 'abs', label: '|x|-1' }, { id: 'circle', label: 'วงกลม' }, { id: 'side', label: 'ตะแคง' }], state.u2Graph, v => state.u2Graph = v);
-          addSlider(g2, 'เส้น x =', state.u2X, -3.5, 3.5, 0.2, v => state.u2X = v, 'u2-x');
+          addSlider(g2, 'เส้น x =', state.u2X, -3.5, 3.5, 0.1, v => state.u2X = v, 'u2-x');
         } else {
           addEx(g2, [{ id: '1to1', label: '1-1' }, { id: 'many1', label: 'หลายต่อ 1' }, { id: 'notfunc', label: 'แตก 2 เส้น' }], state.u2Map, v => state.u2Map = v);
         }
@@ -806,20 +824,14 @@
 
     document.querySelectorAll('.cam-pill[data-cam]').forEach(b => b.addEventListener('click', () => setCam(b.dataset.cam)));
 
-    document.getElementById('btn-quiz-mode').addEventListener('click', e => {
-      state.hideAnswer = !state.hideAnswer;
-      state.revealedThisTurn = false;
-      e.currentTarget.classList.toggle('primary-active', state.hideAnswer);
-      e.currentTarget.textContent = state.hideAnswer ? '❓ กำลังซ่อนเฉลย' : '❓ ซ่อนเฉลย';
-      setHUD(currentHudData.unit, currentHudData.statusHtml, currentHudData.cls, currentHudData.eq, currentHudData.note);
-    });
+    function toggleAnswer() {
+      state.revealedThisTurn = !state.revealedThisTurn;
+      renderGuide();
+      rebuildScene();
+    }
 
-    document.getElementById('btn-reveal').addEventListener('click', () => {
-      if (state.hideAnswer && !state.revealedThisTurn) {
-        state.revealedThisTurn = true;
-        setHUD(currentHudData.unit, currentHudData.statusHtml, currentHudData.cls, currentHudData.eq, currentHudData.note);
-      }
-    });
+    document.getElementById('btn-quiz-mode').addEventListener('click', toggleAnswer);
+    document.getElementById('btn-reveal').addEventListener('click', toggleAnswer);
 
     document.getElementById('btn-pen').addEventListener('click', e => {
       state.penActive = !state.penActive;

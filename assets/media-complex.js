@@ -6,9 +6,9 @@
       activeStep: 0,
       theme: 'light',
       largeFont: false,
-      hideAnswer: false, // Classroom prediction mode!
+      hideAnswer: true, // Classroom prediction mode!
       showSteps: false,
-      guideTab: 'note',
+      guideTab: 'think',
       a: 3,
       b: 2,
       c: -1,
@@ -28,7 +28,7 @@
     const TOPIC_META = {
       '1.1': {
         badge: '1.1 จำนวนเชิงซ้อน & กำลังของ i',
-        hint: 'ลากจุดสีฟ้า z หรือใช้ปุ่มซ่อนคำตอบเพื่อถามนักเรียน',
+        hint: 'ลากจุด z แล้วทายตำแหน่งของกำลังของ i ก่อนเปิดเฉลย',
         note: 'จำนวนเชิงซ้อน z = a + bi แทนจุด (a, b) บนระนาบเชิงซ้อน โดยมี Re(z) = a และ Im(z) = b ส่วนกำลังของ i หมุนทวนเข็มนาฬิกาทีละ 90° วนรอบทุก 4 ค่า (i, -1, -i, 1)',
         think: 'ลองซ่อนคำตอบแล้วปรับ n เป็น 15 นักเรียนคิดจากเศษหาร 4 ได้ไหมว่า i¹⁵ อยู่บนแกนใด ก่อนกดเฉลย?',
         steps: [
@@ -919,6 +919,8 @@
           const st = lessonSteps[i];
           if (!st) return;
           state.activeStep = i;
+          state.hideAnswer = true;
+          syncQuizMode();
           if (st.apply) Object.assign(state, st.apply);
           if (st.cam) setCameraView(st.cam);
           buildPresetsAndControls();
@@ -1109,6 +1111,8 @@
     function selectTopic(topicId) {
       if (!TOPIC_META[topicId]) return;
       state.topic = topicId;
+      state.hideAnswer = true;
+      syncQuizMode();
       state.activeStep = 0;
       const firstStep = TOPIC_META[topicId].steps && TOPIC_META[topicId].steps[0];
       if (firstStep && firstStep.apply) Object.assign(state, firstStep.apply);
@@ -1133,10 +1137,20 @@
 
     function toggleQuizMode() {
       state.hideAnswer = !state.hideAnswer;
+      syncQuizMode();
+      updateScene();
+    }
+
+    function syncQuizMode() {
+      if (state.hideAnswer) {
+        state.guideTab = 'think';
+        state.showSteps = false;
+        syncSteps();
+      }
       const btn = document.getElementById('btn-quiz-mode');
       btn.textContent = state.hideAnswer ? 'เฉลยคำตอบ' : 'ซ่อนคำตอบ';
       btn.classList.toggle('revealed', !state.hideAnswer);
-      updateScene();
+      btn.setAttribute('aria-expanded', String(!state.hideAnswer));
     }
 
     document.getElementById('cam-3d').addEventListener('click', () => setCameraView('3d'));
@@ -1160,11 +1174,16 @@
     document.getElementById('btn-quiz-mode').addEventListener('click', toggleQuizMode);
 
     document.getElementById('btn-toggle-steps').addEventListener('click', () => {
+      if (state.hideAnswer) toggleQuizMode();
       state.showSteps = !state.showSteps;
+      syncSteps();
+    });
+
+    function syncSteps() {
       document.getElementById('worked-steps-panel').classList.toggle('hidden', !state.showSteps);
       document.getElementById('btn-toggle-steps').textContent = state.showSteps ? 'ซ่อนวิธีคิด' : 'แสดงวิธีคิด';
       document.getElementById('btn-toggle-steps').classList.toggle('active', state.showSteps);
-    });
+    }
 
     document.getElementById('btn-font-size').addEventListener('click', () => {
       state.largeFont = !state.largeFont;

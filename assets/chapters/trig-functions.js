@@ -1196,14 +1196,43 @@
   }
 
   /* ================= MODE 2: CLASSROOM QUIZ ================= */
-  const QUIZ_BANK = lessonExamples.QUIZ_BANK();
+  // Keep the order stable while navigating a session. Track answers by their source index.
+  function shuffled(values) {
+    const out = values.slice();
+    for (let k = out.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [out[k], out[j]] = [out[j], out[k]];
+    }
+    return out;
+  }
+
+  function prepareQuiz(bank) {
+    const start = Math.floor(Math.random() * 4);
+    const positions = shuffled(bank.map((_, i) => (start + i) % 4));
+    return bank.map((q, i) => {
+      const order = shuffled(q.choices.map((_, j) => j).filter(j => j !== q.ans));
+      order.splice(positions[i], 0, q.ans);
+      return { ...q, choices: order.map(j => q.choices[j]), ans: order.indexOf(q.ans) };
+    });
+  }
+
+  const QUIZ_BANK = prepareQuiz(lessonExamples.QUIZ_BANK());
+  const firstAttempts = new Set();
+  const hints = {
+    unit: 'หาจตุภาคและเครื่องหมายก่อน แล้วเทียบกับมุมอ้างอิง',
+    wave: 'แยกตัวคูณหน้าฟังก์ชันออกจากตัวคูณของ x ระวังคาบของแทนเจนต์',
+    inverse: 'ตรวจช่วงค่าหลักของฟังก์ชันผกผันก่อนเลือกมุม',
+    equation: 'แยกตัวประกอบแล้วลองแทนค่าทุกคำตอบในช่วงที่กำหนด',
+    triangle: 'จับคู่แต่ละด้านกับมุมตรงข้ามก่อนเลือกกฎไซน์หรือโคไซน์'
+  };
 
   const quizState = {
     cat: 'all',
     filtered: QUIZ_BANK.slice(),
     idx: 0,
     revealed: false,
-    answered: false,
+    picked: -1,
+    projecting: false,
     correctCount: 0,
     totalAnswered: 0
   };
@@ -1224,7 +1253,7 @@
     const item = quizState.filtered[quizState.idx];
     if (!item) return;
     quizState.revealed = false;
-    quizState.answered = false;
+    quizState.picked = -1;
 
     document.getElementById('quiz-progress-badge').textContent = `ข้อ ${quizState.idx + 1} / ${quizState.filtered.length}`;
     document.getElementById('quiz-topic-tag').textContent = item.topic;
@@ -1241,17 +1270,23 @@
       btn.className = 'choice-btn';
       btn.innerHTML = `<span class="choice-letter">${letters[ci]}</span><span>${ch}</span>`;
       btn.addEventListener('click', () => {
-        if (quizState.answered) return;
-        quizState.answered = true;
-        quizState.totalAnswered += 1;
-        const isCorrect = ci === item.ans;
-        if (isCorrect) quizState.correctCount += 1;
-        document.getElementById('quiz-score-badge').textContent = `ตอบถูก ${quizState.correctCount} / ${quizState.totalAnswered}`;
-        quizChoicesWrap.querySelectorAll('.choice-btn').forEach((b, bi) => {
-          if (bi === item.ans) b.classList.add('correct');
-          else if (bi === ci && !isCorrect) b.classList.add('wrong');
-        });
-        setQuizReveal(true);
+        if (quizState.revealed) return;
+        quizState.picked = ci;
+        if (quizState.projecting) {
+          quizChoicesWrap.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(ci === i)));
+          return;
+        }
+        if (!firstAttempts.has(item)) {
+          firstAttempts.add(item);
+          quizState.totalAnswered++;
+          if (ci === item.ans) quizState.correctCount++;
+          document.getElementById('quiz-score-badge').textContent = `ตอบถูก ${quizState.correctCount} / ${quizState.totalAnswered}`;
+        }
+        if (ci === item.ans) setQuizReveal(true);
+        else {
+          btn.classList.add('wrong');
+          document.getElementById('quiz-coach').textContent = 'ลองอีกครั้ง · ' + hints[item.cat];
+        }
       });
       quizChoicesWrap.appendChild(btn);
     });
@@ -1267,13 +1302,29 @@
     quizState.revealed = show;
     quizSolBox.classList.toggle('open', show);
     btnReveal.textContent = show ? '🙈 ซ่อนคำตอบ (Space)' : '👁️ เฉลยคำตอบ (Space)';
-    if (show) {
-      const item = quizState.filtered[quizState.idx];
-      quizChoicesWrap.querySelectorAll('.choice-btn').forEach((b, bi) => {
-        if (bi === item.ans) b.classList.add('correct');
-      });
-    }
+    const item = quizState.filtered[quizState.idx];
+    quizSolBox.hidden = !show;
+    btnReveal.setAttribute('aria-expanded', String(show));
+    if (!show) quizState.picked = -1;
+    else if (!quizState.projecting) firstAttempts.add(item);
+    document.getElementById('quiz-coach').textContent = show ? 'เทียบวิธีคิดกับเหตุผลด้านล่าง' :
+      quizState.projecting ? 'ให้ทั้งห้องโหวต แตะตัวเลือกแล้วกดเฉลยเมื่อพร้อม' : 'คิดคะแนนครั้งแรกของแต่ละข้อ · ลองแก้ได้โดยไม่เสียคะแนนเพิ่ม';
+    quizChoicesWrap.querySelectorAll('.choice-btn').forEach((b, bi) => {
+      b.classList.toggle('correct', show && bi === item.ans);
+      b.classList.toggle('wrong', show && bi === quizState.picked && bi !== item.ans);
+      b.removeAttribute('aria-pressed');
+    });
   }
+
+  document.getElementById('quiz-project').addEventListener('click', e => {
+    quizState.projecting = !quizState.projecting;
+    e.currentTarget.textContent = quizState.projecting ? 'กลับไปเล่นเอง' : 'ฉายหน้าห้อง';
+    e.currentTarget.setAttribute('aria-pressed', String(quizState.projecting));
+    document.querySelector('.quiz-shell').classList.toggle('projecting', quizState.projecting);
+    document.getElementById('quiz-score-badge').hidden = quizState.projecting;
+    document.getElementById('btn-quiz-reset-score').hidden = quizState.projecting;
+    setQuizReveal(false);
+  });
 
   function randomQuizQuestion() {
     if (quizState.filtered.length <= 1) {
@@ -1307,6 +1358,8 @@
     renderQuizQuestion();
   });
   document.getElementById('btn-quiz-reset-score').addEventListener('click', () => {
+    firstAttempts.clear();
+    setQuizReveal(false);
     quizState.correctCount = 0;
     quizState.totalAnswered = 0;
     document.getElementById('quiz-score-badge').textContent = 'ตอบถูก 0 / 0';
