@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ม.1 เล่ม 2 บทที่ 3: กราฟและความสัมพันธ์เชิงเส้น | KRU DO MATH</title>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #F6F5FF;
+      --surface: #FFFFFF;
+      --surface-2: #F1F0FF;
+      --border: #E5E7FF;
+      --text: #1E1B4B;
+      --text-muted: #64618A;
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --primary-soft: #EEF2FF;
+      --primary-shadow: rgba(99, 102, 241, 0.28);
+      --accent: #14B8A6;
+      --accent-hover: #0D9488;
+      --accent-soft: #CCFBF1;
+      --pink: #EC4899;
+      --pink-soft: #FCE7F3;
+      --warn: #F59E0B;
+      --warn-soft: #FEF3C7;
+      --danger: #F43F5E;
+      --danger-soft: #FFE4E6;
+      --success: #10B981;
+      --success-soft: #D1FAE5;
+      --q1: rgba(99, 102, 241, 0.10);
+      --q2: rgba(20, 184, 166, 0.10);
+      --q3: rgba(245, 158, 11, 0.11);
+      --q4: rgba(236, 72, 153, 0.10);
+      --shadow: 0 5px 0 rgba(99, 102, 241, 0.14);
+      --shadow-sm: 0 3px 0 rgba(99, 102, 241, 0.12);
+      --radius: 1.35rem;
+      --font-scale: 1;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111326;
+      --surface: #1B1E38;
+      --surface-2: #24284A;
+      --border: #323764;
+      --text: #F4F5FF;
+      --text-muted: #A6AAD0;
+      --primary: #818CF8;
+      --primary-hover: #6366F1;
+      --primary-soft: rgba(129, 140, 248, 0.20);
+      --primary-shadow: rgba(0, 0, 0, 0.42);
+      --accent: #2DD4BF;
+      --accent-hover: #14B8A6;
+      --accent-soft: rgba(45, 212, 191, 0.18);
+      --pink: #F472B6;
+      --pink-soft: rgba(244, 114, 182, 0.18);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.18);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.18);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.18);
+      --q1: rgba(129, 140, 248, 0.14);
+      --q2: rgba(45, 212, 191, 0.13);
+      --q3: rgba(251, 191, 36, 0.13);
+      --q4: rgba(244, 114, 182, 0.13);
+      --shadow: 0 5px 0 rgba(7, 8, 20, 0.55);
+      --shadow-sm: 0 3px 0 rgba(7, 8, 20, 0.45);
+    }
+
+    html[data-font="large"] {
+      --font-scale: 1.18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(99, 102, 241, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 92% 16%, rgba(236, 72, 153, 0.09) 0%, transparent 30%),
+        radial-gradient(circle at 18% 88%, rgba(20, 184, 166, 0.09) 0%, transparent 34%),
+        radial-gradient(circle at 85% 84%, rgba(245, 158, 11, 0.08) 0%, transparent 30%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(129, 140, 248, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 90% 18%, rgba(244, 114, 182, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 20% 88%, rgba(45, 212, 191, 0.10) 0%, transparent 34%),
+        radial-gradient(circle at 86% 82%, rgba(251, 191, 36, 0.07) 0%, transparent 30%);
+    }
+
+    /* Classroom-First Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.08);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(27, 30, 56, 0.90);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--spring), border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .back-link:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .title-block {
+      min-width: 0;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74em;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(99, 102, 241, 0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.1em;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--spring), border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(79, 70, 229, 0.45);
+    }
+
+    /* Gamification HUD Strip */
+    .hud-strip {
+      max-width: 1320px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.86em;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .hud-pill.pop {
+      transform: scale(1.1);
+    }
+
+    .hud-pill.xp {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: rgba(99, 102, 241, 0.30);
+    }
+
+    .hud-pill.streak {
+      color: #B45309;
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+
+    html[data-theme="dark"] .hud-pill.streak {
+      color: #FCD34D;
+    }
+
+    .hud-pill.rank {
+      color: var(--pink);
+      background: var(--pink-soft);
+      border-color: rgba(236, 72, 153, 0.30);
+    }
+
+    .rank-progress-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.8em;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .rank-bar {
+      width: 78px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--pink));
+      transition: width 0.35s var(--spring);
+    }
+
+    /* Mascot Study Buddy Speech Bubble */
+    .mascot-bubble {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 1.25rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mascot-bubble::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--primary), var(--accent), var(--pink));
+    }
+
+    .mascot-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--pink-soft));
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+
+    .mascot-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mascot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .mascot-tip {
+      margin: 0;
+      font-size: 0.94em;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* 3-Step Teaching Flow Stepper */
+    .stepper-wrap {
+      max-width: 1320px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .step-btn {
+      flex: 1 1 210px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--spring), border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .step-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 rgba(79, 70, 229, 0.40);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .shortcut-hint {
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      color: var(--primary);
+    }
+
+    /* Main Content Stage */
+    .main-container {
+      max-width: 1320px;
+      margin: 14px auto 40px;
+      padding: 0 16px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: panelPop 0.25s ease;
+    }
+
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.25fr) minmax(300px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 580px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 1.1rem;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .plane-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--spring), border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(79, 70, 229, 0.42);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(13, 148, 136, 0.42);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 13px;
+      font-size: 0.85em;
+    }
+
+    /* Info Boxes & Readouts */
+    .readout-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .coord-big {
+      font-size: 1.75em;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .quadrant-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88em;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .q-card {
+      padding: 11px 12px;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88em;
+      transition: transform 0.16s var(--spring), border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .q-card.highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: scale(1.02);
+    }
+
+    .pinned-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid rgba(20, 184, 166, 0.35);
+      color: var(--text);
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    /* Challenge Card */
+    .challenge-box {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 1.2rem;
+      padding: 15px;
+      margin-top: 14px;
+      box-shadow: 0 4px 0 rgba(20, 184, 166, 0.20);
+    }
+
+    .feedback-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 1rem;
+      font-weight: 700;
+      font-size: 0.92em;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: panelPop 0.2s ease;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-soft);
+      color: #065F46;
+      border: 2px solid var(--success);
+    }
+
+    html[data-theme="dark"] .feedback-banner.ok {
+      color: #6EE7B7;
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-soft);
+      color: #9F1239;
+      border: 2px solid var(--danger);
+    }
+
+    html[data-theme="dark"] .feedback-banner.err {
+      color: #FDA4AF;
+    }
+
+    /* Step 2 Controls & Table */
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: all 0.16s var(--spring);
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s var(--spring), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .preset-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(13, 148, 136, 0.35);
+    }
+
+    .slider-group {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 84px 1fr 68px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-row label {
+      font-weight: 700;
+      font-size: 0.92em;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .intercept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .intercept-card {
+      padding: 11px 12px;
+      border-radius: 1rem;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      font-size: 0.88em;
+    }
+
+    .val-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 2px solid var(--border);
+    }
+
+    .val-table th,
+    .val-table td {
+      padding: 9px 10px;
+      text-align: center;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .val-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+
+    .val-table tbody tr {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .val-table tbody tr:hover,
+    .val-table tbody tr.selected {
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+
+    /* Step 3 Quiz */
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress-bar {
+      height: 11px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--pink));
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s var(--spring);
+    }
+
+    .quiz-question {
+      font-size: 1.16em;
+      font-weight: 700;
+      margin: 8px 0 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 11px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 1.1rem;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98em;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s var(--spring), border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #065F46;
+    }
+
+    html[data-theme="dark"] .quiz-opt.correct {
+      color: #6EE7B7;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #9F1239;
+    }
+
+    html[data-theme="dark"] .quiz-opt.wrong {
+      color: #FDA4AF;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-explain {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 1.1rem;
+      background: var(--primary-soft);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      display: none;
+    }
+
+    .quiz-explain.show {
+      display: block;
+      animation: panelPop 0.2s ease;
+    }
+
+    /* Confetti Canvas (Non-blocking!) */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 75;
+      pointer-events: none;
+    }
+
+    /* Touch-Safe Pen Annotation Overlay */
+    #penCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #penCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-palette {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(30, 27, 75, 0.24);
+    }
+
+    .pen-palette.show {
+      display: flex;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s var(--spring);
+    }
+
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.16);
+    }
+
+    /* Cute Floating Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9em;
+      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.26);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.95);
+      transition: all 0.24s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 640px) {
+      .shortcut-hint { display: none; }
+      .mascot-bubble { padding: 10px 13px; }
+      .mascot-avatar { width: 42px; height: 42px; font-size: 1.4em; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/primary.css">
+  <link rel="stylesheet" href="assets/m1.css">
+  <script src="assets/progress.js" defer></script>
+  <script src="assets/primary.js" defer></script>
+</head>
+<body>
+  <nav class="kdm-route" aria-label="เมนูบทเรียน">
+    <a class="back-library" href="index.html?grade=1&amp;term=2">‹ กลับคลังสื่อ</a>
+    <span>ม.1 · เทอม 2 · บท 3</span>
+    <a href="missions.html?activity=708">★ เก็บดาว</a>
+  </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+
+        <div class="title-block">
+          <span class="title-badge">✨ KRU DO MATH • ม.1 เล่ม 2 บทที่ 3</span>
+          <h1 class="app-title">กราฟและความสัมพันธ์เชิงเส้น</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btnFont" class="tool-btn" aria-pressed="false" title="ขยายตัวอักษรสำหรับหน้าห้องเรียน">A+</button>
+        <button type="button" id="btnTheme" class="tool-btn" aria-pressed="false" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        <button type="button" id="btnPen" class="tool-btn" aria-pressed="false" title="เปิด/ปิดปากกาเขียนบนหน้าจอ">✏️ ปากกา</button>
+        <button type="button" id="btnFullscreen" class="tool-btn" aria-pressed="false" title="เต็มหน้าจอ">⛶ เต็มจอ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Gamification HUD -->
+  <section class="hud-strip" aria-label="แถบคะแนนสะสมและแรงค์">
+    <div class="hud-group">
+      <div id="pillXp" class="hud-pill xp">⚡ <span id="hudXp">0</span> XP</div>
+      <div id="pillStreak" class="hud-pill streak">🔥 <span id="hudStreak">0</span></div>
+      <div id="pillRank" class="hud-pill rank">📍 <span id="hudRank">Lv.1 นักพล็อตจุด</span></div>
+    </div>
+    <div class="rank-progress-wrap" title="ความคืบหน้าสู่แรงค์ถัดไป">
+      <span id="hudNextLabel">อีก 60 XP สู่ Lv.2</span>
+      <div class="rank-bar">
+        <div id="hudRankFill" class="rank-bar-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="stepper-wrap" aria-label="ขั้นตอนการสอน">
+    <div class="stepper">
+      <button type="button" class="step-btn active" data-step="1">
+        <span class="step-num">1</span>
+        <span>📍 คู่อันดับและระบบพิกัดฉาก</span>
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">2</span>
+        <span>📈 กราฟความสัมพันธ์เชิงเส้น</span>
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">3</span>
+        <span>🏆 ทดสอบความเข้าใจ</span>
+      </button>
+    </div>
+    <div class="shortcut-hint">
+      <kbd>Space</kbd> ขั้นถัดไป &nbsp;|&nbsp; <kbd>R</kbd> รีเซ็ต
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- Mascot Study Buddy Speech Bubble -->
+    <aside class="mascot-bubble" aria-live="polite">
+      <div class="mascot-avatar" aria-hidden="true">🧭</div>
+      <div class="mascot-content">
+        <div class="mascot-name">📍 น้องพิกัดนักสำรวจ</div>
+        <p id="mascotTip" class="mascot-tip">
+          ทริคจำง่ายๆ: <strong>(x, y)</strong> = เดินแนวนอนก่อน (ซ้าย/ขวา) แล้วค่อยขึ้น/ลง! ลองแตะหรือลากจุดบนระนาบดูสิ 🚀
+        </p>
+      </div>
+    </aside>
+
+    <!-- STEP 1: Ordered Pairs & Coordinate Plane -->
+    <section id="step1" class="step-panel active" style="margin-top:14px;">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🗺️ ระนาบพิกัดฉาก 4 จตุภาค (คลิกหรือลากเพื่อสำรวจ)</h2>
+            <button type="button" id="btnResetStep1" class="btn btn-sm">↺ รีเซ็ตจุด</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="planeCanvas"></canvas>
+          </div>
+          <div class="plane-toolbar">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnPinPoint" class="btn btn-primary btn-sm">📌 ปักหมุดจุดนี้ (+5 XP)</button>
+              <button type="button" id="btnClearPins" class="btn btn-sm">ล้างหมุดทั้งหมด</button>
+            </div>
+            <span style="font-size:0.86em; font-weight:600; color:var(--text-muted);">ช่วงพิกัด: $x, y \in [-8, 8]$</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">🔎 ตำแหน่งและจตุภาคของคู่อันดับ</h2>
+          <div class="readout-box">
+            <div style="font-size:0.86em; font-weight:600; color:var(--text-muted);">พิกัดที่เลือกปัจจุบัน</div>
+            <div id="step1Coord" class="coord-big">(3, 4)</div>
+            <div id="step1Region" class="quadrant-pill">จตุภาคที่ 1 (Quadrant I)</div>
+            <p id="step1Explain" style="margin:8px 0 0; font-size:0.92em;">
+              ค่า $x = 3 > 0$ (ไปทางขวา) และ $y = 4 > 0$ (ขึ้นด้านบน)
+            </p>
+          </div>
+
+          <div class="quadrant-grid">
+            <div id="qCard2" class="q-card">
+              <strong>จตุภาคที่ 2 (Q2)</strong><br>
+              $(-, +)$ : $x &lt; 0, y &gt; 0$
+            </div>
+            <div id="qCard1" class="q-card highlight">
+              <strong>จตุภาคที่ 1 (Q1)</strong><br>
+              $(+, +)$ : $x &gt; 0, y &gt; 0$
+            </div>
+            <div id="qCard3" class="q-card">
+              <strong>จตุภาคที่ 3 (Q3)</strong><br>
+              $(-, -)$ : $x &lt; 0, y &lt; 0$
+            </div>
+            <div id="qCard4" class="q-card">
+              <strong>จตุภาคที่ 4 (Q4)</strong><br>
+              $(+, -)$ : $x &gt; 0, y &lt; 0$
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.92em;">📌 จุดที่ปักหมุดไว้:</strong>
+            <div id="pinnedList" class="pinned-list">
+              <span style="font-size:0.86em; color:var(--text-muted);">ยังไม่มีหมุด กด "ปักหมุดจุดนี้" เพื่อเก็บจุดโปรดได้เลย!</span>
+            </div>
+          </div>
+
+          <div class="challenge-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>🎯 ภารกิจลงจุดพิกัด (+15 XP)</strong>
+              <span id="challengeScore" style="font-weight:700; font-size:0.9em;">คะแนน: 0 / 0</span>
+            </div>
+            <p id="challengePrompt" style="margin:6px 0 10px; font-weight:700;">
+              จงคลิกบนระนาบที่จุด $(-4, 3)$
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnCheckChallenge" class="btn btn-accent btn-sm">✓ ตรวจคำตอบ</button>
+              <button type="button" id="btnNextChallenge" class="btn btn-sm">โจทย์ถัดไป →</button>
+            </div>
+            <div id="challengeFeedback" class="feedback-banner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Linear Relationships -->
+    <section id="step2" class="step-panel" style="margin-top:14px;">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="step2GraphTitle" class="card-title">📈 กราฟของความสัมพันธ์เชิงเส้น</h2>
+            <button type="button" id="btnResetStep2" class="btn btn-sm">↺ ค่าเริ่มต้น</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="linearCanvas"></canvas>
+          </div>
+          <div class="plane-toolbar">
+            <span id="probeReadout" style="font-size:0.9em; font-weight:700; color:var(--primary);">
+              ✨ เลื่อนเมาส์หรือแตะบนกราฟเพื่ออ่านค่าพิกัด
+            </span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <h2 class="card-title">🎛️ ปรับสมการและสถานการณ์จริง</h2>
+          </div>
+
+          <div class="preset-row" aria-label="ตัวอย่างสถานการณ์จริง">
+            <button type="button" class="preset-chip active" data-preset="general">พิกัดทั่วไป</button>
+            <button type="button" class="preset-chip" data-preset="taxi">🚕 ค่ารถแท็กซี่</button>
+            <button type="button" class="preset-chip" data-preset="currency">💱 อัตราแลกเปลี่ยน</button>
+            <button type="button" class="preset-chip" data-preset="travel">🚗 การเดินทาง</button>
+          </div>
+
+          <div class="mode-tabs" id="eqModeTabs">
+            <button type="button" class="mode-tab active" data-mode="slope">รูป $y = mx + c$</button>
+            <button type="button" class="mode-tab" data-mode="standard">รูป $Ax + By = C$</button>
+          </div>
+
+          <div class="readout-box" style="margin-bottom:12px;">
+            <div style="font-size:0.85em; font-weight:600; color:var(--text-muted);">สมการปัจจุบัน</div>
+            <div id="eqDisplay" class="coord-big" style="font-size:1.38em;"></div>
+            <div id="scenarioNote" style="font-size:0.88em; color:var(--text-muted); margin-top:4px;"></div>
+          </div>
+
+          <div id="slopeControls" class="slider-group">
+            <div class="slider-row">
+              <label for="sliderM">ความชัน $m$</label>
+              <input type="range" id="sliderM" min="-5" max="5" step="0.5" value="2">
+              <input type="number" id="numM" class="num-input" min="-10" max="10" step="0.5" value="2">
+            </div>
+            <div class="slider-row">
+              <label for="sliderC">ตัดแกน Y $c$</label>
+              <input type="range" id="sliderC" min="-6" max="6" step="1" value="1">
+              <input type="number" id="numC" class="num-input" min="-20" max="100" step="1" value="1">
+            </div>
+          </div>
+
+          <div id="standardControls" class="slider-group" style="display:none;">
+            <div class="slider-row">
+              <label for="sliderA">ค่า $A$</label>
+              <input type="range" id="sliderA" min="-5" max="5" step="1" value="2">
+              <input type="number" id="numA" class="num-input" min="-10" max="10" step="1" value="2">
+            </div>
+            <div class="slider-row">
+              <label for="sliderB">ค่า $B$</label>
+              <input type="range" id="sliderB" min="-5" max="5" step="1" value="-1">
+              <input type="number" id="numB" class="num-input" min="-10" max="10" step="1" value="-1">
+            </div>
+            <div class="slider-row">
+              <label for="sliderStdC">ค่า $C$</label>
+              <input type="range" id="sliderStdC" min="-10" max="10" step="1" value="-1">
+              <input type="number" id="numStdC" class="num-input" min="-30" max="30" step="1" value="-1">
+            </div>
+          </div>
+
+          <div class="intercept-grid">
+            <div class="intercept-card">
+              <strong style="color:var(--danger);">จุดตัดแกน X ($y = 0$)</strong>
+              <div id="xInterceptVal" style="font-weight:700; margin-top:2px;">(-0.5, 0)</div>
+            </div>
+            <div class="intercept-card">
+              <strong style="color:var(--accent);">จุดตัดแกน Y ($x = 0$)</strong>
+              <div id="yInterceptVal" style="font-weight:700; margin-top:2px;">(0, 1)</div>
+            </div>
+          </div>
+
+          <div>
+            <strong style="font-size:0.92em;">📋 ตารางค่า $(x, y)$ (คลิกแถวเพื่อเน้นจุดบนกราฟ):</strong>
+            <table class="val-table" style="margin-top:6px;">
+              <thead>
+                <tr>
+                  <th id="thX">$x$</th>
+                  <th id="thY">$y$</th>
+                  <th>คู่อันดับ $(x, y)$</th>
+                </tr>
+              </thead>
+              <tbody id="valTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Quiz -->
+    <section id="step3" class="step-panel" style="margin-top:14px;">
+      <div class="card quiz-shell">
+        <div class="card-header">
+          <h2 class="card-title">🏆 ทดสอบความเข้าใจ (6 ข้อ • ข้อละ +20 XP)</h2>
+          <span id="quizScoreBadge" class="quadrant-pill">คะแนน: 0 / 6</span>
+        </div>
+
+        <div class="quiz-progress-bar">
+          <div id="quizProgressFill" class="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quizActiveView">
+          <div id="quizMeta" style="font-size:0.88em; color:var(--text-muted); font-weight:700;">ข้อที่ 1 จาก 6</div>
+          <div id="quizQuestion" class="quiz-question"></div>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizExplain" class="quiz-explain"></div>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnResetQuiz" class="btn">↺ เริ่มทำใหม่</button>
+            <button type="button" id="btnNextQuiz" class="btn btn-primary" style="display:none;">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <div id="quizSummaryView" style="display:none; text-align:center; padding:18px 8px;">
+          <div style="font-size:2.8em; margin-bottom:6px;">🎉</div>
+          <h3 id="quizFinalTitle" style="margin:0 0 8px; font-size:1.45em;">สรุปผลคะแนน</h3>
+          <p id="quizFinalText" style="margin:0 0 18px; color:var(--text-muted); font-weight:500;"></p>
+          <button type="button" id="btnRetakeQuiz" class="btn btn-primary">ทำแบบทดสอบอีกครั้ง 🚀</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confetti Overlay (Non-blocking) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Touch-Safe Pen Annotation Overlay -->
+  <canvas id="penCanvas"></canvas>
+  <div id="penPalette" class="pen-palette" aria-label="เครื่องมือปากกา">
+    <button type="button" class="swatch active" data-color="#F43F5E" style="background:#F43F5E;" title="สีชมพูแดง"></button>
+    <button type="button" class="swatch" data-color="#6366F1" style="background:#6366F1;" title="สีอินดิโก้"></button>
+    <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B;" title="สีเหลืองอำพัน"></button>
+    <button type="button" class="swatch" data-color="#10B981" style="background:#10B981;" title="สีเขียวมรกต"></button>
+    <button type="button" id="btnPenClear" class="btn btn-sm">ล้างเส้น</button>
+    <button type="button" id="btnPenClose" class="btn btn-sm btn-primary">เสร็จสิ้น</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage wrapper
+      function readStore(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // Ignore sandbox storage errors
+        }
+      }
+
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === 'function' && el) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // Ignore KaTeX render errors
+          }
+        }
+      }
+
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2300);
+      }
+
+      // =========================================================
+      // Confetti Pop Celebration (Non-blocking canvas)
+      // =========================================================
+      var confettiCanvas = document.getElementById('confettiCanvas');
+      var confettiCtx = confettiCanvas.getContext('2d');
+      var confettiPieces = [];
+      var confettiRaf = null;
+
+      function sizeConfettiCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = Math.round(window.innerWidth * dpr);
+        confettiCanvas.height = Math.round(window.innerHeight * dpr);
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function popConfetti(count) {
+        var colors = ['#6366F1', '#14B8A6', '#EC4899', '#F59E0B', '#10B981', '#818CF8'];
+        var cx = window.innerWidth * 0.5;
+        var cy = Math.min(window.innerHeight * 0.35, 240);
+        var n = count || 36;
+        for (var i = 0; i < n; i++) {
+          var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+          var speed = 4 + Math.random() * 7.5;
+          confettiPieces.push({
+            x: cx + (Math.random() - 0.5) * 80,
+            y: cy + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 5 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.28,
+            life: 1
+          });
+        }
+        if (!confettiRaf) {
+          confettiRaf = window.requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        var alive = [];
+        for (var i = 0; i < confettiPieces.length; i++) {
+          var p = confettiPieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.vx *= 0.99;
+          p.rot += p.vr;
+          p.life -= 0.018;
+          if (p.life > 0 && p.y < window.innerHeight + 30) {
+            alive.push(p);
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.life);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+            confettiCtx.restore();
+          }
+        }
+        confettiPieces = alive;
+        if (confettiPieces.length > 0) {
+          confettiRaf = window.requestAnimationFrame(stepConfetti);
+        } else {
+          confettiRaf = null;
+          confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      // =========================================================
+      // Gamification Engine (XP, Streak, Rank Badge)
+      // =========================================================
+      var xp = parseInt(readStore('kdm_m1_t2_03_xp', '0'), 10);
+      var streak = parseInt(readStore('kdm_m1_t2_03_streak', '0'), 10);
+      if (Number.isNaN(xp) || xp < 0) xp = 0;
+      if (Number.isNaN(streak) || streak < 0) streak = 0;
+
+      var exploredFlags = {};
+      try {
+        exploredFlags = JSON.parse(readStore('kdm_m1_t2_03_explored', '{}')) || {};
+      } catch (e) {
+        exploredFlags = {};
+      }
+
+      function saveGamification() {
+        writeStore('kdm_m1_t2_03_xp', String(xp));
+        writeStore('kdm_m1_t2_03_streak', String(streak));
+        writeStore('kdm_m1_t2_03_explored', JSON.stringify(exploredFlags));
+      }
+
+      function getRankInfo(points) {
+        if (points >= 140) {
+          return { level: 3, label: 'Lv.3 มาสเตอร์กราฟ', nextText: 'แรงค์สูงสุดแล้ว! สุดยอด ✨', pct: 100 };
+        }
+        if (points >= 60) {
+          return {
+            level: 2,
+            label: 'Lv.2 เซียนพิกัด',
+            nextText: 'อีก ' + (140 - points) + ' XP สู่ Lv.3',
+            pct: Math.round(((points - 60) / 80) * 100)
+          };
+        }
+        return {
+          level: 1,
+          label: 'Lv.1 นักพล็อตจุด',
+          nextText: 'อีก ' + (60 - points) + ' XP สู่ Lv.2',
+          pct: Math.round((points / 60) * 100)
+        };
+      }
+
+      function pulsePill(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+        window.setTimeout(function () { el.classList.remove('pop'); }, 260);
+      }
+
+      function updateHud() {
+        var r = getRankInfo(xp);
+        document.getElementById('hudXp').textContent = String(xp);
+        document.getElementById('hudStreak').textContent = String(streak);
+        document.getElementById('hudRank').textContent = r.label;
+        document.getElementById('hudNextLabel').textContent = r.nextText;
+        document.getElementById('hudRankFill').style.width = r.pct + '%';
+      }
+
+      function awardXp(amount, label, celebrate) {
+        var prevRank = getRankInfo(xp).level;
+        xp += amount;
+        saveGamification();
+        updateHud();
+        pulsePill('pillXp');
+        var newRank = getRankInfo(xp);
+        if (newRank.level > prevRank) {
+          pulsePill('pillRank');
+          popConfetti(52);
+          showToast('🎉 เลเวลอัป! ยินดีต้อนรับ ' + newRank.label);
+        } else {
+          if (celebrate) popConfetti(32);
+          showToast('⚡ +' + amount + ' XP ' + (label ? '• ' + label : ''));
+        }
+      }
+
+      function bumpStreak(isCorrect) {
+        if (isCorrect) {
+          streak++;
+          pulsePill('pillStreak');
+        } else {
+          streak = 0;
+        }
+        saveGamification();
+        updateHud();
+      }
+
+      function awardExploreOnce(flagKey, amount, label) {
+        if (exploredFlags[flagKey]) return;
+        exploredFlags[flagKey] = true;
+        awardXp(amount, label, false);
+      }
+
+      // Mascot Tip Updater
+      function setMascotTip(htmlText) {
+        var el = document.getElementById('mascotTip');
+        if (el) el.innerHTML = htmlText;
+      }
+
+      // Theme, Font, Fullscreen state
+      var htmlEl = document.documentElement;
+      var btnTheme = document.getElementById('btnTheme');
+      var btnFont = document.getElementById('btnFont');
+      var btnFullscreen = document.getElementById('btnFullscreen');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        var isDark = theme === 'dark';
+        btnTheme.classList.toggle('active', isDark);
+        btnTheme.setAttribute('aria-pressed', String(isDark));
+        btnTheme.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+        writeStore('kdm_theme', theme);
+        drawPlane();
+        drawLinear();
+      }
+
+      function applyFont(large) {
+        htmlEl.setAttribute('data-font', large ? 'large' : 'normal');
+        btnFont.classList.toggle('active', large);
+        btnFont.setAttribute('aria-pressed', String(large));
+        writeStore('kdm_font', large ? 'large' : 'normal');
+      }
+
+      btnTheme.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      btnFont.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-font') !== 'large';
+        applyFont(next);
+        showToast(next ? '🔎 เปิดตัวอักษรใหญ่ อ่านชัดถึงหลังห้อง!' : 'กลับสู่ขนาดตัวอักษรปกติแล้ว');
+      });
+
+      btnFullscreen.addEventListener('click', function () {
+        try {
+          if (!document.fullscreenElement) {
+            var p = document.documentElement.requestFullscreen();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {
+                showToast('เบราว์เซอร์ไม่อนุญาตให้ขยายเต็มจอในหน้าต่างนี้');
+              });
+            }
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (e) {
+          showToast('ไม่สามารถสลับโหมดเต็มจอได้');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        var isFs = Boolean(document.fullscreenElement);
+        btnFullscreen.classList.toggle('active', isFs);
+        btnFullscreen.setAttribute('aria-pressed', String(isFs));
+      });
+
+      // Step Navigation
+      var currentStep = 1;
+      var stepBtns = document.querySelectorAll('.step-btn');
+      var stepPanels = document.querySelectorAll('.step-panel');
+
+      function setStep(step) {
+        currentStep = step;
+        stepBtns.forEach(function (b) {
+          b.classList.toggle('active', Number(b.dataset.step) === step);
+        });
+        stepPanels.forEach(function (p, idx) {
+          p.classList.toggle('active', idx + 1 === step);
+        });
+        if (step === 1) {
+          setMascotTip('ทริคจำง่ายๆ: <strong>(x, y)</strong> = เดินแนวนอนก่อน (ซ้าย/ขวา) แล้วค่อยขึ้น/ลง! ลองแตะหรือลากจุดบนระนาบดูสิ 🚀');
+        } else if (step === 2) {
+          setMascotTip('ค่า <strong>m</strong> คือความชัน (ชันมากก็พุ่งไว!), ส่วน <strong>c</strong> คือจุดที่เส้นตรงแวะทักทายแกน Y ✨ ลองกดปุ่มแท็กซี่ดูนะ!');
+        } else {
+          setMascotTip('ใจเย็นๆ อ่านเครื่องหมายหน้า x กับ y ดีๆ นะ ตอบถูกติดกันจะได้คอมโบ <strong>🔥 Streak</strong> ด้วย ลุยเลย! 💪');
+        }
+        window.requestAnimationFrame(function () {
+          if (step === 1) {
+            resizeCanvas(planeCanvas, drawPlane);
+          } else if (step === 2) {
+            resizeCanvas(linearCanvas, drawLinear);
+          }
+        });
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(Number(btn.dataset.step));
+        });
+      });
+
+      // Helper for HiDPI canvas sizing
+      function resizeCanvas(canvas, drawFn) {
+        if (!canvas || !canvas.parentElement) return;
+        var rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (drawFn) drawFn();
+      }
+
+      function getThemeColors() {
+        var isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        return {
+          bg: isDark ? '#1B1E38' : '#FFFFFF',
+          grid: isDark ? '#2D325A' : '#E8E9FF',
+          axis: isDark ? '#C7CCEE' : '#312E81',
+          text: isDark ? '#F4F5FF' : '#1E1B4B',
+          muted: isDark ? '#9BA0C9' : '#6D6A94',
+          primary: isDark ? '#818CF8' : '#6366F1',
+          accent: isDark ? '#2DD4BF' : '#14B8A6',
+          pink: isDark ? '#F472B6' : '#EC4899',
+          danger: isDark ? '#FB7185' : '#F43F5E',
+          warn: isDark ? '#FBBF24' : '#F59E0B'
+        };
+      }
+
+      // =========================================================
+      // STEP 1: 4-Quadrant Coordinate Plane & Plotting Challenge
+      // =========================================================
+      var planeCanvas = document.getElementById('planeCanvas');
+      var planeCtx = planeCanvas.getContext('2d');
+      var selectedPoint = { x: 3, y: 4 };
+      var pinnedPoints = [];
+      var isDraggingPlane = false;
+      var RANGE = 8;
+
+      var challenges = [
+        { type: 'point', x: -4, y: 3, text: 'จงคลิกบนระนาบที่จุด $(-4, 3)$' },
+        { type: 'point', x: 5, y: -2, text: 'จงคลิกบนระนาบที่จุด $(5, -2)$' },
+        { type: 'point', x: 0, y: -6, text: 'จงคลิกบนระนาบที่จุด $(0, -6)$ บนแกน Y' },
+        { type: 'quadrant', q: 3, text: 'จงเลือกจุดใดก็ได้ที่อยู่ใน จตุภาคที่ 3 $(-, -)$' },
+        { type: 'point', x: -3, y: 0, text: 'จงคลิกบนระนาบที่จุด $(-3, 0)$ บนแกน X' }
+      ];
+      var challengeIdx = 0;
+      var challengeCorrect = 0;
+      var challengeTotal = 0;
+
+      function planeToPx(x, y, w, h) {
+        var pad = 34;
+        var usableW = w - pad * 2;
+        var usableH = h - pad * 2;
+        return {
+          px: pad + ((x + RANGE) / (RANGE * 2)) * usableW,
+          py: pad + ((RANGE - y) / (RANGE * 2)) * usableH
+        };
+      }
+
+      function pxToPlane(px, py, w, h) {
+        var pad = 34;
+        var usableW = w - pad * 2;
+        var usableH = h - pad * 2;
+        var x = Math.round(((px - pad) / usableW) * (RANGE * 2) - RANGE);
+        var y = Math.round(RANGE - ((py - pad) / usableH) * (RANGE * 2));
+        x = Math.max(-RANGE, Math.min(RANGE, x));
+        y = Math.max(-RANGE, Math.min(RANGE, y));
+        return { x: x, y: y };
+      }
+
+      function classifyPoint(x, y) {
+        if (x === 0 && y === 0) {
+          return {
+            region: 'จุดกำเนิด (Origin)',
+            q: 0,
+            explain: 'จุดตัดของแกน X และแกน Y มีพิกัดเป็น $(0, 0)$',
+            tip: 'โอ้! เจอ <strong>จุดกำเนิด (0, 0)</strong> แล้ว นี่คือจุดเริ่มต้นของการเดินทางทุกจุดบนแผนที่เลย 🧭'
+          };
+        }
+        if (y === 0) {
+          return {
+            region: 'อยู่บนแกน X (X-axis)',
+            q: 0,
+            explain: 'ค่า $y = 0$ และ $x = ' + x + '$ จุดจึงอยู่บนแกนนอน (แกน X)',
+            tip: 'จุดนี้ <strong>y = 0</strong> เลยเกาะอยู่บนแกนนอน (แกน X) ไม่ขึ้นไม่ลง!'
+          };
+        }
+        if (x === 0) {
+          return {
+            region: 'อยู่บนแกน Y (Y-axis)',
+            q: 0,
+            explain: 'ค่า $x = 0$ และ $y = ' + y + '$ จุดจึงอยู่บนแกนตั้ง (แกน Y)',
+            tip: 'จุดนี้ <strong>x = 0</strong> เลยยืนตรงอยู่บนแกนตั้ง (แกน Y) ไม่ไปซ้ายไม่ไปขวา!'
+          };
+        }
+        if (x > 0 && y > 0) {
+          return {
+            region: 'จตุภาคที่ 1 (Quadrant I)',
+            q: 1,
+            explain: 'ค่า $x = ' + x + ' > 0$ (ขวา) และ $y = ' + y + ' > 0$ (บน)',
+            tip: 'โซน <strong>Q1 (+, +)</strong> เดินไปขวา แล้วขึ้นข้างบน — คู่บวกอารมณ์ดีทั้งคู่! 😄'
+          };
+        }
+        if (x < 0 && y > 0) {
+          return {
+            region: 'จตุภาคที่ 2 (Quadrant II)',
+            q: 2,
+            explain: 'ค่า $x = ' + x + ' < 0$ (ซ้าย) และ $y = ' + y + ' > 0$ (บน)',
+            tip: 'โซน <strong>Q2 (-, +)</strong> ถอยซ้ายก่อน แล้วค่อยขึ้นบน! 🎈'
+          };
+        }
+        if (x < 0 && y < 0) {
+          return {
+            region: 'จตุภาคที่ 3 (Quadrant III)',
+            q: 3,
+            explain: 'ค่า $x = ' + x + ' < 0$ (ซ้าย) และ $y = ' + y + ' < 0$ (ล่าง)',
+            tip: 'โซน <strong>Q3 (-, -)</strong> ลบทั้งคู่! ซ้ายด้วย ล่างด้วย จำง่ายสุดๆ 🧊'
+          };
+        }
+        return {
+          region: 'จตุภาคที่ 4 (Quadrant IV)',
+          q: 4,
+          explain: 'ค่า $x = ' + x + ' > 0$ (ขวา) และ $y = ' + y + ' < 0$ (ล่าง)',
+          tip: 'โซน <strong>Q4 (+, -)</strong> เดินขวาไปก่อน แล้วดิ่งลงล่าง! 🎢'
+        };
+      }
+
+      function updateStep1UI() {
+        var info = classifyPoint(selectedPoint.x, selectedPoint.y);
+        document.getElementById('step1Coord').textContent = '(' + selectedPoint.x + ', ' + selectedPoint.y + ')';
+        document.getElementById('step1Region').textContent = info.region;
+        var explainEl = document.getElementById('step1Explain');
+        explainEl.textContent = info.explain;
+        renderMath(explainEl);
+
+        if (currentStep === 1) {
+          setMascotTip(info.tip);
+        }
+
+        for (var q = 1; q <= 4; q++) {
+          document.getElementById('qCard' + q).classList.toggle('highlight', info.q === q);
+        }
+      }
+
+      function drawPlane() {
+        var rect = planeCanvas.parentElement.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        if (w <= 0 || h <= 0) return;
+        var c = getThemeColors();
+        var ctx = planeCtx;
+
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        var origin = planeToPx(0, 0, w, h);
+        var topLeft = planeToPx(-RANGE, RANGE, w, h);
+        var botRight = planeToPx(RANGE, -RANGE, w, h);
+
+        // Soft playful quadrant tint
+        var info = classifyPoint(selectedPoint.x, selectedPoint.y);
+        var quadRects = [
+          { q: 1, x: origin.px, y: topLeft.py, w: botRight.px - origin.px, h: origin.py - topLeft.py, fill: 'rgba(99, 102, 241, 0.10)' },
+          { q: 2, x: topLeft.px, y: topLeft.py, w: origin.px - topLeft.px, h: origin.py - topLeft.py, fill: 'rgba(20, 184, 166, 0.10)' },
+          { q: 3, x: topLeft.px, y: origin.py, w: origin.px - topLeft.px, h: botRight.py - origin.py, fill: 'rgba(245, 158, 11, 0.10)' },
+          { q: 4, x: origin.px, y: origin.py, w: botRight.px - origin.px, h: botRight.py - origin.py, fill: 'rgba(236, 72, 153, 0.10)' }
+        ];
+        quadRects.forEach(function (qr) {
+          if (info.q === qr.q) {
+            ctx.fillStyle = qr.fill;
+            ctx.fillRect(qr.x, qr.y, qr.w, qr.h);
+          }
+        });
+
+        // Grid lines
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = c.grid;
+        ctx.font = '600 11px "IBM Plex Sans Thai", sans-serif';
+        ctx.fillStyle = c.muted;
+
+        for (var i = -RANGE; i <= RANGE; i++) {
+          var pX = planeToPx(i, 0, w, h);
+          ctx.beginPath();
+          ctx.moveTo(pX.px, topLeft.py);
+          ctx.lineTo(pX.px, botRight.py);
+          ctx.stroke();
+
+          var pY = planeToPx(0, i, w, h);
+          ctx.beginPath();
+          ctx.moveTo(topLeft.px, pY.py);
+          ctx.lineTo(botRight.px, pY.py);
+          ctx.stroke();
+
+          if (i !== 0 && i % 2 === 0) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(String(i), pX.px, origin.py + 5);
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(i), origin.px - 6, pY.py);
+          }
+        }
+
+        // Axes
+        ctx.strokeStyle = c.axis;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(topLeft.px - 10, origin.py);
+        ctx.lineTo(botRight.px + 10, origin.py);
+        ctx.moveTo(origin.px, botRight.py + 10);
+        ctx.lineTo(origin.px, topLeft.py - 10);
+        ctx.stroke();
+
+        // Axis labels
+        ctx.fillStyle = c.axis;
+        ctx.font = '700 13px "IBM Plex Sans Thai", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('X', botRight.px + 14, origin.py);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('Y', origin.px, topLeft.py - 12);
+
+        // Quadrant watermarks
+        ctx.font = '700 13px "IBM Plex Sans Thai", sans-serif';
+        ctx.fillStyle = c.muted;
+        ctx.globalAlpha = 0.55;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Q1 (+, +)', (origin.px + botRight.px) / 2, (topLeft.py + origin.py) / 2);
+        ctx.fillText('Q2 (-, +)', (topLeft.px + origin.px) / 2, (topLeft.py + origin.py) / 2);
+        ctx.fillText('Q3 (-, -)', (topLeft.px + origin.px) / 2, (origin.py + botRight.py) / 2);
+        ctx.fillText('Q4 (+, -)', (origin.px + botRight.px) / 2, (origin.py + botRight.py) / 2);
+        ctx.globalAlpha = 1;
+
+        // Pinned points
+        pinnedPoints.forEach(function (pt) {
+          var pos = planeToPx(pt.x, pt.y, w, h);
+          ctx.fillStyle = c.accent;
+          ctx.beginPath();
+          ctx.arc(pos.px, pos.py, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = c.text;
+          ctx.font = '700 12px "IBM Plex Sans Thai", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(pt.label + '(' + pt.x + ',' + pt.y + ')', pos.px + 7, pos.py - 4);
+        });
+
+        // Selected point & projection lines
+        var selPos = planeToPx(selectedPoint.x, selectedPoint.y, w, h);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = c.pink;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(selPos.px, selPos.py);
+        ctx.lineTo(selPos.px, origin.py);
+        ctx.moveTo(selPos.px, selPos.py);
+        ctx.lineTo(origin.px, selPos.py);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = c.primary;
+        ctx.beginPath();
+        ctx.arc(selPos.px, selPos.py, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Coordinate tag next to active point
+        var tagText = '(' + selectedPoint.x + ', ' + selectedPoint.y + ')';
+        ctx.font = '700 13px "IBM Plex Sans Thai", sans-serif';
+        var tw = ctx.measureText(tagText).width + 16;
+        var tx = selPos.px + 10;
+        var ty = selPos.py - 30;
+        if (tx + tw > w - 6) tx = selPos.px - tw - 10;
+        if (ty < 6) ty = selPos.py + 10;
+        ctx.fillStyle = c.primary;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw, 25, 12);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagText, tx + tw / 2, ty + 12.5);
+      }
+
+      function handlePlanePointer(e) {
+        var rect = planeCanvas.getBoundingClientRect();
+        var pt = pxToPlane(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+        selectedPoint = pt;
+        updateStep1UI();
+        drawPlane();
+      }
+
+      planeCanvas.addEventListener('pointerdown', function (e) {
+        isDraggingPlane = true;
+        planeCanvas.setPointerCapture(e.pointerId);
+        handlePlanePointer(e);
+      });
+
+      planeCanvas.addEventListener('pointermove', function (e) {
+        if (isDraggingPlane) handlePlanePointer(e);
+      });
+
+      planeCanvas.addEventListener('pointerup', function () {
+        isDraggingPlane = false;
+      });
+
+      function renderPinnedList() {
+        var listEl = document.getElementById('pinnedList');
+        if (pinnedPoints.length === 0) {
+          listEl.innerHTML = '<span style="font-size:0.86em; color:var(--text-muted);">ยังไม่มีหมุด กด "ปักหมุดจุดนี้" เพื่อเก็บจุดโปรดได้เลย!</span>';
+          return;
+        }
+        listEl.innerHTML = '';
+        pinnedPoints.forEach(function (pt) {
+          var chip = document.createElement('span');
+          chip.className = 'pin-chip';
+          chip.textContent = '📍 ' + pt.label + '(' + pt.x + ', ' + pt.y + ')';
+          listEl.appendChild(chip);
+        });
+      }
+
+      document.getElementById('btnPinPoint').addEventListener('click', function () {
+        var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        var label = letters[pinnedPoints.length % letters.length];
+        var key = 'pin_' + selectedPoint.x + '_' + selectedPoint.y;
+        pinnedPoints.push({ x: selectedPoint.x, y: selectedPoint.y, label: label });
+        renderPinnedList();
+        drawPlane();
+        if (!exploredFlags[key]) {
+          exploredFlags[key] = true;
+          awardXp(5, 'ปักหมุด ' + label + '(' + selectedPoint.x + ', ' + selectedPoint.y + ')!', false);
+        } else {
+          showToast('📌 ปักหมุดจุด ' + label + '(' + selectedPoint.x + ', ' + selectedPoint.y + ') แล้ว');
+        }
+      });
+
+      document.getElementById('btnClearPins').addEventListener('click', function () {
+        pinnedPoints = [];
+        renderPinnedList();
+        drawPlane();
+      });
+
+      document.getElementById('btnResetStep1').addEventListener('click', function () {
+        selectedPoint = { x: 3, y: 4 };
+        pinnedPoints = [];
+        renderPinnedList();
+        updateStep1UI();
+        drawPlane();
+      });
+
+      function loadChallenge() {
+        var ch = challenges[challengeIdx];
+        var promptEl = document.getElementById('challengePrompt');
+        promptEl.textContent = ch.text;
+        renderMath(promptEl);
+        var fb = document.getElementById('challengeFeedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+      }
+
+      document.getElementById('btnCheckChallenge').addEventListener('click', function () {
+        var ch = challenges[challengeIdx];
+        var fb = document.getElementById('challengeFeedback');
+        challengeTotal++;
+        var ok = false;
+        if (ch.type === 'point') {
+          ok = selectedPoint.x === ch.x && selectedPoint.y === ch.y;
+        } else if (ch.type === 'quadrant') {
+          ok = classifyPoint(selectedPoint.x, selectedPoint.y).q === ch.q;
+        }
+
+        if (ok) {
+          challengeCorrect++;
+          fb.className = 'feedback-banner show ok';
+          fb.textContent = '🎉 เป๊ะมาก! พิกัด (' + selectedPoint.x + ', ' + selectedPoint.y + ') ถูกต้องเลย เก็บแต้มไปเลย!';
+          bumpStreak(true);
+          awardXp(15, 'ภารกิจลงจุดสำเร็จ!', true);
+        } else {
+          fb.className = 'feedback-banner show err';
+          fb.textContent = '😅 เกือบถูกแล้ว! ตอนนี้อยู่ที่ (' + selectedPoint.x + ', ' + selectedPoint.y + ') เช็ก x แนวนอน กับ y แนวตั้งอีกนิดนะ';
+          bumpStreak(false);
+        }
+        document.getElementById('challengeScore').textContent = 'คะแนน: ' + challengeCorrect + ' / ' + challengeTotal;
+      });
+
+      document.getElementById('btnNextChallenge').addEventListener('click', function () {
+        challengeIdx = (challengeIdx + 1) % challenges.length;
+        loadChallenge();
+      });
+
+      // =========================================================
+      // STEP 2: Linear Relationships & Real-world Presets
+      // =========================================================
+      var linearCanvas = document.getElementById('linearCanvas');
+      var linearCtx = linearCanvas.getContext('2d');
+      var eqMode = 'slope';
+      var activePreset = 'general';
+      var linearState = { m: 2, c: 1, A: 2, B: -1, stdC: -1 };
+      var highlightedTableIdx = -1;
+      var probeX = null;
+
+      var presets = {
+        general: {
+          title: '📈 กราฟของความสัมพันธ์เชิงเส้น',
+          note: 'ทดลองปรับความชัน m และจุดตัดแกน Y เพื่อสังเกตการเปลี่ยนแปลงของกราฟ',
+          xMin: -8, xMax: 8, yMin: -8, yMax: 8,
+          xLabel: 'X', yLabel: 'Y',
+          tableXs: [-2, -1, 0, 1, 2],
+          m: 2, c: 1, A: 2, B: -1, stdC: -1
+        },
+        taxi: {
+          title: '🚕 ค่าโดยสารรถแท็กซี่ (บาท) ตามระยะทาง (กม.)',
+          note: 'เริ่มต้น 35 บาท บวกเพิ่มกิโลเมตรละ 6.50 บาท: y = 6.5x + 35',
+          xMin: 0, xMax: 10, yMin: 0, yMax: 110,
+          xLabel: 'ระยะทาง (กม.)', yLabel: 'ค่าโดยสาร (บาท)',
+          tableXs: [0, 2, 4, 6, 8],
+          m: 6.5, c: 35, A: 6.5, B: -1, stdC: -35
+        },
+        currency: {
+          title: '💱 อัตราแลกเปลี่ยนเงินตรา (1 USD = 34 บาท)',
+          note: 'กราฟความสัมพันธ์เชิงเส้นที่ผ่านจุดกำเนิด (0, 0): y = 34x',
+          xMin: 0, xMax: 10, yMin: 0, yMax: 360,
+          xLabel: 'ดอลลาร์ (USD)', yLabel: 'เงินบาท (THB)',
+          tableXs: [0, 1, 2, 5, 10],
+          m: 34, c: 0, A: 34, B: -1, stdC: 0
+        },
+        travel: {
+          title: '🚗 การเดินทางด้วยความเร็วคงที่ 60 กม./ชม.',
+          note: 'ระยะทางแปรผันตรงกับเวลา: y = 60x',
+          xMin: 0, xMax: 6, yMin: 0, yMax: 380,
+          xLabel: 'เวลา (ชั่วโมง)', yLabel: 'ระยะทาง (กม.)',
+          tableXs: [0, 1, 2, 3, 5],
+          m: 60, c: 0, A: 60, B: -1, stdC: 0
+        }
+      };
+
+      function fmtNum(n) {
+        if (Math.abs(n) < 1e-9) return '0';
+        var r = Math.round(n * 100) / 100;
+        return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/\.?0+$/, '');
+      }
+
+      function getLineParams() {
+        if (eqMode === 'slope') {
+          return {
+            isVertical: false,
+            m: linearState.m,
+            c: linearState.c,
+            A: -linearState.m,
+            B: 1,
+            C: linearState.c
+          };
+        }
+        var A = linearState.A;
+        var B = linearState.B;
+        var C = linearState.stdC;
+        if (B === 0) {
+          return {
+            isVertical: true,
+            xVal: A !== 0 ? C / A : 0,
+            A: A,
+            B: 0,
+            C: C
+          };
+        }
+        return {
+          isVertical: false,
+          m: -A / B,
+          c: C / B,
+          A: A,
+          B: B,
+          C: C
+        };
+      }
+
+      function linearToPx(x, y, w, h, cfg) {
+        var padL = 52;
+        var padR = 24;
+        var padT = 26;
+        var padB = 42;
+        var uw = w - padL - padR;
+        var uh = h - padT - padB;
+        return {
+          px: padL + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * uw,
+          py: padT + ((cfg.yMax - y) / (cfg.yMax - cfg.yMin)) * uh
+        };
+      }
+
+      function pxToLinearX(px, w, cfg) {
+        var padL = 52;
+        var padR = 24;
+        var uw = w - padL - padR;
+        var raw = cfg.xMin + ((px - padL) / uw) * (cfg.xMax - cfg.xMin);
+        return Math.max(cfg.xMin, Math.min(cfg.xMax, raw));
+      }
+
+      function drawLinear() {
+        var rect = linearCanvas.parentElement.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        if (w <= 0 || h <= 0) return;
+        var c = getThemeColors();
+        var ctx = linearCtx;
+        var cfg = presets[activePreset];
+        var lp = getLineParams();
+
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        var padL = 52;
+        var padR = 24;
+        var padT = 26;
+        var padB = 42;
+
+        // Grid
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = c.grid;
+        ctx.fillStyle = c.muted;
+        ctx.font = '600 11px "IBM Plex Sans Thai", sans-serif';
+
+        var xStep = (cfg.xMax - cfg.xMin) <= 16 ? 2 : Math.ceil((cfg.xMax - cfg.xMin) / 8);
+        var yRange = cfg.yMax - cfg.yMin;
+        var yStep = yRange <= 20 ? 2 : (yRange <= 120 ? 20 : 60);
+
+        for (var gx = Math.ceil(cfg.xMin / xStep) * xStep; gx <= cfg.xMax; gx += xStep) {
+          var p = linearToPx(gx, cfg.yMin, w, h, cfg);
+          ctx.beginPath();
+          ctx.moveTo(p.px, padT);
+          ctx.lineTo(p.px, h - padB);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(fmtNum(gx), p.px, h - padB + 6);
+        }
+
+        for (var gy = Math.ceil(cfg.yMin / yStep) * yStep; gy <= cfg.yMax; gy += yStep) {
+          var pyPos = linearToPx(cfg.xMin, gy, w, h, cfg);
+          ctx.beginPath();
+          ctx.moveTo(padL, pyPos.py);
+          ctx.lineTo(w - padR, pyPos.py);
+          ctx.stroke();
+
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(fmtNum(gy), padL - 6, pyPos.py);
+        }
+
+        // Axes
+        ctx.strokeStyle = c.axis;
+        ctx.lineWidth = 2.2;
+        if (cfg.yMin <= 0 && cfg.yMax >= 0) {
+          var y0 = linearToPx(0, 0, w, h, cfg).py;
+          ctx.beginPath();
+          ctx.moveTo(padL, y0);
+          ctx.lineTo(w - padR, y0);
+          ctx.stroke();
+        }
+        if (cfg.xMin <= 0 && cfg.xMax >= 0) {
+          var x0 = linearToPx(0, 0, w, h, cfg).px;
+          ctx.beginPath();
+          ctx.moveTo(x0, padT);
+          ctx.lineTo(x0, h - padB);
+          ctx.stroke();
+        }
+
+        // Axis labels
+        ctx.fillStyle = c.text;
+        ctx.font = '700 12px "IBM Plex Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(cfg.xLabel, (padL + w - padR) / 2, h - 4);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(cfg.yLabel, padL + 6, 4);
+
+        // Clip plot region
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, padT, w - padL - padR, h - padT - padB);
+        ctx.clip();
+
+        // Draw line
+        ctx.strokeStyle = c.primary;
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        if (lp.isVertical) {
+          if (lp.A !== 0) {
+            var p1 = linearToPx(lp.xVal, cfg.yMin, w, h, cfg);
+            var p2 = linearToPx(lp.xVal, cfg.yMax, w, h, cfg);
+            ctx.moveTo(p1.px, p1.py);
+            ctx.lineTo(p2.px, p2.py);
+          }
+        } else {
+          var l1 = linearToPx(cfg.xMin, lp.m * cfg.xMin + lp.c, w, h, cfg);
+          var l2 = linearToPx(cfg.xMax, lp.m * cfg.xMax + lp.c, w, h, cfg);
+          ctx.moveTo(l1.px, l1.py);
+          ctx.lineTo(l2.px, l2.py);
+        }
+        ctx.stroke();
+
+        // Draw table points
+        cfg.tableXs.forEach(function (tx, idx) {
+          if (lp.isVertical) return;
+          var ty = lp.m * tx + lp.c;
+          var ptPos = linearToPx(tx, ty, w, h, cfg);
+          var isSel = idx === highlightedTableIdx;
+          ctx.fillStyle = isSel ? c.warn : c.primary;
+          ctx.beginPath();
+          ctx.arc(ptPos.px, ptPos.py, isSel ? 8.5 : 5, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSel) {
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+        });
+
+        // Draw X & Y intercepts
+        if (!lp.isVertical) {
+          var yInt = linearToPx(0, lp.c, w, h, cfg);
+          ctx.fillStyle = c.accent;
+          ctx.beginPath();
+          ctx.arc(yInt.px, yInt.py, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          if (Math.abs(lp.m) > 1e-9) {
+            var xIntVal = -lp.c / lp.m;
+            var xInt = linearToPx(xIntVal, 0, w, h, cfg);
+            ctx.fillStyle = c.danger;
+            ctx.beginPath();
+            ctx.arc(xInt.px, xInt.py, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+        } else if (lp.A !== 0) {
+          var vxInt = linearToPx(lp.xVal, 0, w, h, cfg);
+          ctx.fillStyle = c.danger;
+          ctx.beginPath();
+          ctx.arc(vxInt.px, vxInt.py, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        // Probe marker
+        if (probeX !== null && !lp.isVertical) {
+          var pyVal = lp.m * probeX + lp.c;
+          var pr = linearToPx(probeX, pyVal, w, h, cfg);
+          ctx.fillStyle = c.pink;
+          ctx.beginPath();
+          ctx.arc(pr.px, pr.py, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function updateStep2UI() {
+        var cfg = presets[activePreset];
+        var lp = getLineParams();
+        document.getElementById('step2GraphTitle').textContent = cfg.title;
+        document.getElementById('scenarioNote').textContent = cfg.note;
+
+        var eqEl = document.getElementById('eqDisplay');
+        if (lp.isVertical) {
+          if (lp.A === 0) {
+            eqEl.textContent = lp.C === 0 ? '$0 = 0$ (ทั้งระนาบ)' : 'ไม่มีกราฟ (สมการไม่เป็นจริง)';
+          } else {
+            eqEl.textContent = '$x = ' + fmtNum(lp.xVal) + '$ (เส้นตรงแนวตั้ง)';
+          }
+        } else {
+          var mStr = fmtNum(lp.m);
+          var cStr = lp.c >= 0 ? '+ ' + fmtNum(lp.c) : '- ' + fmtNum(Math.abs(lp.c));
+          if (lp.m === 0) {
+            eqEl.textContent = '$y = ' + fmtNum(lp.c) + '$';
+          } else {
+            var mTerm = lp.m === 1 ? 'x' : (lp.m === -1 ? '-x' : mStr + 'x');
+            eqEl.textContent = lp.c === 0 ? ('$y = ' + mTerm + '$') : ('$y = ' + mTerm + ' ' + cStr + '$');
+          }
+        }
+        renderMath(eqEl);
+
+        // Intercepts
+        var xIntEl = document.getElementById('xInterceptVal');
+        var yIntEl = document.getElementById('yInterceptVal');
+        if (lp.isVertical) {
+          xIntEl.textContent = lp.A !== 0 ? '(' + fmtNum(lp.xVal) + ', 0)' : 'ไม่มี';
+          yIntEl.textContent = (lp.A !== 0 && Math.abs(lp.xVal) < 1e-9) ? 'ทับแกน Y' : 'ไม่มี (ขนานแกน Y)';
+        } else {
+          yIntEl.textContent = '(0, ' + fmtNum(lp.c) + ')';
+          if (Math.abs(lp.m) < 1e-9) {
+            xIntEl.textContent = Math.abs(lp.c) < 1e-9 ? 'ทับแกน X' : 'ไม่มี (ขนานแกน X)';
+          } else {
+            xIntEl.textContent = '(' + fmtNum(-lp.c / lp.m) + ', 0)';
+          }
+        }
+
+        // Table of values
+        var tbody = document.getElementById('valTableBody');
+        tbody.innerHTML = '';
+        if (lp.isVertical && lp.A !== 0) {
+          [-2, -1, 0, 1, 2].forEach(function (yv) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + fmtNum(lp.xVal) + '</td><td>' + yv + '</td><td>(' + fmtNum(lp.xVal) + ', ' + yv + ')</td>';
+            tbody.appendChild(tr);
+          });
+        } else if (!lp.isVertical) {
+          cfg.tableXs.forEach(function (xv, idx) {
+            var yv = lp.m * xv + lp.c;
+            var tr = document.createElement('tr');
+            if (idx === highlightedTableIdx) tr.classList.add('selected');
+            tr.innerHTML = '<td>' + fmtNum(xv) + '</td><td>' + fmtNum(yv) + '</td><td>(' + fmtNum(xv) + ', ' + fmtNum(yv) + ')</td>';
+            tr.addEventListener('click', function () {
+              highlightedTableIdx = highlightedTableIdx === idx ? -1 : idx;
+              updateStep2UI();
+              drawLinear();
+              awardExploreOnce('table_click', 5, 'สำรวจจุดจากตาราง!');
+            });
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      function syncInputsFromState() {
+        document.getElementById('sliderM').value = linearState.m;
+        document.getElementById('numM').value = linearState.m;
+        document.getElementById('sliderC').value = linearState.c;
+        document.getElementById('numC').value = linearState.c;
+        document.getElementById('sliderA').value = linearState.A;
+        document.getElementById('numA').value = linearState.A;
+        document.getElementById('sliderB').value = linearState.B;
+        document.getElementById('numB').value = linearState.B;
+        document.getElementById('sliderStdC').value = linearState.stdC;
+        document.getElementById('numStdC').value = linearState.stdC;
+      }
+
+      function bindPair(sliderId, numId, key) {
+        var s = document.getElementById(sliderId);
+        var n = document.getElementById(numId);
+        s.addEventListener('input', function () {
+          linearState[key] = Number(s.value);
+          n.value = s.value;
+          updateStep2UI();
+          drawLinear();
+          awardExploreOnce('slider_play', 5, 'ลองปรับสมการเอง!');
+        });
+        n.addEventListener('input', function () {
+          var v = parseFloat(n.value);
+          if (!Number.isNaN(v)) {
+            linearState[key] = v;
+            s.value = Math.max(Number(s.min), Math.min(Number(s.max), v));
+            updateStep2UI();
+            drawLinear();
+          }
+        });
+      }
+
+      bindPair('sliderM', 'numM', 'm');
+      bindPair('sliderC', 'numC', 'c');
+      bindPair('sliderA', 'numA', 'A');
+      bindPair('sliderB', 'numB', 'B');
+      bindPair('sliderStdC', 'numStdC', 'stdC');
+
+      document.querySelectorAll('#eqModeTabs .mode-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          eqMode = tab.dataset.mode;
+          document.querySelectorAll('#eqModeTabs .mode-tab').forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          document.getElementById('slopeControls').style.display = eqMode === 'slope' ? 'grid' : 'none';
+          document.getElementById('standardControls').style.display = eqMode === 'standard' ? 'grid' : 'none';
+          updateStep2UI();
+          drawLinear();
+          if (eqMode === 'standard') {
+            awardExploreOnce('mode_standard', 5, 'ลองสลับรูป Ax + By = C!');
+          }
+        });
+      });
+
+      document.querySelectorAll('.preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activePreset = chip.dataset.preset;
+          document.querySelectorAll('.preset-chip').forEach(function (c) {
+            c.classList.toggle('active', c === chip);
+          });
+          var p = presets[activePreset];
+          linearState.m = p.m;
+          linearState.c = p.c;
+          linearState.A = p.A;
+          linearState.B = p.B;
+          linearState.stdC = p.stdC;
+          highlightedTableIdx = -1;
+          probeX = null;
+          eqMode = 'slope';
+          document.querySelectorAll('#eqModeTabs .mode-tab').forEach(function (t) {
+            t.classList.toggle('active', t.dataset.mode === 'slope');
+          });
+          document.getElementById('slopeControls').style.display = 'grid';
+          document.getElementById('standardControls').style.display = 'none';
+          syncInputsFromState();
+          updateStep2UI();
+          drawLinear();
+          if (activePreset !== 'general') {
+            awardExploreOnce('preset_' + activePreset, 5, 'สำรวจโจทย์จริง: ' + chip.textContent.trim());
+          }
+        });
+      });
+
+      document.getElementById('btnResetStep2').addEventListener('click', function () {
+        document.querySelector('.preset-chip[data-preset="general"]').click();
+      });
+
+      linearCanvas.addEventListener('pointermove', function (e) {
+        var rect = linearCanvas.getBoundingClientRect();
+        var cfg = presets[activePreset];
+        var lp = getLineParams();
+        if (lp.isVertical) return;
+        var x = pxToLinearX(e.clientX - rect.left, rect.width, cfg);
+        probeX = Math.round(x * 2) / 2;
+        var y = lp.m * probeX + lp.c;
+        document.getElementById('probeReadout').textContent =
+          '📍 ' + cfg.xLabel + ': ' + fmtNum(probeX) + '  →  ' + cfg.yLabel + ': ' + fmtNum(y);
+        drawLinear();
+      });
+
+      linearCanvas.addEventListener('pointerleave', function () {
+        probeX = null;
+        document.getElementById('probeReadout').textContent = '✨ เลื่อนเมาส์หรือแตะบนกราฟเพื่ออ่านค่าพิกัด';
+        drawLinear();
+      });
+
+      // =========================================================
+      // STEP 3: Interactive Quiz
+      // =========================================================
+      var quizData = [
+        {
+          q: 'คู่อันดับ $(-5, 7)$ อยู่ในจตุภาคใดของระบบพิกัดฉาก?',
+          opts: ['จตุภาคที่ 1', 'จตุภาคที่ 2', 'จตุภาคที่ 3', 'จตุภาคที่ 4'],
+          ans: 1,
+          exp: 'ค่า $x = -5 < 0$ (ซ้าย) และ $y = 7 > 0$ (บน) รูปแบบ $(-, +)$ จึงอยู่ใน <strong>จตุภาคที่ 2</strong>'
+        },
+        {
+          q: 'จุด $(0, -6)$ มีตำแหน่งอยู่บริเวณใดบนระนาบพิกัดฉาก?',
+          opts: ['บนแกน X', 'บนแกน Y', 'จตุภาคที่ 3', 'จตุภาคที่ 4'],
+          ans: 1,
+          exp: 'เมื่อพิกัดตัวหน้า $x = 0$ และ $y \\neq 0$ จุดจะอยู่ <strong>บนแกน Y</strong> เสมอ'
+        },
+        {
+          q: 'คู่อันดับใดเป็นคำตอบของสมการเชิงเส้น $2x - y = 5$?',
+          opts: ['$(1, 3)$', '$(3, 1)$', '$(2, 1)$', '$(0, 5)$'],
+          ans: 1,
+          exp: 'แทนค่า $x = 3, y = 1$: $2(3) - 1 = 6 - 1 = 5$ สมการเป็นจริง'
+        },
+        {
+          q: 'กราฟของสมการ $3x + 2y = 6$ ตัดแกน $X$ ที่จุดใด?',
+          opts: ['$(0, 3)$', '$(3, 0)$', '$(2, 0)$', '$(0, 2)$'],
+          ans: 2,
+          exp: 'จุดตัดแกน $X$ คือจุดที่ $y = 0$ แทนลงในสมการ: $3x + 2(0) = 6 \\Rightarrow x = 2$ ดังนั้นจุดตัดแกน $X$ คือ $(2, 0)$'
+        },
+        {
+          q: 'สมการใดมีกราฟเป็นเส้นตรงที่ขนานกับแกน $X$?',
+          opts: ['$x = 4$', '$y = -3$', '$y = x$', '$x + y = 0$'],
+          ans: 1,
+          exp: 'สมการในรูป $y = c$ (เช่น $y = -3$) มีความชันเป็น $0$ กราฟจึงเป็นเส้นตรงแนวนอนขนานกับแกน $X$'
+        },
+        {
+          q: 'แท็กซี่คิดค่าเริ่มต้น $35$ บาท และเพิ่มกิโลเมตรละ $6.50$ บาท หากนั่งระยะทาง $4$ กิโลเมตร ต้องจ่ายกี่บาท?',
+          opts: ['$55$ บาท', '$61$ บาท', '$65$ บาท', '$70$ บาท'],
+          ans: 1,
+          exp: 'จากความสัมพันธ์ $y = 6.5x + 35$ เมื่อ $x = 4$ จะได้ $y = 6.5(4) + 35 = 26 + 35 = 61$ บาท'
+        }
+      ];
+
+      var qIdx = 0;
+      var qScore = 0;
+      var qAnswered = false;
+
+      function renderQuiz() {
+        var total = quizData.length;
+        document.getElementById('quizScoreBadge').textContent = 'คะแนน: ' + qScore + ' / ' + total;
+        document.getElementById('quizProgressFill').style.width = ((qIdx / total) * 100) + '%';
+
+        if (qIdx >= total) {
+          document.getElementById('quizActiveView').style.display = 'none';
+          document.getElementById('quizSummaryView').style.display = 'block';
+          document.getElementById('quizProgressFill').style.width = '100%';
+          document.getElementById('quizFinalTitle').textContent = 'ได้คะแนน ' + qScore + ' จาก ' + total + ' คะแนน';
+          document.getElementById('quizFinalText').textContent = qScore >= 5
+            ? 'สุดยอดเลย! เรื่องคู่อันดับกับกราฟเชิงเส้นเอาไปเลยสิบเต็มสิบ 🌟'
+            : 'ทำได้ดีมาก! ลองแวะไปเล่นขั้นที่ 1 กับ 2 อีกแป๊บแล้วกลับมาแก้มือได้นะ 💪';
+          if (qScore >= 4) {
+            popConfetti(56);
+          }
+          return;
+        }
+
+        document.getElementById('quizActiveView').style.display = 'block';
+        document.getElementById('quizSummaryView').style.display = 'none';
+        qAnswered = false;
+
+        var item = quizData[qIdx];
+        document.getElementById('quizMeta').textContent = 'ข้อที่ ' + (qIdx + 1) + ' จาก ' + total;
+        var qEl = document.getElementById('quizQuestion');
+        qEl.textContent = item.q;
+        renderMath(qEl);
+
+        var optsEl = document.getElementById('quizOptions');
+        optsEl.innerHTML = '';
+        var letters = ['ก', 'ข', 'ค', 'ง'];
+        item.opts.forEach(function (optText, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            if (qAnswered) return;
+            qAnswered = true;
+            var allBtns = optsEl.querySelectorAll('.quiz-opt');
+            allBtns.forEach(function (b) { b.disabled = true; });
+            if (i === item.ans) {
+              qScore++;
+              btn.classList.add('correct');
+              bumpStreak(true);
+              awardXp(20, 'ตอบถูก! เฉียบมาก 🎉', true);
+              setMascotTip('เย้! ตอบถูกแล้ว 🔥 เก็บคอมโบต่อไปเลย ข้อต่อไปรออยู่!');
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.ans].classList.add('correct');
+              bumpStreak(false);
+              showToast('ไม่เป็นไรนะ! อ่านเฉลยด้านล่างแล้วลุยข้อต่อไปได้เลย 💡');
+              setMascotTip('เกือบไปแล้ว! ลองดูเฉลยละเอียดด้านล่างนะ รอบหน้าเจอแนวนี้ไม่พลาดแน่นอน ✨');
+            }
+            document.getElementById('quizScoreBadge').textContent = 'คะแนน: ' + qScore + ' / ' + total;
+            var expEl = document.getElementById('quizExplain');
+            expEl.innerHTML = '<strong>💡 เฉลยละเอียด:</strong> ' + item.exp;
+            expEl.classList.add('show');
+            renderMath(expEl);
+            document.getElementById('btnNextQuiz').style.display = 'inline-flex';
+          });
+          optsEl.appendChild(btn);
+        });
+        renderMath(optsEl);
+
+        document.getElementById('quizExplain').classList.remove('show');
+        document.getElementById('btnNextQuiz').style.display = 'none';
+      }
+
+      document.getElementById('btnNextQuiz').addEventListener('click', function () {
+        qIdx++;
+        renderQuiz();
+      });
+
+      function resetQuiz() {
+        qIdx = 0;
+        qScore = 0;
+        renderQuiz();
+      }
+
+      document.getElementById('btnResetQuiz').addEventListener('click', resetQuiz);
+      document.getElementById('btnRetakeQuiz').addEventListener('click', resetQuiz);
+
+      // =========================================================
+      // Touch-Safe Pen Annotation Overlay
+      // =========================================================
+      var penCanvas = document.getElementById('penCanvas');
+      var penCtx = penCanvas.getContext('2d');
+      var btnPen = document.getElementById('btnPen');
+      var penPalette = document.getElementById('penPalette');
+      var penActive = false;
+      var penColor = '#F43F5E';
+      var penDrawing = false;
+
+      function sizePenCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        penCanvas.width = Math.round(window.innerWidth * dpr);
+        penCanvas.height = Math.round(window.innerHeight * dpr);
+        penCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function togglePen(force) {
+        penActive = typeof force === 'boolean' ? force : !penActive;
+        penCanvas.classList.toggle('drawing', penActive);
+        penPalette.classList.toggle('show', penActive);
+        btnPen.classList.toggle('active', penActive);
+        btnPen.setAttribute('aria-pressed', String(penActive));
+      }
+
+      btnPen.addEventListener('click', function () {
+        togglePen();
+      });
+
+      document.getElementById('btnPenClose').addEventListener('click', function () {
+        togglePen(false);
+      });
+
+      document.getElementById('btnPenClear').addEventListener('click', function () {
+        penCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      });
+
+      document.querySelectorAll('.swatch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          penColor = sw.dataset.color;
+          document.querySelectorAll('.swatch').forEach(function (s) {
+            s.classList.toggle('active', s === sw);
+          });
+        });
+      });
+
+      penCanvas.addEventListener('pointerdown', function (e) {
+        if (!penActive) return;
+        penDrawing = true;
+        penCanvas.setPointerCapture(e.pointerId);
+        penCtx.strokeStyle = penColor;
+        penCtx.lineWidth = 3.5;
+        penCtx.lineCap = 'round';
+        penCtx.lineJoin = 'round';
+        penCtx.beginPath();
+        penCtx.moveTo(e.clientX, e.clientY);
+      });
+
+      penCanvas.addEventListener('pointermove', function (e) {
+        if (!penActive || !penDrawing) return;
+        penCtx.lineTo(e.clientX, e.clientY);
+        penCtx.stroke();
+      });
+
+      penCanvas.addEventListener('pointerup', function () {
+        penDrawing = false;
+      });
+
+      // Keyboard Shortcuts: Space (next step) & R (reset current step)
+      document.addEventListener('keydown', function (e) {
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          var next = (currentStep % 3) + 1;
+          setStep(next);
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (currentStep === 1) document.getElementById('btnResetStep1').click();
+          else if (currentStep === 2) document.getElementById('btnResetStep2').click();
+          else resetQuiz();
+          showToast('↺ รีเซ็ตขั้นที่ ' + currentStep + ' แล้ว');
+        }
+      });
+
+      // Init
+      window.addEventListener('resize', function () {
+        sizePenCanvas();
+        sizeConfettiCanvas();
+        if (currentStep === 1) resizeCanvas(planeCanvas, drawPlane);
+        if (currentStep === 2) resizeCanvas(linearCanvas, drawLinear);
+      });
+
+      updateHud();
+      applyTheme(readStore('kdm_theme', 'light'));
+      applyFont(readStore('kdm_font', 'normal') === 'large');
+      sizePenCanvas();
+      sizeConfettiCanvas();
+      resizeCanvas(planeCanvas, drawPlane);
+      updateStep1UI();
+      loadChallenge();
+      syncInputsFromState();
+      updateStep2UI();
+      renderQuiz();
+      renderMath(document.body);
+    })();
+  </script>
+</body>
+</html>

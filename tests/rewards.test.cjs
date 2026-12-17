@@ -15,15 +15,15 @@ function start(localStorage=storage(),sessionStorage=storage()){
   }
   return {p:context.KruProgress,r:context.KruRounds};
 }
-test('Each of the 113 catalog activities has three distinct goals and a stable route',()=>{
+test('Each of the 122 catalog activities has three distinct goals and a stable route',()=>{
   const {p,r}=start();
   const ids=JSON.parse(read('assets/catalog.json')).flatMap(s=>s.resources.map(a=>p.identify(a.url)));
   assert.deepEqual(Array.from(r.list,a=>a.code).sort(),ids.sort());
-  assert.equal(new Set(ids).size,113);
-  assert.equal(new Set(r.list.map(a=>a.id)).size,113);
+  assert.equal(new Set(ids).size,122);
+  assert.equal(new Set(r.list.map(a=>a.id)).size,122);
   assert.equal(r.list.filter(a=>a.lab).length,40);
-  assert.equal(r.list.flatMap(a=>a.tasks.filter(Boolean)).length,299);
-  assert.deepEqual([2,3,4,5,6,0].map(g=>r.subset(g).length),[11,11,11,7,6,1]);
+  assert.equal(r.list.flatMap(a=>a.tasks.filter(Boolean)).length,326);
+  assert.deepEqual([1,2,3,4,5,6,0].map(g=>r.subset(g).length),[9,11,11,11,7,6,1]);
   for(const item of r.list){
     for(const q of item.tasks.filter(Boolean)){
       assert.ok(q.q.trim()&&q.why.trim());
@@ -39,7 +39,7 @@ test('Each of the 113 catalog activities has three distinct goals and a stable r
     }
     assert.equal(r.status(item).count,3);
   }
-  assert.equal(p.starCount(),339);
+  assert.equal(p.starCount(),366);
 });
 test('Stars merge across tabs and clearing does not remove bookmarks or sheet settings',()=>{
   const data=new Map([['kru-do-math:library:saved','[1]'],['example','untouched']]);
@@ -124,4 +124,21 @@ test('primary team pools stay inside their grade and use the same progress IDs',
       assert.equal(new Set(item.tasks.map(t=>t.q)).size,3);
     }
   }
+});
+
+test('grade 7 stars and visited marks stay separate from primary grades and other terms',()=>{
+  const {p,r}=start();
+  const pool=r.subset('1');
+  assert.equal(pool.length,9);
+  for(const [i,a] of pool.entries()){
+    assert.equal(a.id,701+i);
+    assert.equal(a.code,a.url.slice(0,8));
+    assert.equal(p.opened(a.url+'#library?grade=1'),true);
+    assert.equal(p.summary([a.code]),'ดูแล้ว');
+    assert.equal(new Set(a.tasks.map(t=>t.q)).size,3);
+    assert.equal(r.status(a).count,0);
+    assert.equal(p.award(a.code,0),true);
+  }
+  assert.equal(p.starCount(),9);
+  assert.ok(r.subset('p1').every(a=>r.status(a).count===0));
 });

@@ -2,7 +2,7 @@
 const Catalog = (() => {
   const localMedia=/^(media-linear-systems\.html|media-pyramid-cone-sphere\.html|media-probability\.html|media-trigonometry\.html|media-statistics\.html|media-parallel-lines\.html|media-geometric-reasoning\.html|media-factoring-quadratic\.html|media-functions\.html|media-graph-practice\.html\?mode=student|media-congruence\.html|media-circle\.html|media-complex\.html|media-complex-lab\.html|media-quiz\.html)$/;
   const types = ['สื่อโต้ตอบ','สไลด์','วิดีโอ','เอกสาร','ใบงานออนไลน์','ใบงาน PDF','แบบทดสอบ'];
-  const covers = { intersect:'กราฟเส้นตรงตัดกัน',solids:'กรวยและทรงกลม',dice:'ลูกเต๋า',rightAngle:'สามเหลี่ยมมุมฉาก', dotPlot:'แผนภาพจุด',parallel:'เส้นขนาน',compass:'วงเวียน',tiles:'แผ่นพีชคณิต', congruent:'สามเหลี่ยมเท่ากัน',inverse:'กราฟผกผัน',piecewise:'กราฟแบ่งช่วง',roots:'รากที่หก',quiz:'แบบทดสอบ', mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
+  const covers = { decimalParts:"เศษส่วนและทศนิยม",ratioParts:"แผนภาพอัตราส่วน", intersect:'กราฟเส้นตรงตัดกัน',solids:'กรวยและทรงกลม',dice:'ลูกเต๋า',rightAngle:'สามเหลี่ยมมุมฉาก', dotPlot:'แผนภาพจุด',parallel:'เส้นขนาน',compass:'วงเวียน',tiles:'แผ่นพีชคณิต', congruent:'สามเหลี่ยมเท่ากัน',inverse:'กราฟผกผัน',piecewise:'กราฟแบ่งช่วง',roots:'รากที่หก',quiz:'แบบทดสอบ', mapping:'การจับคู่', surface:'พื้นผิว', graph:'กราฟ', circle:'วงกลม', bars:'สถิติ', sets:'เซต', tree:'แผนภาพ',
     prism:'รูปทรง 3 มิติ', line:'เส้นจำนวน', slope:'เส้นสัมผัส', complex:'ระนาบ',
     balance:'สมการ', tri:'สามเหลี่ยม', bell:'โค้งปกติ' };
   const kind = r => r.type.startsWith('ใบงาน') || r.type === 'แบบทดสอบ' ? 2 : 1;
@@ -124,7 +124,20 @@ const Catalog = (() => {
     "p6-09": ["p6", 2, 1, 9, "รูปเรขาคณิตสามมิติ", "p6-09-3d-shapes.html", "prism", "เก็บดาวได้ 3 ดวง", "3D"],
     "p6-10": ["p6", 2, 1, 10, "การนำเสนอข้อมูล", "p6-10-data-presentation.html", "bars", "เก็บดาวได้ 3 ดวง", "75%"]
   };
-  for(const [id,[grade,term,course,number,,url]] of Object.entries(primary)){
+  // Self-contained chapters use the original filenames from the teaching packs.
+  const standalone = {
+    ...primary,
+    "m1-t1-01": [1, 1, 1, 1, "จำนวนเต็ม", "m1-t1-01-integers.html", "line", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t1-02": [1, 1, 1, 2, "การสร้างทางเรขาคณิต", "m1-t1-02-geometric-constructions.html", "compass", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t1-03": [1, 1, 1, 3, "เลขยกกำลัง", "m1-t1-03-exponents.html", "mathExponents", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t1-04": [1, 1, 1, 4, "ทศนิยมและเศษส่วน", "m1-t1-04-decimals-fractions.html", "decimalParts", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t1-05": [1, 1, 1, 5, "รูปเรขาคณิต 2 มิติและ 3 มิติ", "m1-t1-05-shapes-2d-3d.html", "solids", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t2-01": [1, 2, 1, 1, "สมการเชิงเส้นตัวแปรเดียว", "m1-t2-01-linear-equations.html", "balance", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t2-02": [1, 2, 1, 2, "อัตราส่วน สัดส่วน และร้อยละ", "m1-t2-02-ratio-proportion-percent.html", "ratioParts", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t2-03": [1, 2, 1, 3, "กราฟและความสัมพันธ์เชิงเส้น", "m1-t2-03-linear-graphs.html", "intersect", "3 ขั้น • เก็บดาวได้ 3 ดวง"],
+    "m1-t2-04": [1, 2, 1, 4, "สถิติ (1)", "m1-t2-04-statistics-1.html", "dotPlot", "3 ขั้น • เก็บดาวได้ 3 ดวง"]
+  };
+  for(const [id,[grade,term,course,number,,url]] of Object.entries(standalone)){
     chapterMap.set(id,{grade,term,course,number});
     lessonLinks.add(url);
   }
@@ -244,5 +257,5 @@ const Catalog = (() => {
       throw Error('ชุดนี้มีการเปลี่ยนแปลงบนเว็บแล้ว กรุณาเปิดฉบับล่าสุดเพื่อตรวจทานอีกครั้ง');
     return sequence(validate([draft.item,...current.filter(s=>s.id!==draft.item.id)]));
   }
-  return {primary,grades,gradeName,gradeOptions,parseGrade,types,covers,lessons,kind,subject,path,chapterLabel,sequence,validate,validUrl,filter,combine,gradeCounts,destination,shareURL};
+  return {primary,standalone,grades,gradeName,gradeOptions,parseGrade,types,covers,lessons,kind,subject,path,chapterLabel,sequence,validate,validUrl,filter,combine,gradeCounts,destination,shareURL};
 })();
