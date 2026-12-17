@@ -62,13 +62,18 @@
               </div>
             </section>
             <section class="task" aria-label="ภารกิจ">
-              <div class="step"><span></span><i></i><i></i></div>
+              <div class="step"><span></span><i></i><i></i>
+                <a id="myStars" href="missions.html?grade=${g}" title="ดูดาวสะสม"></a>
+                <a id="teamLink" href="missions.html?mode=teams&amp;activity=${id}" hidden>แข่งทีม ↗</a>
+              </div>
               <h2 id="ask" tabindex="-1"></h2>
               <div id="choices"></div>
               <div id="feedback" role="status"></div>
+              <div id="earn" role="status"></div>
               <div class="actions">
                 <button id="hint">ขอคำใบ้</button><button id="show" class="primary"></button>
                 <button id="next">คิดต่อ →</button><button id="again">เริ่มรอบใหม่</button>
+                <a id="bonus" href="missions.html?activity=${id}">โจทย์ท้าทาย →</a>
               </div>
             </section>
           </div>
@@ -76,19 +81,48 @@
       </dialog>`;
     const dialog=get('dialog'), theme=document.querySelector('header button[id*=heme],header button[id*=ark],header button.theme');
     let teacher=false,round=1,selected=null,revealed=false,help=false,options=[],ownFull=false;
+    const rewards=window.KruProgress;
+    const code=view||rewards?.identify(location.href);
+    function starUI(fresh=false){
+      get('#myStars').hidden=teacher||!rewards;
+      get('#teamLink').hidden=!teacher;
+      get('#bonus').hidden=teacher||(!revealed&&round===1);
+      if(teacher||!rewards){get('#earn').textContent='';return}
+      const won=rewards.marks(code);
+      tried=won[0];
+      const count=won.filter(Boolean).length;
+      const link=get('#myStars');
+      link.textContent='★ '+count+'/3';
+      link.setAttribute('aria-label',`ได้ ${count} จาก 3 ดาว ดูภารกิจของฉัน`);
+      if(fresh){
+        link.classList.remove('shine');
+        void link.offsetWidth;
+        link.classList.add('shine');
+      }
+      get('#earn').textContent=(rewards.limited()?'ดาวอาจอยู่ได้เฉพาะครั้งนี้ · ':'')+
+        (!won[0]?'ลองปรับภาพเพื่อรับดาวทดลอง':!won[1]?'ทดลองแล้ว · ตอบถูกเพื่อรับดาวต่อไป':!won[2]?'ผ่านโจทย์หลักแล้ว · ลองโจทย์ท้าทาย':'เก็บดาวครบทั้ง 3 ดวงแล้ว');
+      get('#bonus').textContent=won[2]?'ทบทวนโจทย์ →':'พิชิตดาวท้าทาย →';
+    }
+    function grant(n){
+      if(!teacher&&dialog.open&&rewards?.award(code,n))starUI(true);
+    }
+    window.addEventListener('pageshow',()=>{if(dialog.open)starUI()});
+    window.addEventListener('storage',e=>{if(dialog.open&&rewards?.changed(e.key))starUI()});
     const initial=buttons?0:spec.start;
-    let current=initial,closed=null;
+    let current=initial,closed=null,previousFigure='';
+    let tried=false;
     let state;
     function resetPlot(){
       state=trials?.create();
       closed=null;
-      plot(initial);
+      plot(initial,true);
     }
     function update(v){
       if(trials?.controls[id])trials.change(state,id,v);
       plot(v);
     }
-    function plot(v){
+    function plot(v,reset=false){
+      const currentValue=current;
       const {svg,note}=api.figure(id,v,closed,state);
       if(id===1||id===20)get('[data-extra]').textContent=state.touched?'ซ่อนผลตรวจ':extra[0];
       if(id===46){
@@ -108,6 +142,8 @@
         guess.disabled=state.total>0;
       }
       all('[data-closed]').forEach(b=>b.setAttribute('aria-pressed',String(closed)===b.dataset.closed));
+      if(!reset&&!tried&&(v!==currentValue||previousFigure!==svg||get('#note').textContent!==note))grant(0);
+      previousFigure=svg;
       get('#figure').innerHTML=svg;
       get('#note').textContent=note;
       if(buttons){
@@ -148,6 +184,7 @@
       get('#show').textContent=revealed?'ซ่อนเฉลย':first?'เปิดเฉลย':'ดูแนวคิด';
       get('#next').hidden=!first||!revealed;
       get('#again').hidden=first;
+      starUI();
     }
     function begin(isTeacher){
       teacher=isTeacher;
@@ -163,6 +200,7 @@
           selected=teacher&&selected===i?null:i;
           if(!teacher){
             revealed=option===answer;
+            if(revealed)grant(1);
             help=!revealed;
           }
           paint();

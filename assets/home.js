@@ -89,15 +89,21 @@ const LibraryUI = (() => {
   function badge(r) {
     return r?.badge ? '<span class="badge">'+esc(r.badge)+'</span>' : '';
   }
+  function activityLabel(ids){
+    const status=KruProgress.summary(ids);
+    const stars=[...new Set(ids)].reduce((n,id)=>n+KruProgress.marks(id).filter(Boolean).length,0);
+    return [status,stars?'★ '+stars+' ดาว':''].filter(Boolean).join(' · ');
+  }
   function progress(items) {
     const ids=items.map(r=>KruProgress.identify(Catalog.destination(r.url)));
-    const label=KruProgress.summary(ids);
+    const label=activityLabel(ids);
     return '<span class="activity-progress" data-progress="'+esc(ids.join(' '))+'"'+
       (label?'':' hidden')+'>'+esc(label)+'</span>';
   }
   function syncProgress() {
+    $('star-total').textContent=KruProgress.starCount()+' ดาว';
     for (const node of document.querySelectorAll('[data-progress]')) {
-      const label=KruProgress.summary(node.dataset.progress.split(' '));
+      const label=activityLabel(node.dataset.progress.split(' '));
       node.hidden=!label;
       node.textContent=label;
     }
@@ -236,6 +242,14 @@ function renderCards(){
 }
 function render(){
  if(!catalog)return;
+ const gradeParam=state.grade>=2?'grade='+state.grade:'';
+ const returnParams=new URLSearchParams();
+ for(const k of ['grade','tab','term','course','order']){
+   if(state[k]&&!(k==='tab'&&state.tab===3))returnParams.set(k,state[k]);
+ }
+ const returnHash=returnParams.size?'#library?'+returnParams:'';
+ $('my-stars').href='missions.html'+(gradeParam?'?'+gradeParam:'')+returnHash;
+ $('play-teams').href='missions.html?mode=teams'+(gradeParam?'&'+gradeParam:'')+returnHash;
  hits=results();
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tab===state.tab)));
  document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===state.view)));
