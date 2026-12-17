@@ -7,6 +7,10 @@ const SCENARIOS = lessonExamples.SCENARIOS();
 // DATA: 16 Classroom Quiz Questions
 // =========================================================
 const QUIZ_BANK = lessonExamples.QUIZ_BANK();
+  if (window.KruBoard) {
+    const balanced = window.KruBoard.distribute(QUIZ_BANK, 'ans');
+    QUIZ_BANK.splice(0, balanced.length, ...balanced);
+  }
 
 // =========================================================
 // STATE

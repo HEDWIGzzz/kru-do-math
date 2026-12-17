@@ -779,6 +779,10 @@
 
   // ---------------- MODE 2: Classroom Quiz ----------------
   const quizBank = lessonExamples.quizBank();
+  if (window.KruBoard) {
+    const balanced = window.KruBoard.distribute(quizBank, 'ans');
+    quizBank.splice(0, balanced.length, ...balanced);
+  }
 
   let quizCat = 'all';
   let quizIdx = 0;
