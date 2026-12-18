@@ -6,6 +6,9 @@
   const teams=params.get('mode')==='teams',active=R.find(params.get('activity'));
   const grades=[...new Set(R.list.map(a=>a.g))];
   const grade=g=>g==='all'?'ทุกชั้น':/^p[1-6]$/.test(g)?'ป.'+g[1]:Number(g)?'ม.'+g:'รวมชั้น';
+  // Keep focus order in sync with the two grade rows on every screen.
+  const gradeButtons=['all',...grades.filter(g=>/^p[1-6]$/.test(g)),
+    ...grades.filter(g=>!Number(g)&&!/^p[1-6]$/.test(g)),...grades.filter(g=>Number(g))];
   const cup=$('trophy').innerHTML;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="star ${on?'on':''}"><path d="M12 2.7l3 6.1 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z"/></svg>`;
@@ -51,7 +54,7 @@
         <p>ครบ 3 ดาวแล้ว ${complete} จาก ${items.length} กิจกรรม</p>
       </div>${cup}
       </section>
-      <div class="grades" role="group" aria-label="เลือกระดับชั้น">${['all',...grades].map(g=>`<button aria-pressed="${String(g)===filter}" data-grade="${g}">${grade(g)}</button>`).join('')}</div>
+      <div class="grades" role="group" aria-label="เลือกระดับชั้น">${gradeButtons.map(g=>`<button aria-pressed="${String(g)===filter}" data-grade="${g}">${grade(g)}</button>`).join('')}</div>
       ${next?`<div class="resume"><div><small>${next.count?'เก็บดาวต่อ':'เริ่มที่บทนี้'} · ${grade(next.g)}</small><strong>${esc(next.title)}</strong></div>
         <a class="btn primary" href="${href(next)}">${next.count?'ทำต่อ':'เริ่มเลย'} →</a></div>`:'<h2>เก็บดาวครบทุกกิจกรรมในกลุ่มนี้แล้ว</h2>'}
       <div class="line"><h2>ภารกิจรายบท <small>${cards.length}</small></h2>

@@ -194,14 +194,9 @@ function destination(r,txt,cls=''){
 }
 const gradeLabel=s=>'<span class="mark">'+level(s)+'</span>';
 // Use the 3D gallery where available and keep editable SVG covers for other units.
-function picture(s,r){
- const chapter=Catalog.primary[s.id];
- if(chapter&&chapter[6]===s.cover&&(!r||r.url===chapter[5])){
-   const tint=['blue','mint','violet','amber'][(chapter[3]-1)%4];
-   return '<div aria-hidden="true" class="art cover flash '+tint+'"><span>'+esc(chapter[8])+'</span></div>';
- }
+function picture(s,r,index){
  const image=Gallery.lookup(s,r);
- if(image)return '<div class="art cover '+image[1]+'"><img loading="lazy" decoding="async" width="608" height="352" src="assets/art/'+image[0]+'.webp" alt=""></div>';
+ if(image)return '<div class="art cover '+image[1]+'"><img loading="'+(index<4?'eager':'lazy')+'" decoding="async" width="608" height="352" src="assets/art/'+image[0]+'.webp" alt=""></div>';
     const [bg,ink,shape] = drawings[r?.cover || s.cover];
     const id = 'cover'+(++serial);
     return '<div class="art cover" style="background:'+bg+'"><svg viewBox="0 0 370 156" aria-hidden="true" style="color:'+ink+'">'+
@@ -225,7 +220,7 @@ function card({s,r},index){
  const start=single?(isWorksheet?(quiz?'ทำแบบทดสอบ':'ทำใบงาน'):'เปิดบทเรียน'):s.resources.length+' กิจกรรม';
  const note=single&&single.badge&&(r||isWorksheet)?'<span class="done">'+icon('check-circle-2')+esc(single.badge)+'</span>':'';
  const status=progress(r?[r]:s.resources);
- return '<article class="card '+(Gallery.lookup(s,r)?.[1]||"b")+'">'+picture(s,r)+(isList?'':gradeLabel(s))+
+ return '<article class="card '+(Gallery.lookup(s,r)?.[1]||"b")+'">'+picture(s,r,index)+(isList?'':gradeLabel(s))+
  iconButton('bookmark',active?'นำออกจากรายการที่บันทึก':'บันทึกชุดนี้','data-save="'+s.id+'" aria-pressed="'+active+'"','save')+
  '<div class="info"><div class="meta">'+(isList?gradeLabel(s):'')+meta.join('<i></i>')+'</div><h3>'+link+'</h3>'+
  '<p class="desc">'+body+'</p>'+note+status+
@@ -357,7 +352,7 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
  hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--mx');hero.style.removeProperty('--my')})
 }
 const small=matchMedia('(max-width:740px)');
-function placeholder(){q.placeholder=small.matches?'ค้นหาสื่อและใบงาน':'ค้นหาบทเรียน เช่น ฟังก์ชัน พีทาโกรัส'}
+function placeholder(){q.placeholder=small.matches?'ค้นหาสื่อและใบงาน':'ค้นหาบทเรียน เช่น เศษส่วน ฟังก์ชัน'}
 small.addEventListener('change',placeholder);placeholder();KruIcons.render();
 
   const originals=new Map();

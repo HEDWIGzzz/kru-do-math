@@ -83,11 +83,11 @@ const images={
   ],
   "solids": [
     "solids",
-    "v"
+    "g"
   ],
   "dice": [
     "dice",
-    "g"
+    "v"
   ],
   "rightAngle": [
     "trig",
@@ -203,13 +203,36 @@ const summaries={
  quiz:'ฝึกเองพร้อมคำใบ้ หรือเปิดสอบจับเวลาผ่านพื้นที่ครู'
 };
 
+// Chapter covers follow the book sequence. Hand-edited links and custom covers
+// still fall back to the teacher's selected cover.
+const chapterArt = {
+  p1:'count add sub tens mixed stats weigh rank shapes hundred ruler add sub coins',
+  p2:'hundred mixed ruler weigh times divide clock volume shapes mixed stats2',
+  p3:'hundredK mixed clock shapes stats quarters times divide ruler weigh volume coins mixed',
+  p4:'hundredK mixed divide mixed clock quarters decimal angle rect stats2',
+  p5:'eighths decimal stats ratio percent parallel rect tiles',
+  p6:'gcd eighths decimal percent sequence angle shapes circle tiles pie',
+  'm1-t1':'coordinates proof exp quarters tiles',
+  'm1-t2':'balance ratio linear stats'
+};
+const chapters = new Map();
+for (const [book,names] of Object.entries(chapterArt)){
+  names.split(' ').forEach((name,i)=>{
+    const id=book+'-'+String(i+1).padStart(2,'0');
+    chapters.set(id,[name,'bgvo'[i%4]]);
+  });
+}
 function lookup(s,r){
+  const first=s.resources?.[0];
+  if(chapters.has(s.id) && first?.url?.startsWith(s.id+'-') && s.cover===first.cover &&
+    (!r || (r.url===first.url && r.cover===s.cover))) return chapters.get(s.id);
   const key=r?.cover||s.cover;
   if(key==='graph' && r) return ['curve','b'];
   return Object.hasOwn(images,key)?images[key]:null;
 }
 function rank(s){
   if(s.pinned) return -1;
+  if(chapters.has(s.id)) return promoted.length;
   const n=promoted.indexOf(lookup(s)?.[0]);
   return n<0?promoted.length:n;
 }

@@ -28,7 +28,7 @@
   let draftCatalog;
   function manager() {
     const sets=draftCatalog || LibraryUI.catalog;
-    const teacherLink='<a class="btn" href="media-graph-practice.html">ตั้งค่าใบงานชุดที่ 2</a>'+
+    const teacherLink='<a class="btn" href="media-graph-practice.html">'+icon('file-text')+'ตั้งค่าใบงานชุดที่ 2</a>'+
       '<a class="btn primary" href="worksheet.html?mode=teacher">'+icon('graduation-cap')+'แจกใบงานและดูคะแนน</a>';
     if (!sets) {
       modal('KRU DO MATH','พื้นที่ครู','<p class="notice">กรุณาโหลดคลังให้สำเร็จก่อนจัดการชุดการเรียนรู้</p>'+teacherLink);
@@ -42,11 +42,27 @@
     const row=(s,draft)=>'<div class="res"><div><small>'+Catalog.path(s)+'</small><b>'+esc(s.name)+'</b></div>'+
       '<button class="btn" data-'+(draft?'draft':'edit')+'="'+s.id+'">'+icon(draft?'folder-open':'pencil')+(draft?'เปิดร่าง':'แก้ไข')+'</button></div>';
     modal('KRU DO MATH','พื้นที่ครู',
-      '<div class="tools">'+teacherLink+button('catalog-qr','QR สื่อและใบงาน','qr-code')+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
-      (!Cloud.endpoint?'<p class="notice">หากต้องการจัดการคลังและดูคะแนนผ่าน Google Sheets ให้ตั้งค่า Code.gs และ assets/config.js ตาม <a href="https://github.com/HEDWIGzzz/kru-do-math#google-sheets" target="_blank" rel="noreferrer">คู่มือเชื่อมชีต</a></p>':'')+
+      '<div class="tools teacher-actions">'+teacherLink+button('catalog-qr','QR สื่อและใบงาน','qr-code')+button('new-set','เพิ่มชุดการเรียนรู้','plus')+'</div>'+
+      (!Cloud.endpoint?'<details class="sheet-guide"><summary>เชื่อมต่อ Google Sheets</summary><p class="notice">หากต้องการจัดการคลังและดูคะแนนผ่าน Google Sheets ให้ตั้งค่า Code.gs และ assets/config.js ตาม <a href="https://github.com/HEDWIGzzz/kru-do-math#google-sheets" target="_blank" rel="noreferrer">คู่มือเชื่อมชีต</a></p></details>':'')+
       '<p class="notice">ร่างเก็บในเบราว์เซอร์นี้ ผู้ใช้เครื่องเดียวกันอาจเห็นได้ อย่าใส่ข้อมูลนักเรียนหรือเฉลยที่ต้องสงวนสิทธิ์ การเผยแพร่ต้องใช้บัญชีที่แก้ไขคลังบน GitHub ได้</p>'+
       (local.length?'<h3>ฉบับร่างในเครื่อง</h3>'+local.map(d=>row(d.item,true)).join(''):'')+
-      '<h3 class="subhead">ชุดที่เผยแพร่แล้ว</h3>'+sets.map(s=>row(s,false)).join(''));
+      '<h3 class="subhead">ชุดที่เผยแพร่แล้ว <span id="topic-count" role="status">'+sets.length+' ชุด</span></h3>'+
+      '<label class="topic-search">'+icon('search')+'<input id="topic-find" type="search" aria-label="ค้นหาชุดที่เผยแพร่แล้ว" placeholder="ค้นหาชื่อบทหรือระดับชั้น"></label>'+
+      '<div id="topic-results">'+sets.map(s=>row(s,false)).join('')+'</div>'+
+      '<p class="notice" id="topic-empty" hidden>ไม่พบชุดที่ตรงกับคำค้น ลองค้นด้วยชื่อบทหรือชั้นเรียน เช่น ม.1</p>');
+    const rows=Array.from($('topic-results').children);
+    const normalize=value=>value.replace(/\s+/g,'').toLowerCase();
+    const searchIndex=sets.map(s=>normalize([Catalog.path(s),s.name,s.tags].join(' ')));
+    $('topic-find').oninput=event=>{
+      const query=normalize(event.target.value);
+      let matches=0;
+      rows.forEach((row,i)=>{
+        row.hidden=!searchIndex[i].includes(query);
+        if(!row.hidden) matches++;
+      });
+      $('topic-count').textContent=matches+' ชุด';
+      $('topic-empty').hidden=matches!==0;
+    };
     $('catalog-qr').onclick=LibraryUI.shareCatalog;
     $('new-set').onclick=()=>edit({base:null,item:{
       id:'set-'+crypto.randomUUID(),name:'',grade:4,term:2,course:1,cover:'graph',tags:'',resources:[]
