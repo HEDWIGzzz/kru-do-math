@@ -217,7 +217,8 @@ function card({s,r},index){
 
  const link=single?destination(single,title,'open'):'<button class="open" data-choice="'+index+'">'+title+'</button>';
  const isWorksheet=single&&Catalog.kind(single)===2,quiz=single&&single.type==='แบบทดสอบ';
- const start=single?(isWorksheet?(quiz?'ทำแบบทดสอบ':'ทำใบงาน'):'เปิดบทเรียน'):s.resources.length+' กิจกรรม';
+ const lessonLabel=single&&window.KruM2?.link(single.url)?'เปิดสื่อครู':'เปิดบทเรียน';
+ const start=single?(isWorksheet?(quiz?'ทำแบบทดสอบ':'ทำใบงาน'):lessonLabel):s.resources.length+' กิจกรรม';
  const note=single&&single.badge&&(r||isWorksheet)?'<span class="done">'+icon('check-circle-2')+esc(single.badge)+'</span>':'';
  const status=progress(r?[r]:s.resources);
  return '<article class="card '+(Gallery.lookup(s,r)?.[1]||"b")+'">'+picture(s,r,index)+(isList?'':gradeLabel(s))+

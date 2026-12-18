@@ -2,6 +2,8 @@
 (()=>{
  const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
  const paths={
+  notes:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h5M9 8h1',
+  qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM15 14v3h3v4M14 21h1M20 14h1v3M21 21h.1M6.5 6.5h.1M17.5 6.5h.1M6.5 17.5h.1',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   down:'m6 9 6 6 6-6',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',
   user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
@@ -38,7 +40,10 @@
  all('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
  const pressed=(e,v)=>e.setAttribute('aria-pressed',String(!!v));
  const params=new URLSearchParams(location.search);
- let idx=0,bonus=false,teacher=params.get('mode')==='teacher',mode=0,selection=null,help=false,miss=false,solved=false,show=false,moved=null;
+ const initialMode=KruTeaching.entry(params);
+ let teacher=initialMode!=='student',projecting=initialMode==='quiz';
+ const lecturing=()=>teacher&&!projecting;
+ let idx=0,bonus=false,mode=0,selection=null,help=false,miss=false,solved=false,show=false,moved=null;
  let answers=[],ticker=0,seconds=30,notice=0,pen=false,dragId=null,color='#ea3465',strokes=[],inkPointer=null;
  const lesson=()=>BOOK[idx],task=()=>lesson().tasks[+bonus],marks=()=>KruProgress.marks(lesson().code);
  const total=()=>BOOK.reduce((n,s)=>n+KruProgress.marks(s.code).filter(Boolean).length,0);
@@ -191,7 +196,9 @@
    btn.onclick=()=>{color=btn.dataset.color;all('[data-color]').forEach(b=>pressed(b,b===btn))};
  }
  const move=e=>{
-    if(dragId!==e.pointerId||idx!==9)return;
+    if(dragId!==e.pointerId)return;
+    if(lecturing())return board.drag(xy($('scene').firstElementChild,e));
+    if(idx!==9)return;
     const p=xy($('scene').firstElementChild,e);
     let x=Math.round(Math.max(121,Math.min(p.x,599)));
     if(Math.abs(x-360)<10)x=360;
@@ -199,7 +206,8 @@
     moved=[x,y];earn(0);draw(false,true);
  };
  $('scene').onpointerdown=e=>{
-   if(idx!==9||!e.isPrimary||e.button!==0||pen)return;
+   if(!e.isPrimary||e.button!==0||pen)return;
+   if(lecturing()?!board.canDrag():idx!==9)return;
    dragId=e.pointerId;$('scene').setPointerCapture(dragId);move(e);
  };
  $('scene').onpointermove=move;
@@ -210,12 +218,18 @@
    if(different)earn(0);
    draw(true,true);
  }
- $('controls').onclick=e=>{const b=e.target.closest('[data-view]');if(b)selectView(+b.dataset.view)};
+ $('controls').onclick=e=>{if(lecturing())return;const b=e.target.closest('[data-view]');if(b)selectView(+b.dataset.view)};
  $('choices').onclick=e=>{const b=e.target.closest('[data-choice]');if(b)choose(+b.dataset.choice)};
- $('reset').onclick=()=>{mode=idx===9&&bonus?1:0;moved=null;clearInk();draw(false,true);toast('คืนค่าภาพเริ่มต้นแล้ว')};
+ $('reset').onclick=()=>{if(lecturing())return board.reset();mode=idx===9&&bonus?1:0;moved=null;clearInk();draw(false,true);toast('คืนค่าภาพเริ่มต้นแล้ว')};
  $('hint').onclick=()=>{help=!help;miss=false;paint();if(help)inView($('feedback'))};
  $('verify').onclick=check;
  $('switchTask').onclick=()=>begin(idx,solved&&!teacher?bonus:!bonus);
+ const board=KruTeaching.create({
+   icon,toast,refresh:()=>{stopTimer(true);penMode(false);clearInk();dragId=null},
+   openMenu:()=>openMenu(lesson().term),
+   practice:()=>switchTo('student')
+ });
+ let resume=null;
  function begin(i,next=false,initial=false){
     if(!Number.isInteger(i)||i<0||i>=BOOK.length)i=0;
     idx=i;bonus=next;mode=0;moved=null;dragId=null;selection=null;miss=solved=show=help=false;
@@ -226,7 +240,8 @@
     const s=lesson(),q=task();
     answers=Math.random()<.5?[q.bad,q.worse]:[q.worse,q.bad];
     answers.splice(Math.floor(Math.random()*3),0,q.answer);
-    $('title').textContent=q.title;
+    $('title').textContent=lecturing()?s.topic:q.title;
+    document.body.classList.toggle('classroom',lecturing());
     $('term').textContent='เทอม '+s.term;
     $('unit').textContent='บทที่ '+s.unit;
     $('subject').textContent=s.topic;
@@ -235,27 +250,54 @@
     const back=location.hash.startsWith('#library?')?location.hash:'#library?grade=2&term='+s.term;
     $('deep').href=s.url+'?lesson=full'+back;
     $('team').href='missions.html?mode=teams&activity='+s.id;
-    document.title=q.title+' · คณิตศาสตร์ ม.2 | KRU DO MATH';
+    document.title=(lecturing()?s.topic:q.title)+' · คณิตศาสตร์ ม.2 | KRU DO MATH';
     document.body.classList.toggle('teaching',teacher);
     document.querySelector('.teacherTools').hidden=!teacher;
     $('earned').hidden=teacher;
     $('total').hidden=teacher;
-    pressed($('class'),teacher);pressed($('solo'),!teacher);
+    pressed($('class'),lecturing());pressed($('solo'),!teacher);
+    $('manual').hidden=$('give').hidden=!teacher;
+    $('quizBoard').hidden=!teacher;
+    $('quizBoard').innerHTML=projecting?icon('left')+'<span>กลับหน้าสอน</span>':icon('flag')+'<span>ฉายโจทย์</span>';
+    $('quizBoard').title=projecting?'กลับหน้าสอน':'ฉายโจทย์แบบเลือกตอบ';
+    $('quizBoard').setAttribute('aria-label',$('quizBoard').title);
+    document.querySelector('.foot').hidden=lecturing();
+    document.querySelector('.task').hidden=lecturing();
+    $('teachText').hidden=$('lessonControls').hidden=!lecturing();
     if(!teacher)KruProgress.opened(s.url);
-    displayStars();draw();paint();
+    displayStars();
+    if(lecturing()){
+      const slide=initial?Number(params.get('slide')||(next?5:1))-1:resume?.idx===idx?resume.slide:0;
+      resume=null;
+      board.start(idx,slide);
+    }else{
+      board.leave();draw();paint();
+    }
     try{
       const url=new URL(location.href);
       // The fragment carries only the library filters, even after switching tasks.
       if(url.hash.startsWith('#m2-'))url.hash='';
       url.searchParams.set('chapter',i+1);
-      if(bonus)url.searchParams.set('task','2');else url.searchParams.delete('task');
-      if(teacher)url.searchParams.set('mode','teacher');else url.searchParams.delete('mode');
+      if(!lecturing())url.searchParams.delete('slide');
+      if(!lecturing()&&bonus)url.searchParams.set('task','2');else url.searchParams.delete('task');
+      if(lecturing())url.searchParams.delete('mode');
+      else url.searchParams.set('mode',teacher?'quiz':'student');
       history.replaceState(null,'',url);
     }catch{}
     if(!initial){scrollTo(0,0);$('title').focus({preventScroll:true})}
  }
- $('class').onclick=()=>{if(!teacher){teacher=true;begin(idx,bonus)}};
- $('solo').onclick=()=>{if(teacher){teacher=false;begin(idx,bonus)}};
+ function switchTo(target){
+    const teaching=lecturing();
+    if(teaching)resume={idx,slide:board.current()};
+    const second=teaching?target==='quiz'&&board.current()===4:bonus;
+    teacher=target!=='student';projecting=target==='quiz';
+    begin(idx,second);
+ }
+ $('class').onclick=()=>{if(!lecturing())switchTo('teacher')};
+ $('solo').onclick=()=>{if(teacher)switchTo('student')};
+ $('quizBoard').onclick=()=>switchTo(projecting?'teacher':'quiz');
+ $('manual').onclick=()=>board.guide(idx);
+ $('give').onclick=()=>board.give(idx);
  $('next').onclick=()=>begin(idx+1);
  $('previous').onclick=()=>begin(idx-1);
  $('track').onclick=e=>{const btn=e.target.closest('[data-jump]');if(btn)begin(+btn.dataset.jump)};
@@ -301,12 +343,20 @@
    if(dialogOpen()||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
    if(e.key==='Escape'){penMode(false);document.body.classList.remove('focus');fullLabel()}
    if(e.target.closest('input,textarea,select'))return;
+   if(lecturing()){
+     if(e.key==='ArrowRight'||e.key==='PageDown'||e.code==='Space'&&!e.target.closest('button,a')){
+       e.preventDefault();board.forward();
+     }else if(e.key==='ArrowLeft'||e.key==='PageUp'){
+       e.preventDefault();board.back();
+     }
+     return;
+   }
    if(['1','2','3'].includes(e.key))choose(+e.key-1);
    if(e.key==='Enter'&&!e.target.closest('button,a'))check();
  });
  addEventListener('pageshow',displayStars);
  addEventListener('storage',e=>{if(KruProgress.changed(e.key))displayStars()});
  const hash=location.hash.match(/^#m2-(\d+)(-challenge)?(-teach)?$/);
- if(hash)teacher=!!hash[3];
+ if(hash){teacher=!!hash[3];projecting=false}
  begin(hash?Number(hash[1])-1:Number(params.get('chapter')||1)-1,hash?!!hash[2]:params.get('task')==='2',true);
 })();
