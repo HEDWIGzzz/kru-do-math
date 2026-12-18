@@ -316,6 +316,10 @@ function handlePost_(event) {
   const request = JSON.parse(raw);
   const lock = LockService.getScriptLock();
   require_(lock.tryLock(15000),'BUSY');
+  if (request.action==='driveAudit') {
+    try { teacher_(request.pin); } finally { lock.releaseLock(); }
+    return driveAudit_();
+  }
   try {
     if (request.action==='submit') return submit_(request);
     teacher_(request.pin);
@@ -345,3 +349,61 @@ function doGet(e) {
 function doPost(e) {
   return respond_(()=>handlePost_(e));
 }
+
+// The browser and Apps Script inspect the central directory only. No extraction or HTML execution.
+function readKruZip_(b,decode) {
+  const fail=()=>{throw Error('ZIP')};
+  const u16=i=>(b[i]&255)|((b[i+1]&255)<<8), u32=i=>(u16(i)+65536*u16(i+2));
+  if(b.length<22||b.length>8388608)fail();
+  let end=b.length-22;
+  for(;end>=Math.max(0,b.length-65557);end--)if(u32(end)===0x06054b50&&end+22+u16(end+20)===b.length)break;
+  if(end<0||u32(end)!==0x06054b50||u32(end+4)||end+22+u16(end+20)!==b.length)fail();
+  let p=u32(end+16),total=0;
+  const count=u16(end+10),seen=new Set(),entries=[];
+  if(count>256||count!==u16(end+8)||p+u32(end+12)!==end)fail();
+  for(let j=0;j<count;j++){
+    if(p+46>end||u32(p)!==0x02014b50||u16(p+34)!==0)fail();
+    const flags=u16(p+8),method=u16(p+10),crc=u32(p+16),packed=u32(p+20),size=u32(p+24),
+       pathLength=u16(p+28),start=u32(p+42),next=p+46+pathLength+u16(p+30)+u16(p+32);
+    if(!pathLength||pathLength>1900||next>end||flags&1||![0,8].includes(method)||size>4194304||(total+=size)>33554432)fail();
+    if(start+30>u32(end+16)||u32(start)!==0x04034b50||u16(start+6)!==flags||u16(start+8)!==method||u16(start+26)!==pathLength||start+30+pathLength+u16(start+28)+packed>u32(end+16))fail();
+    for(let i=0;i<pathLength;i++)if(b[p+46+i]!==b[start+30+i])fail();
+    const name=decode(b.slice(p+46,p+46+pathLength)).normalize('NFC');
+    if(name.length>650||/^(\/|[a-z]:)|[\\\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069\ufffd]/i.test(name)||name.split('/').includes('..')||seen.has(name))fail();
+    seen.add(name);
+    if(!name.endsWith('/'))entries.push({name,size,crc});
+    p=next;
+  }
+  if(p!==end)fail();
+  return entries;
+}
+
+
+// Read-only teacher action. Folder scope comes exclusively from Script Properties.
+// Never return a file body, sheet row, member HTML, credential or access token.
+function driveAudit_() {
+  const folder=PropertiesService.getScriptProperties().getProperty('KRU_DRIVE_FOLDER_ID');
+  require_(/^[A-Za-z0-9_-]{12,120}$/.test(folder||''),'DRIVE_SETUP');
+  const iter=DriveApp.getFolderById(folder).getFiles();
+  const files=[];
+  let bytes=0,inspected=0;
+  while(iter.hasNext()) {
+    require_(++inspected<=500,'LIMIT');
+    const file=iter.next(),title=file.getName();
+    if(!/^kru_do_math_[a-z0-9_-]{1,120}\.zip$/i.test(title)||!['application/zip','application/x-zip-compressed','application/octet-stream'].includes(file.getMimeType()))continue;
+    const size=file.getSize();
+    require_(files.length<40&&(bytes+=size)<=25165824,'LIMIT');
+    const record={id:file.getId(),title,size,modified:file.getLastUpdated().toISOString(),entries:[]};
+    if(size>8388608){record.issue='LIMIT';files.push(record);continue}
+    try{
+      const buf=file.getBlob().getBytes();
+      if(buf.length!==size)throw Error('changed');
+      record.sha256=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,buf)
+          .map(n=>('0'+(n&255).toString(16)).slice(-2)).join('');
+      record.entries=readKruZip_(buf,part=>Utilities.newBlob(part).getDataAsString('UTF-8'));
+    }catch(ignore){record.issue='ZIP'}
+    files.push(record);
+  }
+  return {drive:{folder,files}};
+}
+
