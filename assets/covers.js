@@ -1,3 +1,58 @@
+// Sample the same trefoil curve as the glass cover. Render only on demand.
+function createKnot(){
+  const {PI,cos,sin,hypot}=Math;
+  const rows=128,cols=18,vertices=[],faces=[];
+  const rx=19*PI/180,ry=-16*PI/180,rz=39*PI/180;
+  function point(x,y,z){
+    const u=y*cos(rx)-z*sin(rx),v=y*sin(rx)+z*cos(rx);
+    const w=x*cos(ry)+v*sin(ry);
+    return [w*cos(rz)-u*sin(rz),w*sin(rz)+u*cos(rz),v*cos(ry)-x*sin(ry)];
+  }
+  for(let i=0;i<rows;i++){
+    const t=2*PI*i/rows;
+    const cx=.79*(sin(t)+2*sin(2*t)),cy=.79*(cos(t)-2*cos(2*t)),cz=-.91*sin(3*t);
+    const x=.79*(cos(t)+4*cos(2*t)),y=.79*(-sin(t)+4*sin(2*t)),z=-2.73*cos(3*t);
+    const length=hypot(x,y,z),flat=hypot(x,y);
+    // Cross the tangent with the vertical, then with its perpendicular.
+    for(let j=0;j<cols;j++){
+      const angle=2*PI*j/cols,a=.469*cos(angle)/flat,b=.469*sin(angle)/length;
+      const dx=y*a+x*z*b/flat,dy=-x*a+y*z*b/flat,dz=-flat*b;
+      vertices.push(point(cx+dx,cy+dy,cz+dz));
+      const here=i*cols,next=((i+1)%rows)*cols,k=(j+1)%cols;
+      faces.push([here+j,next+j,next+k,here+k]);
+    }
+  }
+  return function draw(canvas,angle){
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    const c=cos(angle),s=sin(angle);
+    const points=vertices.map(([x,y,z])=>[x*c+z*s,y,z*c-x*s]);
+    const depth=faces.map(face=>[face,face.reduce((d,j)=>d+points[j][2],0)]);
+    depth.sort((a,b)=>a[1]-b[1]);
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const scale=canvas.width/11.65;
+    ctx.setTransform(scale,0,0,-scale,canvas.width/2,canvas.height*.52);
+    ctx.lineWidth=.009;
+    ctx.lineJoin='round';
+    for(const [face,d] of depth){
+      const [p,q,r,u]=face.map(j=>points[j]);
+      const nx=(q[1]-p[1])*(u[2]-p[2])-(q[2]-p[2])*(u[1]-p[1]);
+      const ny=(q[2]-p[2])*(u[0]-p[0])-(q[0]-p[0])*(u[2]-p[2]);
+      const nz=(q[0]-p[0])*(u[1]-p[1])-(q[1]-p[1])*(u[0]-p[0]);
+      if(nz>=0)continue;
+      const light=Math.max(0,(nx*.42-ny*.68-nz*.59)/hypot(nx,ny,nz));
+      const tone=43+p[1]*6+d+22*light+17*Math.pow(light,12);
+      ctx.fillStyle='hsl('+(222-10*light)+' 87% '+Math.min(92,tone)+'%)';
+      ctx.strokeStyle='rgba(192,234,255,.7)';
+      ctx.beginPath();
+      ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.lineTo(u[0],u[1]);
+      ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  };
+}
+
+
 function torus(angle = 0){
 const c=document.getElementById('mesh'),ctx=c.getContext('2d'),{sin,cos,PI}=Math;
 if (!ctx) return;
@@ -184,33 +239,43 @@ tri:['#ffe4df','#bf4336','<path d="M70 121L125 55L169 121Z" fill="#ffab8380"/><p
 bell:['#e2eaff','#3d51cb','<path d="M63 123C156 123 138 25 185 25S214 123 308 123Z" fill="#829bff8c"/><path d="M185 25V123" stroke-dasharray="5 5"/><text x="179" y="145">μ</text>']
 };
 
-// Allow the ring to tilt without intercepting vertical page scrolling on touch screens.
+// Horizontal drags and keyboard arrows rotate the knot. Shift retains the torus view.
 (() => {
-  const mesh = document.getElementById('mesh');
-  let tilt = 0, lastX, pending;
-  function rotate(change) {
-    tilt = Math.min(.28, Math.max(-.95, tilt + change));
-    if (!pending) pending = requestAnimationFrame(() => { torus(tilt); pending = 0; });
+  const mesh=document.getElementById('mesh');
+  let tilt=0,angle=0,lastX,pending,drawKnot,ring=false;
+  function draw(){
+    if(ring)torus(tilt);
+    else {
+      if(!drawKnot)drawKnot=createKnot();
+      drawKnot(mesh,angle);
+    }
   }
-  mesh.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    mesh.classList.add("spinning");
-    torus(tilt);
+  function rotate(change){
+    if(ring)tilt=Math.min(.28,Math.max(-.95,tilt+change));
+    else angle=(angle+change)%(Math.PI*2);
+    if(!pending)pending=requestAnimationFrame(()=>{draw();pending=0});
+  }
+  mesh.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    ring=e.shiftKey;
+    mesh.classList.add('spinning');
+    draw();
     mesh.setPointerCapture(e.pointerId);
-    lastX = e.clientX;
+    lastX=e.clientX;
   };
-  mesh.onpointermove = e => {
-    if (!mesh.hasPointerCapture(e.pointerId) || !e.isPrimary) return;
-    rotate((e.clientX - lastX) / 145);
-    lastX = e.clientX;
+  mesh.onpointermove=e=>{
+    if(!mesh.hasPointerCapture(e.pointerId)||!e.isPrimary)return;
+    rotate((e.clientX-lastX)/Math.min(145,mesh.clientWidth/3));
+    lastX=e.clientX;
   };
   const restore=()=>mesh.classList.remove('spinning');
   mesh.onblur=mesh.onpointercancel=mesh.onlostpointercapture=restore;
-  mesh.onkeydown = e => {
-    if (e.key==='Escape') {mesh.classList.remove('spinning');mesh.blur();return}
-    if (!['ArrowLeft','ArrowRight','Home'].includes(e.key)) return;
+  mesh.onkeydown=e=>{
+    if(e.key==='Escape'){restore();mesh.blur();return}
+    if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
     e.preventDefault();
-    mesh.classList.add("spinning");
-    rotate(e.key === 'Home' ? -tilt : e.key === 'ArrowLeft' ? -.1 : .1);
+    ring=e.shiftKey;
+    mesh.classList.add('spinning');
+    rotate(e.key==='Home'?-(ring?tilt:angle):e.key==='ArrowLeft'?-.13:.13);
   };
 })();

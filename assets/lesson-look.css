@@ -1,0 +1,95 @@
+/* Shared frame for textbook chapters. Each lesson keeps its own diagrams,
+   feedback colours and font-size controls. */
+@media screen {
+  :root {
+    --lesson-page:#f8fafc;
+    --lesson-mist:#e6efff;
+    --lesson-edge:#dae4f1;
+    --lesson-paper:#fff;
+    --lesson-text:#10254e;
+    --lesson-link:#1a50c1;
+    --lesson-brand:#102650;
+    --lesson-on-brand:#fff;
+    --lesson-lift:0 3px 12px #19377504,0 14px 32px #17346d09;
+  }
+  html[data-theme=dark],html.dark,body.dark {
+    --lesson-page:#091328;
+    --lesson-mist:#132947;
+    --lesson-edge:#304667;
+    --lesson-paper:#121f36;
+    --lesson-text:#ecf4ff;
+    --lesson-link:#aacaff;
+    --lesson-brand:#dceaff;
+    --lesson-on-brand:#0b2143;
+    --lesson-lift:0 5px 20px #020b1c20;
+  }
+  html:is([data-media],:has(.kdm-route)) body {
+    background:radial-gradient(ellipse 86% 540px at 79% 0,var(--lesson-mist),transparent),var(--lesson-page);
+    -webkit-font-smoothing:antialiased;
+  }
+  html body .kdm-route {
+    color:var(--lesson-link);
+    border-bottom:1px solid var(--lesson-edge);
+    background:linear-gradient(105deg,var(--lesson-paper),var(--lesson-mist));
+  }
+  .kdm-route a.back-library{color:var(--lesson-text)}
+  .kdm-route a.back-library:hover,html[data-media] a.back-library:hover{
+    background:var(--lesson-mist);
+    color:var(--lesson-link);
+    text-decoration:none;
+  }
+  html .kdm-route a:last-child{
+    color:var(--lesson-on-brand);
+    background:var(--lesson-brand);
+    border-radius:12px;
+  }
+  html .kdm-route a:last-child:hover{color:white;background:#245ce4;text-decoration:none}
+  html[data-media] a.back-library{
+    border-radius:11px;
+    border:1px solid var(--lesson-edge);
+    background:var(--lesson-paper);
+    color:var(--lesson-link);
+  }
+  html body:has(.kdm-route) :is(header.topbar,header.toolbar,header.top-bar),
+  html[data-media] body :is(header.topbar,header.toolbar,header.top-bar,header#appHeader){
+    border-bottom-color:var(--lesson-edge);
+    background:var(--lesson-paper);
+    color:var(--lesson-text);
+    box-shadow:0 6px 20px #10336806;
+  }
+  html body:has(.kdm-route) :is(.step-btn,.step-tab,.step-pill).active,
+  html[data-media] :is(.step-tab,.step-pill).active {
+    color:#fff;
+    background:linear-gradient(118deg,#2869ef,#1c4fd2);
+    border-color:transparent;
+    box-shadow:0 5px 14px #184bd023;
+  }
+  body:has(.kdm-route) .step-btn.active :is(.step-label,.step-label-sub,.step-num){color:inherit}
+  html body:has(.kdm-route) .hud-bar {
+    border:1px solid var(--lesson-edge);
+    background:var(--lesson-paper);
+    box-shadow:var(--lesson-lift);
+  }
+  html body:has(.kdm-route) .card,
+  html[data-media] main .card,html[data-media] main .organizer-card {
+    border-color:var(--lesson-edge);
+    box-shadow:var(--lesson-lift);
+    border-radius:clamp(16px,2vw,23px);
+  }
+  html[data-media] main .hero-banner{
+    background:radial-gradient(ellipse 54% 140% at 100% 45%,#2169e6,transparent),linear-gradient(114deg,#0c2047,#163e98);
+    box-shadow:var(--lesson-lift);
+    border-radius:20px;
+  }
+  html[data-media] #viewLobby{border-color:var(--lesson-edge);box-shadow:var(--lesson-lift)}
+  html[data-media] #viewLobby button[class*="bg-indigo-600"]{background:#245ce4}
+  html[data-media] header .mission-more{background:var(--lesson-mist);border-color:var(--lesson-edge);color:var(--lesson-link)}
+  html body:has(.kdm-route) :focus-visible,
+  html[data-media] :focus-visible{outline:3px solid #e7a123;outline-offset:2px}
+  @media(min-width:720px){
+    .kdm-route a.back-library::before{content:"";width:34px;height:32px;background:url(art/knot.svg) center / contain no-repeat;margin-right:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    :is(.step-tab,.step-pill,.step-btn,.card,.back-library){transition:none!important}
+  }
+}

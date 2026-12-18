@@ -26,24 +26,26 @@ nav{background:var(--bg);border:1px solid var(--line);border-radius:17px;padding
 nav a{min-height:42px}
 #full{padding-inline:12px}
 main.frame{padding:24px 0 56px}
-.banner{padding:30px clamp(22px,4vw,54px);display:flex;align-items:center;justify-content:space-between;isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(circle at 74% 110%,#1789ef,transparent 45%),linear-gradient(125deg,#143dbe,#3056e6 60%,#5134bd);color:white;border-radius:28px;box-shadow:0 10px 32px -14px #1647a55c}
-.banner::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 12%,black 86%);z-index:-1}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.9px;color:#d8edff}
+.banner{padding:30px clamp(22px,4vw,54px);display:flex;align-items:center;justify-content:space-between;isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 100% at 82% 50%,var(--halo),transparent),linear-gradient(115deg,var(--paper),var(--wash));border:1px solid var(--line);border-radius:26px;box-shadow:var(--lift)}
+.banner::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 12%,black 86%);z-index:-1}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--blue)}
 .banner h1{margin:4px 0 7px}
-.banner p{font-weight:500;color:#f1f7ff}
-.cup{width:min(30%,270px);margin-right:4%;filter:drop-shadow(0 10px 12px #13197440)}
+.banner p{font-weight:500;color:var(--sub)}
+.cup{width:min(29%,216px);height:auto;margin-right:9%;filter:drop-shadow(4px 14px 16px #1646922b)}
 .score{gap:8px;font-size:19px}
 .score b{font-size:31px}
 .star{width:23px;height:23px;stroke:var(--line);fill:var(--bg);stroke-width:1.55;stroke-linejoin:round}
 .star.on{fill:var(--gold);stroke:#e89e1a}
-.score .star{width:32px;height:32px;stroke:#fff3a1}
+.score .star{width:32px;height:32px;stroke:#db8a14}
 .stars{gap:4px}
-progress{width:min(42vw,440px);height:10px;border:0;display:block;border-radius:8px;overflow:hidden;background:#ffffff40;margin:8px 0 14px;accent-color:var(--gold)}
-progress::-webkit-progress-bar{background:#ffffff1a}
-progress::-webkit-progress-value{background:var(--gold);border-radius:8px}
+progress{width:min(42vw,440px);height:10px;border:0;display:block;border-radius:8px;overflow:hidden;background:var(--line);margin:8px 0 14px;accent-color:var(--gold)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:linear-gradient(95deg,#e09519,#ffc74a);border-radius:8px}
 progress::-moz-progress-bar{background:var(--gold)}
-.grades{margin:22px 0;flex-wrap:wrap}
-.grades button{min-width:75px}
+.grades{margin:22px 0;display:grid;grid-template-columns:1.5fr repeat(6,minmax(0,1fr));gap:5px;padding:7px;border-radius:19px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--lift)}
+.grades button{min-width:0;border:0;border-radius:11px;padding:8px 2px}
+.grades button[aria-pressed=false]{color:var(--sub)}
+.grades button[aria-pressed=false]:hover{background:var(--light);color:var(--blue)}
 .resume,.panel,article,dialog,.team{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--lift);color:var(--ink)}
 .resume{padding:18px 24px;margin-bottom:24px;justify-content:space-between;border-left:5px solid #2967ef}
 .resume strong{display:block;font-size:20px}
@@ -172,10 +174,47 @@ dialog::backdrop{background:#08132ea0}
   .banner>div{width:100%}
   .banner h1{max-width:76%;font-size:clamp(21px,6.3vw,26px)}
   .banner:not(.intro) p{max-width:none}
-  .grades{display:grid;grid-template-columns:1.35fr repeat(5,1fr) 1.45fr;gap:4px}
+  .grades{gap:4px}
   .grades button{padding:7px 0;font-size:13px;min-height:44px}
   .grades button:last-child{font-size:12px}
 }
 @media(max-width:345px){
-  .grades{grid-template-columns:repeat(4,1fr)}
+  .grades{padding:3px;gap:1px}
 }
+
+/* One set of colours for solo practice and classroom play. */
+body.kdm{background:linear-gradient(156deg,var(--wash),transparent 540px),var(--bg)}
+.frame{max-width:1176px}
+.back-library::after{content:"";width:36px;height:34px;background:url(../art/knot.svg) center/contain no-repeat;margin-left:9px}
+nav [aria-current],.setup button.primary,.resume .primary{background:var(--navy);color:var(--navy-text);box-shadow:none}
+.setup button.primary:hover,.resume .primary:hover{color:white}
+.banner::after{content:"";position:absolute;right:5%;top:17%;width:36%;height:63%;border:1px solid color-mix(in srgb,var(--blue) 32%,transparent);border-radius:50%;transform:rotate(-15deg);z-index:-1}
+.banner::before{opacity:.76}
+.banner h1,h1,h2,h3{letter-spacing:-.026em}
+.eyebrow,.kicker{font-weight:650}
+.resume{border-left:1px solid var(--line);background:linear-gradient(110deg,var(--paper),var(--wash))}
+.resume small{display:inline-flex;align-items:center;gap:8px;margin-bottom:3px}
+.resume small::before{content:"";width:22px;height:2px;background:var(--blue)}
+article{border-radius:20px}
+article:hover{transform:translateY(-2px);box-shadow:0 10px 32px #17346d12}
+.grade,.formula{border-radius:10px}
+.answers button:enabled:hover{border-color:var(--blue);background:var(--light)}
+.setup .fields select{background:var(--bg)}
+@media(max-width:700px){
+ .back-library::after{margin-left:3px;width:29px;height:28px}
+ .banner::after{right:-2%;width:39%;height:39%;top:24%}
+ .banner .cup{width:min(27%,132px);top:45%;right:4%;transform:translateY(-50%)}
+ .banner.intro p{max-width:65%}
+ .banner:not(.intro) p{max-width:76%}
+ .banner .score{font-size:15px;gap:6px}
+ .banner .eyebrow{letter-spacing:0}
+ .grades button:nth-child(8){font-size:12px}
+ .grades button:last-child{font-size:13px}
+}
+@media(max-width:360px){
+ .banner .cup{right:2%;width:24%}
+ .banner .eyebrow{font-size:12px}
+ .grades button,.grades button:last-child{font-size:12px}
+ .back-library::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){article:hover{transform:none}}
