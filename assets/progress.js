@@ -12,6 +12,10 @@ window.KruProgress = (() => {
       if(url.pathname.startsWith(root.pathname) && /^m1-t[12]-0[1-5]-[a-z0-9-]+\.html$/.test(page)) return page.slice(0,8);
       if(url.pathname.startsWith(root.pathname) && /^p[1-6]-\d{2}-[a-z0-9-]+\.html$/.test(page)) return page.slice(0,5);
       if (url.pathname.startsWith(root.pathname) && /^media-[a-z-]+\.html$/.test(page)) return page.slice(0,-5);
+      if (url.pathname===root.pathname+'m2.html') {
+        const lesson=globalThis.KruM2?.file(url.searchParams.get('chapter') || 1);
+        if(lesson) return lesson.slice(0,-5);
+      }
       if (url.pathname===root.pathname+'worksheet.html') return worksheet;
       if (url.pathname===root.pathname+'3d-function.html') {
         const view=url.searchParams.get('view');

@@ -186,7 +186,7 @@ const Catalog = (() => {
     ['3d-function.html?view=mapping&activity=mapping', '3d-function.html?view=mapping'],
     ['3d-function.html?view=3d&activity=surface', '3d-function.html?view=3d']
   ]);
-  const destination=url=>previousLinks.get(url) || url;
+  const destination=url=>globalThis.KruM2?.link(url) || previousLinks.get(url) || url;
 
   function shareURL(base,s,r) {
     if (r) return new URL(destination(r.url),base).href;
