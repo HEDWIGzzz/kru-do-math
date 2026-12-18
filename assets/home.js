@@ -29,7 +29,7 @@ const LibraryUI = (() => {
     const {grade,tab,term,course,order}=state;
     const values={grade,tab:tab===3?0:tab,term,course,order};
     const filters=new URLSearchParams(Object.entries(values).filter(([,v])=>v)).toString();
-    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"],a[href^="m1-t"],a[href^="p"][href$=".html"]')) {
+    for (const link of root.querySelectorAll('a[href^="3d-function.html"],a[href^="worksheet.html"],a[href^="media-"],a[href^="m2.html"],a[href^="m1-t"],a[href^="p"][href$=".html"]')) {
       const path=link.getAttribute('href').split('#')[0];
       link.setAttribute('href',path+(filters?'#library?'+filters:''));
     }

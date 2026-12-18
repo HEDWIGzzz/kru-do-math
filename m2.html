@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ห้องทดลองคณิตศาสตร์ ม.2 · KRU DO MATH</title>
+<link rel="icon" href="assets/art/knot.svg">
+<meta name="description" content="ทดลองคณิตศาสตร์ ม.2 ครบ 11 บท ทั้งสองเทอม เลือกฝึกด้วยตัวเองหรือฉายหน้าห้อง พร้อมคำใบ้และเฉลย">
+<link rel="preload" as="font" href="assets/NotoSansThai-Variable.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/m2/ui.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/m2/routes.js"></script>
+<script defer src="assets/progress.js"></script>
+<script defer src="assets/m2/topics.js"></script>
+<script defer src="assets/m2/scenes.js"></script>
+<script defer src="assets/m2/app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="bar frame">
+  <div class="start">
+    <a class="brand back-library" id="library" href="index.html?grade=2" aria-label="กลับคลังสื่อ ม.2" title="กลับคลังสื่อ ม.2"><img src="assets/art/knot.svg" width="41" height="39" alt=""><span>KRU DO <b>MATH</b></span></a>
+    <span class="divider"></span>
+    <button id="chapters" aria-haspopup="dialog"><i data-i="grid"></i><span>บทเรียน ม.2</span><i data-i="down"></i></button>
+  </div>
+  <nav aria-label="วิธีเรียน"><button id="solo" aria-pressed="true"><i data-i="user"></i>ฝึกเอง</button><button id="class" aria-pressed="false"><i data-i="screen"></i>ฉายหน้าห้อง</button></nav>
+  <div class="utilities">
+    <button id="total" aria-haspopup="dialog" title="ดาวสะสม ม.2"><i data-i="star"></i><span id="balance">0 / 33</span></button>
+    <span class="divider"></span>
+    <button class="theme square" aria-label="สลับธีม"><i data-i="moon"></i><i data-i="sun"></i></button>
+    <button id="full" class="square" title="เต็มจอ" aria-label="เต็มจอ"><i data-i="full"></i></button>
+  </div>
+</div></header>
+<main class="frame">
+ <noscript>เปิด JavaScript เพื่อใช้ห้องทดลอง หรือ <a href="index.html?grade=2">กลับคลังสื่อ ม.2</a></noscript>
+ <div class="lesson">
+   <div>
+   <div class="crumb"><a class="back-library" href="index.html?grade=2"><i data-i="left"></i>คลังสื่อ</a><span id="grade">ม.2</span><span id="term"></span><i data-i="right"></i><span id="unit"></span><i data-i="right"></i><span id="subject"></span></div>
+   <h1 id="title" tabindex="-1"></h1>
+   </div>
+   <div class="headtools">
+     <div class="teacherTools" hidden>
+       <button class="tool" id="timer" title="เริ่มหรือหยุดจับเวลา 30 วินาที"><i data-i="timer"></i><span>00:30</span></button>
+       <button class="tool" id="pen" aria-pressed="false"><i data-i="pen"></i>เขียน</button>
+       <button class="square" id="undo" aria-label="ย้อนเส้นที่เขียน" title="ย้อนเส้นที่เขียน"><i data-i="undo"></i></button>
+       <button class="square" id="clear" aria-label="ลบเส้นทั้งหมด" title="ลบเส้นทั้งหมด"><i data-i="erase"></i></button>
+     </div>
+     <a id="deep" class="tool" target="_blank" rel="noopener"><i data-i="book"></i><span>บทเรียนเต็ม</span><i data-i="launch"></i></a>
+   </div>
+ </div>
+ <div class="studio">
+   <section class="demo" aria-label="พื้นที่ทดลอง">
+     <div class="board">
+       <div class="label"><span class="live"></span><span id="labName">พื้นที่ทดลอง</span></div>
+       <button id="reset" class="square" aria-label="เริ่มทดลองใหม่" title="เริ่มทดลองใหม่"><i data-i="reset"></i></button>
+       <div id="scene"></div><svg id="ink" viewBox="0 0 720 432" aria-label="พื้นที่เขียนบนภาพ" hidden></svg>
+       <div id="penbar" hidden><button data-color="#fff" aria-label="ปากกาขาว"></button><button data-color="#ffbc17" aria-label="ปากกาสีเหลือง"></button><button data-color="#ea3465" aria-label="ปากกาสีชมพู"></button><button data-color="#123774" aria-label="ปากกาสีน้ำเงิน"></button></div>
+     </div>
+     <div class="console">
+       <div id="controls" role="group" aria-label="เครื่องมือทดลอง"></div>
+       <div class="caption"><i data-i="hand"></i><span id="caption" aria-live="polite"></span></div>
+     </div>
+   </section>
+   <section class="task" aria-label="โจทย์ประจำบท">
+     <div class="taskhead">
+       <span class="eyebrow"><i data-i="flag"></i><span id="stage"></span></span>
+       <button id="earned" title="วิธีสะสมดาว" aria-haspopup="dialog"></button>
+     </div>
+     <div class="question">
+       <h2 id="question" tabindex="-1"></h2>
+       <div id="choices" role="group" aria-labelledby="question"></div>
+       <div id="feedback" role="status" hidden></div>
+     </div>
+     <div class="action">
+       <button id="verify" class="primary"></button>
+       <div class="after">
+         <button id="hint"><i data-i="bulb"></i><span>ขอคำใบ้</span></button>
+         <button id="switchTask"></button>
+       </div>
+     </div>
+   </section>
+ </div>
+ <div class="foot">
+   <button id="previous" class="travel"><i data-i="left"></i><span>บทก่อนหน้า</span></button>
+   <div id="track" aria-label="เลือกบทเรียน"></div>
+   <button id="next" class="travel"><span>บทถัดไป</span><i data-i="right"></i></button>
+ </div>
+</main>
+<dialog id="picker" aria-labelledby="menuName">
+ <div class="modalhead"><div><div class="overline">KRU DO MATH</div><h2 id="menuName">บทเรียนคณิตศาสตร์ ม.2</h2></div>
+ <button class="square" data-close aria-label="ปิด"><i data-i="close"></i></button></div>
+ <div class="tablist"><button data-term="1">เทอม 1 <small>6 บท</small></button><button data-term="2">เทอม 2 <small>5 บท</small></button></div>
+ <div id="libraryGrid"></div>
+ <div class="links"><a id="home" class="back-library" href="index.html?grade=2"><i data-i="left"></i>กลับคลังสื่อ</a><a id="team" target="_blank" rel="noopener"><i data-i="users"></i>แข่งเป็นทีม<i data-i="launch"></i></a></div>
+</dialog>
+<dialog id="awards" aria-labelledby="awardName">
+ <div class="modalhead"><h2 id="awardName">ดาวประจำบท</h2><button class="square" data-close aria-label="ปิด"><i data-i="close"></i></button></div>
+ <div id="checks"></div>
+ <p id="storage"></p><button id="allStars" class="primary">ดูดาวทุกบท</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

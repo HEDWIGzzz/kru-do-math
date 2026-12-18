@@ -45,7 +45,16 @@
     const next=remaining.find(a=>a.count)||remaining[0];
     const capacity=items.length*3;
     const cards=pending?remaining:items;
-    const href=a=>esc(a.href);
+    const href=a=>esc(window.KruM2?.link(a.url, a.next===2) || a.href);
+    function otherActivity(a){
+      const lesson=window.KruM2?.link(a.url);
+      if(lesson){
+        const challenge=window.KruM2.link(a.url,true);
+        return a.next===2 ? `<a href="${esc(lesson)}">กลับไปทดลอง</a>` : `<a href="${esc(challenge)}">โจทย์ท้าทาย</a>`;
+      }
+      if(!a.lab) return `<a href="${esc(a.url)}">เปิดกิจกรรมเดิม</a>`;
+      return a.next===2 ? `<a href="${esc(a.url)}">กลับไปทดลอง</a>` : `<a href="missions.html?activity=${a.id}">โจทย์ท้าทาย</a>`;
+    }
     app.innerHTML=`<section class="banner">
       <div><span class="eyebrow">KRU DO MATH　 /　 ${grade(filter)}</span>
         <h1>ภารกิจของฉัน</h1>
@@ -64,9 +73,9 @@
       <div class="cards">${cards.map(a=>`<article data-id="${a.id}">
         <div class="line"><span class="grade">${grade(a.g)}</span>${stars(a.marks)}</div>
         <h3>${esc(a.title)}</h3><small>${esc(a.topic)}</small>
-        <div class="steps">${[a.lab?'ทดลอง':'อุ่นเครื่อง','ตอบถูก','ท้าทาย'].map((t,i)=>`<span class="${a.marks[i]?'ok':''}">${a.marks[i]?'✓':'○'} ${t}</span>`).join('')}</div>
+        <div class="steps">${[a.lab||window.KruM2?.link(a.url)?'ทดลอง':'อุ่นเครื่อง','ตอบถูก','ท้าทาย'].map((t,i)=>`<span class="${a.marks[i]?'ok':''}">${a.marks[i]?'✓':'○'} ${t}</span>`).join('')}</div>
         <div class="links"><a href="${href(a)}">${a.count===3?'ทบทวน':a.next===2?'พิชิตดาวท้าทาย':a.count?'ทำต่อ':'เริ่มภารกิจ'} →</a>
-        ${a.lab?(a.next===2?`<a href="${esc(a.url)}">กลับไปทดลอง</a>`:`<a href="missions.html?activity=${a.id}">โจทย์ท้าทาย</a>`):`<a href="${esc(a.url)}">เปิดกิจกรรมเดิม</a>`}</div>
+        ${otherActivity(a)}</div>
       </article>`).join('')}</div>`;
     function refilter(){
       syncGrade(filter);
