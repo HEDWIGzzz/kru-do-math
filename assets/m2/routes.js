@@ -12,6 +12,11 @@ globalThis.KruM2 = (() => {
     return chapter ? 'm2.html?chapter=' + chapter + (challenge ? '&task=2' : '') : '';
   }
 
+  function practice(file,challenge=false) {
+    const route=link(file,challenge);
+    return route?route+'&mode=student':'';
+  }
+
   function file(chapter) {
     return files[Number(chapter) - 1] || '';
   }
@@ -23,5 +28,5 @@ globalThis.KruM2 = (() => {
       location.replace(target + location.hash);
     }
   }
-  return {link, file};
+  return {link, file, practice};
 })();

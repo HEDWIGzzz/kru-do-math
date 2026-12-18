@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ห้องทดลองคณิตศาสตร์ ม.2 · KRU DO MATH</title>
+<title>สื่อการสอนคณิตศาสตร์ ม.2 · KRU DO MATH</title>
 <link rel="icon" href="assets/art/knot.svg">
-<meta name="description" content="ทดลองคณิตศาสตร์ ม.2 ครบ 11 บท ทั้งสองเทอม เลือกฝึกด้วยตัวเองหรือฉายหน้าห้อง พร้อมคำใบ้และเฉลย">
+<meta name="description" content="สื่อครูคณิตศาสตร์ ม.2 พร้อมภาพสาธิต คำถาม ตัวอย่างเปิดทีละขั้น และแบบฝึกสำหรับนักเรียนทั้งสองเทอม">
 <link rel="preload" as="font" href="assets/NotoSansThai-Variable.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/m2/ui.css">
+<link rel="stylesheet" href="assets/m2/teach.css">
+<link rel="stylesheet" href="assets/qr.css">
+<script defer src="assets/vendor/qrcode.js"></script>
+<script defer src="assets/qr.js"></script>
 <script src="assets/theme.js"></script>
 <script defer src="assets/m2/routes.js"></script>
 <script defer src="assets/progress.js"></script>
 <script defer src="assets/m2/topics.js"></script>
 <script defer src="assets/m2/scenes.js"></script>
+<script defer src="assets/m2/lessons.js"></script>
+<script defer src="assets/m2/figures.js"></script>
+<script defer src="assets/m2/teach.js"></script>
 <script defer src="assets/m2/app.js"></script>
 </head>
 <body>
@@ -22,8 +29,10 @@
     <span class="divider"></span>
     <button id="chapters" aria-haspopup="dialog"><i data-i="grid"></i><span>บทเรียน ม.2</span><i data-i="down"></i></button>
   </div>
-  <nav aria-label="วิธีเรียน"><button id="solo" aria-pressed="true"><i data-i="user"></i>ฝึกเอง</button><button id="class" aria-pressed="false"><i data-i="screen"></i>ฉายหน้าห้อง</button></nav>
+  <nav aria-label="วิธีเรียน"><button id="class" aria-pressed="true"><i data-i="screen"></i>สื่อครู</button><button id="solo" aria-pressed="false"><i data-i="user"></i>นักเรียนฝึกเอง</button></nav>
   <div class="utilities">
+    <button id="manual" class="tool" aria-haspopup="dialog" title="แผนสอนและบันทึกครู" aria-label="คู่มือครู"><i data-i="notes"></i><span>คู่มือครู</span></button>
+    <button id="give" class="square" title="QR สำหรับนักเรียนฝึกเอง" aria-label="QR สำหรับนักเรียนฝึกเอง"><i data-i="qr"></i></button>
     <button id="total" aria-haspopup="dialog" title="ดาวสะสม ม.2"><i data-i="star"></i><span id="balance">0 / 33</span></button>
     <span class="divider"></span>
     <button class="theme square" aria-label="สลับธีม"><i data-i="moon"></i><i data-i="sun"></i></button>
@@ -44,6 +53,7 @@
        <button class="square" id="undo" aria-label="ย้อนเส้นที่เขียน" title="ย้อนเส้นที่เขียน"><i data-i="undo"></i></button>
        <button class="square" id="clear" aria-label="ลบเส้นทั้งหมด" title="ลบเส้นทั้งหมด"><i data-i="erase"></i></button>
      </div>
+     <button id="quizBoard" class="tool" title="ฉายโจทย์แบบเลือกตอบ"><i data-i="flag"></i><span>ฉายโจทย์</span></button>
      <a id="deep" class="tool" target="_blank" rel="noopener"><i data-i="book"></i><span>บทเรียนเต็ม</span><i data-i="launch"></i></a>
    </div>
  </div>
@@ -59,6 +69,11 @@
        <div id="controls" role="group" aria-label="เครื่องมือทดลอง"></div>
        <div class="caption"><i data-i="hand"></i><span id="caption" aria-live="polite"></span></div>
      </div>
+   </section>
+   <section id="teachText" aria-labelledby="talkTitle" hidden>
+     <header><div id="phaseLabel"></div><div id="pageNumber"></div></header>
+     <div id="talk" aria-live="polite" aria-atomic="false"></div>
+     <div id="talkFoot"></div>
    </section>
    <section class="task" aria-label="โจทย์ประจำบท">
      <div class="taskhead">
@@ -79,12 +94,25 @@
      </div>
    </section>
  </div>
+ <div id="lessonControls" hidden>
+   <button id="prevStep" aria-label="ย้อนกลับทีละขั้น" class="tool" title="ย้อนทีละขั้น (←)"><i data-i="left"></i><span>ย้อนกลับ</span></button>
+   <div id="steps" role="group" aria-label="ลำดับการสอน"></div>
+   <button id="nextStep" class="primary" title="เปิดทีละขั้น (→)"></button>
+ </div>
  <div class="foot">
    <button id="previous" class="travel"><i data-i="left"></i><span>บทก่อนหน้า</span></button>
    <div id="track" aria-label="เลือกบทเรียน"></div>
    <button id="next" class="travel"><span>บทถัดไป</span><i data-i="right"></i></button>
  </div>
 </main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="modalhead">
+   <div><div class="overline">KRU DO MATH</div><h2 id="guideTitle">คู่มือครู</h2></div>
+   <button class="square" data-close aria-label="ปิดคู่มือ"><i data-i="close"></i></button>
+ </div>
+ <div id="lessonGuide"></div>
+ <div class="guideFoot"><button id="printPlan" class="tool"><i data-i="notes"></i>พิมพ์แผนสอน</button><button class="primary" data-close>กลับหน้าสอน</button></div>
+</dialog>
 <dialog id="picker" aria-labelledby="menuName">
  <div class="modalhead"><div><div class="overline">KRU DO MATH</div><h2 id="menuName">บทเรียนคณิตศาสตร์ ม.2</h2></div>
  <button class="square" data-close aria-label="ปิด"><i data-i="close"></i></button></div>
