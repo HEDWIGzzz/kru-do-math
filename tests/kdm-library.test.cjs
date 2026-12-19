@@ -5,8 +5,8 @@ const project=path.join(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(project,name),'utf8');
 const site='https://hedwigzzz.github.io/kru-do-math/';
 function library(){
- const env={URL,URLSearchParams,TextDecoder,location:new URL(site),document:{querySelector:()=>null,documentElement:{}},window:{}};
- const js=read('assets/kdm/library.js').replace('\ninitLibrary();','\nglobalThis.rules={parseRoute,browserRoute,libraryTitle,cleanState,searchItems,canonical,ROOTS,CATALOG,SNAPSHOT};');
+ const env={URL,URLSearchParams,TextDecoder,crypto:require("node:crypto").webcrypto,location:new URL(site),document:{querySelector:()=>null,documentElement:{}},window:{}};
+ const js=read('assets/kdm/library.js').replace('\ninitLibrary();','\nglobalThis.rules={parseRoute,browserRoute,libraryTitle,cleanState,searchItems,canonical,ROOTS,CATALOG,SNAPSHOT,parseIndexFile,folderZips};');
  vm.runInNewContext(['m2/routes','catalog','gallery'].map(name=>read('assets/'+name+'.js')).join(';\n')+';\n'+js,env);
  return env.rules;
 }
@@ -47,5 +47,28 @@ test('The public page has no private snapshot and all local destinations are pac
    assert(fs.statSync(path.join(project,url.split('?')[0])).size>0);
  }
  assert.ok(read('classic.html').includes('assets/home.js'));
+});
+
+test('Only a registered teacher index can be opened. Invalid JSON, modified snapshots, and large files are rejected',async()=>{
+ await assert.rejects(api.parseIndexFile(new Blob(['{"files":[{"title":"fake"}]}'])),/INDEX/);
+ await assert.rejects(api.parseIndexFile({size:1048577,arrayBuffer(){throw Error('must not read large file')}}),/INDEX/);
+ await assert.rejects(api.parseIndexFile(new Blob([])),/INDEX/);
+});
+test('Reading a synced folder ignores subfolders, sheets and unrelated ZIPs',async()=>{
+ const calls=[];
+ const folder={async *values(){
+  for(const [kind,name] of [['directory','kru_do_math_p4_all.zip'],['file','unrelated.zip'],['file','results.gsheet'],['file','kru_do_math_p6_all.zip']]){
+   yield {name,kind,getFile(){calls.push(name);return {name,size:512}}}
+  }
+ }};
+ const result=await api.folderZips(folder);
+ assert.equal(result.length,1);assert.deepEqual(calls,['kru_do_math_p6_all.zip']);
+ await assert.rejects(api.folderZips(folder,()=>false),/CANCEL/);
+});
+test('Refuse excess archive batches before opening ZIP bodies',async()=>{
+ const folder={async *values(){
+  for(let i=0;i<42;i++)yield {kind:'file',name:'kru_do_math_test_'+i+'.zip',getFile(){return {size:512}}}
+ }};
+ await assert.rejects(api.folderZips(folder),/LIMIT/);
 });
 

@@ -565,6 +565,7 @@ function start(){
  window.addEventListener('pagehide',forgetDrive);
  for(const el of $$('[data-ic]'))el.outerHTML=ic(el.dataset.ic);
  syncTheme();render();
+ if(!IS_TEACHER_COPY&&new URLSearchParams(location.search).get('teacher')==='drive')drive();
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  document.addEventListener('click',click);
  document.addEventListener('submit',e=>{
@@ -696,6 +697,7 @@ function scores(){
  </div>`,teacher)
 }
 function teacherSelect(el){
+ if(el.id==='indexPicker')selectIndex(el);
  if(el.id==='zipPicker')readSelected(el.files);
  if(el.id==='groupPicker'){scopeManager=el.value;manageRows(queryManager)}
  if(el.id==='sheetPicker'){workIndex=+el.value;assign();$('#sheetPicker').focus()}
@@ -825,9 +827,9 @@ function makeReference(files){
 let driveData=null,sourceText='',fileChoice=0,memberChoice=0,driveQuery='',driveController=null,generation=0;
 const verifiedId=v=>typeof v==='string'&&/^[\w-]{12,120}$/.test(v);
 const scriptEnabled=()=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(window.KruDriveUrl||'');
-const driveSummary=()=>driveData?sourceText+' · '+driveData.total.zip+' ZIP':SNAPSHOT?'ตรวจแล้ว '+SNAPSHOT.files.length+' ZIP · เลือกดูที่มาแต่ละบท':'เลือก ZIP จาก Drive เพื่อตรวจเทียบกับคลัง';
+const driveSummary=()=>driveData?sourceText+' · '+driveData.total.zip+' ZIP':SNAPSHOT?'ตรวจแล้ว '+SNAPSHOT.files.length+' ZIP · เลือกดูที่มาแต่ละบท':'เปิดทะเบียนหรือเลือกไฟล์ ZIP เพื่อตรวจเทียบกับคลัง';
 function forgetDrive(){
- generation++;driveController?.abort();driveController=null;driveData=null;driveQuery='';sourceText='';
+ generation++;driveController?.abort();driveController=null;folderHandle=null;driveData=null;driveQuery='';sourceText='';
  if(!dialog.open) {inside.replaceChildren();modalReturn=null}
 }
 const describeZip=title=>{
@@ -851,14 +853,10 @@ function drive(){
  const r=driveData,t=r?.total,online=scriptEnabled();
  const intro=r?`<div class="sourceLine"><span>${xml(sourceText)}</span>${verifiedId(r.folder)?ext('https://drive.google.com/drive/folders/'+r.folder,ic('folder')+'เปิดโฟลเดอร์','textlink'):''}</div>
  <div class="zipStats">${[[t.zip,'ไฟล์ ZIP'],[t.html,'ไฟล์ HTML'],[t.topics,'ชุดที่ตรงกัน']].map(([x,k])=>`<div><strong>${x}</strong><span>${k}</span></div>`).join('')}</div>`:
- `<p class="help">เลือกไฟล์ ZIP ในแอปไฟล์หรือ Google Drive เพื่อตรวจชื่อบทกับคลัง ระบบอ่านรายชื่อไฟล์บนเครื่องและไม่เปิดโค้ดใน ZIP</p>`;
+ `<p class="help">เปิดไฟล์ทะเบียน JSON ของครูเพื่อดูต้นฉบับทั้งหมด หรือเลือก ZIP จากแอปไฟล์เพื่อตรวจบทที่เพิ่มเข้ามา ข้อมูลที่เลือกจะอยู่ในเครื่องนี้</p>`;
  panel('นำเข้าจาก Google Drive',`<div class="drivePanel">
  ${intro}
- <div class="driveControls">
- ${action('chooseZip',ic('folder-open')+'เลือก ZIP จากเครื่อง','btn primary')}
- <input id="zipPicker" type="file" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden>
- ${action('liveDrive',ic('drive')+(online?'อ่าน Drive ล่าสุด':'การเชื่อมต่อ'),'btn')}
- </div>
+ ${driveEntryButtons(online)}
  ${r?`<p class="help driveNote">${t.failed?`อ่านไม่ได้ ${t.failed} ZIP · `:''}${t.unknown?`มี ${t.unknown} รายการที่ต้องตรวจเพิ่ม`:t.html?'เลือกชุดเพื่อดูที่มาและทำเครื่องหมายฉบับที่ต้องการตรวจ':'ยังไม่พบสื่อใน ZIP'}</p>
  <div class="zipSearch"><input type="search" id="zipSearch" placeholder="ค้นหาชั้น ชื่อบท หรือชื่อไฟล์" aria-label="ค้นหาใน ZIP" value="${xml(driveQuery)}">${action('reportDrive',ic('download')+'รายงาน','btn soft')}</div>
  <div id="zipList" class="menuRows"></div>`:''}
@@ -921,9 +919,10 @@ function inspectMember(){
  ${e.state==='unmapped'?action('newImport',get(draftSourceKey(),null)?'เปิดร่างสื่อใหม่':'เตรียมสื่อใหม่','btn primary wide'):''}
  ${e.sha256?`<details><summary>ตรวจสอบไฟล์</summary><small>SHA-256 ของไฟล์ใน Drive</small><code>${xml(e.sha256)}</code></details>`:''}</div>`,driveQuery?drive:inspectFile,'medium')
 }
-async function readSelected(selection){
+async function readSelected(selection,origin='ไฟล์ที่เลือกบนเครื่อง'){
  const files=Array.from(selection);if(!files.length)return;
  if(files.length>40||files.reduce((t,f)=>t+f.size,0)>25165824)return notice('เลือกไม่เกิน 40 ZIP รวม 24 MB ต่อครั้ง');
+ if(origin==='ไฟล์ที่เลือกบนเครื่อง')folderHandle=null;
  const now=++generation,scans=[];
  panel('กำลังตรวจ ZIP',`<p class="help" role="status">ตรวจชื่อและโครงสร้างไฟล์บนเครื่อง…</p>`,()=>{generation++;drive()});
  for(const file of files){
@@ -934,19 +933,18 @@ async function readSelected(selection){
    const b=new Uint8Array(await file.arrayBuffer());
    f.entries=readKruZip_(b,bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes));
    if(globalThis.crypto?.subtle){
-    const hash=await crypto.subtle.digest('SHA-256',b);
-    f.sha256=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+    f.sha256=await fileDigest(b)
    }
   }catch{f.issue='ZIP'}
   scans.push(f)
  }
- if(now===generation&&dialog.open)showInventory({folder:'',files:scans},'ไฟล์ที่เลือกบนเครื่อง')
+ if(now===generation&&dialog.open)showInventory({folder:'',files:scans},origin)
 }
 function connectDrive(){
  if(!scriptEnabled())return panel('การเชื่อมต่อ Drive',`<div class="stack">
  ${banner('ยังไม่ได้ตั้งค่า Apps Script สำหรับดึงรายการล่าสุด')}
- <p class="help">ตอนนี้เลือก ZIP ผ่านแอปไฟล์บน iPad หรือโฟลเดอร์ Google Drive บนคอมพิวเตอร์ได้ ระบบตรวจรายการโดยไม่ต้องอัปโหลด</p>
- ${action('drive','กลับไปเลือก ZIP','btn primary')}
+ <p class="help">บน iPad เลือกเปิดทะเบียน Drive แล้วเลือกไฟล์ JSON ของครูในแอปไฟล์ หากมีสื่อใหม่ ให้เลือกไฟล์ ZIP จาก Google Drive เพื่อตรวจเฉพาะชุดนั้น</p><p class="help">บนคอมพิวเตอร์ที่รองรับการเลือกโฟลเดอร์ ให้เลือกโฟลเดอร์ที่ซิงก์กับ Drive แล้วใช้ปุ่มอ่านโฟลเดอร์ซ้ำเมื่อต้องการตรวจรุ่นล่าสุด ระบบจะอ่านเฉพาะ ZIP ชื่อขึ้นต้นด้วย kru_do_math_ ในชั้นแรก</p>
+ ${action('drive','กลับไปเลือกไฟล์','btn primary')}
  <p class="help">การอ่านอัตโนมัติเมื่อครูกดปุ่มต้องตั้งค่าโฟลเดอร์ใน Apps Script และเชื่อม URL ของโรงเรียนในเว็บก่อน</p>
  </div>`,drive);
  panel('อ่านรายการล่าสุด',`<form class="stack" id="drivePin" autocomplete="off">
@@ -973,6 +971,9 @@ async function refreshDrive(form){
 }
 function driveAction(a,d,b){
  switch(a){
+  case 'chooseIndex':$('#indexPicker').click();break;
+  case 'chooseFolder':browseFolder(false);break;
+  case 'readFolder':browseFolder(true);break;
   case 'chooseZip':$('#zipPicker').click();break;
   case 'liveDrive':connectDrive();break;
   case 'reportDrive':downloadText('KRU-DO-MATH-Drive.csv',reportCSV(driveData,catalogue,selectedEntry),'text/csv');break;
@@ -1147,6 +1148,90 @@ function clearPendingPreview(){
  const preview=$('#newPreview');preview.hidden=true;preview.replaceChildren();
  const consent=f.querySelector('input[type=checkbox]');consent.checked=false;consent.disabled=true;
  f.querySelector('[type=submit]').disabled=true;$('#importMessage').textContent=''
+}
+
+;
+// The public site contains only a checksum. No folder IDs or source links are embedded.
+const approvedIndexes=new Set(['962bfcc71f112dbf81a30fe03891c0f5f3dfd8b9f2e97a0425b8a8ba45335f72']);
+let folderHandle=null;
+async function fileDigest(bytes){
+ const sum=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,'0')).join('')
+}
+async function parseIndexFile(file){
+ if(!file||file.size>1048576||!file.size)throw Error('INDEX');
+ const b=new Uint8Array(await file.arrayBuffer());
+ if(!approvedIndexes.has(await fileDigest(b)))throw Error('INDEX');
+ const obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
+ if(obj.kind!=='kru-do-math/drive-register/v1'||!verifiedId(obj.folder)||!Array.isArray(obj.files)||obj.files.length>40)throw Error('INDEX');
+ for(const f of obj.files){
+  if(!verifiedId(f.id)||!Object.hasOwn(REF,f.sha256)||!Array.isArray(f.entries)||f.entries.length!==REF[f.sha256].length)throw Error('INDEX');
+  if(!f.entries.every((e,i)=>e.crc===REF[f.sha256][i][0]&&e.size===REF[f.sha256][i][1]))throw Error('INDEX');
+ }
+ return obj
+}
+async function selectIndex(input){
+ const file=input.files?.[0];
+ if(!file)return;
+ const now=++generation;
+ input.value='';
+ try{
+  const data=await parseIndexFile(file);
+  if(now!==generation||!dialog.open||!input.isConnected)return;
+  folderHandle=null;
+  const asOf=new Date(data.date+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'});
+  showInventory(data,'ทะเบียนส่วนตัว ณ '+asOf)
+ }catch{
+  if(now===generation&&dialog.open&&input.isConnected)notice('ตรวจทะเบียนไม่ได้ โปรดใช้ไฟล์ JSON ต้นฉบับของครู')
+ }
+}
+// Read only matching ZIPs in the selected directory. Do not recurse or persist the handle.
+async function folderZips(folder,active=()=>true){
+ const files=[];let count=0,total=0;
+ for await(const child of folder.values()){
+  if(!active())throw Error('CANCEL');
+  if(++count>500)throw Error('COUNT');
+  if(child.kind!=='file'||!/^kru_do_math_[a-z0-9_-]{1,120}\.zip$/i.test(child.name))continue;
+  const f=await child.getFile();
+  if(files.length>=40||(total+=f.size)>25165824)throw Error('LIMIT');
+  files.push(f);
+ }
+ return files
+}
+async function browseFolder(refresh){
+ const now=++generation,src=$('#indexPicker');
+ const active=()=>dialog.open&&src?.isConnected&&generation===now;
+ try{
+  const folder=refresh?folderHandle:await window.showDirectoryPicker({mode:'read'});
+  if(!folder||!active())return;
+  const files=await folderZips(folder,active);
+  if(!active())return;
+  if(!files.length){
+   if(refresh){driveData=null;sourceText='';folderHandle=null;drive()}
+   return notice('ไม่พบ ZIP ชื่อ kru_do_math_ ในโฟลเดอร์นี้')
+  }
+  folderHandle=folder;
+  await readSelected(files,'โฟลเดอร์บนเครื่อง · '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}))
+ }catch(err){
+  if(!active()||err.name==='AbortError')return;
+  if(refresh){folderHandle=null;drive()}
+  notice(err.message==='LIMIT'?'เลือกได้สูงสุด 40 ZIP รวม 24 MB':err.message==='COUNT'?'โปรดเลือกโฟลเดอร์ย่อยที่เก็บสื่อ':'ไม่สามารถอ่านโฟลเดอร์ได้ ลองเลือก ZIP ทีละไฟล์')
+ }
+}
+function driveEntryButtons(online){
+ const browserFolder=typeof window.showDirectoryPicker==='function';
+ return `<div class="stack">
+ <input id="indexPicker" type="file" accept=".json,application/json" hidden>
+ <input id="zipPicker" type="file" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden>
+ <div class="driveControls">
+ ${action('chooseIndex',ic('book-open')+'เปิดทะเบียน Drive','btn primary')}
+ ${action('chooseZip',ic('folder-open')+'เลือกไฟล์ ZIP','btn')}
+ </div>
+ <div class="driveControls">
+ ${browserFolder?action('chooseFolder',ic('folder')+'เลือกโฟลเดอร์','btn soft'):''}
+ ${folderHandle?action('readFolder','อ่านโฟลเดอร์ซ้ำ','btn soft'):''}
+ ${action('liveDrive',ic('drive')+(online?'อ่าน Drive ล่าสุด':'การเชื่อมต่อ'),'textlink')}
+ </div></div>`
 }
 
 
