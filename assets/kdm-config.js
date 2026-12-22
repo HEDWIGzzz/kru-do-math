@@ -1,0 +1,1 @@
+window.KDM_ENDPOINT = '';
