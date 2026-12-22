@@ -15,7 +15,7 @@ function withCircleExam(s){
  if(s.id!=='m3-circle'||s.resources.some(r=>r.url.split(/[?#]/)[0].split('/').pop()===circlePage))return s;
  return {...s,description:'สำรวจทฤษฎีบทวงกลมและทำแบบทดสอบ 20 ข้อ ภายใน 30 นาที',resources:[...s.resources,circleExam]};
 }
-const classic=IS_TEACHER_COPY?PUBLIC:'./classic.html';
+
 let ORIGINAL=RAW;
 function cardData(sets){
  const pictureCode=(s,r)=>{
@@ -472,7 +472,7 @@ function info(){
  <p>คณิตศาสตร์ ป.1–ม.6 รวม ${catalogue.length} ชุด ${catalogue.reduce((n,x)=>n+x.items.length,0)} กิจกรรม เลือกชั้นหรือค้นหาชื่อเรื่อง เช่น วงกลม ม.3</p>
  <p>ที่คั่น ประวัติ และร่างที่แก้ไขเก็บในเบราว์เซอร์นี้ ลิงก์และ QR สำหรับนักเรียนจะเปิดสื่อบนเว็บ KRU DO MATH</p>
  <p>${IS_TEACHER_COPY?'ฉบับตรวจงานของครูมีรายชื่อไฟล์ต้นฉบับใน Google Drive เก็บไฟล์ฉบับนี้ไว้ใช้ส่วนตัว':'นำเข้ารายชื่อจาก ZIP ผ่านพื้นที่ครูได้ กิจกรรมที่ส่งให้นักเรียนใช้สิทธิ์ตามแหล่งที่มา'}</p></div>
- ${ext(classic,ic('globe')+'เปิดคลังแบบเดิม','btn soft wide')}`)
+`)
 }
 function menu(){
  panel('เมนู',`<div class="menuRows">${rowBtn('missions','star','ภารกิจของฉัน','ดาวสะสมและการแข่งขัน')}
@@ -577,6 +577,13 @@ function start(){
  dialog.addEventListener('close',forgetDrive);
  window.addEventListener('pagehide',forgetDrive);
  for(const el of $$('[data-ic]'))el.outerHTML=ic(el.dataset.ic);
+ LibraryUI.catalog=ORIGINAL;
+ LibraryUI.onUpdate=rows=>{
+   const sets=Cloud.catalog(rows),current=cardData(sets);
+   ORIGINAL=sets;CATALOG=current;loadAdditions();
+   presets=Object.fromEntries(CATALOG.map(s=>[s.id,s]));
+   LibraryUI.catalog=ORIGINAL;updateCards();render();
+ };
  syncTheme();render();
  if(!IS_TEACHER_COPY&&new URLSearchParams(location.search).get('teacher')==='drive')drive();
  if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -612,6 +619,7 @@ function start(){
   }
  });
  document.addEventListener('keydown',e=>{
+  if(document.querySelector('#pop[open],#qr-display[open]'))return;
   if(dialog.open&&dialog.classList.contains('projectQR')&&e.key==='Escape'){e.preventDefault();$('.zoomLink').click();return}
   if(dialog.open||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key;
@@ -649,12 +657,13 @@ function teacher(){
  ${rowBtn('manage','layout-grid','จัดการสื่อ','แก้ไขข้อมูลในเครื่องและส่งออกคลัง')}
  ${draft&&byId(draft.id)?rowBtn('draft','folder-open','เปิดร่างที่เก็บไว้',draft.name):''}
  ${rowBtn('assign','qr-code','แจกใบงานและ QR','ลิงก์สำหรับฝึกทำด้วยตัวเอง')}
+ ${rowBtn('admin','layout-grid','จัดการคลังและ Google Sheets','เพิ่มชุดการเรียนรู้ แก้ไขรายการ และดูคะแนน')}
  ${rowBtn('scores','chart-column','ใบงานและคะแนน','ตั้งค่างานและเปิดระบบครู')}
  </div>`)
 }
 function manage(){
  panel('จัดการสื่อ',`<div class="management"><input id="managerSearch" type="search" placeholder="ค้นหาชื่อบทเรียน" aria-label="ค้นหาชุดที่จะแก้ไข" value="${xml(queryManager)}"><span class="sel"><select id="groupPicker" aria-label="เลือกระดับชั้น">${options(fields.grade[1],scopeManager)}</select>${ic('chevron-down')}</span></div>
- <div class="formEnd">${action("exportLib",ic("download")+"ส่งออกคลัง","textlink")+ext(classic,"ระบบจัดการเดิม","textlink")}</div><p class="help" id="manageCount"></p><div class="menuRows" id="manageList"></div>`,teacher,'medium');
+ <div class="formEnd">${action("exportLib",ic("download")+"ส่งออกคลัง","textlink")+action("admin","จัดการคลังเต็มรูปแบบ","textlink")}</div><p class="help" id="manageCount"></p><div class="menuRows" id="manageList"></div>`,teacher,'medium');
  manageRows(queryManager)
 }
 function manageRows(value){
@@ -706,7 +715,7 @@ function scores(){
  panel('ใบงานและคะแนน',`<div class="stack">
  ${ext(BASE+'worksheet.html?mode=teacher',ic('file-text')+'ตั้งค่าใบงานและดูคะแนน','btn primary wide')}
  ${ext(BASE+'media-graph-practice.html',ic('pencil')+'ตั้งค่าใบงานกราฟ ชุดที่ 2','btn wide')}
- ${ext(classic,ic('layout-grid')+'จัดการคลังและ Google Sheets','btn wide')}
+ ${action('admin',ic('layout-grid')+'จัดการคลังและ Google Sheets','btn wide')}
  ${banner('ให้ครูตั้งค่าการเก็บคะแนนในหน้าที่เปิดขึ้นแยกต่างหาก การตรวจ ZIP จะไม่เปิดชีตนักเรียน')}
  </div>`,teacher)
 }
@@ -727,6 +736,7 @@ function teacherSubmit(form){
 function teacherAction(a,d,b){
  switch(a){
   case 'teacher':teacher();break;
+  case 'admin':LibraryUI.openTeacher();break;
   case 'manage':manage();break;
   case 'drive':drive();break;
   case 'file':fileChoice=Number(d.n);inspectFile();break;
