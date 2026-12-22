@@ -196,6 +196,5 @@
     if (Cloud.endpoint) SheetsUI.open({manager:sets=>{draftCatalog=sets;manager()},field,pick,pairs,button,checkDraft});
     else manager();
   }
-  $('teacher').onclick=openTeacher;
-  $('teacher-footer').onclick=openTeacher;
+  LibraryUI.openTeacher=openTeacher;
 })();

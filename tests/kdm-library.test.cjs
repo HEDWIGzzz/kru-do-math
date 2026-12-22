@@ -56,7 +56,11 @@ test('The public page has no private snapshot and all local destinations are pac
    if(/^https:\/\//.test(url))continue;
    assert(fs.statSync(path.join(project,url.split('?')[0])).size>0);
  }
- assert.ok(read('classic.html').includes('assets/home.js'));
+ const legacy=read('classic.html');
+ assert.ok(legacy.includes('location.replace("index.html"+location.search+location.hash)'));
+ assert(!legacy.includes('assets/home.js'));
+ assert.ok(read('index.html').includes('assets/kdm/manager.js'));
+ for(const file of ['index.html','assets/kdm/library.js'])assert(!read(file).includes('classic.html'));
 });
 
 test('Only a registered teacher index can be opened. Invalid JSON, modified snapshots, and large files are rejected',async()=>{
