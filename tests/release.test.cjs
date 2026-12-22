@@ -83,7 +83,8 @@ test('home and worksheet load local scripts and styles only', () => {
     assert.ok(assets.length > 0);
     for (const [, path] of assets) {
       assert.match(path, /^assets\//);
-      assert.ok(read(path).length > 0);
+      // A version query refreshes cached assets without changing their filenames.
+      assert.ok(read(path.split(/[?#]/, 1)[0]).length > 0);
     }
   }
 });

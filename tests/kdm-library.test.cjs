@@ -11,6 +11,16 @@ function library(){
  return env.rules;
 }
 const api=library();
+test('M.3 circle activity and locked exam are searchable separately and share the student URL',()=>{
+ const matches=api.searchItems(api.cleanState('all',{grade:'3',term:2,tab:2,q:'ข้อสอบวงกลม'}));
+ assert.equal(matches.length,1);
+ const {s,idx}=matches[0];
+ assert.equal(s.id,'m3-circle');
+ assert.equal(s.items[0].url,'media-circle.html');
+ assert.equal(s.items[idx].type,'แบบทดสอบ');
+ assert.equal(api.canonical(s,idx),site+'circle_exam_m3.html?student=1&topic=all&count=20&time=30&leaves=3&sec=15&review=1');
+ assert.equal(api.searchItems(api.cleanState('all',{grade:'3',tab:1,q:'ข้อสอบวงกลม'})).length,0);
+});
 test('Every grade chip opens a shareable index.html query and resolves to the same grade',()=>{
  for(const grade of api.ROOTS){
   const route=api.browserRoute(api.cleanState('all',{grade}),new URL(site));
