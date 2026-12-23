@@ -43,3 +43,59 @@ console.log('Public exam:',found?.task?.count,found?.task?.guard,found?.task?.mi
 if(!found?.task?.guard||found.task.count!==20||found.task.items)throw Error('public config')
 }finally{await browser.close()}
 })()
+;(async()=>{
+const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('assert/strict')
+const source=fs.readFileSync('cloudflare-d1/test.mjs','utf8').split("const config={topic:")[0]
+fs.writeFileSync('cloudflare-d1/temporary.mjs',source+'\nexport {api,env}')
+const {api,env}=await import('./cloudflare-d1/temporary.mjs')
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+try{
+const p=await b.newPage({viewport:{width:390,height:835}}),errors=[]
+p.setDefaultTimeout(6500)
+p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
+const url='https://hedwigzzz.github.io/kru-do-math/circle-m3.html'
+await p.route('**/*',async r=>{
+const u=r.request().url()
+if(u.includes('workers.dev')){
+const {action,...d}=JSON.parse(r.request().postData())
+return r.fulfill({json:await api(action,d),headers:{'Access-Control-Allow-Origin':'*'}})}
+if(u.startsWith(url))return r.fulfill({path:'circle-m3.html',contentType:'text/html; charset=utf-8'})
+if(u.includes('qrcode-generator'))return r.continue()
+return r.abort()})
+await p.goto(url)
+const click=async id=>p.click('#'+id),fill=async(k,v)=>p.fill('[name='+k+']',v)
+const login=async()=>{await click('teacher');await p.fill('#pinCode','1234');await p.fill('#pass',env.KDM_PASSWORD);await click('access');await p.waitForSelector('#tabs')}
+const tab=i=>p.locator('#tabs button').nth(i).click()
+const dl=async id=>{const [d]=await Promise.all([p.waitForEvent('download'),click(id)]);return fs.readFileSync(await d.path())}
+await click('theme');await click('theme');await login()
+await tab(1);await p.check('#showReview');await p.click('#settings button')
+await click('generate');await p.waitForSelector('#url')
+const link=await p.inputValue('#url')
+assert.ok(link.includes('student=1')&&link.includes('link='))
+assert.ok((await dl('png')).length>500)
+await tab(3);assert.equal(JSON.parse((await dl('json')).toString()).length,20);await click('out')
+await p.goto(link.replace('time=30','time=10'))
+await p.waitForSelector('#begin:enabled');assert.match(await p.innerText('#stats'),/30 นาที/);assert.equal(await p.isVisible('#teacher'),false)
+async function start(){await fill('studentName','นักเรียน จำลอง');await fill('room','ม.3/1');await fill('code','09');await click('begin');await p.waitForSelector('#nav button')}
+await start()
+await click('pin');await click('next');await click('prev');await click('clear')
+for(let i=0;i<20;i++){
+ assert.equal(await p.locator('#canvas').evaluate(c=>c.width>=800),true)
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true)
+ assert.ok(!(await p.innerText('#prompt')).includes('\\'))
+ await p.locator('#choices button').first().click()
+ if(i<19)await click('next')
+}
+await click('send');await click('more');await click('next');await click('yes');await p.waitForSelector('#restart')
+assert.equal(await p.locator('details').count(),20)
+await p.goto(url);await login();await tab(2);await p.waitForSelector('#csv:enabled')
+const csv=await dl('csv');assert.equal(csv[0],239);assert.ok(csv.toString().includes('นักเรียน จำลอง'));await click('out')
+await p.setViewportSize({width:1024,height:768});await p.goto(link);await start()
+for(let i=0;i<3;i++){
+ await p.evaluate(()=>{window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('focus'))})
+ if(i<2){await click('ack');await new Promise(resolve=>setTimeout(resolve,1050))}
+}
+await p.waitForSelector('#restart');assert.match(await p.innerText('#result'),/3 ครั้ง/)
+assert.deepEqual(errors,[]);console.log('v2 passed HTML, D1, PNG, CSV, JSON, full exam, 3 leaves, teacher lock')
+} finally{await b.close()}
+})()
