@@ -1,0 +1,87 @@
+let tab=0,filter='',deadline=0,session='',rev=0,versions=[],serverRows=[],busy=false,epoch=0
+const errors={EXPIRED:'หมดเวลาใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง',LOGIN:'รหัสผ่านไม่ถูกต้อง',WAIT:'ลองใหม่อีกครั้งใน 5 นาที',SETUP:'ยังไม่ได้ตั้งค่าระบบครู',BUSY:'มีรายการกำลังบันทึก กรุณาลองอีกครั้ง',CONFLICT:'มีการแก้ไขจากเครื่องอื่น โหลดข้อมูลล่าสุดก่อนบันทึกใหม่',DUPLICATE:'มีลิงก์นี้ในคลังแล้ว',LINK:'กรุณาใช้ลิงก์ https ที่เปิดได้',INPUT:'ตรวจชื่อ ลิงก์ และความยาวของรายละเอียด',MISSING:'รายการไม่ครบ กรุณาโหลดใหม่'}
+const clone=a=>JSON.parse(JSON.stringify(a))
+function snapshot(data){
+ rev=data.rev;versions=data.history||[];serverRows=clone(data.rows);rows=clone(data.rows);render()
+}
+async function api(action,d={}){
+ if(DEMO)return simulate(action,d)
+ if(staticMode&&action==='catalog')return {rows:DB,rev:0}
+ const endpoint=window.KDM_ENDPOINT
+ if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/.test(endpoint||''))throw Error('SETUP')
+ const r=await fetch(endpoint,{method:'POST',keepalive:action==='submit',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
+ const v=await r.json();if(!v.ok)throw Error(v.error);return v
+}
+function signout(){
+ epoch++
+ if(session){api('logout').catch(()=>{});session=''}
+ admin=false;busy=false;versions=[];rows=(serverRows.length?serverRows:rows).filter(r=>!r.trash&&!r.hidden&&!r.draft).map(overview_)
+ serverRows=[];if(dlg.open)dlg.close()
+ render()
+}
+window.addEventListener('pagehide',()=>{if(admin)signout()})
+function teacher(){
+ if(staticMode)return modal('พื้นที่ครู','<p>ยังไม่ได้เชื่อมระบบจัดการคลัง จึงยังแก้ไขรายการหรือบันทึกคะแนนไม่ได้</p><div class="actions">'+btn('guest','เปิดกระดานสอน','primary')+btn('close','ปิด','outline')+'</div>')
+ if(admin&&Date.now()<deadline)return dashboard()
+ if(admin){signout();return}
+ modal('พื้นที่ครู','<p>'+(DEMO?'โหมดทดลอง · ใช้รหัสสมมติ ข้อมูลเก็บไว้ในเครื่องนี้':'เข้าสู่ระบบเพื่อจัดการคลังสื่อ')+'</p><form id="login"><label>'+(DEMO&&!demoPass?'ตั้งรหัสทดลองสำหรับครั้งนี้':'รหัสผ่าน')+'<input type="password" maxlength="128" required minlength="'+(DEMO?4:1)+'" autocomplete="'+(DEMO?'off':'current-password')+'" id="pw"></label><button class="primary">เข้าพื้นที่ครู</button><small id="reason" role="alert">'+(DEMO?'อย่างน้อย 4 ตัวอักษร รหัสจะหายเมื่อโหลดหน้าใหม่':'ออกจากระบบเมื่อไม่ได้ใช้งาน 10 นาที')+'</small></form>')
+ $('#login').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ let request=++epoch;busy=true;let pw=$('#pw'),v=pw.value;pw.value='';$('#reason').textContent='กำลังตรวจสอบ…'
+ try{
+ let data=await api('login',{password:v});if(request!==epoch||!dlg.open)return
+ session=data.token;admin=true;deadline=Date.now()+600000;tab=0;filter='';snapshot(data);dashboard()
+ }catch(err){if($('#reason'))$('#reason').textContent=errors[err.message]||'ติดต่อระบบครูไม่ได้'}finally{if(request===epoch)busy=false}
+ }
+}
+setInterval(()=>{if(admin&&Date.now()>=deadline){signout();note(errors.EXPIRED)}},2000)
+async function commit(action='save',version){
+ if(!admin||busy)return
+ if(Date.now()>=deadline){signout();return}
+ busy=true;let request=epoch
+ modal('กำลังบันทึก','<p>รอสักครู่…</p>')
+ try{
+ let data=await api(action,action==='save'?{rows}:{version})
+ if(request!==epoch||!admin)return
+ snapshot(data);deadline=Date.now()+600000;dashboard();note(action==='read'?'โหลดข้อมูลล่าสุดแล้ว':'บันทึกแล้ว')
+ }catch(e){
+ if(request!==epoch)return
+ rows=clone(serverRows)
+ if(e.message==='EXPIRED'){signout();note(errors.EXPIRED);return}
+ modal('ยังไม่ได้ยืนยันการบันทึก','<p>'+esc(errors[e.message]||'ตรวจการเชื่อมต่อแล้วโหลดข้อมูลอีกครั้ง')+'</p><div class="actions">'+btn('refresh','โหลดข้อมูลล่าสุด','primary')+btn('back','กลับ','outline')+'</div>')
+ }finally{if(request===epoch)busy=false}
+}
+const menus=['ภาพรวม','สื่อการสอน','ใบงาน','ข้อสอบ','เกม','เครื่องมือสอน','ถังขยะ','การเชื่อมต่อ','ฉบับร่าง','ประวัติการแก้ไข','ผลคะแนน']
+function dashboard(){
+ if(!admin)return teacher()
+ let body=''
+ if(!tab)body='<div class="bar"><h3>คลังของครู</h3>'+btn('refresh',ico('rotate-ccw')+' โหลดล่าสุด','link')+'</div><div class="stats">'+cats.slice(0,4).map((t,i)=>btn('tab:'+(i+1),ico(['book-open','file-text','sheet','award'][i])+'<strong>'+live().filter(r=>r.k===i).length+'</strong>'+t,'stat')).join('')+'</div><div class="actions">'+btn('tab:10',ico('chart-column')+' ผลคะแนน','primary')+btn('tab:8','ฉบับร่าง '+rows.filter(x=>x.draft&&!x.trash).length,'outline')+btn('tab:6','ถังขยะ '+rows.filter(x=>x.trash).length,'outline')+btn('backup',ico('download')+' สำรองคลัง','outline')+'</div><h3>รายการที่ซ่อนไว้</h3>'+ (rows.filter(r=>r.hidden&&!r.trash&&!r.draft).map(r=>'<div class="rowcard"><div>'+esc(r.t)+'</div>'+btn('hide:'+r.id,'แสดงในคลัง','link')+'</div>').join('')||'<p>ไม่มีรายการ</p>')
+ else if(tab===5)body='<h3>สอนหน้าห้อง</h3><div id="toolShelf">'+btn('board',ico('pencil')+'กระดาน'+'<small>เขียนหลายหน้า เปิดหรือปิดตาราง</small>')+btn('timer',ico('clock')+'จับเวลา'+'<small>ตั้งเวลาแล้วกลับไปสอนต่อ</small>')+btn('random',ico('shuffle')+'สุ่มชื่อ'+'<small>สุ่มทีละคนจนครบห้อง</small>')+btn('tab:3',ico('sheet')+'เฉลยข้อสอบ'+'<small>เลือกชุดที่ครูสร้างแล้วกดสอน</small>')+'</div><h3>โจทย์ตัวอย่าง</h3>'+Object.keys(worked).map(find).filter(r=>r&&!r.trash&&!r.hidden).map(r=>'<div class="rowcard"><div>'+esc(r.t)+'<small>'+grade(r.g)+'</small></div>'+btn('board:'+r.id,'กดสอน','link')+'</div>').join('')
+ else if(tab===7)body='<h3>Cloudflare D1</h3><p>'+(DEMO?'กำลังใช้ข้อมูลตัวอย่างในเครื่อง':'เชื่อมต่อแล้ว · รุ่นที่ '+rev)+'</p><h3>Google Drive</h3><p>คัดลอกลิงก์ไฟล์ที่นักเรียนมีสิทธิ์เปิด แล้ววางในช่องลิงก์สื่อ</p>'+btn('edit','เพิ่มลิงก์สื่อ','outline')
+ else if(tab===9)body='<h3>ประวัติการแก้ไข</h3><p>กู้คืนแล้วจะบันทึกเป็นรุ่นใหม่</p>'+versions.map(([v,stamp,title])=>'<div class="rowcard"><div>รุ่น '+Number(v)+' · '+esc(title)+'<small>'+esc(new Date(stamp).toLocaleString('th-TH'))+'</small></div>'+(v===rev?'รุ่นปัจจุบัน':btn('rollback:'+v,'กู้คืน','outline'))+'</div>').join('')
+ else body='<div class="bar"><h3>'+menus[tab]+'</h3>'+(tab===2||tab===3?btn('make',ico('plus')+' สร้าง'+taskName(tab-1),'primary')+btn('edit','เพิ่มลิงก์','link'):tab===6?'':btn('edit',ico('plus')+' เพิ่มรายการ','primary'))+'</div><input id="filter" type="search" placeholder="ค้นหาในหมวดนี้" aria-label="ค้นหาในหมวดนี้" value="'+esc(filter)+'"><div id="manage"></div>'
+ modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside>'+[0,1,2,3,10,4,8,5,6,9,7].map(i=>btn('tab:'+i,menus[i],tab===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
+ if($('#filter')){$('#filter').oninput=e=>{filter=e.target.value;manage()};manage()}
+}
+function manage(){
+ let a=rows.filter(r=>(tab===6?r.trash:!r.trash&&(tab===8?r.draft:!r.draft&&r.k===tab-1))&&match(r,filter))
+ $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+(r.task?btn('edit:'+r.id,'ตั้งค่าและแก้ไข','link'):icon('edit:'+r.id,'pencil','แก้ไข'))+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
+ KruIcons.render($('#manage'))
+ for(let el of dlg.querySelectorAll('[data-id]')){
+ el.ondragstart=e=>e.dataTransfer.setData('text/plain',el.dataset.id);el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();let a=find(e.dataTransfer.getData('text/plain')),b=find(el.dataset.id);if(admin&&a&&a!==b&&a.k===b.k){const i=rows.indexOf(b);rows.splice(rows.indexOf(a),1);rows.splice(i,0,a);commit()}}}
+}
+function edit(r){
+if(r?.task)return compose(r)
+ let x=r||{g:'p1',term:1,k:tab>=1&&tab<=4?tab-1:0}
+ modal(r?'แก้ไขรายการ':'เพิ่มรายการ','<form id="edit"><label>ชื่อ<input required name="t" maxlength="150" value="'+esc(x.t)+'"></label><div class="row"><label>ชั้น<select name="g">'+opts(['0',...grades],grade,x.g)+'</select></label><label>เทอม<select name="term">'+opts([0,1,2],i=>i||'ทั้งปี',x.term)+'</select></label></div><label>หมวด<select name="k">'+opts([0,1,2,3],i=>cats[i],x.k)+'</select></label><label>ลิงก์สื่อ<input name="url" type="url" required maxlength="2048" pattern="https://.+" value="'+esc(x.url)+'"></label><label>รายละเอียด<textarea maxlength="2000" name="d">'+esc(x.d)+'</textarea></label><div class="actions"><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','outline')+'</div></form>')
+ $('#edit').onsubmit=e=>{
+ e.preventDefault();if(!admin)return
+ let d=Object.fromEntries(new FormData(e.target));d.k=+d.k;d.term=+d.term;d.url=d.url.trim();d.t=d.t.trim()
+ if(!d.t||!/^https:\/\/[a-z0-9.-]+(?::\d{1,5})?(?:[/?#][^\s\\]*)?$/i.test(d.url))return note('ตรวจชื่อและลิงก์อีกครั้ง')
+ if(rows.some(y=>y.id!==x.id&&!y.trash&&!y.draft&&y.url===d.url))return note(errors.DUPLICATE)
+ let y={...x,...d};if(!y.id){y.id='local'+Date.now();y.p=['graph','paper','quiz','trophy'][d.k]}
+ modal('ตรวจรายการก่อนบันทึก','<h3>'+esc(y.t)+'</h3><small>'+classOf(y)+' · '+cats[y.k]+'</small><p>'+esc(y.d)+'</p><a target="_blank" rel="noopener noreferrer" class="link" href="'+esc(y.url)+'">ลองเปิดลิงก์ ↗</a><div class="actions">'+btn('confirm',y.hidden?'บันทึกแบบซ่อน':'แสดงในคลัง','primary')+btn('draft','เก็บเป็นร่าง','outline')+btn('resume','แก้ไข','link')+'</div>')
+ const apply=draft=>{if(!admin||busy)return;y.draft=draft;let i=rows.findIndex(v=>v.id===y.id);if(i<0)rows.unshift(y);else rows[i]=y;tab=draft?8:y.k+1;filter='';commit()}
+ $('[data-a=confirm]').onclick=()=>apply(false);$('[data-a=draft]').onclick=()=>apply(true);$('[data-a=resume]').onclick=()=>edit(y)
+ }
+}
