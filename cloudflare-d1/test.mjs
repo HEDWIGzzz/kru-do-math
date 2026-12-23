@@ -20,5 +20,15 @@ v=await api('begin',{id:'test-task',room:'4/1',code:'T01'});assert.equal(v.ok,tr
 let ticket=v.token;v=await api('submit',{ticket,answers:['1/2']});assert.equal(v.score,1);
 assert.equal((await api('submit',{ticket,answers:['0']})).score,1);
 v=await api('scores',{token});assert.equal(v.scores.length,1);assert.equal(v.scores[0].score,1);
+const exam={...task,id:'circle-m3-20',url:task.url+'2'}
+v=await api('read',{token})
+assert.equal((await api('save',{token,rev:v.rev,rows:[exam,...v.rows]})).ok,true)
+const who={id:exam.id,room:'ม.3/1',code:'07'}
+assert.equal((await api('begin',who)).error,'INPUT')
+const start=await api('begin',{...who,studentName:'ตัวอย่าง ทดสอบ'})
+assert.equal(start.ok,true)
+assert.equal((await api('submit',{ticket:start.token,answers:['1/2']})).score,1)
+assert.equal((await api('scores',{token})).scores.find(x=>x.id===exam.id).studentName,'ตัวอย่าง ทดสอบ')
+assert.equal(JSON.stringify(await api('catalog')).includes('ตัวอย่าง ทดสอบ'),false)
 assert.equal((await api('logout',{token})).ok,true);assert.equal((await api('read',{token})).error,'EXPIRED');
 console.log('PASS 124 resources / login / unauthorized / origin / save / conflict / restore / hidden keys / scoring / replay / logout');
