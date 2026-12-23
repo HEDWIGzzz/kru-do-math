@@ -28,7 +28,7 @@ jobs:
       - name: Checkout reviewed backend
         uses: actions/checkout@v4
         with:
-          ref: 103eac2ad7a8733a79b0f74d03d408cc11f6e113
+          ref: 368a10d7078be7e56bf8a038bd0524d6a17a66a2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -120,6 +120,16 @@ jobs:
           try{
             const read=await api('read',{token:auth.token});
             if(!read.ok||read.rev!==catalog.rev) throw Error('Teacher read failed');
+            if(!read.rows.some(r=>r.id==='circle-m3-20')){
+              const {make}=await import('./cloudflare-d1/exam.mjs');
+              const exam=make();
+              const saved=await api('save',{token:auth.token,rev:read.rev,rows:[exam,...read.rows]});
+              if(!saved.ok)throw Error('Exam save failed: '+saved.error);
+              const check=await api('catalog');
+              const x=check.rows.find(r=>r.id===exam.id);
+              if(x?.task?.count!==20||!x.task.guard||x.task.items)throw Error('Check public assessment');
+              console.log('Circle assessment published without answer keys');
+            }
           } finally { await api('logout',{token:auth.token}); }
           appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### KRU DO MATH backend verified\n\nPublic API: '+url+'\n\nCatalog: '+catalog.rows.length+' public items. Teacher login and access control passed.\n\nThe existing GitHub Pages endpoint has not been changed. Connect it only after verification.\n');
           JS
