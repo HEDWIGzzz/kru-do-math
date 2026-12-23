@@ -1,5 +1,8 @@
 name: Deploy KRU DO MATH D1
 on:
+  push:
+    branches: [main]
+    paths: ['.github/kdm-d1-initial-deploy']
   workflow_dispatch:
     inputs:
       database_id:
@@ -10,7 +13,7 @@ on:
         description: 'Create/reuse only the dedicated kru-do-math database (requires D1 Edit)'
         type: boolean
         required: false
-        default: false
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -41,7 +44,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           KDM_PASSWORD: ${{ secrets.KDM_PASSWORD }}
           DB_INPUT: ${{ inputs.database_id }}
-          CREATE_DB: ${{ inputs.create_database }}
+          CREATE_DB: ${{ github.event_name == 'push' || inputs.create_database }}
         run: |
           node --input-type=module <<'JS'
           import { writeFileSync } from 'node:fs';
