@@ -28,7 +28,7 @@ jobs:
       - name: Checkout reviewed backend
         uses: actions/checkout@v4
         with:
-          ref: 28ff364746045a120bc06170c0b6599e7a92cb6c
+          ref: c8f24ee4ff9b73b1b735c8ee9a3743bebc80e867
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -109,10 +109,10 @@ jobs:
           }
           let catalog;
           for(let i=0;i<4;i++){
-            try{catalog=await api('catalog');if(catalog.ok&&catalog.studentNames)break;}catch{}
+            try{catalog=await api('catalog');if(catalog.ok&&catalog.circleVersion===2)break;}catch{}
             await new Promise(r=>setTimeout(r,5000));
           }
-          if(!catalog?.studentNames||!catalog?.ok||!Array.isArray(catalog.rows)||!catalog.rows.length||(catalog.rev===1&&catalog.rows.length!==124)) throw Error('Catalog verification failed');
+          if(catalog?.circleVersion!==2||!catalog?.ok||!Array.isArray(catalog.rows)||!catalog.rows.length||(catalog.rev===1&&catalog.rows.length!==124)) throw Error('Catalog verification failed');
           const deny=await api('scores');
           if(deny.ok||deny.error!=='EXPIRED') throw Error('Anonymous scores must be denied');
           const auth=await api('login',{password:process.env.KDM_PASSWORD});
