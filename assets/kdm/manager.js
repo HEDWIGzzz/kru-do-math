@@ -9,7 +9,7 @@ async function api(action,d={}){
  if(staticMode&&action==='catalog')return {rows:DB,rev:0}
  const endpoint=window.KDM_ENDPOINT
  if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/.test(endpoint||''))throw Error('SETUP')
- const r=await fetch(endpoint,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
+ const r=await fetch(endpoint,{method:'POST',keepalive:action==='submit',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
  const v=await r.json();if(!v.ok)throw Error(v.error);return v
 }
 function signout(){
@@ -65,7 +65,7 @@ function dashboard(){
 }
 function manage(){
  let a=rows.filter(r=>(tab===6?r.trash:!r.trash&&(tab===8?r.draft:!r.draft&&r.k===tab-1))&&match(r,filter))
- $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+icon('edit:'+r.id,'pencil','แก้ไข')+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
+ $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+(r.task?btn('edit:'+r.id,'ตั้งค่าและแก้ไข','link'):icon('edit:'+r.id,'pencil','แก้ไข'))+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
  KruIcons.render($('#manage'))
  for(let el of dlg.querySelectorAll('[data-id]')){
  el.ondragstart=e=>e.dataTransfer.setData('text/plain',el.dataset.id);el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();let a=find(e.dataTransfer.getData('text/plain')),b=find(el.dataset.id);if(admin&&a&&a!==b&&a.k===b.k){const i=rows.indexOf(b);rows.splice(rows.indexOf(a),1);rows.splice(i,0,a);commit()}}}
