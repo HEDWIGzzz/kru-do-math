@@ -111,6 +111,20 @@ dialog.classroom[open]{--bg:#fff;--navy:#112950;--mut:#516683;--blue:#154fb6;--l
 .clues>div{padding:5px 0}.roomOpts{grid-template-columns:1fr}
 }
 @media(max-height:530px){#roomTop>b{display:none}#roomTabs{order:0;width:auto}#roomTop{min-height:40px;padding:3px}#dock{padding:3px}#advance{padding:1px}.lesson.diagram{grid-template-columns:1.7fr 1fr}.lesson.diagram svg{grid-row:auto;max-height:45dvh}.lesson{font-size:17px}}
+</style><style>
+.examRules{border-left:4px solid var(--blue);padding:14px 16px;background:var(--wash);margin:16px 0;border-radius:6px;line-height:1.65}
+dialog.exam{width:min(800px,97vw);max-height:98dvh;padding:clamp(12px,3vw,30px)}
+.exam h2{font-size:19px;margin:0}.exam .testbar{background:#102c55;color:white;border-radius:12px;padding:12px 16px;margin:14px 0 6px;position:static}
+.exam #left{font-variant-numeric:tabular-nums;color:#fff}.exam #paper fieldset{margin:14px 0;padding:16px;border-radius:14px;min-width:0}
+.exam fieldset>b{font-size:clamp(17px,2.5vw,21px);line-height:1.7}
+.exam .answer{border-radius:12px;min-height:48px;transition:background .16s}.exam .answer:has(:checked){background:var(--wash);outline:2px solid var(--blue);color:var(--blue)}
+.exam nav.qnav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0;overflow:visible}
+.exam .qnav button{border-radius:7px;background:var(--wash);height:34px;font-size:14px;padding:0}
+.exam .qnav button.filled{background:#d6f2e5;color:#125740}.exam .qnav button[aria-current=true]{background:#164fc4;color:white}
+.exam .qmove{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.exam [hidden]{display:none!important}.exam #paper .sticky{position:static}.exam #paper #msg{display:block}
+.exam progress{width:100%;height:6px;accent-color:var(--blue);display:block}
+@media(max-width:490px){.exam nav.qnav{grid-template-columns:repeat(5,1fr)}.exam .testbar{font-size:14px}.exam #paper fieldset{padding:10px}}
 </style></head>
 <body><script src="assets/kdm-config.js?v=3.5"></script><header class="wrap"><button class="logo" data-a="home"><svg width="39" height="41" viewBox="0 0 40 42" fill="none"><path d="M2 11 20 1 38 11 20 21Z" fill="#326dea"/><path d="M2 14 18.5 23.3V41L2 31Z" fill="currentColor"/><path d="M38 14 21.5 23.3V41L38 31Z" fill="#164ebd"/><path d="M11 16 29 6" stroke="white" stroke-width="2"/></svg><span>KRU DO <strong>MATH</strong></span></button><nav></nav><div class="tools"><button class="primary" id="teacher" data-a="teacher">พื้นที่ครู</button></div></header>
 <main></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
@@ -2670,7 +2684,7 @@ let related=live().filter(x=>x.id!==r.id&&x.set&&x.set===r.set)
 modal(r.t,cover(r,0)+'<div class="label">'+classOf(r)+' · '+cats[r.k]+'</div><p>'+esc(r.d||r.sub)+'</p><div class="actions"><a class="primary" target="_blank" rel="noopener" href="'+esc(localLesson(r.url))+'" data-a="visit:'+r.id+'">'+['เปิดบทเรียน','ทำใบงาน','ทำแบบทดสอบ','เปิดเกม'][r.k]+ico('arrow-up-right')+'</a>'+btn('qr:'+r.id,ico('qr-code')+' QR','outline')+icon('copy:'+r.id,'link','คัดลอกลิงก์')+btn('board:'+r.id,ico('presentation')+' ฉายหน้าห้อง','outline')+'</div>'+(related.length?'<h3>ในบทเดียวกัน</h3>'+related.map(x=>'<div class="rowcard">'+btn('detail:'+x.id,esc(x.t)+' · '+cats[x.k],'link')+'</div>').join(''):''))
 }
 
-</script><script src="assets/kdm/manager.js?v=3.5"></script><script>
+</script><script src="assets/kdm/manager.js?v=3.6"></script><script>
 let leaveRoom=null
 const worked={
  'm2-pythagoras-0':['triangle','สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 3 และ 4 หน่วย ด้านตรงข้ามมุมฉากยาวเท่าไร',['ให้ c แทนความยาวด้านตรงข้ามมุมฉาก','c² = 3² + 4² = 9 + 16','c² = 25 ดังนั้น c = 5 หน่วย']],
@@ -2944,7 +2958,7 @@ function validTask_(r){
 function overview_(r){
  if(!r.task)return r
  let t=r.task
- return {id:r.id,t:r.t,k:r.k,g:r.g,term:r.term,p:r.p,d:r.d,task:{minutes:t.minutes,total:t.items.reduce((s,q)=>s+q.points,0),count:t.items.length,reveal:t.reveal}}
+ return {id:r.id,t:r.t,k:r.k,g:r.g,term:r.term,p:r.p,d:r.d,task:{guard:!!t.guard,minutes:t.minutes,total:t.items.reduce((s,q)=>s+q.points,0),count:t.items.length,reveal:t.reveal}}
 }
 function shuffle_(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function begin_(r,d,token,now){
@@ -2985,7 +2999,7 @@ function compose(old){
  const kind=old?.k||tab-1,label=taskName(kind),r=old?clone(old):{k:kind,t:'',g:'p6',term:1,p:kind===1?'paper':'quiz',task:{items:[blankItem()],minutes:kind===1?0:30,shuffle:kind===2,mix:kind===2,reveal:kind===1}}
  const t=r.task
  const check=(prop,l)=>'<label class="tick"><input type="checkbox" id="'+prop+'" '+(t[prop]?'checked':'')+'>'+l+'</label>'
- modal((old?'แก้ไข':'สร้าง')+label,'<form id="builder"><div class="bar"><small>รายละเอียด'+label+'</small>'+(!old?btn('example','ลองใช้ชุดตัวอย่างเรื่องเศษส่วน','link'):'')+'</div>'+field('ชื่อ'+label,'title',r.t,150)+'<div class="compose-row"><label>ชั้น<select id="level">'+opts(grades,grade,r.g)+'</select></label><label>เทอม<select id="semester">'+opts([1,2],x=>x,r.term)+'</select></label><label>เวลา (นาที)<input id="minutes" required type="number" min="0" max="180" value="'+t.minutes+'"></label></div><small>ใส่ 0 ถ้าไม่จำกัดเวลา</small><div class="checks">'+check('shuffle','สุ่มลำดับข้อ')+check('mix','สลับตัวเลือก')+check('reveal','แสดงเฉลยหลังส่ง')+'</div><div id="questions"></div><div class="actions">'+btn('addmc','+ ปรนัย','outline')+btn('addnum','+ เติมตัวเลข','outline')+'</div><div class="bar sticky"><strong id="totals"></strong><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','link')+'</div></form>',true)
+ modal((old?'แก้ไข':'สร้าง')+label,'<form id="builder"><div class="bar"><small>รายละเอียด'+label+'</small>'+(!old?btn('example','ลองใช้ชุดตัวอย่างเรื่องเศษส่วน','link'):'')+'</div>'+field('ชื่อ'+label,'title',r.t,150)+'<div class="compose-row"><label>ชั้น<select id="level">'+opts(grades,grade,r.g)+'</select></label><label>เทอม<select id="semester">'+opts([1,2],x=>x,r.term)+'</select></label><label>เวลา (นาที)<input id="minutes" required type="number" min="0" max="180" value="'+t.minutes+'"></label></div><small>ใส่ 0 ถ้าไม่จำกัดเวลา</small><div class="checks">'+check('shuffle','สุ่มลำดับข้อ')+check('mix','สลับตัวเลือก')+check('reveal','แสดงเฉลยหลังส่ง')+(kind===2?check('guard','ส่งทันทีเมื่อออกจากหน้าสอบ'):'')+'</div><div id="questions"></div><div class="actions">'+btn('addmc','+ ปรนัย','outline')+btn('addnum','+ เติมตัวเลข','outline')+'</div><div class="bar sticky"><strong id="totals"></strong><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','link')+'</div></form>',true)
  const root=$('#questions')
  function summary(){
  const a=[...root.children];$('#totals').textContent=a.length+' ข้อ · '+a.reduce((s,q)=>s+Number(q.querySelector('[name=points]').value),0)+' คะแนน'
@@ -3007,7 +3021,7 @@ function compose(old){
  e.preventDefault()
  r.t=$('#builder [name=title]').value.trim();r.g=$('#level').value;r.term=+$('#semester').value
  if(!r.t)return note('กรอกชื่อชุดก่อน')
- t.minutes=+$('#minutes').value;for(let k of ['mix','shuffle','reveal'])t[k]=$('#'+k).checked
+ t.guard=!!$('#guard')?.checked;t.minutes=+$('#minutes').value;for(let k of ['mix','shuffle','reveal'])t[k]=$('#'+k).checked
  t.items=[...root.children].map(el=>{
  let get=n=>el.querySelector('[name='+n+']').value.trim(),options=[...el.querySelectorAll('[name=opt]')].map(o=>o.value.trim())
  return {text:get('text'),options,key:options.length?+get('key'):get('key'),points:+get('points'),why:get('why')}
@@ -3038,28 +3052,46 @@ function shareWork(r){
  $('[data-a=cpwork]').onclick=async()=>{try{await navigator.clipboard.writeText(url);note('คัดลอกแล้ว')}catch{$('dialog input').select()}}
 }
 function intro(r){
- modal(r.t,'<p>'+classOf(r)+' · '+esc(r.d)+'</p><form id="identity">'+field('ห้องเรียน เช่น ม.3/1','room','',24)+field('เลขที่หรือรหัสที่ครูกำหนด','code','',24)+'<small>'+(DEMO?'ทดลองด้วยข้อมูลสมมติเท่านั้น คะแนนเก็บไว้ในเครื่องนี้':'คะแนนจะบันทึกให้ครูตรวจตามห้องและรหัสที่กรอก')+'</small><button class="primary">เริ่มทำ'+taskName(r.k)+'</button></form>')
+ const rules=r.task.guard?'<div class="examRules"><b>เมื่อเริ่มสอบ ให้อยู่ในหน้านี้จนกว่าจะส่ง</b><br>หากสลับแท็บ เปลี่ยนแอป หรือออกจากโหมดเต็มจอ ระบบจะส่งคำตอบที่ทำไว้ทันที หากหน้าต่างเสียโฟกัสนานเกิน 2 วินาทีก็จะส่งเช่นกัน ครูจะเห็นสาเหตุการส่ง</div>':''
+ modal(r.t,'<p>'+classOf(r)+' · '+esc(r.d)+'</p>'+rules+'<form id="identity">'+field('ห้องเรียน เช่น ม.3/1','room','',24)+field('เลขที่หรือรหัสที่ครูกำหนด','code','',24)+'<small>'+(DEMO?'ทดลองด้วยข้อมูลสมมติเท่านั้น คะแนนเก็บไว้ในเครื่องนี้':'คะแนนจะบันทึกให้ครูตรวจตามห้องและรหัสที่กรอก')+'</small><button class="primary">เริ่มทำ'+taskName(r.k)+'</button></form>')
  $('#identity').onsubmit=async e=>{
  e.preventDefault();let form=e.target,o=Object.fromEntries(new FormData(form)),run=epoch
  form.querySelector('button').disabled=true
+ if(r.task.guard&&document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{}
  try{let a=await api('begin',{id:r.id,room:o.room.trim(),code:o.code.trim()});if(run===epoch&&dlg.open)take(r,a)}
- catch(e){note(errors[e.message]||'เริ่มทำไม่ได้ กรุณาลองอีกครั้ง');form.querySelector('button').disabled=false}
+ catch(e){if(r.task.guard&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});note(errors[e.message]||'เริ่มทำไม่ได้ กรุณาลองอีกครั้ง');form.querySelector('button').disabled=false}
  }
 }
 function take(r,a){
+ const guard=!!a.guard
+ let reason='manual',blurTimer,finished=false,wasFull=!!document.fullscreenElement
+ const events=new AbortController()
+ const watch=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal,capture:true})
  const due=a.seconds?Date.now()+1000*a.seconds:0
  modal(r.t,'<div class="bar testbar"><b id="answered"></b><b id="left">ไม่จำกัดเวลา</b></div><form id="paper">'+a.items.map((x,i)=>'<fieldset class="block"><legend>ข้อ '+(i+1)+' · '+x.points+' คะแนน</legend><b>'+esc(x.text)+'</b>'+(x.options.length?x.options.map((o,j)=>'<label class="answer"><input name="q'+i+'" type="radio" value="'+j+'">'+letters[j]+'. '+esc(o)+'</label>').join(''):'<input name="q'+i+'" maxlength="32" aria-label="คำตอบข้อ '+(i+1)+'" placeholder="จำนวนเต็ม ทศนิยม หรือเศษส่วน">')+'</fieldset>').join('')+'<div class="bar sticky"><button class="primary" id="send">ส่งคำตอบ</button><small id="msg" role="status"></small></div></form>',true)
  const f=$('#paper'),submit=$('#send'),msg=$('#msg');let pending=false,confirm=false,finalAnswer=null
+ const boxes=[...f.querySelectorAll('fieldset')];let pos=0
+ if(r.k===2){
+ dlg.classList.add('exam')
+ f.insertAdjacentHTML('afterbegin','<progress max="'+boxes.length+'" value="0"></progress><nav class="qnav" aria-label="เลือกข้อ">'+boxes.map((_,i)=>'<button type="button" aria-label="ข้อ '+(i+1)+'">'+(i+1)+'</button>').join('')+'</nav>')
+ f.querySelector('.sticky').insertAdjacentHTML('beforebegin','<div class="qmove"><button type="button" class="outline" id="prevQ">ย้อนกลับ</button><small id="qpos"></small><button type="button" class="primary" id="nextQ">ถัดไป</button></div>')
+ const nav=[...f.querySelectorAll('nav button')]
+ function show(i){pos=i;boxes.forEach((b,j)=>{b.hidden=i!==j;nav[j].setAttribute('aria-current',String(j===i))});$('#prevQ').disabled=i===0;$('#nextQ').textContent=i===boxes.length-1?'ตรวจคำตอบ':'ถัดไป';$('#qpos').textContent=(i+1)+' / '+boxes.length;dlg.scrollTop=0}
+ nav.forEach((b,i)=>b.onclick=()=>show(i))
+ $('#prevQ').onclick=()=>show(Math.max(0,pos-1))
+ $('#nextQ').onclick=()=>{if(pos+1<boxes.length)return show(pos+1);const missing=answers().findIndex(v=>!v);if(missing>=0)show(missing);else{msg.textContent='ตอบครบแล้ว กดส่งคำตอบเพื่อจบการสอบ';submit.focus()}}
+ show(0)
+ }
  function answers(){let d=new FormData(f);return a.items.map((_,i)=>(d.get('q'+i)||'').trim())}
- function count(){let n=answers().filter(Boolean).length;$('#answered').textContent='ตอบแล้ว '+n+' / '+a.items.length+' ข้อ';return n}
+ function count(){let values=answers(),n=values.filter(Boolean).length;if(r.k===2){f.querySelector('progress').value=n;f.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('filled',!!values[i]);b.setAttribute('aria-label','ข้อ '+(i+1)+(values[i]?' ตอบแล้ว':' ยังไม่ได้ตอบ'))})}$('#answered').textContent='ตอบแล้ว '+n+' / '+a.items.length+' ข้อ';return n}
  f.oninput=()=>{confirm=false;msg.textContent='';count()};count()
  function warn(e){e.preventDefault();e.returnValue=''}
  window.addEventListener('beforeunload',warn)
- function clean(){clearInterval(clock);window.removeEventListener('beforeunload',warn);dlg.oncancel=null;dlg.removeEventListener('close',clean);let b=$('dialog [data-a=close]');if(b)b.onclick=null}
+ function clean(){finished=true;events.abort();clearTimeout(blurTimer);if(guard&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearInterval(clock);window.removeEventListener('beforeunload',warn);dlg.oncancel=null;dlg.removeEventListener('close',clean);let b=$('dialog [data-a=close]');if(b)b.onclick=null}
  dlg.addEventListener('close',clean)
  function cancel(e){
    e.preventDefault();e.stopPropagation()
-   if(pending||!f.isConnected)return
+   if(guard||pending||!f.isConnected)return
    let panel=f.querySelector('#leavePaper')
    if(panel){panel.remove();return}
    panel=document.createElement('div')
@@ -3070,17 +3102,28 @@ function take(r,a){
    panel.querySelector('.primary').focus();dlg.scrollTop=0
  }
  dlg.oncancel=cancel;$('dialog [data-a=close]').onclick=cancel
+ if(guard){
+ $('dialog [data-a=close]').hidden=true
+ function force(why){if(finished||pending||finalAnswer)return;reason=why;send(true)}
+ watch(document,'visibilitychange',()=>{if(document.hidden)force('hidden')})
+ watch(window,'blur',()=>{clearTimeout(blurTimer);blurTimer=setTimeout(()=>{if(!document.hasFocus())force('blur')},2000)})
+ watch(window,'focus',()=>clearTimeout(blurTimer))
+ watch(document,'fullscreenchange',()=>{if(document.fullscreenElement)wasFull=true;else if(wasFull)force('exit')})
+ watch(window,'pagehide',()=>force('exit'))
+ watch(window,'popstate',e=>{e.stopImmediatePropagation();force('exit')})
+ if(document.hidden)force('hidden')
+ }
  async function send(auto){
  if(pending)return
- if(!auto&&!finalAnswer&&!confirm&&count()<a.items.length){msg.textContent='ยังตอบไม่ครบ กดส่งอีกครั้งเพื่อยืนยัน';confirm=true;return}
+ if(!auto&&!finalAnswer&&!confirm&&(count()<a.items.length||guard)){msg.textContent='ตอบแล้ว '+count()+' จาก '+a.items.length+' ข้อ กดส่งอีกครั้งเพื่อยืนยัน';confirm=true;return}
  pending=true;submit.disabled=true;msg.textContent='กำลังส่งคำตอบ…'
  if(!finalAnswer)finalAnswer=answers()
  f.querySelectorAll('fieldset').forEach(x=>x.disabled=true)
  try{
- let v=await api('submit',{ticket:a.token,answers:finalAnswer})
+ let v=await api('submit',{ticket:a.token,answers:finalAnswer,reason})
  if(!f.isConnected)return
  clean()
- modal('ส่งคำตอบแล้ว','<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+esc(x.text)+'</h3><p>คำตอบ '+esc(x.answer)+'</p>'+esc(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
+ modal('ส่งคำตอบแล้ว',(reason==='manual'?'':'<p>ระบบส่งคำตอบอัตโนมัติเมื่อออกจากหน้าสอบ</p>')+'<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+esc(x.text)+'</h3><p>คำตอบ '+esc(x.answer)+'</p>'+esc(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
  }catch(e){pending=false;submit.disabled=e.message==='LATE';submit.textContent='ลองส่งอีกครั้ง';msg.textContent=errors[e.message]||'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง'}
  }
  f.onsubmit=e=>{e.preventDefault();send(false)}
@@ -3100,7 +3143,7 @@ async function report(){
  let filtered=scores.filter(x=>(!$('#which').value||x.id===$('#which').value)&&(!$('#room').value||x.room===$('#room').value)).sort((a,b)=>a.done-b.done)
  if($('#attempts').value==='last')filtered=[...new Map(filtered.map(x=>[JSON.stringify([x.room,x.code,x.id]),x])).values()]
  filtered.reverse()
- const table=[['ห้อง','เลขที่ / รหัส','งาน','คะแนน','เต็ม','ร้อยละ','เวลาส่ง (ไทย)'],...filtered.map(x=>[x.room,x.code,x.title,x.score,x.total,Math.round(x.score/x.total*10000)/100,new Date(x.done).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})])]
+ const table=[['ห้อง','เลขที่ / รหัส','งาน','คะแนน','เต็ม','ร้อยละ','เวลาส่ง (ไทย)','วิธีส่ง'],...filtered.map(x=>[x.room,x.code,x.title,x.score,x.total,Math.round(x.score/x.total*10000)/100,new Date(x.done).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}),({hidden:'สลับหน้า',exit:'ออกจากหน้าสอบ',blur:'เสียโฟกัส',time:'หมดเวลา',manual:'ส่งเอง'})[x.reason]||'—'])]
  const summary=[['ห้อง','จำนวนผู้ส่ง','จำนวนงานที่ส่ง','ค่าเฉลี่ยร้อยละ']]
  rooms.forEach(y=>{let q=filtered.filter(x=>x.room===y);if(q.length)summary.push([y,new Set(q.map(x=>x.code)).size,q.length,Math.round(q.reduce((s,x)=>s+x.score/x.total,0)*10000/q.length)/100])})
  function view(data){return '<div class="scroll"><table>'+data.map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+esc(v)+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table></div>'}
