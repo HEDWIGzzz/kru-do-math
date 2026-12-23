@@ -125,6 +125,40 @@ dialog.exam{width:min(800px,97vw);max-height:98dvh;padding:clamp(12px,3vw,30px)}
 .exam [hidden]{display:none!important}.exam #paper .sticky{position:static}.exam #paper #msg{display:block}
 .exam progress{width:100%;height:6px;accent-color:var(--blue);display:block}
 @media(max-width:490px){.exam nav.qnav{grid-template-columns:repeat(5,1fr)}.exam .testbar{font-size:14px}.exam #paper fieldset{padding:10px}}
+dialog.examEntry{width:min(580px,95vw);padding:clamp(18px,4vw,34px)}
+.examEntry h2,.exam h2{letter-spacing:-.02em;line-height:1.5}
+.examEntry .examRules{border-radius:12px;font-size:15px}
+.examEntry #identity{grid-template-columns:1fr 1fr}
+.examEntry #identity>*{min-width:0}
+.examEntry #identity :is(small,button){grid-column:1/-1}
+.examEntry #identity input{min-height:48px;font-size:16px}
+dialog.exam{width:min(834px,100vw);max-width:100vw;max-height:100dvh;border:1px solid var(--line);padding:clamp(14px,3vw,26px)}
+.exam>.bar:first-child{justify-content:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.brandExam{font:bold 12px Arial;letter-spacing:1px;color:var(--blue)}
+.exam .testbar{position:sticky;top:0;margin:0;z-index:3;box-shadow:0 -28px var(--bg);font-size:15px}
+.exam #left{font:600 17px ui-monospace,monospace}
+.exam #paper{gap:8px;min-width:0}
+.exam #paper fieldset{margin:6px 0 0}
+.exam legend{padding:0 8px;color:var(--blue);font-weight:600}
+.exam .schema{display:flex;align-items:center;justify-content:center;background:radial-gradient(#d3e0f3 1px,transparent 1px) 0 0/18px 18px,#f6faff;border-radius:12px;margin:12px 0;position:relative}
+.schema svg{height:clamp(160px,25vh,225px);width:100%}
+.schema small{position:absolute;bottom:5px;right:8px;color:#405574;font-size:11px}
+.exam .pairExam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.exam .answer{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.exam .qmove{margin:0}.exam .qmove button{min-width:30%;min-height:44px}
+.exam nav.qnav{margin:6px 0;gap:6px;position:static;max-width:none;width:100%;padding:0}
+.exam .qnav button{position:relative;height:42px}
+.exam .flagged:after{content:'★';position:absolute;top:-5px;right:0;color:#d78b00;font-size:14px}
+.exam .markExam{justify-self:end;font-size:14px;border:0;padding:5px 10px}
+.exam .markExam[aria-pressed=true]{background:#fff3d5;color:#754708}
+.exam #paper .sticky{margin:0;justify-content:center;padding-bottom:0}
+.exam #send{width:100%;background:#08735b;color:white;min-height:46px}
+.exam.guarded #paper{-webkit-user-select:none;user-select:none}
+.exam.masked #paper{visibility:hidden}
+.exam.masked .testbar:after{content:'กลับมาที่หน้าสอบทันที ระบบจะส่งเมื่อครบ 2 วินาที';display:block;width:100%;color:white}
+.exam.sealed #paper>:not(.sticky){display:none!important}
+.exam.sealed #msg{font-size:16px}
+@media(max-width:560px){dialog.exam{margin:auto;border-radius:14px;padding:12px}.exam h2{font-size:16px}.exam .schema{padding-bottom:14px}.exam .answer{font-size:16px;padding:9px;gap:6px}.exam .testbar{font-size:13px;padding:11px}.exam #left{font-size:15px}.exam nav.qnav{grid-template-columns:repeat(5,1fr)}.examEntry #identity{grid-template-columns:1fr}.examEntry #identity label{font-size:15px}.exam .brandExam{display:none}}
 </style></head>
 <body><script src="assets/kdm-config.js?v=3.5"></script><header class="wrap"><button class="logo" data-a="home"><svg width="39" height="41" viewBox="0 0 40 42" fill="none"><path d="M2 11 20 1 38 11 20 21Z" fill="#326dea"/><path d="M2 14 18.5 23.3V41L2 31Z" fill="currentColor"/><path d="M38 14 21.5 23.3V41L38 31Z" fill="#164ebd"/><path d="M11 16 29 6" stroke="white" stroke-width="2"/></svg><span>KRU DO <strong>MATH</strong></span></button><nav></nav><div class="tools"><button class="primary" id="teacher" data-a="teacher">พื้นที่ครู</button></div></header>
 <main></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
@@ -2924,6 +2958,7 @@ if(hash){page=+hash[1];g=hash[2]||'';q='';term=''}
 migrate();history.replaceState({page,g,q,term,sort},'')
 render()
 let target=live().find(r=>r.set===params.get('set'))
+if(await recoverPaper())return
 if(params.has('work')){let x=live().find(r=>r.task&&r.id===params.get('work'));if(x)intro(x);else note('ไม่พบงานนี้ในคลัง')}else if(target)detail(target)
 
 }
@@ -3051,16 +3086,66 @@ function shareWork(r){
  modal(r.t,'<div class="qr">'+qr.createSvgTag({scalable:true})+'</div><input aria-label="ลิงก์งาน" readonly value="'+esc(url)+'"><div class="actions">'+btn('cpwork','คัดลอกลิงก์','primary')+btn('back','กลับ','outline')+'</div>')
  $('[data-a=cpwork]').onclick=async()=>{try{await navigator.clipboard.writeText(url);note('คัดลอกแล้ว')}catch{$('dialog input').select()}}
 }
+function circleDrawing(text,num){
+const i=["O เป็นจุดศูนย์กลาง มุม AOB มีขนาด #° จุด C อยู่บนส่วนโค้งใหญ่ AB มุม ACB มีขนาดเท่าใด", "มุมในวงกลม ABC มีขนาด #° ส่วนโค้ง AC ที่ไม่ผ่าน B มีขนาดกี่องศา", "AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม ถ้ามุม BAC เท่ากับ #° มุม ABC มีขนาดเท่าใด", "จุด C และ D อยู่บนส่วนโค้งใหญ่ AB เดียวกัน ถ้ามุม ACB เท่ากับ #° มุม ADB มีขนาดเท่าใด", "O เป็นจุดศูนย์กลาง ถ้ามุม OAB เท่ากับ #° มุม AOB ในสามเหลี่ยม AOB มีขนาดเท่าใด", "รูปสี่เหลี่ยม ABCD แนบในวงกลม มีมุม DAB ขนาด #° มุม BCD มีขนาดเท่าใด", "มุมตรงข้ามคู่หนึ่งของรูปสี่เหลี่ยมแนบในวงกลมมีขนาด #x° และ (#x + #)° จงหาค่า x", "ABCD เป็นรูปสี่เหลี่ยมแนบในวงกลม ต่อ AB ผ่าน B ไปยัง E ถ้ามุม EBC เท่ากับ #° มุม ADC มีขนาดเท่าใด", "วงกลมรัศมี # ซม. มีคอร์ดอยู่ห่างจากจุดศูนย์กลาง # ซม. คอร์ดยาวเท่าใด", "คอร์ด AB ยาว # ซม. ในวงกลมรัศมี # ซม. จุดศูนย์กลางอยู่ห่างจาก AB เท่าใด", "คอร์ดยาว # ซม. อยู่ห่างจากจุดศูนย์กลาง # ซม. เส้นผ่านศูนย์กลางยาวเท่าใด", "คอร์ด AB และ CD อยู่ห่างจากจุดศูนย์กลางของวงกลมเดียวกันเท่ากัน ถ้า AB ยาว # ซม. และ M เป็นจุดกึ่งกลาง CD แล้ว CM ยาวเท่าใด", "จากจุด P นอกวงกลมลากเส้นสัมผัส PT ที่ T ถ้า OP ยาว # ซม. และรัศมี OT ยาว # ซม. แล้ว PT ยาวเท่าใด", "PA และ PB สัมผัสวงกลมเดียวกันที่ A และ B ตามลำดับ ถ้า PA = #x + # และ PB = x + # จงหาค่า x", "PA และ PB เป็นเส้นสัมผัสวงกลมศูนย์กลาง O ที่ A และ B ถ้ามุม AOB เท่ากับ #° มุม APB มีขนาดเท่าใด", "PT สัมผัสวงกลมศูนย์กลาง O ที่ T ถ้ามุม OPT เท่ากับ #° มุม POT มีขนาดเท่าใด", "เส้นสัมผัสที่ A ทำมุมแหลม #° กับคอร์ด AB ถ้า C อยู่บนส่วนโค้งใหญ่ AB มุม ACB มีขนาดเท่าใด", "ส่วนโค้งเล็ก AB มีขนาด #° จุด C อยู่บนส่วนโค้งเล็กนี้ มุม ACB มีขนาดเท่าใด", "A B C เรียงกันบนวงกลม ส่วนโค้ง AB และ BC ที่ต่อกันมีขนาด #° และ #° ถ้า D อยู่บนส่วนโค้ง AC ที่ไม่ผ่าน B มุม ADC มีขนาดเท่าใด", "PA และ PB สัมผัสวงกลมที่ A และ B ถ้ามุม APB เท่ากับ #° และ C อยู่บนส่วนโค้งใหญ่ AB มุม ACB มีขนาดเท่าใด"].indexOf(text.replace(/\d+/g,'#'))
+if(i<0)return ''
+
+let v='',n=text.match(/\d+/g)?.map(Number)||[],R=99,X=169,Y=145
+const pt=d=>[X+R*Math.cos(d*Math.PI/180),Y+R*Math.sin(d*Math.PI/180)],line=(p,c='#154caa',w=2.2)=>v+='<polyline points="'+p.map(a=>a.join(',')).join(' ')+'" stroke="'+c+'" fill="none" stroke-width="'+w+'"/>',txt=(p,t,col='#0d2d61')=>v+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="bold" font-size="18" fill="'+col+'">'+t+'</text>',dot=(p,t,dx=0,dy=0)=>{v+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#14396d"/>';txt([p[0]+dx,p[1]+dy],t)},label=(a,t)=>{let p=pt(a);dot(p,t,(p[0]-X)*.17,(p[1]-Y)*.17)},gold='#b16c06'
+if([12,13,14,15,19].includes(i)){X=123;R=84}
+v+='<circle cx="'+X+'" cy="'+Y+'" r="'+R+'" stroke="#21548e" stroke-width="2.5" fill="#e4effd" fill-opacity=".45"/>'
+let half=({0:n[0]/2,1:n[0],3:n[0],4:90-n[0],8:Math.acos(n[1]/n[0])*180/Math.PI,9:Math.asin(n[0]/(2*n[1]))*180/Math.PI,10:Math.atan(n[0]/(2*n[1]))*180/Math.PI,17:n[0]/2,18:(n[0]+n[1])/2})[i]||54
+let l=90+half,r=90-half,O=[X,Y],A=pt(l),B=pt(r),C=pt(270),D=pt(220)
+if(i===0){
+
+line([A,C,B]);line([A,O,B],'#5380bf');txt([169,88],'?',gold);dot(O,'O',0,-14);label(l,'A');label(r,'B');label(270,'C')
+}else if([1,3,4,17,18].includes(i)){
+if(i===4){line([A,O,B,A]);dot(O,'O',0,-14)}
+else if(i===18){line([A,pt(270),B]);label(100,'B');label(270,'D')}
+else{let a=i===17?90:270;line([A,pt(a),B]);label(a,i===1?'B':'C');if(i===3){line([A,D,B],'#5486cb');label(220,'D')}}
+label(l,'A');label(r,[1,18].includes(i)?'C':'B')
+}else if(i===2){line([pt(180),pt(0),pt(360-2*n[0]),pt(180)]);label(180,'A');label(0,'B');label(360-2*n[0],'C');dot(O,'O',0,16)}
+else if(i<=7){let angles=i===7?[150,30,150-2*n[0],-125]:[140,40,-28,i===5?40-2*n[0]:-96],p=angles.map(pt);line([...p,p[0]]);angles.forEach((a,j)=>label(a,'ABCD'[j]));if(i===7){line([p[1],[309,p[1][1]]]);dot([309,p[1][1]],'E',0,16)}}
+else if(i<=11){let M=[X,A[1]];line([A,B]);line([A,O,M],'#5889c9');line([[X-10,M[1]],[X-10,M[1]-10],[X,M[1]-10]],gold);dot(O,'O',10,-13);dot(M,'M',0,16);label(l,i===11?'C':'A');label(r,i===11?'D':'B');if(i===11){line([pt(216),pt(324)]);label(216,'A');label(324,'B')}}
+else if(i===16){line([[30,244],[308,244]]);line([pt(90),pt(90-2*n[0]),pt(220),pt(90)]);label(90,'A');label(90-2*n[0],'B');label(220,'C')}
+else{let t=({12:Math.acos(n[1]/n[0])*180/Math.PI,14:n[0]/2,15:90-n[0],19:90-n[0]/2})[i]||60,P=[X+R/Math.cos(t*Math.PI/180),Y];line([O,pt(-t),P]);dot(P,'P',15,0);dot(O,'O',-14,0);if(i===12||i===15){line([O,P]);label(-t,'T')}else{line([O,pt(t),P]);label(-t,'A');label(t,'B');if(i===19){line([pt(-t),pt(180),pt(t)],'#5889c9');label(180,'C')}}}
+return '<svg viewBox="0 0 '+(i===12||i===15?Math.max(338,Math.ceil(X+R/Math.cos((i===12?Math.acos(n[1]/n[0]):(90-n[0])*Math.PI/180))+36)):338)+' 290" role="img" aria-label="ภาพประกอบข้อ '+(num+1)+'">'+v+'</svg>'
+}
 function intro(r){
  const rules=r.task.guard?'<div class="examRules"><b>เมื่อเริ่มสอบ ให้อยู่ในหน้านี้จนกว่าจะส่ง</b><br>หากสลับแท็บ เปลี่ยนแอป หรือออกจากโหมดเต็มจอ ระบบจะส่งคำตอบที่ทำไว้ทันที หากหน้าต่างเสียโฟกัสนานเกิน 2 วินาทีก็จะส่งเช่นกัน ครูจะเห็นสาเหตุการส่ง</div>':''
  modal(r.t,'<p>'+classOf(r)+' · '+esc(r.d)+'</p>'+rules+'<form id="identity">'+field('ห้องเรียน เช่น ม.3/1','room','',24)+field('เลขที่หรือรหัสที่ครูกำหนด','code','',24)+'<small>'+(DEMO?'ทดลองด้วยข้อมูลสมมติเท่านั้น คะแนนเก็บไว้ในเครื่องนี้':'คะแนนจะบันทึกให้ครูตรวจตามห้องและรหัสที่กรอก')+'</small><button class="primary">เริ่มทำ'+taskName(r.k)+'</button></form>')
+ if(r.k===2){
+ dlg.classList.add('examEntry')
+ dlg.querySelector('p').textContent=classOf(r)+' · '+r.task.count+' ข้อ · '+r.task.total+' คะแนน · '+(r.task.minutes?r.task.minutes+' นาที':'ไม่จำกัดเวลา')
+ $('#identity button').textContent=r.task.guard&&document.fullscreenEnabled?'เริ่มสอบแบบเต็มจอ':'เริ่มทำข้อสอบ'
+ if(r.task.guard)dlg.querySelector('.examRules').insertAdjacentHTML('beforeend','<br>ปิดการแจ้งเตือนก่อนเริ่ม หากมีสายเข้าให้แจ้งครู'+(!document.fullscreenEnabled?'<br>เครื่องนี้ไม่รองรับเต็มจอ โปรดแจ้งครูก่อนเริ่ม':''))
+ }
  $('#identity').onsubmit=async e=>{
  e.preventDefault();let form=e.target,o=Object.fromEntries(new FormData(form)),run=epoch
  form.querySelector('button').disabled=true
- if(r.task.guard&&document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{}
+ if(r.task.guard&&document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{note('เปิดเต็มจอไม่ได้ โปรดแจ้งครูหรือลองเปิดในเบราว์เซอร์หลัก');form.querySelector('button').disabled=false;return}
  try{let a=await api('begin',{id:r.id,room:o.room.trim(),code:o.code.trim()});if(run===epoch&&dlg.open)take(r,a)}
  catch(e){if(r.task.guard&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});note(errors[e.message]||'เริ่มทำไม่ได้ กรุณาลองอีกครั้ง');form.querySelector('button').disabled=false}
  }
+}
+const lockedKey='kdm-frozen-v1'
+function cachePaper(data){try{if(data)sessionStorage.setItem(lockedKey,JSON.stringify(data));else sessionStorage.removeItem(lockedKey)}catch{}}
+async function recoverPaper(){
+ let frozen
+ try{frozen=JSON.parse(sessionStorage.getItem(lockedKey))}catch{}
+ if(!frozen?.ticket)return false
+ modal('กำลังตรวจสอบการส่งครั้งก่อน','<p>โปรดรอสักครู่</p>')
+ const id=epoch
+ try{
+ const result=await api('submit',{ticket:frozen.ticket,answers:frozen.answers,reason:frozen.reason})
+ cachePaper(null)
+ if(epoch===id)modal('ส่งคำตอบแล้ว','<div class="result"><small>คะแนนที่ได้</small><strong>'+result.score+' / '+result.total+'</strong></div>')
+ }catch(e){
+ const late=['TICKET','LATE','INPUT'].includes(e.message)
+ if(late)cachePaper(null)
+ if(epoch===id){modal('ยังยืนยันคะแนนไม่ได้',late?'<p>กรุณาแจ้งครูเพื่อตรวจสอบผลสอบ</p>':'<p>ตรวจการเชื่อมต่อแล้วลองส่งอีกครั้ง</p><button class="primary" id="recover">ลองส่งอีกครั้ง</button>');if(!late)$('#recover').onclick=recoverPaper}
+ }
+ return true
 }
 function take(r,a){
  const guard=!!a.guard
@@ -3073,13 +3158,29 @@ function take(r,a){
  const boxes=[...f.querySelectorAll('fieldset')];let pos=0
  if(r.k===2){
  dlg.classList.add('exam')
+ if(guard)dlg.classList.add('guarded')
+ const title=dlg.querySelector('h2')
+ title.insertAdjacentHTML('beforebegin','<small class="brandExam">KRU DO MATH</small>')
+ boxes.forEach((box,i)=>{
+ const img=r.id==='circle-m3-20'?circleDrawing(a.items[i].text,i):''
+ if(img)box.querySelector('b').insertAdjacentHTML('afterend','<div class="schema">'+img+'<small>ภาพประกอบไม่ใช้วัดขนาด</small></div>')
+ const options=[...box.querySelectorAll('.answer')]
+ if(options.length){const grid=document.createElement('div');grid.className='pairExam';grid.append(...options);box.append(grid)}
+ })
+ 
  f.insertAdjacentHTML('afterbegin','<progress max="'+boxes.length+'" value="0"></progress><nav class="qnav" aria-label="เลือกข้อ">'+boxes.map((_,i)=>'<button type="button" aria-label="ข้อ '+(i+1)+'">'+(i+1)+'</button>').join('')+'</nav>')
  f.querySelector('.sticky').insertAdjacentHTML('beforebegin','<div class="qmove"><button type="button" class="outline" id="prevQ">ย้อนกลับ</button><small id="qpos"></small><button type="button" class="primary" id="nextQ">ถัดไป</button></div>')
  const nav=[...f.querySelectorAll('nav button')]
- function show(i){pos=i;boxes.forEach((b,j)=>{b.hidden=i!==j;nav[j].setAttribute('aria-current',String(j===i))});$('#prevQ').disabled=i===0;$('#nextQ').textContent=i===boxes.length-1?'ตรวจคำตอบ':'ถัดไป';$('#qpos').textContent=(i+1)+' / '+boxes.length;dlg.scrollTop=0}
+ const flagged=new Set()
+ const mark=document.createElement('button')
+ mark.type='button';mark.className='outline markExam'
+ f.querySelector('.qmove').before(mark)
+ mark.onclick=()=>{if(flagged.has(pos))flagged.delete(pos);else flagged.add(pos);nav[pos].classList.toggle('flagged',flagged.has(pos));mark.textContent=flagged.has(pos)?'★ ปักไว้แล้ว':'☆ ทบทวนภายหลัง';mark.setAttribute('aria-pressed',flagged.has(pos))}
+ f.querySelector('.qmove').after(f.querySelector('nav'))
+ function show(i){pos=i;mark.textContent=flagged.has(i)?'★ ปักไว้แล้ว':'☆ ทบทวนภายหลัง';mark.setAttribute('aria-pressed',flagged.has(i));boxes.forEach((b,j)=>{b.hidden=i!==j;nav[j].setAttribute('aria-current',String(j===i))});$('#prevQ').disabled=i===0;$('#nextQ').textContent=i===boxes.length-1?'ตรวจคำตอบ':'ถัดไป';$('#qpos').textContent=(i+1)+' / '+boxes.length;dlg.scrollTop=0}
  nav.forEach((b,i)=>b.onclick=()=>show(i))
  $('#prevQ').onclick=()=>show(Math.max(0,pos-1))
- $('#nextQ').onclick=()=>{if(pos+1<boxes.length)return show(pos+1);const missing=answers().findIndex(v=>!v);if(missing>=0)show(missing);else{msg.textContent='ตอบครบแล้ว กดส่งคำตอบเพื่อจบการสอบ';submit.focus()}}
+ $('#nextQ').onclick=()=>{if(pos+1<boxes.length)return show(pos+1);const missing=answers().findIndex(v=>!v);if(missing>=0)show(missing);else if(flagged.size)show([...flagged][0]);else{msg.textContent='ตอบครบแล้ว กดส่งคำตอบเพื่อจบการสอบ';submit.focus()}}
  show(0)
  }
  function answers(){let d=new FormData(f);return a.items.map((_,i)=>(d.get('q'+i)||'').trim())}
@@ -3104,30 +3205,41 @@ function take(r,a){
  dlg.oncancel=cancel;$('dialog [data-a=close]').onclick=cancel
  if(guard){
  $('dialog [data-a=close]').hidden=true
+ function mask(){dlg.classList.add('masked')}
  function force(why){if(finished||pending||finalAnswer)return;reason=why;send(true)}
  watch(document,'visibilitychange',()=>{if(document.hidden)force('hidden')})
- watch(window,'blur',()=>{clearTimeout(blurTimer);blurTimer=setTimeout(()=>{if(!document.hasFocus())force('blur')},2000)})
- watch(window,'focus',()=>clearTimeout(blurTimer))
+ let blurredAt=0
+ watch(window,'blur',()=>{if(blurredAt||finalAnswer)return;blurredAt=performance.now();mask();blurTimer=setTimeout(()=>{if(blurredAt)force('blur')},2000)})
+ watch(window,'focus',()=>{clearTimeout(blurTimer);if(blurredAt&&performance.now()-blurredAt>=2000)force('blur');blurredAt=0;dlg.classList.remove('masked')})
+ watch(window,'online',()=>{if(finalAnswer&&!pending&&!finished&&!submit.disabled)send(true)})
+ watch(f,'copy',e=>e.preventDefault())
+ watch(f,'contextmenu',e=>e.preventDefault())
  watch(document,'fullscreenchange',()=>{if(document.fullscreenElement)wasFull=true;else if(wasFull)force('exit')})
  watch(window,'pagehide',()=>force('exit'))
  watch(window,'popstate',e=>{e.stopImmediatePropagation();force('exit')})
- if(document.hidden)force('hidden')
+ if(document.hidden)force('hidden');else if(!document.hasFocus()){mask();blurredAt=performance.now();blurTimer=setTimeout(()=>{if(blurredAt)force('blur')},2000)}
  }
  async function send(auto){
  if(pending)return
  if(!auto&&!finalAnswer&&!confirm&&(count()<a.items.length||guard)){msg.textContent='ตอบแล้ว '+count()+' จาก '+a.items.length+' ข้อ กดส่งอีกครั้งเพื่อยืนยัน';confirm=true;return}
  pending=true;submit.disabled=true;msg.textContent='กำลังส่งคำตอบ…'
  if(!finalAnswer)finalAnswer=answers()
+ if(guard){
+ dlg.classList.remove('masked');dlg.classList.add('sealed')
+ cachePaper({ticket:a.token,answers:finalAnswer,reason})
+ dlg.scrollTop=0
+ }
  f.querySelectorAll('fieldset').forEach(x=>x.disabled=true)
  try{
  let v=await api('submit',{ticket:a.token,answers:finalAnswer,reason})
+ if(guard)cachePaper(null)
  if(!f.isConnected)return
  clean()
- modal('ส่งคำตอบแล้ว',(reason==='manual'?'':'<p>ระบบส่งคำตอบอัตโนมัติเมื่อออกจากหน้าสอบ</p>')+'<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+esc(x.text)+'</h3><p>คำตอบ '+esc(x.answer)+'</p>'+esc(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
- }catch(e){pending=false;submit.disabled=e.message==='LATE';submit.textContent='ลองส่งอีกครั้ง';msg.textContent=errors[e.message]||'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง'}
+ modal('ส่งคำตอบแล้ว',(reason==='time'?'<p>หมดเวลาสอบ</p>':reason==='manual'?'':'<p>ระบบส่งคำตอบอัตโนมัติเมื่อออกจากหน้าสอบ</p>')+'<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+esc(x.text)+'</h3><p>คำตอบ '+esc(x.answer)+'</p>'+esc(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
+ }catch(e){pending=false;submit.disabled=['LATE','TICKET'].includes(e.message);if(submit.disabled){if(guard)cachePaper(null);clean();modal('ยังยืนยันคะแนนไม่ได้','<p>โปรดแจ้งครูเพื่อตรวจสอบผลสอบ</p>');return}submit.textContent='ลองส่งอีกครั้ง';msg.textContent=errors[e.message]||'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง'}
  }
  f.onsubmit=e=>{e.preventDefault();send(false)}
- if(due){function tick(){let n=Math.max(0,Math.ceil((due-Date.now())/1000));$('#left').textContent='เหลือ '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(!n){clearInterval(clock);send(true)}}clock=setInterval(tick,250);tick()}
+ if(due){function tick(){let n=Math.max(0,Math.ceil((due-Date.now())/1000));$('#left').textContent='เหลือ '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(!n){clearInterval(clock);if(!finalAnswer)reason='time';send(true)}}clock=setInterval(tick,250);tick()}
 }
 async function report(){
  const n=epoch
