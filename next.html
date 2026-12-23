@@ -137,7 +137,7 @@ dialog.exam{width:min(834px,100vw);max-width:100vw;max-height:100dvh;border:1px 
 .brandExam{font:bold 12px Arial;letter-spacing:1px;color:var(--blue)}
 .exam .testbar{position:sticky;top:0;margin:0;z-index:3;box-shadow:0 -28px var(--bg);font-size:15px}
 .exam #left{font:600 17px ui-monospace,monospace}
-.exam #paper{gap:8px;min-width:0}
+.exam #paper{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
 .exam #paper fieldset{margin:6px 0 0}
 .exam legend{padding:0 8px;color:var(--blue);font-weight:600}
 .exam .schema{display:flex;align-items:center;justify-content:center;background:radial-gradient(#d3e0f3 1px,transparent 1px) 0 0/18px 18px,#f6faff;border-radius:12px;margin:12px 0;position:relative}
@@ -3209,8 +3209,8 @@ function take(r,a){
  function force(why){if(finished||pending||finalAnswer)return;reason=why;send(true)}
  watch(document,'visibilitychange',()=>{if(document.hidden)force('hidden')})
  let blurredAt=0
- watch(window,'blur',()=>{if(blurredAt||finalAnswer)return;blurredAt=performance.now();mask();blurTimer=setTimeout(()=>{if(blurredAt)force('blur')},2000)})
- watch(window,'focus',()=>{clearTimeout(blurTimer);if(blurredAt&&performance.now()-blurredAt>=2000)force('blur');blurredAt=0;dlg.classList.remove('masked')})
+ watch(window,'blur',e=>{if(e.target!==window||blurredAt||finalAnswer)return;blurredAt=performance.now();mask();blurTimer=setTimeout(()=>{if(blurredAt)force('blur')},2000)})
+ watch(window,'focus',e=>{if(e.target!==window)return;clearTimeout(blurTimer);if(blurredAt&&performance.now()-blurredAt>=2000)force('blur');blurredAt=0;dlg.classList.remove('masked')})
  watch(window,'online',()=>{if(finalAnswer&&!pending&&!finished&&!submit.disabled)send(true)})
  watch(f,'copy',e=>e.preventDefault())
  watch(f,'contextmenu',e=>e.preventDefault())
@@ -3249,17 +3249,22 @@ async function report(){
  if(!admin||epoch!==n)return
  if(!scores.length)return modal('คะแนน','<p>ยังไม่มีการส่งใบงานหรือข้อสอบที่สร้างในระบบนี้</p>'+btn('back','กลับ','outline'))
  const tasks=new Map(scores.map(x=>[x.id,x.title])),rooms=[...new Set(scores.map(x=>x.room))].sort()
- modal('ผลการทำงาน','<div class="filters"><select id="which" aria-label="เลือกงาน"><option value="">ทุกงาน</option>'+opts([...tasks.keys()],id=>esc(tasks.get(id)),'')+'</select><select id="room" aria-label="ห้องเรียน"><option value="">ทุกห้อง</option>'+opts(rooms,esc,'')+'</select><select id="attempts" aria-label="ครั้งที่ส่ง"><option value="last">ครั้งล่าสุดต่อคนต่องาน</option><option value="all">ทุกครั้ง</option></select></div><div id="scores"></div><div class="actions">'+btn('xlsx',ico('download')+' ดาวน์โหลด Excel','primary')+btn('back','กลับ','outline')+'</div>',true)
+ modal('ผลการทำงาน','<div class="filters"><select id="which" aria-label="เลือกงาน"><option value="">ทุกงาน</option>'+opts([...tasks.keys()],id=>esc(tasks.get(id)),'')+'</select><select id="room" aria-label="ห้องเรียน"><option value="">ทุกห้อง</option>'+opts(rooms,esc,'')+'</select><select id="attempts" aria-label="ครั้งที่ส่ง"><option value="last">ครั้งล่าสุดต่อคนต่องาน</option><option value="first">ครั้งแรกต่อคนต่องาน</option><option value="all">ทุกครั้ง</option></select></div><div id="scores"></div><div class="actions">'+btn('xlsx',ico('download')+' ดาวน์โหลด Excel','primary')+btn('back','กลับ','outline')+'</div>',true)
  let book
  function update(){
  let filtered=scores.filter(x=>(!$('#which').value||x.id===$('#which').value)&&(!$('#room').value||x.room===$('#room').value)).sort((a,b)=>a.done-b.done)
+ const keyOf=x=>JSON.stringify([x.room,x.code,x.id])
+ const repeats=filtered.length-new Set(filtered.map(keyOf)).size
+ const flagged=filtered.filter(x=>['hidden','exit','blur'].includes(x.reason)).length
+ if($('#attempts').value==='first')filtered=[...new Map(filtered.reverse().map(x=>[keyOf(x),x])).values()].reverse()
  if($('#attempts').value==='last')filtered=[...new Map(filtered.map(x=>[JSON.stringify([x.room,x.code,x.id]),x])).values()]
  filtered.reverse()
  const table=[['ห้อง','เลขที่ / รหัส','งาน','คะแนน','เต็ม','ร้อยละ','เวลาส่ง (ไทย)','วิธีส่ง'],...filtered.map(x=>[x.room,x.code,x.title,x.score,x.total,Math.round(x.score/x.total*10000)/100,new Date(x.done).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}),({hidden:'สลับหน้า',exit:'ออกจากหน้าสอบ',blur:'เสียโฟกัส',time:'หมดเวลา',manual:'ส่งเอง'})[x.reason]||'—'])]
  const summary=[['ห้อง','จำนวนผู้ส่ง','จำนวนงานที่ส่ง','ค่าเฉลี่ยร้อยละ']]
  rooms.forEach(y=>{let q=filtered.filter(x=>x.room===y);if(q.length)summary.push([y,new Set(q.map(x=>x.code)).size,q.length,Math.round(q.reduce((s,x)=>s+x.score/x.total,0)*10000/q.length)/100])})
  function view(data){return '<div class="scroll"><table>'+data.map((a,i)=>'<tr>'+a.map(v=>i?'<td>'+esc(v)+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table></div>'}
- $('#scores').innerHTML=filtered.length?'<h3>สรุปรายห้อง</h3>'+view(summary)+'<h3>คะแนนรายคน</h3>'+view(table):'<p>ไม่มีข้อมูลตรงกับตัวกรอง</p>'
+ $('#scores').innerHTML=filtered.length?((repeats||flagged)?'<div class="examRules">รวมทุกครั้ง · ส่งซ้ำ '+repeats+' ครั้ง · ออกจากหน้าสอบหรือเสียโฟกัส '+flagged+' ครั้ง <button class="outline" id="seeAll">ดูทุกครั้ง</button></div>':'')+'<h3>สรุปรายห้อง</h3>'+view(summary)+'<h3>คะแนนรายคน</h3>'+view(table):'<p>ไม่มีข้อมูลตรงกับตัวกรอง</p>'
+ if($('#seeAll'))$('#seeAll').onclick=()=>{$('#attempts').value='all';update()}
  book=[table,summary];$('[data-a=xlsx]').disabled=!filtered.length
  }
  for(let k of ['#which','#room','#attempts'])$(k).onchange=update
