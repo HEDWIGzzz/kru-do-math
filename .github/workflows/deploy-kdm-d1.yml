@@ -47,6 +47,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           KDM_PASSWORD: ${{ secrets.KDM_PASSWORD }}
+          RUN_MODE: ${{ inputs.mode }}
           DB_INPUT: ${{ inputs.database_id }}
 
         run: |
@@ -75,6 +76,27 @@ jobs:
           const subdomain=await cf('/workers/subdomain');
           if(subdomain.subdomain!=='kru-do')throw Error('Unexpected Workers subdomain');
           if(db.name!=='kru-do-math') throw Error('Select only the separate kru-do-math database.');
+          if(process.env.RUN_MODE==='release'){
+            async function count(sql){
+              const res=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/d1/database/'+id+'/query',{
+                method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+                body:JSON.stringify({sql}),signal:AbortSignal.timeout(20000)
+              });
+              if(!res.ok)throw Error('Cannot check exam status. Deployment stopped.');
+              const data=await res.json();
+              const row=data.result?.[0],n=row?.results?.[0]?.n;
+              if(!data.success||!row?.success||!Number.isSafeInteger(n)||n<0)throw Error('Invalid exam status. Deployment stopped.');
+              return n;
+            }
+            const table=await count("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name='attempts'");
+            if(table===1){
+              const active=await count("SELECT count(*) AS n FROM attempts WHERE done=0 AND (CASE WHEN json_valid(payload) THEN COALESCE(CAST(json_extract(payload,'$.end') AS INTEGER),0) ELSE 0 END) NOT BETWEEN 1 AND (unixepoch()-120)*1000");
+              if(active!==0)throw Error('Potentially active exams detected. Wait and verify pending attempts before deployment.');
+            }else if(table!==0||await count("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name NOT GLOB '_cf_*' AND name NOT GLOB 'sqlite_*'")){
+              throw Error('Unrecognized exam schema. Deployment stopped.');
+            }
+            console.log('No active exam attempts detected at release check.');
+          }
           const started=new Date().toISOString();
           const recovery=await cf('/d1/database/'+id+'/time_travel/bookmark');
           if(typeof recovery?.bookmark!=='string'||!recovery.bookmark.trim()) throw Error('Missing recovery point. Stop.');
