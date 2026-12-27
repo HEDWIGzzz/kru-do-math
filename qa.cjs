@@ -96,6 +96,18 @@ for(let i=0;i<3;i++){
  if(i<2){await click('ack');await new Promise(resolve=>setTimeout(resolve,1050))}
 }
 await p.waitForSelector('#restart');assert.match(await p.innerText('#result'),/3 ครั้ง/)
+await p.goto(link);await start()
+await p.evaluate(()=>{window.dispatchEvent(new Event('blur'));const real=Date.now;Date.now=()=>real()+15100;window.dispatchEvent(new Event('focus'))})
+await p.waitForSelector('#restart');assert.match(await p.innerText('#result'),/1 ครั้ง/)
+const live=await b.newPage()
+await live.goto('https://hedwigzzz.github.io/kru-do-math/index.html?work=circle-m3-20',{waitUntil:'domcontentloaded'})
+await live.waitForSelector('#begin:enabled',{timeout:18000})
+assert.equal(await live.isVisible('#teacher'),false)
+assert.equal(await live.locator('#login input').count(),3)
+assert.match(await live.innerText('#rulesText'),/15 วินาที/)
+const publicCatalog=await (await fetch('https://kru-do-math-api.kiattisak-iskdo.workers.dev/api')).json()
+assert.equal(publicCatalog.circleVersion,2)
+console.log('Live student link, three fields, D1 v2, simulated cumulative time passed')
 assert.deepEqual(errors,[]);console.log('v2 passed HTML, D1, PNG, CSV, JSON, full exam, 3 leaves, teacher lock')
 } finally{await b.close()}
 })()
