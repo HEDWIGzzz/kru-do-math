@@ -49,7 +49,7 @@ function pop(s,small=true){$('inside').innerHTML=s;info('');$('modal').className
 const closePop=()=>$('modal').close()
 function err(e){return ({BANK:'นำเข้าคลังข้อสอบส่วนตัวในแท็บคลังข้อสอบก่อนเปิดรอบ',EXPIRED:'กรุณาเข้าสู่ระบบครูอีกครั้ง',LOGIN:'รหัสผ่านครูไม่ถูกต้อง',INPUT:'ตรวจชื่อ ชั้น เลขที่ และการตั้งค่าอีกครั้ง',WAIT:'มีคำขอจำนวนมาก กรุณารอสักครู่',CLOSED:'ไม่พบห้องสอบหรือห้องสอบปิดแล้ว',LINK:'ตรวจ URL ของ Google Apps Script',LATE:'เลยเวลารับคำตอบ โปรดแจ้งครู',TICKET:'ไม่พบรายการสอบ โปรดแจ้งครู'})[e.message]||'เชื่อมต่อไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
 async function api(action,data={}){
- let res=await fetch('https://kru-do-math-api.kiattisak-iskdo.workers.dev/api',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token:auth,...data}),keepalive:action==='submit',cache:'no-store',signal:AbortSignal.timeout(25000)})
+ let res=await fetch('https://kru-do-math-api.kru-do.workers.dev/api',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token:auth,...data}),keepalive:action==='submit',cache:'no-store',signal:AbortSignal.timeout(25000)})
  let v=await res.json();if(!v.ok)throw Error(v.error);return v
 }
 function math(el,s){
