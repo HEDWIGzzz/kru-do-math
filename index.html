@@ -184,7 +184,7 @@ main .hero{width:min(1184px,92%);margin:28px auto 0;background:linear-gradient(1
 .find{border-radius:16px;padding:6px 7px 6px 16px;gap:9px}
 .find .submitSearch{border-radius:11px;background:#1d4ed8;color:white;padding:0 17px;font-weight:600}
 .find kbd{cursor:default}
-.find input:focus{outline:none}
+.find input{min-height:44px}.find input:focus{outline:none}
 .fly{top:calc(100% + 7px);max-height:min(48dvh,360px);overflow:auto}
 .fly button,.palette button.hit{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:10px;border-radius:9px}
 .hit small,.fly small{flex:none;color:var(--mut)}
@@ -273,7 +273,7 @@ dialog.palette{min-height:65dvh}
 </style>
 <style>.report5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.report5 select,.report5 input{width:100%;min-width:0}#scores summary{cursor:pointer;overflow-wrap:anywhere}#scores details{margin-block:10px}#scores .scroll{overflow:auto;max-width:100%}#scores table{min-width:560px}</style></head>
 <body><script src="assets/kdm-config.js?v=3.5"></script><header class="wrap"><button class="logo" data-a="home"><svg width="39" height="41" viewBox="0 0 40 42" fill="none"><path d="M2 11 20 1 38 11 20 21Z" fill="#326dea"/><path d="M2 14 18.5 23.3V41L2 31Z" fill="currentColor"/><path d="M38 14 21.5 23.3V41L38 31Z" fill="#164ebd"/><path d="M11 16 29 6" stroke="white" stroke-width="2"/></svg><span>KRU DO <strong>MATH</strong></span></button><nav></nav><div class="tools"><button class="primary" id="teacher" data-a="teacher">พื้นที่ครู</button></div></header>
-<main></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
+<main style="min-height:85vh"></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
 <script>// Local subset of Lucide 1.8.0. Include the license in exported HTML as well.
 window.KruIcons = (() => {
   const license = `ISC License
@@ -2763,9 +2763,15 @@ faces.sort((a,b)=>a[4]-b[4])
 ctx.lineWidth=.85
 for(const [a,b,c,d,z] of faces){let light=(a[3]+b[3]+c[3]+d[3])*.25,L=27+light*42+light**12*15+z*2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fillStyle='hsl('+(224-6*light)+' 81% '+L+'%)';ctx.fill();ctx.strokeStyle='hsl(220 82% '+(L-9)+'%)';ctx.stroke()}
 }
-function tick(t){if(!pause&&drag===null&&t-last>64&&scrollY<c.clientHeight+80&&!document.hidden&&!dlg.open){turn+=.004;last=t;draw()}frame=requestAnimationFrame(tick)}
+function tick(t){
+ frame=0
+ if(!c.isConnected||pause||document.hidden)return
+ if(drag===null&&t-last>64&&scrollY<c.clientHeight+80&&!dlg.open){turn+=.004;last=t;draw()}
+ frame=requestAnimationFrame(tick)
+}
+document.onvisibilitychange=()=>{if(!frame&&!pause&&!document.hidden&&c.isConnected)frame=requestAnimationFrame(tick)}
 function toggle(){let b=$('#motion');b.innerHTML=ico(pause?'play':'pause');b.setAttribute('aria-label',pause?'หมุนต่อ':'หยุดหมุน');KruIcons.render(b)}
-$('#motion').onclick=()=>{pause=!pause;toggle()};toggle()
+$('#motion').onclick=()=>{pause=!pause;toggle();if(!pause&&!frame)frame=requestAnimationFrame(tick)};toggle()
 c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag!==null){turn+=(e.clientX-drag)/90;drag=e.clientX;draw()}};c.onlostpointercapture=()=>drag=null
 c.tabIndex=0
 c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn+=e.key==='ArrowLeft'?-.14:.14;draw()}}
@@ -2815,7 +2821,7 @@ function browseTypes(){
 function search(){return '<form class="find">'+ico('search')+'<input type="search" id="query" placeholder="ค้นหาบทเรียน ใบงาน หรือข้อสอบ" aria-label="ค้นหา" autocomplete="off" value="'+esc(q)+'"><kbd>Ctrl K</kbd><button class="submitSearch" aria-label="ค้นหา">ค้นหา</button><div class="fly"></div></form>'}
 const opts=(a,f,v)=>a.map(x=>'<option value="'+esc(x)+'" '+(String(v)===String(x)?'selected':'')+'>'+f(x)+'</option>').join('')
 function render(){
-cancelAnimationFrame(frame);window.onresize=null;head()
+cancelAnimationFrame(frame);frame=0;document.onvisibilitychange=null;window.onresize=null;head()
 if(page<0){
 let show=ids=>ids.map(find).filter(x=>x&&!x.hidden&&!x.trash&&!x.draft)
 main.innerHTML='<div class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">คลังสื่อคณิตศาสตร์　/　ป.1 – ม.6</div><h1>วันนี้เรียนเรื่องอะไรดี</h1>'+search()+'<div class="terms row">ลองค้นหา '+['เศษส่วน','พีทาโกรัส','วงกลม'].map(t=>btn('query:'+t,t)).join('')+'</div></div><div class="figure"><div class="grid"></div><canvas id="knot" aria-label="ปมสามแฉก ลากเพื่อหมุน"></canvas><div class="fig row"><span> T (2, 3) </span><button id="motion"></button></div></div></div></div><div class="wrap"><h2 class="gradeHeading">เลือกชั้นเรียน</h2><div class="grades">'+['ประถมศึกษา','มัธยมต้น','มัธยมปลาย'].map((s,i)=>'<div><b>'+s+'</b><div class="row">'+grades.slice([0,6,9][i],[6,9,12][i]).map(x=>btn('grade:'+x,grade(x),'chip')).join('')+'</div></div>').join('')+'</div>'+shelf('เปิดล่าสุด',show(recent).slice(0,4),btn('clear','ล้างประวัติ','link'))+shelf('บทเรียนแนะนำ',show(['m3-circle-0','m3-quadratic-functions-0','m3-pyramid-cone-sphere-0','m3-statistics-box-plot-0','m4-functions-0','m2-pythagoras-0','p6-10-0','m2-prism-cylinder-0']).slice(0,4),btn('go:0','ดูทั้งหมด'+ico('arrow-right'),'link'))+browseTypes()+'</div>'
@@ -3480,7 +3486,7 @@ async function report(){
   let s='<h3>สถิติร้อยละ · '+ps.length+' ครั้ง</h3><p>เฉลี่ย '+round(mean)+' · ต่ำสุด '+round(Math.min(...ps))+' · สูงสุด '+round(Math.max(...ps))+' · SD ประชากร '+round(Math.sqrt(avg(ps.map(x=>(x-mean)**2))))+' · ผ่านเกณฑ์ '+round(100*ps.filter(v=>v>=threshold).length/ps.length)+'%</p>'+view([['0–<20','20–<40','40–<60','60–<80','80–100'],bins])
   if(!items.size)return s+'<p>ผลเดิมไม่มีข้อมูลคำตอบรายข้อ</p>'
   const rows=[['ข้อ','ได้รับข้อ','ถูก (%)','อำนาจจำแนก','การเลือกคำตอบ (ครั้ง)']]
-  const sameSet=group.every(z=>z.details.length===group[0].details.length&&z.details.every(q=>group[0].details.some(t=>t.qid===q.qid)))
+  const baseline=new Set(group[0].details.map(t=>t.qid)),sameSet=group.every(z=>z.details.length===baseline.size&&z.details.every(q=>baseline.has(q.qid)))
   for(const [id,a] of [...items].sort((a,b)=>a[0]-b[0])){
    const xs=a.map(([q])=>q.earned/q.points),ys=a.map(v=>v[1]),mx=avg(xs),my=avg(ys),counts=new Map(a[0][0].options.map(o=>[o,0]))
    let xx=0,yy=0,xy=0
@@ -3516,7 +3522,7 @@ async function report(){
   $('#confirm5').innerHTML=''
   const shown=filtered.slice(pg*30,pg*30+30)
   $('#export5').disabled=$('#purge5').disabled=!filtered.length
-  $('#scores').innerHTML='<p>พบ '+filtered.length+' ผล · <span id="selectCount"></span></p><div class="actions"><button class="outline" id="prev5">ก่อนหน้า</button>หน้า '+(pg+1)+' / '+Math.max(1,Math.ceil(filtered.length/30))+'<button class="outline" id="next5">ถัดไป</button></div>'+shown.map((x,i)=>'<details class="block"><summary><input type="checkbox" aria-label="เลือกผลที่ '+(pg*30+i+1)+'" style="width:24px" data-index="'+i+'" '+(selected.has(x.ref)?'checked':'')+'> '+esc(x.studentName||'—')+' · '+esc(x.room)+' เลขที่ '+esc(x.code)+' · '+esc(x.title)+' · '+x.score+'/'+x.total+' ('+round(pct(x))+'%) · '+date(x.done)+'</summary><p>'+esc(version(x))+' · '+esc(x.run.slice(0,8))+' · '+reason(x)+' · ใช้ '+(x.used??'—')+' วินาที · ออก '+(x.leaveCount??'—')+' ครั้ง รวม '+(x.totalAwaySeconds??'—')+' วินาที</p>'+(x.details.length?view([['ข้อเดิม','โจทย์','ตอบ','เฉลย','คะแนน'],...x.details.map(q=>[q.qid,q.text,q.answer||'ว่าง',q.correct,q.earned+'/'+q.points])]):'ไม่มีข้อมูลรายข้อ')+'</details>').join('')+stats(filtered)
+  $('#scores').innerHTML='<p>พบ '+filtered.length+' ผล · <span id="selectCount"></span></p><div class="actions"><button class="outline" id="prev5">ก่อนหน้า</button>หน้า '+(pg+1)+' / '+Math.max(1,Math.ceil(filtered.length/30))+'<button class="outline" id="next5">ถัดไป</button></div>'+shown.map((x,i)=>'<details class="block"><summary><input type="checkbox" aria-label="เลือกผลที่ '+(pg*30+i+1)+'" style="width:44px;height:44px;vertical-align:middle;cursor:pointer" data-index="'+i+'" '+(selected.has(x.ref)?'checked':'')+'> '+esc(x.studentName||'—')+' · '+esc(x.room)+' เลขที่ '+esc(x.code)+' · '+esc(x.title)+' · '+x.score+'/'+x.total+' ('+round(pct(x))+'%) · '+date(x.done)+'</summary><p>'+esc(version(x))+' · '+esc(x.run.slice(0,8))+' · '+reason(x)+' · ใช้ '+(x.used??'—')+' วินาที · ออก '+(x.leaveCount??'—')+' ครั้ง รวม '+(x.totalAwaySeconds??'—')+' วินาที</p>'+(x.details.length?view([['ข้อเดิม','โจทย์','ตอบ','เฉลย','คะแนน'],...x.details.map(q=>[q.qid,q.text,q.answer||'ว่าง',q.correct,q.earned+'/'+q.points])]):'ไม่มีข้อมูลรายข้อ')+'</details>').join('')+stats(filtered)
   function count(){$('#selectCount').textContent=selected.size?'เลือกส่งออกหรือล้าง '+selected.size+' ผล':'ส่งออกหรือล้างทุกผลตามตัวกรอง'}
   count()
   for(const el of $('#scores').querySelectorAll('[data-index]'))el.onchange=()=>{const id=shown[+el.dataset.index].ref;el.checked?selected.add(id):selected.delete(id);$('#confirm5').innerHTML='';count()}
