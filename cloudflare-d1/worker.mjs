@@ -11,7 +11,7 @@ function validate_(a){
  check_(plain_(r.t,150)&&r.t.trim()&&plain_(r.p,55)&&/^[a-z0-9-]+$/i.test(r.p),'INPUT')
  for(const k of ['hidden','trash','draft'])check_(r[k]===undefined||typeof r[k]==='boolean','INPUT')
  for(const k of ['sub','tags','d','ch','set'])check_(r[k]===undefined||plain_(r[k],2000),'INPUT')
- if(r.task)validTask_(r)
+ if(r.task){validTask_(r);validDates(r.task)}
  check_(plain_(r.url,2048)&&/^https:\/\/[a-z0-9.-]+(?::\d{1,5})?(?:[/?#][^\s\\]*)?$/i.test(r.url),'LINK')
  if(!r.trash&&!r.draft){check_(!seen.has(r.url),'DUPLICATE');seen.add(r.url)}
  }
@@ -56,17 +56,17 @@ function begin_(r,d,token,now){
  verify_(r&&r.task&&!r.draft&&!r.hidden&&!r.trash,'CLOSED');validTask_(r)
  for(let v of [d.room,d.code])verify_(typeof v==='string'&&/^[ก-๙A-Za-z0-9.\/_ -]{1,24}$/.test(v)&&v===v.trim())
  const studentName=typeof d.studentName==='string'?d.studentName.trim().replace(/ +/g,' '):''
- if(r.id==='circle-m3-20'){
+ if(r.k===2){
    verify_(studentName.length<=100&&/^[\p{L}\p{M} .’'-]+$/u.test(studentName)&&/\p{L}/u.test(studentName),'INPUT')
    verify_(/^[0-9]{1,3}$/.test(d.code)&&Number(d.code)>0&&/[ก-๙A-Za-z0-9]/.test(d.room),'INPUT')
  }else if(studentName)verify_(studentName.length<=100,'INPUT')
- let items=JSON.parse(JSON.stringify(r.task.items))
+ let items=JSON.parse(JSON.stringify(r.task.items));items.forEach((x,i)=>x.qid=x.fig||i+1)
  if(r.task.shuffle)shuffle_(items)
  for(let x of items)if(r.task.mix&&x.options.length){let correct=x.options[x.key];shuffle_(x.options);x.key=x.options.indexOf(correct)}
  return {guard:!!r.task.guard,token,start:now,end:r.task.minutes?now+r.task.minutes*60000:0,id:r.id,title:r.t,room:d.room,code:d.code,studentName,kind:r.k,reveal:r.task.reveal,items}
 }
 function student_(a){
- return {guard:a.guard,token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options,fig,topic})=>({text,points,options,fig,topic}))}
+ return {guard:a.guard,token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options,fig,topic,params})=>({text,points,options,fig,topic,params}))}
 }
 function finish_(a,d,now){
  if(a.result)return a.result
@@ -119,16 +119,17 @@ async function limit(db,key,n,ms){
  const r=await first(db,'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=? THEN 1 ELSE count+1 END, expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING count',key,now+ms,now,now);
  check_(r.count<=n,'WAIT');
 }
-async function login(db,env,d){
+async function login(db,env,d,req){
+ const bucket='teacher:'+await hash(req.headers.get('CF-Connecting-IP')||'unknown')
  check_(typeof env.KDM_PASSWORD==='string'&&env.KDM_PASSWORD.length>=16&&env.KDM_PASSWORD.length<=128,'SETUP');
- await limit(db,'teacher',5,300000);
+ await limit(db,bucket,5,300000);
  check_(typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN');
  const t=token(),key=await hash(env.KDM_PASSWORD+'\n'+t);
- await db.batch([query(db,'DELETE FROM limits WHERE key=?','teacher'),query(db,'DELETE FROM sessions WHERE expires<=?',Date.now()),query(db,'INSERT INTO sessions VALUES (?,?)',key,Date.now()+TTL_MS)]);
+ await db.batch([query(db,'DELETE FROM limits WHERE key=?',bucket),query(db,'DELETE FROM sessions WHERE expires<=?',Date.now()),query(db,'INSERT INTO sessions VALUES (?,?)',key,Date.now()+TTL_MS)]);
  return {...await catalog(db,true),token:t};
 }
 async function authorize(db,env,d){
- check_(typeof env.KDM_PASSWORD==='string'&&typeof d.token==='string'&&/^[a-f0-9-]{72}$/i.test(d.token),'EXPIRED');
+ check_(typeof env.KDM_PASSWORD==='string'&&env.KDM_PASSWORD.length>=16&&typeof d.token==='string'&&/^[a-f0-9-]{72}$/i.test(d.token),'EXPIRED');
  const key=await hash(env.KDM_PASSWORD+'\n'+d.token),now=Date.now();
  const r=await run(db,d.action==='logout'?'DELETE FROM sessions WHERE key=? AND expires>?':'UPDATE sessions SET expires=? WHERE key=? AND expires>?',...(d.action==='logout'?[key,now]:[now+TTL_MS,key,now]));
  check_(r.meta.changes===1,'EXPIRED');
@@ -162,20 +163,157 @@ function circleBank(){
  q(c,3,'PA และ PB สัมผัสวงกลมที่ A และ B ถ้า $\\angle APB=84^\\circ$ และ C อยู่บนส่วนโค้งใหญ่ AB จงหา $\\angle ACB$',[48,96,42,132],'รัศมีตั้งฉากกับเส้นสัมผัส จึงได้มุม AOB = 180 − 84 = 96° แล้วหารสองได้มุม ACB = 48°')
  return rows
 }
-const defaultCircle={topic:'all',count:20,time:30,leaves:3,sec:15,review:0,sheet:''}
+
 function configOf({topic,count,time,leaves,sec,review,sheet=''}) {
  check_(['angle','chord','tangent','all'].includes(topic)&&[5,10,15,20].includes(count)&&count<=({angle:10,chord:5,tangent:5,all:20})[topic]&&[10,15,20,30,45].includes(time)&&Number.isInteger(leaves)&&leaves>=1&&leaves<=50&&Number.isInteger(sec)&&sec>0&&sec<=600&&[0,1].includes(review),'INPUT')
  check_(typeof sheet==='string'&&(!sheet||/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{15,200}\/exec$/.test(sheet)),'LINK')
  return {topic,count,time,leaves,sec,review,sheet}
 }
-async function circleConfig(db,key){
- if(!key)return defaultCircle
- check_(typeof key==='string'&&/^[a-f0-9-]{72}$/.test(key),'INPUT')
- const row=await first(db,'SELECT config FROM circle_links WHERE id=?',key)
- check_(row,'CLOSED');return JSON.parse(row.config)
+// Additive migration. Legacy submissions never acquire invented item data.
+const migrate5 = async db=>{
+ try {await first(db,'SELECT version FROM kdm_schema WHERE version=5').then(v=>check_(v,'SETUP'));return}catch{}
+ await db.batch([
+ 'CREATE TABLE IF NOT EXISTS kdm_schema(version INTEGER PRIMARY KEY)',
+ 'CREATE TABLE IF NOT EXISTS circle_links(id TEXT PRIMARY KEY,config TEXT NOT NULL)',
+ 'CREATE TABLE IF NOT EXISTS question_banks(version INTEGER PRIMARY KEY,items TEXT NOT NULL,created INTEGER NOT NULL)',
+ 'CREATE TABLE IF NOT EXISTS answer_rows(attempt TEXT NOT NULL REFERENCES attempts(key) ON DELETE CASCADE,position INTEGER NOT NULL,detail TEXT NOT NULL,PRIMARY KEY(attempt,position))',
+ 'CREATE TABLE IF NOT EXISTS delete_plans(id TEXT PRIMARY KEY,owner TEXT NOT NULL,expires INTEGER NOT NULL,scope TEXT NOT NULL,stamp TEXT NOT NULL)',
+ 'CREATE INDEX IF NOT EXISTS attempt_page ON attempts(done DESC,key DESC)',
+ 'INSERT OR IGNORE INTO kdm_schema VALUES(5)'
+ ].map(s=>db.prepare(s)))
 }
-function pickBank(c){
- const group=circleBank().filter(q=>c.topic==='all'||c.topic===q.topic)
+const completed="done>0 AND COALESCE(json_extract(payload,'$.practice'),0)=0 AND json_extract(payload,'$.id')!='circle-practice'"
+async function getBank(db,version){
+ const b=version?await first(db,'SELECT * FROM question_banks WHERE version=?',version):await first(db,'SELECT * FROM question_banks ORDER BY version DESC LIMIT 1')
+ return b?{version:b.version,bank:JSON.parse(b.items)}:{version:0,bank:[]}
+}
+function windowOK(c){
+ const now=Date.now()
+ check_(!c.closed&&(!c.opens||now>=c.opens)&&(!c.closes||now<c.closes),'CLOSED')
+}
+function validDates(c){
+ for(const t of [c.opens,c.closes])check_(t==null||Number.isSafeInteger(t)&&t>=0&&t<8640000000000000,'INPUT')
+ check_(!c.opens||!c.closes||c.opens<c.closes,'INPUT')
+}
+async function roomConfig(db,key){
+ check_(typeof key==='string'&&/^[a-f0-9-]{72}$/i.test(key),'CLOSED')
+ const row=await first(db,'SELECT config FROM circle_links WHERE id=?',key)
+ check_(row,'CLOSED')
+ const c=JSON.parse(row.config)
+ check_(c.version,'CLOSED');windowOK(c);return c
+}
+function answerDetails(a,d){
+ return a.items.map((x,i)=>{
+  const v=d.answers[i],mc=x.options.length>0
+  if(mc)check_(v===''||/^[0-3]$/.test(v),'INPUT')
+  const correct=mc?v===String(x.key):same_(v,x.key)
+  return {qid:x.qid||i+1,text:x.text,answer:v===''?'':mc?x.options[Number(v)]:v,correct:mc?x.options[x.key]:x.key,points:x.points,earned:correct?x.points:0,options:x.options}
+ })
+}
+async function scorePage(db,d){
+ const before=d.before||[Number.MAX_SAFE_INTEGER,'']
+ check_(Number.isSafeInteger(before[0])&&typeof before[1]==='string','INPUT')
+ const items=await all(db,'SELECT key,done,payload FROM attempts WHERE '+completed+' AND (done,key)<(?,?) ORDER BY done DESC,key DESC LIMIT 101',...before)
+ const more=items.length>100
+ if(more)items.pop()
+ const scores=items.map(({key,payload})=>{
+  const a=JSON.parse(payload)
+  return {...scoreRow_(a),receipt:a.receipt||'',ref:key,version:a.version||'',run:a.run||'',link:undefined,details:[]}
+ })
+ if(items.length){
+  const links=new Map(scores.map(s=>[s.ref,s]))
+  const details=await all(db,'SELECT attempt,detail FROM answer_rows WHERE attempt IN (SELECT value FROM json_each(?)) ORDER BY attempt,position',JSON.stringify([...links.keys()]))
+  for(const v of details)links.get(v.attempt).details.push(JSON.parse(v.detail))
+ }
+ const tail=items.at(-1)
+ return {scores,next:more?[tail.done,tail.key]:null}
+}
+function scopeSQL(s){
+ const fragments=[completed],args=[]
+ check_(s&&typeof s==='object'&&['ids','filter','all'].includes(s.type),'INPUT')
+ if(s.type==='ids'){
+  check_(Array.isArray(s.ids)&&s.ids.length&&s.ids.every(k=>typeof k==='string'&&/^[0-9a-f]{64}$/.test(k)),'INPUT')
+  fragments.push('key IN (SELECT value FROM json_each(?))');args.push(JSON.stringify(s.ids))
+ }else if(s.type==='filter'){
+  for(const name of ['room','id','run','code','studentName','version'])if(s[name]){
+   check_(typeof s[name]==='string','INPUT')
+   fragments.push("json_extract(payload,'$."+name+"')=?");args.push(s[name])
+  }
+  for(const f of ['from','to'])if(s[f]){
+   check_(Number.isSafeInteger(s[f]),'INPUT');fragments.push(f==='from'?'done>=?':'done<?');args.push(s[f])
+  }
+  check_(args.length,'INPUT')
+ }
+ return {sql:fragments.join(' AND '),args}
+}
+async function purge(db,d,env,req){
+ const owner=await hash(d.token),now=Date.now()
+ if(d.action==='planDelete'){
+  await limit(db,'plan:'+owner,15,60000)
+  const {sql,args}=scopeSQL(d.scope)
+  const rows=await all(db,'SELECT key,done,(SELECT count(*) FROM answer_rows WHERE attempt=attempts.key) n FROM attempts WHERE '+sql+' ORDER BY key',...args)
+  check_(rows.length,'MISSING')
+  const plan=token()
+  await db.batch([query(db,'DELETE FROM delete_plans WHERE expires<=?',now),query(db,'INSERT INTO delete_plans VALUES(?,?,?,?,?)',plan,owner,now+120000,JSON.stringify(d.scope),await hash(JSON.stringify(rows)))])
+  return {plan,count:rows.length,answers:rows.reduce((s,r)=>s+r.n,0)}
+ }
+ check_(d.confirm===true&&typeof d.plan==='string','INPUT')
+ await limit(db,'reauth:'+owner,5,300000)
+ check_(typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN')
+ const p=await first(db,'SELECT * FROM delete_plans WHERE id=? AND owner=? AND expires>?',d.plan,owner,now)
+ check_(p,'EXPIRED')
+ const {sql,args}=scopeSQL(JSON.parse(p.scope))
+ const rows=await all(db,'SELECT key,done,(SELECT count(*) FROM answer_rows WHERE attempt=attempts.key) n FROM attempts WHERE '+sql+' ORDER BY key',...args)
+ check_(await hash(JSON.stringify(rows))===p.stamp,'CONFLICT')
+ // Same transaction: recheck the exact set, consume the confirmation and verify cascades.
+ const ids=JSON.stringify(rows.map(r=>r.key))
+ const [deleted,used,left,orphans]=await db.batch([
+ query(db,'DELETE FROM attempts WHERE '+sql+' AND key IN (SELECT value FROM json_each(?)) AND (SELECT count(*) FROM attempts WHERE '+sql+')=? AND EXISTS(SELECT 1 FROM delete_plans WHERE id=? AND owner=? AND expires>?)',...args,ids,...args,rows.length,d.plan,owner,Date.now()),
+ query(db,'DELETE FROM delete_plans WHERE id=?',d.plan),
+ query(db,'SELECT count(*) n FROM attempts WHERE key IN (SELECT value FROM json_each(?))',ids),
+ query(db,'SELECT count(*) n FROM answer_rows WHERE attempt IN (SELECT value FROM json_each(?))',ids)
+ ])
+ check_(deleted.meta.changes===rows.length&&used.meta.changes===1&&!left.results[0].n&&!orphans.results[0].n,'CONFLICT')
+ return {deleted:deleted.meta.changes}
+}
+async function teacher5(db,d,env,req){
+ if(d.action==='scorePage')return scorePage(db,d)
+ if(['planDelete','confirmDelete'].includes(d.action))return purge(db,d,env,req)
+ if(d.action==='storage'){
+ const r=await query(db,'SELECT count(*) n,min(done) oldest,max(done) newest,(SELECT count(*) FROM answer_rows) answers,(SELECT count(*) FROM question_banks) versions FROM attempts WHERE '+completed).all()
+ return {...r.results[0],bytes:r.meta?.size_after??null}
+ }
+ if(d.action==='circleBank')return getBank(db)
+ if(d.action==='importBank'){
+ await limit(db,'bank:'+await hash(d.token),8,60000)
+ const bank=d.bank
+ check_(Array.isArray(bank)&&bank.length===20&&bank.every(q=>q&&Object.keys(q).every(k=>['text','options','key','fig','topic','level','why','points','params'].includes(k))),'INPUT')
+ validTask_({k:2,task:{items:bank,minutes:30,mix:true,shuffle:true,reveal:false}})
+ check_(new Set(bank.map(q=>q.text.trim())).size===20,'INPUT')
+ const practice=circleBank()
+ bank.forEach((q,i)=>check_(q.fig===i+1&&q.level===practice[i].level&&q.topic===practice[i].topic&&q.points===1&&q.options.length===4&&q.why.trim()&&!practice.some(p=>p.text===q.text)&&Array.isArray(q.params)&&q.params.length<=6&&q.params.every(v=>Number.isFinite(v)&&v>=0&&v<=360),'INPUT'))
+ const result=await run(db,'INSERT INTO question_banks(items,created) VALUES(?,?)',JSON.stringify(bank),Date.now())
+ return {version:result.meta.last_row_id}
+ }
+ if(d.action==='circleLink'){
+ const config=configOf(d.config),link=token(),{version}=await getBank(db)
+ check_(version,'BANK');validDates(d.config)
+ Object.assign(config,{version,opens:d.config.opens||0,closes:d.config.closes||0,run:crypto.randomUUID()})
+ await run(db,'INSERT INTO circle_links VALUES (?,?)',link,JSON.stringify(config))
+ return {link}
+ }
+ if(d.action==='rounds'){
+ const rows=await all(db,"SELECT id,config FROM circle_links WHERE json_extract(config,'$.version') IS NOT NULL ORDER BY rowid DESC")
+ return {rounds:rows.map(({id,config})=>{const {version,run,opens,closes,closed,count}=JSON.parse(config);return {id,version,run,opens,closes,closed,count}})}
+ }
+ if(d.action==='closeRound'){
+ check_((await run(db,"UPDATE circle_links SET config=json_set(config,'$.closed',1) WHERE id=?",d.link)).meta.changes===1,'MISSING')
+ return {}
+ }
+ check_(false,'INPUT')
+}
+function pickBank(c,bank){
+ const group=bank.filter(q=>c.topic==='all'||c.topic===q.topic)
  if(c.topic!=='all')return shuffle_(group).slice(0,c.count)
  const plan={5:[2,2,1],10:[3,5,2],15:[4,8,3],20:[6,10,4]}[c.count]
  return plan.flatMap((n,i)=>shuffle_(group.filter(q=>q.level===i+1)).slice(0,n))
@@ -183,9 +321,10 @@ function pickBank(c){
 async function action(db,env,d,req){
  check_(d&&typeof d.action==='string','INPUT');
  if(d.action==='catalog')return catalog(db);
- if(d.action==='login')return login(db,env,d);
+ if(d.action==='login')return login(db,env,d,req);
+ if(d.action==='practiceBank')return {bank:circleBank()}
  if(d.action==='circleConfig'){
- const {sheet,...cfg}=await circleConfig(db,d.link)
+ const {sheet,...cfg}=await roomConfig(db,d.link)
  return {cfg,linked:!!sheet}
  }
  if(d.action==='begin'){
@@ -193,12 +332,21 @@ async function action(db,env,d,req){
   await limit(db,'begin:'+await hash((env.KDM_PASSWORD||'')+ip),45,60000);
   const a=await latest(db),t=token()
  let r=a.rows.find(r=>r.id===d.id),c
- if(r&&d.id==='circle-m3-20'&&d.circle===2){
-   c=d.practice?configOf({...d.config,sheet:'',review:0}):await circleConfig(db,d.link)
-   r={...r,task:{items:pickBank(c),minutes:c.time,guard:true,reveal:!!c.review,shuffle:true,mix:true}}
+ if(d.id==='circle-m3-20'){
+   check_(d.circle===2&&!d.practice,'CLOSED')
+   c=await roomConfig(db,d.link)
+   const {bank}=await getBank(db,c.version)
+   check_(bank.length===20,'BANK')
+   if(!r)r={id:d.id,k:2,t:'วงกลม ม.3'}
+   r={...r,task:{items:pickBank(c,bank),minutes:c.time,guard:true,reveal:!!c.review,shuffle:true,mix:true}}
  }
+ check_(r?.task,'CLOSED');windowOK(r.task)
  const v=begin_(r,d,t,Date.now())
- if(c){v.circle=c;v.practice=!!d.practice;v.link=d.link||''}
+ if(c){v.circle=c;v.run=c.run;v.version='C'+c.version}
+ else v.version='R'+a.rev
+ const stop=c?.closes||r.task.closes
+ if(stop)v.end=Math.min(v.end||stop,stop)
+ check_(!v.end||v.end>v.start,'CLOSED')
   const key=await hash(t);
   delete v.token;
   await run(db,'INSERT INTO attempts(key,payload) VALUES (?,?)',key,JSON.stringify(v));
@@ -214,13 +362,22 @@ async function action(db,env,d,req){
  a.totalAwaySeconds=Math.min(86400,Math.max(0,Number(d.totalAwaySeconds)||0))
  if(a.leaveCount>=a.circle.leaves||a.totalAwaySeconds>a.circle.sec)d.reason='hidden'
  }
- const out=finish_(a,d,Date.now());delete a.items;
- if(a.circle){a.used=Math.round((a.done-a.start)/1000);if(a.practice)a.id='circle-practice'}
+ const out=finish_(a,d,Date.now())
+ const details=answerDetails(a,d)
+ delete a.items;a.used=Math.round((a.done-a.start)/1000)
+ const sheet=a.circle?.sheet
+ if(a.circle)delete a.circle.sheet
+ delete a.link
  
-  const changed=await run(db,'UPDATE attempts SET payload=?,done=? WHERE key=? AND done=0',JSON.stringify(a),a.done,key);
-  if(changed.meta.changes&&a.circle?.sheet&&!a.practice){
+ const receipt=crypto.randomUUID();a.receipt=receipt;out.receipt=receipt
+ 
+  const [changed]=await db.batch([
+   query(db,'UPDATE attempts SET payload=?,done=? WHERE key=? AND done=0',JSON.stringify(a),a.done,key),
+   query(db,"INSERT INTO answer_rows(attempt,position,detail) SELECT ?,CAST(key AS INTEGER),value FROM json_each(?) WHERE EXISTS(SELECT 1 FROM attempts WHERE key=? AND json_extract(payload, '$.receipt')=?)",key,JSON.stringify(details),key,receipt)
+  ])
+  if(changed.meta.changes&&sheet&&!a.practice){
  try{
- const res=await fetch(a.circle.sheet,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...scoreRow_(a),key}),signal:AbortSignal.timeout(12000)})
+ const res=await fetch(sheet,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...scoreRow_(a),key}),signal:AbortSignal.timeout(12000)})
  out.synced=res.ok&&(await res.text()).trim()==='OK'
  }catch{out.synced=false}
  }
@@ -228,14 +385,8 @@ async function action(db,env,d,req){
  }
  await authorize(db,env,d);
  if(d.action==='logout')return {};
- if(d.action==='circleBank')return {bank:circleBank()}
- if(d.action==='circleLink'){
- const config=configOf(d.config),link=token()
- await run(db,'CREATE TABLE IF NOT EXISTS circle_links(id TEXT PRIMARY KEY,config TEXT NOT NULL)')
- await run(db,'INSERT INTO circle_links VALUES (?,?)',link,JSON.stringify(config))
- return {link}
- }
- if(d.action==='scores')return {scores:(await all(db,"SELECT payload FROM attempts WHERE done>0 AND coalesce(json_extract(payload, '$.practice'),0)=0 ORDER BY done DESC LIMIT 10000")).map(r=>scoreRow_(JSON.parse(r.payload)))};
+ if(['storage','scorePage','planDelete','confirmDelete','circleBank','circleLink','importBank','rounds','closeRound'].includes(d.action))return teacher5(db,d,env,req)
+ if(d.action==='scores')return {scores:(await all(db,'SELECT payload FROM attempts WHERE '+completed+' ORDER BY done DESC')).map(r=>scoreRow_(JSON.parse(r.payload)))};
  if(d.action==='read')return catalog(db,true);
  check_(d.action==='save'||d.action==='restore','INPUT');
  const old=await latest(db);
@@ -272,6 +423,6 @@ export default {async fetch(req,env){
   }
   // One SQL read on normal requests, table creation only on initial deployment.
   try{await first(env.DB,'SELECT rev FROM revisions LIMIT 1')}catch{await initialize(env.DB)}
-  return response({ok:true,...await action(env.DB,env,d,req)});
+  await migrate5(env.DB);return response({ok:true,...await action(env.DB,env,d,req)});
  }catch(e){return response({ok:false,error:e.tag||'SERVER'})}
 }};
