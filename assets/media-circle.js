@@ -1,3 +1,42 @@
+// Keep the classroom usable on devices where 3D acceleration is unavailable.
+const circleSurface=document.createElement('canvas')
+const circleContext=window.THREE && (circleSurface.getContext('webgl2',{alpha:true,antialias:true}) || circleSurface.getContext('webgl',{alpha:true,antialias:true}))
+if(!circleContext){
+ const fallback=document.createElement('section')
+ fallback.style.cssText='margin:0 auto;padding:16px;max-width:800px;overflow:auto;width:100%;font-size:17px'
+ fallback.innerHTML=`<style>#flat-mode button,#flat-mode a{display:inline-flex;align-items:center;padding:8px 12px;min-height:44px;border:1px solid #8097b5;border-radius:10px;margin:3px}#flat-mode button[aria-pressed=true]{background:#1d4ed8;color:white}#flat-mode input{width:100%;height:44px}#flat-mode svg{background:#f8fafc;width:100%;max-height:48vh;border-radius:16px}#flat-mode h1{font-size:26px;font-weight:bold;margin-top:16px}#flat-mode p{margin:8px 0}html.dark #flat-mode{background:#111827;color:white}</style>
+ <a class="back-library" href="index.html?grade=m3">กลับคลังสื่อ</a><button id="btn-theme">สลับธีม</button>
+ <h1>วงกลม ม.3</h1><p>อุปกรณ์นี้เปิดภาพ 3 มิติไม่ได้ ลองปรับรูป 2 มิติด้านล่าง</p>
+ <div id="flat-tabs"><button>ส่วนประกอบ</button><button>มุมในวงกลม</button><button>คอร์ด</button><button>เส้นสัมผัส</button></div>
+ <svg id="flat-view" viewBox="0 0 420 320" role="img" aria-label="ภาพวงกลมประกอบคำอธิบาย"></svg>
+ <label><span id="flat-label"></span><input id="flat-slider" type="range" min="10" max="80" value="45"></label>
+ <p id="flat-caption" aria-live="polite"></p><button id="retry-3d">ลองเปิดภาพ 3 มิติอีกครั้ง</button>`
+ fallback.id='flat-mode'
+ document.body.replaceChildren(fallback)
+ const slider=fallback.querySelector('input'),buttons=[...fallback.querySelectorAll('#flat-tabs button')]
+ let lesson=0
+ function updateFlat(){
+  const v=Number(slider.value),theta=v*Math.PI/180
+  const x=210+116*Math.cos(theta),y=160-116*Math.sin(theta)
+  const p=210-116*Math.cos(theta)
+  const shapes=[
+   'M94 160H326 M210 160L'+x+' '+y,
+   'M'+p+' '+(320-y)+'L210 44L'+x+' '+(320-y)+'L210 160Z',
+   'M'+p+' '+y+'H'+x+'L210 160V'+y,
+   'M210 160L'+x+' '+y+'m'+(-80*Math.sin(theta))+' '+(-80*Math.cos(theta))+'l'+160*Math.sin(theta)+' '+160*Math.cos(theta)
+  ]
+  const captions=['เส้นผ่านศูนย์กลางยาวสองเท่าของรัศมี','มุมที่ศูนย์กลาง '+(180-2*v)+'° และมุมที่เส้นรอบวง '+(90-v)+'° รองรับส่วนโค้งเดียวกัน','เส้นจากศูนย์กลางที่ตั้งฉากกับคอร์ดจะแบ่งครึ่งคอร์ด คอร์ดจะสั้นลงเมื่อห่างจากศูนย์กลางมากขึ้น','ที่จุดสัมผัส รัศมีกับเส้นสัมผัสทำมุม 90° เสมอ']
+  fallback.querySelector('#flat-view').innerHTML='<circle cx="210" cy="160" r="116" stroke="#183558" fill="none" stroke-width="3"/><path d="'+shapes[lesson]+'" stroke="#1d4ed8" stroke-width="3" fill="none"/><circle cx="210" cy="160" r="5" fill="#c25a00"/><text x="199" y="152" fill="#12233f">O</text>'
+  fallback.querySelector('#flat-caption').textContent=captions[lesson]
+  fallback.querySelector('#flat-label').textContent=['หมุนรัศมี','เปลี่ยนขนาดส่วนโค้ง','เลื่อนคอร์ด','ย้ายจุดสัมผัส'][lesson]
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===lesson)))
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{lesson=i;updateFlat()})
+ slider.oninput=updateFlat
+ fallback.querySelector('#retry-3d').onclick=()=>location.reload()
+ updateFlat()
+ window.KruSceneReady=true
+}else{
 // =========================================================
     // 1. Built-in CSS2DRenderer & CSS2DObject (pointer-events: none)
     // =========================================================
@@ -137,7 +176,7 @@
     }
     applyCamera();
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ canvas:circleSurface, context:circleContext, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;
@@ -1047,9 +1086,13 @@
     // 10. Animation Loop
     // =========================================================
     let demoT = 0, pulseT = 0;
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+    let inView=true
+    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting}).observe(container)
     function animate() {
       requestAnimationFrame(animate);
-      pulseT += 0.05;
+      if(!inView||document.hidden||document.documentElement.classList.contains('mission-open'))return
+      pulseT = reducedMotion.matches ? 0 : pulseT+0.05;
       const ps = 1 + Math.sin(pulseT) * 0.12;
       pulseRings.forEach(r => r.scale.set(ps, ps, 1));
 
@@ -1094,3 +1137,5 @@
     renderScene();
     animate();
 window.KruSceneReady = true;
+
+}
