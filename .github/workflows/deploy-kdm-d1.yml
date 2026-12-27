@@ -73,7 +73,7 @@ jobs:
           if(!uuid.test(id||'')) throw Error('Cloudflare did not return a valid D1 ID.');
           const db=await cf('/d1/database/'+id);
           const subdomain=await cf('/workers/subdomain');
-          if(subdomain.subdomain!=='kiattisak-iskdo')throw Error('Unexpected Workers subdomain');
+          if(subdomain.subdomain!=='kru-do')throw Error('Unexpected Workers subdomain');
           if(db.name!=='kru-do-math') throw Error('Select only the separate kru-do-math database.');
           const started=new Date().toISOString();
           const recovery=await cf('/d1/database/'+id+'/time_travel/bookmark');
@@ -114,7 +114,7 @@ jobs:
           node --input-type=module <<'JS'
           import {appendFileSync} from 'node:fs';
           const url=process.env.ENDPOINT;
-          if(url!=='https://kru-do-math-api.kiattisak-iskdo.workers.dev/api') throw Error('Unexpected endpoint');
+          if(url!=='https://kru-do-math-api.kru-do.workers.dev/api') throw Error('Unexpected endpoint');
           async function api(action,values={}){
             const r=await fetch(url,{method:'POST',headers:{Origin:'https://hedwigzzz.github.io','Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...values}),signal:AbortSignal.timeout(30000)});
             if(r.headers.get('access-control-allow-origin')!=='https://hedwigzzz.github.io') throw Error('Unexpected CORS');
