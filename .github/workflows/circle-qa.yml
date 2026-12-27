@@ -1,0 +1,32 @@
+name: Circle exam browser QA
+on:
+  push:
+    branches: [feature/kdm-cloudflare-d1]
+    paths: ['.github/workflows/circle-qa.yml','qa.cjs','next.html','newmanager.js']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node qa.cjs
+      - run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          import xml.etree.ElementTree as E
+          with ZipFile('test.xlsx') as z:
+            for i in [1,2]:
+              s=z.read(f'xl/worksheets/sheet{i}.xml').decode()
+              E.fromstring(s)
+              assert '3/1' in s
+              if i==1: assert 'สลับหน้า' in s
+          print('Workbook OK')
+          PY
