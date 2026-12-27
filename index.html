@@ -159,7 +159,119 @@ dialog.exam{width:min(834px,100vw);max-width:100vw;max-height:100dvh;border:1px 
 .exam.sealed #paper>:not(.sticky){display:none!important}
 .exam.sealed #msg{font-size:16px}
 @media(max-width:560px){dialog.exam{margin:auto;border-radius:14px;padding:12px}.exam h2{font-size:16px}.exam .schema{padding-bottom:14px}.exam .answer{font-size:16px;padding:9px;gap:6px}.exam .testbar{font-size:13px;padding:11px}.exam #left{font-size:15px}.exam nav.qnav{grid-template-columns:repeat(5,1fr)}.examEntry #identity{grid-template-columns:1fr}.examEntry #identity label{font-size:15px}.exam .brandExam{display:none}}
-</style></head>
+</style><style id="classroom-layout">
+body{--paper:#f8faff;--navy:#0f2344;--blue:#1d4ed8;--mut:#50627b;--btn:#1d4ed8;--wash:#edf4ff;--line:#dce5f1;background:var(--paper)}
+body.dark{--paper:#0b1120;--bg:#111827;--navy:#f8fafc;--blue:#93c5fd;--mut:#b8c7db;--wash:#192c48;--line:#33465e;--btn:#2563eb}
+header.wrap{width:100%;padding-inline:max(4%,(100% - 1184px)/2);background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{width:min(1184px,92%)}
+header .tools{gap:7px}
+header button,main button,footer button,dialog button:not(.qnav button),dialog .actions a{min-height:44px;min-width:44px}
+.ic,.save,.fig button{height:44px;width:44px}
+header nav button{padding-inline:5px}
+header .logo svg{width:37px}
+header .primary{border-radius:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+main .hero{width:min(1184px,92%);margin:28px auto 0;background:linear-gradient(115deg,var(--bg) 16%,var(--wash));border:1px solid var(--line);border-radius:26px;overflow:visible}
+.hero .wrap{width:100%;min-height:295px;padding-inline:4%}
+.hero .copy{width:59%;padding:36px 0 28px;z-index:3}
+.hero .figure{right:0;width:43%;border-radius:24px}
+.hero .grid{background-size:29px 29px}
+.hero h1{font-size:clamp(33px,3.75vw,50px);margin:10px 0 20px;letter-spacing:-.03em}
+.eyebrow:before{display:none}
+.terms.row{gap:8px;margin-top:6px}
+.terms button{padding:0 7px;border:0;color:var(--blue);font-weight:550}
+.terms button:hover{text-decoration:underline}
+.find{border-radius:16px;padding:6px 7px 6px 16px;gap:9px}
+.find .submitSearch{border-radius:11px;background:#1d4ed8;color:white;padding:0 17px;font-weight:600}
+.find kbd{cursor:default}
+.find input:focus{outline:none}
+.fly{top:calc(100% + 7px);max-height:min(48dvh,360px);overflow:auto}
+.fly button,.palette button.hit{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:10px;border-radius:9px}
+.hit small,.fly small{flex:none;color:var(--mut)}
+.gradeHeading{margin:27px 0 12px}
+.grades{grid-template-columns:2fr 1fr 1fr;gap:20px;padding:0;border:0}
+.grades>div+div{padding:0;border:0}
+.grades b{color:var(--mut);font-size:14px}
+.grades .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.grades>div:first-child .row{grid-template-columns:repeat(6,1fr)}
+.grades .chip{background:var(--bg);width:100%;border-radius:12px;transition:transform .15s,border-color .15s}
+main .wrap>section{margin:30px 0;padding:0}
+.cards{gap:18px}
+.cards .item{background:var(--bg);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,transform .22s;overflow-wrap:anywhere}
+.cards:not(.list) .thumb{border-radius:17px 17px 0 0}
+.cards:not(.list) .item>div{padding:14px 16px 17px}
+.item .label{margin:0;font-size:14px;line-height:1.5}
+.item .title{min-height:44px;margin:0;display:block;line-height:1.5}
+.list .item{padding:12px}
+.list .item>div{min-width:0}
+.save.on{background:#dbeafe}
+.cards .item:focus-within{border-color:var(--blue)}
+@media(hover:hover){.cards .item:hover{transform:translateY(-3px);border-color:#87aff3}}
+.sections{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.sections button{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--bg);padding:20px;border:1px solid var(--line);border-radius:16px;text-align:left;font-weight:600}
+.sections button:hover{color:var(--blue);border-color:currentColor}
+.sections strong{color:var(--blue);font:600 23px Arial}
+.catalog .wrap{padding-top:22px}
+.catalog .filters select{min-height:44px;background:var(--bg)}
+#suggest button{min-height:44px}
+.palette input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:var(--navy);background:var(--paper)}
+.palette .hit:is(:hover,[aria-selected=true]){background:var(--wash);color:var(--blue)}
+.palette #hits{margin:12px 0}
+.palette form{display:block}
+.palette .primary{width:100%;justify-content:center}
+dialog.resource>.bar,dialog.palette>.bar{position:sticky;top:-1px;background:var(--bg);z-index:2;padding-block:6px}
+dialog.resource .actions{flex-wrap:wrap}
+dialog[open]:is(.resource,.palette){animation:reveal .24s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:1080px){
+header.wrap{height:auto;display:flex;flex-wrap:wrap;gap:4px;padding-top:10px;padding-bottom:6px}
+header nav{width:100%;order:3;justify-content:space-between;gap:4px}
+.grades{gap:12px}
+.cards:not(.list){grid-template-columns:repeat(3,minmax(0,1fr))}
+.find kbd{display:none}
+}
+@media(max-width:760px){
+header.wrap{padding-inline:4%;gap:2px}
+header .tools{gap:0}
+header .logo{font-size:16px;gap:5px}
+header .logo svg{width:29px;height:31px}
+header .tools #teacher{background:none;color:var(--navy);font-size:0;width:44px;padding:0;gap:0;justify-content:center;border:none}
+header .tools #teacher svg{display:block}
+.hero .find input::placeholder{font-size:14px}
+header nav button{font-size:14px;padding-inline:2px;letter-spacing:-.02em}
+main .hero{margin-top:16px;border-radius:20px}
+.hero .wrap{min-height:0;display:block;padding:0 15px}
+.hero .copy{width:100%;padding:20px 0 0}
+.hero h1{font-size:clamp(27px,7.7vw,38px);margin:7px 0 12px}
+.hero .figure{width:100%;height:136px;position:relative}
+.hero .fig{right:0;bottom:10px}
+.find{padding:5px 5px 5px 10px;height:56px;gap:5px}
+.find input{font-size:16px}
+.find .submitSearch{padding:0 11px;font-size:14px}
+.terms.row{font-size:13px;gap:3px}
+.terms.row button{padding:0 4px}
+.gradeHeading{margin:19px 0 8px}
+.grades{grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.grades>div:first-child .row{grid-template-columns:repeat(3,1fr)}
+.grades .row{gap:6px}
+.grades .chip{padding:0}
+main .wrap>section{margin:22px 0}
+.cards:not(.list),.sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards:not(.list) .item>div{padding:10px}
+.item .label{font-size:12px}
+.item .title{font-size:16px}
+.sections button{padding:12px;font-size:14px}
+.sections strong{font-size:18px}
+dialog[open]:is(.resource,.palette){margin:auto auto 0;width:100%;max-width:none;border-radius:22px 22px 0 0;padding:12px 17px max(25px,env(safe-area-inset-bottom));max-height:91dvh}
+dialog.palette{min-height:65dvh}
+.catalog .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog .filters select{width:100%}
+.catalog .choice{justify-self:start}
+.list .item{padding:9px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body><script src="assets/kdm-config.js?v=3.5"></script><header class="wrap"><button class="logo" data-a="home"><svg width="39" height="41" viewBox="0 0 40 42" fill="none"><path d="M2 11 20 1 38 11 20 21Z" fill="#326dea"/><path d="M2 14 18.5 23.3V41L2 31Z" fill="currentColor"/><path d="M38 14 21.5 23.3V41L38 31Z" fill="#164ebd"/><path d="M11 16 29 6" stroke="white" stroke-width="2"/></svg><span>KRU DO <strong>MATH</strong></span></button><nav></nav><div class="tools"><button class="primary" id="teacher" data-a="teacher">พื้นที่ครู</button></div></header>
 <main></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
 <script>// Local subset of Lucide 1.8.0. Include the license in exported HTML as well.
@@ -2632,7 +2744,7 @@ function note(t){clearTimeout(tm);let el=$('#toast');(dlg.open?dlg:document.body
 function head(){
 $('nav').innerHTML=['หน้าแรก',...cats.slice(0,4)].map((t,i)=>btn(i?'go:'+ (i-1):"home",i===3?"ข้อสอบ":i===4?"เกม":t,page===i-1?'on':'')).join('')
 $('.tools').innerHTML=icon('go:4','bookmark','รายการโปรด',page===4?'ic on':'ic')+icon('theme',document.body.classList.contains('dark')?'sun':'moon','เปลี่ยนธีม')+btn('teacher',ico('lock')+'พื้นที่ครู','primary')
-$('.tools [data-a=teacher]').id='teacher';KruIcons.render($('header'))
+$('.tools [data-a=teacher]').id='teacher';$('#teacher').setAttribute('aria-label','พื้นที่ครู');KruIcons.render($('header'))
 }
 function knot(){
 const c=$('#knot'),ctx=c.getContext('2d'),{sin,cos,PI}=Math,sub=(a,b)=>a.map((x,i)=>x-b[i]),unit=v=>v.map(x=>x/Math.hypot(...v)),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],point=t=>[(2+cos(3*t))*cos(2*t),(2+cos(3*t))*sin(2*t),sin(3*t)],N=c.clientWidth<470?90:120,M=16,verts=[]
@@ -2655,6 +2767,8 @@ function tick(t){if(!pause&&drag===null&&t-last>64&&scrollY<c.clientHeight+80&&!
 function toggle(){let b=$('#motion');b.innerHTML=ico(pause?'play':'pause');b.setAttribute('aria-label',pause?'หมุนต่อ':'หยุดหมุน');KruIcons.render(b)}
 $('#motion').onclick=()=>{pause=!pause;toggle()};toggle()
 c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag!==null){turn+=(e.clientX-drag)/90;drag=e.clientX;draw()}};c.onlostpointercapture=()=>drag=null
+c.tabIndex=0
+c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn+=e.key==='ArrowLeft'?-.14:.14;draw()}}
 window.onresize=draw;draw();frame=requestAnimationFrame(tick)
 }
 const colors=['#e5effe','#f8eee0','#e4f2ed','#eeeafd','#fae9e6']
@@ -2662,13 +2776,49 @@ function cover(r,i){return '<button class="thumb" style="--tint:'+colors[i%5]+'"
 function card(r,i){return '<article class="item">'+cover(r,i)+'<div><div class="label">'+grade(r.g)+'　/　'+cats[r.k]+'</div>'+btn('detail:'+r.id,esc(r.t),'title')+'</div>'+icon('fav:'+r.id,'bookmark',fav.includes(r.id)?'เลิกบันทึก':'บันทึก','ic save '+(fav.includes(r.id)?'on':''))+'</article>'}
 const cards=arr=>arr.map(card).join('')||'<div class="empty">ไม่พบรายการ</div>'
 function shelf(title,a,action=''){return a.length?'<section><div class="bar"><h2>'+title+'</h2>'+action+'</div><div class="cards">'+cards(a)+'</div></section>':''}
-function search(){return '<form class="find">'+ico('search')+'<input type="search" id="query" placeholder="ค้นหาบทเรียน ใบงาน หรือข้อสอบ" aria-label="ค้นหา" autocomplete="off" value="'+esc(q)+'"><button aria-label="ค้นหา"><kbd>Ctrl K</kbd></button><div class="fly"></div></form>'}
+function hint(r){
+ return esc(r.t)+'<small>'+grade(r.g)+' · '+['สื่อสอน','ใบงาน','ข้อสอบ','เกม'][r.k]+'</small>'
+}
+function shortcuts(){
+ modal('ค้นหาทุกหมวด','<form><input type="search" id="lookup" aria-label="ชื่อบทหรือชั้นเรียน" autocomplete="off" placeholder="เช่น วงกลม ม.3"><div id="hits" role="listbox" aria-label="ผลการค้นหา"></div><button class="primary" type="submit"></button></form>')
+ dlg.classList.add('palette')
+ const input=$('#lookup'),hits=$('#hits'),form=input.form
+ input.value=q
+ function update(){
+  const all=ranked(live(),input.value)
+  hits.innerHTML=all.slice(0,6).map(r=>btn('detail:'+r.id,hint(r),'hit')).join('')||'<p>ไม่พบรายการ ลองเปลี่ยนชื่อบทหรือระดับชั้น</p>'
+  Array.from(hits.children).forEach((b,i)=>{if(b.tagName==='BUTTON'){b.id='hit'+i;b.setAttribute('role','option')}})
+  form.querySelector('[type=submit]').textContent='ดูผลทั้งหมด · '+all.length+' รายการ'
+  input.removeAttribute('aria-activedescendant')
+ }
+ input.setAttribute('role','combobox');input.setAttribute('aria-expanded','true');input.setAttribute('aria-controls','hits')
+ input.oninput=update
+ input.onkeydown=e=>{
+  const choices=Array.from(hits.querySelectorAll('button'))
+  if(!choices.length||e.isComposing)return
+  let i=choices.findIndex(b=>b.getAttribute('aria-selected')==='true')
+  if(e.key==='Enter'&&i>=0){e.preventDefault();choices[i].click();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return
+  e.preventDefault()
+  i=e.key==='ArrowDown'?(i+1)%choices.length:(i<=0?choices.length:i)-1
+  choices.forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)))
+  input.setAttribute('aria-activedescendant',choices[i].id)
+  choices[i].scrollIntoView({block:'nearest'})
+ }
+ form.onsubmit=e=>{e.preventDefault();dlg.close();go(5,'',input.value)}
+ update();input.select();input.focus()
+}
+function browseTypes(){
+ const visible=live()
+ return '<section><h2>เลือกตามประเภท</h2><div class="sections">'+['สื่อการสอน','ใบงาน','ข้อสอบ','เกม'].map((name,k)=>btn('go:'+k,name+'<strong>'+visible.filter(r=>r.k===k).length+'</strong>')).join('')+'</div></section>'
+}
+function search(){return '<form class="find">'+ico('search')+'<input type="search" id="query" placeholder="ค้นหาบทเรียน ใบงาน หรือข้อสอบ" aria-label="ค้นหา" autocomplete="off" value="'+esc(q)+'"><kbd>Ctrl K</kbd><button class="submitSearch" aria-label="ค้นหา">ค้นหา</button><div class="fly"></div></form>'}
 const opts=(a,f,v)=>a.map(x=>'<option value="'+esc(x)+'" '+(String(v)===String(x)?'selected':'')+'>'+f(x)+'</option>').join('')
 function render(){
 cancelAnimationFrame(frame);window.onresize=null;head()
 if(page<0){
 let show=ids=>ids.map(find).filter(x=>x&&!x.hidden&&!x.trash&&!x.draft)
-main.innerHTML='<div class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">ชั้น ป.1 – ม.6</div><h1>คลังสื่อ<span>คณิตศาสตร์</span></h1>'+search()+'<div class="terms row">ลองค้นหา '+['เศษส่วน','พีทาโกรัส','วงกลม'].map(t=>btn('query:'+t,t)).join('')+'</div></div><div class="figure"><div class="grid"></div><canvas id="knot" aria-label="ปมสามแฉก ลากเพื่อหมุน"></canvas><div class="fig row"><span> T (2, 3) </span><button id="motion"></button></div></div></div></div><div class="wrap"><div class="grades">'+['ประถมศึกษา','มัธยมศึกษาตอนต้น','มัธยมศึกษาตอนปลาย'].map((s,i)=>'<div><b>'+s+'</b><div class="row">'+grades.slice([0,6,9][i],[6,9,12][i]).map(x=>btn('grade:'+x,grade(x),'chip')).join('')+'</div></div>').join('')+'</div>'+shelf('เปิดล่าสุด',show(recent).slice(0,4),btn('clear','ล้างประวัติ','link'))+shelf('บทเรียนแนะนำ',show(['m4-functions-0','m2-pythagoras-0','p6-10-0','m2-prism-cylinder-0']),btn('go:0','ดูทั้งหมด'+ico('arrow-right'),'link'))+shelf('ใบงาน ข้อสอบ และเกม',show(['m4-functions-3','exam','math-practice-0','team']))+'</div>'
+main.innerHTML='<div class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">คลังสื่อคณิตศาสตร์　/　ป.1 – ม.6</div><h1>วันนี้เรียนเรื่องอะไรดี</h1>'+search()+'<div class="terms row">ลองค้นหา '+['เศษส่วน','พีทาโกรัส','วงกลม'].map(t=>btn('query:'+t,t)).join('')+'</div></div><div class="figure"><div class="grid"></div><canvas id="knot" aria-label="ปมสามแฉก ลากเพื่อหมุน"></canvas><div class="fig row"><span> T (2, 3) </span><button id="motion"></button></div></div></div></div><div class="wrap"><h2 class="gradeHeading">เลือกชั้นเรียน</h2><div class="grades">'+['ประถมศึกษา','มัธยมต้น','มัธยมปลาย'].map((s,i)=>'<div><b>'+s+'</b><div class="row">'+grades.slice([0,6,9][i],[6,9,12][i]).map(x=>btn('grade:'+x,grade(x),'chip')).join('')+'</div></div>').join('')+'</div>'+shelf('เปิดล่าสุด',show(recent).slice(0,4),btn('clear','ล้างประวัติ','link'))+shelf('บทเรียนแนะนำ',show(['m3-circle-0','m3-quadratic-functions-0','m3-pyramid-cone-sphere-0','m3-statistics-box-plot-0','m4-functions-0','m2-pythagoras-0','p6-10-0','m2-prism-cylinder-0']).slice(0,4),btn('go:0','ดูทั้งหมด'+ico('arrow-right'),'link'))+browseTypes()+'</div>'
 knot()
 }else{
 main.innerHTML='<div class="catalog"><div class="wrap">'+btn('home',ico('arrow-left')+' หน้าแรก','link')+'<section><div class="bar"><h2>'+(page===5?'คลังสื่อคณิตศาสตร์':cats[page])+'</h2><small id="count" role="status"></small></div>'+search()+'<div class="filters"><select aria-label="ระดับชั้น" id="grade"><option value="">ทุกชั้น</option>'+opts(grades,grade,g)+'</select><select aria-label="ภาคเรียน" id="term"><option value="">ทุกเทอม</option>'+opts([1,2],i=>'เทอม '+i,term)+'</select><select aria-label="ประเภท" id="kind">'+opts(page===6?[6,5,0,1,2,3,4]:[5,0,1,2,3,4],i=>cats[i],page)+'</select><select aria-label="เรียงตาม" id="sort">'+opts(['','name','grade'],i=>i==='name'?'ตามชื่อ':i?'ตามชั้นและบท':'ตามลำดับในคลัง',sort)+'</select><div class="choice">'+icon('grid','layout-grid','การ์ด','ic '+(!list?'on':''))+icon('list','list','รายการ','ic '+(list?'on':''))+'</div></div><div id="results"></div></section></div></div>'
@@ -2677,12 +2827,12 @@ $('#grade').onchange=e=>{g=e.target.value;results()};$('#term').onchange=e=>{ter
 KruIcons.render(main)
 $('.find').onsubmit=e=>{e.preventDefault();if(page<0)go(5,'',$('#query').value);else results()}
 $('#query').onkeydown=e=>{
- const a=[...document.querySelectorAll('.fly button')];if(!a.length)return
+ const a=[...document.querySelectorAll('.fly button')];if(!a.length||e.isComposing)return
  let index=a.findIndex(x=>x.getAttribute('aria-selected')==='true')
  if(e.key==='Enter'&&index>=0){e.preventDefault();a[index].click()}
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let next=index===-1?(e.key==='ArrowDown'?0:a.length-1):(index+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.setAttribute('aria-selected',String(i===next)))}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let next=index===-1?(e.key==='ArrowDown'?0:a.length-1):(index+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.setAttribute('aria-selected',String(i===next)));a[next].scrollIntoView({block:'nearest'})}
 }
-$('#query').oninput=e=>{q=e.target.value;if(page>=0)return results();$('.fly').innerHTML=q.trim()?ranked(live(),q).slice(0,4).map(r=>btn('detail:'+r.id,esc(r.t)+' · '+grade(r.g))).join('')||btn('query:'+q,'ค้นหาทั้งคลัง'):''}
+$('#query').oninput=e=>{q=e.target.value;if(page>=0)return results();$('.fly').innerHTML=q.trim()?ranked(live(),q).slice(0,4).map(r=>btn('detail:'+r.id,hint(r))).join('')||btn('query:'+q,'ค้นหาทั้งคลัง'):''}
 }
 function results(more=false){
 if(!more)limit=20
@@ -2716,6 +2866,7 @@ if(!r||r.hidden||r.draft||r.trash)return
 if(r.task)return intro(r)
 let related=live().filter(x=>x.id!==r.id&&x.set&&x.set===r.set)
 modal(r.t,cover(r,0)+'<div class="label">'+classOf(r)+' · '+cats[r.k]+'</div><p>'+esc(r.d||r.sub)+'</p><div class="actions"><a class="primary" target="_blank" rel="noopener" href="'+esc(localLesson(r.url))+'" data-a="visit:'+r.id+'">'+['เปิดบทเรียน','ทำใบงาน','ทำแบบทดสอบ','เปิดเกม'][r.k]+ico('arrow-up-right')+'</a>'+btn('qr:'+r.id,ico('qr-code')+' QR','outline')+icon('copy:'+r.id,'link','คัดลอกลิงก์')+btn('board:'+r.id,ico('presentation')+' ฉายหน้าห้อง','outline')+'</div>'+(related.length?'<h3>ในบทเดียวกัน</h3>'+related.map(x=>'<div class="rowcard">'+btn('detail:'+x.id,esc(x.t)+' · '+cats[x.k],'link')+'</div>').join(''):''))
+dlg.classList.add('resource')
 }
 
 </script><script src="assets/kdm/manager.js?v=3.6"></script><script>
@@ -2934,7 +3085,7 @@ case 'backup':{let x=document.createElement('a');x.href=URL.createObjectURL(new 
 }
 }
 })
-document.onkeydown=e=>{if(dlg.open||!$('#query'))return;if(e.key==='Escape')$('.fly').innerHTML='';if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#query').focus()}}
+document.onkeydown=e=>{if(dlg.open||!$('#query'))return;if(e.key==='Escape')$('.fly').innerHTML='';if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();shortcuts()}}
 document.onpointermove=e=>{let el=e.target.closest('.thumb');if(el){let r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')}}
 async function init(){
 head()
@@ -3122,7 +3273,7 @@ return '<svg viewBox="0 0 '+(i===12||i===15?Math.max(338,Math.ceil(X+R/Math.cos(
 }
 function intro(r){
  if(!DEMO&&r.id==='circle-m3-20'){
- const target=new URL('circle-m3.html',location.href)
+ const target=new URL('circle-m3.html?student=1',location.href)
  if(new URLSearchParams(location.search).has('work')){target.search='?student=1';location.replace(target.href)}
  else location.assign(target.href)
  return
