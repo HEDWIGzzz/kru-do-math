@@ -268,7 +268,7 @@ async function purge(db,d,env,req){
  // Same transaction: recheck the exact set, consume the confirmation and verify cascades.
  const ids=JSON.stringify(rows.map(r=>r.key))
  const [deleted,used,left,orphans]=await db.batch([
- query(db,'DELETE FROM attempts WHERE '+sql+' AND key IN (SELECT value FROM json_each(?)) AND (SELECT count(*) FROM attempts WHERE '+sql+')=? AND EXISTS(SELECT 1 FROM delete_plans WHERE id=? AND owner=? AND expires>?)',...args,ids,...args,rows.length,d.plan,owner,Date.now()),
+ query(db,'DELETE FROM attempts WHERE '+sql+' AND key IN (SELECT value FROM json_each(?)) AND (SELECT count(*) FROM attempts WHERE '+sql+')=? AND NOT EXISTS(SELECT key FROM attempts WHERE '+sql+' EXCEPT SELECT value FROM json_each(?)) AND EXISTS(SELECT 1 FROM delete_plans WHERE id=? AND owner=? AND expires>?)',...args,ids,...args,rows.length,...args,ids,d.plan,owner,Date.now()),
  query(db,'DELETE FROM delete_plans WHERE id=?',d.plan),
  query(db,'SELECT count(*) n FROM attempts WHERE key IN (SELECT value FROM json_each(?))',ids),
  query(db,'SELECT count(*) n FROM answer_rows WHERE attempt IN (SELECT value FROM json_each(?))',ids)
