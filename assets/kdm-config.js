@@ -1,1 +1,1 @@
-window.KDM_ENDPOINT = 'https://kru-do-math-api.kiattisak-iskdo.workers.dev/api';
+window.KDM_ENDPOINT = 'https://kru-do-math-api.kru-do.workers.dev/api';
