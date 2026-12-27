@@ -44,7 +44,7 @@ let cfg=validated(student?Object.fromEntries([...p].filter(([k])=>Object.hasOwn(
 const info=t=>$('note').textContent=t
 function pop(s,small=true){$('inside').innerHTML=s;info('');$('modal').className=small?'small':'';if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 const closePop=()=>$('modal').close()
-function err(e){return ({EXPIRED:'กรุณาเข้าสู่ระบบครูอีกครั้ง',LOGIN:'รหัสผ่านครูไม่ถูกต้อง',INPUT:'ตรวจชื่อ ชั้น เลขที่ และการตั้งค่าอีกครั้ง',WAIT:'มีคำขอจำนวนมาก กรุณารอสักครู่',CLOSED:'ไม่พบห้องสอบหรือห้องสอบปิดแล้ว',LINK:'ตรวจ URL ของ Google Apps Script',LATE:'เลยเวลารับคำตอบ โปรดแจ้งครู',TICKET:'ไม่พบรายการสอบ โปรดแจ้งครู'})[e.message]||'เชื่อมต่อไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
+function err(e){return ({BANK:'นำเข้าคลังข้อสอบส่วนตัวในแท็บคลังข้อสอบก่อนเปิดรอบ',EXPIRED:'กรุณาเข้าสู่ระบบครูอีกครั้ง',LOGIN:'รหัสผ่านครูไม่ถูกต้อง',INPUT:'ตรวจชื่อ ชั้น เลขที่ และการตั้งค่าอีกครั้ง',WAIT:'มีคำขอจำนวนมาก กรุณารอสักครู่',CLOSED:'ไม่พบห้องสอบหรือห้องสอบปิดแล้ว',LINK:'ตรวจ URL ของ Google Apps Script',LATE:'เลยเวลารับคำตอบ โปรดแจ้งครู',TICKET:'ไม่พบรายการสอบ โปรดแจ้งครู'})[e.message]||'เชื่อมต่อไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
 async function api(action,data={}){
  let res=await fetch('https://kru-do-math-api.kiattisak-iskdo.workers.dev/api',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token:auth,...data}),keepalive:action==='submit',cache:'no-store',signal:AbortSignal.timeout(25000)})
  let v=await res.json();if(!v.ok)throw Error(v.error);return v
@@ -59,7 +59,7 @@ function math(el,s){
  })
 }
 
-function draw(id){
+function draw(id,v=[]){
 const cv=$('canvas'),g=cv.getContext('2d'),r=Math.max(2,window.devicePixelRatio||1)
 cv.width=400*r;cv.height=285*r;g.scale(r,r);g.lineCap='round';g.lineJoin='round'
 const blue='#1D4ED8',gold='#D97706',ink='#233958',D=Math.PI/180
@@ -78,68 +78,75 @@ function arc(a,o,b,s,rad=20){
 function mid(a,b,s,dx=0,dy=0){label([(a[0]+b[0])/2+dx,(a[1]+b[1])/2+dy],s,s==='?'?gold:blue)}
 g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.arc(X,Y,R,0,7);g.stroke()
 if([1,6].includes(id)){
- let A=point(180,'A'),B=point(0,'B'),C=point(id===1?-110:-64,'C')
+ let A=point(180,'A'),B=point(0,'B'),C=point(id===1?-110:-2*(v[0]??32),'C')
  line([A,B,C,A]);dot(O,'O',0,16)
- if(id===1)arc(A,C,B,'?');else{arc(B,A,C,'32°',29);arc(C,B,A,'?')}
+ if(id===1)arc(A,C,B,'?');else{arc(B,A,C,(v[0]??32)+'°',29);arc(C,B,A,'?')}
 }else if([4,7,10].includes(id)){
- let A=point(150,'A'),B=point(40,'B'),C=point(-30,'C'),E=point(id===10?-96:id===7?-108:-120,'D')
- line([A,B,C,E,A]);arc(E,A,B,id===4?'A':id===10?'2x°':'74°');arc(B,C,E,id===4?'C':id===10?'(3x+10)°':'?')
+ let A=point(150,'A'),B=point(40,'B'),C=point(-30,'C'),E=point(id===10?40-4*(180-(v[0]??10))/5:id===7?40-2*(v[0]??74):-120,'D')
+ line([A,B,C,E,A]);arc(E,A,B,id===4?'A':id===10?'2x°':(v[0]??74)+'°');arc(B,C,E,id===4?'C':id===10?'(3x+'+(v[0]??10)+')°':'?')
  if(id!==7)label([200,144],id===4?'A + C = ?':'A = ?',gold)
 }else if(id<=10){
- let k=({2:56,3:38,5:41,8:48,9:53})[id],A=point(90+k,'A'),B=point(90-k,'B'),C=point(id===8?90:-90,'C')
+ let k=v.length?(id===9?90-v[0]:[2,8].includes(id)?v[0]/2:v[0]):({2:56,3:38,5:41,8:48,9:53})[id],A=point(90+k,'A'),B=point(90-k,'B'),C=point(id===8?90:-90,'C')
  line([A,C,B])
- if(id===3){let E=point(198,'D');line([A,E,B]);arc(A,C,B,'38°');arc(A,E,B,'?')}
- else if(id===8){g.beginPath();g.arc(X,Y,R,42*D,138*D);g.strokeStyle=blue;g.lineWidth=4;g.stroke();label([200,270],'96°');arc(A,C,B,'?')}
+ if(id===3){let E=point(198,'D');line([A,E,B]);arc(A,C,B,(v[0]??38)+'°');arc(A,E,B,'?')}
+ else if(id===8){g.beginPath();g.arc(X,Y,R,(90-k)*D,(90+k)*D);g.strokeStyle=blue;g.lineWidth=4;g.stroke();label([200,270],(v[0]??96)+'°');arc(A,C,B,'?')}
  else{line([A,O,B],blue);dot(O,'O',0,-15)
- if(id===9){line([A,B]);arc(O,A,B,'37°',24)}else arc(A,O,B,id===5?'?':'112°')
- arc(A,C,B,id===5?'41°':'?')}
+ if(id===9){line([A,B]);arc(O,A,B,(v[0]??37)+'°',24)}else arc(A,O,B,id===5?'?':(v[0]??112)+'°')
+ arc(A,C,B,id===5?(v[0]??41)+'°':'?')}
 }else if(id<=15){
- const [h,v]=[[9,6],[12,5],[8,6],[12,9],[20,15]][id-11],t=Math.atan2(h,v)/D
+ const [a,b,c]=v,sq=(r,z)=>Math.sqrt(r*r-z*z)
+ const [h,offset]=(v.length?[[a/2,6],[sq(a,b),b],[a/2,sq(b,a/2)],[a/2,b],[a/2,sq(c,a/2)]]:[[9,6],[12,5],[8,6],[12,9],[20,15]])[id-11],t=Math.atan2(h,offset)/D
  const A=point(90+t,'A'),B=point(90-t,'B'),M=[X,A[1]]
  line([A,B],id===12?gold:blue,3);line([A,O,M],blue);line([[X-9,M[1]],[X-9,M[1]-9],[X,M[1]-9]],ink,1.5)
  dot(M,'M',12,14);dot(O,'O',14,-12)
- if(id===15){let C=point(180+Math.asin(7/25)/D,'C'),F=point(-Math.asin(7/25)/D,'D');line([C,F],blue);line([O,[X,C[1]]],blue);line([[X+31,C[1]],[X+31,M[1]]],gold);mid(C,F,'48',0,-15);mid(A,B,'40',-30,16);mid(O,A,'25',-12,-10);mid([X,C[1]],M,'?',43)}
+ if(id===15){let C=point(180+Math.acos((b??48)/(2*(c??25)))/D,'C'),F=point(-Math.acos((b??48)/(2*(c??25)))/D,'D');line([C,F],blue);line([O,[X,C[1]]],blue);line([[X+31,C[1]],[X+31,M[1]]],gold);mid(C,F,String(b??48),0,-15);mid(A,B,String(a??40),-30,16);mid(O,A,String(c??25),-12,-10);mid([X,C[1]],M,'?',43)}
  else{
- if(id!==11)mid(O,A,id===12?'13':id===13?'10':'r',-10,-12)
- if(id!==11)mid(O,M,id===12?'5':id===13?'?':'9',15)
- mid(A,B,id===12?'?':['18','','16','24'][id-11],0,30)
+ if(id!==11)mid(O,A,id===12?String(a??13):id===13?String(b??10):'r',-10,-12)
+ if(id!==11)mid(O,M,id===12?String(b??5):id===13?'?':String(b??9),15)
+ mid(A,B,id===12?'?':String(a??[18,0,16,24][id-11]),0,30)
  if(id===11)mid(A,M,'?',0,-16)
  if(id===14){line([pt(270),pt(90)],gold);label([252,91],'2r = ?',gold)}
  }
 }else{
- let a=id===17?Math.acos(8/17)/D:id===19?52:id===20?48:58
+ let a=id===17?Math.acos((v[1]??8)/(v[0]??17))/D:id===19?(v[0]??104)/2:id===20?90-(v[0]??84)/2:58
  let P=[X+R/Math.cos(a*D),Y],A=point(-a,id<=17?'T':'A')
  line([O,A,P],blue);dot(P,'P',16,0);dot(O,'O',-15,0)
- if(id<=17){line([O,P]);if(id===16)arc(O,A,P,'?');else{mid(O,A,'8',-10,-8);mid(O,P,'17',0,16);mid(A,P,'?',9,-12)}}
+ if(id<=17){line([O,P]);if(id===16)arc(O,A,P,'?');else{mid(O,A,String(v[1]??8),-10,-8);mid(O,P,String(v[0]??17),0,16);mid(A,P,'?',9,-12)}}
  else{let B=point(a,'B');line([O,B,P],blue)
- if(id===18){mid(A,P,'3x + 2',28,-12);mid(B,P,'x + 18',28,12);label([210,141],'x = ?',gold)}
- if(id===19){arc(A,O,B,'104°');arc(A,P,B,'?')}
- if(id===20){let C=point(180,'C');line([A,C,B]);arc(A,P,B,'84°');arc(A,C,B,'?')}
+ if(id===18){mid(A,P,'3x + '+(v[0]??2),28,-12);mid(B,P,'x + '+(v[1]??18),28,12);label([210,141],'x = ?',gold)}
+ if(id===19){arc(A,O,B,(v[0]??104)+'°');arc(A,P,B,'?')}
+ if(id===20){let C=point(180,'C');line([A,C,B]);arc(A,P,B,(v[0]??84)+'°');arc(A,C,B,'?')}
  }
 }
 }
 
-function practice(){return preview||(!local&&!link&&['topic','count','time','leaves','sec','review','sheet'].some(k=>cfg[k]!==defaults[k]))}
+function practice(){return preview||(!local&&!link)}
 function select(id,title,arr,val){return '<label>'+title+'<select id="'+id+'">'+arr.map(x=>'<option value="'+x+'" '+(x==val?'selected':'')+'>'+(topics[x]||x)+'</option>').join('')+'</select></label>'}
 function options(el,prefix,c){
  el.innerHTML=select(prefix+'topic','ขอบเขตเนื้อหา',Object.keys(topics),c.topic)+select(prefix+'count','จำนวนข้อ',[5,10,15,20].filter(n=>n<=caps[c.topic]),c.count)+select(prefix+'time','เวลา (นาที)',[10,15,20,30,45],c.time)
  el.onchange=e=>{const k=e.target.id.slice(prefix.length);c[k]=k==='topic'?e.target.value:+e.target.value;c.count=Math.min(c.count,caps[c.topic]);if(prefix==='s')home();else options(el,prefix,c)}
 }
 function home(){
+ const free=practice()
+ for(const input of $('login').querySelectorAll('input'))input.disabled=free
+ for(const el of $('login').querySelectorAll('h3,label,.pair'))el.hidden=free
+
  $('teacher').hidden=student||preview;$('back').hidden=student||local
  $('mode').textContent=(preview?'จำลองหน้าจอนักเรียน':local?'ฉบับในเครื่อง':practice()?'ฝึกทำ · ไม่บันทึกคะแนนจริง':'สอบเก็บคะแนน')+' · '+topics[cfg.topic]
  $('stats').innerHTML=[['จำนวนข้อ',cfg.count],['เวลา',cfg.time+' นาที'],['คะแนนเต็ม',cfg.count]].map(([k,v])=>'<div><small>'+k+'</small><b class="digits">'+v+'</b></div>').join('')
  $('rulesText').textContent='หากสลับแท็บ เปลี่ยนแอป หรือออกจากเต็มจอ ระบบจะเตือนเมื่อกลับมา และส่งคำตอบเมื่อออกครบ '+cfg.leaves+' ครั้ง หรือรวมเกิน '+cfg.sec+' วินาที'
  $('support').textContent=(!document.fullscreenEnabled?'เครื่องนี้ไม่รองรับเต็มจอ โปรดแจ้งครูก่อนเริ่ม · ':'')+(linked?'ครูตั้งค่าให้ส่งผลไปยัง Google Sheets ด้วย':'ปิดการแจ้งเตือนก่อนเริ่ม หากมีสายเข้าให้แจ้งครู')
- $('options').hidden=student||menu||preview
+ if(free&&student)$('support').textContent='หน้านี้เป็นแบบฝึกเท่านั้น หากต้องการสอบเก็บคะแนน ให้เปิดลิงก์หรือ QR ประจำรอบจากครู'
+ if(cfg.closes)$('support').textContent+=' · สิ้นสุดไม่เกิน '+new Date(cfg.closes).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' น. (ไทย)'
+ $('options').hidden=student||menu||preview||!!link
  if(!$('options').hidden)options($('options'),'s',cfg)
  $('begin').textContent=document.fullscreenEnabled?'เริ่มทำข้อสอบแบบเต็มจอ':'เริ่มทำข้อสอบ'
 }
 function dark(b){document.documentElement.classList.toggle('night',b);$('theme').textContent=b?'☀':'☾'}
-dark(read('dark',false));$('theme').onclick=()=>{const b=!document.documentElement.classList.contains('night');dark(b);save('dark',b)}
+try{dark(localStorage.getItem('kru-do-math:theme')?localStorage.getItem('kru-do-math:theme')==='dark':read('dark',false))}catch{dark(false)};$('theme').onclick=()=>{const b=!document.documentElement.classList.contains('night');dark(b);save('dark',b);try{localStorage.setItem('kru-do-math:theme',b?'dark':'light')}catch{}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function localRun(){
- const pool=circleBank().filter(q=>cfg.topic==='all'||q.topic===cfg.topic)
+function localRun(source=circleBank()){
+ const pool=source.filter(q=>cfg.topic==='all'||q.topic===cfg.topic)
  const plan={5:[2,2,1],10:[3,5,2],15:[4,8,3],20:[6,10,4]}[cfg.count]
  const items=shuffle(cfg.topic==='all'?plan.flatMap((n,i)=>shuffle(pool.filter(q=>q.level===i+1)).slice(0,n)):shuffle(pool).slice(0,cfg.count))
  for(const q of items){const correct=q.options[q.key];shuffle(q.options);q.key=q.options.indexOf(correct)}
@@ -147,13 +154,13 @@ function localRun(){
 }
 $('login').onsubmit=async e=>{
  e.preventDefault();if(phase!=='home')return
- let d=Object.fromEntries(new FormData(e.target));d.studentName=d.studentName.trim();d.room=d.room.trim();d.code=d.code.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664)
- if(!/^[\p{L}\p{M} .’'-]+$/u.test(d.studentName)||!/[\p{L}]/u.test(d.studentName)||!/[ก-๙A-Za-z0-9]/.test(d.room)||!Number(d.code))return $('error').textContent='กรุณาตรวจชื่อ ชั้น และเลขที่'
+ let d=practice()?{studentName:'',room:'',code:''}:Object.fromEntries(new FormData(e.target));d.studentName=d.studentName.trim();d.room=d.room.trim();d.code=d.code.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664)
+ if(!practice()&&(!/^[\p{L}\p{M} .’'-]+$/u.test(d.studentName)||!/[\p{L}]/u.test(d.studentName)||!/[ก-๙A-Za-z0-9]/.test(d.room)||!Number(d.code)))return $('error').textContent='กรุณาตรวจชื่อ ชั้น และเลขที่'
  phase='starting';$('error').textContent='';$('begin').disabled=true;$('options').inert=true;$('teacher').disabled=true
  try{
  if(document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{throw Error('FULL')}
  guardFull=!!document.fullscreenElement
- let a=local?localRun():await api('begin',{...d,id:'circle-m3-20',circle:2,link,practice:practice(),config:{...cfg,sheet:''}})
+ let a=local?localRun():practice()?localRun((await api("practiceBank")).bank):await api('begin',{...d,id:'circle-m3-20',circle:2,link,practice:practice(),config:{...cfg,sheet:''}})
  if(!a.items[0].fig)throw Error('VERSION')
  const start=Date.now()
  run={...a,...d,start,end:start+a.seconds*1000};ans=[];pins=new Set();idx=0;leaves=total=0;last=-Infinity;awayAt=null;phase='exam'
@@ -164,7 +171,7 @@ $('login').onsubmit=async e=>{
 function render(){
  let q=run.items[idx]
  $('topic').textContent='ข้อ '+(idx+1)+' / '+run.items.length+' · '+topics[q.topic]
- math($('prompt'),q.text);draw(q.fig);$('canvas').setAttribute('aria-label','ภาพประกอบข้อ '+(idx+1)+' '+topics[q.topic])
+ math($('prompt'),q.text);draw(q.fig,q.params);$('canvas').setAttribute('aria-label','ภาพประกอบข้อ '+(idx+1)+' '+topics[q.topic])
  $('choices').innerHTML=q.options.map((o,i)=>'<button aria-pressed="'+(ans[idx]===i)+'"><b>'+'กขคง'[i]+'</b><span class="digits">'+safe(o)+'</span></button>').join('')
  ;[...$('choices').children].forEach((b,i)=>b.onclick=()=>{if(phase==='exam'&&awayAt===null){ans[idx]=i;render();$('choices').children[i].focus({preventScroll:true})}})
  $('pin').textContent=pins.has(idx)?'★ ปักไว้แล้ว':'☆ ทบทวนภายหลัง'
@@ -227,24 +234,25 @@ function finish(reason){
  if(phase!=='exam')return
  phase='locked';clearInterval(timer);closePop();$('shade').hidden=true;$('exam').hidden=$('hud').hidden=true;document.body.classList.remove('play');$('teacher').disabled=false
  locked={ticket:run.token,answers:run.items.map((_,i)=>ans[i]==null?'':String(ans[i])),leaveCount:leaves,totalAwaySeconds:Math.round(awaySeconds()*100)/100,reason,practice:practice()}
- if(!local)freeze(locked);exitFull();post()
+ if(!local&&!practice())freeze(locked);exitFull();post()
 }
 async function post(){
  if(posting)return;posting=true
  const out=$('result');out.hidden=false;out.innerHTML='<h2>กำลังส่งคำตอบ…</h2>';window.scrollTo(0,0)
  try{
  let v
- if(local){
+ if(local||locked.practice&&!locked.ticket){
  let review=run.items.map((q,i)=>({text:q.text,ok:ans[i]===q.key,answer:q.options[q.key],why:q.why}))
  v={score:review.filter(x=>x.ok).length,total:review.length,review:cfg.review?review:[]}
- if(!preview){
+ if(local&&!preview){
  const record={studentName:run.studentName,room:run.room,code:run.code,score:v.score,total:v.total,done:Date.now(),used:Math.round((Date.now()-run.start)/1000),leaveCount:leaves,totalAwaySeconds:locked.totalAwaySeconds,reason:locked.reason}
  v.saved=save('results',[record,...read('results',[])])
  }
  }else v=await api('submit',locked)
- if(!local)freeze(null);phase='done'
+ if(!local&&locked.ticket)freeze(null);phase='done'
  if(!student&&!preview){$('teacher').hidden=false;phase='summary'}
  out.innerHTML='<small>'+reasons[locked.reason]+'</small><h2>'+(locked.practice?'ผลการฝึก':local?'ผลสอบในเครื่อง':'ส่งคำตอบแล้ว')+'</h2><h1 class="digits">'+v.score+' / '+v.total+'</h1><p>ออกนอกจอ '+locked.leaveCount+' ครั้ง · '+locked.totalAwaySeconds+' วินาที</p>'+(v.synced===false?'<p>บันทึกคะแนนใน D1 แล้ว แต่ยังยืนยันผลใน Sheets ไม่ได้</p>':'')+(v.saved===false?'<p>เครื่องนี้ไม่อนุญาตให้บันทึกผล</p>':'')+'<div id="review"></div><button id="restart">กลับหน้าแรก</button>'
+ if(v.receipt)$('restart').insertAdjacentHTML('beforebegin','<p>เลขรับคำตอบ · '+safe(v.receipt)+'</p>')
  $('restart').onclick=()=>location.reload()
  for(const [i,x] of v.review.entries()){let d=document.createElement('details');d.innerHTML='<summary>ข้อ '+(i+1)+' · '+(x.ok?'ถูก':'ตรวจวิธีคิด')+'</summary><p></p><b>คำตอบ '+safe(x.answer)+'</b><p>'+safe(x.why)+'</p>';math(d.querySelector('p'),x.text);$('review').append(d)}
  }catch(e){
@@ -286,19 +294,21 @@ const gs=`function doPost(e) {
 function teacher(){
  if(student||!['home','summary'].includes(phase))return
  pop('<form id="unlock"><h2>พื้นที่ครู</h2><label>PIN ของเครื่องนี้<input required type="password" inputmode="numeric" id="pinCode" autocomplete="off"></label>'+(local?'':'<label>รหัสผ่านพื้นที่ครู KRU DO MATH<input type="password" required id="pass" autocomplete="current-password"></label>')+'<div class="pair"><button type="button" id="cancel">ยกเลิก</button><button class="main" id="access">เข้าสู่ระบบ</button></div></form>')
+ if(!local){$('pinCode').required=false;$('pinCode').parentElement.hidden=true}
  $('cancel').onclick=closePop
  $('unlock').onsubmit=async e=>{
- e.preventDefault();if($('pinCode').value!==read('pin','1234'))return info('PIN ไม่ถูกต้อง')
+ e.preventDefault();if(local&&$('pinCode').value!==read('pin',''))return info('PIN ไม่ถูกต้อง')
  const f=e.target;$('access').disabled=true
  try{if(!local){
  const v=await api('login',{password:$('pass').value});if(!f.isConnected||!$('modal').open)return
- auth=v.token;bank=(await api('circleBank')).bank
+ auth=v.token;const data=await api('circleBank');if(!f.isConnected||!$('modal').open||auth!==v.token){logout();return}bank=data.bank
  }else bank=circleBank()
  if(f.isConnected&&$('modal').open)tab(0)
  }catch(e){info(err(e));if($('access'))$('access').disabled=false}
  }
 }
 $('teacher').onclick=teacher
+window.addEventListener('pagehide',()=>{if(auth)logout()});
 function logout(){if(auth)api('logout').catch(()=>{});auth='';scores=[];bank=[];teacherURL='';closePop();$('inside').replaceChildren()}
 $('modal').oncancel=e=>{if(phase==='exam'&&$('ack'))e.preventDefault();else if(auth||$('tabs')){e.preventDefault();logout()}}
 let idle
@@ -311,13 +321,34 @@ function tab(i){
  const panel=$('panel');touch()
  if(i===0){
  panel.innerHTML='<p>'+topics[cfg.topic]+' · '+cfg.count+' ข้อ · '+cfg.time+' นาที · ออกครบ '+cfg.leaves+' ครั้ง หรือเกิน '+cfg.sec+' วินาที</p><div class="tools"><button class="main" id="generate">สร้างลิงก์นักเรียน</button><button id="preview">จำลองหน้าจอนักเรียน</button></div><div id="share" hidden><textarea id="url" readonly aria-label="ลิงก์นักเรียน"></textarea><div id="qr"></div><div class="tools"><button id="copy">คัดลอกลิงก์</button><button id="png">บันทึก QR (.png)</button></div></div>'
+ if(!local){
+ $('generate').insertAdjacentHTML('beforebegin','<div class="pair"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="opens"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="closes"></label></div>')
+ panel.insertAdjacentHTML('beforeend','<p>เว้นว่างเพื่อไม่กำหนดเวลา การปิดรอบด้วยตนเองหยุดรับผู้เข้าสอบใหม่เท่านั้น</p><div id="rounds"></div>')
+ const list=$('rounds')
+ if(!bank.length){$('generate').disabled=true;info('นำเข้าไฟล์ JSON ส่วนตัวในแท็บ Sheets และคลังข้อสอบก่อนสร้างลิงก์')}
+ api('rounds').then(({rounds})=>{if(!list.isConnected)return
+ const fmt=n=>n?new Date(n).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'ไม่กำหนด'
+ for(const x of rounds){
+ const el=document.createElement('div')
+ el.innerHTML='<p>รอบ '+safe(x.run.slice(0,8))+' · รุ่น '+x.version+' · '+x.count+' ข้อ<br>'+fmt(x.opens)+' ถึง '+fmt(x.closes)+'</p>'
+ if(x.closed||x.closes&&x.closes<=Date.now())el.append('ปิดแล้ว')
+ else{const url=new URL(base);url.searchParams.set('student','1');url.searchParams.set('link',x.id)
+ const show=document.createElement('button');show.textContent='ดู QR รอบนี้';show.onclick=()=>{teacherURL=url.href;share();$('share').scrollIntoView()}
+ const close=document.createElement('button');close.textContent='ปิดรับเพิ่ม';close.onclick=async()=>{if(close.textContent!=='ยืนยันปิดรอบ'){close.textContent='ยืนยันปิดรอบ';return}
+ try{await api('closeRound',{link:x.id});teacherURL='';tab(0)}catch(e){info(err(e))}}
+ el.append(show,close)}
+ list.append(el)
+ }}).catch(e=>info(err(e)))
+ }
  $('preview').onclick=()=>{logout();phase='home';$('lobby').hidden=false;$('result').hidden=true;$('options').inert=false;$('begin').disabled=false;preview=true;home();$('back').hidden=false;$('back').textContent='ออกจากหน้าจำลอง';$('back').href=location.href}
+ for(const id of ['opens','closes'])if($(id))$(id).oninput=()=>{teacherURL='';$('share').hidden=true}
  $('generate').onclick=async()=>{
  const btn=$('generate');btn.disabled=true
  try{
  const c={...cfg},u=new URL(base);u.searchParams.set('student','1')
- for(let k of ['topic','count','time','leaves','sec','review'])u.searchParams.set(k,c[k])
- if(!local){const v=await api('circleLink',{config:c});u.searchParams.set('link',v.link)}
+ if(local)for(let k of ['topic','count','time','leaves','sec','review'])u.searchParams.set(k,c[k])
+ if(!local){for(const k of ['opens','closes'])c[k]=$(k).value?Date.parse($(k).value+':00+07:00'):0
+ const v=await api('circleLink',{config:c});u.searchParams.set('link',v.link)}
  if(!panel.isConnected)return;teacherURL=u.href;share()
  }catch(e){info(err(e))}finally{btn.disabled=false}}
  function share(){
@@ -332,7 +363,7 @@ function tab(i){
  if(i===1){
  let temp={...cfg}
  panel.innerHTML='<form id="settings"><div class="three" id="settingsOptions"></div><div class="pair"><label>ส่งเมื่อออกครบ (ครั้ง)<input type="number" id="limit" required min="1" max="50" value="'+cfg.leaves+'"></label><label>เวลาสะสมเกิน (วินาที)<input type="number" required min="1" max="600" id="seconds" value="'+cfg.sec+'"></label></div><label class="row"><span><input type="checkbox" id="menu" '+(menu?'checked':'')+'>ล็อกเมนูหน้าแรกในเครื่องนี้</span></label><label><input type="checkbox" id="showReview" '+(cfg.review?'checked':'')+'>แสดงเฉลยหลังส่ง</label><label>เปลี่ยน PIN ในเครื่องนี้<input type="password" inputmode="numeric" pattern="[0-9]{4,12}" autocomplete="new-password" id="newPin" placeholder="เว้นว่างเพื่อใช้ PIN เดิม"></label><label>Google Apps Script Web App URL (ถ้ามี)<input type="url" id="sheet" placeholder="https://script.google.com/macros/s/…/exec"></label><p class="mut">ใช้เฉพาะปลายทางของโรงเรียนที่อนุญาตให้เก็บข้อมูลนักเรียน ระบบส่งสำเนาคะแนนจาก D1 เมื่อใช้ลิงก์ใหม่</p><button class="main wide">บันทึกการตั้งค่า</button></form>'
- options($('settingsOptions'),'t',temp);$('sheet').value=cfg.sheet||''
+ if(!local)$('newPin').parentElement.hidden=true;options($('settingsOptions'),'t',temp);$('sheet').value=cfg.sheet||''
  $('settings').onsubmit=e=>{e.preventDefault()
  const sheet=$('sheet').value.trim();if(sheet&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{15,200}\/exec$/.test(sheet))return info('ตรวจ URL ที่ลงท้ายด้วย /exec')
  cfg={...temp,leaves:+$('limit').value,sec:+$('seconds').value,review:+$('showReview').checked,sheet}
@@ -341,9 +372,15 @@ function tab(i){
  }
  if(i===2){
  panel.innerHTML='<div class="tools"><button id="refresh">โหลดอีกครั้ง</button><button id="csv" disabled>ส่งออก CSV</button></div><p id="summary">กำลังโหลดคะแนน…</p><div class="scroll" id="list"></div>'
+ panel.insertAdjacentHTML('afterbegin','<p>ดาวน์โหลด Excel และจัดการผลรายข้อได้ที่ <a href="index.html?teacher=results">พื้นที่ครูในคลังสื่อ</a></p>')
  $('refresh').onclick=()=>tab(2);$('csv').onclick=exportCSV
  ;(async()=>{try{
- let all=local?read('results',[]):(await api('scores')).scores.filter(x=>x.id==='circle-m3-20')
+ let all=local?read('results',[]):[],before
+ if(!local)do{
+ const result=await api('scorePage',{before})
+ if(!panel.isConnected||!auth)return
+ all.push(...result.scores.filter(x=>x.id==='circle-m3-20'));before=result.next
+ }while(before)
  if(!panel.isConnected||!$('modal').open)return
  scores=all;$('summary').textContent=scores.length+' รายการ · '+(local?'เฉพาะเครื่องนี้':'Cloudflare D1')
  $('csv').disabled=!scores.length
@@ -352,16 +389,27 @@ function tab(i){
  }
  if(i===3){
  panel.innerHTML='<h3>คลังข้อสอบ 20 ข้อ</h3><p>ค 2.2 ม.3/3 · เข้าใจ 6 ข้อ ประยุกต์ 10 ข้อ วิเคราะห์ 4 ข้อ</p><button id="json">ดาวน์โหลดคลังพร้อมเฉลย (.json)</button><h3>เชื่อม Google Sheets</h3><p>เปิดชีตของครู เลือกส่วนขยาย → Apps Script วางใน Code.gs แล้วปรับใช้เป็นเว็บแอปที่รันในนามเจ้าของและรับ POST ได้ จากนั้นนำ URL ไปใส่ในแท็บตั้งค่าและสร้างลิงก์ใหม่</p><p class="mut">เก็บ URL เป็นความลับ ใช้ D1 เป็นหลักในการตรวจคะแนน เพราะผู้ที่ทราบ URL ของสคริปต์อาจส่งแถวเพิ่มได้</p><textarea id="gs" rows="7" readonly aria-label="Code.gs"></textarea><button id="copygs">คัดลอก Code.gs</button>'
+ if(!local){
+ panel.insertAdjacentHTML('afterbegin','<label>นำเข้าคลังส่วนตัว 20 ข้อ (.json)<input id="privateFile" type="file" accept=".json"></label><button id="importPrivate">บันทึกเป็นรุ่นใหม่</button><p>รอบเดิมยังใช้ข้อสอบรุ่นเดิม เก็บไฟล์เฉลยไว้เฉพาะครู</p>')
+ $('json').disabled=!bank.length
+ $('importPrivate').onclick=async()=>{
+ try{const file=$('privateFile').files[0];if(!file||file.size>100000)return info('กรุณาเลือกไฟล์ JSON ขนาดไม่เกิน 100 KB')
+ const next=JSON.parse(await file.text());const result=await api('importBank',{bank:next})
+ if(!auth||!panel.isConnected)return
+ bank=next;teacherURL='';tab(0);info('บันทึกคลังรุ่น '+result.version+' แล้ว')}
+ catch(e){info('ตรวจไฟล์คลังข้อสอบอีกครั้ง · '+err(e))}}
+ }
  $('gs').value=gs;$('copygs').onclick=()=>copy('gs');$('json').onclick=()=>download('circle-bank.json',new Blob([JSON.stringify(bank,null,2)],{type:'application/json'}))
  }
 }
 async function boot(){
  $('teacher').hidden=student
- try{
- if(student&&link&&!local){let v=await api('circleConfig',{link});cfg=validated(v.cfg);linked=v.linked}
- home();$('begin').disabled=false
+ $('login').hidden=true;try{
+ 
  if(!local){let cached;try{cached=JSON.parse(sessionStorage.getItem('circle.pending'))}catch{}
- if(cached?.ticket){locked=cached;phase='locked';$('lobby').hidden=true;$('teacher').hidden=true;post()}}
+ if(cached?.ticket){locked=cached;phase='locked';$('lobby').hidden=true;$('teacher').hidden=true;post();return}}
+ if(link&&!local){let v=await api('circleConfig',{link});cfg=validated(v.cfg);linked=v.linked}
+ $('login').hidden=false;home();$('begin').disabled=false
  }catch(e){$('error').textContent=err(e)}
 }
 boot()
