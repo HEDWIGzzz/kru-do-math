@@ -92,3 +92,19 @@ console.log('PASS: 10011 unique results, stale delete refused, independent room 
 assert.equal((await api('logout',{token})).ok,true)
 await denied('scorePage',{token})
 console.log('PASS: permissions, versions, schedules, score, review, idempotency, cleanup and revoke')
+// Independent confirmations exercise every UI scope on disposable data.
+for(const mode of ['person','multiple','room','exam','dates','all']){
+ const {token:session}=await api('login',{password:env.KDM_PASSWORD})
+ const insert=sql.prepare('INSERT INTO attempts(key,payload,done) VALUES(?,?,?)')
+ const ids=[1,2,3].map(n=>crypto.randomUUID().replaceAll('-','').repeat(2))
+ ids.forEach((id,i)=>insert.run(id,JSON.stringify({...fresh,id:'demo-6',room:'ห้องทดสอบ',done:i+500}),i+500))
+ const scopes={person:{type:'ids',ids:ids.slice(0,1)},multiple:{type:'ids',ids:ids.slice(0,2)},room:{type:'filter',room:'ห้องทดสอบ'},exam:{type:'filter',id:'demo-6'},dates:{type:'filter',from:500,to:503},all:{type:'all'}}
+ const {count,plan}=await api('planDelete',{scope:scopes[mode],token:session})
+ assert.equal(count,mode==='all'?4:mode==='person'?1:mode==='multiple'?2:3)
+ const res=await api('confirmDelete',{token:session,confirm:true,password:env.KDM_PASSWORD,plan})
+ assert.equal(res.deleted,count)
+ assert.equal((await api('storage',{token:session})).n,4-count)
+ sql.exec("DELETE FROM attempts WHERE done BETWEEN 500 AND 502")
+ await api('logout',{token:session})
+}
+console.log('PASS: all six cleanup scopes')
