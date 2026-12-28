@@ -63,8 +63,16 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { writeFileSync } from 'node:fs';
-          const {CLOUDFLARE_API_TOKEN:token,CLOUDFLARE_ACCOUNT_ID:account,KDM_PASSWORD:pw,DB_INPUT}=process.env;
-          if (!token || !/^[0-9a-f]{32}$/i.test(account||'') || !pw || pw.length<16 || pw.length>128) throw Error('Set all three repository secrets first.');
+          const {CLOUDFLARE_API_TOKEN:token,KDM_PASSWORD:pw,DB_INPUT}=process.env;
+          const account=(process.env.CLOUDFLARE_ACCOUNT_ID||'').trim();
+          const problems=[];
+          if(!token || /\s/.test(token)) problems.push('CLOUDFLARE_API_TOKEN is missing or contains whitespace. Save the token only.');
+          if(!/^[0-9a-f]{32}$/i.test(account)) problems.push('CLOUDFLARE_ACCOUNT_ID must be the 32-character hex account ID, not a token.');
+          if(!pw || pw.length<16 || pw.length>128) problems.push('KDM_PASSWORD must be the teacher password (16 to 128 characters).');
+          if(problems.length){
+            for(const message of problems)console.error('::error title=Check Actions repository secret::'+message);
+            throw Error('Fix the named repository secrets and run a new preflight.');
+          }
           let id=(DB_INPUT||'').trim();
           const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
           if(id&&!uuid.test(id)) throw Error('Invalid Database ID.');
