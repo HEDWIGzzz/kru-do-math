@@ -62,7 +62,7 @@ async function api(action,data={}){
  }
  if(!v.ok){
   if(v.error==='EXPIRED'&&active&&auth===active&&action!=='logout'){auth='';logout();$('error').textContent='หมดเวลาใช้งาน โปรดเข้าพื้นที่ครูอีกครั้ง'}
-  throw Error(v.error)
+  throw Object.assign(Error(v.error),{retryAfter:v.retryAfter})
  }
  return v
 }
@@ -171,6 +171,20 @@ function localRun(source=circleBank()){
  for(const q of items){const correct=q.options[q.key];shuffle(q.options);q.key=q.options.indexOf(correct)}
  return {items,seconds:cfg.time*60}
 }
+function waitForStart(seconds){
+ const button=$('begin'),label=button.textContent
+ const until=Date.now()+seconds*1000
+ phase='waiting'
+ button.disabled=true
+ $('error').textContent='ยังเริ่มสอบไม่ได้ ระบบเก็บข้อมูลที่กรอกไว้ในหน้านี้แล้ว กรุณารอให้ปุ่มเริ่มสอบเปิดอีกครั้ง'
+ function update(){
+  const left=Math.ceil((until-Date.now())/1000)
+  if(left>0){button.textContent='ลองอีกครั้งใน '+left+' วินาที';setTimeout(update,500);return}
+  phase='home';button.disabled=false;button.textContent=label
+  $('error').textContent='พร้อมแล้ว กดเริ่มสอบอีกครั้ง'
+ }
+ update()
+}
 $('login').onsubmit=async e=>{
  e.preventDefault();if(phase!=='home')return
  let d=practice()?{studentName:'',room:'',code:''}:Object.fromEntries(new FormData(e.target));d.studentName=d.studentName.trim();d.room=d.room.trim();d.code=d.code.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664)
@@ -185,7 +199,9 @@ $('login').onsubmit=async e=>{
  run={...a,...d,start,end:start+a.seconds*1000};ans=[];pins=new Set();idx=0;leaves=total=0;last=-Infinity;awayAt=null;phase='exam'
  $('lobby').hidden=true;$('exam').hidden=$('hud').hidden=false;document.body.classList.add('play')
  render();timer=setInterval(tick,200);tick();monitor()
- }catch(e){phase='home';$('begin').disabled=false;$('options').inert=false;$('teacher').disabled=false;$('error').textContent=e.message==='FULL'?'เปิดเต็มจอไม่ได้ กรุณาเปิดจากเบราว์เซอร์หลักแล้วลองอีกครั้ง':err(e);exitFull()}
+ }catch(e){phase='home';$('begin').disabled=false;$('options').inert=false;$('teacher').disabled=false;$('error').textContent=e.message==='FULL'?'เปิดเต็มจอไม่ได้ กรุณาเปิดจากเบราว์เซอร์หลักแล้วลองอีกครั้ง':err(e);exitFull()
+ if(e.message==='WAIT'&&Number.isInteger(e.retryAfter)&&e.retryAfter>=1&&e.retryAfter<=60)waitForStart(e.retryAfter)
+ }
 }
 function render(){
  let q=run.items[idx]
