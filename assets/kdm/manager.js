@@ -9,8 +9,15 @@ async function api(action,d={}){
  if(staticMode&&action==='catalog')return {rows:DB,rev:0}
  const endpoint=window.KDM_ENDPOINT
  if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/.test(endpoint||''))throw Error('SETUP')
+ const active=session
  const r=await fetch(endpoint,{method:'POST',keepalive:action==='submit',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
- const v=await r.json();if(!v.ok)throw Error(v.error);return v
+ const v=await r.json()
+ if(active&&session===active&&action!=='logout'){
+  if(v.error==='EXPIRED'){session='';signout();note(errors.EXPIRED)}
+  else if(v.ok&&!['catalog','begin','submit'].includes(action))deadline=Date.now()+600000
+ }
+ if(!v.ok)throw Error(v.error)
+ return v
 }
 function signout(){
  epoch++
