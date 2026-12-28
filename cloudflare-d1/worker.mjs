@@ -118,10 +118,22 @@ async function catalog(db,full=false){
  if(!full)return {circleVersion:2,studentNames:true,rev:a.rev,rows:a.rows.filter(r=>!r.hidden&&!r.trash&&!r.draft).map(overview_)};
  return {...a,history:(await all(db,'SELECT rev,stamp,change FROM revisions ORDER BY rev DESC LIMIT 20')).map(v=>[v.rev,v.stamp,v.change])};
 }
+// Separate classroom traffic from normal assignments and teacher sign-in.
+const classroomLimits = Object.freeze({network:240,round:180,seat:3})
+async function classroomSeat(db,run,room,code){
+ // Match Thai digits and common room formats, without altering the saved label.
+ const normalized=room.normalize('NFC').replace(/[๐-๙]/g,d=>d.charCodeAt(0)-3664)
+  .replace(/[.\s]/g,'').replace(/[-_]/g,'/').toLowerCase()
+ const seat=await hash(JSON.stringify([run,normalized,Number(code)]))
+ await limit(db,'seat:'+seat,classroomLimits.seat,60000)
+ await limit(db,'round:'+run,classroomLimits.round,60000)
+}
 async function limit(db,key,n,ms){
  const now=Date.now();
- const r=await first(db,'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=? THEN 1 ELSE count+1 END, expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING count',key,now+ms,now,now);
- check_(r.count<=n,'WAIT');
+ const r=await first(db,'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=? THEN 1 ELSE count+1 END, expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING count,expires',key,now+ms,now,now);
+ if(r.count>n)throw Object.assign(new Error('WAIT'),{
+  tag:'WAIT',retryAfter:Math.max(1,Math.ceil((r.expires-now)/1000))
+ })
 }
 async function login(db,env,d,req){
  const bucket='teacher:'+await hash(req.headers.get('CF-Connecting-IP')||'unknown')
@@ -129,7 +141,7 @@ async function login(db,env,d,req){
  await limit(db,bucket,5,300000);
  check_(typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN');
  const t=token(),key=await hash(env.KDM_PASSWORD+'\n'+t);
- await db.batch([query(db,'DELETE FROM limits WHERE key=?',bucket),query(db,'DELETE FROM sessions WHERE expires<=?',Date.now()),query(db,'INSERT INTO sessions VALUES (?,?)',key,Date.now()+TTL_MS)]);
+ await db.batch([query(db,'DELETE FROM limits WHERE key=? OR expires<=?',bucket,Date.now()),query(db,'DELETE FROM sessions WHERE expires<=?',Date.now()),query(db,'INSERT INTO sessions VALUES (?,?)',key,Date.now()+TTL_MS)]);
  return {...await catalog(db,true),token:t};
 }
 async function authorize(db,env,d){
@@ -337,7 +349,9 @@ async function action(db,env,d,req){
  }
  if(d.action==='begin'){
   const ip=req.headers.get('CF-Connecting-IP')||'unknown';
-  await limit(db,'begin:'+await hash((env.KDM_PASSWORD||'')+ip),45,60000);
+  const classroom=d.id==='circle-m3-20'&&d.circle===2&&!d.practice
+  const network=await hash((env.KDM_PASSWORD||'')+ip)
+  await limit(db,(classroom?'class:':'begin:')+network,classroom?classroomLimits.network:45,60000)
   const a=await latest(db),t=token()
  let r=a.rows.find(r=>r.id===d.id),c
  if(d.id==='circle-m3-20'){
@@ -350,7 +364,11 @@ async function action(db,env,d,req){
  }
  check_(r?.task,'CLOSED');windowOK(r.task)
  const v=begin_(r,d,t,Date.now())
- if(c){v.circle=c;v.run=c.run;v.version='C'+c.version}
+ if(c){
+  await classroomSeat(db,c.run,v.room,v.code)
+  windowOK(c)
+  v.circle=c;v.run=c.run;v.version='C'+c.version
+ }
  else v.version='R'+a.rev
  const stop=c?.closes||r.task.closes
  if(stop)v.end=Math.min(v.end||stop,stop)
@@ -436,5 +454,8 @@ export default {async fetch(req,env){
   // One SQL read on normal requests, table creation only on initial deployment.
   try{await first(env.DB,'SELECT rev FROM revisions LIMIT 1')}catch{await initialize(env.DB)}
   await migrate5(env.DB);return response({ok:true,...await action(env.DB,env,d,req)});
- }catch(e){return response({ok:false,error:e.tag||'SERVER'})}
+ }catch(e){
+  if(e.tag==='WAIT'&&e.retryAfter)return response({ok:false,error:'WAIT',retryAfter:e.retryAfter})
+  return response({ok:false,error:e.tag||'SERVER'})
+ }
 }};
