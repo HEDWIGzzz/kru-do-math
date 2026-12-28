@@ -31,13 +31,23 @@ jobs:
       - name: Checkout reviewed backend
         uses: actions/checkout@v4
         with:
-          ref: 9555a93adcaf7fa7b89cef02bf853f7731a49231
+          ref: c3b1bb577bcc664678594cc68f750cd9bb5b6c05
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test backend
-        run: node cloudflare-d1/test.mjs
+      - name: Checkout paired classroom checks
+        uses: actions/checkout@v4
+        with:
+          ref: 4335b4589bbb0cd794b48f28a22af4c7dad3a667
+          path: web-checks
+          sparse-checkout: tests
+          persist-credentials: false
+      - name: Check grading, retries, permissions and classroom traffic offline
+        run: |
+          node cloudflare-d1/test.mjs
+          node cloudflare-d1/test-v4-exams.mjs
+          node web-checks/tests/check-v4-classrooms.mjs cloudflare-d1/worker.mjs
       - name: Install Wrangler
         if: inputs.mode == 'release'
         run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/kdm-tools" wrangler@4.165.0
@@ -76,7 +86,8 @@ jobs:
           const subdomain=await cf('/workers/subdomain');
           if(subdomain.subdomain!=='kru-do')throw Error('Unexpected Workers subdomain');
           if(db.name!=='kru-do-math') throw Error('Select only the separate kru-do-math database.');
-          if(process.env.RUN_MODE==='release'){
+          if(!['preflight','release'].includes(process.env.RUN_MODE)) throw Error('Invalid mode');
+          {
             async function count(sql){
               const res=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/d1/database/'+id+'/query',{
                 method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
@@ -92,10 +103,14 @@ jobs:
             if(table===1){
               const active=await count("SELECT count(*) AS n FROM attempts WHERE done=0 AND (CASE WHEN json_valid(payload) THEN COALESCE(CAST(json_extract(payload,'$.end') AS INTEGER),0) ELSE 0 END) NOT BETWEEN 1 AND (unixepoch()-120)*1000");
               if(active!==0)throw Error('Potentially active exams detected. Wait and verify pending attempts before deployment.');
-            }else if(table!==0||await count("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name NOT GLOB '_cf_*' AND name NOT GLOB 'sqlite_*'")){
-              throw Error('Unrecognized exam schema. Deployment stopped.');
+            }else{
+              throw Error('Missing attempts table on existing production D1. Check binding.');
             }
-            console.log('No active exam attempts detected at release check.');
+            if(await count("SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('revisions','circle_links','question_banks','answer_rows')")!==4)
+              throw Error('Unexpected production schema. Verify database manually.');
+            if(await count("SELECT count(*) AS n FROM answer_rows r WHERE NOT EXISTS (SELECT 1 FROM attempts a WHERE a.key=r.attempt)")!==0)
+              throw Error('Unlinked answers found. Reconcile before release.');
+            console.log('Existing exam tables verified. No active attempts or unlinked answers detected.');
           }
           const started=new Date().toISOString();
           const recovery=await cf('/d1/database/'+id+'/time_travel/bookmark');
@@ -159,7 +174,7 @@ jobs:
             const storage=await api('storage',{token:auth.token});
             if(!storage.ok||!Number.isInteger(storage.n)||!Number.isInteger(storage.answers))throw Error('Cannot verify new schema');
             const rounds=await api('rounds',{token:auth.token});
-            if(!rounds.ok||!Array.isArray(rounds.rounds))throw Error('Cannot verify rounds');
+            if(!rounds.ok||rounds.roundSettings!==1||!Array.isArray(rounds.rounds))throw Error('Cannot verify rounds');
             const denyReport=await api('scorePage');
             if(denyReport.ok||denyReport.error!=='EXPIRED') throw Error('Report access check failed');
           } finally { await api('logout',{token:auth.token}); }
