@@ -306,9 +306,10 @@ dialog .mini{overflow-wrap:anywhere}
 #purge5{color:#b91c1c;background:white}
 #purge5[hidden],#scores [hidden]{display:none}
 @media(max-width:760px){.panel:has(.areas4){display:block}.panel .areas4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px;gap:5px}.panel .areas4 button{white-space:normal;justify-content:flex-start;padding:6px;gap:4px;font-size:14px;width:100%}}
+@media(min-width:761px) and (max-width:1030px){header.wrap nav:empty{min-height:44px}}
 </style></head>
 <body><script src="assets/kdm-config.js?v=3.5"></script><header class="wrap"><button class="logo" data-a="home"><svg width="39" height="41" viewBox="0 0 40 42" fill="none"><path d="M2 11 20 1 38 11 20 21Z" fill="#326dea"/><path d="M2 14 18.5 23.3V41L2 31Z" fill="currentColor"/><path d="M38 14 21.5 23.3V41L38 31Z" fill="#164ebd"/><path d="M11 16 29 6" stroke="white" stroke-width="2"/></svg><span>KRU DO <strong>MATH</strong></span></button><nav></nav><div class="tools"><button class="primary" id="teacher" data-a="teacher">พื้นที่ครู</button></div></header>
-<div id="mobile" role="navigation" aria-label="เมนูหลัก"></div><main style="min-height:85vh"><p class="wrap" role="status">กำลังเปิดคลังสื่อ…</p></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
+<div id="mobile" role="navigation" aria-label="เมนูหลัก"></div><main style="min-height:85vh;display:flow-root"><div class="wrap" role="status" style="padding-top:20px;min-height:100vh">กำลังเปิดคลังสื่อ…</div></main><footer class="wrap bar"><b>KRU DO MATH</b><button id="teacher-footer" data-a="teacher">พื้นที่ครู</button></footer><dialog id="pop"></dialog><div id="toast" hidden role="status"></div>
 <script>// Local subset of Lucide 1.8.0. Include the license in exported HTML as well.
 window.KruIcons = (() => {
   const license = `ISC License
@@ -2837,7 +2838,16 @@ $('#motion').onclick=()=>{pause=!pause;toggle();if(!pause&&!frame)frame=requestA
 c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag!==null){turn+=(e.clientX-drag)/90;drag=e.clientX;draw()}};c.onlostpointercapture=()=>drag=null
 c.tabIndex=0
 c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn+=e.key==='ArrowLeft'?-.14:.14;draw()}}
-let visible=true;window.onresize=draw;draw();watch?.disconnect();watch=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!frame&&!pause)frame=requestAnimationFrame(tick)});watch.observe(c);frame=requestAnimationFrame(tick)
+let visible=false
+window.onresize=draw
+draw()
+watch?.disconnect()
+watch=new IntersectionObserver(entries=>{
+ if(!c.isConnected)return
+ visible=entries[entries.length-1].isIntersecting
+ if(visible&&!frame&&!pause&&!document.hidden)frame=requestAnimationFrame(tick)
+})
+watch.observe(c)
 }
 const colors=['#e5effe','#f8eee0','#e4f2ed','#eeeafd','#fae9e6']
 function cover(r,i){return '<button class="thumb" style="--tint:'+colors[i%5]+'" data-a="detail:'+r.id+'" aria-label="ดู '+esc(r.t)+'"><img alt="" loading="lazy" decoding="async" src="'+art[r.p]+'"></button>'}
@@ -2887,7 +2897,7 @@ cancelAnimationFrame(frame);frame=0;document.onvisibilitychange=null;window.onre
 if(page<0){
 let show=ids=>ids.map(find).filter(x=>x&&!x.hidden&&!x.trash&&!x.draft)
 main.innerHTML='<div class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">คลังสื่อคณิตศาสตร์　·　ป.1 – ม.6</div><h1>วันนี้เรียน<span>เรื่องอะไรดี</span></h1>'+search()+'<div class="terms row">ลองค้นหา '+['เศษส่วน','พีทาโกรัส','วงกลม'].map(t=>btn('query:'+t,t)).join('')+'</div></div><div class="figure"><div class="grid"></div><div class="orbit"></div><canvas id="knot" aria-label="ปมสามแฉก ลากเพื่อหมุน"></canvas><div class="fig row"><span> ลากเพื่อหมุน </span><button id="motion"></button></div></div></div></div><div class="wrap"><h2 class="gradeHeading">เลือกชั้นเรียน</h2><div class="grades">'+['ประถมศึกษา','มัธยมต้น','มัธยมปลาย'].map((s,i)=>'<div><b>'+s+'</b><div class="row">'+grades.slice([0,6,9][i],[6,9,12][i]).map(x=>btn('grade:'+x,grade(x),'chip')).join('')+'</div></div>').join('')+'</div>'+shelf('เปิดล่าสุด',show(recent).slice(0,4),btn('clear','ล้างประวัติ','link'))+shelf('บทเรียนแนะนำ',show(['m3-circle-0','m2-pythagoras-0','m4-functions-0','m3-pyramid-cone-sphere-0','p6-10-0','m2-prism-cylinder-0']).slice(0,4),btn('go:0','ดูทั้งหมด'+ico('arrow-right'),'link'))+browseTypes()+'</div>'
-knot();placeModel()
+placeModel();knot()
 }else{
 main.innerHTML='<div class="catalog"><div class="wrap">'+btn('home',ico('arrow-left')+' หน้าแรก','link')+'<section><div class="bar"><h2>'+(page===5?'คลังสื่อคณิตศาสตร์':cats[page])+'</h2><small id="count" role="status"></small></div>'+search()+'<div class="filters"><select aria-label="ระดับชั้น" id="grade"><option value="">ทุกชั้น</option>'+opts(grades,grade,g)+'</select><select aria-label="ภาคเรียน" id="term"><option value="">ทุกเทอม</option>'+opts([1,2],i=>'เทอม '+i,term)+'</select><select aria-label="ประเภท" id="kind">'+opts(page===6?[6,5,0,1,2,3,4]:[5,0,1,2,3,4],i=>cats[i],page)+'</select><select aria-label="เรียงตาม" id="sort">'+opts(['','name','grade'],i=>i==='name'?'ตามชื่อ':i?'ตามชั้นและบท':'ตามลำดับในคลัง',sort)+'</select><div class="choice">'+icon('grid','layout-grid','การ์ด','ic '+(!list?'on':''))+icon('list','list','รายการ','ic '+(list?'on':''))+'</div></div><div id="results"></div></section></div></div>'
 $('#grade').onchange=e=>{g=e.target.value;results()};$('#term').onchange=e=>{term=e.target.value;results()};$('#kind').onchange=e=>{page=+e.target.value;syncRoute(true);render()};$('#sort').onchange=e=>{sort=e.target.value;results()};results()
@@ -3161,7 +3171,7 @@ document.onkeydown=e=>{if(dlg.open||!$('#query'))return;if(e.key==='Escape')$('.
 document.onpointermove=e=>{let el=e.target.closest('.thumb');if(el){let r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')}}
 async function init(){
 head()
-main.innerHTML='<div class="wrap"><section>กำลังเปิดคลัง…</section></div>'
+main.innerHTML='<div class="wrap" role="status" style="padding-top:20px;min-height:100vh">กำลังเปิดคลังสื่อ…</div>'
 try{let data=await api('catalog');if(admin)return;rows=data.rows;rev=data.rev
  if(live().some(legacyCircle)&&live().some(x=>x.id==='circle-m3-20')){
   const canonical=a=>[...new Set(a.map(id=>id==='exam'?'circle-m3-20':id))]
