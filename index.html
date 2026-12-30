@@ -2948,7 +2948,7 @@ modal(r.t,cover(r,0)+'<div class="label">'+classOf(r)+' · '+cats[r.k]+'</div><p
 dlg.classList.add('resource')
 }
 
-</script><script src="assets/kdm/manager.js?v=7.1"></script><script>
+</script><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script defer src="assets/vendor/katex/katex.min.js"></script><script src="assets/kdm/manager.js?v=5-phase5"></script><script>
 let leaveRoom=null
 const worked={
  'm2-pythagoras-0':['triangle','สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 3 และ 4 หน่วย ด้านตรงข้ามมุมฉากยาวเท่าไร',['ให้ c แทนความยาวด้านตรงข้ามมุมฉาก','c² = 3² + 4² = 9 + 16','c² = 25 ดังนั้น c = 5 หน่วย']],
@@ -3249,7 +3249,7 @@ function begin_(r,d,token,now){
  return {token,start:now,end:r.task.minutes?now+r.task.minutes*60000:0,id:r.id,title:r.t,room:d.room,code:d.code,studentName,kind:r.k,reveal:r.task.reveal,items}
 }
 function student_(a){
- return {token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options})=>({text,points,options}))}
+ return {token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options,image,alt})=>({text,points,options,image,alt}))}
 }
 function finish_(a,d,now){
  if(a.result)return a.result
@@ -3274,6 +3274,76 @@ const seedQuestions=()=>[
  {text:'หาผลบวกของ 1/4 และ 2/8',points:2,options:[],key:'1/2',why:'1/4 เท่ากับ 2/8 จึงได้ 4/8 หรือ 1/2'}]
 function blankItem(mc=true){return {text:'',points:1,options:mc?['','','','']:[],key:mc?0:'',why:''}}
 function field(title,key,v,max=120){return '<label>'+title+'<input name="'+key+'" value="'+esc(v)+'" maxlength="'+max+'" required></label>'}
+function examKey(text,image=''){
+ return JSON.stringify([text.normalize('NFC').trim().replace(/\s+/gu,' '),image.trim()])
+}
+function examChecks(items){
+ const seen=new Set()
+ for(const q of items){
+  if(q.image!==undefined){
+   verify_(typeof q.image==='string'&&q.image.length<=500&&/^https:\/\/hedwigzzz\.github\.io\/kru-do-math\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp)$/i.test(q.image)&&typeof q.alt==='string'&&q.alt.trim()&&q.alt.length<=180,'IMAGE')
+  }
+  const key=examKey(q.text,q.image)
+  verify_(!seen.has(key),'REPEAT');seen.add(key)
+  for(let i=0;i<q.options.length;i++)for(let j=0;j<i;j++){
+   const a=q.options[i].trim(),b=q.options[j].trim()
+   verify_(examKey(a)!==examKey(b)&&!same_(a,b),'CHOICES')
+  }
+ }
+}
+function examText(value){
+ return String(value??'').split(/(\$[^$]+\$)/g).map((part,i)=>{
+  if(!(i%2))return esc(part)
+  const src=part.slice(1,-1)
+  try{return window.katex.renderToString(src,{trust:false,throwOnError:true,maxExpand:250,maxSize:12,strict:'error'})}
+  catch{
+   const plain=src.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)').replace(/\\sqrt\{([^{}]+)\}/g,'√($1)').replace(/\\overline\{([^{}]+)\}/g,(_,v)=>Array.from(v,c=>c+'̅').join('')).replace(/\\angle/g,'∠').replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\^?\\circ/g,'°').replace(/\^2/g,'²')
+   return /[\\{}]/.test(plain)?'แสดงสมการไม่ได้':esc(plain)
+  }
+ }).join('')
+}
+function examImage(q){
+ if(!q.image)return ''
+ if(typeof q.image!=='string'||!/^https:\/\/hedwigzzz\.github\.io\/kru-do-math\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp)$/i.test(q.image))return ''
+ return q.image?'<img loading="lazy" referrerpolicy="no-referrer" style="display:block;max-width:100%;max-height:320px;margin:12px auto" alt="'+esc(q.alt)+'" src="'+esc(q.image)+'">':''
+}
+function attachBank(root,add,summary,r){
+ const pool=[]
+ for(const set of rows){
+  if(set.k!==2||!set.task||set.trash||set.id==='circle-m3-20')continue
+  for(const q of set.task.items)pool.push({set,q})
+ }
+ const chapters=[...new Set(pool.map(x=>x.set.ch||x.set.t))]
+ root.insertAdjacentHTML('beforebegin','<label>บทเรียน<input id="chapter5" maxlength="120" value="'+esc(r.ch||'')+'" placeholder="เช่น สมการเชิงเส้น"></label><details id="questionPool" class="block"><summary>เลือกโจทย์จากชุดที่บันทึกไว้ ('+pool.length+')</summary><div class="compose-row"><label>ระดับชั้น<select id="bankGrade"><option value="">ทุกชั้น</option>'+opts(grades,grade,'')+'</select></label><label>บทเรียน<select id="bankChapter"><option value="">ทุกบท</option>'+chapters.map(ch=>'<option>'+esc(ch)+'</option>').join('')+'</select></label><label>ค้นหา<input id="bankQuery" type="search" placeholder="ชื่อชุดหรือโจทย์"></label></div><div id="bankRows" style="max-height:310px;overflow:auto"></div><button type="button" id="bankImport" class="outline">เพิ่มข้อที่เลือก</button></details><small>พิมพ์สมการระหว่างเครื่องหมาย $ เช่น $x^2+1$</small>')
+ const list=$('#bankRows')
+ function refresh(){
+  const g=$('#bankGrade').value,ch=$('#bankChapter').value,q=$('#bankQuery').value.trim().toLowerCase()
+  list.innerHTML=pool.map(({set,q:item},i)=>{
+   if((g&&g!==set.g)||(ch&&ch!==(set.ch||set.t))||![set.t,item.text,set.ch].join(' ').toLowerCase().includes(q))return ''
+   return '<label class="tick"><input type="checkbox" value="'+i+'"><span>'+examText(item.text)+'<small>'+grade(set.g)+' · '+esc(set.t)+(set.draft?' · ร่าง':'')+'</small></span></label>'
+  }).join('')||'<p>ไม่พบโจทย์ในชุดที่บันทึกไว้</p>'
+ }
+ $('#bankGrade').onchange=$('#bankChapter').onchange=$('#bankQuery').oninput=refresh
+ $('#questionPool').ontoggle=()=>{if($('#questionPool').open)refresh()}
+ $('#bankImport').onclick=()=>{
+  const selected=[...list.querySelectorAll(':checked')].map(el=>pool[+el.value].q)
+  if(!selected.length)return note('เลือกโจทย์ก่อนเพิ่ม')
+  const first=root.firstElementChild
+  const empty=root.children.length===1&&![...first.querySelectorAll('textarea,input:not([type=number])')].some(el=>el.value)
+  const existing=empty?[]:[...root.children]
+  if(existing.length+selected.length>40)return note('ชุดหนึ่งมีได้ไม่เกิน 40 ข้อ')
+  const keys=new Set(existing.map(el=>examKey(el.querySelector('[name=text]').value,el.querySelector('[name=image]').value)))
+  for(const q of selected){
+   const key=examKey(q.text,q.image)
+   if(keys.has(key))return note('มีโจทย์ซ้ำในชุดที่เลือก')
+   keys.add(key)
+  }
+  if(empty)root.replaceChildren()
+  selected.forEach(q=>add(clone(q)))
+  $('#questionPool').open=false;summary()
+ }
+}
+Object.assign(errors,{REPEAT:'พบโจทย์ซ้ำในชุดเดียวกัน',IMAGE:'ใช้ลิงก์รูป PNG, JPG หรือ WebP จากเว็บ KRU DO MATH และใส่คำอธิบายภาพ',CHOICES:'ตรวจตัวเลือกทั้ง 4 ข้อให้ครบและไม่ซ้ำค่า'})
 function compose(old){
  if(!DEMO&&old?.id==='circle-m3-20'){
  modal('ตั้งค่าข้อสอบวงกลม ม.3','<p>เปิดพื้นที่ครูในหน้าสอบเพื่อกำหนดหัวข้อ เวลา กติกา และสร้าง QR สำหรับห้องเรียน</p><div class="actions"><a class="primary" href="circle-m3.html">เปิดหน้าสอบ</a>'+btn('back','กลับ','outline')+'</div>')
@@ -3285,6 +3355,7 @@ function compose(old){
  modal((old?'แก้ไข':'สร้าง')+label,'<form id="builder"><div class="bar"><small>รายละเอียด'+label+'</small>'+(!old?btn('example','ลองใช้ชุดตัวอย่างเรื่องเศษส่วน','link'):'')+'</div>'+field('ชื่อ'+label,'title',r.t,150)+'<div class="compose-row"><label>ชั้น<select id="level">'+opts(grades,grade,r.g)+'</select></label><label>เทอม<select id="semester">'+opts([1,2],x=>x,r.term)+'</select></label><label>เวลา (นาที)<input id="minutes" required type="number" min="0" max="180" value="'+t.minutes+'"></label></div><small>ใส่ 0 ถ้าไม่จำกัดเวลา</small><div class="checks">'+check('shuffle','สุ่มลำดับข้อ')+check('mix','สลับตัวเลือก')+check('reveal','แสดงเฉลยหลังส่ง')+(kind===2?check('guard','ส่งทันทีเมื่อออกจากหน้าสอบ'):'')+'</div><div id="questions"></div><div class="actions">'+btn('addmc','+ ปรนัย','outline')+btn('addnum','+ เติมตัวเลข','outline')+'</div><div class="bar sticky"><strong id="totals"></strong><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','link')+'</div></form>',true)
  const root=$('#questions')
  if(kind===2){
+ attachBank(root,add,summary,r)
  const fmt=stamp=>stamp?new Date(stamp+25200000).toISOString().slice(0,16):''
  root.insertAdjacentHTML('beforebegin','<div class="report5"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="open5" value="'+fmt(t.opens)+'"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="close5" value="'+fmt(t.closes)+'"></label></div><small>เว้นว่างหากไม่จำกัดรอบ เวลาทำข้อสอบจะไม่เกินเวลาปิดรับ</small>')
  }
@@ -3296,6 +3367,11 @@ function compose(old){
  if(root.children.length>=40)return note('เพิ่มได้สูงสุด 40 ข้อ')
  let el=document.createElement('div');el.className='block'
  el.innerHTML='<div class="bar"><b class="qno"></b><small>'+(x.options.length?'ปรนัย':'เติมตัวเลข')+'</small><button type="button" class="remove link">ลบข้อนี้</button></div><label>โจทย์<textarea required name="text" rows="2" maxlength="500">'+esc(x.text)+'</textarea></label>'+(x.options.length?'<div class="optiongrid">'+x.options.map((o,i)=>field(letters[i],'opt',o,180)).join('')+'</div>':'')+'<div class="compose-row"><label>คำตอบที่ถูก'+(x.options.length?'<select name="key">'+opts([0,1,2,3],i=>letters[i],x.key)+'</select>':'<input required name="key" placeholder="เช่น −3, 0.5 หรือ 1/2" maxlength="32" value="'+esc(x.key)+'">')+'</label><label>คะแนน<input type="number" min="1" max="100" required name="points" value="'+x.points+'"></label></div><label>วิธีคิด (บรรทัดละขั้น)<textarea name="why" rows="2" maxlength="500" placeholder="กด Enter เพื่อแยกขั้นตอน">'+esc(x.why)+'</textarea></label>'
+ if(kind===2){
+  el.insertAdjacentHTML('beforeend','<details '+(x.image?'open':'')+'><summary>ภาพประกอบ</summary><label>ลิงก์ภาพจากเว็บ KRU DO MATH<input type="url" name="image" maxlength="500" value="'+esc(x.image||'')+'"></label><label>คำอธิบายภาพ<input name="alt" maxlength="180" value="'+esc(x.alt||'')+'"></label></details><div class="actions"><button type="button" class="link up">เลื่อนขึ้น</button><button type="button" class="link down">เลื่อนลง</button></div>')
+  el.querySelector('.up').onclick=()=>{if(el.previousElementSibling)root.insertBefore(el,el.previousElementSibling);summary()}
+  el.querySelector('.down').onclick=()=>{if(el.nextElementSibling)root.insertBefore(el.nextElementSibling,el);summary()}
+ }
  el.querySelector('.remove').onclick=()=>{el.remove();summary()};root.append(el);summary();return el
  }
  t.items.forEach(add);root.oninput=summary
@@ -3309,6 +3385,7 @@ function compose(old){
  r.t=$('#builder [name=title]').value.trim();r.g=$('#level').value;r.term=+$('#semester').value
  if(!r.t)return note('กรอกชื่อชุดก่อน')
  if(kind===2){
+ r.ch=$('#chapter5').value.trim()
  t.opens=Date.parse($('#open5').value+':00+07:00')||0
  t.closes=Date.parse($('#close5').value+':00+07:00')||0
  if(t.opens&&t.closes&&t.closes<=t.opens)return note('เวลาปิดต้องอยู่หลังเวลาเปิด')
@@ -3316,13 +3393,18 @@ function compose(old){
  t.guard=!!$('#guard')?.checked;t.minutes=+$('#minutes').value;for(let k of ['mix','shuffle','reveal'])t[k]=$('#'+k).checked
  t.items=[...root.children].map(el=>{
  let get=n=>el.querySelector('[name='+n+']').value.trim(),options=[...el.querySelectorAll('[name=opt]')].map(o=>o.value.trim())
- return {text:get('text'),options,key:options.length?+get('key'):get('key'),points:+get('points'),why:get('why')}
+ return {...(kind===2&&get('image')?{image:get('image'),alt:get('alt')}:{}),text:get('text'),options,key:options.length?+get('key'):get('key'),points:+get('points'),why:get('why')}
  })
- try{validTask_(r)}catch(e){return note(errors[e.message]||'ตรวจโจทย์ หรือแบ่งชุดให้สั้นลง')}
+ try{validTask_(r);if(kind===2){
+  examChecks(t.items)
+  for(const q of t.items)for(const text of [q.text,...q.options,q.why]){
+   if(text.split('$').length%2===0||examText(text).includes('แสดงสมการไม่ได้'))return note('ตรวจเครื่องหมาย $ และรูปแบบสมการ')
+  }
+ }}catch(e){return note(errors[e.message]||'ตรวจโจทย์ หรือแบ่งชุดให้สั้นลง')}
  if(!r.id)r.id='task-'+crypto.randomUUID()
  r.url='https://hedwigzzz.github.io/kru-do-math/index.html?work='+r.id
  r.d=overview_(r).task.count+' ข้อ · '+overview_(r).task.total+' คะแนน · '+(t.minutes?t.minutes+' นาที':'ไม่จำกัดเวลา')
- modal('ตรวจ'+label+'ก่อนบันทึก','<h3>'+esc(r.t)+'</h3><p>'+classOf(r)+' · '+r.d+'</p>'+t.items.map((x,i)=>'<div class="block"><b>'+(i+1)+'. '+esc(x.text)+'</b><small>　'+x.points+' คะแนน</small>'+x.options.map((o,j)=>'<div class="'+(x.key===j?'link':'')+'">'+letters[j]+'. '+esc(o)+'</div>').join('')+'<p>เฉลย '+esc(x.options.length?letters[x.key]:x.key)+' · '+esc(x.why||'ไม่มีคำอธิบาย')+'</p></div>').join('')+'<div class="actions sticky">'+btn('release','แสดงในคลัง','primary')+btn('keep','เก็บเป็นร่าง','outline')+btn('revise','แก้ไข','link')+'</div>',true)
+ modal('ตรวจ'+label+'ก่อนบันทึก','<h3>'+esc(r.t)+'</h3><p>'+classOf(r)+' · '+r.d+'</p>'+t.items.map((x,i)=>'<div class="block"><b>'+(i+1)+'. '+examText(x.text)+'</b>'+examImage(x)+'<small>　'+x.points+' คะแนน</small>'+x.options.map((o,j)=>'<div class="'+(x.key===j?'link':'')+'">'+letters[j]+'. '+examText(o)+'</div>').join('')+'<p>เฉลย '+esc(x.options.length?letters[x.key]:x.key)+' · '+examText(x.why||'ไม่มีคำอธิบาย')+'</p></div>').join('')+'<div class="actions sticky">'+btn('release','แสดงในคลัง','primary')+btn('keep','เก็บเป็นร่าง','outline')+btn('revise','แก้ไข','link')+'</div>',true)
  $('[data-a=revise]').onclick=()=>compose(r)
  function put(draft){
  if(!admin||busy)return
@@ -3428,7 +3510,7 @@ function take(r,a){
  const events=new AbortController()
  const watch=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal,capture:true})
  const due=a.seconds?Date.now()+1000*a.seconds:0
- modal(r.t,'<div class="bar testbar"><b id="answered"></b><b id="left">ไม่จำกัดเวลา</b></div><form id="paper">'+a.items.map((x,i)=>'<fieldset class="block"><legend>ข้อ '+(i+1)+' · '+x.points+' คะแนน</legend><b>'+esc(x.text)+'</b>'+(x.options.length?x.options.map((o,j)=>'<label class="answer"><input name="q'+i+'" type="radio" value="'+j+'">'+letters[j]+'. '+esc(o)+'</label>').join(''):'<input name="q'+i+'" maxlength="32" aria-label="คำตอบข้อ '+(i+1)+'" placeholder="จำนวนเต็ม ทศนิยม หรือเศษส่วน">')+'</fieldset>').join('')+'<div class="bar sticky"><button class="primary" id="send">ส่งคำตอบ</button><small id="msg" role="status"></small></div></form>',true)
+ modal(r.t,'<div class="bar testbar"><b id="answered"></b><b id="left">ไม่จำกัดเวลา</b></div><form id="paper">'+a.items.map((x,i)=>'<fieldset class="block"><legend>ข้อ '+(i+1)+' · '+x.points+' คะแนน</legend><b>'+examText(x.text)+'</b>'+examImage(x)+(x.options.length?x.options.map((o,j)=>'<label class="answer"><input name="q'+i+'" type="radio" value="'+j+'">'+letters[j]+'. '+examText(o)+'</label>').join(''):'<input name="q'+i+'" maxlength="32" aria-label="คำตอบข้อ '+(i+1)+'" placeholder="จำนวนเต็ม ทศนิยม หรือเศษส่วน">')+'</fieldset>').join('')+'<div class="bar sticky"><button class="primary" id="send">ส่งคำตอบ</button><small id="msg" role="status"></small></div></form>',true)
  const f=$('#paper'),submit=$('#send'),msg=$('#msg');let pending=false,confirm=false,finalAnswer=null
  const boxes=[...f.querySelectorAll('fieldset')];let pos=0
  if(r.k===2){
@@ -3510,7 +3592,7 @@ function take(r,a){
  if(guard)cachePaper(null)
  if(!f.isConnected)return
  clean()
- modal('ส่งคำตอบแล้ว',(reason==='time'?'<p>หมดเวลาสอบ</p>':reason==='manual'?'':'<p>ระบบส่งคำตอบอัตโนมัติเมื่อออกจากหน้าสอบ</p>')+'<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+esc(x.text)+'</h3><p>คำตอบ '+esc(x.answer)+'</p>'+esc(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
+ modal('ส่งคำตอบแล้ว',(reason==='time'?'<p>หมดเวลาสอบ</p>':reason==='manual'?'':'<p>ระบบส่งคำตอบอัตโนมัติเมื่อออกจากหน้าสอบ</p>')+'<div class="result"><small>คะแนนที่ได้</small><strong>'+v.score+' / '+v.total+'</strong></div>'+v.review.map((x,i)=>'<div class="block"><small>'+(x.ok?'ตอบถูก':'ตอบผิดหรือเว้นว่าง')+'</small><h3>'+(i+1)+'. '+examText(x.text)+'</h3><p>คำตอบ '+examText(x.answer)+'</p>'+examText(x.why)+'</div>').join('')+btn('close','กลับคลังสื่อ','primary'))
  }catch(e){pending=false;submit.disabled=['LATE','TICKET'].includes(e.message);if(submit.disabled){if(guard)cachePaper(null);clean();modal('ยังยืนยันคะแนนไม่ได้','<p>โปรดแจ้งครูเพื่อตรวจสอบผลสอบ</p>');return}submit.textContent='ลองส่งอีกครั้ง';msg.textContent=errors[e.message]||'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง'}
  }
  f.onsubmit=e=>{e.preventDefault();send(false)}
