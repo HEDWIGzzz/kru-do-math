@@ -14,7 +14,7 @@ async function api(action,d={}){
  const v=await r.json()
  if(active&&session===active&&action!=='logout'){
   if(v.error==='EXPIRED'){session='';signout();note(errors.EXPIRED)}
-  else if(v.ok&&!['catalog','begin','submit'].includes(action))deadline=Date.now()+600000
+  else if(v.ok&&!['catalog','begin','submit','watchRound','examClock','resolveRound'].includes(action))deadline=Date.now()+600000
  }
  if(active&&action!=='logout'&&session!==active)throw Error('EXPIRED')
  if(!v.ok)throw Error(v.error)
@@ -87,7 +87,7 @@ function manage(){
   const g=$('#libGrade').value,t=$('#libTerm').value,k=$('#libKind')?.value,s=$('#libStatus')?.value
   a=a.filter(r=>(!g||g===r.g)&&(!t||t===String(r.term))&&(!k||k===String(r.k))&&(!s||!!r.hidden===(s==='hidden')))
  }
- $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+(r.task&&r.k===2&&r.id!=='circle-m3-20'?btn('copyExam:'+r.id,'คัดลอกชุด','link'):'')+(r.task?btn('edit:'+r.id,'ตั้งค่าและแก้ไข','link'):icon('edit:'+r.id,'pencil','แก้ไข'))+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
+ $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':r.k===2?' จัดการรอบสอบ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+(r.task&&r.k===2&&r.id!=='circle-m3-20'?btn('copyExam:'+r.id,'คัดลอกชุด','link'):'')+(r.task?btn('edit:'+r.id,'ตั้งค่าและแก้ไข','link'):icon('edit:'+r.id,'pencil','แก้ไข'))+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
  KruIcons.render($('#manage'))
  bindLibrary(a)
  for(let el of dlg.querySelectorAll('[data-id]')){

@@ -77,13 +77,21 @@ with sync_playwright() as w:
  assert len(new['task']['items'])==1 and new['id']!=original['id']
  public=next(r for r in api(dict(action='catalog'))['rows'] if r['id']==new['id'])
  assert 'items' not in public['task']
- started=api(dict(action='begin',id=new['id'],studentName='ทดลอง',code='1',room='3/1'))
+ assert api(dict(action='begin',id=new['id'],studentName='ทดลอง',room='3/1',code='1'))['error']=='CLOSED'
+ act('give:'+new['id']);p.fill('#room6','3/1');click('#roundForm .primary')
+ click('[data-share]');p.wait_for_selector('.details6 svg')
+ link=p.input_value('.details6 input').split('round=')[1]
+ assert len(link)==72
+ started=api(dict(action='begin',link=link,id=new['id'],studentName='ทดลอง',code='1',room='3/1'))
  q=started['items'][0]
  assert 'key' not in q and 'why' not in q and q['alt']=='ภาพทดสอบ'
  score=api(dict(action='submit',ticket=started['token'],answers=[str(q['options'].index('2'))]))
  assert score['score']==1 and score['review']==[]
+ click('[data-watch]');p.wait_for_selector('[data-retry]')
+ assert 'ส่งแล้ว' in p.inner_text('.details6')
  act('close');p.wait_for_selector('dialog',state='hidden')
  p.goto('https://example.test/index.html?work='+new['id'])
+ p.fill('#code6 input',link[:8]);click('#code6 button')
  p.fill('#identity [name=studentName]','ตัวอย่าง');p.fill('#identity [name=room]','3/1');p.fill('#identity [name=code]','2')
  click('#identity button')
  p.wait_for_selector('#paper .katex')
@@ -92,6 +100,28 @@ with sync_playwright() as w:
  p.locator('#paper label').filter(has_text='ข. ' ).first.click()
  click('#send')
  p.wait_for_selector('.result')
+ bank=api(dict(action='practiceBank'))['bank']
+ for i,q in enumerate(bank):q.update(text='Example '+str(i),options=['A','B','C','D'],key=i%4,params=[])
+ assert api(dict(action='importBank',token=user['token'],bank=bank))['ok']
+ p.goto('https://example.test/circle-m3.html')
+ click('#teacher');p.fill('#pass',pw);click('#access')
+ p.fill('#room6','ม.3/1');click('#generate')
+ p.wait_for_selector('#url:visible')
+ link=p.input_value('#url').split('link=')[1].split('&')[0]
+ assert len(link)==72
+ who=dict(action='begin',circle=2,id='circle-m3-20',link=link,studentName='ทดสอบ',room='3/1',code='1')
+ assert api({**who,'room':'ม.3/2'})['error']=='ROOM'
+ assert api(who)['ok']
+ assert api({**who,'room':'ม.3/1'})['error']=='ATTEMPTS'
+ click('#tabs button:first-child')
+ click('#rounds button:has-text("ดูผู้เข้าสอบ")')
+ p.wait_for_selector('#rounds [data-more]')
+ click('#rounds [data-more]');click('#rounds [data-more]')
+ p.wait_for_selector('#rounds section p:has-text("บันทึกแล้ว")')
+ click('#rounds button:has-text("ปิดรับเพิ่ม")');click('#rounds button:has-text("ยืนยันปิดรอบ")')
+ p.wait_for_selector('#rounds :text("ปิดแล้ว")')
+ assert api({**who,'code':'2'})['error']=='CLOSED'
+ print('PASS circle teacher open, room, repeat limit, monitor, extension, close')
  assert not errors,errors
  def save():return api(dict(action='save',token=user['token'],rev=saved['rev'],rows=saved['rows']))
  qs=new['task']['items']

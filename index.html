@@ -3357,7 +3357,7 @@ function compose(old){
  if(kind===2){
  attachBank(root,add,summary,r)
  const fmt=stamp=>stamp?new Date(stamp+25200000).toISOString().slice(0,16):''
- root.insertAdjacentHTML('beforebegin','<div class="report5"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="open5" value="'+fmt(t.opens)+'"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="close5" value="'+fmt(t.closes)+'"></label></div><small>เว้นว่างหากไม่จำกัดรอบ เวลาทำข้อสอบจะไม่เกินเวลาปิดรับ</small>')
+ root.insertAdjacentHTML('beforebegin','<div class="report5"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="open5" value="'+fmt(t.opens)+'"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="close5" value="'+fmt(t.closes)+'"></label></div><small>กำหนดช่วงเวลาของชุดได้ที่นี่ หลังเผยแพร่ให้กดจัดการรอบสอบเพื่อเปิดรับนักเรียน</small>')
  }
  function summary(){
  const a=[...root.children];$('#totals').textContent=a.length+' ข้อ · '+a.reduce((s,q)=>s+Number(q.querySelector('[name=points]').value),0)+' คะแนน'
@@ -3415,7 +3415,101 @@ function compose(old){
  }
 }
 function workLink(r){if(r.id==='circle-m3-20')return new URL('circle-m3.html?student=1',location.href).href;let u=new URL(location.href);u.hash='';u.search='?work='+encodeURIComponent(r.id);return u.href}
+function watchExam6(host,link,request,escapeHTML){
+ host.innerHTML='<p role="status">กำลังโหลดรายชื่อ…</p><div></div>'
+ const status=host.firstChild,body=host.lastChild
+ let working=false
+ async function update(){
+  if(!host.isConnected||working)return
+  working=true
+  try{
+   const {people}=await request('watchRound',{link})
+   if(!host.isConnected)return
+   const state=p=>p.done?'ส่งแล้ว':p.end&&p.end<=Date.now()?'หมดเวลา':'กำลังสอบ'
+   status.textContent='กำลังสอบ '+people.filter(p=>state(p)==='กำลังสอบ').length+' · ส่งแล้ว '+people.filter(p=>p.done).length+' · ทั้งหมด '+people.length+' ครั้ง'
+   body.innerHTML=people.map((p,i)=>'<div class="block"><p>'+escapeHTML(p.room)+' เลขที่ '+escapeHTML(p.code)+' · '+escapeHTML(p.name)+' · '+state(p)+(p.end?' · ถึง '+new Date(p.end).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'}):'')+'</p><button type="button" class="outline" data-retry="'+i+'">ให้สอบอีกครั้ง</button> '+(state(p)==='กำลังสอบ'&&p.end?'<button type="button" class="outline" data-more="'+i+'">เพิ่ม 5 นาที</button>':'')+'</div>').join('')
+   body.onclick=async e=>{
+    const el=e.target.closest('button')
+    if(!el||working)return
+    const retry=el.hasAttribute('data-retry'),p=people[el.dataset.retry??el.dataset.more]
+    if(!el.dataset.ready){el.dataset.ready='1';el.textContent='ยืนยัน'+el.textContent;clearTimeout(timer);timer=setTimeout(update,15000);return}
+    working=true
+    try{await request(retry?'grantRetry':'extendExam',{link,ref:p.ref,minutes:5});status.textContent='บันทึกแล้ว'}
+    catch{status.textContent='ดำเนินการไม่ได้ ตรวจรอบสอบ จำนวนสิทธิ์ และเวลาปิดรับ'}
+    finally{working=false;clearTimeout(timer);timer=setTimeout(update,2500)}
+   }
+  }catch{status.textContent='อ่านรายชื่อไม่ได้ กรุณาเปิดรอบสอบอีกครั้ง';return}
+  finally{working=false}
+  timer=setTimeout(update,15000)
+ }
+ let timer
+ update()
+}
+function syncExam6(ticket,active,extend){
+ if(!ticket)return
+ async function sync(){
+  if(!active())return
+  const start=Date.now()
+  try{
+   const v=await api('examClock',{ticket})
+   if(active()&&v.remaining>0)extend(start+v.remaining)
+  }catch{}
+  if(active())setTimeout(sync,12000)
+ }
+ setTimeout(sync,12000)
+}
+Object.assign(errors,{ROOM:'ชั้นหรือห้องไม่ตรงกับรอบสอบ',ATTEMPTS:'ใช้สิทธิ์สอบครบแล้ว กรุณาแจ้งครู',CLOSED:'ยังไม่เปิดรับสอบหรือรอบนี้ปิดแล้ว กรุณาตรวจรหัสกับครู'})
+function manageExam6(r){
+ if(!admin||busy)return
+ modal(r.t,'<form id="roundForm"><h3>เปิดรอบสอบ</h3><div class="compose-row"><label>ห้องที่รับสอบ<input id="room6" placeholder="เช่น ม.3/1 หรือเว้นว่างทุกห้อง" maxlength="24"></label><label>จำนวนครั้งต่อเลขที่<input id="limit6" type="number" min="1" max="5" required value="1"></label></div><div class="compose-row"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="from6"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="to6"></label></div><p>เว้นว่างเพื่อเปิดทันทีตามช่วงเวลาของชุดข้อสอบ การปิดรับเองจะหยุดเฉพาะคนที่ยังไม่เริ่ม</p><button class="primary">เปิดรอบตามที่กำหนด</button>'+btn('back','กลับ','outline')+'<p role="status" id="status6"></p></form><div id="roundList"></div>',true)
+ const list=$('#roundList'),form=$('#roundForm'),status=$('#status6')
+ const stamp=id=>$(id).value?Date.parse($(id).value+':00+07:00'):0
+ const format=n=>new Date(n).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})
+ let serial=0
+ async function load(){
+  const seq=++serial
+  try{
+   const {rounds}=await api('examRounds',{id:r.id})
+   if(seq!==serial||!list.isConnected)return
+   list.innerHTML=''
+   for(const x of rounds){
+    const box=document.createElement('div');box.className='block'
+    const closed=x.closed||x.changed||x.closes&&Date.now()>=x.closes
+    const url=new URL(workLink(r));url.searchParams.set('round',x.link)
+    box.innerHTML='<h3>รหัส '+x.link.slice(0,8)+' · '+(x.changed?'ชุดเปลี่ยนแล้ว กรุณาเปิดรอบใหม่':closed?'ปิดรับแล้ว':Date.now()<x.opens?'รอเปิด':'เปิดรับ')+'</h3><p>'+esc(x.room||'ทุกห้อง')+' · '+x.maxStarts+' ครั้งต่อเลขที่ · '+(x.opens?format(x.opens):'ทันที')+' ถึง '+(x.closes?format(x.closes):'ไม่กำหนด')+'</p><div class="actions">'+(closed?'':'<button class="outline" data-share>ลิงก์และ QR</button><button class="outline" data-stop>ปิดรับเพิ่ม</button>')+'<button class="outline" data-watch>ดูผู้เข้าสอบ</button></div><div class="details6"></div>'
+    list.append(box)
+    const details=box.querySelector('.details6')
+    box.querySelector('[data-watch]').onclick=()=>{details.innerHTML='<section></section>';watchExam6(details.firstChild,x.link,api,esc)}
+    if(closed)continue
+    box.querySelector('[data-share]').onclick=()=>{
+     details.innerHTML='<input aria-label="ลิงก์นักเรียน" readonly><button class="link">คัดลอกลิงก์</button><div class="qr"></div>'
+     const input=details.querySelector('input');input.value=url.href
+     details.querySelector('button').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);note('คัดลอกแล้ว')}catch{input.select()}}
+     try{const qr=qrcode(0,'M');qr.addData(url.href);qr.make();details.lastChild.innerHTML=qr.createSvgTag({scalable:true})}catch{note('สร้าง QR ไม่ได้ กรุณาใช้ลิงก์')}
+    }
+    box.querySelector('[data-stop]').onclick=async e=>{
+     const b=e.currentTarget
+     if(!b.dataset.ready){b.dataset.ready='1';b.textContent='ยืนยันปิดรับ';return}
+     b.disabled=true
+     try{await api('closeRound',{link:x.link});if(list.isConnected)await load()}catch{b.disabled=false;status.textContent='ยังยืนยันการปิดไม่ได้'}
+    }
+   }
+  }catch{status.textContent='โหลดรอบสอบไม่ได้'}
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const b=form.querySelector('.primary')
+  if(b.disabled)return
+  b.disabled=true
+  try{
+   await api('openExam',{id:r.id,room:$('#room6').value.trim(),maxStarts:+$('#limit6').value,opens:stamp('#from6'),closes:stamp('#to6')})
+   if(form.isConnected){status.textContent='สร้างรอบแล้ว';await load()}
+  }catch{status.textContent='เปิดรอบไม่ได้ ตรวจห้องและช่วงเวลาของชุดสอบ'}finally{b.disabled=false}
+ }
+ load()
+}
 function shareWork(r){
+ if(!DEMO&&r.k===2&&r.id!=='circle-m3-20')return manageExam6(r)
  if(!DEMO&&r.id==='circle-m3-20')return compose(r)
  if(DEMO||location.protocol==='file:'){
  modal('ลองทำในเครื่องนี้','<p>'+esc(r.t)+'</p><small>ลิงก์และ QR สำหรับส่งให้นักเรียนจะใช้ได้เมื่อเชื่อมเว็บกับระบบออนไลน์</small><div class="actions">'+btn('asStudent','ออกจากพื้นที่ครูแล้วลองทำ','primary')+btn('back','กลับ','outline')+'</div>')
@@ -3460,6 +3554,18 @@ function intro(r){
  else location.assign(target.href)
  return
  }
+ const round6=new URLSearchParams(location.search).get('round')
+ if(!DEMO&&r.k===2&&!round6){
+  modal(r.t,'<p>ใช้ลิงก์หรือ QR ที่ครูแจก หรือกรอกรหัสรอบสอบ</p><form id="code6"><label>รหัสรอบสอบ<input required minlength="8" maxlength="8" autocomplete="off"></label><button class="primary">เข้าห้องสอบ</button><p role="alert"></p></form>')
+  const f=$('#code6')
+  f.onsubmit=async e=>{
+   e.preventDefault()
+   try{const {link}=await api('resolveRound',{id:r.id,code:f.querySelector('input').value.trim().toLowerCase()})
+    if(f.isConnected){const url=new URL(workLink(r));url.searchParams.set('round',link);location.assign(url.href)}
+   }catch{f.querySelector('p').textContent='ตรวจรหัสหรือรอครูเปิดรอบสอบ'}
+  }
+  return
+ }
  const named=r.k===2
  const fields=named?'<label style="grid-column:1/-1">ชื่อ<input name="studentName" autocomplete="off" maxlength="100" placeholder="กรอกชื่อของนักเรียน" required></label><label>ชั้น<input name="room" placeholder="เช่น ม.3/1" maxlength="24" required></label><label>เลขที่<input name="code" inputmode="numeric" placeholder="เช่น 12" maxlength="3" pattern="[0-9๐-๙]{1,3}" required></label>':field('ห้องเรียน เช่น ม.3/1','room','',24)+field('เลขที่หรือรหัสที่ครูกำหนด','code','',24)
  const rules=r.task.guard?'<div class="examRules"><b>เมื่อเริ่มสอบ ให้อยู่ในหน้านี้จนกว่าจะส่ง</b><br>หากสลับแท็บ เปลี่ยนแอป หรือออกจากโหมดเต็มจอ ระบบจะส่งคำตอบที่ทำไว้ทันที หากหน้าต่างเสียโฟกัสนานเกิน 2 วินาทีก็จะส่งเช่นกัน ครูจะเห็นสาเหตุการส่ง</div>':''
@@ -3481,7 +3587,7 @@ function intro(r){
  }
  form.querySelector('button').disabled=true
  if(r.task.guard&&document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{note('เปิดเต็มจอไม่ได้ โปรดแจ้งครูหรือลองเปิดในเบราว์เซอร์หลัก');form.querySelector('button').disabled=false;return}
- try{let a=await api('begin',{id:r.id,studentName:o.studentName,room:o.room.trim(),code:o.code.trim()});if(run===epoch&&dlg.open)take(r,a)}
+ try{let a=await api('begin',{id:r.id,link:named?round6:undefined,studentName:o.studentName,room:o.room.trim(),code:o.code.trim()});if(run===epoch&&dlg.open)take(r,a)}
  catch(e){if(r.task.guard&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});note(errors[e.message]||'เริ่มทำไม่ได้ กรุณาลองอีกครั้ง');form.querySelector('button').disabled=false}
  }
 }
@@ -3509,7 +3615,8 @@ function take(r,a){
  let reason='manual',blurTimer,finished=false,wasFull=!!document.fullscreenElement
  const events=new AbortController()
  const watch=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal,capture:true})
- const due=a.seconds?Date.now()+1000*a.seconds:0
+ let due=a.seconds?Date.now()+1000*a.seconds:0
+ if(due&&r.k===2)syncExam6(a.token,()=>!finished&&f.isConnected,d=>{if(d>due+3000)due=d})
  modal(r.t,'<div class="bar testbar"><b id="answered"></b><b id="left">ไม่จำกัดเวลา</b></div><form id="paper">'+a.items.map((x,i)=>'<fieldset class="block"><legend>ข้อ '+(i+1)+' · '+x.points+' คะแนน</legend><b>'+examText(x.text)+'</b>'+examImage(x)+(x.options.length?x.options.map((o,j)=>'<label class="answer"><input name="q'+i+'" type="radio" value="'+j+'">'+letters[j]+'. '+examText(o)+'</label>').join(''):'<input name="q'+i+'" maxlength="32" aria-label="คำตอบข้อ '+(i+1)+'" placeholder="จำนวนเต็ม ทศนิยม หรือเศษส่วน">')+'</fieldset>').join('')+'<div class="bar sticky"><button class="primary" id="send">ส่งคำตอบ</button><small id="msg" role="status"></small></div></form>',true)
  const f=$('#paper'),submit=$('#send'),msg=$('#msg');let pending=false,confirm=false,finalAnswer=null
  const boxes=[...f.querySelectorAll('fieldset')];let pos=0

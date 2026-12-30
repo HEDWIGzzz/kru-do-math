@@ -51,12 +51,55 @@ let cfg=validated(student?Object.fromEntries([...p].filter(([k])=>Object.hasOwn(
 const info=t=>$('note').textContent=t
 function pop(s,small=true){$('inside').innerHTML=s;info('');$('modal').className=small?'small':'';if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 const closePop=()=>$('modal').close()
-function err(e){return ({BANK:'นำเข้าคลังข้อสอบส่วนตัวในแท็บคลังข้อสอบก่อนเปิดรอบ',EXPIRED:'กรุณาเข้าสู่ระบบครูอีกครั้ง',LOGIN:'รหัสผ่านครูไม่ถูกต้อง',INPUT:'ตรวจชื่อ ชั้น เลขที่ และการตั้งค่าอีกครั้ง',WAIT:'มีคำขอจำนวนมาก กรุณารอสักครู่',CLOSED:'ไม่พบห้องสอบหรือห้องสอบปิดแล้ว',LINK:'ตรวจ URL ของ Google Apps Script',LATE:'เลยเวลารับคำตอบ โปรดแจ้งครู',TICKET:'ไม่พบรายการสอบ โปรดแจ้งครู'})[e.message]||'เชื่อมต่อไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
+function watchExam6(host,link,request,escapeHTML){
+ host.innerHTML='<p role="status">กำลังโหลดรายชื่อ…</p><div></div>'
+ const status=host.firstChild,body=host.lastChild
+ let working=false
+ async function update(){
+  if(!host.isConnected||working)return
+  working=true
+  try{
+   const {people}=await request('watchRound',{link})
+   if(!host.isConnected)return
+   const state=p=>p.done?'ส่งแล้ว':p.end&&p.end<=Date.now()?'หมดเวลา':'กำลังสอบ'
+   status.textContent='กำลังสอบ '+people.filter(p=>state(p)==='กำลังสอบ').length+' · ส่งแล้ว '+people.filter(p=>p.done).length+' · ทั้งหมด '+people.length+' ครั้ง'
+   body.innerHTML=people.map((p,i)=>'<div class="block"><p>'+escapeHTML(p.room)+' เลขที่ '+escapeHTML(p.code)+' · '+escapeHTML(p.name)+' · '+state(p)+(p.end?' · ถึง '+new Date(p.end).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'}):'')+'</p><button type="button" class="outline" data-retry="'+i+'">ให้สอบอีกครั้ง</button> '+(state(p)==='กำลังสอบ'&&p.end?'<button type="button" class="outline" data-more="'+i+'">เพิ่ม 5 นาที</button>':'')+'</div>').join('')
+   body.onclick=async e=>{
+    const el=e.target.closest('button')
+    if(!el||working)return
+    const retry=el.hasAttribute('data-retry'),p=people[el.dataset.retry??el.dataset.more]
+    if(!el.dataset.ready){el.dataset.ready='1';el.textContent='ยืนยัน'+el.textContent;clearTimeout(timer);timer=setTimeout(update,15000);return}
+    working=true
+    try{await request(retry?'grantRetry':'extendExam',{link,ref:p.ref,minutes:5});status.textContent='บันทึกแล้ว'}
+    catch{status.textContent='ดำเนินการไม่ได้ ตรวจรอบสอบ จำนวนสิทธิ์ และเวลาปิดรับ'}
+    finally{working=false;clearTimeout(timer);timer=setTimeout(update,2500)}
+   }
+  }catch{status.textContent='อ่านรายชื่อไม่ได้ กรุณาเปิดรอบสอบอีกครั้ง';return}
+  finally{working=false}
+  timer=setTimeout(update,15000)
+ }
+ let timer
+ update()
+}
+function syncExam6(ticket,active,extend){
+ if(!ticket)return
+ async function sync(){
+  if(!active())return
+  const start=Date.now()
+  try{
+   const v=await api('examClock',{ticket})
+   if(active()&&v.remaining>0)extend(start+v.remaining)
+  }catch{}
+  if(active())setTimeout(sync,12000)
+ }
+ setTimeout(sync,12000)
+}
+function err(e){return ({ATTEMPTS:'ใช้สิทธิ์สอบครบแล้ว กรุณาแจ้งครู',ROOM:'ชั้นหรือห้องไม่ตรงกับรอบสอบ',BANK:'นำเข้าคลังข้อสอบส่วนตัวในแท็บคลังข้อสอบก่อนเปิดรอบ',EXPIRED:'กรุณาเข้าสู่ระบบครูอีกครั้ง',LOGIN:'รหัสผ่านครูไม่ถูกต้อง',INPUT:'ตรวจชื่อ ชั้น เลขที่ และการตั้งค่าอีกครั้ง',WAIT:'มีคำขอจำนวนมาก กรุณารอสักครู่',CLOSED:'ไม่พบห้องสอบหรือห้องสอบปิดแล้ว',LINK:'ตรวจ URL ของ Google Apps Script',LATE:'เลยเวลารับคำตอบ โปรดแจ้งครู',TICKET:'ไม่พบรายการสอบ โปรดแจ้งครู'})[e.message]||'เชื่อมต่อไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
 async function api(action,data={}){
  const active=auth
  let res=await fetch('https://kru-do-math-api.kru-do.workers.dev/api',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token:auth,...data}),keepalive:action==='submit',cache:'no-store',signal:AbortSignal.timeout(25000)})
  let v=await res.json()
- if(active&&auth===active&&v.ok&&action!=='logout'){
+ if(active&&auth===active&&v.ok&&action!=='logout'&&action!=='watchRound'){
   clearTimeout(idle)
   idle=setTimeout(()=>{if(auth)logout()},570000)
  }
@@ -198,6 +241,7 @@ $('login').onsubmit=async e=>{
  const start=Date.now()
  run={...a,...d,start,end:start+a.seconds*1000};ans=[];pins=new Set();idx=0;leaves=total=0;last=-Infinity;awayAt=null;phase='exam'
  $('lobby').hidden=true;$('exam').hidden=$('hud').hidden=false;document.body.classList.add('play')
+ const current=run;syncExam6(run.token,()=>phase==='exam'&&current===run,d=>{if(d>run.end+3000)run.end=d})
  render();timer=setInterval(tick,200);tick();monitor()
  }catch(e){phase='home';$('begin').disabled=false;$('options').inert=false;$('teacher').disabled=false;$('error').textContent=e.message==='FULL'?'เปิดเต็มจอไม่ได้ กรุณาเปิดจากเบราว์เซอร์หลักแล้วลองอีกครั้ง':err(e);exitFull()
  if(e.message==='WAIT'&&Number.isInteger(e.retryAfter)&&e.retryAfter>=1&&e.retryAfter<=60)waitForStart(e.retryAfter)
@@ -355,10 +399,11 @@ function tab(i){
  $('out').onclick=logout;[...$('tabs').children].forEach((b,j)=>b.onclick=()=>tab(j))
  const panel=$('panel');touch()
  if(i===0){
- panel.innerHTML='<p>'+topics[cfg.topic]+' · '+cfg.count+' ข้อ · '+cfg.time+' นาที · ออกครบ '+cfg.leaves+' ครั้ง หรือเกิน '+cfg.sec+' วินาที</p><div class="tools"><button class="main" id="generate">สร้างลิงก์นักเรียน</button><button id="preview">จำลองหน้าจอนักเรียน</button></div><div id="share" hidden><textarea id="url" readonly aria-label="ลิงก์นักเรียน"></textarea><div id="qr"></div><div class="tools"><button id="copy">คัดลอกลิงก์</button><button id="png">บันทึก QR (.png)</button></div></div>'
+ panel.innerHTML='<p>'+topics[cfg.topic]+' · '+cfg.count+' ข้อ · '+cfg.time+' นาที · ออกครบ '+cfg.leaves+' ครั้ง หรือเกิน '+cfg.sec+' วินาที</p><div class="tools"><button class="main" id="generate">เปิดรอบและสร้างลิงก์</button><button id="preview">จำลองหน้าจอนักเรียน</button></div><div id="share" hidden><textarea id="url" readonly aria-label="ลิงก์นักเรียน"></textarea><div id="qr"></div><div class="tools"><button id="copy">คัดลอกลิงก์</button><button id="png">บันทึก QR (.png)</button></div></div>'
  if(!local){
  $('generate').insertAdjacentHTML('beforebegin','<div class="pair"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="opens"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="closes"></label></div>')
  panel.insertAdjacentHTML('beforeend','<p>เว้นว่างเพื่อไม่กำหนดเวลา การปิดรอบด้วยตนเองหยุดรับผู้เข้าสอบใหม่เท่านั้น</p><div id="rounds"></div>')
+ $('generate').insertAdjacentHTML('beforebegin','<label>ห้องที่รับสอบ<input id="room6" maxlength="24" placeholder="ม.3/1 หรือเว้นว่างทุกห้อง"></label><label>จำนวนครั้งต่อเลขที่<input id="limit6" type="number" min="1" max="5" value="1"></label>')
  const list=$('rounds')
  $('generate').disabled=true
  if(!bank.length){$('generate').disabled=true;info('นำเข้าไฟล์ JSON ส่วนตัวในแท็บ Sheets และคลังข้อสอบก่อนสร้างลิงก์')}
@@ -383,11 +428,13 @@ function tab(i){
  const close=document.createElement('button');close.textContent='ปิดรับเพิ่ม';close.onclick=async()=>{if(close.textContent!=='ยืนยันปิดรอบ'){close.textContent='ยืนยันปิดรอบ';return}
  try{await api('closeRound',{link:x.id});teacherURL='';tab(0)}catch(e){info(err(e))}}
  el.append(show,close)}
- list.append(el)
+ const watch=document.createElement('button'),host=document.createElement('div')
+ watch.textContent='ดูผู้เข้าสอบ';watch.onclick=()=>{host.innerHTML='<section></section>';watchExam6(host.firstChild,x.id,api,safe)}
+ el.append(watch,host);list.append(el)
  }}).catch(e=>info(err(e)))
  }
  $('preview').onclick=()=>{logout();phase='home';$('lobby').hidden=false;$('result').hidden=true;$('options').inert=false;$('begin').disabled=false;preview=true;home();$('back').hidden=false;$('back').textContent='ออกจากหน้าจำลอง';$('back').href=location.href}
- for(const id of ['opens','closes'])if($(id))$(id).oninput=()=>{teacherURL='';$('share').hidden=true}
+ for(const id of ['opens','closes','room6','limit6'])if($(id))$(id).oninput=()=>{teacherURL='';$('share').hidden=true}
  $('generate').onclick=async()=>{
  const btn=$('generate');btn.disabled=true
  const controls=[$('scoring'),$('opens'),$('closes')].filter(Boolean)
@@ -401,7 +448,7 @@ function tab(i){
   if(!c.showScore)c.review=0
  }
  for(const control of controls)control.disabled=true
- const v=await api('circleLink',{config:c});u.searchParams.set('link',v.link)}
+ c.room=$('room6').value.trim();c.maxStarts=+$('limit6').value;const v=await api('circleLink',{config:c});u.searchParams.set('link',v.link)}
  if(!panel.isConnected)return;teacherURL=u.href;share()
  }catch(e){info(err(e))}finally{btn.disabled=false;for(const control of controls)control.disabled=false}}
  function share(){
