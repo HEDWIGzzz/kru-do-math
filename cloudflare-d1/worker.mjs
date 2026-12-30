@@ -315,6 +315,96 @@ async function purge(db,d,env,req){
  check_(deleted.meta.changes===rows.length&&used.meta.changes===1&&!left.results[0].n&&!orphans.results[0].n,'CONFLICT')
  return {deleted:deleted.meta.changes}
 }
+// Teacher-only archives. A per-database key survives changes to the login password.
+async function archiveKey9(db,create){
+ if(create){
+  await run(db,'CREATE TABLE IF NOT EXISTS kdm_archive_key (id INTEGER PRIMARY KEY CHECK(id=1), material TEXT NOT NULL)')
+  await run(db,'INSERT OR IGNORE INTO kdm_archive_key VALUES(1,?)',btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))))
+ }
+ let row
+ try{row=await first(db,'SELECT material FROM kdm_archive_key WHERE id=1')}catch{}
+ check_(row,'ARCHIVE')
+ return crypto.subtle.importKey('raw',Uint8Array.from(atob(row.material),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt'])
+}
+async function seal9(key,body){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const stream=new Blob([JSON.stringify(body)]).stream().pipeThrough(new CompressionStream('gzip'))
+ const bytes=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,await new Response(stream).arrayBuffer()))
+ let binary=String.fromCharCode(...iv)
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ const encoded=btoa(binary)
+ check_(encoded.length<=350000,'LARGE')
+ return encoded
+}
+async function unseal9(key,input){
+ try{
+  if(typeof input!=='string'||input.length>350000)throw Error()
+  const bytes=Uint8Array.from(atob(input),c=>c.charCodeAt(0))
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+  return await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ }catch{check_(false,'ARCHIVE')}
+}
+async function rows9(db,ids){
+ const keys=JSON.stringify(ids)
+ const [{results:records},{results:answers}]=await db.batch([
+  query(db,'SELECT key,done,payload FROM attempts WHERE key IN (SELECT value FROM json_each(?)) AND '+completed+' ORDER BY key',keys),
+  query(db,'SELECT attempt,position,detail FROM answer_rows WHERE attempt IN (SELECT value FROM json_each(?)) ORDER BY attempt,position',keys)
+ ])
+ for(const x of records)x.answers=answers.filter(a=>a.attempt===x.key).map(a=>[a.position,a.detail])
+ return records
+}
+async function archive9(db,d,env){
+ const owner=await hash(d.token)
+ if(d.action==='storageInfo'){
+  const time=Date.now()
+  const stat=await first(db,"SELECT count(*) pending, count(CASE WHEN json_extract(payload,'$.end')>0 AND json_extract(payload,'$.end')+15000<? THEN 1 END) expired FROM attempts WHERE done=0",time)
+  const temporary=await first(db,"SELECT (SELECT count(*) FROM limits WHERE expires<=?)+(SELECT count(*) FROM sessions WHERE expires<=?)+(SELECT count(*) FROM delete_plans WHERE expires<=?) n",time,time,time)
+  return {...stat,temporary:temporary.n}
+ }
+ if(d.action==='clearExpired'){
+  check_(d.confirm===true,'INPUT')
+  const deleted=await db.batch(['sessions','delete_plans','limits'].map(t=>query(db,'DELETE FROM '+t+' WHERE expires<=?',Date.now())))
+  return {removed:deleted.reduce((n,x)=>n+x.meta.changes,0)}
+ }
+ check_(typeof d.group==='string'&&/^[a-f0-9-]{36}$/.test(d.group)&&Number.isInteger(d.parts)&&d.parts>=1&&d.parts<=5000,'INPUT')
+ if(d.action==='allowRecovery'){
+  await limit(db,'reauth:'+owner,5,300000)
+  check_(d.confirm===true&&typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN')
+  const key=await archiveKey9(db,false)
+  return {permit:await seal9(key,{type:'permit',owner,group:d.group,parts:d.parts,until:Date.now()+300000})}
+ }
+ check_(Number.isInteger(d.index)&&d.index>=0&&d.index<d.parts,'INPUT')
+ if(d.action==='archiveScores'){
+  check_(Array.isArray(d.ids)&&d.ids.length>0&&d.ids.length<=10&&d.ids.every(x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x)),'INPUT')
+  const data=await rows9(db,d.ids)
+  check_(data.length===d.ids.length,'CONFLICT')
+  const key=await archiveKey9(db,d.index===0)
+  return {part:await seal9(key,{type:'scores9',group:d.group,parts:d.parts,index:d.index,data})}
+ }
+ const key=await archiveKey9(db,false),part=await unseal9(key,d.part)
+ check_(part.type==='scores9'&&part.group===d.group&&part.parts===d.parts&&part.index===d.index,'ARCHIVE')
+ const data=part.data
+ const existing=await rows9(db,data.map(x=>x.key))
+ const missing=[]
+ for(const r of data){
+  const old=existing.find(x=>x.key===r.key)
+  if(old)check_(old.payload===r.payload&&old.done===r.done&&JSON.stringify(old.answers)===JSON.stringify(r.answers),'CONFLICT')
+  else missing.push(r)
+ }
+ if(d.action==='inspectScores'){
+  const labels=data.map(r=>{const x=JSON.parse(r.payload);return [x.title,x.room]})
+  return {labels,ids:data.map(r=>r.key),missing:missing.length,answers:data.reduce((n,r)=>n+r.answers.length,0),from:Math.min(...data.map(r=>r.done)),to:Math.max(...data.map(r=>r.done))}
+ }
+ const permit=await unseal9(key,d.permit)
+ check_(permit.type==='permit'&&permit.owner===owner&&permit.group===d.group&&permit.parts===d.parts&&permit.until>Date.now(),'PERMIT')
+ const statements=[]
+ for(const r of missing){
+  statements.push(query(db,'INSERT INTO attempts(key,payload,done) VALUES(?,?,?)',r.key,r.payload,r.done))
+  if(r.answers.length)statements.push(query(db,"INSERT INTO answer_rows(attempt,position,detail) SELECT ?, json_extract(value,'$[0]'),json_extract(value,'$[1]') FROM json_each(?)",r.key,JSON.stringify(r.answers)))
+ }
+ if(statements.length)await db.batch(statements)
+ return {restored:missing.length}
+}
 async function teacher5(db,d,env,req){
  if(d.action==='scorePage')return scorePage(db,d)
  if(['planDelete','confirmDelete'].includes(d.action))return purge(db,d,env,req)
@@ -570,6 +660,7 @@ async function action(db,env,d,req){
  return studentResult(changed.meta.changes?a:JSON.parse((await first(db,'SELECT payload FROM attempts WHERE key=?',key)).payload));
  }
  await authorize(db,env,d);
+ if(['archiveScores','inspectScores','allowRecovery','restoreScores','clearExpired','storageInfo'].includes(d.action))return archive9(db,d,env)
  if(['openExam','examRounds','watchRound','grantRetry','extendExam'].includes(d.action))return teacherRounds(db,d)
  if(d.action==='revokeSessions'){
   // Keep only the authenticated session; require the existing secret again.
