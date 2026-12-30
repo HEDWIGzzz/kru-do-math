@@ -78,19 +78,25 @@ function dashboard(){
  modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside class="areas4">'+areas.map(([i,title,image])=>btn('tab:'+i,ico(image)+title,parent===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
  if(tab===7&&!DEMO)$('#otherSessions').onclick=confirmOtherSessions
  if(tab===3&&!DEMO)$('#filter').insertAdjacentHTML('beforebegin','<div class="actions"><a class="outline" href="circle-m3.html">วงกลม ม.3 · คลังส่วนตัวและรอบสอบ</a></div>')
+ libraryTools()
  if($('#filter')){$('#filter').oninput=e=>{filter=e.target.value;manage()};manage()}
 }
 function manage(){
  let a=rows.filter(r=>(tab===6?r.trash:!r.trash&&(tab===8?r.draft:!r.draft&&r.k===tab-1))&&match(r,filter))
+ if($('#libFilters')){
+  const g=$('#libGrade').value,t=$('#libTerm').value,k=$('#libKind')?.value,s=$('#libStatus')?.value
+  a=a.filter(r=>(!g||g===r.g)&&(!t||t===String(r.term))&&(!k||k===String(r.k))&&(!s||!!r.hidden===(s==='hidden')))
+ }
  $('#manage').innerHTML=a.map(r=>'<div class="rowcard" draggable="true" data-id="'+r.id+'"><div>'+esc(r.t)+'<small>'+grade(r.g)+' · '+cats[r.k]+(r.hidden?' · ซ่อนไว้':'')+'</small></div>'+(tab===6?btn('restore:'+r.id,'กู้คืน','link'):(r.task&&!r.draft&&!r.hidden?btn('give:'+r.id,ico('qr-code')+(DEMO?' ลองทำ':' แจกงาน'),'link'):'')+btn('board:'+r.id,ico('presentation')+' สอน','link')+(r.task&&r.k===2&&r.id!=='circle-m3-20'?btn('copyExam:'+r.id,'คัดลอกชุด','link'):'')+(r.task?btn('edit:'+r.id,'ตั้งค่าและแก้ไข','link'):icon('edit:'+r.id,'pencil','แก้ไข'))+(r.draft?btn('publish:'+r.id,'เผยแพร่','link'):btn('hide:'+r.id,r.hidden?'แสดง':'ซ่อน','link'))+btn('trash:'+r.id,'ลบ','link'))+'</div>').join('')||'<p>ไม่มีรายการ</p>'
  KruIcons.render($('#manage'))
+ bindLibrary(a)
  for(let el of dlg.querySelectorAll('[data-id]')){
- el.ondragstart=e=>e.dataTransfer.setData('text/plain',el.dataset.id);el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();let a=find(e.dataTransfer.getData('text/plain')),b=find(el.dataset.id);if(admin&&a&&a!==b&&a.k===b.k){const i=rows.indexOf(b);rows.splice(rows.indexOf(a),1);rows.splice(i,0,a);commit()}}}
+ el.ondragstart=e=>e.dataTransfer.setData('text/plain',el.dataset.id);el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();let a=find(e.dataTransfer.getData('text/plain')),b=find(el.dataset.id);if(admin&&!busy&&a&&b&&a!==b&&a.k===b.k&&$('#manage').querySelector('[data-id="'+a.id+'"]')){const i=rows.indexOf(b);rows.splice(rows.indexOf(a),1);rows.splice(i,0,a);commit()}}}
 }
 function edit(r){
 if(r?.task)return compose(r)
  let x=r||{g:'p1',term:1,k:tab>=1&&tab<=4?tab-1:0}
- modal(r?'แก้ไขรายการ':'เพิ่มรายการ','<form id="edit"><label>ชื่อ<input required name="t" maxlength="150" value="'+esc(x.t)+'"></label><div class="row"><label>ชั้น<select name="g">'+opts(['0',...grades],grade,x.g)+'</select></label><label>เทอม<select name="term">'+opts([0,1,2],i=>i||'ทั้งปี',x.term)+'</select></label></div><label>หมวด<select name="k">'+opts([0,1,2,3],i=>cats[i],x.k)+'</select></label><label>ลิงก์ไฟล์หรือเว็บไซต์<input aria-describedby="linkHelp" placeholder="https://" name="url" type="url" required maxlength="2048" pattern="https://.+" value="'+esc(x.url)+'"></label><small id="linkHelp">วางลิงก์จาก Google Drive หรือเว็บไซต์อื่น ตรวจสิทธิ์ให้นักเรียนเปิดไฟล์ได้ก่อนเผยแพร่</small><label>รายละเอียด<textarea maxlength="2000" name="d">'+esc(x.d)+'</textarea></label><div class="actions"><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','outline')+'</div></form>')
+ modal(r?(r.id?'แก้ไขรายการ':'คัดลอกรายการ'):'เพิ่มรายการ','<form id="edit"><label>ชื่อ<input required name="t" maxlength="150" value="'+esc(x.t)+'"></label><div class="row"><label>ชั้น<select name="g">'+opts(['0',...grades],grade,x.g)+'</select></label><label>เทอม<select name="term">'+opts([0,1,2],i=>i||'ทั้งปี',x.term)+'</select></label></div><label>หมวด<select name="k">'+opts([0,1,2,3],i=>cats[i],x.k)+'</select></label><label>ลิงก์ไฟล์หรือเว็บไซต์<input aria-describedby="linkHelp" placeholder="https://" name="url" type="url" required maxlength="2048" pattern="https://.+" value="'+esc(x.url)+'"></label><small id="linkHelp">วางลิงก์จาก Google Drive หรือเว็บไซต์อื่น ตรวจสิทธิ์ให้นักเรียนเปิดไฟล์ได้ก่อนเผยแพร่</small><label>รายละเอียด<textarea maxlength="2000" name="d">'+esc(x.d)+'</textarea></label><div class="actions"><button class="primary">ดูตัวอย่าง</button>'+btn('back','ยกเลิก','outline')+'</div></form>')
  $('#edit').onsubmit=e=>{
  e.preventDefault();if(!admin)return
  let d=Object.fromEntries(new FormData(e.target));d.k=+d.k;d.term=+d.term;d.url=d.url.trim();d.t=d.t.trim()
@@ -134,4 +140,78 @@ function confirmOtherSessions(){
    }
   }
  }
+}
+function libraryTools(){
+ const host=$('#manage')
+ if(!host?.ownerDocument||![1,2,4,6,8].includes(tab))return
+ const select=(id,label,values,format)=>'<label>'+label+'<select id="'+id+'"><option value="">ทั้งหมด</option>'+opts(values,format,'')+'</select></label>'
+ const state=tab===6||tab===8?select('libKind','หมวด',[0,1,2,3],k=>cats[k]):select('libStatus','สถานะ',['visible','hidden'],v=>v==='visible'?'เผยแพร่แล้ว':'ซ่อนไว้')
+ host.insertAdjacentHTML('beforebegin','<div class="compose-row" id="libFilters">'+select('libGrade','ชั้น',['0',...grades],grade)+select('libTerm','ภาคเรียน',[0,1,2],t=>t||'ทั้งปี')+state+'</div><div class="actions"><button type="button" class="link" id="libReset">ล้างตัวกรอง</button><button type="button" class="outline" id="libAll"></button><span id="libCount" role="status"></span></div><div class="actions" id="libActions"></div>')
+ $('#libFilters').onchange=manage
+ $('#libReset').onclick=()=>{
+  for(const el of $('#libFilters').querySelectorAll('select'))el.value=''
+  $('#filter').value=filter='';manage()
+ }
+}
+function copyResource(r){
+ if(!admin||busy||!r||r.trash||r.k===2)return
+ const x=clone(r)
+ x.id='';x.t=('สำเนา '+x.t).slice(0,150);x.draft=true;x.hidden=false
+ if(x.task)return compose(x)
+ x.url=''
+ edit(x)
+ $('#linkHelp').textContent='ใส่ลิงก์ใหม่สำหรับสำเนา ลิงก์เดิมยังอยู่ที่ต้นฉบับ'
+}
+function bindLibrary(list){
+ const root=$('#manage')
+ if(!$('#libFilters'))return
+ const selected=new Set(),scope=tab,current=epoch,version=rev
+ const controls=$('#libActions'),all=$('#libAll')
+ const choices=tab===6?{restore:'กู้คืน'}:tab===8?{publish:'เผยแพร่',trash:'ย้ายไปถังขยะ'}:{hide:'ซ่อน',show:'แสดงในคลัง',trash:'ย้ายไปถังขยะ'}
+ function paint(){
+  $('#libCount').textContent='เลือก '+selected.size+' จาก '+list.length+' รายการ'
+  all.disabled=!list.length
+  all.textContent=list.length&&selected.size===list.length?'ยกเลิกการเลือก':'เลือกทั้งหมดที่แสดง'
+  controls.replaceChildren()
+  if(!selected.size)return
+  for(const [op,title] of Object.entries(choices)){
+   const affected=list.filter(r=>selected.has(r.id)&&(op==='hide'?!r.hidden:op==='show'?!!r.hidden:true))
+   if(!affected.length)continue
+   const b=document.createElement('button')
+   b.type='button';b.className='outline';b.textContent=title+' ('+affected.length+')';b.dataset.batch=op
+   b.onclick=()=>{
+    if(!admin||busy||epoch!==current||version!==rev||tab!==scope||!root.isConnected)return
+    const ids=new Set(affected.map(r=>r.id))
+    const next=rows.map(r=>!ids.has(r.id)?r:{...r,...({restore:{trash:false},publish:{draft:false,hidden:false},hide:{hidden:true},show:{hidden:false},trash:{trash:true}}[op])})
+    const seen=new Set()
+    for(const r of next)if(!r.trash&&!r.draft){
+     if(seen.has(r.url))return note(errors.DUPLICATE)
+     seen.add(r.url)
+    }
+    modal(title+' '+ids.size+' รายการ','<ol>'+affected.map(r=>'<li>'+esc(r.t)+' · '+grade(r.g)+' · '+esc(cats[r.k])+'</li>').join('')+'</ol><div class="actions"><button type="button" id="libConfirm" class="primary">ยืนยัน</button>'+btn('back','ยกเลิก','outline')+'</div>')
+    $('#libConfirm').onclick=()=>{
+     if(!admin||busy||epoch!==current||version!==rev||tab!==scope)return
+     if(Date.now()>=deadline)return signout()
+     rows=next;commit()
+    }
+   }
+   controls.append(b)
+  }
+ }
+ const boxes=[]
+ for(const [i,card] of [...root.querySelectorAll('[data-id]')].entries()){
+  const r=list[i],box=document.createElement('input')
+  box.type='checkbox';box.setAttribute('aria-label','เลือก '+r.t);box.style.cssText='width:24px;height:24px;flex:none;cursor:pointer'
+  box.onchange=()=>{if(box.checked)selected.add(r.id);else selected.delete(r.id);paint()}
+  card.firstElementChild.prepend(box);boxes.push(box)
+  if(tab!==6&&r.k!==2){
+   const copy=document.createElement('button');copy.type='button';copy.className='link';copy.textContent='คัดลอก';copy.dataset.copy=r.id
+   copy.onclick=()=>copyResource(r);card.append(copy)
+  }
+ }
+ all.onclick=()=>{
+  const value=selected.size!==list.length
+  selected.clear();boxes.forEach((b,i)=>{b.checked=value;if(value)selected.add(list[i].id)});paint()
+ }
+ paint()
 }
