@@ -10,12 +10,13 @@ async function api(action,d={}){
  const endpoint=window.KDM_ENDPOINT
  if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/.test(endpoint||''))throw Error('SETUP')
  const active=session
- const r=await fetch(endpoint,{method:'POST',keepalive:action==='submit',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
+ const r=await fetch(endpoint,{method:'POST',keepalive:['submit','logout'].includes(action),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
  const v=await r.json()
  if(active&&session===active&&action!=='logout'){
   if(v.error==='EXPIRED'){session='';signout();note(errors.EXPIRED)}
   else if(v.ok&&!['catalog','begin','submit'].includes(action))deadline=Date.now()+600000
  }
+ if(active&&action!=='logout'&&session!==active)throw Error('EXPIRED')
  if(!v.ok)throw Error(v.error)
  return v
 }
@@ -62,15 +63,20 @@ const menus=['ภาพรวม','สื่อการสอน','ใบงา
 function dashboard(){
  if(!admin)return teacher()
  let body=''
- if(!tab)body='<div class="bar"><h3>คลังของครู</h3>'+btn('refresh',ico('rotate-ccw')+' โหลดล่าสุด','link')+'</div><div class="stats">'+cats.slice(0,4).map((t,i)=>btn('tab:'+(i+1),ico(['book-open','file-text','sheet','award'][i])+'<strong>'+live().filter(r=>r.k===i).length+'</strong>'+t,'stat')).join('')+'</div><div class="actions">'+btn('tab:10',ico('chart-column')+' ผลคะแนน','primary')+btn('tab:8','ฉบับร่าง '+rows.filter(x=>x.draft&&!x.trash).length,'outline')+btn('tab:6','ถังขยะ '+rows.filter(x=>x.trash).length,'outline')+btn('backup',ico('download')+' สำรองคลัง','outline')+'</div><h3>รายการที่ซ่อนไว้</h3>'+ (rows.filter(r=>r.hidden&&!r.trash&&!r.draft).map(r=>'<div class="rowcard"><div>'+esc(r.t)+'</div>'+btn('hide:'+r.id,'แสดงในคลัง','link')+'</div>').join('')||'<p>ไม่มีรายการ</p>')
+ if(!tab)body='<div class="bar"><h3>คลังของครู</h3>'+btn('refresh',ico('rotate-ccw')+' โหลดล่าสุด','link')+'</div><div class="stats">'+cats.slice(0,4).map((t,i)=>btn('tab:'+(i+1),ico(['book-open','file-text','sheet','award'][i])+'<strong>'+live().filter(r=>r.k===i).length+'</strong>'+t,'stat')).join('')+'</div><h3>รายการที่ซ่อนไว้</h3>'+ (rows.filter(r=>r.hidden&&!r.trash&&!r.draft).map(r=>'<div class="rowcard"><div>'+esc(r.t)+'</div>'+btn('hide:'+r.id,'แสดงในคลัง','link')+'</div>').join('')||'<p>ไม่มีรายการ</p>')
  else if(tab===5)body='<h3>สอนหน้าห้อง</h3><div id="toolShelf">'+btn('board',ico('pencil')+'กระดาน'+'<small>เขียนหลายหน้า เปิดหรือปิดตาราง</small>')+btn('timer',ico('clock')+'จับเวลา'+'<small>ตั้งเวลาแล้วกลับไปสอนต่อ</small>')+btn('random',ico('shuffle')+'สุ่มชื่อ'+'<small>สุ่มทีละคนจนครบห้อง</small>')+btn('tab:3',ico('sheet')+'เฉลยข้อสอบ'+'<small>เลือกชุดที่ครูสร้างแล้วกดสอน</small>')+'</div><h3>โจทย์ตัวอย่าง</h3>'+Object.keys(worked).map(find).filter(r=>r&&!r.trash&&!r.hidden).map(r=>'<div class="rowcard"><div>'+esc(r.t)+'<small>'+grade(r.g)+'</small></div>'+btn('board:'+r.id,'กดสอน','link')+'</div>').join('')
- else if(tab===7)body='<h3>Cloudflare D1</h3><p>'+(DEMO?'กำลังใช้ข้อมูลตัวอย่างในเครื่อง':'เชื่อมต่อแล้ว · รุ่นที่ '+rev)+'</p><h3>Google Drive</h3><p>คัดลอกลิงก์ไฟล์ที่นักเรียนมีสิทธิ์เปิด แล้ววางในช่องลิงก์สื่อ</p>'+btn('edit','เพิ่มลิงก์สื่อ','outline')
+ else if(tab===7)body=(DEMO?'':'<h3>บัญชีครู</h3><p>ใช้เมื่อลืมออกจากระบบบนเครื่องอื่น แท็บนี้จะยังใช้งานได้</p><button type="button" class="outline" id="otherSessions">ออกจากระบบที่อื่น</button>')+
+ '<h3>คลังสื่อ</h3><div class="actions">'+btn('tab:9','ประวัติและกู้คืน','outline')+btn('backup','ดาวน์โหลดคลังสื่อ (.json)','outline')+'</div>'+
+ '<h3>การเชื่อมต่อ</h3><p>'+(DEMO?'กำลังใช้ข้อมูลตัวอย่างในเครื่อง':'Cloudflare D1 · คลังรุ่นที่ '+rev)+'</p><p>Google Drive · ใช้ลิงก์ไฟล์ที่นักเรียนเปิดได้</p>'+btn('edit','เพิ่มลิงก์สื่อ','outline')
  else if(tab===9)body='<h3>ประวัติการแก้ไข</h3><p>กู้คืนแล้วจะบันทึกเป็นรุ่นใหม่</p>'+versions.map(([v,stamp,title])=>'<div class="rowcard"><div>รุ่น '+Number(v)+' · '+esc(title)+'<small>'+esc(new Date(stamp).toLocaleString('th-TH'))+'</small></div>'+(v===rev?'รุ่นปัจจุบัน':btn('rollback:'+v,'กู้คืน','outline'))+'</div>').join('')
- else body='<div class="bar"><h3>'+menus[tab]+'</h3>'+(tab===2||tab===3?btn('make',ico('plus')+' สร้าง'+taskName(tab-1),'primary')+btn('edit','เพิ่มลิงก์','link'):tab===6?'':btn('edit',ico('plus')+' เพิ่มรายการ','primary'))+'</div><input id="filter" type="search" placeholder="ค้นหาในหมวดนี้" aria-label="ค้นหาในหมวดนี้" value="'+esc(filter)+'"><div id="manage"></div>'
- const areas=[[0,'ภาพรวม','layout-grid'],[3,'จัดการข้อสอบ','award'],[10,'ผลสอบ','sheet'],[11,'วิเคราะห์ผล','chart-column'],[1,'จัดการคลังสื่อ','book-open'],[12,'จัดการข้อมูล','folder-open'],[7,'ตั้งค่า','settings-2']]
- const library=[1,2,4,8,5,6,9]
- if(library.includes(tab))body='<div class="tabs4">'+library.map(i=>btn('tab:'+i,menus[i],tab===i?'on':'')).join('')+'</div>'+body
- modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside class="areas4">'+areas.map(([i,title,image])=>btn('tab:'+i,ico(image)+title,(library.includes(tab)?1:tab)===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
+ else body='<div class="bar"><h3>'+menus[tab]+'</h3>'+(tab===2||tab===3?btn('make',ico('plus')+' สร้าง'+taskName(tab-1),'primary')+btn('edit','เพิ่มลิงก์','link'):[6,8].includes(tab)?'':btn('edit',ico('plus')+' เพิ่มรายการ','primary'))+'</div><input id="filter" type="search" placeholder="ค้นหาในหมวดนี้" aria-label="ค้นหาในหมวดนี้" value="'+esc(filter)+'"><div id="manage"></div>'
+ const areas=[[0,'หน้าหลัก','layout-grid'],[1,'คลังสื่อ','book-open'],[3,'ข้อสอบ','award'],[10,'ผลสอบ','sheet'],[5,'เครื่องมือสอน','pencil'],[7,'ตั้งค่า','settings-2']]
+ const library=[1,2,4,8,6]
+ const parent=library.includes(tab)?1:tab===9?7:tab
+ if(parent===1)body='<div class="tabs4">'+library.map(i=>btn('tab:'+i,menus[i]+([6,8].includes(i)?' ('+rows.filter(r=>i===6?r.trash:r.draft&&!r.trash).length+')':''),tab===i?'on':'')).join('')+'</div>'+body
+ if(tab===9)body=btn('tab:7','กลับไปตั้งค่า','link')+body
+ modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside class="areas4">'+areas.map(([i,title,image])=>btn('tab:'+i,ico(image)+title,parent===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
+ if(tab===7&&!DEMO)$('#otherSessions').onclick=confirmOtherSessions
  if(tab===3&&!DEMO)$('#filter').insertAdjacentHTML('beforebegin','<div class="actions"><a class="outline" href="circle-m3.html">วงกลม ม.3 · คลังส่วนตัวและรอบสอบ</a></div>')
  if($('#filter')){$('#filter').oninput=e=>{filter=e.target.value;manage()};manage()}
 }
@@ -94,5 +100,37 @@ if(r?.task)return compose(r)
  modal('ตรวจรายการก่อนบันทึก','<h3>'+esc(y.t)+'</h3><small>'+classOf(y)+' · '+cats[y.k]+'</small><p>'+esc(y.d)+'</p><a target="_blank" rel="noopener noreferrer" class="link" href="'+esc(y.url)+'">ลองเปิดลิงก์ ↗</a><div class="actions">'+btn('confirm',y.hidden?'บันทึกแบบซ่อน':'แสดงในคลัง','primary')+btn('draft','เก็บเป็นร่าง','outline')+btn('resume','แก้ไข','link')+'</div>')
  const apply=draft=>{if(!admin||busy)return;y.draft=draft;let i=rows.findIndex(v=>v.id===y.id);if(i<0)rows.unshift(y);else rows[i]=y;tab=draft?8:y.k+1;filter='';commit()}
  $('[data-a=confirm]').onclick=()=>apply(false);$('[data-a=draft]').onclick=()=>apply(true);$('[data-a=resume]').onclick=()=>edit(y)
+ }
+}
+
+function confirmOtherSessions(){
+ if(!admin||busy||DEMO)return
+ if(Date.now()>=deadline){signout();note(errors.EXPIRED);return}
+ modal('ออกจากระบบที่อื่น','<p>เครื่องและแท็บอื่นจะต้องเข้าสู่พื้นที่ครูใหม่ งานที่ยังไม่ได้บันทึกอาจหาย การสอบของนักเรียนจะดำเนินต่อไป</p><form id="revokeForm"><label>รหัสผ่านครู<input type="password" id="revokePassword" required maxlength="128" autocomplete="current-password"></label><div class="actions"><button type="submit" id="revokeSubmit" class="primary">ยืนยันออกจากระบบที่อื่น</button><button type="button" id="revokeCancel" class="outline">ยกเลิก</button></div><p role="status" id="revokeStatus"></p></form>')
+ const form=$('#revokeForm'),field=$('#revokePassword'),submit=$('#revokeSubmit'),cancel=$('#revokeCancel'),status=$('#revokeStatus'),request=epoch
+ cancel.onclick=()=>{field.value='';dashboard()}
+ field.focus()
+ form.onsubmit=async event=>{
+  event.preventDefault()
+  if(!admin||busy||request!==epoch||!field.value||!form.isConnected)return
+  if(Date.now()>=deadline){signout();note(errors.EXPIRED);return}
+  const password=field.value
+  field.value=''
+  busy=submit.disabled=cancel.disabled=field.disabled=true
+  status.textContent='กำลังตรวจสอบ…'
+  try{
+   const result=await api('revokeSessions',{password})
+   if(!admin||request!==epoch||!form.isConnected)return
+   if(!Number.isSafeInteger(result.revoked)||result.revoked<0)throw Error('SERVER')
+   dashboard()
+   note(result.revoked?'ออกจากระบบที่อื่นแล้ว':'ไม่มีการเข้าสู่ระบบอื่น')
+  }catch(e){
+   if(admin&&request===epoch&&form.isConnected)status.textContent=errors[e.message]||'ยังยืนยันผลไม่ได้ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง'
+  }finally{
+   if(request===epoch){
+    busy=submit.disabled=cancel.disabled=field.disabled=false
+    if(form.isConnected)field.focus()
+   }
+  }
  }
 }
