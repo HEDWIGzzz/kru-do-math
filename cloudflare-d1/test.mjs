@@ -108,3 +108,20 @@ for(const mode of ['person','multiple','room','exam','dates','all']){
  await api('logout',{token:session})
 }
 console.log('PASS: all six cleanup scopes')
+// V5: password-confirmed revocation of other teacher sessions.
+const current=(await api('login',{password:env.KDM_PASSWORD})).token
+const other=(await api('login',{password:env.KDM_PASSWORD})).token
+assert.ok(current&&other&&current!==other)
+await denied('revokeSessions',{password:env.KDM_PASSWORD})
+await denied('revokeSessions',{token:current,password:'incorrect'},'LOGIN')
+assert.ok((await api('read',{token:other})).ok)
+add.run('a'.repeat(64),JSON.stringify(fresh),fresh.done)
+const oldPlan=await api('planDelete',{token:other,scope:{type:'all'}})
+assert.ok(oldPlan.plan)
+const revoke=await api('revokeSessions',{token:current,password:env.KDM_PASSWORD})
+assert.ok(revoke.ok&&revoke.revoked>=1)
+await denied('read',{token:other})
+assert.ok((await api('read',{token:current})).ok)
+assert.equal(sql.prepare('SELECT count(*) n FROM delete_plans').get().n,0)
+assert.ok((await api('logout',{token:current})).ok)
+console.log('PASS V5: reauthentication, revoke other sessions, abandon their delete plans, retain current session')

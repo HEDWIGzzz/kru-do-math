@@ -410,6 +410,18 @@ async function action(db,env,d,req){
  return studentResult(changed.meta.changes?a:JSON.parse((await first(db,'SELECT payload FROM attempts WHERE key=?',key)).payload));
  }
  await authorize(db,env,d);
+ if(d.action==='revokeSessions'){
+  // Keep only the authenticated session; require the existing secret again.
+  const bucket='revoke:'+await hash(req.headers.get('CF-Connecting-IP')||'unknown');
+  await limit(db,bucket,5,300000);
+  check_(typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN');
+  const owner=await hash(d.token),key=await hash(env.KDM_PASSWORD+'\n'+d.token);
+  const [revoked]=await db.batch([
+   query(db,'DELETE FROM sessions WHERE key<>?',key),
+   query(db,'DELETE FROM delete_plans WHERE owner<>?',owner)
+  ]);
+  return {revoked:revoked.meta.changes};
+ }
  if(d.action==='logout'){
   const owner=await hash(d.token)
   await run(db,'DELETE FROM delete_plans WHERE owner=?',owner)
