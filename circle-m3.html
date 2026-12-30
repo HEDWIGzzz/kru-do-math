@@ -413,10 +413,27 @@ async function post(){
 const head=['วันที่และเวลา','ชื่อ–นามสกุล','ชั้น/ห้อง','เลขที่','คะแนน','เต็ม','ร้อยละ','เวลาที่ใช้ (วิ)','ออกนอกจอ (ครั้ง)','เวลานอกจอ (วิ)','สถานะการส่ง']
 function row(x){return [new Date(x.done).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}),x.studentName||'—',x.room,x.code,x.score,x.total,+(100*x.score/x.total).toFixed(2),x.used??'—',x.leaveCount??'—',x.totalAwaySeconds??'—',reasons[x.reason]||x.reason]}
 function download(file,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-function exportCSV(){
- const s=[head,...scores.map(row)].map(r=>r.map(v=>'"'+String(v).replace(/^([=+@\-\t\r])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
- download('circle-results.csv',new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}))
+function downloadBook(data){
+ const files=[],idx=[],enc=new TextEncoder(),u16=x=>[x&255,(x>>>8)&255],u32=x=>[...u16(x),...u16(x>>>16)]
+ let offset=0
+ function put(name,xml){
+ const path=enc.encode(name),v=enc.encode(xml)
+ let crc=-1
+ for(const byte of v){crc^=byte;for(let i=0;i<8;i++)crc=crc&1?(crc>>>1)^0xedb88320:crc>>>1}
+ const common=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(v.length),...u32(v.length),...u16(path.length),0,0]
+ const h=new Uint8Array([80,75,3,4,...common,...path])
+ files.push(h,v);idx.push(new Uint8Array([80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...u32(offset),...path]));offset+=h.length+v.length
+ }
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',names=['คะแนนรายคน','สรุปรายห้อง','คำตอบรายข้อ','สรุปรายชุด','คุณภาพรายข้อ','ก่อนและหลังเรียน'].slice(0,data.length)
+ put('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')
+ put('_rels/.rels','<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+ put('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+names.map((x,i)=>'<sheet name="'+x+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')
+ put('xl/_rels/workbook.xml.rels','<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>')
+ data.forEach((rows,i)=>put('xl/worksheets/sheet'+(i+1)+'.xml','<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>'+rows[0].map((_,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+(i===0&&(j===0||j===3)?36:j===7?28:20)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((row,n)=>'<row r="'+(n+1)+'">'+row.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(n+1)+'" '+(typeof v==='number'?'><v>'+v+'</v>':'t="inlineStr"><is><t>'+safe(v??"").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+rows[0].length)+rows.length+'"/></worksheet>'))
+ let tail=new Uint8Array([80,75,5,6,0,0,0,0,...u16(idx.length),...u16(idx.length),...u32(idx.reduce((s,b)=>s+b.length,0)),...u32(offset),0,0])
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([...files,...idx,tail],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));link.download='KRU-DO-MATH-Scores.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
+
 async function copy(id){
  try{await navigator.clipboard.writeText($(id).value);info('คัดลอกแล้ว')}
  catch{$(id).select();info('เลือกข้อความไว้แล้ว กดคัดลอกจากเมนูของเครื่อง')}
@@ -539,9 +556,9 @@ function tab(i){
  teacherURL='';home();tab(0);info(ok?'บันทึกแล้ว กดสร้างลิงก์ใหม่เพื่อใช้ค่าชุดนี้':'ใช้ค่าชั่วคราว เบราว์เซอร์ไม่อนุญาตให้บันทึก')}
  }
  if(i===2){
- panel.innerHTML='<div class="tools"><button id="refresh">โหลดอีกครั้ง</button><button id="csv" disabled>ส่งออก CSV</button></div><p id="summary">กำลังโหลดคะแนน…</p><div class="scroll" id="list"></div>'
- panel.insertAdjacentHTML('afterbegin','<p>ดาวน์โหลด Excel และจัดการผลรายข้อได้ที่ <a href="index.html?teacher=results">พื้นที่ครูในคลังสื่อ</a></p>')
- $('refresh').onclick=()=>tab(2);$('csv').onclick=exportCSV
+ panel.innerHTML='<div class="tools"><button id="refresh">โหลดอีกครั้ง</button><button id="excel8" disabled>ดาวน์โหลด Excel</button></div><p id="summary">กำลังโหลดคะแนน…</p><div class="scroll" id="list"></div>'
+ panel.insertAdjacentHTML('afterbegin','<p>วิเคราะห์รายข้อและเทียบก่อน–หลังเรียนได้ที่ <a href="index.html?teacher=results">พื้นที่ครูในคลังสื่อ</a></p>')
+ $('refresh').onclick=()=>tab(2);$('excel8').onclick=()=>downloadBook([[head,...scores.map(row)]])
  ;(async()=>{try{
  let all=local?read('results',[]):[],before
  if(!local)do{
@@ -551,7 +568,7 @@ function tab(i){
  }while(before)
  if(!panel.isConnected||!$('modal').open)return
  scores=all;$('summary').textContent=scores.length+' รายการ · '+(local?'เฉพาะเครื่องนี้':'Cloudflare D1')
- $('csv').disabled=!scores.length
+ $('excel8').disabled=!scores.length
  $('list').innerHTML='<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+scores.map(x=>'<tr>'+row(x).map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
  }catch(e){if(panel.isConnected)$('summary').textContent=err(e)}})()
  }

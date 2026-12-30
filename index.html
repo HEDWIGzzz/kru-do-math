@@ -3461,7 +3461,7 @@ function syncExam6(ticket,active,extend){
 Object.assign(errors,{ROOM:'ชั้นหรือห้องไม่ตรงกับรอบสอบ',ATTEMPTS:'ใช้สิทธิ์สอบครบแล้ว กรุณาแจ้งครู',CLOSED:'ยังไม่เปิดรับสอบหรือรอบนี้ปิดแล้ว กรุณาตรวจรหัสกับครู'})
 function manageExam6(r){
  if(!admin||busy)return
- modal(r.t,'<form id="roundForm"><h3>เปิดรอบสอบ</h3><div class="compose-row"><label>ห้องที่รับสอบ<input id="room6" placeholder="เช่น ม.3/1 หรือเว้นว่างทุกห้อง" maxlength="24"></label><label>จำนวนครั้งต่อเลขที่<input id="limit6" type="number" min="1" max="5" required value="1"></label></div><div class="compose-row"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="from6"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="to6"></label></div><p>เว้นว่างเพื่อเปิดทันทีตามช่วงเวลาของชุดข้อสอบ การปิดรับเองจะหยุดเฉพาะคนที่ยังไม่เริ่ม</p><button class="primary">เปิดรอบตามที่กำหนด</button>'+btn('back','กลับ','outline')+'<p role="status" id="status6"></p></form><div id="roundList"></div>',true)
+ modal(r.t,'<form id="roundForm"><h3>เปิดรอบสอบ</h3><div class="compose-row"><label>ห้องที่รับสอบ<input id="room6" placeholder="เช่น ม.3/1 หรือเว้นว่างทุกห้อง" maxlength="24"></label><label>จำนวนครั้งต่อเลขที่<input id="limit6" type="number" min="1" max="5" required value="1"></label><label>เกณฑ์ผ่าน (%)<input id="pass8" type="number" min="0" max="100" required value="50"></label></div><div class="compose-row"><label>เปิดรับ (เวลาไทย)<input type="datetime-local" id="from6"></label><label>ปิดรับ (เวลาไทย)<input type="datetime-local" id="to6"></label></div><p>เว้นว่างเพื่อเปิดทันทีตามช่วงเวลาของชุดข้อสอบ การปิดรับเองจะหยุดเฉพาะคนที่ยังไม่เริ่ม</p><button class="primary">เปิดรอบตามที่กำหนด</button>'+btn('back','กลับ','outline')+'<p role="status" id="status6"></p></form><div id="roundList"></div>',true)
  const list=$('#roundList'),form=$('#roundForm'),status=$('#status6')
  const stamp=id=>$(id).value?Date.parse($(id).value+':00+07:00'):0
  const format=n=>new Date(n).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})
@@ -3476,7 +3476,7 @@ function manageExam6(r){
     const box=document.createElement('div');box.className='block'
     const closed=x.closed||x.changed||x.closes&&Date.now()>=x.closes
     const url=new URL(workLink(r));url.searchParams.set('round',x.link)
-    box.innerHTML='<h3>รหัส '+x.link.slice(0,8)+' · '+(x.changed?'ชุดเปลี่ยนแล้ว กรุณาเปิดรอบใหม่':closed?'ปิดรับแล้ว':Date.now()<x.opens?'รอเปิด':'เปิดรับ')+'</h3><p>'+esc(x.room||'ทุกห้อง')+' · '+x.maxStarts+' ครั้งต่อเลขที่ · '+(x.opens?format(x.opens):'ทันที')+' ถึง '+(x.closes?format(x.closes):'ไม่กำหนด')+'</p><div class="actions">'+(closed?'':'<button class="outline" data-share>ลิงก์และ QR</button><button class="outline" data-stop>ปิดรับเพิ่ม</button>')+'<button class="outline" data-watch>ดูผู้เข้าสอบ</button></div><div class="details6"></div>'
+    box.innerHTML='<h3>รหัส '+x.link.slice(0,8)+' · '+(x.changed?'ชุดเปลี่ยนแล้ว กรุณาเปิดรอบใหม่':closed?'ปิดรับแล้ว':Date.now()<x.opens?'รอเปิด':'เปิดรับ')+'</h3><p>'+esc(x.room||'ทุกห้อง')+' · '+x.maxStarts+' ครั้งต่อเลขที่ · ผ่าน '+(x.pass??50)+'% · '+(x.opens?format(x.opens):'ทันที')+' ถึง '+(x.closes?format(x.closes):'ไม่กำหนด')+'</p><div class="actions">'+(closed?'':'<button class="outline" data-share>ลิงก์และ QR</button><button class="outline" data-stop>ปิดรับเพิ่ม</button>')+'<button class="outline" data-watch>ดูผู้เข้าสอบ</button></div><div class="details6"></div>'
     list.append(box)
     const details=box.querySelector('.details6')
     box.querySelector('[data-watch]').onclick=()=>{details.innerHTML='<section></section>';watchExam6(details.firstChild,x.link,api,esc)}
@@ -3502,7 +3502,7 @@ function manageExam6(r){
   if(b.disabled)return
   b.disabled=true
   try{
-   await api('openExam',{id:r.id,room:$('#room6').value.trim(),maxStarts:+$('#limit6').value,opens:stamp('#from6'),closes:stamp('#to6')})
+   await api('openExam',{id:r.id,room:$('#room6').value.trim(),maxStarts:+$('#limit6').value,pass:+$('#pass8').value,opens:stamp('#from6'),closes:stamp('#to6')})
    if(form.isConnected){status.textContent='สร้างรอบแล้ว';await load()}
   }catch{status.textContent='เปิดรอบไม่ได้ ตรวจห้องและช่วงเวลาของชุดสอบ'}finally{b.disabled=false}
  }
@@ -3850,6 +3850,8 @@ async function report(view4=10){
  modal('ผลสอบและพื้นที่จัดเก็บ','<div class="tabs4" id="views4">'+['ผลสอบ','วิเคราะห์ผล','จัดการข้อมูล'].map((x,i)=>'<button data-view="'+(10+i)+'">'+x+'</button>').join('')+'</div><p>'+rows.filter(r=>r.task&&r.k===2&&!r.trash).length+' ชุดข้อสอบ · '+storage.n+' ผลงาน · '+storage.answers+' คำตอบ'+(storage.bytes!=null?' · ฐานทั้งหมด '+(storage.bytes/1048576).toFixed(2)+' MB':'')+'</p><small>'+(storage.n?date(storage.oldest)+' – '+date(storage.newest):'ยังไม่มีผลสอบ')+'</small><div class="report5">'+
  select('which',[['','ทุกงาน'],...tasks],0)+select('level5',[['','ทุกระดับ'],...levels.map(v=>[v,v])],5)+select('room',[['','ทุกห้อง'],...rooms.map(r=>[r,r])],1)+select('round',[['','ทุกรอบ'],...[...rounds].map(v=>[v,v.slice(0,8)])],2)+select('version',[['','ทุกรุ่น'],...[...new Set(scores.map(version))].map(v=>[v,v])],3)+select('attempts',[['all','ทุกครั้ง'],['first','ครั้งแรก'],['last','ครั้งล่าสุด']],4)+
  '<label>ค้นชื่อหรือเลขที่<input id="who" type="search"></label><label>ตั้งแต่วันที่<input type="date" id="from"></label><label>ถึงวันที่<input type="date" id="to"></label><label>เกณฑ์วิเคราะห์ (%)<input id="pass5" type="number" min="0" max="100" placeholder="ตามรอบ หรือ 50"></label></div><div class="actions"><button id="export5" class="primary">ดาวน์โหลด Excel</button><button class="outline" id="purge5">ล้างผลสอบ</button>'+btn('back','กลับ','outline')+'</div><div id="scores"></div><div id="confirm5"></div>',true)
+ $('#scores').insertAdjacentHTML('beforebegin','<section id="compare8" hidden><h3>เทียบก่อน–หลังเรียน</h3><div class="compose-row"><label>ก่อนเรียน<select id="pre8"></select></label><label>หลังเรียน<select id="post8"></select></label></div><small>จับคู่ชื่อ ห้อง และเลขที่เดียวกัน โดยรอบหลังต้องส่งทีหลัง ถ้าสอบซ้ำให้เลือกครั้งแรกหรือครั้งล่าสุด</small><div id="pairs8"></div></section>')
+ for(const id of ['pre8','post8'])$('#'+id).onchange=()=>{$('#pairs8').innerHTML=comparison8(choose())}
  const selected=new Set()
  let filtered=[],pg=0
  const value=id=>$('#'+id).value
@@ -3859,59 +3861,137 @@ async function report(view4=10){
  const pct=x=>100*x.score/x.total
  const avg=a=>a.reduce((s,v)=>s+v,0)/a.length
  const round=v=>Math.round(v*100)/100
- function stats(group){
-  if(!group.length)return ''
-  if(new Set(group.map(r=>[r.id,r.run,version(r),r.total].join('|'))).size>1)return '<p>เลือกงาน รุ่น และรอบเดียวกันก่อนวิเคราะห์คะแนน</p>'
-  const ps=group.map(pct),mean=avg(ps),threshold=Number(value('pass5')||(group[0].pass??50))
-  if(threshold<0||threshold>100)return '<p>ระบุเกณฑ์ผ่าน 0–100</p>'
-  const bins=[0,0,0,0,0],items=new Map()
-  for(const r of group){
-   bins[Math.min(4,Math.floor(pct(r)/20))]++
-   for(const q of r.details){
-    if(!items.has(q.qid))items.set(q.qid,[])
-    items.get(q.qid).push([q,r.score-q.earned])
+ const threshold=x=>value('pass5')===''?(x.pass??50):Number(value('pass5'))
+ const passed=x=>x.score*100>=threshold(x)*x.total
+ const digits8=v=>String(v).normalize('NFC').replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664).toLowerCase().trim()
+ const seat8=x=>JSON.stringify([digits8(x.room).replace(/[.\s]/g,'').replace(/[-_]/g,'/'),digits8(x.code).replace(/^0+(?=\d)/,'')])
+ const key8=x=>JSON.stringify([x.id,x.run||'',version(x),x.total])
+ const split8=(data,key)=>{
+  const groups=new Map()
+  for(const x of data){const k=key(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+  return [...groups.values()]
+ }
+ const itemHeader=['ข้อเดิม','โจทย์','ได้รับข้อ','ถูก','ผิด','เว้นว่าง','p','ถูก (%)','r หักข้อนั้นออก','คำตอบที่เลือก (ครั้ง)']
+ const statHeader=['จำนวนครั้ง','คะแนนเต็ม','เฉลี่ย','ต่ำสุด','สูงสุด','SD ประชากร','เฉลี่ย (%)','เกณฑ์ (%)','ผ่าน','ไม่ผ่าน','ผ่าน (%)','KR-20','หมายเหตุ']
+ const three=x=>Math.round(x*1000)/1000
+ function calculate8(group){
+  const first=group[0],n=group.length,raw=group.map(x=>x.score),mean=avg(raw)
+  const variance=a=>{const m=avg(a);return avg(a.map(v=>(v-m)**2))}
+  const pass=group.filter(passed).length
+  const items=new Map(),bins=[0,0,0,0,0]
+  const signature=q=>JSON.stringify([q.qid,q.text,q.points,q.correct,[...q.options].sort()])
+  const base=new Set(first.details.map(signature)),k=base.size
+  let same=k>0,unit=true
+  for(const x of group){
+   bins[Math.max(0,Math.min(4,Math.floor(pct(x)/20)))]++
+   if(x.details.length!==k||new Set(x.details.map(q=>q.qid)).size!==k||!x.details.every(q=>base.has(signature(q))))same=false
+   for(const q of x.details){
+    const id=signature(q)
+    if(!items.has(id))items.set(id,[])
+    items.get(id).push([q,x.score-q.earned])
+    if(q.points!==first.details[0]?.points||![0,q.points].includes(q.earned))unit=false
    }
   }
-  let s='<h3>สถิติร้อยละ · '+ps.length+' ครั้ง</h3><p>เฉลี่ย '+round(mean)+' · ต่ำสุด '+round(Math.min(...ps))+' · สูงสุด '+round(Math.max(...ps))+' · SD ประชากร '+round(Math.sqrt(avg(ps.map(x=>(x-mean)**2))))+' · ผ่านเกณฑ์ '+threshold+'% จำนวน '+round(100*ps.filter(v=>v>=threshold).length/ps.length)+'%</p>'+view([['0–<20','20–<40','40–<60','60–<80','80–100'],bins])
-  if(!items.size)return s+'<p>ผลเดิมไม่มีข้อมูลคำตอบรายข้อ</p>'
-  const rows=[['ข้อ','ได้รับข้อ','ถูก (%)','อำนาจจำแนก','การเลือกคำตอบ (ครั้ง)']]
-  const baseline=new Set(group[0].details.map(t=>t.qid)),sameSet=group.every(z=>z.details.length===baseline.size&&z.details.every(q=>baseline.has(q.qid)))
-  for(const [id,a] of [...items].sort((a,b)=>a[0]-b[0])){
-   const xs=a.map(([q])=>q.earned/q.points),ys=a.map(v=>v[1]),mx=avg(xs),my=avg(ys),counts=new Map(a[0][0].options.map(o=>[o,0]))
-   let xx=0,yy=0,xy=0
-   a.forEach(([q],i)=>{xx+=(xs[i]-mx)**2;yy+=(ys[i]-my)**2;xy+=(xs[i]-mx)*(ys[i]-my);counts.set(q.answer,(counts.get(q.answer)||0)+1)})
-   rows.push([id,a.length,round(mx*100),sameSet&&xx*yy&&a.length>=10?round(xy/Math.sqrt(xx*yy)):'ข้อมูลไม่พอ',[...counts].map(([o,n])=>(o===a[0][0].correct?'✓ ':'')+(o||'ว่าง')+' × '+n).join(' · ')])
+  const unique=new Set(group.map(seat8)).size===n
+  const problem=!same?'โจทย์ต่างกันหรือไม่มีคำตอบรายข้อ':!unique?'มีการสอบซ้ำ เลือกครั้งแรกหรือครั้งล่าสุด':n<10?'มีผู้สอบน้อยกว่า 10 คน':k<2?'มีโจทย์น้อยกว่า 2 ข้อ':''
+  let pq=0
+  const itemRows=[]
+  for(const entries of [...items.values()].sort((a,b)=>a[0][0].qid-b[0][0].qid)){
+   const q=entries[0][0],m=entries.length,counts=new Map(q.options.map(o=>[o,0]))
+   const xs=entries.map(([x])=>Number(x.earned===x.points)),ys=entries.map(e=>e[1]),p=avg(xs),my=avg(ys)
+   let xy=0,xx=0,yy=0
+   entries.forEach(([x],i)=>{xx+=(xs[i]-p)**2;yy+=(ys[i]-my)**2;xy+=(xs[i]-p)*(ys[i]-my);counts.set(x.answer,(counts.get(x.answer)||0)+1)})
+   const right=xs.reduce((a,b)=>a+b,0),blank=counts.get('')||0
+   pq+=p*(1-p)
+   itemRows.push([q.qid,q.text,m,right,m-right-blank,blank,three(p),round(100*p),!problem&&xx*yy>0?three(xy/Math.sqrt(xx*yy)):'—',[...counts].map(([o,num])=>(o===q.correct?'✓ ':'')+(o||'ว่าง')+' × '+num).join(' · ')])
   }
-  return s+'<p>ยิ่งตอบถูกมาก ข้อนั้นยิ่งง่าย · อำนาจจำแนกใช้สหสัมพันธ์กับคะแนนที่หักข้อนั้นออก เฉพาะชุดข้อเดียวกันตั้งแต่ 10 ผลและมีความแปรปรวน</p>'+view(rows)
+  const v=variance(raw)
+  const why=problem||(!unit?'คะแนนแต่ละข้อไม่เท่ากันหรือมีคะแนนบางส่วน':!v?'คะแนนรวมไม่กระจาย':'')
+  const kr=why?'—':three(k/(k-1)*(1-pq*first.details[0].points**2/v))
+  const overview=[n,first.total,round(mean),Math.min(...raw),Math.max(...raw),round(Math.sqrt(v)),round(avg(group.map(pct))),threshold(first),pass,n-pass,round(100*pass/n),kr,why]
+  return {overview,itemRows,bins}
+ }
+ const pairHeader=['ชื่อ','ชั้น','เลขที่','รอบก่อน','รอบหลัง','ก่อน (%)','หลัง (%)','เปลี่ยนแปลง (จุดร้อยละ)']
+ function pairs8(data){
+  const pre=value('pre8'),post=value('post8')
+  if(!pre||!post||pre===post)return []
+  const one=run=>new Map(split8(data.filter(x=>x.run===run),seat8).filter(g=>g.length===1).map(([x])=>[seat8(x),x]))
+  const a=one(pre),b=one(post),result=[]
+  const name=x=>digits8(x.studentName||'').replace(/\s+/g,' ')
+  for(const [key,x] of a){
+   const y=b.get(key)
+   if(!y||!name(x)||name(x)!==name(y)||y.done<=x.done)continue
+   result.push([x.studentName,x.room,x.code,pre,post,round(pct(x)),round(pct(y)),round(pct(y)-pct(x))])
+  }
+  return result
+ }
+ function comparison8(data){
+  const a=value('pre8'),b=value('post8')
+  if(!a||!b)return '<p>เลือกรอบก่อนและหลังจากผลที่กรองไว้</p>'
+  if(a===b)return '<p>เลือกรอบต่างกันสองรอบ</p>'
+  const pairs=pairs8(data)
+  if(!pairs.length)return '<p>ไม่พบคู่ที่ตรงกัน ตรวจชื่อ ห้อง เลขที่ ลำดับเวลา และตัวกรองครั้งที่ส่ง</p>'
+  const skipped=data.filter(x=>x.run===a||x.run===b).length-2*pairs.length
+  return '<p>จับคู่ได้ '+pairs.length+' คน · ต่างกันเฉลี่ย '+round(avg(pairs.map(x=>x[7])))+' จุดร้อยละ · ไม่จับคู่ '+skipped+' ผล</p>'+view([pairHeader,...pairs.map(x=>[...x.slice(0,3),x[3].slice(0,8),x[4].slice(0,8),...x.slice(5)])])
+ }
+ function stats(group){
+  if(!group.length)return '<p>ยังไม่มีผลสอบตามตัวกรอง</p>'
+  if(!$('#pass5').validity.valid)return '<p>ระบุเกณฑ์ผ่านระหว่าง 0 ถึง 100</p>'
+  const groups=split8(group,key8)
+  const summary=[['งาน','รุ่น','รอบ',...statHeader]]
+  let details=''
+  for(const a of groups){
+   const x=a[0],s=calculate8(a)
+   summary.push([x.title,version(x),x.run.slice(0,8)||'—',...s.overview])
+   if(groups.length===1)details='<h3>ช่วงคะแนนร้อยละ</h3>'+view([['0–<20','20–<40','40–<60','60–<80','80–100'],s.bins])+(s.itemRows.length?'<h3>ผลรายข้อ</h3><p>p คือสัดส่วนผู้ตอบถูก ส่วน r เทียบการตอบถูกกับคะแนนรวมที่หักข้อนั้นออก เครื่องหมาย — หมายถึงคำนวณไม่ได้</p>'+view([itemHeader,...s.itemRows]):'<p>ไม่มีคำตอบรายข้อ</p>')
+  }
+  return '<h3>สรุปตามชุดและรอบสอบ</h3>'+view(summary)+(details||'<p>เลือกชุด รุ่น และรอบเดียวเพื่อดูผลรายข้อ</p>')
  }
  function choose(){return selected.size?filtered.filter(x=>selected.has(x.ref)):filtered}
  function book(){
   const data=choose()
   const table=[['ชื่อ','ชั้น','เลขที่','งาน','รุ่น','รอบ','คะแนน','เต็ม','ร้อยละ','เวลาส่ง (ไทย)','วิธีส่ง','ใช้เวลา (วิ)','ออกนอกจอ (ครั้ง)','นอกจอ (วิ)','รหัสผล','ระดับชั้น','เกณฑ์รอบ (%)','ผลตามเกณฑ์รอบ'],...data.map(x=>[x.studentName||'—',x.room,x.code,x.title,version(x),x.run,x.score,x.total,round(pct(x)),date(x.done),reason(x),x.used??'—',x.leaveCount??'—',x.totalAwaySeconds??'—',x.receipt||x.ref,gradeOf(x.room),x.pass??'—',x.pass==null?'—':100*x.score>=x.pass*x.total?'ผ่าน':'ไม่ผ่าน'])]
-  const summary=[['ห้อง','งาน','รุ่น','รอบ','จำนวนครั้ง','เฉลี่ยร้อยละ']]
-  const groups=new Map()
-  for(const r of data){const k=JSON.stringify([r.room,r.id,r.version,r.run]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
-  for(const a of groups.values()){const x=a[0];summary.push([x.room,x.title,version(x),x.run,a.length,round(avg(a.map(pct)))])}
+  const summary=[['ห้อง','งาน','รุ่น','รอบ',...statHeader]]
+  for(const a of split8(data,x=>JSON.stringify([x.room,key8(x)]))){
+   const x=a[0];summary.push([x.room,x.title,version(x),x.run,...calculate8(a).overview])
+  }
+  const totals=[['งาน','รุ่น','รอบ',...statHeader]],quality=[['งาน','รุ่น','รอบ',...itemHeader]]
+  for(const a of split8(data,key8)){
+   const x=a[0],s=calculate8(a),prefix=[x.title,version(x),x.run]
+   totals.push([...prefix,...s.overview])
+   for(const row of s.itemRows)quality.push([...prefix,...row])
+  }
   const answers=[['รหัสผล','ชื่อ','ชั้น','เลขที่','งาน','รุ่น','รอบ','ลำดับที่เห็น','ข้อเดิม','คำถาม','ตอบ','เฉลย','ได้','เต็ม']]
   for(const x of data)x.details.forEach((q,i)=>answers.push([x.receipt||x.ref,x.studentName,x.room,x.code,x.title,version(x),x.run,i+1,q.qid,q.text,q.answer,q.correct,q.earned,q.points]))
-  downloadBook([table,summary,answers])
+  table[0].push('เกณฑ์วิเคราะห์ (%)','ผลตามเกณฑ์วิเคราะห์')
+  data.forEach((x,i)=>table[i+1].push(threshold(x),passed(x)?'ผ่าน':'ไม่ผ่าน'))
+  const sheets=[table,summary,answers,totals,quality],pairs=pairs8(data)
+  if(pairs.length)sheets.push([pairHeader,...pairs])
+  downloadBook(sheets)
  }
- function reason(r){return ({hidden:'สลับหน้า',exit:'ออกจากหน้าสอบ',blur:'เสียโฟกัส',time:'หมดเวลา',manual:'ส่งเอง'})[r.reason]||'—'}
+ function reason(r){if(r.fromCheckpoint)return 'หมดเวลา · ใช้คำตอบที่บันทึกไว้';return ({hidden:'สลับหน้า',exit:'ออกจากหน้าสอบ',blur:'เสียโฟกัส',time:'หมดเวลา',manual:'ส่งเอง'})[r.reason]||'—'}
  function refresh(){
   const stamp=k=>Date.parse(value(k)+'T00:00:00+07:00')
   const from=stamp('from'),to=stamp('to')+86400000
   filtered=scores.filter(x=>(!value('level5')||gradeOf(x.room)===value('level5'))&&(!value('which')||x.id===value('which'))&&(!value('room')||x.room===value('room'))&&(!value('round')||x.run===value('round'))&&(!value('version')||version(x)===value('version'))&&(!from||x.done>=from)&&(!to||x.done<to)&&(!value('who')||x.studentName.includes(value('who').trim())||x.code===value('who').trim()))
   if(value('attempts')!=='all'){
    if(value('attempts')==='last')filtered.reverse()
-   filtered=[...new Map(filtered.map(r=>[JSON.stringify([r.id,r.version,r.run,r.room,r.code]),r])).values()].sort((a,b)=>b.done-a.done)
+   filtered=[...new Map(filtered.map(r=>[JSON.stringify([r.id,r.version,r.run,seat8(r)]),r])).values()].sort((a,b)=>b.done-a.done)
+  }
+  const options8=new Map()
+  for(const x of filtered)if(x.run&&!options8.has(x.run))options8.set(x.run,x.title+' · '+date(x.done)+' · '+x.run.slice(0,8))
+  for(const id of ['pre8','post8']){
+   const el=$('#'+id),prev=el.value
+   el.innerHTML='<option value="">เลือกรอบ</option>'+[...options8].map(([k,t])=>'<option value="'+esc(k)+'">'+esc(t)+'</option>').join('')
+   if(options8.has(prev))el.value=prev
   }
   selected.clear();pg=0;paint()
  }
  function paint(){
   $('#confirm5').innerHTML=''
   const shown=filtered.slice(pg*30,pg*30+30)
-  $('#export5').disabled=$('#purge5').disabled=!filtered.length
-  $('#scores').innerHTML='<div id="records4"><p>พบ '+filtered.length+' ผล · <span id="selectCount"></span></p><div class="actions"><button class="outline" id="prev5">ก่อนหน้า</button>หน้า '+(pg+1)+' / '+Math.max(1,Math.ceil(filtered.length/30))+'<button class="outline" id="next5">ถัดไป</button></div>'+shown.map((x,i)=>'<details class="block"><summary><input type="checkbox" aria-label="เลือกผลที่ '+(pg*30+i+1)+'" style="width:44px;height:44px;vertical-align:middle;cursor:pointer" data-index="'+i+'" '+(selected.has(x.ref)?'checked':'')+'> '+esc(x.studentName||'—')+' · '+esc(x.room)+' เลขที่ '+esc(x.code)+' · '+esc(x.title)+' · '+x.score+'/'+x.total+' ('+round(pct(x))+'%)'+(x.pass==null?'':100*x.score>=x.pass*x.total?' · ผ่าน':' · ไม่ผ่าน')+' · '+date(x.done)+'</summary><p>'+esc(version(x))+' · '+esc(x.run.slice(0,8))+' · '+reason(x)+' · ใช้ '+(x.used??'—')+' วินาที · ออก '+(x.leaveCount??'—')+' ครั้ง รวม '+(x.totalAwaySeconds??'—')+' วินาที</p>'+(x.details.length?view([['ข้อเดิม','โจทย์','ตอบ','เฉลย','คะแนน'],...x.details.map(q=>[q.qid,q.text,q.answer||'ว่าง',q.correct,q.earned+'/'+q.points])]):'ไม่มีข้อมูลรายข้อ')+'</details>').join('')+'</div><div id="analysis4">'+(stats(filtered)||'<p>ยังไม่มีผลสอบตามตัวกรอง</p>')+'</div>'
+  $('#export5').disabled=$('#purge5').disabled=!filtered.length||!$('#pass5').validity.valid
+  $('#scores').innerHTML='<div id="records4"><p>พบ '+filtered.length+' ผล · <span id="selectCount"></span></p><div class="actions"><button class="outline" id="prev5">ก่อนหน้า</button>หน้า '+(pg+1)+' / '+Math.max(1,Math.ceil(filtered.length/30))+'<button class="outline" id="next5">ถัดไป</button></div>'+shown.map((x,i)=>'<details class="block"><summary><input type="checkbox" aria-label="เลือกผลที่ '+(pg*30+i+1)+'" style="width:44px;height:44px;vertical-align:middle;cursor:pointer" data-index="'+i+'" '+(selected.has(x.ref)?'checked':'')+'> '+esc(x.studentName||'—')+' · '+esc(x.room)+' เลขที่ '+esc(x.code)+' · '+esc(x.title)+' · '+x.score+'/'+x.total+' ('+round(pct(x))+'%)'+($('#pass5').validity.valid?' · '+(passed(x)?'ผ่าน':'ไม่ผ่าน')+' (เกณฑ์ '+threshold(x)+'%)':'')+' · '+date(x.done)+'</summary><p>'+esc(version(x))+' · '+esc(x.run.slice(0,8))+' · '+reason(x)+' · ใช้ '+(x.used??'—')+' วินาที · ออก '+(x.leaveCount??'—')+' ครั้ง รวม '+(x.totalAwaySeconds??'—')+' วินาที</p>'+(x.details.length?view([['ข้อเดิม','โจทย์','ตอบ','เฉลย','คะแนน'],...x.details.map(q=>[q.qid,q.text,q.answer||'ว่าง',q.correct,q.earned+'/'+q.points])]):'ไม่มีข้อมูลรายข้อ')+'</details>').join('')+'</div><div id="analysis4">'+(view4===11?stats(choose()):'')+'</div>'
   showView()
   function count(){$('#selectCount').textContent=selected.size?'เลือกแล้ว '+selected.size+' ผล':'ใช้ทุกผลตามตัวกรอง'}
   count()
@@ -3921,13 +4001,15 @@ async function report(view4=10){
  }
  function showView(){
   for(const button of $('#views4').children)button.setAttribute('aria-pressed',String(+button.dataset.view===view4))
+  $('#compare8').hidden=view4!==11
+  if(view4===11)$('#pairs8').innerHTML=comparison8(choose())
   $('#records4').hidden=view4===11
   $('#analysis4').hidden=view4!==11
   $('#purge5').hidden=view4!==12
   $('#confirm5').replaceChildren()
  }
  for(const button of $('#views4').children)button.onclick=()=>{view4=+button.dataset.view
-  if(view4===11){selected.clear();paint()}else showView()}
+  if(view4===11){$('#analysis4').innerHTML=(selected.size?'<p>เฉพาะที่เลือก '+selected.size+' ผล</p>':'')+stats(choose())}showView()}
  $('#export5').onclick=book
  $('#purge5').onclick=async()=>{
   if(view4!==12)return
@@ -3968,7 +4050,7 @@ function downloadBook(data){
  const h=new Uint8Array([80,75,3,4,...common,...path])
  files.push(h,v);idx.push(new Uint8Array([80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...u32(offset),...path]));offset+=h.length+v.length
  }
- const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',names=['คะแนนรายคน','สรุปรายห้อง','คำตอบรายข้อ'].slice(0,data.length)
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',names=['คะแนนรายคน','สรุปรายห้อง','คำตอบรายข้อ','สรุปรายชุด','คุณภาพรายข้อ','ก่อนและหลังเรียน'].slice(0,data.length)
  put('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')
  put('_rels/.rels','<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>')
  put('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+names.map((x,i)=>'<sheet name="'+x+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')
