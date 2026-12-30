@@ -101,7 +101,7 @@ function finish_(a,d,now){
  return a.result
 }
 function studentResult(a){
- if(a.circle?.showScore===false)return {receipt:a.result.receipt,hidden:true,review:[]}
+ if(a.circle?.showScore===false)return {receipt:a.result.receipt,hidden:true,review:[],...(a.fromCheckpoint?{fromCheckpoint:true}:{})}
  return a.result
 }
 function scoreRow_(a){return {pass:a.circle?.pass??null,leaveCount:a.leaveCount,totalAwaySeconds:a.totalAwaySeconds,used:a.used,link:a.link,reason:a.reason,id:a.id,title:a.title,kind:a.kind,room:a.room,code:a.code,studentName:a.studentName||'',done:a.done,score:a.result.score,total:a.result.total}}
@@ -420,6 +420,29 @@ async function teacherRounds(db,d){
  return {end}
 }
 async function action(db,env,d,req){
+ if(d?.action==='checkpoint'||d?.action==='resumeExam'){
+  check_(typeof d.ticket==='string'&&/^[a-f0-9-]{72}$/i.test(d.ticket),'TICKET')
+  const key=await hash(d.ticket),row=await first(db,'SELECT payload,done FROM attempts WHERE key=?',key)
+  check_(row&&!row.done,'TICKET')
+  const a=JSON.parse(row.payload),now=Date.now(),prev=a.saved
+  check_(a.kind===2&&a.roundHash&&typeof d.link==='string'&&d.link.length===72&&a.roundHash===await hash(d.link)&&a.id===d.id,'TICKET')
+  if(d.action==='resumeExam'){
+   if(a.end&&now>=a.end)return {expired:true,saved:!!prev}
+   const c=a.circle
+   return {...student_({...a,token:d.ticket,start:now}),saved:prev,policy:c?{topic:c.topic,count:c.count,time:c.time,leaves:c.leaves,sec:c.sec,review:c.review,points:c.points,closes:c.closes}:undefined}
+  }
+  check_(!a.end||now<a.end,'LATE')
+  const {seq,answers,flags,pos,leaveCount,totalAwaySeconds}=d,n=a.items.length
+  const index=i=>Number.isInteger(i)&&i>=0&&i<n
+  check_(Number.isSafeInteger(seq)&&seq>0&&index(pos)&&Array.isArray(flags)&&flags.length<=n&&flags.every(index),'INPUT')
+  check_(Array.isArray(answers)&&answers.length===n&&answers.every((v,i)=>typeof v==='string'&&v.length<=32&&(!a.items[i].options.length||/^[0-3]?$/.test(v))),'INPUT')
+  check_(Number.isInteger(leaveCount)&&leaveCount>=0&&leaveCount<=9999&&Number.isFinite(totalAwaySeconds)&&totalAwaySeconds>=0&&totalAwaySeconds<=86400,'INPUT')
+  if(prev&&seq<=prev.seq)return {seq:prev.seq}
+  const saved={seq,answers,flags,pos,leaveCount:Math.max(leaveCount,prev?.leaveCount||0),totalAwaySeconds:Math.max(totalAwaySeconds,prev?.totalAwaySeconds||0),at:now}
+  const changed=await run(db,"UPDATE attempts SET payload=json_set(payload,'$.saved',json(?)) WHERE key=? AND done=0 AND payload=?",JSON.stringify(saved),key,row.payload)
+  check_(changed.meta.changes===1,'CONFLICT')
+  return {seq}
+ }
  if(d?.action==='examClock'){
   check_(typeof d.ticket==='string'&&d.ticket.length===72,'TICKET')
   const row=await first(db,"SELECT json_extract(payload,'$.end') AS deadline FROM attempts WHERE key=? AND done=0",await hash(d.ticket))
@@ -479,7 +502,7 @@ async function action(db,env,d,req){
   const canonical=label=>normRoom(label).replace(/^(?=\d+\/)/,level)
   const normalized=canonical(v.room)
   check_(!g.room||normalized===canonical(g.room),'ROOM')
-  v.run=g.run
+  v.run=g.run;v.roundHash=await hash(d.link)
   v.seat=await hash(JSON.stringify([g.run,normalized,Number(v.code)]))
   if(!c)await classroomSeat(db,g.run,v.room,v.code)
  }
@@ -509,12 +532,20 @@ async function action(db,env,d,req){
   const key=await hash(d.ticket),row=await first(db,'SELECT payload,done FROM attempts WHERE key=?',key);
   check_(row,'TICKET');const a=JSON.parse(row.payload);
   if(row.done)return studentResult(a);
-  if(a.circle){
- a.leaveCount=Math.min(9999,Math.max(0,parseInt(d.leaveCount)||0))
- a.totalAwaySeconds=Math.min(86400,Math.max(0,Number(d.totalAwaySeconds)||0))
- if(a.leaveCount>=a.circle.leaves||a.totalAwaySeconds>a.circle.sec)d.reason='hidden'
+  const previous=a.saved
+  const late=!!(a.end&&Date.now()>a.end+15000)
+  if(late||d.savedOnly===true){
+   check_(previous&&a.end&&Date.now()>=a.end,'LATE')
+   d.answers=previous.answers;d.reason='time';a.fromCheckpoint=true
+  }
+  if(a.kind===2){
+ a.leaveCount=Math.min(9999,Math.max(previous?.leaveCount||0,parseInt(d.leaveCount)||0))
+ a.totalAwaySeconds=Math.min(86400,Math.max(previous?.totalAwaySeconds||0,Number(d.totalAwaySeconds)||0))
+ if(a.guard&&(a.leaveCount>=(a.circle?.leaves??3)||a.totalAwaySeconds>(a.circle?.sec??15)))d.reason='hidden'
  }
- const out=finish_(a,d,Date.now())
+ delete a.saved;delete a.roundHash
+ const out=finish_(a,d,a.fromCheckpoint?a.end:Date.now())
+ if(a.fromCheckpoint)out.fromCheckpoint=true
  const details=answerDetails(a,d)
  delete a.items;a.used=Math.round((a.done-a.start)/1000)
  const sheet=a.circle?.sheet
