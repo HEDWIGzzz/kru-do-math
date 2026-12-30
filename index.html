@@ -4005,11 +4005,118 @@ async function report(view4=10){
   if(view4===11)$('#pairs8').innerHTML=comparison8(choose())
   $('#records4').hidden=view4===11
   $('#analysis4').hidden=view4!==11
+  area9.hidden=view4!==12
+  if(area9.hidden){preview9.replaceChildren();status9.textContent='';file9.value=''}
   $('#purge5').hidden=view4!==12
   $('#confirm5').replaceChildren()
  }
  for(const button of $('#views4').children)button.onclick=()=>{view4=+button.dataset.view
   if(view4===11){$('#analysis4').innerHTML=(selected.size?'<p>เฉพาะที่เลือก '+selected.size+' ผล</p>':'')+stats(choose())}showView()}
+ $('#scores').insertAdjacentHTML('beforebegin',`<section class="block" id="storage9" hidden>
+ <h3>สำรองและกู้คืนผลสอบ</h3>
+ <p>สำรองผลที่เลือกพร้อมคำตอบรายข้อ หากไม่ได้เลือก จะเก็บทุกผลตามตัวกรอง ไฟล์ .kdm เข้ารหัสและใช้กับฐานเดิมที่มีกุญแจเท่านั้น</p>
+ <div class="actions"><button class="primary" id="save9">สำรองผลสอบ</button>
+ <button class="outline" id="read9">เลือกไฟล์เพื่อตรวจสอบ</button><input type="file" accept=".kdm" id="file9" hidden></div>
+ <p role="status" id="progress9"></p><div id="preview9"></div>
+ <details><summary>ข้อมูลชั่วคราว</summary><p id="info9"></p>
+ <button id="clean9" class="outline" disabled>ล้างข้อมูลหมดอายุ</button></details></section>`)
+ const area9=$('#storage9'),status9=$('#progress9'),preview9=$('#preview9'),file9=$('#file9')
+ const current9=()=>admin&&epoch===n&&area9.isConnected&&view4===12
+ let busy9=false
+ async function info9(){
+  const info=$('#info9'),clean=$('#clean9')
+  clean.disabled=true
+  try{
+   const s=await api('storageInfo')
+   info.textContent='ยังไม่ส่ง '+s.pending+' รายการ (หมดเวลาแล้ว '+s.expired+') · ข้อมูลชั่วคราวหมดอายุ '+s.temporary+' รายการ การล้างจะเก็บผลสอบและงานที่ยังไม่ส่งไว้'
+   clean.disabled=!s.temporary
+  }catch{info.textContent='ตรวจข้อมูลชั่วคราวไม่ได้'}
+ }
+ $('#storage9 details').ontoggle=e=>{if(e.target.open)info9()}
+ $('#clean9').onclick=async e=>{
+  const b=e.currentTarget
+  if(!b.dataset.ready){
+   b.dataset.ready='1';b.textContent='ยืนยันล้างเฉพาะข้อมูลชั่วคราว'
+   setTimeout(()=>{b.textContent='ล้างข้อมูลหมดอายุ';delete b.dataset.ready},5000);return
+  }
+  delete b.dataset.ready;b.disabled=true;b.textContent='ล้างข้อมูลหมดอายุ'
+  try{const r=await api('clearExpired',{confirm:true});if(current9()){note('ล้างแล้ว '+r.removed+' รายการ');await info9()}}
+  catch{b.disabled=false;note('ล้างข้อมูลไม่ได้')}
+ }
+ async function work9(fn,restore=false){
+  if(busy9||!current9())return
+  busy9=true
+  const controls=[...dlg.querySelectorAll('#views4 button,#storage9 button,#purge5,#confirm5 button,.report5 input,.report5 select,#scores input')].filter(b=>!b.disabled)
+  controls.forEach(b=>b.disabled=true)
+  preview9.replaceChildren()
+  try{await fn()}catch(e){
+   status9.textContent=({ARCHIVE:'ไฟล์ไม่สมบูรณ์หรือมาจากฐานอื่น',CONFLICT:'ข้อมูลเปลี่ยนหรือมีผลเดิมต่างจากไฟล์ กรุณาโหลดผลใหม่',LOGIN:'รหัสผ่านไม่ถูกต้อง',LARGE:'ข้อมูลเกินขนาด กรุณาแบ่งสำรอง',PERMIT:'หมดเวลายืนยัน'}[e.message]||errors[e.message]||'ทำรายการไม่สำเร็จ')+(restore?' ตรวจไฟล์เดิมแล้วกู้ต่อได้':'')
+  }finally{controls.forEach(b=>b.disabled=false);busy9=false}
+ }
+ function verify9(){if(!current9())throw Error('EXPIRED')}
+ function save9(rows){
+  const ids=rows.map(x=>x.ref)
+  if(!ids.length)return note('ยังไม่มีผลให้สำรอง')
+  return work9(async()=>{
+   for(const size of [10,1]){
+    const group=crypto.randomUUID(),parts=Math.ceil(ids.length/size),chunks=[]
+    if(parts>5000)throw Error('LARGE')
+    try{
+     for(let index=0;index<parts;index++){
+      verify9();status9.textContent='กำลังสำรอง '+(index+1)+' / '+parts
+      chunks.push((await api('archiveScores',{group,parts,index,ids:ids.slice(index*size,(index+1)*size)})).part)
+     }
+    }catch(e){if(size===10&&e.message==='LARGE')continue;throw e}
+    verify9()
+    if(chunks.reduce((total,c)=>total+c.length+3,128)>100*1024*1024)throw Error("LARGE")
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'KDM9',group,parts,chunks})],{type:'application/octet-stream'}))
+    link.download='KDM-'+new Date().toISOString().slice(0,10)+'-'+group.slice(0,8)+'.kdm'
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+    status9.textContent='สร้างไฟล์แล้ว '+ids.length+' ผล ก่อนลบให้เลือกไฟล์ที่ดาวน์โหลดมาตรวจสอบอีกครั้ง'
+    return
+   }
+  })
+ }
+ $('#save9').onclick=()=>save9(choose())
+ $('#read9').onclick=()=>{file9.value='';file9.click()}
+ file9.onchange=()=>{
+  const file=file9.files[0];if(!file)return
+  work9(async()=>{
+   let data
+   try{if(file.size>100*1024*1024)throw Error();data=JSON.parse(await file.text())}catch{throw Error('ARCHIVE')}
+   const {group,parts,chunks}=data||{}
+   if(data?.format!=='KDM9'||typeof group!=='string'||group.length!==36||!Array.isArray(chunks)||chunks.length!==parts||parts<1||parts>5000||chunks.some(x=>typeof x!=='string'||x.length>350000))throw Error('ARCHIVE')
+   const ids=new Set(),labels=new Set()
+   let missing=0,answers=0,from=Infinity,to=0
+   const piece=index=>({group,parts,index,part:chunks[index]})
+   for(let i=0;i<parts;i++){
+    verify9();status9.textContent='กำลังตรวจไฟล์ '+(i+1)+' / '+parts
+    const r=await api('inspectScores',piece(i))
+    for(const id of r.ids){if(ids.has(id))throw Error('ARCHIVE');ids.add(id)}
+    for(const pair of r.labels)labels.add(pair.join(' / '))
+    missing+=r.missing;answers+=r.answers;from=Math.min(from,r.from);to=Math.max(to,r.to)
+   }
+   verify9()
+   status9.textContent='ตรวจครบ '+ids.size+' ผล · '+answers+' คำตอบ · มีอยู่แล้ว '+(ids.size-missing)+' ผล · กู้เพิ่ม '+missing+' ผล'
+   preview9.textContent=[...labels].join(', ')+' · '+date(from)+' – '+date(to)
+   if(!missing)return
+   preview9.insertAdjacentHTML('beforeend','<p>กู้เฉพาะผลที่ขาดจากไฟล์นี้ทุกห้อง โดยไม่เปลี่ยนคะแนนเดิม</p><label>รหัสผ่านครู<input id="pw9" type="password" autocomplete="current-password"></label><button class="primary" id="restore9">ยืนยันกู้ '+missing+' ผล</button>')
+   $('#restore9').onclick=()=>{
+    const password=$('#pw9').value
+    if(!password)return note('กรอกรหัสผ่านครู')
+    work9(async()=>{
+     const {permit}=await api('allowRecovery',{group,parts,password,confirm:true})
+     let count=0
+     for(let i=0;i<parts;i++){
+      verify9();status9.textContent='กำลังกู้ '+(i+1)+' / '+parts
+      count+=(await api('restoreScores',{...piece(i),permit})).restored
+     }
+     verify9();await report(12);note('กู้แล้ว '+count+' ผล')
+    },true)
+   }
+  })
+ }
  $('#export5').onclick=book
  $('#purge5').onclick=async()=>{
   if(view4!==12)return
@@ -4025,8 +4132,8 @@ async function report(view4=10){
    const plan=await api('planDelete',{scope})
    if(view4!==12||!box.isConnected||!admin||n!==epoch)return
    const current=choose();if(plan.count!==data.length||current.length!==data.length||current.some((r,i)=>r!==data[i]))return note('ข้อมูลเปลี่ยน กรุณาโหลดใหม่')
-   box.innerHTML='<div class="block"><h3>ลบถาวร '+plan.count+' ผล · '+plan.answers+' คำตอบ</h3><p>'+esc([...new Set(data.map(r=>r.title+' / '+r.room))].join(', '))+'</p><p>'+date(data.at(-1).done)+' – '+date(data[0].done)+'</p><p>เก็บชุดข้อสอบและรายการที่กำลังสอบไว้ สำเนา Excel หรือ Sheets จะยังอยู่ ขนาดฐานอาจไม่ลดทันที</p><label>ยืนยันรหัสผ่านครู<input id="reauth" type="password" autocomplete="current-password"></label><div class="actions"><button id="no5" class="outline">ยกเลิก</button><button id="backup5" class="outline">ส่งออกก่อนลบ</button><button id="yes5" class="primary" style="background:#b42318">ยืนยันลบถาวร</button></div></div>'
-   $('#backup5').onclick=book;$('#no5').onclick=()=>box.innerHTML='';$('#no5').focus()
+   box.innerHTML='<div class="block"><h3>ลบถาวร '+plan.count+' ผล · '+plan.answers+' คำตอบ</h3><p>'+esc([...new Set(data.map(r=>r.title+' / '+r.room))].join(', '))+'</p><p>'+date(data.at(-1).done)+' – '+date(data[0].done)+'</p><p>เก็บชุดข้อสอบและรายการที่กำลังสอบไว้ สำเนา Excel หรือ Sheets จะยังอยู่ ขนาดฐานอาจไม่ลดทันที</p><label>ยืนยันรหัสผ่านครู<input id="reauth" type="password" autocomplete="current-password"></label><div class="actions"><button id="no5" class="outline">ยกเลิก</button><button id="backup5" class="outline">สำรอง .kdm ก่อนลบ</button><button id="yes5" class="primary" style="background:#b42318">ยืนยันลบถาวร</button></div></div>'
+   $('#backup5').onclick=()=>save9(data);$('#no5').onclick=()=>box.innerHTML='';$('#no5').focus()
    $('#yes5').onclick=async()=>{
     const password=$('#reauth').value;if(!password)return note('กรอกรหัสผ่านครู')
     $('#yes5').disabled=true;$('#reauth').value=''
