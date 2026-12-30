@@ -33,6 +33,23 @@ function same_(v,w){
  function reduce([n,d]){let x=Math.abs(n),y=Math.abs(d);while(y){let r=x%y;x=y;y=r}return [Math.sign(d)*n/x,Math.abs(d)/x].join('/')}
  return reduce(a)===reduce(b)
 }
+function examKey(text,image=''){
+ return JSON.stringify([text.normalize('NFC').trim().replace(/\s+/gu,' '),image.trim()])
+}
+function examChecks(items){
+ const seen=new Set()
+ for(const q of items){
+  if(q.image!==undefined){
+   verify_(typeof q.image==='string'&&q.image.length<=500&&/^https:\/\/hedwigzzz\.github\.io\/kru-do-math\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp)$/i.test(q.image)&&typeof q.alt==='string'&&q.alt.trim()&&q.alt.length<=180,'IMAGE')
+  }
+  const key=examKey(q.text,q.image)
+  verify_(!seen.has(key),'REPEAT');seen.add(key)
+  for(let i=0;i<q.options.length;i++)for(let j=0;j<i;j++){
+   const a=q.options[i].trim(),b=q.options[j].trim()
+   verify_(examKey(a)!==examKey(b)&&!same_(a,b),'CHOICES')
+  }
+ }
+}
 function validTask_(r){
  let t=r.task
  verify_([1,2].includes(r.k)&&t&&Number.isInteger(t.minutes)&&t.minutes>=0&&t.minutes<=180)
@@ -66,7 +83,7 @@ function begin_(r,d,token,now){
  return {guard:!!r.task.guard,token,start:now,end:r.task.minutes?now+r.task.minutes*60000:0,id:r.id,title:r.t,room:d.room,code:d.code,studentName,kind:r.k,reveal:r.task.reveal,items}
 }
 function student_(a){
- return {guard:a.guard,token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options,fig,topic,params})=>({text,points,options,fig,topic,params}))}
+ return {guard:a.guard,token:a.token,seconds:a.end?(a.end-a.start)/1000:0,items:a.items.map(({text,points,options,fig,topic,params,image,alt})=>({text,points,options,fig,topic,params,image,alt}))}
 }
 function finish_(a,d,now){
  if(a.result)return a.result
@@ -442,7 +459,14 @@ async function action(db,env,d,req){
   const r=await first(db,'SELECT rows FROM revisions WHERE rev=?',d.version);
   check_(r,'VERSION');rows=validate_(JSON.parse(r.rows));change='กู้คืนรุ่น '+d.version;
  }else{
-  rows=validate_(d.rows);const ids=new Set(rows.map(r=>r.id));
+  rows=validate_(d.rows);
+  const previous=new Map(old.rows.map(r=>[r.id,r]))
+  for(const r of rows)if(r.task){
+   const prior=previous.get(r.id)
+   if(r.k===2&&(prior?.k!==2||JSON.stringify(r.task.items)!==JSON.stringify(prior?.task?.items)))examChecks(r.task.items)
+   if(r.k===1)verify_(r.task.items.every(q=>q.image===undefined&&q.alt===undefined),'IMAGE')
+  }
+  const ids=new Set(rows.map(r=>r.id));
   check_(old.rows.every(r=>ids.has(r.id)),'MISSING');change='บันทึกคลัง';
  }
  const write=await run(db,'INSERT OR IGNORE INTO revisions SELECT ?,?,?,? WHERE (SELECT MAX(rev) FROM revisions)=?',old.rev+1,new Date().toISOString(),change,JSON.stringify(rows),old.rev);
