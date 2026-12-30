@@ -9,8 +9,15 @@ async function api(action,d={}){
  if(staticMode&&action==='catalog')return {rows:DB,rev:0}
  const endpoint=window.KDM_ENDPOINT
  if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/.test(endpoint||''))throw Error('SETUP')
+ const active=session
  const r=await fetch(endpoint,{method:'POST',keepalive:action==='submit',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,action,token:session,rev}),signal:AbortSignal.timeout(30000)})
- const v=await r.json();if(!v.ok)throw Error(v.error);return v
+ const v=await r.json()
+ if(active&&session===active&&action!=='logout'){
+  if(v.error==='EXPIRED'){session='';signout();note(errors.EXPIRED)}
+  else if(v.ok&&!['catalog','begin','submit'].includes(action))deadline=Date.now()+600000
+ }
+ if(!v.ok)throw Error(v.error)
+ return v
 }
 function signout(){
  epoch++
@@ -60,7 +67,10 @@ function dashboard(){
  else if(tab===7)body='<h3>Cloudflare D1</h3><p>'+(DEMO?'กำลังใช้ข้อมูลตัวอย่างในเครื่อง':'เชื่อมต่อแล้ว · รุ่นที่ '+rev)+'</p><h3>Google Drive</h3><p>คัดลอกลิงก์ไฟล์ที่นักเรียนมีสิทธิ์เปิด แล้ววางในช่องลิงก์สื่อ</p>'+btn('edit','เพิ่มลิงก์สื่อ','outline')
  else if(tab===9)body='<h3>ประวัติการแก้ไข</h3><p>กู้คืนแล้วจะบันทึกเป็นรุ่นใหม่</p>'+versions.map(([v,stamp,title])=>'<div class="rowcard"><div>รุ่น '+Number(v)+' · '+esc(title)+'<small>'+esc(new Date(stamp).toLocaleString('th-TH'))+'</small></div>'+(v===rev?'รุ่นปัจจุบัน':btn('rollback:'+v,'กู้คืน','outline'))+'</div>').join('')
  else body='<div class="bar"><h3>'+menus[tab]+'</h3>'+(tab===2||tab===3?btn('make',ico('plus')+' สร้าง'+taskName(tab-1),'primary')+btn('edit','เพิ่มลิงก์','link'):tab===6?'':btn('edit',ico('plus')+' เพิ่มรายการ','primary'))+'</div><input id="filter" type="search" placeholder="ค้นหาในหมวดนี้" aria-label="ค้นหาในหมวดนี้" value="'+esc(filter)+'"><div id="manage"></div>'
- modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside>'+[0,1,2,3,10,4,8,5,6,9,7].map(i=>btn('tab:'+i,menus[i],tab===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
+ const areas=[[0,'ภาพรวม','layout-grid'],[3,'จัดการข้อสอบ','award'],[10,'ผลสอบ','sheet'],[11,'วิเคราะห์ผล','chart-column'],[1,'จัดการคลังสื่อ','book-open'],[12,'จัดการข้อมูล','folder-open'],[7,'ตั้งค่า','settings-2']]
+ const library=[1,2,4,8,5,6,9]
+ if(library.includes(tab))body='<div class="tabs4">'+library.map(i=>btn('tab:'+i,menus[i],tab===i?'on':'')).join('')+'</div>'+body
+ modal(DEMO?'พื้นที่ครู · ทดลอง':'พื้นที่ครู','<div class="panel"><aside class="areas4">'+areas.map(([i,title,image])=>btn('tab:'+i,ico(image)+title,(library.includes(tab)?1:tab)===i?'on':'')).join('')+btn('close','ออกจากระบบ')+'</aside><div>'+body+'</div></div>',true)
  if(tab===3&&!DEMO)$('#filter').insertAdjacentHTML('beforebegin','<div class="actions"><a class="outline" href="circle-m3.html">วงกลม ม.3 · คลังส่วนตัวและรอบสอบ</a></div>')
  if($('#filter')){$('#filter').oninput=e=>{filter=e.target.value;manage()};manage()}
 }
