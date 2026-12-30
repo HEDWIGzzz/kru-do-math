@@ -164,6 +164,10 @@ async function login(db,env,d,req){
 async function authorize(db,env,d){
  check_(typeof env.KDM_PASSWORD==='string'&&env.KDM_PASSWORD.length>=16&&typeof d.token==='string'&&/^[a-f0-9-]{72}$/i.test(d.token),'EXPIRED');
  const key=await hash(env.KDM_PASSWORD+'\n'+d.token),now=Date.now();
+ if(d.action==='watchRound'){
+  check_(await first(db,'SELECT 1 FROM sessions WHERE key=? AND expires>?',key,now),'EXPIRED')
+  return
+ }
  const r=await run(db,d.action==='logout'?'DELETE FROM sessions WHERE key=? AND expires>?':'UPDATE sessions SET expires=? WHERE key=? AND expires>?',...(d.action==='logout'?[key,now]:[now+TTL_MS,key,now]));
  check_(r.meta.changes===1,'EXPIRED');
 }
@@ -334,7 +338,7 @@ async function teacher5(db,d,env,req){
  check_(d.config&&typeof d.config==='object','INPUT')
  const config=configOf(d.config),link=token(),{version}=await getBank(db)
  check_(version,'BANK');validDates(d.config)
- Object.assign(config,{version,opens:d.config.opens||0,closes:d.config.closes||0,run:crypto.randomUUID()})
+ Object.assign(config,policy6(d.config),{version,opens:d.config.opens||0,closes:d.config.closes||0,run:crypto.randomUUID()})
  await run(db,'INSERT INTO circle_links VALUES (?,?)',link,JSON.stringify(config))
  return {link}
  }
@@ -355,18 +359,93 @@ function pickBank(c,bank){
  const plan={5:[2,2,1],10:[3,5,2],15:[4,8,3],20:[6,10,4]}[c.count]
  return plan.flatMap((n,i)=>pick(group.filter(q=>q.level===i+1)).slice(0,n)).sort((a,b)=>a.fig-b.fig)
 }
+function normRoom(room){
+ return room.normalize('NFC').replace(/[๐-๙]/g,d=>d.charCodeAt(0)-3664).replace(/[.\s]/g,'').replace(/[-_]/g,'/').toLowerCase().replace(/^มัธยม(?:ศึกษา)?(?:ปีที่)?|^m/,'ม').replace(/^ประถม(?:ศึกษา)?(?:ปีที่)?|^p/,'ป').replace(/^(ม|ป)?0*(\d+)\/0*(\d+)$/,(_,level,g,h)=>(level||'')+Number(g)+'/'+Number(h))
+}
+function policy6(d){
+ const room=d.room??'',maxStarts=d.maxStarts??1
+ check_(typeof room==='string'&&room.length<=24&&(!room||/^[ปม]?[1-6]\/\d{1,3}$/.test(normRoom(room))),'INPUT')
+ check_(Number.isInteger(maxStarts)&&maxStarts>0&&maxStarts<=5,'INPUT')
+ return {room:room.trim(),maxStarts}
+}
+async function roundRow(db,link){
+ check_(typeof link==='string'&&/^[a-f0-9-]{72}$/i.test(link),'CLOSED')
+ const row=await first(db,'SELECT config FROM circle_links WHERE id=?',link)
+ check_(row,'CLOSED')
+ const cfg=JSON.parse(row.config)
+ check_(cfg.run&&(cfg.version||cfg.taskId),'CLOSED')
+ return {raw:row.config,cfg}
+}
+async function teacherRounds(db,d){
+ if(d.action==='openExam'){
+  const a=await latest(db),r=a.rows.find(x=>x.id===d.id)
+  check_(r?.task&&r.k===2&&r.id!=='circle-m3-20'&&!r.draft&&!r.trash&&!r.hidden,'CLOSED')
+  validDates(d)
+  const opens=Math.max(d.opens||0,r.task.opens||0)
+  const closes=Math.min(d.closes||Infinity,r.task.closes||Infinity)
+  check_(closes>Math.max(Date.now(),opens),'INPUT')
+  const link=token(),cfg={...policy6(d),taskId:r.id,stamp:await hash(JSON.stringify(r.task)),run:crypto.randomUUID(),opens,closes:Number.isFinite(closes)?closes:0}
+  await run(db,'INSERT INTO circle_links VALUES (?,?)',link,JSON.stringify(cfg))
+  return {link}
+ }
+ if(d.action==='examRounds'){
+  const result=await all(db,"SELECT id,config FROM circle_links WHERE json_extract(config,'$.taskId')=? ORDER BY rowid DESC",d.id)
+  const task=(await latest(db)).rows.find(r=>r.id===d.id)?.task
+  const stamp=task?await hash(JSON.stringify(task)):''
+  return {rounds:result.map(x=>{const c=JSON.parse(x.config);return {link:x.id,opens:c.opens,closes:c.closes,room:c.room,maxStarts:c.maxStarts,closed:!!c.closed,changed:c.stamp!==stamp}})}
+ }
+ const {cfg,raw}=await roundRow(db,d.link)
+ if(d.action==='watchRound'){
+  const people=await all(db,"SELECT key AS ref,json_extract(payload,'$.studentName') AS name,json_extract(payload,'$.room') AS room,json_extract(payload,'$.code') AS code,json_extract(payload,'$.end') AS end,done FROM attempts WHERE json_extract(payload,'$.run')=? ORDER BY done DESC",cfg.run)
+  return {people}
+ }
+ check_(typeof d.ref==='string'&&/^[a-f0-9]{64}$/.test(d.ref),'INPUT')
+ const row=await first(db,'SELECT payload,done FROM attempts WHERE key=?',d.ref)
+ check_(row,'MISSING')
+ const a=JSON.parse(row.payload)
+ check_(a.run===cfg.run&&a.seat,'INPUT')
+ if(d.action==='grantRetry'){
+  windowOK(cfg)
+  cfg.extra=cfg.extra||{}
+  check_(!cfg.extra[d.ref],'CONFLICT')
+  cfg.extra[d.ref]=a.seat
+  check_((await run(db,'UPDATE circle_links SET config=? WHERE id=? AND config=?',JSON.stringify(cfg),d.link,raw)).meta.changes===1,'CONFLICT')
+  return {}
+ }
+ check_(!row.done&&a.end>Date.now()&&Number.isInteger(d.minutes)&&d.minutes>0&&d.minutes<=60,'INPUT')
+ const end=Math.min(a.end+d.minutes*60000,cfg.closes||Infinity)
+ check_(end>a.end,'CLOSED')
+ a.end=end
+ check_((await run(db,'UPDATE attempts SET payload=? WHERE key=? AND done=0 AND payload=?',JSON.stringify(a),d.ref,row.payload)).meta.changes===1,'CONFLICT')
+ return {end}
+}
 async function action(db,env,d,req){
+ if(d?.action==='examClock'){
+  check_(typeof d.ticket==='string'&&d.ticket.length===72,'TICKET')
+  const row=await first(db,"SELECT json_extract(payload,'$.end') AS deadline FROM attempts WHERE key=? AND done=0",await hash(d.ticket))
+  check_(row,'TICKET')
+  return {remaining:Math.max(0,row.deadline-Date.now())}
+ }
+ if(d?.action==='resolveRound'){
+  check_(typeof d.code==='string'&&/^[a-f0-9]{8}$/.test(d.code),'CLOSED')
+  await limit(db,'lookup:'+await hash(req.headers.get('CF-Connecting-IP')||'unknown'),180,60000)
+  const links=await all(db,"SELECT id,config FROM circle_links WHERE substr(id,1,8)=?",d.code)
+  check_(links.length===1,'CLOSED')
+  const c=JSON.parse(links[0].config)
+  check_(c.taskId===d.id&&c.taskId,'CLOSED');windowOK(c)
+  return {link:links[0].id}
+ }
  check_(d&&typeof d.action==='string','INPUT');
  if(d.action==='catalog')return catalog(db);
  if(d.action==='login')return login(db,env,d,req);
  if(d.action==='practiceBank')return {bank:circleBank()}
  if(d.action==='circleConfig'){
- const {sheet,...cfg}=await roomConfig(db,d.link)
+ const {sheet,extra,...cfg}=await roomConfig(db,d.link)
  return {cfg,linked:!!sheet}
  }
  if(d.action==='begin'){
   const ip=req.headers.get('CF-Connecting-IP')||'unknown';
-  const classroom=d.id==='circle-m3-20'&&d.circle===2&&!d.practice
+  const classroom=!!d.link
   const network=await hash((env.KDM_PASSWORD||'')+ip)
   await limit(db,(classroom?'class:':'begin:')+network,classroom?classroomLimits.network:45,60000)
   const a=await latest(db),t=token()
@@ -380,19 +459,49 @@ async function action(db,env,d,req){
    r={...r,task:{items:pickBank(c,bank).map(q=>({...q,points:c.points??1})),minutes:c.time,guard:true,reveal:!!c.review,shuffle:c.shuffle??true,mix:c.mix??true}}
  }
  check_(r?.task,'CLOSED');windowOK(r.task)
+ let gate
+ if(r.k===2){
+  gate=await roundRow(db,d.link)
+  windowOK(gate.cfg)
+  if(c)check_(gate.cfg.version&&gate.cfg.run===c.run,'CLOSED')
+  else check_(gate.cfg.taskId===r.id&&gate.cfg.stamp===await hash(JSON.stringify(r.task)),'CLOSED')
+ }
  const v=begin_(r,d,t,Date.now())
  if(c){
   await classroomSeat(db,c.run,v.room,v.code)
   windowOK(c)
-  v.circle=c;v.run=c.run;v.version='C'+c.version
+  delete c.extra;v.circle=c;v.run=c.run;v.version='C'+c.version
  }
  else v.version='R'+a.rev
- const stop=c?.closes||r.task.closes
+ if(gate){
+  const g=gate.cfg
+  const level=c?'ม':r.g.startsWith('p')?'ป':'ม'
+  const canonical=label=>normRoom(label).replace(/^(?=\d+\/)/,level)
+  const normalized=canonical(v.room)
+  check_(!g.room||normalized===canonical(g.room),'ROOM')
+  v.run=g.run
+  v.seat=await hash(JSON.stringify([g.run,normalized,Number(v.code)]))
+  if(!c)await classroomSeat(db,g.run,v.room,v.code)
+ }
+ const stop=gate?.cfg.closes||r.task.closes
  if(stop)v.end=Math.min(v.end||stop,stop)
  check_(!v.end||v.end>v.start,'CLOSED')
   const key=await hash(t);
   delete v.token;
-  await run(db,'INSERT INTO attempts(key,payload) VALUES (?,?)',key,JSON.stringify(v));
+  if(gate){
+   const max=(gate.cfg.maxStarts||1)+Object.values(gate.cfg.extra||{}).filter(x=>x===v.seat).length
+   windowOK(gate.cfg)
+   const inserted=await run(db,`INSERT INTO attempts(key,payload)
+    SELECT ?,? WHERE EXISTS (SELECT 1 FROM circle_links WHERE id=? AND config=?)
+    AND (SELECT MAX(rev) FROM revisions)=?
+    AND (SELECT count(*) FROM attempts WHERE json_extract(payload,'$.seat')=?)<?`,
+    key,JSON.stringify(v),d.link,gate.raw,a.rev,v.seat,max)
+   if(!inserted.meta.changes){
+    const current=await roundRow(db,d.link);windowOK(current.cfg)
+    check_(current.raw===gate.raw&&(await latest(db)).rev===a.rev,'CONFLICT')
+    check_(false,'ATTEMPTS')
+   }
+  }else await run(db,'INSERT INTO attempts(key,payload) VALUES (?,?)',key,JSON.stringify(v));
   return student_({...v,token:t});
  }
  if(d.action==='submit'){
@@ -427,6 +536,7 @@ async function action(db,env,d,req){
  return studentResult(changed.meta.changes?a:JSON.parse((await first(db,'SELECT payload FROM attempts WHERE key=?',key)).payload));
  }
  await authorize(db,env,d);
+ if(['openExam','examRounds','watchRound','grantRetry','extendExam'].includes(d.action))return teacherRounds(db,d)
  if(d.action==='revokeSessions'){
   // Keep only the authenticated session; require the existing secret again.
   const bucket='revoke:'+await hash(req.headers.get('CF-Connecting-IP')||'unknown');

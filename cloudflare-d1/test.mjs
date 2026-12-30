@@ -16,7 +16,8 @@ v=await api('restore',{token,rev:2,version:1});assert.equal(v.rev,3);assert.notE
 const task={id:'test-task',g:'4',k:2,term:1,t:'ทดสอบ',p:'quiz',url:'https://hedwigzzz.github.io/kru-do-math/index.html?task=test-task',task:{minutes:5,shuffle:false,mix:false,reveal:true,items:[{text:'1/2',points:1,options:[],key:'0.5',why:'half'}]}};
 v=await api('save',{token,rev:3,rows:[...v.rows,task]});assert.equal(v.ok,true);
 v=await api('catalog');assert.equal(v.rows.find(x=>x.id==='test-task').task.items,undefined);
-v=await api('begin',{id:'test-task',room:'4/1',code:'01',studentName:'ทดสอบ'});assert.equal(v.ok,true);assert.equal(v.items[0].key,undefined);
+const basic=await api('openExam',{id:'test-task',token})
+v=await api('begin',{id:'test-task',link:basic.link,room:'4/1',code:'01',studentName:'ทดสอบ'});assert.equal(v.ok,true);assert.equal(v.items[0].key,undefined);
 let ticket=v.token;v=await api('submit',{ticket,answers:['1/2']});assert.equal(v.score,1);
 assert.equal((await api('submit',{ticket,answers:['0']})).score,1);
 v=await api('scores',{token});assert.equal(v.scores.length,1);assert.equal(v.scores[0].score,1);
