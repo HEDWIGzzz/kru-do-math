@@ -17,11 +17,13 @@ assert api(dict(action='save',token=user['token'],rows=items,rev=user['rev']))['
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox','--disable-gpu'])
  p=b.new_page(viewport={'width':1280,'height':850});p.set_default_timeout(3500)
+ offline=False
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print('ERR',e)))
  def route(r):
   u=r.request.url.split('?')[0]
   if u.endswith('/api'):
+   if offline:return r.abort()
    v=api(json.loads(r.request.post_data))
    return r.fulfill(json=v,headers={'Access-Control-Allow-Origin':'*'})
   path=u.split('example.test/')[-1]
@@ -98,8 +100,38 @@ with sync_playwright() as w:
  assert p.locator('#paper img').get_attribute('alt')=='ภาพทดสอบ'
  assert 'รากที่สองที่เป็นบวก' not in p.inner_text('#paper')
  p.locator('#paper label').filter(has_text='ข. ' ).first.click()
+ p.wait_for_function("document.querySelector('#saved7').textContent==='บันทึกแล้ว'")
+ offline=True
+ click('.markExam')
+ p.locator('#paper label').filter(has_text='ค. ').first.click()
+ p.wait_for_function("document.querySelector('#saved7').textContent.includes('ยังไม่ซิงก์')")
+ offline=False
+ p.evaluate("window.dispatchEvent(new Event('online'))")
+ p.wait_for_function("document.querySelector('#saved7').textContent==='บันทึกแล้ว'")
+ assert api(dict(action='closeRound',token=user['token'],link=link))['ok']
+ p.reload();click('#continue7')
+ p.wait_for_selector('#paper .katex')
+ assert p.locator('#paper :checked').input_value()=='2'
+ assert p.locator('.qnav .flagged').count()==1
+ assert len(api(dict(action='watchRound',token=user['token'],link=link))['people'])==2
+ print('PASS offline resync, reload, restored choice, flag, same attempt after admission closed')
  click('#send')
+ if p.locator('#msg').count() and 'กดส่งอีกครั้ง' in p.inner_text('#msg'):click('#send')
  p.wait_for_selector('.result')
+ guardlink=api(dict(action='openExam',token=user['token'],id=new['id']))['link']
+ p.goto('https://example.test/index.html?work='+new['id']+'&round='+guardlink)
+ p.fill('#identity [name=studentName]','ตัวอย่าง');p.fill('#identity [name=room]','3/1');p.fill('#identity [name=code]','3')
+ click('#identity button');p.wait_for_selector('#paper')
+ for i in range(3):
+  if i:p.wait_for_timeout(1100)
+  p.evaluate("window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('focus'))")
+  if i<2:
+   p.wait_for_selector('dialog h3:text("กลับเข้าหน้าสอบแล้ว")')
+   click('dialog button:text("ทำต่อ")')
+ p.wait_for_selector('.result')
+ record=next(x for x in api(dict(action='scorePage',token=user['token']))['scores'] if x.get('run') and x['code']=='3')
+ assert record['reason']=='hidden' and record['leaveCount']==3,record['reason']
+ print('PASS three departures, paired blur deduplicated and auto submission')
  bank=api(dict(action='practiceBank'))['bank']
  for i,q in enumerate(bank):q.update(text='Example '+str(i),options=['A','B','C','D'],key=i%4,params=[])
  assert api(dict(action='importBank',token=user['token'],bank=bank))['ok']
@@ -121,6 +153,20 @@ with sync_playwright() as w:
  click('#rounds button:has-text("ปิดรับเพิ่ม")');click('#rounds button:has-text("ยืนยันปิดรอบ")')
  p.wait_for_selector('#rounds :text("ปิดแล้ว")')
  assert api({**who,'code':'2'})['error']=='CLOSED'
+ fresh=api(dict(action='circleLink',token=user['token'],config=dict(topic='all',count=20,time=30,leaves=3,sec=15,review=0)))['link']
+ p.goto('https://example.test/circle-m3.html?student=1&link='+fresh)
+ p.fill('#login [name=studentName]','ทดลอง');p.fill('#login [name=room]','3/1');p.fill('#login [name=code]','4')
+ click('#begin');click('#choices button:first-child');click('#pin');click('#next')
+ p.wait_for_function("document.querySelector('#saved7').textContent==='บันทึกแล้ว'")
+ p.reload();click('#begin')
+ p.wait_for_selector('#choices button')
+ assert p.inner_text('#topic').startswith('ข้อ 2 ')
+ click('#prev')
+ assert p.locator('#choices button:first-child').get_attribute('aria-pressed')=='true'
+ assert '★' in p.inner_text('#pin')
+ click('#send');click('#yes')
+ p.wait_for_selector('#restart')
+ print('PASS circle restore and submit')
  print('PASS circle teacher open, room, repeat limit, monitor, extension, close')
  assert not errors,errors
  def save():return api(dict(action='save',token=user['token'],rev=saved['rev'],rows=saved['rows']))

@@ -180,6 +180,63 @@ if([1,6].includes(id)){
 }
 }
 
+function examCache7(id,link){
+ const key='kdm7:'+id+':'+link
+ return {
+  read(){try{return JSON.parse(sessionStorage.getItem(key))}catch{return null}},
+  write(v){try{sessionStorage.setItem(key,JSON.stringify(v));return true}catch{return false}},
+  clear(){try{sessionStorage.removeItem(key)}catch{}}
+ }
+}
+function saveExam7(id,link,ticket,read,active,output,seq=0){
+ const store=examCache7(id,link)
+ let timer,packed,writing=false,stopped=false
+ function update(immediate=false){
+  if(stopped||!active())return
+  packed={...read(),seq:++seq,ticket,id,link}
+  const stored=store.write(packed)
+  output.textContent=stored?'รอบันทึกบนเซิร์ฟเวอร์':'เบราว์เซอร์ไม่อนุญาตให้กู้คืนในแท็บนี้'
+  clearTimeout(timer)
+  if(immediate)flush();else timer=setTimeout(flush,700)
+ }
+ async function flush(){
+  if(!packed||writing||stopped||!active())return
+  const data=packed;writing=true
+  try{
+   const v=await api('checkpoint',data)
+   if(!stopped&&packed===data){
+    packed=null
+    output.textContent=v.seq===data.seq?'บันทึกแล้ว':'พบคำตอบจากแท็บอื่น โปรดแจ้งครู'
+   }
+  }catch(e){
+   if(!stopped)output.textContent=e.message==='LATE'?'หมดเวลาบันทึก':'ยังไม่ซิงก์ จะลองใหม่เมื่อเชื่อมต่อได้'
+  }finally{
+   writing=false
+   if(packed&&!stopped&&active()){clearTimeout(timer);timer=setTimeout(flush,data===packed?5000:400)}
+  }
+ }
+ window.addEventListener('online',flush)
+ update(true)
+ return {update,stop(){stopped=true;clearTimeout(timer);window.removeEventListener('online',flush)}}
+}
+async function restoreExam7(old){
+ const started=Date.now()
+ const a=await api('resumeExam',{ticket:old.ticket,link:old.link,id:old.id})
+ if(a.expired){
+  if(!a.saved)throw Error('LATE')
+  return {result:await api('submit',{ticket:old.ticket,savedOnly:true})}
+ }
+ const draft=(a.saved?.seq||0)>old.seq?a.saved:old
+ draft.leaveCount=Math.max(old.leaveCount,a.saved?.leaveCount||0)
+ draft.totalAwaySeconds=Math.max(old.totalAwaySeconds,a.saved?.totalAwaySeconds||0)
+ if(old.awaySince)draft.totalAwaySeconds=Math.min(86400,draft.totalAwaySeconds+Math.max(0,Date.now()-old.awaySince)/1000)
+ a.draft=draft
+ if(a.seconds)a.seconds=Math.max(.001,a.seconds-(Date.now()-started)/1000)
+ return a
+}
+
+let saver7,resume7
+const circle7='circle-m3-20'
 function practice(){return preview||(!local&&!link)}
 function select(id,title,arr,val){return '<label>'+title+'<select id="'+id+'">'+arr.map(x=>'<option value="'+x+'" '+(x==val?'selected':'')+'>'+(topics[x]||x)+'</option>').join('')+'</select></label>'}
 function options(el,prefix,c){
@@ -197,7 +254,7 @@ function home(){
  $('rulesText').textContent='หากสลับแท็บ เปลี่ยนแอป หรือออกจากเต็มจอ ระบบจะเตือนเมื่อกลับมา และส่งคำตอบเมื่อออกครบ '+cfg.leaves+' ครั้ง หรือรวมเกิน '+cfg.sec+' วินาที'
  $('support').textContent=(!document.fullscreenEnabled?'เครื่องนี้ไม่รองรับเต็มจอ โปรดแจ้งครูก่อนเริ่ม · ':'')+(linked?'ครูตั้งค่าให้ส่งผลไปยัง Google Sheets ด้วย':'ปิดการแจ้งเตือนก่อนเริ่ม หากมีสายเข้าให้แจ้งครู')
  if(free&&student)$('support').textContent='หน้านี้เป็นแบบฝึกเท่านั้น หากต้องการสอบเก็บคะแนน ให้เปิดลิงก์หรือ QR ประจำรอบจากครู'
- if(!free)$('rulesText').textContent+=' หากปิดหรือโหลดหน้าใหม่ ระบบจะพยายามส่งทันที'
+ if(!free)$('rulesText').textContent+=' หากโหลดใหม่ให้กลับเข้าสอบในแท็บเดิม เวลาเดินต่อและนับการออกจากหน้าจอ'
  if(!free&&cfg.pass!=null)$('support').textContent+=' · ผ่านที่ '+cfg.pass+'%'+(cfg.showScore===false?' · ครูจะแจ้งคะแนนภายหลัง':'')
  if(cfg.closes)$('support').textContent+=' · สิ้นสุดไม่เกิน '+new Date(cfg.closes).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' น. (ไทย)'
  $('options').hidden=student||menu||preview||!!link
@@ -230,24 +287,34 @@ function waitForStart(seconds){
 }
 $('login').onsubmit=async e=>{
  e.preventDefault();if(phase!=='home')return
- let d=practice()?{studentName:'',room:'',code:''}:Object.fromEntries(new FormData(e.target));d.studentName=d.studentName.trim();d.room=d.room.trim();d.code=d.code.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664)
- if(!practice()&&(!/^[\p{L}\p{M} .’'-]+$/u.test(d.studentName)||!/[\p{L}]/u.test(d.studentName)||!/[ก-๙A-Za-z0-9]/.test(d.room)||!Number(d.code)))return $('error').textContent='กรุณาตรวจชื่อ ชั้น และเลขที่'
+ let d=resume7?{}:practice()?{studentName:'',room:'',code:''}:Object.fromEntries(new FormData(e.target));if(!resume7){d.studentName=d.studentName.trim();d.room=d.room.trim();d.code=d.code.replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664)}
+ if(!resume7&&!practice()&&(!/^[\p{L}\p{M} .’'-]+$/u.test(d.studentName)||!/[\p{L}]/u.test(d.studentName)||!/[ก-๙A-Za-z0-9]/.test(d.room)||!Number(d.code)))return $('error').textContent='กรุณาตรวจชื่อ ชั้น และเลขที่'
  phase='starting';$('error').textContent='';$('begin').disabled=true;$('options').inert=true;$('teacher').disabled=true
  try{
  if(document.fullscreenEnabled&&!document.fullscreenElement)try{await document.documentElement.requestFullscreen()}catch{throw Error('FULL')}
  guardFull=!!document.fullscreenElement
- let a=local?localRun():practice()?localRun((await api("practiceBank")).bank):await api('begin',{...d,id:'circle-m3-20',circle:2,link,practice:practice(),config:{...cfg,sheet:''}})
+ let a=resume7?await restoreExam7(resume7):local?localRun():practice()?localRun((await api("practiceBank")).bank):await api('begin',{...d,id:'circle-m3-20',circle:2,link,practice:practice(),config:{...cfg,sheet:''}})
+ if(a.result){examCache7(circle7,link).clear();phase='done';exitFull();$('login').hidden=true;$('error').textContent='ส่งคำตอบล่าสุดที่บันทึกทันก่อนหมดเวลาแล้ว';return}
+ if(a.policy)cfg=validated(a.policy)
  if(!a.items[0].fig)throw Error('VERSION')
  const start=Date.now()
  run={...a,...d,start,end:start+a.seconds*1000};ans=[];pins=new Set();idx=0;leaves=total=0;last=-Infinity;awayAt=null;phase='exam'
  $('lobby').hidden=true;$('exam').hidden=$('hud').hidden=false;document.body.classList.add('play')
+ if(a.draft){
+  const d=a.draft;ans=d.answers.map(v=>v===''?null:+v);pins=new Set(d.flags);idx=d.pos;leaves=d.leaveCount;total=d.totalAwaySeconds
+ }
+ if(a.token&&!practice()){
+  const status=document.createElement('small');status.id='saved7';$('progress').after(status)
+  saver7=saveExam7(circle7,link,a.token,()=>({answers:run.items.map((_,i)=>ans[i]==null?'':String(ans[i])),pos:idx,flags:[...pins],leaveCount:leaves,totalAwaySeconds:awaySeconds(),awaySince:awayAt}),()=>phase==='exam',status,a.draft?.seq)
+ }
  const current=run;syncExam6(run.token,()=>phase==='exam'&&current===run,d=>{if(d>run.end+3000)run.end=d})
  render();timer=setInterval(tick,200);tick();monitor()
- }catch(e){phase='home';$('begin').disabled=false;$('options').inert=false;$('teacher').disabled=false;$('error').textContent=e.message==='FULL'?'เปิดเต็มจอไม่ได้ กรุณาเปิดจากเบราว์เซอร์หลักแล้วลองอีกครั้ง':err(e);exitFull()
+ }catch(e){if(resume7&&['LATE','TICKET'].includes(e.message)){examCache7(circle7,link).clear();exitFull();$('error').textContent='รอบเดิมสิ้นสุดแล้ว โปรดแจ้งครู';return}phase='home';$('begin').disabled=false;$('options').inert=false;$('teacher').disabled=false;$('error').textContent=e.message==='FULL'?'เปิดเต็มจอไม่ได้ กรุณาเปิดจากเบราว์เซอร์หลักแล้วลองอีกครั้ง':err(e);exitFull()
  if(e.message==='WAIT'&&Number.isInteger(e.retryAfter)&&e.retryAfter>=1&&e.retryAfter<=60)waitForStart(e.retryAfter)
  }
 }
 function render(){
+ saver7?.update()
  let q=run.items[idx]
  $('topic').textContent='ข้อ '+(idx+1)+' / '+run.items.length+' · '+topics[q.topic]
  math($('prompt'),q.text);draw(q.fig,q.params);$('canvas').setAttribute('aria-label','ภาพประกอบข้อ '+(idx+1)+' '+topics[q.topic])
@@ -287,7 +354,7 @@ function monitor(){
 function leave(){
  if(phase!=='exam')return
  closePop();$('shade').hidden=false;$('exam').inert=$('hud').inert=true
- if(awayAt===null){awayAt=Date.now();if(awayAt-last>=1000){leaves++;last=awayAt}}
+ if(awayAt===null){awayAt=Date.now();if(awayAt-last>=1000){leaves++;last=awayAt}saver7?.update(true)}
  tick()
  if(phase==='exam'&&guardFull&&!document.fullscreenElement&&!document.hidden){
  $('shade').innerHTML='<div class="danger"><h2>ออกจากเต็มจอ</h2><p>เวลานอกจอยังเดินอยู่</p><button id="resume">กลับเข้าเต็มจอ</button></div>'
@@ -296,7 +363,7 @@ function leave(){
 }
 function back(){
  if(phase!=='exam'||awayAt===null)return
- total=awaySeconds();awayAt=null;tick();if(phase!=='exam')return
+ total=awaySeconds();awayAt=null;saver7?.update(true);tick();if(phase!=='exam')return
  $('shade').hidden=true;$('exam').inert=$('hud').inert=false
  pop('<div class="danger"><h2>ตรวจพบการออกจากหน้าสอบ</h2><p>ออกแล้ว '+leaves+' จาก '+cfg.leaves+' ครั้ง<br>เวลาสะสม '+total.toFixed(1)+' จาก '+cfg.sec+' วินาที</p><button class="wide" id="ack">รับทราบและทำต่อ</button></div>')
  $('ack').onclick=closePop
@@ -304,15 +371,15 @@ function back(){
 window.addEventListener('blur',leave);window.addEventListener('focus',monitor)
 document.addEventListener('visibilitychange',monitor);document.addEventListener('fullscreenchange',monitor)
 for(const ev of ['copy','paste','contextmenu'])document.addEventListener(ev,e=>{if(phase==='exam')e.preventDefault()})
-window.addEventListener('pagehide',()=>{if(phase==='exam')finish('exit')})
-window.addEventListener('pageshow',()=>{if(phase==='locked')post()})
+window.addEventListener('pagehide',()=>{if(phase==='exam')leave()})
+window.addEventListener('pageshow',()=>{if(phase==='locked')post();else monitor()})
 window.addEventListener('online',()=>{if(phase==='locked')post()})
 function exitFull(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 const reasons={manual:'ส่งเอง',time:'หมดเวลา',hidden:'ออกนอกจอครบเกณฑ์',exit:'ปิดหน้าสอบ',blur:'เสียโฟกัส'}
 function finish(reason){
  if(phase!=='exam')return
- phase='locked';clearInterval(timer);closePop();$('shade').hidden=true;$('exam').hidden=$('hud').hidden=true;document.body.classList.remove('play');$('teacher').disabled=false
- locked={ticket:run.token,answers:run.items.map((_,i)=>ans[i]==null?'':String(ans[i])),leaveCount:leaves,totalAwaySeconds:Math.round(awaySeconds()*100)/100,reason,practice:practice()}
+ saver7?.stop();saver7=null;phase='locked';clearInterval(timer);closePop();$('shade').hidden=true;$('exam').hidden=$('hud').hidden=true;document.body.classList.remove('play');$('teacher').disabled=false
+ locked={ticket:run.token,link,answers:run.items.map((_,i)=>ans[i]==null?'':String(ans[i])),leaveCount:leaves,totalAwaySeconds:Math.round(awaySeconds()*100)/100,reason,practice:practice()}
  if(!local&&!practice())freeze(locked);exitFull();post()
 }
 async function post(){
@@ -328,9 +395,10 @@ async function post(){
  v.saved=save('results',[record,...read('results',[])])
  }
  }else v=await api('submit',locked)
- if(!local&&locked.ticket)freeze(null);phase='done'
+ if(!local&&locked.ticket){freeze(null);examCache7(circle7,locked.link||link).clear()}phase='done'
  if(!student&&!preview){$('teacher').hidden=false;phase='summary'}
  out.innerHTML='<small>'+reasons[locked.reason]+'</small><h2>'+(locked.practice?'ผลการฝึก':local?'ผลสอบในเครื่อง':'ส่งคำตอบแล้ว')+'</h2><h1 class="digits" style="font-size:clamp(22px,5vw,38px)">'+(v.hidden?'ครูจะแจ้งคะแนนภายหลัง':v.score+' / '+v.total)+'</h1><p>ออกนอกจอ '+locked.leaveCount+' ครั้ง · '+locked.totalAwaySeconds+' วินาที</p>'+(v.synced===false?'<p>บันทึกคะแนนใน D1 แล้ว แต่ยังยืนยันผลใน Sheets ไม่ได้</p>':'')+(v.saved===false?'<p>เครื่องนี้ไม่อนุญาตให้บันทึกผล</p>':'')+'<div id="review"></div><button id="restart">กลับหน้าแรก</button>'
+ if(v.fromCheckpoint)out.insertAdjacentHTML('afterbegin','<p>ใช้คำตอบล่าสุดที่บันทึกทันก่อนหมดเวลา</p>')
  if(v.receipt)$('restart').insertAdjacentHTML('beforebegin','<p>เลขรับคำตอบ · '+safe(v.receipt)+'</p>')
  $('restart').onclick=()=>location.reload()
  for(const [i,x] of v.review.entries()){let d=document.createElement('details');d.innerHTML='<summary>ข้อ '+(i+1)+' · '+(x.ok?'ถูก':'ตรวจวิธีคิด')+'</summary><p></p><b>คำตอบ '+safe(x.answer)+'</b><p>'+safe(x.why)+'</p>';math(d.querySelector('p'),x.text);$('review').append(d)}
@@ -508,6 +576,17 @@ async function boot(){
  
  if(!local){let cached;try{cached=JSON.parse(sessionStorage.getItem('circle.pending'))}catch{}
  if(cached?.ticket){locked=cached;phase='locked';$('lobby').hidden=true;$('teacher').hidden=true;post();return}}
+ if(link&&!local){
+  const cached=examCache7(circle7,link).read()
+  if(cached?.ticket&&cached.link===link&&cached.id===circle7){
+   resume7=cached;$('login').hidden=false;$('teacher').hidden=true
+   for(const el of $('login').querySelectorAll('input'))el.disabled=true
+   for(const el of $('login').querySelectorAll('h3,label,.pair'))el.hidden=true
+   $('mode').textContent='พบข้อสอบที่ยังทำไม่เสร็จในแท็บนี้'
+   $('rulesText').textContent='เวลาสอบยังเดินอยู่ ระบบจะโหลดคำตอบและเวลาที่เหลือจากรอบเดิม'
+   $('begin').textContent='กลับเข้ารอบเดิม';$('begin').disabled=false;return
+  }
+ }
  if(link&&!local){let v=await api('circleConfig',{link});cfg=validated(v.cfg);linked=v.linked}
  $('login').hidden=false;home();$('begin').disabled=false
  }catch(e){$('error').textContent=err(e)}
