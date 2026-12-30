@@ -416,10 +416,13 @@ async function action(db,env,d,req){
   await limit(db,bucket,5,300000);
   check_(typeof d.password==='string'&&d.password.length<=128&&eq(await hash(d.password),await hash(env.KDM_PASSWORD)),'LOGIN');
   const owner=await hash(d.token),key=await hash(env.KDM_PASSWORD+'\n'+d.token);
-  const [revoked]=await db.batch([
-   query(db,'DELETE FROM sessions WHERE key<>?',key),
-   query(db,'DELETE FROM delete_plans WHERE owner<>?',owner)
+  const now=Date.now()
+  const [valid,revoked]=await db.batch([
+   query(db,'UPDATE sessions SET expires=? WHERE key=? AND expires>?',now+TTL_MS,key,now),
+   query(db,'DELETE FROM sessions WHERE key<>? AND expires>? AND EXISTS(SELECT 1 FROM sessions WHERE key=? AND expires>?)',key,now,key,now),
+   query(db,'DELETE FROM delete_plans WHERE owner<>? AND EXISTS(SELECT 1 FROM sessions WHERE key=? AND expires>?)',owner,key,now)
   ]);
+  check_(valid.meta.changes===1,'EXPIRED');
   return {revoked:revoked.meta.changes};
  }
  if(d.action==='logout'){
